@@ -1,0 +1,573 @@
+// sx → styled 変換エンジン。TypeScript の構文木を使い、決まった規則だけで変換する。
+// ブラウザでは window.SxEngine、Node では module.exports。ts はグローバルの TypeScript を受け取る。
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory;
+  else root.SxEngine = factory;
+})(typeof self !== "undefined" ? self : this, function (ts) {
+  const BPS = ["xs", "sm", "md", "lg", "xl"];
+  const PALETTE_ROOTS = new Set(["primary", "secondary", "error", "warning", "info", "success", "text", "background", "action", "grey", "common"]);
+  const ZINDEX = new Set(["mobileStepper", "fab", "speedDial", "appBar", "drawer", "modal", "snackbar", "tooltip"]);
+  const FONT_WEIGHTS = { light: "fontWeightLight", regular: "fontWeightRegular", medium: "fontWeightMedium", bold: "fontWeightBold" };
+  const SPACING = {
+    m: ["margin"], mt: ["marginTop"], mr: ["marginRight"], mb: ["marginBottom"], ml: ["marginLeft"],
+    mx: ["marginLeft", "marginRight"], my: ["marginTop", "marginBottom"],
+    marginX: ["marginLeft", "marginRight"], marginY: ["marginTop", "marginBottom"],
+    p: ["padding"], pt: ["paddingTop"], pr: ["paddingRight"], pb: ["paddingBottom"], pl: ["paddingLeft"],
+    px: ["paddingLeft", "paddingRight"], py: ["paddingTop", "paddingBottom"],
+    paddingX: ["paddingLeft", "paddingRight"], paddingY: ["paddingTop", "paddingBottom"],
+  };
+  const SPACING_FULL = new Set([
+    "margin", "marginTop", "marginRight", "marginBottom", "marginLeft", "marginInline", "marginInlineStart", "marginInlineEnd", "marginBlock", "marginBlockStart", "marginBlockEnd",
+    "padding", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "paddingInline", "paddingInlineStart", "paddingInlineEnd", "paddingBlock", "paddingBlockStart", "paddingBlockEnd",
+    "gap", "rowGap", "columnGap",
+  ]);
+  const SIZING = new Set(["width", "height", "minWidth", "maxWidth", "minHeight", "maxHeight"]);
+  const PALETTE_KEYS = new Set(["color", "bgcolor", "backgroundColor", "borderColor", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor", "outlineColor"]);
+  const BORDER_KEYS = new Set(["border", "borderTop", "borderRight", "borderBottom", "borderLeft"]);
+  const BOX_SYSTEM_PROPS = new Set([
+    ...Object.keys(SPACING), ...SPACING_FULL, ...SIZING, ...PALETTE_KEYS, ...BORDER_KEYS,
+    "display", "flex", "flexDirection", "flexWrap", "flexGrow", "flexShrink", "alignItems", "justifyContent", "alignSelf", "order",
+    "position", "top", "right", "bottom", "left", "zIndex", "overflow", "textAlign", "fontSize", "fontWeight", "typography",
+    "borderRadius", "boxShadow", "gridTemplateColumns", "gridColumn", "gridRow", "gridArea", "boxSizing", "visibility",
+  ]);
+  const GLOBALS = new Set(["Math", "Number", "String", "undefined", "Infinity", "NaN", "JSON"]);
+  const RAW_COLOR = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
+  const NAMED_COLOR = /^[a-z]+$/i;
+  const COLOR_KEYWORDS = new Set(["inherit", "transparent", "currentColor", "initial", "unset", "none", "divider"]);
+
+  const isIdent = (s) => /^[A-Za-z_$][\w$]*$/.test(s);
+  const keyOut = (k) => (k.startsWith("[") || isIdent(k) ? k : `'${k.replace(/'/g, "\\'")}'`);
+  const quote = (s) => `'${String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
+  const fmtNum = (n) => String(Math.round(n * 10000) / 10000);
+
+  function parse(source) {
+    return ts.createSourceFile("input.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  }
+
+  function propKey(prop, sf, ctx) {
+    const n = prop.name;
+    if (ts.isComputedPropertyName(n)) return ctx ? `[${exprText(n.expression, ctx)}]` : n.getText(sf);
+    if (ts.isStringLiteralLike(n) || ts.isNumericLiteral(n)) return n.text;
+    return n.getText(sf);
+  }
+
+  const isSelectorKey = (k) => /[&@:.\s>[~+*]/.test(k) || k.startsWith("[");
+
+  function importNames(sf) {
+    const names = new Set();
+    for (const st of sf.statements) {
+      if (!ts.isImportDeclaration(st) || !st.importClause) continue;
+      const c = st.importClause;
+      if (c.name) names.add(c.name.text);
+      if (c.namedBindings) {
+        if (ts.isNamespaceImport(c.namedBindings)) names.add(c.namedBindings.name.text);
+        else c.namedBindings.elements.forEach((e) => names.add(e.name.text));
+      }
+    }
+    return names;
+  }
+
+  function topLevelNames(sf) {
+    const names = new Set();
+    for (const st of sf.statements) {
+      if (ts.isImportDeclaration(st) && st.importClause) {
+        const c = st.importClause;
+        if (c.name) names.add(c.name.text);
+        if (c.namedBindings) {
+          if (ts.isNamespaceImport(c.namedBindings)) names.add(c.namedBindings.name.text);
+          else c.namedBindings.elements.forEach((e) => names.add(e.name.text));
+        }
+      } else if (ts.isVariableStatement(st)) {
+        st.declarationList.declarations.forEach((d) => ts.isIdentifier(d.name) && names.add(d.name.text));
+      } else if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st) || ts.isEnumDeclaration(st)) && st.name) {
+        names.add(st.name.text);
+      }
+    }
+    return names;
+  }
+
+  // 式の中で参照している識別子（プロパティ名やキーは除く）
+  function referencedIdents(node) {
+    const out = [];
+    const visit = (n) => {
+      if (ts.isIdentifier(n)) {
+        const p = n.parent;
+        const isPropName = p && ((ts.isPropertyAccessExpression(p) && p.name === n) || (ts.isPropertyAssignment(p) && p.name === n));
+        if (!isPropName) out.push(n);
+        return;
+      }
+      ts.forEachChild(n, visit);
+    };
+    visit(node);
+    return out;
+  }
+
+  function componentName(node) {
+    let found = null;
+    for (let n = node.parent; n; n = n.parent) {
+      if (ts.isFunctionDeclaration(n) && n.name) found = n.name.text;
+      else if ((ts.isArrowFunction(n) || ts.isFunctionExpression(n)) && n.parent && ts.isVariableDeclaration(n.parent) && ts.isIdentifier(n.parent.name)) found = n.parent.name.text;
+      else if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && /^[A-Z]/.test(n.name.text) && !found) found = n.name.text;
+    }
+    return found;
+  }
+
+  function loopDepth(node) {
+    let d = 0;
+    for (let n = node.parent; n; n = n.parent) {
+      if ((ts.isArrowFunction(n) || ts.isFunctionExpression(n)) && n.parent && ts.isCallExpression(n.parent) &&
+        ts.isPropertyAccessExpression(n.parent.expression) && ["map", "flatMap"].includes(n.parent.expression.name.text)) d++;
+    }
+    return d;
+  }
+
+  // ---- スタイルの変換 ----------------------------------------------------
+
+  function makeCtx(sf, opts, allowed, renameFrom) {
+    return {
+      sf, opts, allowed, renameFrom, imports: importNames(sf), localRefs: new Set(),
+      pal: opts.useVars ? "theme.vars.palette" : "theme.palette",
+      errors: [], warnings: [], usesTheme: false,
+    };
+  }
+
+  // 式を元のテキストのまま出す。sx の引数名（t など）は theme に置き換える
+  function exprText(node, ctx) {
+    const idents = referencedIdents(node);
+    for (const id of idents) {
+      const name = id.text;
+      if (name === ctx.renameFrom || name === "theme") { ctx.usesTheme = true; continue; }
+      if (GLOBALS.has(name)) continue;
+      if (ctx.allowed.has(name)) { if (!ctx.imports.has(name)) ctx.localRefs.add(name); continue; }
+      ctx.errors.push(`変数 ${name} を参照しています（props で受け取る形に直す必要があります）`);
+    }
+    const base = node.getStart(ctx.sf);
+    let text = node.getText(ctx.sf);
+    if (ctx.renameFrom && ctx.renameFrom !== "theme") {
+      const reps = idents.filter((i) => i.text === ctx.renameFrom).map((i) => i.getStart(ctx.sf) - base).sort((a, b) => b - a);
+      for (const pos of reps) text = text.slice(0, pos) + "theme" + text.slice(pos + ctx.renameFrom.length);
+    }
+    return text;
+  }
+
+  function literal(node) {
+    if (ts.isNumericLiteral(node)) return { kind: "num", value: Number(node.text) };
+    if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(node.operand)) return { kind: "num", value: -Number(node.operand.text) };
+    if (ts.isStringLiteralLike(node)) return { kind: "str", value: node.text };
+    if (node.kind === ts.SyntaxKind.NullKeyword) return { kind: "null" };
+    return null;
+  }
+
+  function palettePath(value, ctx) {
+    const segs = value.split(".");
+    if (value === "divider") return `${ctx.pal}.divider`;
+    if (segs.length >= 2 && PALETTE_ROOTS.has(segs[0])) {
+      return ctx.pal + segs.map((s) => (/^\d+$/.test(s) ? `[${s}]` : `.${s}`)).join("");
+    }
+    return null;
+  }
+
+  // 1つのプロパティ（値はリテラル）を styled 用の [key, valueText] の配列にする
+  function mapLiteral(key, lit, ctx) {
+    const useTheme = (v) => { ctx.usesTheme = true; return v; };
+    if (lit.kind === "null") return [];
+    if (key === "displayPrint") return [["@media print", { nested: [["display", quote(lit.value)]] }]];
+    if (SPACING[key] || SPACING_FULL.has(key)) {
+      const targets = SPACING[key] || [key];
+      const v = lit.kind === "num" ? useTheme(`theme.spacing(${fmtNum(lit.value)})`) : quote(lit.value);
+      return targets.map((t) => [t, v]);
+    }
+    if (SIZING.has(key)) {
+      if (lit.kind === "num") {
+        const n = lit.value;
+        if (n > 0 && n <= 1) return [[key, quote(`${fmtNum(n * 100)}%`)]];
+        return [[key, fmtNum(n)]];
+      }
+      if (key === "maxWidth" && BPS.includes(lit.value)) return [[key, useTheme(`theme.breakpoints.values.${lit.value}`)]];
+      return [[key, quote(lit.value)]];
+    }
+    const outKey = key === "bgcolor" ? "backgroundColor" : key;
+    if (PALETTE_KEYS.has(key) && lit.kind === "str") {
+      const p = palettePath(lit.value, ctx);
+      if (p) return [[outKey, useTheme(p)]];
+      if (PALETTE_ROOTS.has(lit.value)) ctx.warnings.push(`${key}: '${lit.value}' はパレットの色名だけです。'${lit.value}.main' などに直してください`);
+      else if (RAW_COLOR.test(lit.value) || (NAMED_COLOR.test(lit.value) && !COLOR_KEYWORDS.has(lit.value))) ctx.warnings.push(`${key}: '${lit.value}' は直書きの色です（テーマの値への置き換えは別途）`);
+      return [[outKey, quote(lit.value)]];
+    }
+    if (key === "borderRadius" && lit.kind === "num") return [[key, lit.value === 0 ? "0" : useTheme(`theme.shape.borderRadius * ${fmtNum(lit.value)}`)]];
+    if (BORDER_KEYS.has(key) && lit.kind === "num") return [[key, lit.value === 0 ? "0" : quote(`${fmtNum(lit.value)}px solid`)]];
+    if (key === "boxShadow" && lit.kind === "num") return [[key, useTheme(`theme.shadows[${fmtNum(lit.value)}]`)]];
+    if (key === "zIndex" && lit.kind === "str" && ZINDEX.has(lit.value)) return [[key, useTheme(`theme.zIndex.${lit.value}`)]];
+    if (key === "fontWeight" && lit.kind === "str" && FONT_WEIGHTS[lit.value]) return [[key, useTheme(`theme.typography.${FONT_WEIGHTS[lit.value]}`)]];
+    if (key === "typography" && lit.kind === "str") return [["...", useTheme(`theme.typography.${lit.value}`)]];
+    if (lit.kind === "str" && RAW_COLOR.test(lit.value)) ctx.warnings.push(`${key}: '${lit.value}' に直書きの色があります（テーマの値への置き換えは別途）`);
+    return [[outKey, lit.kind === "num" ? fmtNum(lit.value) : quote(lit.value)]];
+  }
+
+  // オブジェクトを変換する。戻り値は { base: [[key, value]], media: { md: [[key, value]] } }
+  function convObject(obj, ctx) {
+    const base = [];
+    const media = {};
+    const addMedia = (bp, entries) => { (media[bp] = media[bp] || []).push(...entries); };
+
+    for (const prop of obj.properties) {
+      if (ts.isSpreadAssignment(prop)) {
+        base.push(["...", exprText(prop.expression, ctx)]);
+        ctx.warnings.push(`スプレッド（...${prop.expression.getText(ctx.sf)}）の中身は変換していません`);
+        continue;
+      }
+      if (ts.isShorthandPropertyAssignment(prop)) {
+        base.push([prop.name.text, exprText(prop.name, ctx)]);
+        ctx.warnings.push(`省略記法 ${prop.name.text} はそのまま移しました`);
+        continue;
+      }
+      if (!ts.isPropertyAssignment(prop)) {
+        ctx.errors.push("メソッドなど、変換できない書き方が含まれています");
+        continue;
+      }
+      const key = propKey(prop, ctx.sf, ctx);
+      const init = prop.initializer;
+
+      // 入れ子のセレクタ（'&:hover' など）
+      if (isSelectorKey(key) && ts.isObjectLiteralExpression(init)) {
+        const inner = convObject(init, ctx);
+        base.push([key, { nested: flatten(inner) }]);
+        continue;
+      }
+      // レスポンシブ（オブジェクト）
+      if (ts.isObjectLiteralExpression(init)) {
+        const keys = init.properties.map((p) => (p.name ? propKey(p, ctx.sf) : ""));
+        if (keys.length && keys.every((k) => BPS.includes(k))) {
+          for (const p of init.properties) {
+            const bp = propKey(p, ctx.sf);
+            const entries = mapValue(key, p.initializer, ctx);
+            if (bp === "xs") base.push(...entries);
+            else addMedia(bp, entries);
+          }
+          continue;
+        }
+        ctx.warnings.push(`${key} のオブジェクトはそのまま移しました`);
+        base.push([key, exprText(init, ctx)]);
+        continue;
+      }
+      // レスポンシブ（配列）
+      if (ts.isArrayLiteralExpression(init)) {
+        init.elements.forEach((el, i) => {
+          if (i >= BPS.length) return;
+          const entries = mapValue(key, el, ctx);
+          if (i === 0) base.push(...entries);
+          else addMedia(BPS[i], entries);
+        });
+        continue;
+      }
+      base.push(...mapValue(key, init, ctx));
+    }
+    return { base, media };
+  }
+
+  function mapValue(key, node, ctx) {
+    const lit = literal(node);
+    if (lit) return mapLiteral(key, lit, ctx);
+    // プロパティ単位のコールバック（bgcolor: (t) => ...）は theme を受ける式に開く
+    if (ts.isArrowFunction(node) && node.parameters.length <= 1 && !ts.isBlock(node.body)) {
+      const param = node.parameters[0];
+      if (!param || ts.isIdentifier(param.name)) {
+        const saved = ctx.renameFrom;
+        ctx.renameFrom = param ? param.name.text : ctx.renameFrom;
+        let body = node.body;
+        while (ts.isParenthesizedExpression(body)) body = body.expression;
+        const text = exprText(body, ctx);
+        ctx.renameFrom = saved;
+        ctx.usesTheme = true;
+        if (/\.palette\.mode\b/.test(text)) ctx.warnings.push(`${key}: palette.mode の分岐は theme.applyStyles('dark', { ... }) に直してください`);
+        const outKey = key === "bgcolor" ? "backgroundColor" : key;
+        return (SPACING[key] || [outKey]).map((t) => [t, text]);
+      }
+    }
+    const outKey = key === "bgcolor" ? "backgroundColor" : key;
+    const text = exprText(node, ctx);
+    const refsTheme = referencedIdents(node).some((i) => i.text === ctx.renameFrom || i.text === "theme");
+    if (/\.palette\.mode\b/.test(text)) ctx.warnings.push(`${key}: palette.mode の分岐は theme.applyStyles('dark', { ... }) に直してください`);
+    if (!refsTheme && (SPACING[key] || SPACING_FULL.has(key) || SIZING.has(key) || PALETTE_KEYS.has(key) || key === "borderRadius" || key === "typography")) {
+      ctx.warnings.push(`${key} の値が式（${node.getText(ctx.sf).slice(0, 40)}）のため、テーマの解釈を確認してください`);
+    }
+    const targets = SPACING[key] || [outKey];
+    return targets.map((t) => [t, text]);
+  }
+
+  function flatten({ base, media }) {
+    const out = [...base];
+    for (const bp of BPS) if (media[bp]) out.push([`[theme.breakpoints.up('${bp}')]`, { nested: media[bp] }]);
+    return out;
+  }
+
+  function render(entries, indent) {
+    const pad = "  ".repeat(indent);
+    return entries
+      .map(([k, v]) => {
+        if (k === "...") return `${pad}...${v},`;
+        if (typeof v === "object") return `${pad}${keyOut(k)}: {\n${render(v.nested, indent + 1)}\n${pad}},`;
+        return `${pad}${keyOut(k)}: ${v},`;
+      })
+      .join("\n");
+  }
+
+  // ---- 解析 ---------------------------------------------------------------
+
+  function analyze(source, opts = {}) {
+    opts = { useVars: true, ...opts };
+    const sf = parse(source);
+    const allowed = topLevelNames(sf);
+    const usedNames = new Set(allowed);
+    const sites = [];
+
+    const visit = (node) => {
+      if (ts.isJsxAttribute(node) && node.name.getText(sf) === "sx") {
+        const site = analyzeSite(node, sf, opts, allowed);
+        if (site) sites.push(site);
+      }
+      if (ts.isIdentifier(node)) usedNames.add(node.text);
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+
+    // 既定の名前（コンポーネント名 + 要素名、重複は番号）
+    const taken = new Set(usedNames);
+    for (const s of sites) {
+      const comp = s.component || "Styled";
+      let role = s.tag.split(".").pop().replace(/^./, (c) => c.toUpperCase());
+      if (s.tag === "Box") role = s.target && s.target !== "'div'" && s.target !== "Box" ? s.target.replace(/'/g, "").replace(/^./, (c) => c.toUpperCase()) : "Container";
+      let name = comp + role;
+      if (!/^[A-Z]/.test(name)) name = "Styled" + name;
+      let n = name, i = 2;
+      while (taken.has(n)) n = name + i++;
+      taken.add(n);
+      s.defaultName = n;
+    }
+    return { sites, parseErrors: sf.parseDiagnostics ? sf.parseDiagnostics.length : 0, usedNames: [...usedNames] };
+  }
+
+  function analyzeSite(attr, sf, opts, allowed) {
+    const opening = attr.parent.parent; // JsxOpeningElement | JsxSelfClosingElement
+    if (!opening || !opening.tagName) return null;
+    const tag = opening.tagName.getText(sf);
+    const line = sf.getLineAndCharacterOfPosition(attr.getStart(sf)).line + 1;
+    const element = ts.isJsxOpeningElement(opening) ? opening.parent : opening;
+    const endLine = sf.getLineAndCharacterOfPosition(element.getEnd()).line + 1;
+    const site = {
+      id: attr.getStart(sf),
+      line, endLine, tag,
+      component: componentName(attr),
+      loopDepth: loopDepth(attr),
+      keyCount: 0,
+      status: "ok",
+      reasons: [],
+      warnings: [],
+      target: null,
+      body: null,
+      usesTheme: false,
+      snippet: element.getText(sf).split("\n").slice(0, 14).join("\n"),
+      sxText: attr.getText(sf),
+    };
+
+    site.attrRange = { start: attr.getFullStart(), end: attr.getEnd() };
+    site.tagRanges = [{ start: opening.tagName.getStart(sf), end: opening.tagName.getEnd() }];
+    if (ts.isJsxOpeningElement(opening)) {
+      const closing = opening.parent.closingElement;
+      site.tagRanges.push({ start: closing.tagName.getStart(sf), end: closing.tagName.getEnd() });
+    }
+    site.openingRange = { start: opening.getStart(sf), end: opening.getEnd() };
+
+    if (/^[a-z]/.test(tag) && !tag.includes(".")) {
+      site.htmlElement = true;
+      site.status = "skip";
+      site.reasons.push(`<${tag}> は HTML 要素なので sx が効いていません。削除するか MUI の要素に直してください`);
+      return site;
+    }
+    const init = attr.initializer;
+    if (!init || !ts.isJsxExpression(init) || !init.expression) {
+      site.status = "skip";
+      site.reasons.push("sx の値を読み取れません");
+      return site;
+    }
+    let expr = init.expression;
+    while (ts.isParenthesizedExpression(expr)) expr = expr.expression;
+
+    let obj = null;
+    let renameFrom = null;
+    if (ts.isObjectLiteralExpression(expr)) obj = expr;
+    else if (ts.isArrowFunction(expr)) {
+      const param = expr.parameters[0];
+      let body = expr.body;
+      while (body && ts.isParenthesizedExpression(body)) body = body.expression;
+      if (param && !ts.isIdentifier(param.name)) {
+        site.reasons.push("引数を分割代入している関数（({ palette }) => ...）は自動では変換しません");
+      } else if (!body || !ts.isObjectLiteralExpression(body)) {
+        site.reasons.push("本体がブロックの関数は自動では変換しません");
+      } else {
+        obj = body;
+        renameFrom = param ? param.name.text : null;
+      }
+    } else if (ts.isArrayLiteralExpression(expr)) {
+      site.reasons.push("配列の sx（条件で足し合わせる書き方）は、props と variants を使う形に直す必要があります");
+    } else if (ts.isConditionalExpression(expr)) {
+      site.reasons.push("三項演算子で切り替える sx は、props と variants を使う形に直す必要があります");
+    } else if (ts.isIdentifier(expr) || ts.isPropertyAccessExpression(expr)) {
+      site.reasons.push(`外で定義したスタイル（${expr.getText(sf)}）を参照しています。定義元を直接直してください`);
+    } else {
+      site.reasons.push("この書き方の sx は自動では変換しません");
+    }
+    if (!obj) {
+      site.status = "skip";
+      return site;
+    }
+
+    site.keyCount = obj.properties.length;
+    const ctx = makeCtx(sf, opts, allowed, renameFrom);
+    const converted = convObject(obj, ctx);
+    site.usesTheme = ctx.usesTheme;
+    site.localRefs = [...ctx.localRefs];
+    site.body = render(flatten(converted), 1);
+
+    // 対象の決定（Box は component の指定で素の要素にする）
+    const attrs = opening.attributes.properties;
+    if (tag === "Box") {
+      const comp = attrs.find((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "component");
+      const sysProps = attrs.filter((a) => ts.isJsxAttribute(a) && BOX_SYSTEM_PROPS.has(a.name.getText(sf)));
+      if (sysProps.length) {
+        site.target = "Box";
+        site.warnings.push(`Box に ${sysProps.map((a) => a.name.getText(sf)).join(", ")} の指定があるため styled(Box) にしました。これらも styled に移すと軽くなります`);
+      } else if (comp && comp.initializer && ts.isStringLiteral(comp.initializer)) {
+        site.target = quote(comp.initializer.text);
+        site.dropComponentAttr = { start: comp.getFullStart(), end: comp.getEnd() };
+      } else if (comp) {
+        site.target = "Box";
+        site.warnings.push("component に要素以外が指定されているため styled(Box) にしました");
+      } else {
+        site.target = "'div'";
+      }
+    } else {
+      site.target = tag;
+    }
+
+    site.errors = ctx.errors;
+    site.warnings.push(...ctx.warnings);
+    if (ctx.errors.length) {
+      site.warnings = [];
+      site.status = "skip";
+      site.reasons.push(...[...new Set(ctx.errors)]);
+    } else if (site.warnings.length) {
+      site.status = "warn";
+    }
+    return site;
+  }
+
+  function definitionText(site, name) {
+    const head = `const ${name} = styled(${site.target})`;
+    if (!site.body.trim()) return `${head}({});`;
+    return site.usesTheme ? `${head}(({ theme }) => ({\n${site.body}\n}));` : `${head}({\n${site.body}\n});`;
+  }
+
+  // ---- 変換の適用 ----------------------------------------------------------
+  // selections: [{ site, name }]（機械的な変換）
+  // aiEdits: [{ site, name, definition, opening }]（AI の提案。開始タグを丸ごと置き換える）
+  function apply(source, selections, opts = {}, aiEdits = []) {
+    opts = { placement: "bottom", ...opts };
+    const edits = [];
+    const defs = [];
+    const all = [
+      ...selections.map((s) => ({ ...s, ai: false })),
+      ...aiEdits.map((s) => ({ ...s, ai: true })),
+    ].sort((a, b) => a.site.id - b.site.id);
+
+    for (const sel of all) {
+      const { site, name } = sel;
+      if (sel.ai) {
+        edits.push({ start: site.openingRange.start, end: site.openingRange.end, text: sel.opening });
+        if (site.tagRanges[1]) edits.push({ ...site.tagRanges[1], text: name });
+        defs.push(sel.definition.trim());
+      } else {
+        for (const r of site.tagRanges) edits.push({ ...r, text: name });
+        edits.push({ ...site.attrRange, text: "" });
+        if (site.dropComponentAttr) edits.push({ ...site.dropComponentAttr, text: "" });
+        defs.push(definitionText(site, name));
+      }
+    }
+    if (!defs.length) return { code: source, changed: false };
+
+    edits.sort((a, b) => b.start - a.start);
+    let code = source;
+    for (const e of edits) code = code.slice(0, e.start) + e.text + code.slice(e.end);
+
+    // import の調整
+    let sf = parse(code);
+    const block = defs.join("\n\n");
+    const lastImport = [...sf.statements].filter(ts.isImportDeclaration).pop();
+    const hasStyled = topLevelNames(sf).has("styled");
+    const importLine = hasStyled ? "" : "import { styled } from '@mui/material/styles';\n";
+
+    const localRefs = [...new Set(all.flatMap((s) => (s.ai ? [] : s.site.localRefs || [])))];
+    let placement = opts.placement;
+    let notice = null;
+    if (placement === "afterImports" && (localRefs.length || aiEdits.length)) {
+      placement = "bottom";
+      notice = localRefs.length
+        ? `ファイル内の定数（${localRefs.join(", ")}）を参照しているため、定義はファイル末尾に置きました`
+        : "AI の提案を含むため、定義はファイル末尾に置きました";
+    }
+    if (placement === "afterImports" && lastImport) {
+      const pos = lastImport.getEnd();
+      code = code.slice(0, pos) + "\n" + importLine + "\n" + block + "\n" + code.slice(pos);
+    } else {
+      if (lastImport) {
+        const pos = lastImport.getEnd();
+        code = code.slice(0, pos) + (importLine ? "\n" + importLine.trimEnd() : "") + code.slice(pos);
+      } else code = importLine + code;
+      code = code.replace(/\s*$/, "") + "\n\n" + block + "\n";
+    }
+
+    // 使われなくなった import（Box など）を外す
+    sf = parse(code);
+    const counts = {};
+    const visit = (n) => {
+      if (ts.isIdentifier(n)) counts[n.text] = (counts[n.text] || 0) + 1;
+      ts.forEachChild(n, visit);
+    };
+    visit(sf);
+    const removals = [];
+    const isUnusedTag = (name) => all.some((s) => s.site.tag === name) && counts[name] === 1;
+    for (const st of sf.statements) {
+      if (ts.isImportDeclaration(st) && st.importClause && st.importClause.name && !st.importClause.namedBindings && isUnusedTag(st.importClause.name.text)) {
+        removals.push({ start: st.getFullStart(), end: st.getEnd(), text: "" });
+        continue;
+      }
+      if (!ts.isImportDeclaration(st) || !st.importClause || !st.importClause.namedBindings || !ts.isNamedImports(st.importClause.namedBindings)) continue;
+      const els = st.importClause.namedBindings.elements;
+      const unused = els.filter((e) => isUnusedTag(e.name.text));
+      if (!unused.length) continue;
+      const keep = els.filter((e) => !unused.includes(e));
+      if (!keep.length && !st.importClause.name) {
+        removals.push({ start: st.getFullStart(), end: st.getEnd(), text: "" });
+      } else {
+        const nb = st.importClause.namedBindings;
+        removals.push({ start: nb.getStart(sf), end: nb.getEnd(), text: `{ ${keep.map((e) => e.getText(sf)).join(", ")} }` });
+      }
+    }
+    removals.sort((a, b) => b.start - a.start);
+    for (const e of removals) code = code.slice(0, e.start) + e.text + code.slice(e.end);
+
+    const after = parse(code);
+    return { code, changed: true, notice, syntaxErrors: after.parseDiagnostics ? after.parseDiagnostics.length : 0 };
+  }
+
+  function isValidName(name, taken) {
+    return /^[A-Z][A-Za-z0-9]*$/.test(name) && !taken.has(name);
+  }
+
+  function checkSyntax(code) {
+    const sf = parse(code);
+    return sf.parseDiagnostics ? sf.parseDiagnostics.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")) : [];
+  }
+
+  return { analyze, apply, definitionText, isValidName, checkSyntax };
+});

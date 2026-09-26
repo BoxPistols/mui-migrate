@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test                    # engine の fixture テスト
+      - run: npm run sandbox:lint        # ESLint ルール
+      - run: npm run sandbox:dry-run     # CLI のドライラン
+      - run: npm run web:build

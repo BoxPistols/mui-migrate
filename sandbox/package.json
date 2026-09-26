@@ -1,0 +1,10 @@
+{
+  "name": "sandbox",
+  "private": true,
+  "description": "CLI と Claude Code プラグインを試すための見本コード。実際のアプリではない",
+  "dependencies": {
+    "@mui/material": "^9.0.0",
+    "react": "^19.0.0"
+  },
+  "type": "module"
+}

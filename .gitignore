@@ -1,0 +1,6 @@
+node_modules/
+dist/
+web/sx-to-styled-converter.html
+.claude/tmp/
+.claude/settings.local.json
+.claude/mui-migrate/config.local.json

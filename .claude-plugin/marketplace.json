@@ -1,0 +1,11 @@
+{
+  "name": "mui-migrate",
+  "owner": { "name": "TBD" },
+  "plugins": [
+    {
+      "name": "mui-migrate",
+      "source": "./",
+      "description": "MUI の sx を styled とテーマの値へ移す。変更した行だけを検査し、集中移行はファイル単位で進める"
+    }
+  ]
+}

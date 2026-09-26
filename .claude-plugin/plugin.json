@@ -1,0 +1,7 @@
+{
+  "name": "mui-migrate",
+  "version": "0.1.0",
+  "description": "MUI の sx を styled とテーマの値へ移すための Skills・Hooks・Agents・CLI。モード切替（off/warn/new/touched）と集中移行（/sx-migrate）つき",
+  "author": { "name": "TBD" },
+  "keywords": ["mui", "material-ui", "sx", "styled", "eslint", "codemod"]
+}

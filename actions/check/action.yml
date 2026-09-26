@@ -1,0 +1,13 @@
+name: mui-migrate check
+description: PR の変更した行だけを検査する（繰り返し描画の sx、直書きの値）。既存コードの違反では止めない
+inputs:
+  base:
+    description: 比較の基準（PR なら origin/<base ブランチ>）
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        git fetch --no-tags --depth=200 origin "${{ inputs.base }}"
+        SX_MIGRATION_MODE=new node "${{ github.action_path }}/../../bin/mui-migrate.mjs" check --range "origin/${{ inputs.base }}"
