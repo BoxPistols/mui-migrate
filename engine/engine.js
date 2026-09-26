@@ -32,6 +32,7 @@
   ]);
   const GLOBALS = new Set(["Math", "Number", "String", "undefined", "Infinity", "NaN", "JSON"]);
   const RAW_COLOR = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
+  const RAW_LENGTH = /^-?\d+(\.\d+)?(px|rem|em)$/;
   const NAMED_COLOR = /^[a-z]+$/i;
   const COLOR_KEYWORDS = new Set(["inherit", "transparent", "currentColor", "initial", "unset", "none", "divider"]);
 
@@ -43,6 +44,8 @@
   function parse(source) {
     return ts.createSourceFile("input.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   }
+
+  const lineOf = (sf, node) => sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
 
   function propKey(prop, sf, ctx) {
     const n = prop.name;
@@ -127,7 +130,7 @@
     return {
       sf, opts, allowed, renameFrom, imports: importNames(sf), localRefs: new Set(),
       pal: opts.useVars ? "theme.vars.palette" : "theme.palette",
-      errors: [], warnings: [], usesTheme: false,
+      errors: [], warnings: [], raw: [], usesTheme: false,
     };
   }
 
@@ -171,6 +174,12 @@
   function mapLiteral(key, lit, ctx) {
     const useTheme = (v) => { ctx.usesTheme = true; return v; };
     if (lit.kind === "null") return [];
+    // 直書きの記録（長さはどのキーでも、色はパレット対象外のキーでここに記録する。パレット対象のキーは下で扱う）
+    if (lit.kind === "str" && RAW_LENGTH.test(lit.value)) ctx.raw.push({ kind: "length", property: key, value: lit.value });
+    else if (lit.kind === "str" && !PALETTE_KEYS.has(key) && RAW_COLOR.test(lit.value)) {
+      ctx.warnings.push(`${key}: '${lit.value}' に直書きの色があります（テーマの値への置き換えは別途）`);
+      ctx.raw.push({ kind: "color", property: key, value: lit.value });
+    }
     if (key === "displayPrint") return [["@media print", { nested: [["display", quote(lit.value)]] }]];
     if (SPACING[key] || SPACING_FULL.has(key)) {
       const targets = SPACING[key] || [key];
@@ -191,7 +200,10 @@
       const p = palettePath(lit.value, ctx);
       if (p) return [[outKey, useTheme(p)]];
       if (PALETTE_ROOTS.has(lit.value)) ctx.warnings.push(`${key}: '${lit.value}' はパレットの色名だけです。'${lit.value}.main' などに直してください`);
-      else if (RAW_COLOR.test(lit.value) || (NAMED_COLOR.test(lit.value) && !COLOR_KEYWORDS.has(lit.value))) ctx.warnings.push(`${key}: '${lit.value}' は直書きの色です（テーマの値への置き換えは別途）`);
+      else if (RAW_COLOR.test(lit.value) || (NAMED_COLOR.test(lit.value) && !COLOR_KEYWORDS.has(lit.value))) {
+        ctx.warnings.push(`${key}: '${lit.value}' は直書きの色です（テーマの値への置き換えは別途）`);
+        ctx.raw.push({ kind: "color", property: key, value: lit.value });
+      }
       return [[outKey, quote(lit.value)]];
     }
     if (key === "borderRadius" && lit.kind === "num") return [[key, lit.value === 0 ? "0" : useTheme(`theme.shape.borderRadius * ${fmtNum(lit.value)}`)]];
@@ -200,7 +212,6 @@
     if (key === "zIndex" && lit.kind === "str" && ZINDEX.has(lit.value)) return [[key, useTheme(`theme.zIndex.${lit.value}`)]];
     if (key === "fontWeight" && lit.kind === "str" && FONT_WEIGHTS[lit.value]) return [[key, useTheme(`theme.typography.${FONT_WEIGHTS[lit.value]}`)]];
     if (key === "typography" && lit.kind === "str") return [["...", useTheme(`theme.typography.${lit.value}`)]];
-    if (lit.kind === "str" && RAW_COLOR.test(lit.value)) ctx.warnings.push(`${key}: '${lit.value}' に直書きの色があります（テーマの値への置き換えは別途）`);
     return [[outKey, lit.kind === "num" ? fmtNum(lit.value) : quote(lit.value)]];
   }
 
@@ -223,7 +234,16 @@
       if (!c.lead.length && !c.trail) return entries;
       return entries.map((e, i) => [e[0], e[1], { lead: i === 0 ? c.lead : [], trail: i === entries.length - 1 ? c.trail : "" }]);
     };
+    const selectorPath = ctx.selectorPath || null;
     for (const prop of obj.properties) {
+      const rawBefore = ctx.raw.length;
+      const tagRaw = () => {
+        for (let i = rawBefore; i < ctx.raw.length; i++) {
+          if (ctx.raw[i].line) continue;
+          ctx.raw[i].line = lineOf(ctx.sf, prop);
+          ctx.raw[i].selector = selectorPath;
+        }
+      };
       if (ts.isSpreadAssignment(prop)) {
         base.push(["...", exprText(prop.expression, ctx)]);
         ctx.warnings.push(`スプレッド（...${prop.expression.getText(ctx.sf)}）の中身は変換していません`);
@@ -243,7 +263,10 @@
 
       // 入れ子のセレクタ（'&:hover' など）
       if (isSelectorKey(key) && ts.isObjectLiteralExpression(init)) {
+        const saved = ctx.selectorPath;
+        ctx.selectorPath = selectorPath ? `${selectorPath} > ${key}` : key;
         const inner = convObject(init, ctx);
+        ctx.selectorPath = saved;
         base.push(...withComments([[key, { nested: flatten(inner) }]], prop));
         continue;
       }
@@ -274,7 +297,10 @@
         continue;
       }
       base.push(...withComments(mapValue(key, init, ctx), prop));
+      tagRaw();
     }
+    // continue で抜けた分岐の raw にも行番号を付ける
+    for (const r of ctx.raw) if (!r.line) { r.line = lineOf(ctx.sf, obj); r.selector = r.selector ?? selectorPath; }
     return { base, media };
   }
 
@@ -441,6 +467,7 @@
     const ctx = makeCtx(sf, opts, allowed, renameFrom);
     const converted = convObject(obj, ctx);
     site.usesTheme = ctx.usesTheme;
+    site.raw = ctx.raw;
     site.localRefs = [...ctx.localRefs];
     site.body = render(flatten(converted), 1);
 
@@ -490,8 +517,10 @@
     opts = { placement: "bottom", ...opts };
     const edits = [];
     const defs = [];
+    const overlapsAi = (s) => aiEdits.some((e) => e.site !== s && s.id > e.site.openingRange.start && s.id < e.site.openingRange.end);
+    const skipped = selections.filter((s) => overlapsAi(s.site)).map((s) => s.site);
     const all = [
-      ...selections.map((s) => ({ ...s, ai: false })),
+      ...selections.filter((s) => !overlapsAi(s.site)).map((s) => ({ ...s, ai: false })),
       ...aiEdits.map((s) => ({ ...s, ai: true })),
     ].sort((a, b) => a.site.id - b.site.id);
 
@@ -508,7 +537,7 @@
         defs.push(definitionText(site, name));
       }
     }
-    if (!defs.length) return { code: source, changed: false };
+    if (!defs.length) return { code: source, changed: false, skipped };
 
     edits.sort((a, b) => b.start - a.start);
     let code = source;
@@ -572,7 +601,37 @@
     for (const e of removals) code = code.slice(0, e.start) + e.text + code.slice(e.end);
 
     const after = parse(code);
-    return { code, changed: true, notice, syntaxErrors: after.parseDiagnostics ? after.parseDiagnostics.length : 0 };
+    return { code, changed: true, notice, skipped, syntaxErrors: after.parseDiagnostics ? after.parseDiagnostics.length : 0 };
+  }
+
+  // 行単位の差分。共通の先頭と末尾を除いた中央だけを LCS で比べる
+  function lineDiff(a, b) {
+    let s = 0;
+    while (s < a.length && s < b.length && a[s] === b[s]) s++;
+    let ea = a.length, eb = b.length;
+    while (ea > s && eb > s && a[ea - 1] === b[eb - 1]) { ea--; eb--; }
+    const A = a.slice(s, ea), B = b.slice(s, eb);
+    const ops = a.slice(0, s).map((t) => ({ type: "same", text: t }));
+    if (A.length * B.length > 4e6) {
+      A.forEach((t) => ops.push({ type: "del", text: t }));
+      B.forEach((t) => ops.push({ type: "add", text: t }));
+    } else {
+      const n = A.length, m = B.length;
+      const dp = new Uint32Array((n + 1) * (m + 1));
+      for (let i = n - 1; i >= 0; i--)
+        for (let j = m - 1; j >= 0; j--)
+          dp[i * (m + 1) + j] = A[i] === B[j] ? dp[(i + 1) * (m + 1) + j + 1] + 1 : Math.max(dp[(i + 1) * (m + 1) + j], dp[i * (m + 1) + j + 1]);
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (A[i] === B[j]) { ops.push({ type: "same", text: A[i] }); i++; j++; }
+        else if (dp[(i + 1) * (m + 1) + j] >= dp[i * (m + 1) + j + 1]) ops.push({ type: "del", text: A[i++] });
+        else ops.push({ type: "add", text: B[j++] });
+      }
+      while (i < n) ops.push({ type: "del", text: A[i++] });
+      while (j < m) ops.push({ type: "add", text: B[j++] });
+    }
+    a.slice(ea).forEach((t) => ops.push({ type: "same", text: t }));
+    return ops;
   }
 
   function isValidName(name, taken) {
@@ -584,5 +643,5 @@
     return sf.parseDiagnostics ? sf.parseDiagnostics.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")) : [];
   }
 
-  return { analyze, apply, definitionText, isValidName, checkSyntax };
+  return { analyze, apply, definitionText, isValidName, checkSyntax, lineDiff };
 });

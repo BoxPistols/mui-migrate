@@ -8,13 +8,18 @@
 //               --loop-only（繰り返し描画の sx だけを変換する） --json（audit を JSON で出す）
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 
-const require = createRequire(import.meta.url);
-const ts = require("typescript");
-const engine = require("../engine/engine.js")(ts);
-const HERE = path.dirname(new URL(import.meta.url).pathname);
+// typescript は対象プロジェクトのものを使う（プラグインとして配布されたとき、この場所には node_modules が無い）
+const localRequire = createRequire(import.meta.url);
+const ts = (() => {
+  try { return createRequire(path.join(process.cwd(), "package.json"))("typescript"); }
+  catch { return localRequire("typescript"); }
+})();
+const engine = localRequire("../engine/engine.js")(ts);
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -22,72 +27,26 @@ const flags = new Set(args.filter((a) => a.startsWith("--")));
 const positional = args.slice(1).filter((a) => !a.startsWith("--"));
 const opts = { useVars: !flags.has("--no-vars"), placement: flags.has("--after-imports") ? "afterImports" : "bottom" };
 
-const IGNORE = new Set(["node_modules", ".next", "dist", "build", "storybook-static", ".git"]);
-function walk(dir, out = []) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (IGNORE.has(e.name)) continue;
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p, out);
-    else if (/\.(tsx|jsx)$/.test(e.name) && !/\.(stories|test|spec)\./.test(e.name)) out.push(p);
-  }
-  return out;
-}
-
-function lineDiff(a, b) {
-  const n = a.length, m = b.length;
-  const dp = new Uint32Array((n + 1) * (m + 1));
-  for (let i = n - 1; i >= 0; i--)
-    for (let j = m - 1; j >= 0; j--)
-      dp[i * (m + 1) + j] = a[i] === b[j] ? dp[(i + 1) * (m + 1) + j + 1] + 1 : Math.max(dp[(i + 1) * (m + 1) + j], dp[i * (m + 1) + j + 1]);
-  const ops = [];
-  let i = 0, j = 0;
-  while (i < n && j < m) {
-    if (a[i] === b[j]) { ops.push([" ", a[i]]); i++; j++; }
-    else if (dp[(i + 1) * (m + 1) + j] >= dp[i * (m + 1) + j + 1]) ops.push(["-", a[i++]]);
-    else ops.push(["+", b[j++]]);
-  }
-  while (i < n) ops.push(["-", a[i++]]);
-  while (j < m) ops.push(["+", b[j++]]);
-  return ops;
-}
-
 function printDiff(file, before, after) {
-  const ops = lineDiff(before.split("\n"), after.split("\n"));
+  const ops = engine.lineDiff(before.split("\n"), after.split("\n"));
   console.log(`--- ${file}\n+++ ${file}（変換後）`);
   let ctx = [];
   let shown = 0;
-  ops.forEach(([sign, text], idx) => {
+  ops.forEach((o, idx) => {
+    const sign = o.type === "add" ? "+" : o.type === "del" ? "-" : " ";
     if (sign === " ") {
-      ctx.push(`  ${text}`);
+      ctx.push(`  ${o.text}`);
       if (ctx.length > 3) ctx.shift();
       return;
     }
-    const near = ops.slice(Math.max(0, idx - 3), idx).every(([s]) => s === " ");
+    const near = ops.slice(Math.max(0, idx - 3), idx).every((x) => x.type === "same");
     if (near && shown > 0) console.log("  …");
     ctx.forEach((l) => console.log(l));
     ctx = [];
-    console.log(`${sign} ${text}`);
+    console.log(`${sign} ${o.text}`);
     shown++;
   });
   console.log("");
-}
-
-function audit(dir = "src") {
-  const rows = [];
-  for (const file of walk(dir)) {
-    const src = fs.readFileSync(file, "utf8");
-    const a = engine.analyze(src, opts);
-    for (const s of a.sites) rows.push({ file, line: s.line, tag: s.tag, status: s.status, loop: s.loopDepth > 0, keys: s.keyCount, reasons: s.reasons, warnings: s.warnings });
-  }
-  const order = { skip: 2, warn: 1, ok: 0 };
-  rows.sort((x, y) => Number(y.loop) - Number(x.loop) || order[x.status] - order[y.status] || y.keys - x.keys);
-  if (flags.has("--json")) { console.log(JSON.stringify(rows, null, 2)); return; }
-  const c = (st) => rows.filter((r) => r.status === st).length;
-  console.log(`sx ${rows.length} か所（変換できる ${c("ok")}・注意あり ${c("warn")}・手作業か AI ${c("skip")}）、繰り返し描画 ${rows.filter((r) => r.loop).length} 件\n`);
-  for (const r of rows) {
-    console.log(`${r.loop ? "●" : "○"} ${r.file}:${r.line}  <${r.tag}>  ${r.status}${r.keys ? `  キー ${r.keys}` : ""}`);
-    for (const m of [...r.reasons, ...r.warnings]) console.log(`      ${m}`);
-  }
 }
 
 function prettierBin() {
@@ -96,6 +55,7 @@ function prettierBin() {
 }
 
 function convert(files) {
+  if (flags.has("--json")) { console.error("--json は audit だけで使えます"); process.exit(1); }
   if (!files.length) { console.error("変換するファイルを指定してください"); process.exit(1); }
   const write = flags.has("--write");
   const prettier = write && !flags.has("--no-format") ? prettierBin() : null;
@@ -127,12 +87,14 @@ function convert(files) {
   if (!write && changed) console.log("ファイルは変更していません。内容を確認したら --write を付けて実行してください。");
 }
 
-if (cmd === "audit") audit(positional[0]);
-else if (cmd === "convert") convert(positional);
-else if (cmd === "check") {
-  const r = spawnSync(process.execPath, [path.join(HERE, "..", "scripts", "check-changes.mjs"), ...args.slice(1)], { stdio: "inherit" });
+const delegate = (script) => {
+  const r = spawnSync(process.execPath, [path.join(HERE, "..", "scripts", script), ...args.slice(1)], { stdio: "inherit" });
   process.exit(r.status ?? 1);
-}
+};
+
+if (cmd === "audit") delegate("audit.mjs");
+else if (cmd === "convert") convert(positional);
+else if (cmd === "check") delegate("check-changes.mjs");
 else {
   console.log("使い方: mui-migrate audit [dir] | convert <file...> [--write] [--loop-only] [--no-vars] [--after-imports] | check [--staged | --range <ref>]");
   process.exit(cmd ? 1 : 0);

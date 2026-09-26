@@ -65,6 +65,9 @@ npm run web:build        # web/sx-to-styled-converter.html を作る
    ```yaml
    - uses: actions/checkout@v4
      with: { fetch-depth: 0 }
+   - uses: actions/setup-node@v4
+     with: { node-version: 22 }
+   - run: npm ci                       # ESLint プラグインを含む依存を入れる
    - uses: <あなた>/mui-migrate/actions/check@v0.1.0
      with: { base: ${{ github.base_ref }} }
    ```

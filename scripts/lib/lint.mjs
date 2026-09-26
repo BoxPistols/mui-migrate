@@ -3,9 +3,9 @@ import { spawnSync } from "node:child_process";
 import { projectDir } from "./config.mjs";
 
 export function lintFile(file, cfg) {
-  const [cmd, ...args] = cfg.lintCommand.split(" ").filter(Boolean);
-  const r = spawnSync(cmd, [...args, file], { cwd: projectDir(), encoding: "utf8", timeout: 60_000 });
-  if (r.error) return { available: false, messages: [], error: r.error.message };
+  // 設定のコマンドはシェル経由で実行し、ファイル名は引用符で囲む（空白を含むパスに対応）
+  const r = spawnSync(`${cfg.lintCommand} "${file.replace(/"/g, '\\"')}"`, { cwd: projectDir(), encoding: "utf8", timeout: 60_000, shell: true });
+  if (r.error || r.status === 127) return { available: false, messages: [], error: r.error ? r.error.message : "コマンドが見つかりません" };
   let parsed;
   try {
     parsed = JSON.parse(r.stdout);

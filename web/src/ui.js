@@ -33,35 +33,7 @@
     } catch (e) {}
   }
 
-  // ---- 差分 -------------------------------------------------------------
-  function lineDiff(a, b) {
-    let s = 0;
-    while (s < a.length && s < b.length && a[s] === b[s]) s++;
-    let ea = a.length, eb = b.length;
-    while (ea > s && eb > s && a[ea - 1] === b[eb - 1]) { ea--; eb--; }
-    const A = a.slice(s, ea), B = b.slice(s, eb);
-    const ops = a.slice(0, s).map((t) => ({ type: "same", text: t }));
-    if (A.length * B.length > 4e6) {
-      A.forEach((t) => ops.push({ type: "del", text: t }));
-      B.forEach((t) => ops.push({ type: "add", text: t }));
-    } else {
-      const n = A.length, m = B.length;
-      const dp = new Uint32Array((n + 1) * (m + 1));
-      for (let i = n - 1; i >= 0; i--)
-        for (let j = m - 1; j >= 0; j--)
-          dp[i * (m + 1) + j] = A[i] === B[j] ? dp[(i + 1) * (m + 1) + j + 1] + 1 : Math.max(dp[(i + 1) * (m + 1) + j], dp[i * (m + 1) + j + 1]);
-      let i = 0, j = 0;
-      while (i < n && j < m) {
-        if (A[i] === B[j]) { ops.push({ type: "same", text: A[i] }); i++; j++; }
-        else if (dp[(i + 1) * (m + 1) + j] >= dp[i * (m + 1) + j + 1]) ops.push({ type: "del", text: A[i++] });
-        else ops.push({ type: "add", text: B[j++] });
-      }
-      while (i < n) ops.push({ type: "del", text: A[i++] });
-      while (j < m) ops.push({ type: "add", text: B[j++] });
-    }
-    a.slice(ea).forEach((t) => ops.push({ type: "same", text: t }));
-    return ops;
-  }
+  const lineDiff = (a, b) => state.E.lineDiff(a, b);
 
   // ---- 解析と変換 -------------------------------------------------------
   const keyOf = (site) => `${site.tag}@${site.line}`;

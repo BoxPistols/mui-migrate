@@ -1,22 +1,17 @@
-// sx の使用箇所を TypeScript の構文木で調べる。AI は使わない。
+// sx の使用箇所を調べる。解析そのものは engine に任せ、ここではファイルの走査と集計だけを行う。
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { projectDir } from "./config.mjs";
 
-const require = createRequire(path.join(projectDir(), "package.json"));
-const ts = require("typescript");
+// typescript は対象プロジェクトのもの、engine はこのプラグインのものを使う
+const ts = (() => {
+  try { return createRequire(path.join(projectDir(), "package.json"))("typescript"); }
+  catch { return createRequire(import.meta.url)("typescript"); }
+})();
+const engine = createRequire(import.meta.url)("../../engine/engine.js")(ts);
 
 const IGNORE_DIRS = new Set(["node_modules", ".next", "dist", "build", "storybook-static", ".git", ".claude"]);
-const LOOP_METHODS = new Set(["map", "flatMap"]);
-const COLOR_PROPS = new Set([
-  "color", "bgcolor", "backgroundColor", "background", "borderColor",
-  "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor",
-  "outlineColor", "fill", "stroke",
-]);
-const KEYWORD_COLORS = new Set(["inherit", "transparent", "currentColor", "divider", "initial", "unset", "none"]);
-const RAW_COLOR = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
-const RAW_LENGTH = /^-?\d+(\.\d+)?(px|rem|em)$/;
 
 export function isTarget(file) {
   return /\.(tsx|jsx)$/.test(file) && !/\.(stories|test|spec)\./.test(file);
@@ -33,77 +28,28 @@ export function walk(dir, files = []) {
   return files;
 }
 
-const lineOf = (sf, node) => sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
-
-function loopDepth(node) {
-  let depth = 0;
-  for (let n = node.parent; n; n = n.parent) {
-    if (
-      (ts.isArrowFunction(n) || ts.isFunctionExpression(n)) &&
-      n.parent && ts.isCallExpression(n.parent) &&
-      ts.isPropertyAccessExpression(n.parent.expression) &&
-      LOOP_METHODS.has(n.parent.expression.name.text)
-    ) depth++;
-  }
-  return depth;
+function priorityOf(site) {
+  if (site.loopDepth > 0) return "HIGH";
+  if ((site.raw || []).length > 0 || site.keyCount >= 5) return "MEDIUM";
+  return "LOW";
 }
 
-function elementName(attr) {
-  const owner = attr.parent?.parent;
-  return owner && owner.tagName ? owner.tagName.getText() : "?";
-}
-
-function objectLiterals(expr, acc = []) {
-  if (!expr) return acc;
-  if (ts.isParenthesizedExpression(expr)) return objectLiterals(expr.expression, acc);
-  if (ts.isObjectLiteralExpression(expr)) acc.push(expr);
-  else if (ts.isArrayLiteralExpression(expr)) expr.elements.forEach((e) => objectLiterals(e, acc));
-  else if (ts.isArrowFunction(expr)) objectLiterals(expr.body, acc);
-  else if (ts.isBinaryExpression(expr)) objectLiterals(expr.right, acc);
-  else if (ts.isConditionalExpression(expr)) { objectLiterals(expr.whenTrue, acc); objectLiterals(expr.whenFalse, acc); }
-  return acc;
-}
-
-function collectRaw(obj, sf, file, element, out, prefix = "") {
-  for (const prop of obj.properties) {
-    if (!ts.isPropertyAssignment(prop)) continue;
-    const key = prop.name.getText(sf).replace(/^['"]|['"]$/g, "");
-    const init = prop.initializer;
-    if (ts.isObjectLiteralExpression(init)) {
-      collectRaw(init, sf, file, element, out, prefix ? `${prefix} > ${key}` : key);
-      continue;
-    }
-    if (!ts.isStringLiteralLike(init)) continue;
-    const value = init.text;
-    const where = { file, line: lineOf(sf, prop), element, property: key, selector: prefix || null, value };
-    if (RAW_COLOR.test(value)) out.rawColors.push(where);
-    else if (RAW_LENGTH.test(value)) out.rawLengths.push(where);
-    else if (COLOR_PROPS.has(key) && /^[a-z]+$/i.test(value) && !KEYWORD_COLORS.has(value)) out.rawColors.push(where);
-  }
-}
-
-/** 1ファイルを調べる */
+/** 1ファイルを調べる。engine の解析結果を、監査・検査・仕分けが使う形に直す */
 export function auditSource(file, src = fs.readFileSync(file, "utf8")) {
   const out = { sites: [], rawColors: [], rawLengths: [] };
-  const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const visit = (node) => {
-    if (ts.isJsxAttribute(node) && node.name.getText(sf) === "sx" && node.initializer && ts.isJsxExpression(node.initializer)) {
-      const expr = node.initializer.expression;
-      const objs = objectLiterals(expr);
-      const element = elementName(node);
-      const before = out.rawColors.length + out.rawLengths.length;
-      objs.forEach((o) => collectRaw(o, sf, file, element, out));
-      const rawCount = out.rawColors.length + out.rawLengths.length - before;
-      const keyCount = objs.reduce((n, o) => n + o.properties.length, 0);
-      const depth = loopDepth(node);
-      const start = lineOf(sf, node);
-      const end = sf.getLineAndCharacterOfPosition(node.getEnd()).line + 1;
-      const priority = depth > 0 ? "HIGH" : rawCount > 0 || keyCount >= 5 ? "MEDIUM" : "LOW";
-      out.sites.push({ file, line: start, endLine: end, element, loopDepth: depth, keyCount, rawCount, priority });
+  const { sites } = engine.analyze(src, { useVars: true });
+  for (const s of sites) {
+    const raw = s.raw || [];
+    out.sites.push({
+      file, line: s.line, endLine: s.endLine, element: s.tag,
+      loopDepth: s.loopDepth, keyCount: s.keyCount, rawCount: raw.length,
+      status: s.status, priority: priorityOf(s),
+    });
+    for (const r of raw) {
+      const where = { file, line: r.line, element: s.tag, property: r.property, selector: r.selector, value: r.value };
+      (r.kind === "color" ? out.rawColors : out.rawLengths).push(where);
     }
-    ts.forEachChild(node, visit);
-  };
-  visit(sf);
+  }
   return out;
 }
 

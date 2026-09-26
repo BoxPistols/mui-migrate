@@ -2,12 +2,13 @@
 // 使い方: node test/run.mjs（--update で expected を書き直す）
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
 const engine = require("../engine.js")(ts);
 
-const dir = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures");
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures");
 const update = process.argv.includes("--update");
 let failed = 0;
 for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".input.tsx"))) {
