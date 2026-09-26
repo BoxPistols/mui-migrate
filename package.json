@@ -5,13 +5,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node engine/test/run.mjs",
+    "test": "node engine/test/run.mjs && node --test scripts/test/scripts.test.mjs eslint-plugin/test/rules.test.mjs",
     "test:update": "node engine/test/run.mjs --update",
     "web:build": "node web/build.mjs",
-    "sandbox:audit": "node bin/mui-migrate.mjs audit sandbox/src",
-    "sandbox:dry-run": "node bin/mui-migrate.mjs convert sandbox/src/components/*.tsx",
-    "sandbox:convert": "node bin/mui-migrate.mjs convert sandbox/src/components/*.tsx --write",
-    "sandbox:lint": "cd sandbox && eslint --no-warn-ignored src"
+    "sandbox:audit": "node cli/mui-migrate.mjs audit sandbox/src",
+    "sandbox:dry-run": "node cli/mui-migrate.mjs convert sandbox/src/components/*.tsx",
+    "sandbox:convert": "node cli/mui-migrate.mjs convert sandbox/src/components/*.tsx --write",
+    "sandbox:lint": "cd sandbox && eslint --no-warn-ignored src",
+    "validate:plugin": "bash scripts/validate-plugin.sh"
   },
   "devDependencies": {
     "@typescript-eslint/parser": "^8.0.0",

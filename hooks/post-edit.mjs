@@ -68,7 +68,7 @@ if (cfg.mode === "warn") {
   const note = [
     `[sx] 変更した行に ${result.violations.length} 件の指摘があります（検知のみのモード）。`,
     body,
-    "このモードでは直さない。作業の報告の最後に、件数と /sx-fix で直せることをユーザーに一言伝える。",
+    "このモードでは直さない。作業の報告の最後に、件数と /mui-migrate:sx-fix で直せることをユーザーに一言伝える。",
   ].join("\n");
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: note } }));
   process.exit(0);

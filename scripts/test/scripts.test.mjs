@@ -1,0 +1,106 @@
+// 変更行の検査と集中移行の状態管理を、一時的な git リポジトリで確かめる。
+// 実行: node --test scripts/test/
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
+const FIXTURE = fs.readFileSync(path.join(ROOT, "engine/test/fixtures/task-list.input.tsx"), "utf8");
+
+function run(cmd, args, cwd, env = {}) {
+  return spawnSync(cmd, args, { cwd, encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: cwd, ...env } });
+}
+
+function makeRepo() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-"));
+  fs.mkdirSync(path.join(dir, "src/components"), { recursive: true });
+  fs.mkdirSync(path.join(dir, ".claude/mui-migrate"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "package.json"), "{}");
+  fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"));
+  fs.writeFileSync(path.join(dir, "src/components/TaskList.tsx"), FIXTURE);
+  fs.writeFileSync(path.join(dir, ".claude/mui-migrate/config.json"), JSON.stringify({
+    mode: "new",
+    lintCommand: `node ${path.join(ROOT, "scripts/test/fake-eslint.mjs")}`,
+    lintRules: ["mui-migrate/"],
+  }));
+  run("git", ["init", "-q", "-b", "main"], dir);
+  run("git", ["-c", "user.name=t", "-c", "user.email=t@t", "add", "-A"], dir);
+  run("git", ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "init"], dir);
+  return dir;
+}
+
+const check = (dir, ...args) => run(process.execPath, [path.join(ROOT, "scripts/check-changes.mjs"), ...args], dir);
+const migration = (dir, ...args) => run(process.execPath, [path.join(ROOT, "scripts/migration.mjs"), ...args], dir);
+const hook = (dir, file, env = {}) =>
+  spawnSync(process.execPath, [path.join(ROOT, "hooks/post-edit.mjs")], {
+    cwd: dir, encoding: "utf8", input: JSON.stringify({ session_id: "s", tool_input: { file_path: path.join(dir, file) } }),
+    env: { ...process.env, CLAUDE_PROJECT_DIR: dir, ...env },
+  });
+
+test("変更していないファイルは指摘しない", () => {
+  const dir = makeRepo();
+  assert.equal(check(dir).status, 0);
+});
+
+test("変更した行の直書きだけを指摘し、既存の直書きは無視する", () => {
+  const dir = makeRepo();
+  const f = path.join(dir, "src/components/TaskList.tsx");
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("<List sx={{ width: 1", "<List sx={{ color: '#123', width: 1"));
+  const r = check(dir);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /TaskList\.tsx:9 /);
+  assert.doesNotMatch(r.stderr, /TaskList\.tsx:18 /); // 既存の直書き（18行目）は出ない
+});
+
+test("warn モードでは止めない、off では何もしない", () => {
+  const dir = makeRepo();
+  const f = path.join(dir, "src/components/TaskList.tsx");
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("<List sx={{ width: 1", "<List sx={{ color: '#123', width: 1"));
+  const warn = check(dir, "--json");
+  assert.equal(JSON.parse(warn.stdout).results.length, 1);
+  assert.equal(check(dir).status, 1);
+  assert.equal(run(process.execPath, [path.join(ROOT, "scripts/check-changes.mjs")], dir, { SX_MIGRATION_MODE: "warn" }).status, 0);
+  assert.equal(run(process.execPath, [path.join(ROOT, "scripts/check-changes.mjs")], dir, { SX_MIGRATION_MODE: "off" }).status, 0);
+});
+
+test("新しいファイルのループ内 sx を指摘する（--staged）", () => {
+  const dir = makeRepo();
+  fs.writeFileSync(path.join(dir, "src/components/New.tsx"),
+    "import { Box } from '@mui/material';\nexport const New = ({ xs }: any) => <>{xs.map((x: any) => <Box key={x} sx={{ p: 1 }} />)}</>;\n");
+  run("git", ["add", "-A"], dir);
+  const r = check(dir, "--staged");
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /loop-sx/);
+});
+
+test("編集後のフックは変更行の違反を exit 2 で差し戻す", () => {
+  const dir = makeRepo();
+  const rel = "src/components/TaskList.tsx";
+  const f = path.join(dir, rel);
+  assert.equal(hook(dir, rel).status, 0);
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("<List sx={{ width: 1", "<List sx={{ color: '#123', width: 1"));
+  const r = hook(dir, rel);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /TaskList\.tsx:9 /);
+  const t = hook(dir, rel, { SX_MIGRATION_MODE: "touched" });
+  assert.equal(t.status, 2);
+  assert.match(t.stderr, /変更していない繰り返し描画の sx/);
+  const w = hook(dir, rel, { SX_MIGRATION_MODE: "warn" });
+  assert.equal(w.status, 0);
+  assert.match(w.stdout, /additionalContext/);
+});
+
+test("集中移行の状態: sync → next → set。ループ内 sx が残るファイルは確認済みにできない", () => {
+  const dir = makeRepo();
+  assert.equal(migration(dir, "sync").status, 0);
+  const next = migration(dir, "next", "1");
+  assert.match(next.stdout, /TaskList\.tsx/);
+  assert.equal(migration(dir, "set", "src/components/TaskList.tsx", "excluded").status, 1); // 理由が無い
+  assert.equal(migration(dir, "set", "src/components/TaskList.tsx", "verified").status, 1); // ループ内 sx が残る
+  assert.equal(migration(dir, "set", "src/components/TaskList.tsx", "excluded", "外部ライブラリの都合").status, 0);
+  const state = JSON.parse(fs.readFileSync(path.join(dir, ".claude/mui-migrate/migration.json"), "utf8"));
+  assert.equal(state.files["src/components/TaskList.tsx"].status, "excluded");
+});

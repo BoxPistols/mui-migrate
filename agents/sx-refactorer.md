@@ -1,6 +1,6 @@
 ---
 name: sx-refactorer
-description: 指定された1ファイルの sx を styled に書き換え、直書きの値をテーマの値に置き換える担当。/sx-migrate の集中移行で、ファイル単位の作業を任せるときに使う。
+description: 指定された1ファイルの sx を styled に書き換え、直書きの値をテーマの値に置き換える担当。/mui-migrate:sx-migrate の集中移行で、ファイル単位の作業を任せるときに使う。
 tools: Read, Edit, Write, Grep, Glob, Bash
 ---
 

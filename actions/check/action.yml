@@ -10,4 +10,4 @@ runs:
     - shell: bash
       run: |
         git fetch --no-tags --depth=200 origin "${{ inputs.base }}"
-        SX_MIGRATION_MODE=new node "${{ github.action_path }}/../../bin/mui-migrate.mjs" check --range "origin/${{ inputs.base }}"
+        SX_MIGRATION_MODE=new node "${{ github.action_path }}/../../cli/mui-migrate.mjs" check --range "origin/${{ inputs.base }}"

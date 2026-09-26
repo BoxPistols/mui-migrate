@@ -3,7 +3,7 @@
 //   node .claude/mui-migrate/bin/check-changes.mjs            作業中の変更（未コミットすべて）
 //   node .claude/mui-migrate/bin/check-changes.mjs --staged   コミット予定の変更（pre-commit 用）
 //   node scripts/check-changes.mjs --range origin/main   基準ブランチからの変更（CI 用）
-//   --json を付けると結果を JSON で出す（/sx-fix が使う。終了コードは常に 0）
+//   --json を付けると結果を JSON で出す（/mui-migrate:sx-fix が使う。終了コードは常に 0）
 // 終了コード: モードが new / touched で違反があれば 1。off / warn では常に 0
 import { loadConfig, projectDir, MODE_LABELS } from "./lib/config.mjs";
 import { changedFiles } from "./lib/diff.mjs";
@@ -33,7 +33,7 @@ const lines = [
   `[sx] 変更した行に ${total} 件の指摘があります（モード: ${MODE_LABELS[cfg.mode]}）`,
   ...withViolations.map(formatViolations),
   "",
-  "Claude Code で /sx-fix を実行すると、変更した行の範囲だけを直せます。",
+  "Claude Code で /mui-migrate:sx-fix を実行すると、変更した行の範囲だけを直せます。",
 ];
 if (withViolations.some((r) => !r.lintAvailable)) {
   lines.push("（リンターを呼べなかったため、直書きの検知は簡易版で行いました）");

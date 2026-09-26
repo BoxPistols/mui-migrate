@@ -1,0 +1,7 @@
+{
+  "mode": "new",
+  "srcDir": "src",
+  "lintCommand": "node ../node_modules/eslint/bin/eslint.js --no-warn-ignored --format json",
+  "lintRules": ["mui-migrate/"],
+  "vrtCommand": ""
+}

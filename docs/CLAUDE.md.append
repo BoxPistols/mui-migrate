@@ -2,5 +2,5 @@
 
 - スタイルを書く前に mui-styling スキルに従う。繰り返し描画する要素と、複数箇所で使う見た目は styled で書く
 - 色・余白はテーマの値で書く。テーマに無い値は作らずに確認する
-- 依頼の範囲外にある既存の sx は直さない。まとめて直すのは /sx-migrate で行う
-- 今のチェックの強さはセッション開始時に `[sx]` で伝えられる。変更は /sx-mode。設定は .claude/mui-migrate/config.json
+- 依頼の範囲外にある既存の sx は直さない。まとめて直すのは /mui-migrate:sx-migrate で行う
+- 今のチェックの強さはセッション開始時に `[sx]` で伝えられる。変更は /mui-migrate:sx-mode。設定は .claude/mui-migrate/config.json

@@ -4,6 +4,7 @@
 //   mui-migrate convert <file...> [--write]       変換結果を差分で表示する。--write でファイルを書き換える
 //   mui-migrate check [--staged | --range <ref>]  変更した行だけを検査する（pre-commit / CI 用）
 //   オプション: --no-vars（theme.vars ではなく theme.palette を使う） --after-imports（定義を import の直後に置く）
+//               --no-format（--write のあと、プロジェクトの prettier があっても掛けない）
 //               --loop-only（繰り返し描画の sx だけを変換する） --json（audit を JSON で出す）
 import fs from "node:fs";
 import path from "node:path";
@@ -89,9 +90,15 @@ function audit(dir = "src") {
   }
 }
 
+function prettierBin() {
+  const p = path.join(process.cwd(), "node_modules", ".bin", "prettier");
+  return fs.existsSync(p) ? p : null;
+}
+
 function convert(files) {
   if (!files.length) { console.error("変換するファイルを指定してください"); process.exit(1); }
   const write = flags.has("--write");
+  const prettier = write && !flags.has("--no-format") ? prettierBin() : null;
   let changed = 0;
   for (const file of files) {
     const src = fs.readFileSync(file, "utf8");
@@ -103,7 +110,12 @@ function convert(files) {
     changed++;
     if (write) {
       fs.writeFileSync(file, r.code);
-      console.log(`${file}: ${targets.length} か所を書き換えました${r.syntaxErrors ? `（構文エラー ${r.syntaxErrors} 件。確認してください）` : ""}`);
+      let formatted = "";
+      if (prettier) {
+        const p = spawnSync(prettier, ["--write", file], { encoding: "utf8" });
+        formatted = p.status === 0 ? "、prettier で整形しました" : "（prettier の整形に失敗）";
+      }
+      console.log(`${file}: ${targets.length} か所を書き換えました${formatted}${r.syntaxErrors ? `（構文エラー ${r.syntaxErrors} 件。確認してください）` : ""}`);
     } else {
       printDiff(file, src, r.code);
       console.log(`${file}: ${targets.length} か所を変換（ドライラン。書き込むには --write）`);

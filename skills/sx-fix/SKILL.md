@@ -1,10 +1,11 @@
 ---
 name: sx-fix
-description: 自分が変更した行の範囲だけ、sx の問題（繰り返し描画の sx、色や余白の直書き）を直す。コミット前チェックで指摘されたときや、手で書いた sx を整えたいときに /sx-fix で呼ぶ。
+description: 自分が変更した行の範囲だけ、sx の問題（繰り返し描画の sx、色や余白の直書き）を直す。コミット前チェックで指摘されたときや、手で書いた sx を整えたいときに /mui-migrate:sx-fix で呼ぶ。
 disable-model-invocation: true
+argument-hint: "[--staged]"
 ---
 
-# /sx-fix: 変更した行だけを直す
+# /mui-migrate:sx-fix: 変更した行だけを直す
 
 対象は、まだコミットしていない変更のうち、指摘が出ている行だけ。変更していない既存のコードは直さない。
 

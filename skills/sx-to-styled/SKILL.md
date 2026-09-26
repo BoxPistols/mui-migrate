@@ -1,6 +1,6 @@
 ---
 name: sx-to-styled
-description: MUI の sx を styled API に書き換えるときの変換表と手順。sx 固有の値の解釈（spacing の倍数、palette の文字列パス、borderRadius の倍数、レスポンシブ記法）を正しく変換し、見た目を変えずに移す。sx を styled に直すとき、styled を新しく書くとき、/sx-fix や /sx-migrate の作業中、フックに繰り返し描画の sx を差し戻されたときに必ず使う。
+description: MUI の sx を styled API に書き換えるときの変換表と手順。sx 固有の値の解釈（spacing の倍数、palette の文字列パス、borderRadius の倍数、レスポンシブ記法）を正しく変換し、見た目を変えずに移す。sx を styled に直すとき、styled を新しく書くとき、/mui-migrate:sx-fix や /mui-migrate:sx-migrate の作業中、フックに繰り返し描画の sx を差し戻されたときに必ず使う。
 ---
 
 # sx を styled に書き換える
@@ -11,9 +11,9 @@ description: MUI の sx を styled API に書き換えるときの変換表と�
 
 1. テーマで CSS 変数が有効か確認する。`createTheme({ cssVariables: true, ... })` があれば色は `theme.vars.palette.*`、無ければ `theme.palette.*` を使う。以下の表は有効な場合で書いている
 2. Story の扱いは作業の種類で変える
-   - /sx-migrate（集中移行）: 対象コンポーネントの Story が無ければ、**書き換える前に** 作り、現状の見た目を基準として残す
-   - /sx-fix や通常の作業: Story があれば書き換え後に確認する。無ければ作らず、報告で「見た目は未確認」と伝える
-3. 変換の範囲は依頼された範囲に限る。/sx-fix では変更した行の範囲、/sx-migrate では1ファイル
+   - /mui-migrate:sx-migrate（集中移行）: 対象コンポーネントの Story が無ければ、**書き換える前に** 作り、現状の見た目を基準として残す
+   - /mui-migrate:sx-fix や通常の作業: Story があれば書き換え後に確認する。無ければ作らず、報告で「見た目は未確認」と伝える
+3. 変換の範囲は依頼された範囲に限る。/mui-migrate:sx-fix では変更した行の範囲、/mui-migrate:sx-migrate では1ファイル
 
 ## 変換表
 

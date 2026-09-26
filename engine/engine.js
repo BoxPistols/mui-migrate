@@ -210,6 +210,19 @@
     const media = {};
     const addMedia = (bp, entries) => { (media[bp] = media[bp] || []).push(...entries); };
 
+    const text = ctx.sf.text;
+    const commentsOf = (prop) => {
+      const lead = (ts.getLeadingCommentRanges(text, prop.getFullStart()) || []).map((r) => text.slice(r.pos, r.end).trim());
+      const trail = (ts.getTrailingCommentRanges(text, prop.getEnd()) || []).map((r) => text.slice(r.pos, r.end).trim());
+      // 末尾のコンマの後ろに付くコメント（`p: 1, // 余白` の形）
+      const after = text.slice(prop.getEnd(), prop.getEnd() + 1) === "," ? (ts.getTrailingCommentRanges(text, prop.getEnd() + 1) || []).map((r) => text.slice(r.pos, r.end).trim()) : [];
+      return { lead, trail: [...trail, ...after].join(" ") };
+    };
+    const withComments = (entries, prop) => {
+      const c = commentsOf(prop);
+      if (!c.lead.length && !c.trail) return entries;
+      return entries.map((e, i) => [e[0], e[1], { lead: i === 0 ? c.lead : [], trail: i === entries.length - 1 ? c.trail : "" }]);
+    };
     for (const prop of obj.properties) {
       if (ts.isSpreadAssignment(prop)) {
         base.push(["...", exprText(prop.expression, ctx)]);
@@ -231,7 +244,7 @@
       // 入れ子のセレクタ（'&:hover' など）
       if (isSelectorKey(key) && ts.isObjectLiteralExpression(init)) {
         const inner = convObject(init, ctx);
-        base.push([key, { nested: flatten(inner) }]);
+        base.push(...withComments([[key, { nested: flatten(inner) }]], prop));
         continue;
       }
       // レスポンシブ（オブジェクト）
@@ -241,13 +254,13 @@
           for (const p of init.properties) {
             const bp = propKey(p, ctx.sf);
             const entries = mapValue(key, p.initializer, ctx);
-            if (bp === "xs") base.push(...entries);
+            if (bp === "xs") base.push(...withComments(entries, prop));
             else addMedia(bp, entries);
           }
           continue;
         }
         ctx.warnings.push(`${key} のオブジェクトはそのまま移しました`);
-        base.push([key, exprText(init, ctx)]);
+        base.push(...withComments([[key, exprText(init, ctx)]], prop));
         continue;
       }
       // レスポンシブ（配列）
@@ -255,12 +268,12 @@
         init.elements.forEach((el, i) => {
           if (i >= BPS.length) return;
           const entries = mapValue(key, el, ctx);
-          if (i === 0) base.push(...entries);
+          if (i === 0) base.push(...withComments(entries, prop));
           else addMedia(BPS[i], entries);
         });
         continue;
       }
-      base.push(...mapValue(key, init, ctx));
+      base.push(...withComments(mapValue(key, init, ctx), prop));
     }
     return { base, media };
   }
@@ -304,10 +317,12 @@
   function render(entries, indent) {
     const pad = "  ".repeat(indent);
     return entries
-      .map(([k, v]) => {
-        if (k === "...") return `${pad}...${v},`;
-        if (typeof v === "object") return `${pad}${keyOut(k)}: {\n${render(v.nested, indent + 1)}\n${pad}},`;
-        return `${pad}${keyOut(k)}: ${v},`;
+      .map(([k, v, c]) => {
+        const lead = c && c.lead.length ? c.lead.map((l) => `${pad}${l}`).join("\n") + "\n" : "";
+        const trail = c && c.trail ? ` ${c.trail}` : "";
+        if (k === "...") return `${lead}${pad}...${v},${trail}`;
+        if (typeof v === "object") return `${lead}${pad}${keyOut(k)}: {\n${render(v.nested, indent + 1)}\n${pad}},${trail}`;
+        return `${lead}${pad}${keyOut(k)}: ${v},${trail}`;
       })
       .join("\n");
   }

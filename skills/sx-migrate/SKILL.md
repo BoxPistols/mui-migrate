@@ -1,10 +1,11 @@
 ---
 name: sx-migrate
-description: 既存の sx をファイル単位でまとめて styled とテーマの値に移す集中移行。監査、優先度付け、変換、差分レビュー、見た目の確認、進み具合の記録までを行う。/sx-migrate で明示的に呼んだときだけ使う。
+description: 既存の sx をファイル単位でまとめて styled とテーマの値に移す集中移行。監査、優先度付け、変換、差分レビュー、見た目の確認、進み具合の記録までを行う。/mui-migrate:sx-migrate で明示的に呼んだときだけ使う。
 disable-model-invocation: true
+argument-hint: "[件数 | ファイル | status]"
 ---
 
-# /sx-migrate: 集中移行
+# /mui-migrate:sx-migrate: 集中移行
 
 進み具合は `.claude/mui-migrate/migration.json` に記録し、git で共有する。途中で止めても、次回は続きから始められる。
 
@@ -20,7 +21,7 @@ disable-model-invocation: true
 ## 引数
 
 - 引数なし: 次の1ファイルを移行する
-- 数字（例 `/sx-migrate 3`）: 次の N ファイルを順に移行する（上限 5）
+- 数字（例 `/mui-migrate:sx-migrate 3`）: 次の N ファイルを順に移行する（上限 5）
 - ファイルのパス: そのファイルを移行する
 - `status`: 進み具合を表示して終える
 

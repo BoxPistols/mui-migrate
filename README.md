@@ -2,15 +2,15 @@
 
 MUI の `sx` で書かれたスタイルを、`styled` とテーマの値へ移すためのツール群です。styled に慣れていない開発者が、普段の作業の中で少しずつ書き方を揃えられることを目的にしています。
 
-npm には公開しません。配布は GitHub だけで行います。
+npm レジストリには公開しません。配布は GitHub だけで行います（`npm pack` で tarball を作りますが、レジストリには送りません）。
 
 | 使いたいもの | 入手方法 |
 |---|---|
-| Claude Code プラグイン（Skills・Hooks・Agents・CLI 同梱） | `/plugin marketplace add <あなた>/mui-migrate` → `/plugin install mui-migrate@mui-migrate` |
+| Claude Code プラグイン（Skills・Hooks・Agents・CLI 同梱） | `/plugin marketplace add <あなた>/mui-migrate` → `/plugin install mui-migrate@mui-migrate`。コマンドは `/mui-migrate:sx-fix` のように名前空間が付く |
 | ESLint プラグイン | Release に添付される tarball を `package.json` から参照（下記） |
 | GitHub Action（PR の変更行だけ検査） | `uses: <あなた>/mui-migrate/actions/check@v0.1.0` |
 | Web の変換ツール | GitHub Pages（Release 時に自動で更新） |
-| CLI だけ | リポジトリを clone して `node bin/mui-migrate.mjs` |
+| CLI だけ | リポジトリを clone して `node cli/mui-migrate.mjs` |
 
 書き換えは常にドライランが既定です。CLI は `--write` を付けるまでファイルを変えず、Web の変換ツールは貼り付けたコードを変換して見せるだけです。
 
@@ -33,7 +33,8 @@ docs/             対応の一覧、スキャナの項目、Jev の判定基準
 
 ```bash
 npm ci
-npm test                 # engine の fixture テスト
+npm test                 # engine の fixture、scripts、ESLint ルールのテスト
+npm run validate:plugin  # claude plugin validate（Claude Code の CLI が必要）
 npm run sandbox:audit    # 見本コードの sx を一覧にする
 npm run sandbox:lint     # ESLint ルール
 npm run sandbox:dry-run  # 変換の差分を表示（ファイルは変えない）
@@ -82,6 +83,10 @@ npm run web:build        # web/sx-to-styled-converter.html を作る
 ## 版の管理
 
 git の tag（`v0.1.0`）が版です。tag を push すると Release が作られ、ESLint プラグインの tarball が添付され、Web の変換ツールが GitHub Pages に配置されます。導入側は tag か commit SHA で固定してください。
+
+## 状態
+
+`docs/status.md` に、確かめたこと・確かめていないこと・制約・完成の目安を書いています。
 
 ## まだ無いもの
 
