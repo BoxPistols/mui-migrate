@@ -1,6 +1,6 @@
 ---
 name: sx-change-reviewer
-description: sx から styled への書き換えの差分を読み、見た目が変わる変換ミスを探す担当。sx-refactorer の作業後や、sx を含む PR のレビューで使う。コードは変更しない。
+description: Reviews an sx-to-styled diff for conversion mistakes that change the look. Read-only. / sx から styled への書き換えの差分を読み、見た目が変わる変換ミスを探す担当。sx-refactorer の作業後や、sx を含む PR のレビューで使う。コードは変更しない。
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -18,3 +18,7 @@ tools: Read, Grep, Glob, Bash
    - 反復描画される要素に新しい sx が足されていないか
 
 指摘は「場所」「変更前」「変更後」「正しい書き方」の4点で書く。問題が無ければ、確認した観点を挙げて問題なしと書く。
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

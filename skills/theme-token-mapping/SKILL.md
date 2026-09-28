@@ -1,6 +1,6 @@
 ---
 name: theme-token-mapping
-description: sx や styled に直書きされた色・余白・角丸を、プロジェクトの MUI テーマの値に置き換え、light/dark で切り替わるようにする。「直書きをテーマにして」「ダークモード対応」「マジックナンバーを消して」と言われたとき、フックに直書きを差し戻されたとき、sx-to-styled の後に必ず使う。
+description: Replace hard-coded colours, spacing and radii in sx or styled with values from the project MUI theme so they follow light and dark mode. Use when asked to remove magic numbers or support dark mode, when a hook reports hard-coded values, and after sx-to-styled. / sx や styled に直書きされた色・余白・角丸を、プロジェクトの MUI テーマの値に置き換え、light/dark で切り替わるようにする。「直書きをテーマにして」「ダークモード対応」「マジックナンバーを消して」と言われたとき、フックに直書きを差し戻されたとき、sx-to-styled の後に必ず使う。
 ---
 
 # 直書きの値をテーマの値に置き換える
@@ -46,3 +46,7 @@ description: sx や styled に直書きされた色・余白・角丸を、プ�
 - 置き換えのたびに、変更した行のチェックがフックで走る。違反が残っていれば直す
 - 置き換えた値ごとに「元の値 → テーマの値（役割）」を1行で報告する
 - light と dark の両方で Story を確認する。dark で読めなくなった箇所は、役割の判定を見直す
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

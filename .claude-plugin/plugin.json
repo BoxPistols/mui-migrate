@@ -1,7 +1,7 @@
 {
   "name": "mui-migrate",
   "version": "0.1.0",
-  "description": "MUI の sx を styled とテーマの値へ移すための Skills・Hooks・Agents・CLI。モード切替（off/warn/new/touched）と集中移行（/sx-migrate）つき",
+  "description": "Migrate MUI sx styles to styled components and theme values: skills, hooks, agents and a CLI, with check modes and file-by-file migration. / MUI の sx を styled とテーマの値へ移す Skills・Hooks・Agents・CLI（モード切替と集中移行つき）",
   "author": {
     "name": "TBD"
   },
@@ -14,5 +14,6 @@
     "codemod"
   ],
   "license": "MIT",
-  "repository": "https://github.com/TBD/mui-migrate"
+  "repository": "https://github.com/TBD/mui-migrate",
+  "homepage": "https://github.com/TBD/mui-migrate#readme"
 }

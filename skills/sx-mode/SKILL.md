@@ -1,6 +1,6 @@
 ---
 name: sx-mode
-description: sx のチェックの強さ（モード）を表示・変更する。/mui-migrate:sx-mode で明示的に呼んだときだけ使う。
+description: Show or change the strictness of sx checks (mode). Only when invoked as /mui-migrate:sx-mode. / sx のチェックの強さ（モード）を表示・変更する。/mui-migrate:sx-mode で明示的に呼んだときだけ使う。
 disable-model-invocation: true
 argument-hint: "[off|warn|new|touched] [shared]"
 ---
@@ -23,3 +23,7 @@ argument-hint: "[off|warn|new|touched] [shared]"
 - 末尾に `shared` が付いていたら `--shared` を付けて、リポジトリ共通の既定値（config.json）を変える。この場合はコミットが必要なことと、チーム全員に影響することを伝え、実行前に了承を得る
 
 変更後、Claude Code を開き直すとセッション開始時の案内にも反映されることを伝える（編集時のチェックはすぐに新しいモードで動く）。
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

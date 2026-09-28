@@ -1,6 +1,6 @@
 ---
 name: sx-migrate
-description: 既存の sx をファイル単位でまとめて styled とテーマの値に移す集中移行。監査、優先度付け、変換、差分レビュー、見た目の確認、進み具合の記録までを行う。/mui-migrate:sx-migrate で明示的に呼んだときだけ使う。
+description: File-by-file migration of existing sx to styled components and theme values, with audit, prioritisation, conversion, diff review, visual checks and progress tracking. Only when invoked as /mui-migrate:sx-migrate. / 既存の sx をファイル単位でまとめて styled とテーマの値に移す集中移行。監査、優先度付け、変換、差分レビュー、見た目の確認、進み具合の記録までを行う。/mui-migrate:sx-migrate で明示的に呼んだときだけ使う。
 disable-model-invocation: true
 argument-hint: "[件数 | ファイル | status]"
 ---
@@ -59,3 +59,7 @@ argument-hint: "[件数 | ファイル | status]"
 - 1回の呼び出しで扱うのは最大5ファイル
 - 見た目を確かめていないファイルを確認済みにしない（スクリプトもループ内の sx が残っていると確認済みにさせない）
 - テーマに無い値は作らない。一覧にしてユーザーに確認する
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

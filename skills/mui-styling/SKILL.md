@@ -1,6 +1,6 @@
 ---
 name: mui-styling
-description: MUI のコンポーネントにスタイルを付けるときの書き方の決まり。sx と styled のどちらを使うか、色や余白をどう書くか。React / MUI の画面やコンポーネントを新しく書く・直すときは、sx を書く前に必ず使う。
+description: Rules for styling MUI components: when sx is acceptable and when to use styled, and how to write colours and spacing. Use before writing sx when creating or editing React/MUI screens or components. / MUI のコンポーネントにスタイルを付けるときの書き方の決まり。sx と styled のどちらを使うか、色や余白をどう書くか。React / MUI の画面やコンポーネントを新しく書く・直すときは、sx を書く前に必ず使う。
 ---
 
 # MUI のスタイルの書き方
@@ -42,3 +42,7 @@ styled の書き方と、sx の値を移すときの変換表は sx-to-styled �
 ## 範囲を広げない
 
 依頼された作業の範囲の外にある既存の sx は直さない。気づいた点があれば、報告の最後に件数だけ伝える。直すかどうかはモード（セッション開始時に `[sx]` で伝えられる）と、ユーザーの判断に従う。
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

@@ -7,11 +7,11 @@
     {
       "name": "mui-migrate",
       "source": "./",
-      "description": "MUI の sx を styled とテーマの値へ移す。変更した行だけを検査し、集中移行はファイル単位で進める"
+      "description": "Checks only changed lines and migrates existing code file by file / 変更した行だけを検査し、既存コードはファイル単位で移行する"
     }
   ],
   "metadata": {
-    "description": "MUI の sx を styled とテーマの値へ移すためのプラグイン",
+    "description": "Migrate MUI sx to styled components and theme values / MUI の sx を styled とテーマの値へ移す",
     "version": "0.1.0"
   }
 }

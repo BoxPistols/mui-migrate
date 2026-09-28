@@ -1,6 +1,6 @@
 ---
 name: sx-fix
-description: 自分が変更した行の範囲だけ、sx の問題（繰り返し描画の sx、色や余白の直書き）を直す。コミット前チェックで指摘されたときや、手で書いた sx を整えたいときに /mui-migrate:sx-fix で呼ぶ。
+description: Fix sx problems (sx inside loops, hard-coded colours or spacing) only in the lines you changed. Run as /mui-migrate:sx-fix after a pre-commit check fails or to tidy hand-written sx. / 自分が変更した行の範囲だけ、sx の問題（繰り返し描画の sx、色や余白の直書き）を直す。コミット前チェックで指摘されたときや、手で書いた sx を整えたいときに /mui-migrate:sx-fix で呼ぶ。
 disable-model-invocation: true
 argument-hint: "[--staged]"
 ---
@@ -38,3 +38,7 @@ argument-hint: "[--staged]"
 - 指摘の出ていない行、変更していない行は変えない。気づいた点があっても報告で件数を伝えるだけにする
 - 機能のロジックや JSX の構造は変えない
 - コミットはしない。ユーザーが差分を見てから行う
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

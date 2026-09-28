@@ -1,6 +1,6 @@
 ---
 name: jev-sx-triage
-description: 監査で見つかった直書きの色を、役割（背景・文字・線・状態色・装飾）とダーク用の値の要否で一括仕分けする。TYPESAFE_API_KEY を持つ開発者は Jev で、持たない開発者は Claude が同じ基準で判定する。直書きの色が多いとき、theme-token-mapping の前に使う。
+description: Bulk-classify hard-coded colours found by the audit by role (background, text, border, status, decoration) and whether a dark-mode value is needed. Uses Jev when TYPESAFE_API_KEY is set, otherwise Claude applies the same criteria. Use before theme-token-mapping when there are many hard-coded colours. / 監査で見つかった直書きの色を、役割（背景・文字・線・状態色・装飾）とダーク用の値の要否で一括仕分けする。TYPESAFE_API_KEY を持つ開発者は Jev で、持たない開発者は Claude が同じ基準で判定する。直書きの色が多いとき、theme-token-mapping の前に使う。
 ---
 
 # 直書きの色を仕分ける
@@ -47,3 +47,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/jev-classify-colors.mjs"
 - `needsReview: true`（確信度 0.3 未満）の件は自動で置き換えず、一覧にしてユーザーに確認する
 - Jev の判定は決定済みとして theme-token-mapping に渡す。後の工程で Claude が役割を上書きしない。判定がおかしいと思った件は、上書きせずに「判定と違う可能性」として報告する
 - 外れが目立つときは、選択肢の説明に境目を足して再実行する
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

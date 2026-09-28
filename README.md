@@ -1,98 +1,326 @@
 # mui-migrate
 
-MUI の `sx` で書かれたスタイルを、`styled` とテーマの値へ移すためのツール群です。styled に慣れていない開発者が、普段の作業の中で少しずつ書き方を揃えられることを目的にしています。
+[English](README.md) | [日本語](README.ja.md)
 
-npm レジストリには公開しません。配布は GitHub だけで行います（`npm pack` で tarball を作りますが、レジストリには送りません）。
+Tools for moving MUI `sx` styles to `styled` components and theme values — a Claude Code plugin, an ESLint plugin, a CLI, a GitHub Action, and a browser-based converter, all built on one conversion engine.
 
-| 使いたいもの | 入手方法 |
+It is designed for teams where many developers write inline `sx` and are not yet comfortable with `styled`. New code is written correctly from the start, only the lines you change are checked, and existing code is migrated file by file when you ask for it.
+
+Nothing is published to the npm registry. Everything is distributed from this GitHub repository.
+
+> **Status: v0.1 (early).** The engine, CLI, ESLint rules, hooks and plugin manifests are tested. The skills and agents have not yet been exercised in a real Claude Code session. See [docs/status.md](docs/status.md) (Japanese).
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Quick start](#quick-start)
+- [Claude Code plugin](#claude-code-plugin)
+- [CLI](#cli)
+- [ESLint plugin](#eslint-plugin)
+- [GitHub Action](#github-action)
+- [Web converter](#web-converter)
+- [Configuration](#configuration)
+- [Conversion rules](#conversion-rules)
+- [Limitations](#limitations)
+- [Development](#development)
+- [Publishing this repository](#publishing-this-repository)
+
+## What it does
+
+| Problem | What mui-migrate does |
 |---|---|
-| Claude Code プラグイン（Skills・Hooks・Agents・CLI 同梱） | `/plugin marketplace add <あなた>/mui-migrate` → `/plugin install mui-migrate@mui-migrate`。コマンドは `/mui-migrate:sx-fix` のように名前空間が付く |
-| ESLint プラグイン | Release に添付される tarball を `package.json` から参照（下記） |
-| GitHub Action（PR の変更行だけ検査） | `uses: <あなた>/mui-migrate/actions/check@v0.1.0` |
-| Web の変換ツール | GitHub Pages（Release 時に自動で更新） |
-| CLI だけ | リポジトリを clone して `node cli/mui-migrate.mjs` |
+| `sx` on elements rendered in `.map()` recomputes styles for every item | Detects it (ESLint `no-loop-sx`) and converts it to a `styled` component |
+| Hard-coded colours and lengths (`'#333'`, `'13px'`) that do not follow the theme or dark mode | Detects them (`no-raw-sx-values`) and guides replacement with `theme.vars.palette.*` / `theme.spacing()` |
+| Converting `sx` by hand silently changes the look (`mt: 2` is 16px, not 2px) | Converts with MUI's own interpretation of `sx` values (spacing, palette paths, fractions, `borderRadius`, responsive values) |
+| Refactors mixed into feature changes, making review impossible | Checks only changed lines; large migrations are done file by file in separate commits |
 
-書き換えは常にドライランが既定です。CLI は `--write` を付けるまでファイルを変えず、Web の変換ツールは貼り付けたコードを変換して見せるだけです。
+Rewrites are always a dry run by default. The CLI only writes with `--write`, and the web converter never touches your files.
 
-## 構成
+## Quick start
 
-```
-.claude-plugin/   plugin.json と marketplace.json（このリポジトリ自体がプラグイン）
-skills/ agents/ hooks/   Claude Code 用。Hooks は ${CLAUDE_PLUGIN_ROOT} からスクリプトを node で実行
-engine/           変換エンジン（依存は typescript だけ）と fixture テスト
-bin/              CLI: audit / convert / check
-scripts/          変更行の検査、集中移行の状態管理、モード切替、Jev の仕分け（Hooks と Skills が呼ぶ）
-eslint-plugin/    no-loop-sx / no-raw-sx-values。Release で tarball にする
-actions/check/    PR 用の composite action
-web/              変換ツール（build で engine を組み込む）
-sandbox/          試すための見本コード
-docs/             対応の一覧、スキャナの項目、Jev の判定基準
+Try it on the bundled sample code without touching your own project:
+
+```bash
+git clone https://github.com/<owner>/mui-migrate.git
+cd mui-migrate
+npm ci
+npm run sandbox:audit     # list every sx in sandbox/src with a priority
+npm run sandbox:dry-run   # show the conversion as a diff (no files are changed)
+npm run sandbox:lint      # run the ESLint rules on the sample
 ```
 
-## 手元で動かす
+Then try the Claude Code plugin against the same sample:
+
+```bash
+cd sandbox
+claude --plugin-dir ..
+```
+
+```
+/mui-migrate:sx-mode
+/mui-migrate:sx-fix
+/mui-migrate:sx-migrate status
+```
+
+## Claude Code plugin
+
+### Install
+
+```
+/plugin marketplace add <owner>/mui-migrate
+/plugin install mui-migrate@mui-migrate
+```
+
+Update with `/plugin update`. All commands are namespaced as `/mui-migrate:<name>`.
+
+Also add the lines in [docs/CLAUDE.md.append](docs/CLAUDE.md.append) to your project's `CLAUDE.md`.
+
+### What is included
+
+| Type | Name | Purpose |
+|---|---|---|
+| Skill (automatic) | `mui-styling` | Rules for writing new MUI styles: when `sx` is acceptable and when to use `styled` |
+| Skill (automatic) | `sx-to-styled` | The conversion table used whenever `sx` is moved to `styled` |
+| Skill (automatic) | `theme-token-mapping` | Replacing hard-coded values with theme values, including dark mode |
+| Skill (automatic) | `jev-sx-triage` | Bulk classification of hard-coded colours (with Jev if you have a key, otherwise by Claude) |
+| Command | `/mui-migrate:sx-fix [--staged]` | Fix problems only in the lines you changed |
+| Command | `/mui-migrate:sx-migrate [n \| file \| status]` | File-by-file migration of existing code, with progress tracking |
+| Command | `/mui-migrate:sx-mode [mode] [shared]` | Show or change the check mode |
+| Agent | `sx-refactorer` | Converts one file during a migration |
+| Agent | `sx-change-reviewer` | Reviews a diff for conversion mistakes (read-only) |
+| Hook | `SessionStart` | Tells Claude the current mode and whether a Jev key is available |
+| Hook | `PostToolUse` (Edit/Write) | Checks only the changed lines of the edited file |
+
+### Modes
+
+The mode controls how strict the checks are. Change it with `/mui-migrate:sx-mode`.
+
+| Mode | When Claude edits a file | On commit / in CI | When to use |
+|---|---|---|---|
+| `off` | Nothing | Nothing | Temporarily disabled |
+| `warn` | Reports problems in changed lines, does not fix them | Reports, does not fail | Right after adoption, before a release |
+| `new` (default) | Sends problems in changed lines back to Claude to fix | Fails on problems in changed lines | Everyday work |
+| `touched` | As `new`, and suggests converting existing loop `sx` in the same file as a separate commit | As `new` | Gradual migration |
+
+Existing code is never bulk-converted by a mode. Use `/mui-migrate:sx-migrate` for that.
+
+### Migrating existing code
+
+`/mui-migrate:sx-migrate` records progress per file in `.claude/mui-migrate/migration.json` (commit it so the team shares it):
+
+| State | Meaning |
+|---|---|
+| (not recorded) | Not audited yet |
+| `detected` | Counts and priority are known |
+| `converted` | Rewritten, visual check still pending |
+| `verified` | No visual difference in light and dark |
+| `excluded` | Intentionally left as `sx` (a reason is required) |
+
+A file cannot be marked `verified` while it still has `sx` inside a loop. If new loop `sx` appears in a verified file, the next sync moves it back to `detected`.
+
+## CLI
+
+Run it from your project root. It uses your project's `typescript`.
+
+```bash
+node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
+```
+
+| Command | Description |
+|---|---|
+| `audit [dir] [--json]` | List every `sx` with a priority (HIGH = inside a loop) and count hard-coded values |
+| `convert <file...>` | Show the conversion as a diff. Nothing is written |
+| `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists |
+| `check` | Check only uncommitted changed lines |
+| `check --staged` | Check only staged lines (for pre-commit) |
+| `check --range origin/main` | Check lines changed since a base commit (for CI) |
+
+`convert` options: `--loop-only` (convert only `sx` inside loops), `--no-vars` (use `theme.palette` instead of `theme.vars.palette`), `--after-imports` (place definitions after imports instead of at the end of the file), `--no-format` (skip Prettier).
+
+Example: add a pre-commit check with husky:
+
+```bash
+# .husky/pre-commit
+node <path-to-mui-migrate>/cli/mui-migrate.mjs check --staged
+```
+
+## ESLint plugin
+
+The plugin is attached to each GitHub Release as a tarball. It is not on the npm registry.
+
+```json
+{
+  "devDependencies": {
+    "eslint-plugin-mui-migrate": "https://github.com/<owner>/mui-migrate/releases/download/v0.1.0/eslint-plugin-mui-migrate-0.1.0.tgz"
+  }
+}
+```
+
+```js
+// eslint.config.js
+import muiMigrate from "eslint-plugin-mui-migrate";
+
+export default [
+  { files: ["src/**/*.tsx"], ...muiMigrate.configs.recommended },
+];
+```
+
+Your lockfile records the tarball's integrity hash, so a modified file is detected. To update, change the version in the URL.
+
+| Rule | Default | Reports |
+|---|---|---|
+| `mui-migrate/no-loop-sx` | error | `sx` on an element rendered inside `.map()` / `.flatMap()` |
+| `mui-migrate/no-raw-sx-values` | warn | Hard-coded colours (`#hex`, `rgb()`, `hsl()`) and lengths (`px`, `rem`, `em`) in `sx` |
+
+ESLint only detects. Conversion is done by the CLI or the Claude Code plugin, because it edits several places at once (adds a definition, renames tags, adjusts imports) and needs a name.
+
+## GitHub Action
+
+Checks only the lines changed in a pull request, so existing code never fails the build.
+
+```yaml
+on: pull_request
+jobs:
+  sx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - uses: <owner>/mui-migrate/actions/check@v0.1.0
+        with: { base: ${{ github.base_ref }} }
+```
+
+Pin the action to a tag or a commit SHA.
+
+## Web converter
+
+A single-page tool that converts pasted code and shows the result and the diff side by side. It is published to GitHub Pages on each release, and can be built locally with `npm run web:build`.
+
+- Choose which `sx` to convert, rename the generated components, and switch between code and diff views
+- Each `sx` is marked as convertible, convertible with notes, or needing manual / AI work, with the reason
+- When opened inside Claude, AI features are available: naming suggestions, conversion proposals for `sx` that cannot be converted by rule (for example values that depend on props), and a review of the diff
+
+The UI is in Japanese at the moment.
+
+## Configuration
+
+Settings are read from, in order of priority:
+
+1. The `SX_MIGRATION_MODE` environment variable (for CI)
+2. `.claude/mui-migrate/config.local.json` — personal, add to `.gitignore`
+3. `.claude/mui-migrate/config.json` — shared by the team
+4. Defaults
+
+```json
+{
+  "mode": "new",
+  "srcDir": "src",
+  "lintCommand": "npx --no eslint --no-warn-ignored --format json",
+  "lintRules": ["mui-migrate/", "no-raw-values", "no-restyle"],
+  "vrtCommand": ""
+}
+```
+
+| Key | Description |
+|---|---|
+| `mode` | `off` / `warn` / `new` / `touched` |
+| `srcDir` | Directory scanned by `audit` and `/mui-migrate:sx-migrate` |
+| `lintCommand` | A command that prints ESLint JSON output. The file path is appended. `npx --no` prevents automatic downloads |
+| `lintRules` | Rule IDs (substring match) treated as violations. An empty array means every rule |
+| `vrtCommand` | Visual regression test command (for example `npx test-storybook`). If empty, migration stops at `converted` |
+
+`lintCommand` is executed as written. Only use the plugin in repositories you trust.
+
+### Jev (optional)
+
+To classify many hard-coded colours at once with [Jev](https://typesafe.ai), put your own key in `.claude/settings.local.json` (not committed):
+
+```json
+{ "env": { "TYPESAFE_API_KEY": "your key" } }
+```
+
+Without a key, Claude applies the same criteria itself. You never need a key to use the plugin.
+
+## Conversion rules
+
+`sx` values are not plain CSS. MUI interprets them first, and the converter applies the same interpretation:
+
+| `sx` | `styled` |
+|---|---|
+| `mt: 2`, `p: 1.5`, `gap: 1` | `theme.spacing(2)` — not `2px` |
+| `mx: 2` / `py: 1` | Split into left/right or top/bottom |
+| `bgcolor` | `backgroundColor` |
+| `color: 'text.secondary'` | `theme.vars.palette.text.secondary` |
+| `width: 1`, `width: 0.5` | `'100%'`, `'50%'` |
+| `maxWidth: 'md'` | `theme.breakpoints.values.md` |
+| `borderRadius: 2` | `theme.shape.borderRadius * 2` |
+| `border: 1` | `'1px solid'` |
+| `boxShadow: 3` / `zIndex: 'modal'` | `theme.shadows[3]` / `theme.zIndex.modal` |
+| `typography: 'body2'` | `...theme.typography.body2` |
+| `{ xs: 1, md: 2 }` / `[1, 2]` | Base value + `[theme.breakpoints.up('md')]` |
+| `'&:hover': { ... }` | Kept nested, values converted |
+| `(t) => ({ ... })` | Becomes the `styled` callback, `t` renamed to `theme` |
+| `<Box component="section" sx>` | `styled('section')` |
+
+Comments inside `sx` are kept. The full rules are in [skills/sx-to-styled/SKILL.md](skills/sx-to-styled/SKILL.md).
+
+The converter leaves these unchanged and explains why: `sx` that reads component variables or props, array or conditional `sx`, `sx` passed from outside a component, and `sx` on plain HTML elements. Use the AI features of the web converter or `/mui-migrate:sx-fix` for these.
+
+## Limitations
+
+- Default names are mechanical (`TaskListListItem`). Use the web converter's naming suggestions or rename them
+- Hard-coded colours are reported, not replaced with tokens, because the right token depends on your theme
+- Hard-coded values are detected only in string literals, not inside ternaries or template strings
+- A comment placed right after `{` (for example `'&:hover': { // …`) is dropped
+- Where an official MUI codemod exists (deprecated props, system props, Grid migration), this project does not reimplement it. See [docs/action-catalog.md](docs/action-catalog.md) (Japanese)
+- CLI, hook and web UI messages are in Japanese. Claude reports to you in your language
+
+## Development
 
 ```bash
 npm ci
-npm test                 # engine の fixture、scripts、ESLint ルールのテスト
-npm run validate:plugin  # claude plugin validate（Claude Code の CLI が必要）
-npm run sandbox:audit    # 見本コードの sx を一覧にする
-npm run sandbox:lint     # ESLint ルール
-npm run sandbox:dry-run  # 変換の差分を表示（ファイルは変えない）
-npm run sandbox:convert  # 書き換える（git checkout sandbox で戻せる）
-npm run web:build        # web/sx-to-styled-converter.html を作る
+npm test                  # engine fixtures, scripts, ESLint rules
+npm run validate:plugin   # claude plugin validate (requires the Claude Code CLI)
+npm run web:build
 ```
 
-## 導入（自分のリポジトリ）
+To add a test case, put `name.input.tsx` in `engine/test/fixtures/` and run `npm run test:update` to generate `name.expected.tsx`. Check the generated file before committing.
 
-1. Claude Code でプラグインを入れる（上の表）。`.claude/mui-migrate/config.json` を作ってモードと ESLint の呼び方を書く（無ければ既定値: モード `new`、`npx --no eslint --format json`）
-2. ESLint に検知ルールを入れる
+```
+.claude-plugin/   plugin.json and marketplace.json (this repository is the plugin)
+skills/ agents/ hooks/   Claude Code components
+engine/           Conversion engine (depends only on typescript) and fixtures
+cli/              CLI entry point
+scripts/          Changed-line checks, migration state, mode switching, Jev triage
+eslint-plugin/    ESLint rules and their tests
+actions/check/    Composite action for pull requests
+web/              Web converter (the engine is inlined at build time)
+sandbox/          Sample code for trying everything safely
+docs/             Status, action catalogue, CLAUDE.md snippet
+```
 
-   ```json
-   "devDependencies": {
-     "eslint-plugin-mui-migrate": "https://github.com/<あなた>/mui-migrate/releases/download/v0.1.0/eslint-plugin-mui-migrate-0.1.0.tgz"
-   }
+## Publishing this repository
+
+1. Create an empty repository named `mui-migrate` on GitHub
+2. Replace `TBD` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `LICENSE`, and `<owner>` in the READMEs, with your GitHub account
+3. Push:
+
+   ```bash
+   git remote add origin git@github.com:<owner>/mui-migrate.git
+   git push -u origin main
    ```
 
-   ```js
-   // eslint.config.js
-   import muiMigrate from "eslint-plugin-mui-migrate";
-   export default [{ files: ["src/**/*.tsx"], ...muiMigrate.configs.recommended }];
+4. In **Settings → Pages**, set the source to **GitHub Actions**
+5. Release by pushing a tag. This attaches the ESLint plugin tarball to the Release and deploys the web converter:
+
+   ```bash
+   git tag v0.1.0
+   git push origin v0.1.0
    ```
 
-   lockfile に integrity が残るので、改ざんは検知できます。更新は URL の版を上げるだけです。
-3. PR の検査を足す
+## License
 
-   ```yaml
-   - uses: actions/checkout@v4
-     with: { fetch-depth: 0 }
-   - uses: actions/setup-node@v4
-     with: { node-version: 22 }
-   - run: npm ci                       # ESLint プラグインを含む依存を入れる
-   - uses: <あなた>/mui-migrate/actions/check@v0.1.0
-     with: { base: ${{ github.base_ref }} }
-   ```
-
-4. `docs/CLAUDE.md.append` の数行を自分の `CLAUDE.md` に足す
-
-## 検知と変換の分担
-
-- 検知は ESLint。エディタ、pre-commit、CI、Claude Code の Hooks がすべて同じルールを呼ぶ
-- 変換はプラグイン同梱の CLI（TypeScript の構文木で書き換える）。ESLint の `--fix` には載せない。定義の追加、タグ名の変更、import の調整という多点編集と命名を伴うため
-- 見た目の確認は Storybook の test-runner か Chromatic（`config.json` の `vrtCommand`）
-- 提案と判断は Claude Code の Skills と Agents。大量の仕分けは Jev
-
-公式の codemod があるもの（非推奨 props、システム props、Grid の移行）は自作しません。検知して順番を決め、公式の codemod を走らせる役に徹します。
-
-## 版の管理
-
-git の tag（`v0.1.0`）が版です。tag を push すると Release が作られ、ESLint プラグインの tarball が添付され、Web の変換ツールが GitHub Pages に配置されます。導入側は tag か commit SHA で固定してください。
-
-## 状態
-
-`docs/status.md` に、確かめたこと・確かめていないこと・制約・完成の目安を書いています。
-
-## まだ無いもの
-
-- mui-lint のルール（theme の自動探索を使う直書き検知）の取り込み
-- スキャナと Jev の仕分け（対応の提案の1層目・2層目）
-- MCP（Claude 以外のエージェント向け）
+MIT

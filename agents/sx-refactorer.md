@@ -1,6 +1,6 @@
 ---
 name: sx-refactorer
-description: 指定された1ファイルの sx を styled に書き換え、直書きの値をテーマの値に置き換える担当。/mui-migrate:sx-migrate の集中移行で、ファイル単位の作業を任せるときに使う。
+description: Converts one file from sx to styled components and theme values during a migration (/mui-migrate:sx-migrate). / 指定された1ファイルの sx を styled に書き換え、直書きの値をテーマの値に置き換える担当。/mui-migrate:sx-migrate の集中移行で、ファイル単位の作業を任せるときに使う。
 tools: Read, Edit, Write, Grep, Glob, Bash
 ---
 
@@ -23,3 +23,7 @@ tools: Read, Edit, Write, Grep, Glob, Bash
 - 残した sx とその理由
 - テーマに無かった値の一覧
 - 確認が必要な Story の名前（light / dark の両方）
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

@@ -1,6 +1,6 @@
 ---
 name: sx-to-styled
-description: MUI の sx を styled API に書き換えるときの変換表と手順。sx 固有の値の解釈（spacing の倍数、palette の文字列パス、borderRadius の倍数、レスポンシブ記法）を正しく変換し、見た目を変えずに移す。sx を styled に直すとき、styled を新しく書くとき、/mui-migrate:sx-fix や /mui-migrate:sx-migrate の作業中、フックに繰り返し描画の sx を差し戻されたときに必ず使う。
+description: Conversion table and steps for moving MUI sx to the styled API while keeping the same look (spacing multiples, palette paths, borderRadius, responsive values). Use when converting sx to styled, writing new styled components, during sx-fix or sx-migrate, or when a hook reports sx inside a loop. / MUI の sx を styled API に書き換えるときの変換表と手順。sx 固有の値の解釈（spacing の倍数、palette の文字列パス、borderRadius の倍数、レスポンシブ記法）を正しく変換し、見た目を変えずに移す。sx を styled に直すとき、styled を新しく書くとき、/mui-migrate:sx-fix や /mui-migrate:sx-migrate の作業中、フックに繰り返し描画の sx を差し戻されたときに必ず使う。
 ---
 
 # sx を styled に書き換える
@@ -83,3 +83,7 @@ const Row = styled('li', {
 2. `npx tsc --noEmit` を通す
 3. 該当 Story でビジュアルリグレッションテストを走らせ、差分が出たら変換表と照らして原因を特定する。差分を「許容範囲」として流さない
 4. 変換前後の対応（どの sx をどの styled にしたか、残した sx とその理由）を報告する。styled に慣れていない人にも分かるよう、各変換に「何を・なぜ」を1行ずつ添える
+
+## 報告の言語 / Language
+
+ユーザーへの報告は、ユーザーが使っている言語で書く（このファイルが日本語でも同じ）。 / Write reports to the user in the language the user is using, even though this file is in Japanese.

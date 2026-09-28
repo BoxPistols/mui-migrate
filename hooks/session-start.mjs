@@ -13,4 +13,5 @@ lines.push(
     ? "[Jev] この開発者は TYPESAFE_API_KEY を持っている。色の一括仕分けでは jev-sx-triage のスクリプトを使う。"
     : "[Jev] この開発者は TYPESAFE_API_KEY を持っていない。色の仕分けは同じ基準で Claude が判定する。キーの設定を求めない。",
 );
+lines.push("[mui-migrate] Report to the user in the language they are using. / ユーザーへの報告はユーザーの言語で書く。");
 console.log(lines.join("\n"));
