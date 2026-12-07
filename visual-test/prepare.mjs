@@ -10,7 +10,12 @@ const root = join(here, '..');
 const rootRequire = createRequire(join(root, 'package.json'));
 const ts = rootRequire('typescript');
 const engine = rootRequire('./engine/engine.js')(ts);
-const opts = { useVars: true, placement: 'bottom' };
+const opts = { useVars: true, placement: 'bottom', scope: 'loop' };
+// 解説（rules/*.md）は画面でもCLIと同じものを出す
+const { loadRules, ruleForChange, ruleForStep, ruleForSkipReason } = await import(join(root, 'rules/rules.mjs'));
+const rules = loadRules();
+const unique = (ids) => [...new Set(ids.filter(Boolean))];
+const rulesOfAction = (a) => (a.kind === 'styled' ? unique([ruleForStep(a)]) : unique([...a.changes, ...a.notes].map(ruleForChange)));
 
 const srcDir = join(root, 'sandbox/src/components');
 const outDir = join(here, 'src/generated');
@@ -22,32 +27,33 @@ const manifest = [];
 for (const fileName of readdirSync(srcDir).filter((f) => f.endsWith('.tsx'))) {
   const component = basename(fileName, '.tsx');
   const src = readFileSync(join(srcDir, fileName), 'utf8');
-  const analysis = engine.analyze(src, opts);
-  const targets = analysis.sites.filter((s) => s.status !== 'skip');
-  const skipped = analysis.sites.filter((s) => s.status === 'skip');
+  const full = engine.migrate(src, opts);
   const dir = join(outDir, component);
   mkdirSync(dir, { recursive: true });
 
   const steps = [];
   let prevCode = src;
-  // 手順kは、先頭からk個の箇所だけを変換した状態。手順0は変換前そのもの
-  for (let k = 0; k <= targets.length; k++) {
-    const code = k === 0 ? src : engine.apply(src, targets.slice(0, k).map((s) => ({ site: s, name: s.defaultName })), opts).code;
+  // 手順kは、行の順に並べた直しの先頭からk個だけを当てた状態。手順0は変換前そのもの
+  for (let k = 0; k <= full.steps.length; k++) {
+    const code = engine.migrate(src, opts, k).code;
     writeFileSync(join(dir, `step-${k}.tsx`), code);
-    const site = k === 0 ? null : targets[k - 1];
     steps.push({
       step: k,
       code,
       diff: engine.lineDiff(prevCode.split('\n'), code.split('\n')),
-      site: site && { line: site.line, tag: site.tag, name: site.defaultName, loopDepth: site.loopDepth },
+      action: k === 0 ? null : { ...full.steps[k - 1], rules: rulesOfAction(full.steps[k - 1]) },
     });
     prevCode = code;
   }
   manifest.push({
     component,
     steps,
-    skipped: skipped.map((s) => ({ line: s.line, tag: s.tag, reasons: s.reasons })),
+    notes: full.notes.map((text) => ({ text, rule: ruleForChange(text) })),
+    skipped: full.skipped.map((s) => ({ line: s.line, tag: s.tag, reasons: s.reasons, rules: unique(s.reasons.map(ruleForSkipReason)) })),
   });
-  console.log(`${component}: ${targets.length} か所を手順に分けました（残した箇所 ${skipped.length}）`);
+  const styledCount = full.steps.filter((s) => s.kind === 'styled').length;
+  console.log(`${component}: styled ${styledCount} か所、sx のまま直す ${full.steps.length - styledCount} か所（残す箇所 ${full.skipped.length}）`);
 }
 writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
+// ファイルの場所は手元の絶対パスなので、画面には出さない
+writeFileSync(join(outDir, 'rules.json'), JSON.stringify(Object.values(rules).map(({ file, ...r }) => r), null, 2));

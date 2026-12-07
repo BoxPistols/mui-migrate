@@ -1,4 +1,5 @@
-// 手順ごとのスクリーンショットを変換前（手順0）と画素単位で比べ、public/report に結果を書く
+// 手順ごとのスクリーンショットを1つ前の手順と画素単位で比べ、public/report に結果を書く。
+// 1つ前と比べるので、ある手順で出た差が後の手順の結果に紛れ込まない
 import { mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,7 +66,7 @@ for (const entry of manifest) {
     for (const scheme of SCHEMES) {
       for (const state of STATES) {
         currentStep = '0';
-        const baseline = await shoot(page, entry.component, 0, scheme, state);
+        let baseline = await shoot(page, entry.component, 0, scheme, state);
         for (const step of entry.steps) {
           if (step.step === 0) continue;
           currentStep = String(step.step);
@@ -77,15 +78,18 @@ for (const entry of manifest) {
           const diff = new PNG({ width: w, height: h });
           const diffPixels = pixelmatch(a.data, b.data, diff.data, w, h, { threshold: 0 });
           const name = `${entry.component}-step${step.step}-${scheme}-${width}-${state}`;
+          // palette.mode の分岐を applyStyles に直した手順は、ダークの見た目が正しくなる（変わる）ことを意図している
+          const expected = scheme === 'dark' && step.action?.kind === 'refine' && step.action.changes.some((c) => c.includes('applyStyles'));
           let diffImage = '';
           if (diffPixels > 0) {
             diffImage = `/report/${name}.png`;
             writeFileSync(join(reportDir, `${name}.png`), PNG.sync.write(diff));
-            failedCases++;
+            if (!expected) failedCases++;
           }
           totalCases++;
-          (results[entry.component][String(step.step)] ??= []).push({ scheme, width, state, diffPixels, diffImage });
-          console.log(`${diffPixels === 0 ? '一致' : `差 ${diffPixels}画素`}  ${name}`);
+          (results[entry.component][String(step.step)] ??= []).push({ scheme, width, state, diffPixels, diffImage, expected: diffPixels > 0 && expected });
+          console.log(`${diffPixels === 0 ? '一致' : expected ? `意図した差 ${diffPixels}画素` : `差 ${diffPixels}画素`}  ${name}`);
+          baseline = shot;
         }
       }
     }
@@ -101,6 +105,6 @@ writeFileSync(
 
 await browser.close();
 await server.close();
-console.log(`\n${totalCases}件のうち、差があったのは${failedCases}件`);
+console.log(`\n${totalCases}件のうち、意図しない差があったのは${failedCases}件`);
 if (Object.keys(consoleReport).length) console.log('ブラウザのエラーと警告:', JSON.stringify(consoleReport, null, 2));
 process.exit(failedCases ? 1 : 0);

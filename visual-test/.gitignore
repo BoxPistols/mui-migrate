@@ -2,3 +2,4 @@ node_modules
 public/report
 src/generated
 .screens
+bench/.build
