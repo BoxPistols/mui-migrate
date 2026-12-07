@@ -4,16 +4,15 @@
   "description": "sandboxの見本を変換前と変換後で並べて表示し、見た目が変わらないかを確かめる",
   "type": "module",
   "scripts": {
+    "dev": "node prepare.mjs && vite --port 5180 --strictPort",
     "prepare-samples": "node prepare.mjs",
-    "dev": "vite --port 5180 --strictPort",
-    "compare": "node compare.mjs"
+    "compare": "node prepare.mjs && node compare.mjs"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
     "pixelmatch": "^8.0.0",
     "playwright": "^1.65.2",
     "pngjs": "^7.0.0",
-    "typescript": "^7.0.2",
     "vite": "^8.4.1"
   },
   "dependencies": {
