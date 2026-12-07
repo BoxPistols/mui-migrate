@@ -1,0 +1,43 @@
+// 解説のファイルの形と、変換の記録から解説への結びつきを確かめる
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadRules, ruleForChange, ruleForSkipReason, ruleForViolation } from "./rules.mjs";
+
+const rules = loadRules();
+const REQUIRED = ["何が問題か", "どう直すか", "アンチパターン", "正解例", "確かめ方"];
+
+test("解説はすべて決まった見出しと、MUI公式のページを持つ", () => {
+  for (const r of Object.values(rules).filter((r) => r.id !== "qa")) {
+    assert.deepEqual(r.sections.map((s) => s.heading), REQUIRED, r.id);
+    assert.ok(r.refs.length > 0, `${r.id}: refs が無い`);
+    for (const ref of r.refs) assert.match(ref.url, /^https:\/\/mui\.com\//, `${r.id}: ${ref.url}`);
+    assert.ok(r.title && r.summary, `${r.id}: title か summary が無い`);
+  }
+});
+
+test("Q&Aは答えを持つ", () => {
+  assert.ok(rules.qa.sections.length >= 5);
+  for (const s of rules.qa.sections) assert.ok(s.markdown.length > 0, s.heading);
+});
+
+test("変換の記録が、存在する解説に結びつく", () => {
+  const cases = [
+    [ruleForChange("typography: 'h6' → variant=\"h6\""), "typography-variant"],
+    [ruleForChange("bgcolor: palette.mode の分岐 → theme.applyStyles('dark')"), "palette-mode-apply-styles"],
+    [ruleForChange("bgcolor: '#fff' → 'common.white'"), "raw-color-token"],
+    [ruleForChange("6行目 <Paper>: bgcolor: '#1c2320' は直書きの色です（どのトークンに当てるかは人が決める）"), "raw-color-token"],
+    [ruleForSkipReason("変数 t を参照しています（props で受け取る形に直す必要があります）"), "dynamic-sx-in-loop"],
+    [ruleForViolation("loop-sx"), "loop-sx-to-styled"],
+    [ruleForViolation("raw-value", "color: '#333' が直書きです"), "raw-color-token"],
+    [ruleForViolation("raw-value", "mt: '13px' が直書きです"), "raw-length-spacing"],
+  ];
+  for (const [actual, expected] of cases) {
+    assert.equal(actual, expected);
+    assert.ok(rules[actual], `${actual} の解説が無い`);
+  }
+});
+
+test("Markdown の HTML は文字を escape する", async () => {
+  const { renderMarkdown } = await import("./rules.mjs");
+  assert.equal(renderMarkdown("`<div>` と <b>"), "<p><code>&lt;div&gt;</code> と &lt;b&gt;</p>");
+});

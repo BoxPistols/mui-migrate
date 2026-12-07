@@ -9,17 +9,15 @@ description: Rules for styling MUI components: when sx is acceptable and when to
 
 ## sx と styled の使い分け
 
-sx を使ってよいのは、次のすべてに当てはまるときだけ。
+MUIの公式の使い分け（1か所だけの調整はsx、使い回す見た目はstyled、全体はテーマ）に合わせる。
 
-- 繰り返し描画されない（`.map()` の中ではない）
-- キーが4個以下の配置の調整（`display`、`gap`、`alignItems`、`mt` など）
-- 色や余白をテーマの値で書いている
-
-それ以外は styled で書く。特に次の場合は必ず styled にする。
-
-- `.map()` の中で描画する要素（リストの行、表のセル、カード）
-- 複数の場所で使う見た目
-- props によって見た目が変わるもの（`variants` を使う）
+- 1か所だけの調整はsxのまま書く。値はテーマの値で書く（下の「値の書き方」）
+- 次の場合はstyledにする
+  - `.map()`の中で描画する要素（リストの行、表のセル、カード）
+  - 複数の場所で使う見た目
+  - propsによって見た目が変わるもの（`variants`を使う）
+- プロジェクト全体で何度も出てくる見た目は、テーマの`components`の`styleOverrides`や`variants`にまとめる
+- 文字の大きさや太さは、sxやstyledの`typography`や`fontSize`で上書きせず、Typographyの`variant`で指定する
 
 styled の書き方と、sx の値を移すときの変換表は sx-to-styled スキルにある。
 
@@ -38,6 +36,8 @@ styled の書き方と、sx の値を移すときの変換表は sx-to-styled �
 - 例: 「`#333` は文字色なので `text.primary` にしました（ダークモードで自動的に切り替わります）」
 
 長い解説は書かない。何を・なぜ、の2点だけにする。
+
+理由をもっと詳しく聞かれたら、sx-explainスキルで、解説のページ（プラグインの`rules/`）とMUI公式のページを引いて説明する。
 
 ## 範囲を広げない
 

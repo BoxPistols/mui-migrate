@@ -20,6 +20,7 @@ npm レジストリには公開しません。配布はすべてこの GitHub �
 - [GitHub Action](#github-action)
 - [Web の変換ツール](#web-の変換ツール)
 - [設定](#設定)
+- [解説とQ&A](#解説とqa)
 - [変換の規則](#変換の規則)
 - [制約](#制約)
 - [開発](#開発)
@@ -82,6 +83,7 @@ claude --plugin-dir ..
 | Skill（自動） | `mui-styling` | 新しくスタイルを書くときの決まり。`sx` でよい場合と `styled` にする場合 |
 | Skill（自動） | `sx-to-styled` | `sx` を `styled` に移すときの変換表 |
 | Skill（自動） | `theme-token-mapping` | 直書きの値をテーマの値に置き換える（ダークモードを含む） |
+| Skill（自動） | `sx-explain` | 直した理由を、解説（`rules/`）とMUI公式のページを引いて説明する |
 | Skill（自動） | `jev-sx-triage` | 直書きの色の一括仕分け（キーがあれば Jev、無ければ Claude） |
 | コマンド | `/mui-migrate:sx-fix [--staged]` | 変更した行の問題だけを直す |
 | コマンド | `/mui-migrate:sx-migrate [件数 \| ファイル \| status]` | 既存コードのファイル単位の移行と、進み具合の記録 |
@@ -89,7 +91,7 @@ claude --plugin-dir ..
 | Agent | `sx-refactorer` | 移行中に1ファイルを変換する |
 | Agent | `sx-change-reviewer` | 差分から変換ミスを探す（編集しない） |
 | Hook | `SessionStart` | 今のモードと Jev キーの有無を Claude に伝える |
-| Hook | `PostToolUse`（Edit/Write） | 編集したファイルの変更行だけを検査する |
+| Hook | `PostToolUse`（Edit/Write） | 編集したファイルの変更行だけを検査する。指摘には当たる解説とMUI公式のURLを添える |
 
 ### モード
 
@@ -135,7 +137,7 @@ node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
 | `check --staged` | ステージした行だけを検査する（pre-commit 用） |
 | `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |
 
-`convert` のオプション: `--loop-only`（ループ内の `sx` だけ変換）、`--no-vars`（`theme.vars.palette` ではなく `theme.palette` を使う）、`--after-imports`（定義をファイル末尾ではなく import の直後に置く）、`--no-format`（Prettier を使わない）。
+`convert`は、既定ではループ内の`sx`だけを`styled`にし、ほかの`sx`は`sx`のまま値を直します（`typography`の上書きを`variant`に、`palette.mode`の分岐を`theme.applyStyles`に、`#fff`などを`common.white`に）。`convert`のオプション: `--all`（ループの外の`sx`も`styled`にする）、`--no-vars`（`theme.vars.palette`ではなく`theme.palette`を使う）、`--after-imports`（定義をファイル末尾ではなくimportの直後に置く）、`--no-format`（Prettierを使わない）。
 
 例: husky でコミット前チェックを足す
 
@@ -243,6 +245,18 @@ Action は tag か commit SHA で固定してください。
 ```
 
 キーが無ければ、同じ基準で Claude が判定します。プラグインを使うのにキーは要りません。
+
+## 解説とQ&A
+
+`rules/`に、mui-migrateが直す・指摘する書き方ごとの解説があります。1つのファイルに「何が問題か」「どう直すか」「アンチパターン」「正解例」「確かめ方」と、根拠にしたMUI公式のページを書いています。`rules/qa.md`は、よく出る疑問への答えです。
+
+同じ解説を3か所から引きます。
+
+- CLIの`convert`と、Hookの指摘: 当たる解説の場所と、MUI公式のURLを1行ずつ添える
+- Claude Codeの`sx-explain`スキル: 「なぜ直したのか」と聞かれたときに、解説を読んで、ユーザーのコードに当てはめて説明する
+- 検査の画面（`visual-test`で`nr dev`、http://localhost:5180/ ）: 変換の手順ごとに「なぜ直すか」を出し、「解説とQ&A」と「速さの測定」のページも持つ
+
+解説を直すときは`rules/`だけを直し、`npm test`で見出しの形と結びつきを確かめます。
 
 ## 変換の規則
 

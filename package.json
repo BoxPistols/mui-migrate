@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node engine/test/run.mjs && node --test scripts/test/scripts.test.mjs eslint-plugin/test/rules.test.mjs",
+    "test": "node engine/test/run.mjs && node --test scripts/test/scripts.test.mjs eslint-plugin/test/rules.test.mjs rules/rules.test.mjs",
     "test:update": "node engine/test/run.mjs --update",
     "web:build": "node web/build.mjs",
     "sandbox:audit": "node cli/mui-migrate.mjs audit sandbox/src",

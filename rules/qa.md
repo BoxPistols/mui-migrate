@@ -1,0 +1,86 @@
+---
+id: qa
+title: よくある疑問
+summary: sxとstyledの使い分けや、mui-migrateの動きについて、よく出る疑問への答えです。
+---
+
+## styledにすると速くなりますか
+
+要素の種類によります。mui-migrateで測った範囲では、次のようになりました。
+
+- `Box`に`sx`を付けた行と、`styled('div')`の行を比べると、styledのほうが速くなりました。MUI公式の「Performance tradeoffs」の表と同じ向きです。ただし差は公式の表ほど大きくありませんでした
+- 公式が回避策として挙げる「親の1つの`sx`に子セレクタで書き、各行は素の`div`にする」書き方が、測った中でいちばん速くなりました。3,000行の再描画で、行ごとの`Box`と`sx`の約半分の時間でした
+- `ListItem`や`Typography`のようなMUIの部品の行では、sxとstyledの差は測るたびのばらつきと同じくらいで、どちらが速いとは言えませんでした。部品そのものの描画にかかる時間のほうが大きいためです
+- 見本の`TaskList`を変換した前後でも、速さに差は出ませんでした
+
+このため、mui-migrateは速さを主な理由にしていません。ループの中をstyledにするのは、使い回す見た目に名前を付けて、行の構造と見た目を分けて読めるようにするためです。数値は画面の「速さの測定」で見られます。測った環境と違う端末では結果が変わることがあります。
+
+参考: [MUI System: Performance tradeoffs](https://mui.com/system/getting-started/usage/#performance-tradeoffs)
+
+## 全部styledにしたほうが、書き方がそろってよいのでは
+
+そろいますが、読みにくくなります。1回しか使わない見た目まで部品にすると、ファイルの末尾に部品の定義が並び、JSXを読むたびに定義の場所まで移動することになります。MUIの公式ドキュメントも、1つの要素だけの調整にはsxを勧めています。
+
+mui-migrateが既定でループの中だけをstyledにするのはこのためです。すべてをstyledにしたいときは`--all`を付けます。
+
+参考: [How to customize: The sx prop](https://mui.com/material-ui/customization/how-to-customize/#the-sx-prop)
+
+## sxとstyle（ふつうのstyle属性）は何が違いますか
+
+`style`はブラウザの機能で、テーマの値（`text.secondary`や`spacing`）、hover、画面の幅ごとの指定（`{ xs: 1, md: 2 }`）が使えません。`sx`はMUIの機能で、これらが使えます。
+
+見た目の指定には`sx`かstyledを使い、`style`は行ごとに変わる数値をCSS変数で渡すときだけに使います（「ループの変数で変わる見た目は、propsかCSS変数で渡す」を参照）。
+
+参考: [The sx prop](https://mui.com/system/getting-started/the-sx-prop/)
+
+## palette.modeの分岐で、ダークでも動いているように見えます
+
+テーマに`cssVariables: true`を付けていなければ、動きます。付けると、ライトとダークの切り替えをCSSが行うようになり、JavaScriptから見えるテーマはライトのままなので、分岐はいつもライトの側を選びます。
+
+`theme.applyStyles('dark', …)`は、どちらのテーマでも正しく動きます。あとから`cssVariables`を有効にしても壊れないように、最初から`applyStyles`で書いてください。
+
+参考: [CSS theme variables: Applying dark styles](https://mui.com/material-ui/customization/css-theme-variables/usage/#applying-dark-styles)
+
+## theme.varsとtheme.paletteは、どちらを使いますか
+
+テーマに`cssVariables: true`があれば`theme.vars.palette.*`、無ければ`theme.palette.*`です。`theme.vars`は色をCSS変数（`var(--mui-palette-text-secondary)`）で返すので、ライトとダークの切り替えに追従します。mui-migrateは`--no-vars`を付けると`theme.palette`で書きます。
+
+参考: [CSS theme variables: Usage](https://mui.com/material-ui/customization/css-theme-variables/usage/)
+
+## 変換で作られた部品の名前が`TaskListTypography`のようになります
+
+名前は、ファイル名と要素の名前から機械的に付けています。役割を表す名前（`TaskRow`、`TaskName`）に変えてください。エディタの「名前の変更」を使えば、使っている箇所も一緒に変わります。
+
+## 直書きの色を、なぜ自動で直さないのですか
+
+`#1c2320`をどのテーマの色に当てるかは、見た目の判断だからです。近い色を機械的に選ぶと、ライトでは合っていてもダークで意図と違う色になることがあります。mui-migrateは、値がまったく同じもの（`#fff`と`common.white`など）だけを直し、それ以外は「人が決める箇所」として知らせます。
+
+参考: [Palette: Default colors](https://mui.com/material-ui/customization/palette/#default-colors)
+
+## variant="h6"にすると、見出しになってしまいませんか
+
+なります。Typographyの`variant="h6"`は、既定では`<h6>`の要素を描きます。そのため、mui-migrateは`component="p"`を一緒に付けて、元の`<p>`のままにします。見出しにしたいときは`component="p"`を外してください。
+
+参考: [Typography: Changing the semantic element](https://mui.com/material-ui/react-typography/#changing-the-semantic-element)
+
+## 見た目が変わっていないことは、どう確かめますか
+
+`visual-test`フォルダで`nr compare`を実行します。変換の手順ごとに、ライトとダーク、幅375pxと1280px、hoverの前後を撮り、1つ前の手順と画素単位で比べます。直したことで見た目が変わった箇所（ダークで読めなかった文字が読めるようになった、など）は「意図した差」として分けて表示します。
+
+ただし、比べて分かるのは「変わっていない」ことだけです。変換の前から崩れていた見た目は、比べても見つかりません。ライトとダークの両方を、画面で一度は目で見てください。
+
+## 既存のコードは、一度に全部変換したほうがよいですか
+
+いいえ。ファイルごとに、別のコミットにして変換してください。機能の変更と同じコミットに混ぜると、レビューのときにどちらの変更か見分けられなくなります。プラグインの`touched`モードは、作業したファイルの古いsxを、作業の後に別のコミットで直すよう提案します。
+
+## AIに作業を頼むとき、どう伝えればよいですか
+
+このプラグインを入れていれば、AIがMUIの画面を書くときに`mui-styling`のSkillが読まれ、ここに書いた決まりで書きます。編集のたびにHookが変更した行を調べ、違反があれば直させます。頼む側は「MUIの決まりに従って」と書く必要はありません。
+
+AIが書いたコードの理由を知りたいときは、「この変更の理由を、解説のページを引いて説明して」と頼むと、該当する解説とMUI公式のページを示して説明します。
+
+## どのバージョンのMUIで使えますか
+
+MUI v6以降を前提にしています。変換後のコードが使う`theme.applyStyles`は、v6のドキュメントから載っていて、v5のドキュメントには載っていません。見本はv9.6で確かめています。v9では`Grid`の`item`と`xs`が無くなり、`size={{ xs: 6, md: 3 }}`の形になります。mui-migrateはGridの書き換えは行いません。
+
+参考: [Upgrade to Grid v2: Remove legacy props](https://mui.com/material-ui/migration/upgrade-to-grid-v2/#2-remove-legacy-props)

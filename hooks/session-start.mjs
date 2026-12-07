@@ -5,7 +5,7 @@ import { loadConfig, MODE_LABELS } from "../scripts/lib/config.mjs";
 
 const cfg = loadConfig();
 const lines = [
-  `[sx] 今のモード: ${cfg.mode}（${MODE_LABELS[cfg.mode]}）。MUI のスタイルを書くときは mui-styling スキルに従う。`,
+  `[sx] 今のモード: ${cfg.mode}（${MODE_LABELS[cfg.mode]}）。MUIのスタイルを書くときはmui-stylingスキルに従う。直した理由を聞かれたらsx-explainスキルで説明する。`,
 ];
 if (cfg.mode === "off") lines.push("[sx] 停止中なので、sx に関する自動の指摘は出ない。スタイルの書き方の決まりは引き続き守る。");
 lines.push(

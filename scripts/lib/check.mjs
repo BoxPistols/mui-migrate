@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { auditSource, isTarget } from "./audit.mjs";
 import { changedLines, inChanged } from "./diff.mjs";
 import { lintFile } from "./lint.mjs";
+import { loadRules, ruleForViolation, ruleLine } from "../../rules/rules.mjs";
 
 const overlaps = (site, changed) =>
   changed.all || changed.ranges.some(([a, b]) => site.line <= b && site.endLine >= a);
@@ -40,6 +41,13 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
   return { file, changedAll: changed.all, violations, legacyHigh, lintAvailable: lint.available, lintError: lint.error };
 }
 
+// 違反ごとに、当たる解説とMUI公式のページを1行添える（直す側が理由を知らずに直さないように）
 export function formatViolations(r) {
-  return r.violations.map((v) => `  ${r.file}:${v.line} [${v.kind}] ${v.detail}`).join("\n");
+  const rules = loadRules();
+  return r.violations
+    .map((v) => {
+      const line = ruleLine(rules, ruleForViolation(v.kind, v.detail));
+      return `  ${r.file}:${v.line} [${v.kind}] ${v.detail}${line ? `\n    ${line}` : ""}`;
+    })
+    .join("\n");
 }
