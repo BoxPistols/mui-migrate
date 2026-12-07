@@ -36,6 +36,7 @@ refs:
 const theme = createTheme({
   components: {
     MuiChip: {
+      // sxのborderRadius: 1はtheme.shape.borderRadius（既定は4px）の1倍。テーマではpxの数値で書くので4になる
       styleOverrides: { root: { borderRadius: 4, fontWeight: 600 } },
     },
   },

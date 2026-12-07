@@ -29,6 +29,7 @@ mui-migrateが自動で直すのは、値がまったく同じものだけです
 ## 正解例
 
 ```tsx
+// 人が決めた例：hoverしたときの背景という用途なので、テーマのaction.hoverを選んだ
 <ListItem sx={{ '&:hover': { bgcolor: 'action.hover' } }} />
 ```
 
