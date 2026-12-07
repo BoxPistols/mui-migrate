@@ -1,6 +1,11 @@
-node_modules/
+node_modules
 dist/
 web/sx-to-styled-converter.html
 .claude/tmp/
 .claude/settings.local.json
 .claude/mui-migrate/config.local.json
+# prepare.mjsがsandboxから写して生成する
+visual-test/src/before/
+visual-test/src/after/
+visual-test/src/theme.ts
+.cc-writes
