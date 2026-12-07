@@ -6,7 +6,7 @@ type Metric = { label: string; value: string; warn?: boolean };
 export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
   <StatusPanelPaper>
     <Typography variant="subtitle1" mb={1}>
-      稼働状況
+      進み具合
     </Typography>
     <Grid container spacing={2}>
       {metrics.map((m) => (
@@ -28,7 +28,8 @@ export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
 const StatusPanelPaper = styled(Paper)(({ theme }) => ({
   padding: theme.spacing(2),
   marginBottom: theme.spacing(2),
-  backgroundColor: theme.palette.mode === 'dark' ? '#1c2320' : '#ffffff',
+  backgroundColor: theme.vars.palette.common.white,
+  ...theme.applyStyles('dark', { backgroundColor: '#1c2320' }),
 }));
 
 const StatusPanelContainer = styled('div')(({ theme }) => ({

@@ -1,7 +1,7 @@
 # 状態（v0.1.0 時点）
 
 ## 確かめたこと
-- engine: fixture 3 件（タスク一覧、稼働状況、コメント保持）の変換が期待値と一致。`npm test`
+- engine: fixture3件（タスク一覧、進み具合、コメント保持）の変換が期待値と一致。`npm test`
 - scripts: 一時的な git リポジトリで、変更行だけの検査（作業中 / staged）、モード（off / warn / new / touched）ごとの動き、編集後フックの差し戻し、集中移行の状態管理を自動テスト。`npm test`
 - ESLint プラグイン: RuleTester で 2 ルールの検知と非検知を自動テスト。`npm test`
 - プラグイン定義: `claude plugin validate --strict` で marketplace.json と plugin.json が通る（Claude Code 2.1.283）。`npm run validate:plugin`

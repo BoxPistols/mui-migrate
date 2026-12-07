@@ -5,7 +5,7 @@ type Metric = { label: string; value: string; warn?: boolean };
 export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
   <Paper sx={{ p: 2, mb: 2, bgcolor: (t) => (t.palette.mode === 'dark' ? '#1c2320' : '#ffffff') }}>
     <Typography variant="subtitle1" mb={1}>
-      稼働状況
+      進み具合
     </Typography>
     <Grid container spacing={2}>
       {metrics.map((m) => (

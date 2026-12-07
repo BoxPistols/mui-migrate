@@ -5,12 +5,16 @@
 //   mui-migrate check [--staged | --range <ref>]  変更した行だけを検査する（pre-commit / CI 用）
 //   オプション: --no-vars（theme.vars ではなく theme.palette を使う） --after-imports（定義を import の直後に置く）
 //               --no-format（--write のあと、プロジェクトの prettier があっても掛けない）
-//               --loop-only（繰り返し描画の sx だけを変換する） --json（audit を JSON で出す）
+//               --all（繰り返し描画されないsxもstyledにする。既定は繰り返し描画のsxだけをstyledにし、
+//                      ほかはsxのまま値を直す） --json（auditをJSONで出す）
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
+import { loadRules, ruleForChange, ruleForStep, ruleForSkipReason, ruleLine } from "../rules/rules.mjs";
+
+const rules = loadRules();
 
 // typescript は対象プロジェクトのものを使う（プラグインとして配布されたとき、この場所には node_modules が無い）
 const localRequire = createRequire(import.meta.url);
@@ -25,7 +29,11 @@ const args = process.argv.slice(2);
 const cmd = args[0];
 const flags = new Set(args.filter((a) => a.startsWith("--")));
 const positional = args.slice(1).filter((a) => !a.startsWith("--"));
-const opts = { useVars: !flags.has("--no-vars"), placement: flags.has("--after-imports") ? "afterImports" : "bottom" };
+const opts = {
+  useVars: !flags.has("--no-vars"),
+  placement: flags.has("--after-imports") ? "afterImports" : "bottom",
+  scope: flags.has("--all") ? "all" : "loop",
+};
 
 function printDiff(file, before, after) {
   const ops = engine.lineDiff(before.split("\n"), after.split("\n"));
@@ -62,12 +70,12 @@ function convert(files) {
   let changed = 0;
   for (const file of files) {
     const src = fs.readFileSync(file, "utf8");
-    const a = engine.analyze(src, opts);
-    const targets = a.sites.filter((s) => s.status !== "skip" && (!flags.has("--loop-only") || s.loopDepth > 0));
-    const skipped = a.sites.filter((s) => !targets.includes(s));
-    const r = engine.apply(src, targets.map((s) => ({ site: s, name: s.defaultName })), opts);
+    const r = engine.migrate(src, opts);
     if (!r.changed) { console.log(`${file}: 変換する箇所がありません`); continue; }
     changed++;
+    const styledCount = r.steps.filter((s) => s.kind === "styled").length;
+    const refineCount = r.steps.filter((s) => s.kind === "refine").length;
+    const summary = [styledCount && `styledにした${styledCount}か所`, refineCount && `sxのまま直した${refineCount}か所`].filter(Boolean).join("、");
     if (write) {
       fs.writeFileSync(file, r.code);
       let formatted = "";
@@ -75,13 +83,31 @@ function convert(files) {
         const p = spawnSync(prettier, ["--write", file], { encoding: "utf8" });
         formatted = p.status === 0 ? "、prettier で整形しました" : "（prettier の整形に失敗）";
       }
-      console.log(`${file}: ${targets.length} か所を書き換えました${formatted}${r.syntaxErrors ? `（構文エラー ${r.syntaxErrors} 件。確認してください）` : ""}`);
+      console.log(`${file}: ${summary}を書き換えました${formatted}${r.syntaxErrors ? `（構文エラー${r.syntaxErrors}件。確認してください）` : ""}`);
     } else {
       printDiff(file, src, r.code);
-      console.log(`${file}: ${targets.length} か所を変換（ドライラン。書き込むには --write）`);
+      console.log(`${file}: ${summary}（ドライラン。書き込むには --write）`);
     }
     if (r.notice) console.log(`  ${r.notice}`);
-    for (const s of skipped) console.log(`  残した ${s.line}行目 <${s.tag}>: ${s.reasons.join(" / ") || "対象外"}`);
+    // 直した理由を、当たる解説とMUI公式のページで示す（同じ解説は1回だけ）
+    const ruleIds = new Set();
+    for (const s of r.steps) {
+      if (s.kind === "refine") {
+        console.log(`  sxのまま${s.line}行目 <${s.tag}>: ${s.changes.join(" / ")}`);
+        s.changes.forEach((c) => ruleIds.add(ruleForChange(c)));
+      } else {
+        ruleIds.add(ruleForStep(s));
+      }
+    }
+    for (const n of r.notes) {
+      console.log(`  注意${n}`);
+      ruleIds.add(ruleForChange(n));
+    }
+    for (const s of r.skipped) {
+      console.log(`  残した${s.line}行目 <${s.tag}>: ${s.reasons.join(" / ") || "対象外"}`);
+      s.reasons.forEach((reason) => ruleIds.add(ruleForSkipReason(reason)));
+    }
+    for (const id of ruleIds) if (id) console.log(`  ${ruleLine(rules, id)}`);
     console.log("");
   }
   if (!write && changed) console.log("ファイルは変更していません。内容を確認したら --write を付けて実行してください。");
@@ -96,6 +122,6 @@ if (cmd === "audit") delegate("audit.mjs");
 else if (cmd === "convert") convert(positional);
 else if (cmd === "check") delegate("check-changes.mjs");
 else {
-  console.log("使い方: mui-migrate audit [dir] | convert <file...> [--write] [--loop-only] [--no-vars] [--after-imports] | check [--staged | --range <ref>]");
+  console.log("使い方: mui-migrate audit [dir] | convert <file...> [--write] [--all] [--no-vars] [--after-imports] | check [--staged | --range <ref>]");
   process.exit(cmd ? 1 : 0);
 }

@@ -135,7 +135,7 @@ node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
 | `check --staged` | Check only staged lines (for pre-commit) |
 | `check --range origin/main` | Check lines changed since a base commit (for CI) |
 
-`convert` options: `--loop-only` (convert only `sx` inside loops), `--no-vars` (use `theme.palette` instead of `theme.vars.palette`), `--after-imports` (place definitions after imports instead of at the end of the file), `--no-format` (skip Prettier).
+By default, `convert` turns only `sx` inside loops into `styled`, and keeps other `sx` as `sx` while fixing values (`typography` overrides become `variant`, `palette.mode` branches become `theme.applyStyles`, `#fff` and similar become `common.white`). `convert` options: `--all` (also turn `sx` outside loops into `styled`), `--no-vars` (use `theme.palette` instead of `theme.vars.palette`), `--after-imports` (place definitions after imports instead of at the end of the file), `--no-format` (skip Prettier).
 
 Example: add a pre-commit check with husky:
 

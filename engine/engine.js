@@ -35,6 +35,8 @@
   const RAW_LENGTH = /^-?\d+(\.\d+)?(px|rem|em)$/;
   const NAMED_COLOR = /^[a-z]+$/i;
   const COLOR_KEYWORDS = new Set(["inherit", "transparent", "currentColor", "initial", "unset", "none", "divider"]);
+  // テーマの common.white / common.black と値がまったく同じ直書き。置き換えても見た目は変わらない
+  const COMMON_COLORS = { "#fff": "common.white", "#ffffff": "common.white", white: "common.white", "#000": "common.black", "#000000": "common.black", black: "common.black" };
 
   const isIdent = (s) => /^[A-Za-z_$][\w$]*$/.test(s);
   const keyOut = (k) => (k.startsWith("[") || isIdent(k) ? k : `'${k.replace(/'/g, "\\'")}'`);
@@ -197,6 +199,8 @@
     }
     const outKey = key === "bgcolor" ? "backgroundColor" : key;
     if (PALETTE_KEYS.has(key) && lit.kind === "str") {
+      const common = COMMON_COLORS[lit.value.toLowerCase()];
+      if (common) return [[outKey, useTheme(palettePath(common, ctx))]];
       const p = palettePath(lit.value, ctx);
       if (p) return [[outKey, useTheme(p)]];
       if (PALETTE_ROOTS.has(lit.value)) ctx.warnings.push(`${key}: '${lit.value}' はパレットの色名だけです。'${lit.value}.main' などに直してください`);
@@ -315,6 +319,16 @@
         ctx.renameFrom = param ? param.name.text : ctx.renameFrom;
         let body = node.body;
         while (ts.isParenthesizedExpression(body)) body = body.expression;
+        const branches = modeBranches(body);
+        if (branches) {
+          const light = mapLiteral(key, branches.light, ctx);
+          const dark = mapLiteral(key, branches.dark, ctx);
+          if (![...light, ...dark].some((e) => typeof e[1] === "object" || e[0] === "...")) {
+            ctx.usesTheme = true;
+            const darkText = dark.map(([k, v]) => `${keyOut(k)}: ${v}`).join(", ");
+            return [...light, ["...", `theme.applyStyles('dark', { ${darkText} })`]];
+          }
+        }
         const text = exprText(body, ctx);
         ctx.renameFrom = saved;
         ctx.usesTheme = true;
@@ -374,7 +388,7 @@
 
     // 既定の名前（コンポーネント名 + 要素名、重複は番号）
     const taken = new Set(usedNames);
-    for (const s of sites) {
+    for (const s of sites.filter(opts.nameOnly || (() => true))) {
       const comp = s.component || "Styled";
       let role = s.tag.split(".").pop().replace(/^./, (c) => c.toUpperCase());
       if (s.tag === "Box") role = s.target && s.target !== "'div'" && s.target !== "Box" ? s.target.replace(/'/g, "").replace(/^./, (c) => c.toUpperCase()) : "Container";
@@ -604,6 +618,189 @@
     return { code, changed: true, notice, skipped, syntaxErrors: after.parseDiagnostics ? after.parseDiagnostics.length : 0 };
   }
 
+  // ---- sx のまま値を直す ----------------------------------------------------
+
+  // `t.palette.mode === 'dark' ? A : B` を { dark, light } に分ける。A と B がリテラルでなければ null
+  function modeBranches(node) {
+    while (ts.isParenthesizedExpression(node)) node = node.expression;
+    if (!ts.isConditionalExpression(node)) return null;
+    let cond = node.condition;
+    while (ts.isParenthesizedExpression(cond)) cond = cond.expression;
+    if (!ts.isBinaryExpression(cond)) return null;
+    const op = cond.operatorToken.kind;
+    const eq = op === ts.SyntaxKind.EqualsEqualsEqualsToken || op === ts.SyntaxKind.EqualsEqualsToken;
+    const ne = op === ts.SyntaxKind.ExclamationEqualsEqualsToken || op === ts.SyntaxKind.ExclamationEqualsToken;
+    if (!eq && !ne) return null;
+    const isMode = (n) => ts.isPropertyAccessExpression(n) && /\.palette\.mode$/.test(n.getText());
+    const [modeSide, litSide] = isMode(cond.left) ? [cond.left, cond.right] : [cond.right, cond.left];
+    if (!isMode(modeSide) || !ts.isStringLiteralLike(litSide) || !["dark", "light"].includes(litSide.text)) return null;
+    const whenTrue = literal(node.whenTrue);
+    const whenFalse = literal(node.whenFalse);
+    if (!whenTrue || !whenFalse) return null;
+    const darkWhenTrue = (litSide.text === "dark") === eq;
+    return {
+      dark: darkWhenTrue ? whenTrue : whenFalse,
+      light: darkWhenTrue ? whenFalse : whenTrue,
+      darkNode: darkWhenTrue ? node.whenTrue : node.whenFalse,
+      lightNode: darkWhenTrue ? node.whenFalse : node.whenTrue,
+    };
+  }
+
+  // 1つの直書きの値を sx の書き方のまま直した文字列にする。直さないものは元のテキスト
+  function sxValueText(key, lit, node, sf) {
+    if (PALETTE_KEYS.has(key) && lit.kind === "str") {
+      const common = COMMON_COLORS[lit.value.toLowerCase()];
+      if (common) return { text: quote(common), changed: true };
+    }
+    return { text: node.getText(sf), changed: false };
+  }
+
+  // 繰り返し描画されない sx は sx のまま残し、テーマの仕組みに沿わない書き方だけを直す。
+  // 1か所の sx の直しを 1つの op にまとめる。op.edits は元のソースの位置で表す
+  function refine(source, opts = {}) {
+    opts = { useVars: true, ...opts };
+    const sf = parse(source);
+    const ops = [];
+    const visit = (node) => {
+      if (ts.isJsxAttribute(node) && node.name.getText(sf) === "sx" && loopDepth(node) === 0) {
+        const op = refineSite(node, sf);
+        if (op) ops.push(op);
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+    return { ops };
+  }
+
+  function refineSite(attr, sf) {
+    const opening = attr.parent.parent;
+    if (!opening || !opening.tagName) return null;
+    const tag = opening.tagName.getText(sf);
+    const init = attr.initializer;
+    if (!init || !ts.isJsxExpression(init) || !init.expression) return null;
+    let obj = init.expression;
+    while (ts.isParenthesizedExpression(obj)) obj = obj.expression;
+    if (!ts.isObjectLiteralExpression(obj)) return null;
+
+    const attrs = opening.attributes.properties.filter(ts.isJsxAttribute);
+    const hasAttr = (name) => attrs.some((a) => a.name.getText(sf) === name);
+    const objStart = obj.getStart(sf);
+    const local = [];
+    const changes = [];
+    const notes = [];
+    const darkEntries = [];
+    let insertAttrs = "";
+    const props = obj.properties;
+
+    props.forEach((prop, i) => {
+      if (!ts.isPropertyAssignment(prop)) return;
+      const key = propKey(prop, sf, { errors: [] });
+      const value = prop.initializer;
+      const lit = literal(value);
+
+      // typography の上書きは Typography の variant に移す。元の要素（body1 の <p>）は component で保つ
+      if (key === "typography" && lit && lit.kind === "str" && tag === "Typography" && !hasAttr("variant")) {
+        let start, end;
+        if (i < props.length - 1) { start = prop.getStart(sf); end = props[i + 1].getStart(sf); }
+        else if (i > 0) { start = props[i - 1].getEnd(); end = prop.getEnd(); }
+        else { start = prop.getStart(sf); end = prop.getEnd(); }
+        local.push({ start, end, text: "" });
+        insertAttrs += ` variant=${JSON.stringify(lit.value)}` + (hasAttr("component") ? "" : ' component="p"');
+        changes.push(`typography: '${lit.value}' → variant="${lit.value}"`);
+        return;
+      }
+
+      // palette.mode の三項演算子は、明るい側を値にし、暗い側を theme.applyStyles('dark') に分ける
+      if (ts.isArrowFunction(value) && !ts.isBlock(value.body)) {
+        const branches = modeBranches(value.body);
+        if (branches) {
+          const light = sxValueText(key, branches.light, branches.lightNode, sf);
+          const dark = sxValueText(key, branches.dark, branches.darkNode, sf);
+          local.push({ start: value.getStart(sf), end: value.getEnd(), text: light.text });
+          darkEntries.push(`${keyOut(key)}: ${dark.text}`);
+          changes.push(`${key}: palette.mode の分岐 → theme.applyStyles('dark')`);
+          for (const b of [branches.light, branches.dark]) {
+            if (b.kind === "str" && RAW_COLOR.test(b.value) && !COMMON_COLORS[b.value.toLowerCase()]) notes.push(`${key}: '${b.value}' は直書きの色です（どのトークンに当てるかは人が決める）`);
+          }
+          return;
+        }
+      }
+
+      if (lit) {
+        const v = sxValueText(key, lit, value, sf);
+        if (v.changed) {
+          local.push({ start: value.getStart(sf), end: value.getEnd(), text: v.text });
+          changes.push(`${key}: '${lit.value}' → ${v.text}`);
+        } else if (lit.kind === "str" && RAW_COLOR.test(lit.value)) {
+          notes.push(`${key}: '${lit.value}' は直書きの色です（どのトークンに当てるかは人が決める）`);
+        }
+      }
+    });
+
+    if (!changes.length) return notes.length ? { line: lineOf(sf, attr), tag, changes, notes, edits: [] } : null;
+
+    // オブジェクトの中の直しを当て、必要なら配列の sx にする
+    let objText = obj.getText(sf);
+    for (const e of local.sort((a, b) => b.start - a.start)) {
+      objText = objText.slice(0, e.start - objStart) + e.text + objText.slice(e.end - objStart);
+    }
+    const empty = /^\{\s*\}$/.test(objText);
+    const edits = [];
+    if (darkEntries.length) {
+      const dark = `(theme) => theme.applyStyles('dark', { ${darkEntries.join(", ")} })`;
+      edits.push({ start: obj.getStart(sf), end: obj.getEnd(), text: empty ? `[${dark}]` : `[${objText}, ${dark}]` });
+    } else if (empty) {
+      edits.push({ start: attr.getFullStart(), end: attr.getEnd(), text: "" });
+    } else {
+      edits.push({ start: obj.getStart(sf), end: obj.getEnd(), text: objText });
+    }
+    if (insertAttrs) edits.push({ start: opening.tagName.getEnd(), end: opening.tagName.getEnd(), text: insertAttrs });
+    return { line: lineOf(sf, attr), tag, changes, notes, edits };
+  }
+
+  function applyEdits(source, edits) {
+    let code = source;
+    for (const e of [...edits].sort((a, b) => b.start - a.start)) code = code.slice(0, e.start) + e.text + code.slice(e.end);
+    return code;
+  }
+
+  // 既定の移行。繰り返し描画される sx だけを styled にし、それ以外は sx のまま値を直す。
+  // opts.scope = "all" で、すべての sx を styled にする（以前の動き）。
+  // take を指定すると、行の順に並べた手順の先頭から take 個だけを当てる（途中の状態を見るため）
+  function migrate(source, opts = {}, take = Infinity) {
+    opts = { useVars: true, placement: "bottom", scope: "loop", ...opts };
+    const all = opts.scope === "all";
+    const isTarget = (s) => s.status !== "skip" && (all || s.loopDepth > 0);
+    const refineOps = all ? [] : refine(source, opts).ops.filter((o) => o.edits.length);
+    const first = analyze(source, { ...opts, nameOnly: isTarget });
+    const targets = first.sites.filter(isTarget);
+    const steps = [
+      ...refineOps.map((op) => ({ kind: "refine", line: op.line, tag: op.tag, changes: op.changes, notes: op.notes, op })),
+      ...targets.map((site, index) => ({ kind: "styled", line: site.line, tag: site.tag, name: site.defaultName, loopDepth: site.loopDepth, warnings: site.warnings, index })),
+    ].sort((a, b) => a.line - b.line);
+    const chosen = steps.slice(0, take);
+
+    const refined = applyEdits(source, chosen.filter((c) => c.kind === "refine").flatMap((c) => c.op.edits));
+    // refine はループの外の sx だけを書き換えるので、解析し直しても styled の対象は同じ順に並ぶ
+    const second = analyze(refined, { ...opts, nameOnly: isTarget });
+    const again = second.sites.filter(isTarget);
+    const picked = new Set(chosen.filter((c) => c.kind === "styled").map((c) => c.index));
+    const selections = again.filter((_, i) => picked.has(i)).map((site) => ({ site, name: site.defaultName }));
+    const result = selections.length ? apply(refined, selections, opts) : { code: refined, changed: refined !== source };
+
+    const skipped = first.sites.filter((s) => s.status === "skip" && (all || s.loopDepth > 0));
+    const notes = (all ? [] : refine(source, opts).ops).flatMap((o) => o.notes.map((n) => `${o.line}行目 <${o.tag}>: ${n}`));
+    return {
+      code: result.code,
+      changed: result.code !== source,
+      steps: steps.map(({ op, ...rest }) => rest),
+      skipped,
+      notes,
+      notice: result.notice,
+      syntaxErrors: result.syntaxErrors || 0,
+    };
+  }
+
   // 行単位の差分。共通の先頭と末尾を除いた中央だけを LCS で比べる
   function lineDiff(a, b) {
     let s = 0;
@@ -643,5 +840,5 @@
     return sf.parseDiagnostics ? sf.parseDiagnostics.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")) : [];
   }
 
-  return { analyze, apply, definitionText, isValidName, checkSyntax, lineDiff };
+  return { analyze, apply, refine, applyEdits, migrate, definitionText, isValidName, checkSyntax, lineDiff };
 });
