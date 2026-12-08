@@ -120,7 +120,7 @@ A file cannot be marked `verified` while it still has `sx` inside a loop. If new
 
 ## CLI
 
-Run it from your project root. It uses your project's `typescript`.
+Run it from your project root. It uses your project's `typescript`. TypeScript 5 and 6 are supported. TypeScript 7 (the native port) has no JavaScript API for reading code, so mui-migrate falls back to its own bundled `typescript` and prints a notice.
 
 ```bash
 node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
