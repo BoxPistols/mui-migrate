@@ -7,9 +7,9 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
-  --font-s: 12px;
-  --font-m: 13px;
-  --font-l: 15px;
+  --font-s: 14px;
+  --font-m: 16px;
+  --font-l: 18px;
   --radius: 4px;
   --sans: 'IBM Plex Sans JP', 'Hiragino Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
@@ -565,10 +565,10 @@ body {
 }
 
 .rule h4 {
-  margin: var(--space-4) 0 var(--space-1);
-  font-size: var(--font-s);
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--font-m);
   font-weight: 600;
-  color: var(--ink-sub);
+  color: var(--ink);
 }
 
 .rule p,
@@ -590,6 +590,34 @@ body {
   border-radius: 3px;
   background: var(--surface-sunken);
   font: 400 1em var(--mono);
+}
+
+/* 解説の中の表（使い分けの表）。狭い幅では表だけを横に送る */
+.rule .table-scroll {
+  margin: 0 0 var(--space-3);
+  overflow-x: auto;
+}
+
+.rule table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  box-shadow: var(--ring);
+  border-radius: var(--radius);
+}
+
+.rule th,
+.rule td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.rule thead th {
+  color: var(--ink-sub);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .snippet {

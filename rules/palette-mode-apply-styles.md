@@ -20,6 +20,8 @@ mui-migrateの見本では、変換前の`StatusPanel`がダークで白いパ�
 
 `theme.applyStyles`で当てた見た目は、外で書いた見た目より強く当たります（公式ドキュメントに記載）。あとから上書きしたいときは、上書きする側も`theme.applyStyles`で書いてください。
 
+ほかの書き方（sx・styled・テーマ・props/CSS変数）とどう使い分けるかは、[はじめに](start.md)の「使い分けの表」にあります。
+
 ## アンチパターン
 
 ```tsx
