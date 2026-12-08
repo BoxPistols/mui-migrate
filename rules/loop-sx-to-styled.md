@@ -74,4 +74,4 @@ const TaskRow = styled(ListItem)(({ theme }) => ({
 
 ## 確かめ方
 
-`nr compare`で、変換の前後の見た目が画素単位で同じであることを確かめます。hoverの状態も撮って比べます。
+`npm run compare`（手順は[はじめに](start.md)の「見た目が変わっていないか確かめる」）で、変換の前後の見た目が画素単位で同じであることを確かめます。hoverの状態も撮って比べます。

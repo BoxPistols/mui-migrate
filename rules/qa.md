@@ -65,7 +65,7 @@ mui-migrateが既定でループの中だけをstyledにするのはこのため
 
 ## 見た目が変わっていないことは、どう確かめますか
 
-`visual-test`フォルダで`nr compare`を実行します。変換の手順ごとに、ライトとダーク、幅375pxと1280px、hoverの前後を撮り、1つ前の手順と画素単位で比べます。直したことで見た目が変わった箇所（ダークで読めなかった文字が読めるようになった、など）は「意図した差」として分けて表示します。
+`visual-test`フォルダで`npm run compare`（手順は[はじめに](start.md)の「見た目が変わっていないか確かめる」）を実行します。変換の手順ごとに、ライトとダーク、幅375pxと1280px、hoverの前後を撮り、1つ前の手順と画素単位で比べます。直したことで見た目が変わった箇所（ダークで読めなかった文字が読めるようになった、など）は「意図した差」として分けて表示します。
 
 ただし、比べて分かるのは「変わっていない」ことだけです。変換の前から崩れていた見た目は、比べても見つかりません。ライトとダークの両方を、画面で一度は目で見てください。
 
@@ -79,8 +79,30 @@ mui-migrateが既定でループの中だけをstyledにするのはこのため
 
 AIが書いたコードの理由を知りたいときは、「この変更の理由を、解説のページを引いて説明して」と頼むと、該当する解説とMUI公式のページを示して説明します。
 
+## 自分のプロジェクトがcssVariables: trueかは、どう確かめますか
+
+テーマを作るコードを探し、`createTheme({ cssVariables: true, ... })`のように`cssVariables`が`true`になっているかを見ます。もう1つの確かめ方は、ブラウザで画面を開き、開発者ツールで`<html>`の要素のスタイルを見ることです。`--mui-palette-primary-main`のような`--mui-`で始まる変数が並んでいれば、CSS変数のテーマです。
+
+CSS変数のテーマでは、`palette.mode`の分岐がダークで効かないので、`theme.applyStyles`で書きます（「ダークの見た目はpalette.modeの分岐でなく、theme.applyStylesで書く」を参照）。CSS変数のテーマでない場合も`theme.applyStyles`は使えるので、書き方は同じで構いません。
+
+参考: [CSS theme variables](https://mui.com/material-ui/customization/css-theme-variables/overview/)
+
+## プラグインを入れていないとき、AIにどう頼めばよいですか
+
+解説のファイルを読むよう、頼む文に書きます。そのまま貼れる文の例は[はじめに](start.md)の「AIへの頼み方」にあります。ポイントは3つです。直す前に`rules/start.md`の使い分けの表と、当たる解説を読ませること。自動で決められない箇所（色の当て先など）は直させずに一覧にさせること。直した箇所ごとに、当たる解説とMUI公式のURLを添えさせることです。
+
+## sxのborderRadiusの数値は、なぜ余白と倍率が違うのですか
+
+sxの数値は、指定ごとにテーマの別の値を掛けます。余白（`p`、`m`、`gap`）はテーマの`spacing`（既定は8px）を掛け、角の丸さ（`borderRadius`）はテーマの`shape.borderRadius`（既定は4px）を掛けます。このため`p: 1`は8px、`borderRadius: 1`は4pxです。`borderRadius: 2`は8pxで、余白の`p: 1`と同じになります。
+
+styledやテーマの`styleOverrides`では掛け算をしないので、pxの数値で書きます。sxからstyledに移すとき、`borderRadius: 1`を`borderRadius: 1`のまま写すと1pxになります。mui-migrateの`convert`はこの掛け算をして書き換えます。
+
+参考: [The sx prop: Borders](https://mui.com/system/getting-started/the-sx-prop/#borders)
+
 ## どのバージョンのMUIで使えますか
 
 MUI v6以降を前提にしています。変換後のコードが使う`theme.applyStyles`は、v6のドキュメントから載っていて、v5のドキュメントには載っていません。見本はv9.6で確かめています。v9では`Grid`の`item`と`xs`が無くなり、`size={{ xs: 6, md: 3 }}`の形になります。mui-migrateはGridの書き換えは行いません。
+
+MUI v5のプロジェクトでも、ループの中のsxをstyledにする変換と、直書きの値の検査は使えます。ただし変換後のコードが`theme.applyStyles`や`theme.vars`を使う箇所は、v5では動かないことがあります。`convert`に`--no-vars`を付けると`theme.vars.palette`ではなく`theme.palette`で書きます。v5で使うときは、変換後に画面で確かめ、MUIのバージョンを上げる作業とは別のコミットに分けてください。
 
 参考: [Upgrade to Grid v2: Remove legacy props](https://mui.com/material-ui/migration/upgrade-to-grid-v2/#2-remove-legacy-props)
