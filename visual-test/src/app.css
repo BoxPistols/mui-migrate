@@ -10,19 +10,20 @@
   --font-s: 14px;
   --font-m: 16px;
   --font-l: 18px;
-  --radius: 4px;
+  --radius: 8px;
+  --radius-l: 14px;
   --sans: 'IBM Plex Sans JP', 'Hiragino Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
-  --canvas: #eef1f4;
+  --canvas: #f3f4f6;
   --surface: #ffffff;
-  --surface-sunken: #e4e8ed;
-  --ink: #14171c;
-  --ink-sub: #5b6470;
-  --line: #d5dbe2;
-  --line-strong: #b9c1cb;
-  --accent: #3346d3;
-  --accent-soft: rgba(51, 70, 211, 0.08);
+  --surface-sunken: #f0f1f4;
+  --ink: #111316;
+  --ink-sub: #5b5f66;
+  --line: #e3e5e9;
+  --line-strong: #c9cdd3;
+  --accent: #3a4ee0;
+  --accent-soft: rgba(58, 78, 224, 0.09);
   --accent-ink: #ffffff;
   --ok: #1b7a50;
   --ng: #a82d24;
@@ -30,20 +31,23 @@
   --add-ink: #0f5b32;
   --del-bg: #fbe5e3;
   --del-ink: #8a1c12;
-  --ring: 0 0 0 1px rgba(20, 23, 28, 0.08), 0 1px 2px rgba(20, 23, 28, 0.05);
+  --ring: 0 0 0 1px rgba(17, 19, 22, 0.07);
+  --shadow: 0 0 0 1px rgba(17, 19, 22, 0.06), 0 1px 2px rgba(17, 19, 22, 0.04), 0 12px 32px -16px rgba(17, 19, 22, 0.14);
+  --bad-tint: rgba(168, 45, 36, 0.045);
+  --good-tint: rgba(27, 122, 80, 0.05);
   color-scheme: light;
 }
 
 /* 画面の配色は上のバーの切り替えに従う（プレビューの見本と同じ配色にする） */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #0f1216;
-  --surface: #171b21;
-  --surface-sunken: #0b0d10;
-  --ink: #e6e9ee;
-  --ink-sub: #9aa3af;
-  --line: #2a3039;
-  --line-strong: #3a424d;
+  --canvas: #0b0c0e;
+  --surface: #15171a;
+  --surface-sunken: #0f1012;
+  --ink: #ecedef;
+  --ink-sub: #a3a6ab;
+  --line: #26292e;
+  --line-strong: #3a3e45;
   --accent: #8e9bff;
   --accent-soft: rgba(142, 155, 255, 0.12);
   --accent-ink: #0f1216;
@@ -53,7 +57,10 @@
   --add-ink: #b6ebc9;
   --del-bg: #3a1714;
   --del-ink: #f6c3bd;
-  --ring: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --ring: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+  --bad-tint: rgba(242, 117, 106, 0.06);
+  --good-tint: rgba(76, 195, 138, 0.06);
 }
 
 * {
@@ -115,8 +122,9 @@ body {
   display: inline-flex;
   padding: 2px;
   gap: 2px;
-  border-radius: calc(var(--radius) + 2px);
+  border-radius: calc(var(--radius) + 3px);
   background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .segmented button {
@@ -143,6 +151,7 @@ body {
   color: var(--ink-sub);
   font: 500 var(--font-m) / 1 var(--sans);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .app .segmented a:hover,
@@ -164,6 +173,15 @@ body {
   background: var(--surface);
 }
 
+/* ぼかしが効くブラウザだけ、下の内容がうっすら透ける表示にする。効かないブラウザでは不透明のまま */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .toolbar {
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+}
+
 .brand {
   display: flex;
   align-items: baseline;
@@ -172,8 +190,8 @@ body {
 }
 
 .brand-name {
-  font: 500 var(--font-l) / 1 var(--mono);
-  letter-spacing: -0.02em;
+  font: 600 var(--font-l) / 1 var(--mono);
+  letter-spacing: -0.03em;
 }
 
 .brand-sub {
@@ -530,6 +548,8 @@ body {
 /* ---- 解説 ---- */
 .app a {
   color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .explain {
@@ -546,22 +566,27 @@ body {
 }
 
 .rule {
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius);
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  border-radius: var(--radius-l);
   background: var(--surface);
-  box-shadow: var(--ring);
+  box-shadow: var(--shadow);
 }
 
 .rule-title {
-  margin: 0 0 var(--space-1);
-  font-size: var(--font-l);
-  font-weight: 600;
-  line-height: 1.5;
+  margin: 0 0 var(--space-2);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
 .rule-summary {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
   color: var(--ink-sub);
+  font-size: var(--font-l);
+  line-height: 1.6;
 }
 
 .rule h4 {
@@ -586,24 +611,29 @@ body {
 
 .rule code,
 .qa code {
-  padding: 0 3px;
-  border-radius: 3px;
+  padding: 1px 5px;
+  border-radius: 5px;
   background: var(--surface-sunken);
-  font: 400 1em var(--mono);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 400 max(0.92em, 14px) var(--mono);
 }
 
 /* 解説の中の表（使い分けの表）。狭い幅では表だけを横に送る */
 .rule .table-scroll {
   margin: 0 0 var(--space-3);
   overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .rule table {
   width: 100%;
   border-collapse: collapse;
   background: var(--surface);
-  box-shadow: var(--ring);
-  border-radius: var(--radius);
+}
+
+.rule tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .rule th,
@@ -615,6 +645,7 @@ body {
 }
 
 .rule thead th {
+  background: var(--surface-sunken);
   color: var(--ink-sub);
   font-weight: 600;
   white-space: nowrap;
@@ -622,8 +653,9 @@ body {
 
 .snippet {
   margin: 0 0 var(--space-2);
-  padding: var(--space-3);
+  padding: var(--space-4);
   overflow-x: auto;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface-sunken);
   font: 400 var(--font-s) / 1.7 var(--mono);
@@ -635,6 +667,8 @@ body {
 .snippet code {
   padding: 0;
   background: none;
+  box-shadow: none;
+  font: inherit;
 }
 
 /* アンチパターンと正解例は並べて見比べる。違いは見出しの記号と文言で示し、色だけに頼らない */
@@ -645,8 +679,27 @@ body {
   margin-top: var(--space-2);
 }
 
+.compare > section {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.compare-bad {
+  background: var(--bad-tint);
+}
+
+.compare-good {
+  background: var(--good-tint);
+}
+
 .compare h4 {
   margin-top: 0;
+}
+
+.compare .snippet {
+  margin: 0;
+  background: var(--surface);
 }
 
 .compare-bad h4::before {
@@ -724,30 +777,69 @@ body {
   position: sticky;
   top: 90px;
   align-self: start;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
   font-size: var(--font-s);
 }
 
 .guide-nav h2 {
   margin: 0 0 var(--space-2);
+  padding: 0 var(--space-3);
   font-size: var(--font-s);
   font-weight: 600;
   color: var(--ink-sub);
 }
 
+.guide-nav h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .guide-nav ol,
 .guide-nav ul {
   margin: 0 0 var(--space-5);
-  padding-left: var(--space-5);
+  padding: 0;
+  list-style: none;
   display: grid;
-  gap: var(--space-1);
+  gap: 2px;
+  counter-reset: guide;
+}
+
+.guide-nav li a {
+  display: flex;
+  gap: var(--space-2);
+  min-height: 44px;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius);
+  color: var(--ink);
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.guide-nav ol li a::before {
+  counter-increment: guide;
+  content: counter(guide, decimal-leading-zero);
+  flex: none;
+  color: var(--ink-sub);
+  font: 500 var(--font-s) / 1 var(--mono);
+}
+
+.guide-nav li a:hover {
+  background: var(--surface-sunken);
 }
 
 .guide-nav a[aria-current='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 600;
 }
 
 .guide-body {
   display: grid;
+  /* 表やコードの幅に列が引っぱられないよう、列の最小幅を0にする */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: var(--space-5);
   max-width: 980px;
 }
@@ -772,11 +864,11 @@ body {
 
 .qa details {
   scroll-margin-top: 90px;
-  margin-bottom: var(--space-2);
-  padding: 0 var(--space-5);
-  border-radius: var(--radius);
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-5);
+  border-radius: var(--radius-l);
   background: var(--surface);
-  box-shadow: var(--ring);
+  box-shadow: var(--shadow);
 }
 
 .qa summary {
@@ -793,10 +885,15 @@ body {
 
 @media (max-width: 900px) {
   .guide {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-3);
+  }
+  .rule {
+    padding: var(--space-5) var(--space-4);
   }
   .guide-nav {
     position: static;
+    max-height: none;
   }
 }
 
