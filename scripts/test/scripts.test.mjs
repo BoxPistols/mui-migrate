@@ -105,3 +105,24 @@ test("集中移行の状態: sync → next → set。ループ内 sx が残る�
   const state = JSON.parse(fs.readFileSync(path.join(dir, ".claude/mui-migrate/migration.json"), "utf8"));
   assert.equal(state.files["src/components/TaskList.tsx"].status, "excluded");
 });
+
+// typescript 7 はJavaScriptのAPIを持たない。対象のプロジェクトが7系でも、同梱のtypescriptに切り替えて動くこと
+test("対象のプロジェクトのtypescriptが対応外なら、同梱のものに切り替えて知らせる", async () => {
+  const { loadTypescript, isSupported } = await import("../lib/typescript.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-ts7-"));
+  fs.writeFileSync(path.join(dir, "package.json"), '{"name":"t","private":true}');
+  const tsDir = path.join(dir, "node_modules/typescript");
+  fs.mkdirSync(tsDir, { recursive: true });
+  fs.writeFileSync(path.join(tsDir, "package.json"), '{"name":"typescript","version":"7.0.2","main":"index.js"}');
+  fs.writeFileSync(path.join(tsDir, "index.js"), 'module.exports = { version: "7.0.2" };');
+  const warnings = [];
+  const ts = loadTypescript(dir, { warn: (m) => warnings.push(m) });
+  assert.ok(isSupported(ts));
+  assert.notEqual(ts.version, "7.0.2");
+  assert.match(warnings[0], /7\.0\.2には対応していない/);
+  assert.equal(isSupported({ version: "7.0.2" }), false);
+
+  const r = run("node", [path.join(ROOT, "cli/mui-migrate.mjs"), "audit", "."], dir);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stderr, /対応していない/);
+});

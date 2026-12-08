@@ -122,7 +122,7 @@ claude --plugin-dir ..
 
 ## CLI
 
-プロジェクトのルートで実行します。プロジェクトの `typescript` を使います。
+プロジェクトのルートで実行します。プロジェクトの `typescript` を使います。対応するのは`typescript`の5系と6系です。7系（Goで書き直されたもの）はコードを読むためのAPIを持たないので、そのときはmui-migrateに同梱の`typescript`で読み、その旨を表示します。
 
 ```bash
 node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>

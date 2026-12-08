@@ -3,12 +3,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { projectDir } from "./config.mjs";
+import { loadTypescript } from "./typescript.mjs";
 
-// typescript は対象プロジェクトのもの、engine はこのプラグインのものを使う
-const ts = (() => {
-  try { return createRequire(path.join(projectDir(), "package.json"))("typescript"); }
-  catch { return createRequire(import.meta.url)("typescript"); }
-})();
+// typescript は対象プロジェクトのもの（対応していなければこのプラグインのもの）、engine はこのプラグインのものを使う
+// 使えるtypescriptが無いときは、スタックではなく何を入れればよいかの文言を出して止める
+let ts;
+try {
+  ts = loadTypescript(projectDir());
+} catch (e) {
+  console.error(e.message);
+  process.exit(2);
+}
 const engine = createRequire(import.meta.url)("../../engine/engine.js")(ts);
 
 const IGNORE_DIRS = new Set(["node_modules", ".next", "dist", "build", "storybook-static", ".git", ".claude"]);

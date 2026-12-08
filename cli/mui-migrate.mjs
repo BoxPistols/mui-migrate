@@ -13,16 +13,24 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { loadRules, ruleForChange, ruleForStep, ruleForSkipReason, ruleLine } from "../rules/rules.mjs";
+import { loadTypescript } from "../scripts/lib/typescript.mjs";
 
 const rules = loadRules();
 
 // typescript は対象プロジェクトのものを使う（プラグインとして配布されたとき、この場所には node_modules が無い）
+// audit と check は別のプロセスに任せ、そちらで読むので、ここでは convert のときだけ読む（知らせが2回出ないように）
 const localRequire = createRequire(import.meta.url);
-const ts = (() => {
-  try { return createRequire(path.join(process.cwd(), "package.json"))("typescript"); }
-  catch { return localRequire("typescript"); }
-})();
-const engine = localRequire("../engine/engine.js")(ts);
+let engineCache;
+function engineOf() {
+  if (engineCache) return engineCache;
+  try {
+    engineCache = localRequire("../engine/engine.js")(loadTypescript(process.cwd()));
+  } catch (e) {
+    console.error(e.message);
+    return process.exit(2);
+  }
+  return engineCache;
+}
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 const args = process.argv.slice(2);
@@ -36,7 +44,7 @@ const opts = {
 };
 
 function printDiff(file, before, after) {
-  const ops = engine.lineDiff(before.split("\n"), after.split("\n"));
+  const ops = engineOf().lineDiff(before.split("\n"), after.split("\n"));
   console.log(`--- ${file}\n+++ ${file}（変換後）`);
   let ctx = [];
   let shown = 0;
@@ -70,7 +78,7 @@ function convert(files) {
   let changed = 0;
   for (const file of files) {
     const src = fs.readFileSync(file, "utf8");
-    const r = engine.migrate(src, opts);
+    const r = engineOf().migrate(src, opts);
     if (!r.changed) { console.log(`${file}: 変換する箇所がありません`); continue; }
     changed++;
     const styledCount = r.steps.filter((s) => s.kind === "styled").length;
