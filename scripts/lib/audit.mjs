@@ -6,7 +6,14 @@ import { projectDir } from "./config.mjs";
 import { loadTypescript } from "./typescript.mjs";
 
 // typescript は対象プロジェクトのもの（対応していなければこのプラグインのもの）、engine はこのプラグインのものを使う
-const ts = loadTypescript(projectDir());
+// 使えるtypescriptが無いときは、スタックではなく何を入れればよいかの文言を出して止める
+let ts;
+try {
+  ts = loadTypescript(projectDir());
+} catch (e) {
+  console.error(e.message);
+  process.exit(2);
+}
 const engine = createRequire(import.meta.url)("../../engine/engine.js")(ts);
 
 const IGNORE_DIRS = new Set(["node_modules", ".next", "dist", "build", "storybook-static", ".git", ".claude"]);

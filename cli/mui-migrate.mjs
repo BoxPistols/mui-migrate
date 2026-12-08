@@ -27,7 +27,7 @@ function engineOf() {
     engineCache = localRequire("../engine/engine.js")(loadTypescript(process.cwd()));
   } catch (e) {
     console.error(e.message);
-    process.exit(2);
+    return process.exit(2);
   }
   return engineCache;
 }
