@@ -210,7 +210,13 @@
       }
       return [[outKey, quote(lit.value)]];
     }
-    if (key === "borderRadius" && lit.kind === "num") return [[key, lit.value === 0 ? "0" : useTheme(`theme.shape.borderRadius * ${fmtNum(lit.value)}`)]];
+    // theme.shape.borderRadiusの型はnumber | string。sxと同じく、数値なら掛け、文字列ならcalcにする（そのまま掛けるとTypeScriptの型の誤りになる）
+    if (key === "borderRadius" && lit.kind === "num") {
+      if (lit.value === 0) return [[key, "0"]];
+      if (lit.value === 1) return [[key, useTheme("theme.shape.borderRadius")]];
+      const n = fmtNum(lit.value);
+      return [[key, useTheme(`typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * ${n} : \`calc(\${theme.shape.borderRadius} * ${n})\``)]];
+    }
     if (BORDER_KEYS.has(key) && lit.kind === "num") return [[key, lit.value === 0 ? "0" : quote(`${fmtNum(lit.value)}px solid`)]];
     if (key === "boxShadow" && lit.kind === "num") return [[key, useTheme(`theme.shadows[${fmtNum(lit.value)}]`)]];
     if (key === "zIndex" && lit.kind === "str" && ZINDEX.has(lit.value)) return [[key, useTheme(`theme.zIndex.${lit.value}`)]];

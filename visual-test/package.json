@@ -10,6 +10,7 @@
     "bench": "node prepare.mjs && node bench/bench.mjs"
   },
   "devDependencies": {
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "pixelmatch": "^8.0.0",
     "playwright": "^1.65.2",

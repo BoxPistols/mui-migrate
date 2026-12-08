@@ -226,7 +226,7 @@
   const RULES = [
     "数値の余白（m, p, mt, px, gap など）は theme.spacing(n)。mx/my/px/py は左右・上下の2つに分ける",
     "bgcolor は backgroundColor。'primary.main' などの文字列パスは {PAL}.primary.main、'divider' は {PAL}.divider",
-    "width などの 0〜1 の数値は割合（1 は '100%'）。borderRadius: n は theme.shape.borderRadius * n。border: 1 は '1px solid'",
+    "width などの 0〜1 の数値は割合（1 は '100%'）。borderRadius: nはtheme.shape.borderRadiusのn倍（文字列のテーマではcalc）。border: 1 は '1px solid'",
     "{ xs, md } などのレスポンシブ指定は、基本値 + [theme.breakpoints.up('md')] にする",
     "props で変わる見た目は、styled の型引数で props を受け、variants で分岐する。DOM に渡さない props は shouldForwardProp で止める",
     "直書きの色（#fff など）は、明らかに対応するテーマの値があるときだけ置き換え、なければそのまま残して notes に書く",

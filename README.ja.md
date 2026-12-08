@@ -270,7 +270,7 @@ Action は tag か commit SHA で固定してください。
 | `color: 'text.secondary'` | `theme.vars.palette.text.secondary` |
 | `width: 1`、`width: 0.5` | `'100%'`、`'50%'` |
 | `maxWidth: 'md'` | `theme.breakpoints.values.md` |
-| `borderRadius: 2` | `theme.shape.borderRadius * 2` |
+| `borderRadius: 2` | `theme.shape.borderRadius`が数値なら`* 2`、文字列なら`calc(… * 2)`（`borderRadius: 1`は`theme.shape.borderRadius`のまま） |
 | `border: 1` | `'1px solid'` |
 | `boxShadow: 3` / `zIndex: 'modal'` | `theme.shadows[3]` / `theme.zIndex.modal` |
 | `typography: 'body2'` | `...theme.typography.body2` |

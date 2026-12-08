@@ -31,7 +31,7 @@ export function TaskList({ tasks, selectedId }: { tasks: Task[]; selectedId?: st
 const TaskListSection = styled('section')(({ theme }) => ({
   padding: theme.spacing(3),
   backgroundColor: theme.vars.palette.background.paper,
-  borderRadius: theme.shape.borderRadius * 2,
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 2 : `calc(${theme.shape.borderRadius} * 2)`,
   boxShadow: theme.shadows[1],
 }));
 

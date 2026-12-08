@@ -45,6 +45,12 @@ mui-migrateが既定でループの中だけをstyledにするのはこのため
 
 テーマに`cssVariables: true`があれば`theme.vars.palette.*`、無ければ`theme.palette.*`です。`theme.vars`は色をCSS変数（`var(--mui-palette-text-secondary)`）で返すので、ライトとダークの切り替えに追従します。mui-migrateは`--no-vars`を付けると`theme.palette`で書きます。
 
+TypeScriptで`theme.vars`を使うと、「`theme.vars`はundefinedかもしれない」という型の誤りが出ます。MUIの既定では`theme.vars`の型が有効でないためです。プロジェクトのどこか1つのファイル（tsconfig.jsonの対象に入るもの）に、次の1行を足します。
+
+```tsx
+import type {} from '@mui/material/themeCssVarsAugmentation';
+```
+
 参考: [CSS theme variables: Usage](https://mui.com/material-ui/customization/css-theme-variables/usage/)
 
 ## 変換で作られた部品の名前が`TaskListTypography`のようになります
