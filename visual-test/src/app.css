@@ -35,6 +35,16 @@
   --shadow: 0 0 0 1px rgba(17, 19, 22, 0.06), 0 1px 2px rgba(17, 19, 22, 0.04), 0 12px 32px -16px rgba(17, 19, 22, 0.14);
   --bad-tint: rgba(168, 45, 36, 0.045);
   --good-tint: rgba(27, 122, 80, 0.05);
+  /* コードの色分け。変換ページと同じ値で、追加・削除の行の背景の上でもコントラスト比4.5以上 */
+  --tk-kw: #7a2fc4;
+  --tk-str: #286318;
+  --tk-num: #8f3f00;
+  --tk-com: #4f5660;
+  --tk-tag: #1857b8;
+  --tk-attr: #764c00;
+  --tk-prop: #09566b;
+  --tk-type: #06624f;
+  --tk-fn: #a3266e;
   color-scheme: light;
 }
 
@@ -61,6 +71,15 @@
   --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
   --bad-tint: rgba(242, 117, 106, 0.06);
   --good-tint: rgba(76, 195, 138, 0.06);
+  --tk-kw: #c9a7ff;
+  --tk-str: #a8dba0;
+  --tk-num: #f5b97f;
+  --tk-com: #b2b8bf;
+  --tk-tag: #82b6ff;
+  --tk-attr: #e8c27e;
+  --tk-prop: #9ad0ec;
+  --tk-type: #6dd3b8;
+  --tk-fn: #f0a6c8;
 }
 
 * {
@@ -268,8 +287,9 @@ body {
 }
 
 @media (max-width: 1100px) {
+  /* 1frだけだとコードの長い行の幅まで列が広がり、ページが横にはみ出す */
   .body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -466,6 +486,16 @@ body {
   background: var(--del-bg);
   color: var(--del-ink);
 }
+
+.tk-kw { color: var(--tk-kw); }
+.tk-str { color: var(--tk-str); }
+.tk-num { color: var(--tk-num); }
+.tk-com { color: var(--tk-com); font-style: italic; }
+.tk-tag { color: var(--tk-tag); }
+.tk-attr { color: var(--tk-attr); }
+.tk-prop { color: var(--tk-prop); }
+.tk-type { color: var(--tk-type); }
+.tk-fn { color: var(--tk-fn); }
 
 .line-add .mark,
 .line-del .mark {
@@ -886,6 +916,35 @@ body {
 }
 
 /* 検索で当たった語。色だけに頼らないよう下線も付ける */
+::highlight(guide-search-current) {
+  background-color: rgba(255, 140, 0, 0.85);
+  color: #111316;
+}
+
+.guide-search-jump {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--ink-sub);
+  font-size: 13px;
+}
+
+.guide-search-jump span {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-search-jump button {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
 ::highlight(guide-search) {
   background-color: rgba(255, 196, 0, 0.45);
   color: inherit;
@@ -950,6 +1009,25 @@ body {
   padding-bottom: var(--space-3);
 }
 
+/* 説明の文を畳んだときの開閉。コードの比較の下に置き、押せる範囲を44px取る */
+.rule-more-text {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.rule-more-text > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: var(--font-s);
+  cursor: pointer;
+}
+
+.rule-more-text[open] > summary {
+  color: var(--ink-sub);
+}
+
 @media (max-width: 900px) {
   .guide {
     grid-template-columns: minmax(0, 1fr);
@@ -967,6 +1045,8 @@ body {
 /* ---- 速さの測定のページ ---- */
 .bench {
   display: grid;
+  /* 列の幅を中身の最大幅に合わせず、画面の幅に収める */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   max-width: 1080px;
   padding: var(--space-5);
@@ -981,6 +1061,11 @@ body {
   margin: var(--space-1) 0 var(--space-3);
   color: var(--ink-sub);
   font-size: var(--font-s);
+}
+
+/* 狭い幅では表だけを横に送り、ページは画面の幅に収める */
+.table-scroll {
+  overflow-x: auto;
 }
 
 .bench table {

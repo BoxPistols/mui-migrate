@@ -7,6 +7,7 @@ import logoData from './generated/logo.json';
 import { themeOptions } from './generated/theme';
 import './fonts';
 import './app.css';
+import { highlightTsx, type TsxSegment } from '../../web/src/highlight.mjs';
 
 type DiffOp = { type: 'same' | 'add' | 'del'; text: string };
 type Action =
@@ -111,15 +112,36 @@ function CodeView({ step }: { step: Step }) {
     const line = pre?.querySelector<HTMLElement>('.line-add, .line-del');
     if (pre && line) pre.scrollTop = line.offsetTop - pre.offsetTop - pre.clientHeight / 2;
   }, [step]);
+  // 行をまたぐコメントや文字列を正しく色分けするため、変換前と変換後のコード全体を1度ずつ色分けしてから行に当てる
+  const rows = useMemo(() => {
+    const before = highlightTsx(step.diff.filter((op) => op.type !== 'add').map((op) => op.text).join('\n'));
+    const after = highlightTsx(step.diff.filter((op) => op.type !== 'del').map((op) => op.text).join('\n'));
+    let a = 0;
+    let b = 0;
+    return step.diff.map((op) => {
+      if (op.type !== 'add') a++;
+      if (op.type !== 'del') b++;
+      return op.type === 'del' ? before[a - 1] : after[b - 1];
+    });
+  }, [step]);
   return (
     <pre className="code" ref={ref}>
       {step.diff.map((op, i) => (
         <div key={i} className={`line line-${op.type}`}>
           <span className="mark">{op.type === 'add' ? '+' : op.type === 'del' ? '-' : ' '}</span>
-          {op.text || ' '}
+          <CodeSegments segments={rows[i]} />
         </div>
       ))}
     </pre>
+  );
+}
+
+function CodeSegments({ segments }: { segments?: TsxSegment[] }) {
+  if (!segments?.length) return <>{' '}</>;
+  return (
+    <>
+      {segments.map((g, i) => (g.cls ? <span key={i} className={`tk-${g.cls}`}>{g.text}</span> : g.text))}
+    </>
   );
 }
 
@@ -242,6 +264,8 @@ function TopNav({ view }: { view: View }) {
           {i.label}
         </a>
       ))}
+      {/* 変換ツールは別のページ（dist/site/converter/）。変換ツールの上のバーにも同じ並びを置いて行き来できるようにする */}
+      <a href="/converter/">変換ツール</a>
     </nav>
   );
 }
@@ -269,22 +293,25 @@ function RefLinks({ refs }: { refs: Rule['refs'] }) {
   );
 }
 
-// 1つの解説を出す。compactは手順の横に出すとき（「確かめ方」を省き、全文へのリンクを付ける）
-function RuleArticle({ rule, compact }: { rule: Rule; compact?: boolean }) {
+// 1つの解説を出す。compactは手順の横に出すとき（「確かめ方」を省き、全文へのリンクを付ける）。
+// 読む量を減らすため、アンチパターンと正解例のコードを先に見せ、説明の文は「説明を読む」で開いたときだけ出す。
+// 検索中は当たった語が畳んだ中にあっても見えるよう、開いておく（expanded）
+function RuleArticle({ rule, compact, expanded }: { rule: Rule; compact?: boolean; expanded?: boolean }) {
   const part = (heading: string) => rule.sections.find((s) => s.heading === heading);
   const anti = part('アンチパターン');
   const good = part('正解例');
   const prose = rule.sections.filter((s) => !['アンチパターン', '正解例'].includes(s.heading) && !(compact && s.heading === '確かめ方'));
+  // 比べるコードの無い解説（はじめになど）は、文が本体なので畳まない
+  const sections = prose.map((s) => (
+    <section key={s.heading} className="rule-section">
+      <h4>{s.heading}</h4>
+      <Html html={s.html} />
+    </section>
+  ));
   return (
     <article className="rule" id={`rule-${rule.id}`}>
       <h3 className="rule-title">{rule.title}</h3>
       <p className="rule-summary">{rule.summary}</p>
-      {prose.slice(0, 2).map((s) => (
-        <section key={s.heading} className="rule-section">
-          <h4>{s.heading}</h4>
-          <Html html={s.html} />
-        </section>
-      ))}
       {anti && good && (
         <div className="compare">
           <section className="compare-bad">
@@ -297,12 +324,14 @@ function RuleArticle({ rule, compact }: { rule: Rule; compact?: boolean }) {
           </section>
         </div>
       )}
-      {prose.slice(2).map((s) => (
-        <section key={s.heading} className="rule-section">
-          <h4>{s.heading}</h4>
-          <Html html={s.html} />
-        </section>
-      ))}
+      {anti && good ? (
+        <details className="rule-more-text" open={expanded}>
+          <summary>説明を読む（{prose.map((s) => s.heading).join('・')}）</summary>
+          {sections}
+        </details>
+      ) : (
+        sections
+      )}
       <RefLinks refs={rule.refs} />
       {compact && (
         <a className="rule-more" href={`#guide/${rule.id}`}>
@@ -349,16 +378,19 @@ const ruleText = (r: Rule) => [r.title, r.summary, ...r.sections.map((s) => `${s
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
 // 当たった語に色を付ける。DOMを書き換えずに済むCSS Custom Highlight APIを使い、無いブラウザでは色を付けない
-function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms: string[]) {
+function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms: string[]): Range[] {
   // 表示される内容は検索の語だけで決まるので、語が変わったときだけ数え直す
   const key = terms.join(' ');
+  const [found, setFound] = useState<Range[]>([]);
   useEffect(() => {
     const highlights = (CSS as unknown as { highlights?: Map<string, unknown> }).highlights;
     const HighlightCtor = (window as unknown as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
-    if (!highlights || !HighlightCtor) return;
-    highlights.delete('guide-search');
     const root = rootRef.current;
-    if (!root || terms.length === 0) return;
+    if (!root || terms.length === 0) {
+      highlights?.delete('guide-search');
+      setFound([]);
+      return;
+    }
     const ranges: Range[] = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -372,12 +404,54 @@ function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms:
         }
       }
     }
+    // 文書の順に並べ、当たった位置へ順に送れるようにする
+    ranges.sort((a, b) => a.compareBoundaryPoints(Range.START_TO_START, b));
+    setFound(ranges);
+    if (!highlights || !HighlightCtor) return;
     highlights.set('guide-search', new HighlightCtor(...ranges));
     return () => {
       highlights.delete('guide-search');
     };
     // terms は key と同じ内容なので、依存には key を置く
   }, [key, rootRef]);
+  return found;
+}
+
+// 当たった位置の1つを今の位置として濃く示し、上のバーに隠れない位置まで送る
+function useSearchCursor(found: Range[]) {
+  const [cursor, setCursor] = useState(0);
+  // 打つたびに送ると画面が揺れるので、入力が止まってから最初の位置へ送る
+  useEffect(() => {
+    setCursor(0);
+    if (!found.length) return;
+    const t = window.setTimeout(() => scrollToRange(found[0]), 250);
+    return () => window.clearTimeout(t);
+  }, [found]);
+  useEffect(() => {
+    const highlights = (CSS as unknown as { highlights?: Map<string, unknown> }).highlights;
+    const HighlightCtor = (window as unknown as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
+    if (!highlights || !HighlightCtor) return;
+    const current = found[cursor];
+    if (current) highlights.set('guide-search-current', new HighlightCtor(current));
+    else highlights.delete('guide-search-current');
+    return () => {
+      highlights.delete('guide-search-current');
+    };
+  }, [found, cursor]);
+  const move = (step: number) => {
+    if (!found.length) return;
+    const next = (cursor + step + found.length) % found.length;
+    setCursor(next);
+    scrollToRange(found[next]);
+  };
+  return { cursor, move };
+}
+
+function scrollToRange(range: Range) {
+  const rect = range.getBoundingClientRect();
+  const header = document.querySelector('.toolbar')?.getBoundingClientRect().height ?? 0;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: window.scrollY + rect.top - header - window.innerHeight / 4, behavior: reduce ? 'auto' : 'smooth' });
 }
 
 function GuideView({ selected }: { selected?: string }) {
@@ -391,7 +465,12 @@ function GuideView({ selected }: { selected?: string }) {
   const shownRules = rules.map((r, i) => ({ rule: r, index: i })).filter(({ rule }) => !searching || matches(ruleText(rule), terms));
   const shownQa = (qa?.sections ?? []).map((s, i) => ({ section: s, index: i })).filter(({ section }) => !searching || matches(`${section.heading}\n${section.markdown}`, terms));
   const total = shownRules.length + shownQa.length;
-  useSearchHighlight(bodyRef, terms);
+  // 探していないときは、一覧で選んだ解説を1つだけ出す。縦に全部並べると読む量が多すぎるため。何も選んでいなければ最初の解説
+  const showingQa = !searching && !!selected && /^qa/.test(selected);
+  const currentId = !searching && !showingQa ? (rules.some((r) => r.id === selected) ? selected : rules[0]?.id) : undefined;
+  const bodyRules = searching ? shownRules : shownRules.filter(({ rule }) => rule.id === currentId);
+  const found = useSearchHighlight(bodyRef, terms);
+  const { cursor, move } = useSearchCursor(found);
   useEffect(() => {
     if (selected) document.getElementById(/^qa/.test(selected) ? selected : `rule-${selected}`)?.scrollIntoView({ block: 'start' });
   }, [selected]);
@@ -420,12 +499,30 @@ function GuideView({ selected }: { selected?: string }) {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Escape') setQuery('');
+              // Enterで次、Shift+Enterで前の当たった位置へ送る
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                move(e.shiftKey ? -1 : 1);
+              }
             }}
             aria-describedby="guide-search-count"
           />
           <p id="guide-search-count" className="guide-search-count" aria-live="polite">
             {searching ? `${total}件が当たりました` : '「/」キーでここに移れます'}
           </p>
+          {found.length > 0 && (
+            <div className="guide-search-jump">
+              <span>
+                {cursor + 1}/{found.length}か所目
+              </span>
+              <button type="button" onClick={() => move(-1)} aria-label="前の当たった位置へ">
+                前へ
+              </button>
+              <button type="button" onClick={() => move(1)} aria-label="次の当たった位置へ（Enter）">
+                次へ
+              </button>
+            </div>
+          )}
         </div>
         {shownRules.length > 0 && (
           <>
@@ -433,7 +530,7 @@ function GuideView({ selected }: { selected?: string }) {
             <ol>
               {shownRules.map(({ rule: r, index }) => (
                 <li key={r.id}>
-                  <a href={`#guide/${r.id}`} data-index={pad2(index + 1)} aria-current={selected === r.id ? 'true' : undefined}>
+                  <a href={`#guide/${r.id}`} data-index={pad2(index + 1)} aria-current={(currentId ?? selected) === r.id ? 'true' : undefined}>
                     {r.title}
                   </a>
                 </li>
@@ -473,14 +570,15 @@ function GuideView({ selected }: { selected?: string }) {
             </button>
           </div>
         )}
-        {shownRules.map(({ rule: r }) => (
-          <RuleArticle key={r.id} rule={r} />
+        {bodyRules.map(({ rule: r }) => (
+          <RuleArticle key={r.id} rule={r} expanded={searching} />
         ))}
-        {qa && shownQa.length > 0 && (
+        {qa && shownQa.length > 0 && (searching || showingQa) && (
           <section className="qa" id="qa">
             <h2>よくある疑問</h2>
             {shownQa.map(({ section: s, index }) => (
-              <details key={s.heading} id={`qa-${index}`} open>
+              // 質問だけを並べ、答えは開いたときに出す。検索中と、一覧から選んだ質問は開いておく
+              <details key={s.heading} id={`qa-${index}`} open={searching || selected === `qa-${index}` || undefined}>
                 <summary dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
                 <Html html={s.html} />
               </details>
@@ -529,42 +627,44 @@ function BenchView() {
         <section key={p.a} className="bench-pair">
           <h3>{p.label}</h3>
           <p className="bench-note">{p.note}</p>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">行の数</th>
-                <th scope="col">初回（sx）</th>
-                <th scope="col">初回（置き換え後）</th>
-                <th scope="col">差</th>
-                <th scope="col">再描画（sx）</th>
-                <th scope="col">再描画（置き換え後）</th>
-                <th scope="col">差</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sizes.map((n) => {
-                const a = find(p.a, n);
-                const b = find(p.b, n);
-                if (!a || !b) return null;
-                const cell = (s: BenchStat) => (
-                  <td>
-                    {s.median.toFixed(1)}ms<span className="iqr">（{s.p25.toFixed(1)}〜{s.p75.toFixed(1)}）</span>
-                  </td>
-                );
-                return (
-                  <tr key={n}>
-                    <th scope="row">{n.toLocaleString('ja-JP')}</th>
-                    {cell(a.mount)}
-                    {cell(b.mount)}
-                    <td className="delta">{pct(a.mount.median, b.mount.median)}</td>
-                    {cell(a.update)}
-                    {cell(b.update)}
-                    <td className="delta">{pct(a.update.median, b.update.median)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">行の数</th>
+                  <th scope="col">初回（sx）</th>
+                  <th scope="col">初回（置き換え後）</th>
+                  <th scope="col">差</th>
+                  <th scope="col">再描画（sx）</th>
+                  <th scope="col">再描画（置き換え後）</th>
+                  <th scope="col">差</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sizes.map((n) => {
+                  const a = find(p.a, n);
+                  const b = find(p.b, n);
+                  if (!a || !b) return null;
+                  const cell = (s: BenchStat) => (
+                    <td>
+                      {s.median.toFixed(1)}ms<span className="iqr">（{s.p25.toFixed(1)}〜{s.p75.toFixed(1)}）</span>
+                    </td>
+                  );
+                  return (
+                    <tr key={n}>
+                      <th scope="row">{n.toLocaleString('ja-JP')}</th>
+                      {cell(a.mount)}
+                      {cell(b.mount)}
+                      <td className="delta">{pct(a.mount.median, b.mount.median)}</td>
+                      {cell(a.update)}
+                      {cell(b.update)}
+                      <td className="delta">{pct(a.update.median, b.update.median)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </section>
       ))}
       <p className="bench-env">
@@ -611,17 +711,22 @@ function Spotlight({
           </p>
         )}
       </div>
+      {/* 違いが見えている配色のときだけ、崩れている例と直った状態だと見出しで示す。白いカードがサイトの表示の不具合に見えないように */}
       <div className="spotlight-frames">
         <figure className="preview">
           <figcaption>
-            <span>変換前（手順{step.step - 1}）</span>
+            <span>
+              変換前（手順{step.step - 1}）{visible && `：${schemeName(scheme)}で崩れている`}
+            </span>
             <span className="mono">{schemeName(scheme)} · {width}px</span>
           </figcaption>
           <ScaledFrame key={`spot-${entry.component}-${step.step - 1}-${scheme}`} title="変換前" src={src(step.step - 1)} width={width} fit />
         </figure>
         <figure className="preview">
           <figcaption>
-            <span>変換後（手順{step.step}）</span>
+            <span>
+              変換後（手順{step.step}）{visible && '：直った状態'}
+            </span>
             <span className="mono">{schemeName(scheme)} · {width}px</span>
           </figcaption>
           <ScaledFrame key={`spot-${entry.component}-${step.step}-${scheme}`} title="変換後" src={src(step.step)} width={width} fit />

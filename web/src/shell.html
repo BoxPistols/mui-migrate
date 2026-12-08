@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>sx → styled 変換</title>
+<title>mui-migrate: sxからstyledへの変換</title>
 <meta name="description" content="MUIのsxをstyledとテーマの値に書き換えた結果を、元のファイルを変えずに確認できます">
-<meta name="theme-color" content="#3a4ee0">
+<meta name="theme-color" content="#101513">
+<script>
+// 既定はダーク。描画の前に決めて、ライトで一瞬光らないようにする
+try { if (localStorage.getItem("sx2styled:theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="mui-migrate: sxからstyledへの変換">
 <meta property="og:description" content="MUIのsxをstyledとテーマの値に書き換えた結果を、元のファイルを変えずに確認できます">
@@ -21,73 +25,164 @@
 </head>
 <body class="loading">
 <header class="top">
-  <div class="brand">
-    <span class="brand-mark"><!--LOGO--></span>
-    <h1>sx → styled 変換</h1>
-    <p>MUI の sx を styled とテーマの値に書き換えた結果を、元のファイルを変えずに確認できます</p>
+  <div class="top-row">
+    <a class="brand" href="/" aria-label="mui-migrateのトップへ">
+      <span class="brand-mark"><!--LOGO--></span>
+      <span class="brand-name">mui-migrate</span>
+    </a>
+    <!-- トップのページ（変換の過程・解説とQ&A・速さの測定）と同じ並び。変換ツールはこのページ -->
+    <nav class="site-nav" aria-label="ページ">
+      <a href="/#">変換の過程</a>
+      <a href="/#guide">解説とQ&amp;A</a>
+      <a href="/#bench">速さの測定</a>
+      <a href="/converter/" aria-current="page">変換ツール</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" id="open-help" data-tip="使い方と、各設定・色付けの意味" aria-haspopup="dialog" aria-label="ヘルプ">
+        <span aria-hidden="true">?</span><span class="label">ヘルプ</span>
+      </button>
+      <div class="seg" role="group" aria-label="配色">
+        <button type="button" data-theme-choice="light" aria-pressed="false">ライト</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="true">ダーク</button>
+      </div>
+    </div>
   </div>
-  <div class="opts">
-    <label class="opt"><input type="checkbox" id="use-vars"> テーマの CSS 変数を使う（theme.vars）</label>
-    <label class="opt">定義の置き場所
-      <select id="placement">
-        <option value="bottom">ファイルの末尾</option>
-        <option value="afterImports">import の直後</option>
-      </select>
-    </label>
-    <label class="opt">最初に選ぶ箇所
-      <select id="initial">
-        <option value="all">変換できるものすべて</option>
-        <option value="loop">繰り返し描画だけ</option>
-        <option value="heavy">繰り返し描画とキー5個以上</option>
-      </select>
-    </label>
+  <div class="tool-row">
+    <h1 class="tool-title">sx → styled</h1>
+    <div class="opts" role="group" aria-label="変換の設定">
+      <label class="chip" data-tip="paletteなどをtheme.vars経由で参照します。CSS変数のテーマ（cssVariables: true）を使っているときに選びます">
+        <input type="checkbox" id="use-vars"> theme.vars
+      </label>
+      <label class="field" data-tip="styledの定義を置く場所。ファイル内の定数を参照しているときは、常に末尾に置きます">
+        <span class="field-label">定義</span>
+        <span class="select"><select id="placement" aria-label="定義の置き場所">
+          <option value="bottom">ファイルの末尾</option>
+          <option value="afterImports">importの直後</option>
+        </select></span>
+      </label>
+      <label class="field" data-tip="貼り付けたときに、最初からチェックを入れておく箇所">
+        <span class="field-label">最初に選ぶ</span>
+        <span class="select"><select id="initial" aria-label="最初に選ぶ箇所">
+          <option value="all">変換できるものすべて</option>
+          <option value="loop">繰り返し描画だけ</option>
+          <option value="heavy">繰り返し描画とキー5個以上</option>
+        </select></span>
+      </label>
+    </div>
+    <div class="panel-toggles" role="group" aria-label="表示するパネル">
+      <button type="button" data-panel="in" aria-pressed="true" data-tip="変換前のパネルを表示する・隠す">変換前</button>
+      <button type="button" data-panel="out" aria-pressed="true" data-tip="変換後のパネルを表示する・隠す">変換後</button>
+      <button type="button" data-panel="side" aria-pressed="true" data-tip="変換する箇所の一覧を表示する・隠す">一覧</button>
+      <button type="button" id="reset-layout" class="link" data-tip="パネルの幅と表示を最初の状態に戻す">幅を戻す</button>
+    </div>
   </div>
 </header>
 
-<main class="work">
-  <section class="pane" aria-labelledby="h-in">
+<main class="work" id="work">
+  <section class="pane" data-pane="in" aria-labelledby="h-in">
     <div class="pane-head">
       <h2 id="h-in">変換前</h2>
-      <button class="btn" type="button" id="load-sample">見本を読み込む</button>
-      <button class="btn" type="button" id="clear">空にする</button>
+      <button class="btn" type="button" id="load-sample" data-tip="見本のコード（タスク一覧）を読み込む">見本</button>
+      <button class="btn" type="button" id="clear" data-tip="入力を空にする">空にする</button>
     </div>
-    <p class="hint">.tsx のコードを貼り付けると自動で変換します。日本語の入力中は、確定してから反映します。</p>
     <div class="editor">
       <div class="gutter" id="input-gutter" aria-hidden="true"></div>
-      <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="変換前のコード"></textarea>
+      <div class="code-area">
+        <pre class="hl-layer" id="input-hl" aria-hidden="true"></pre>
+        <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="変換前のコード" placeholder="sxを含む.tsxのコードを貼り付けると、自動で変換します"></textarea>
+      </div>
     </div>
   </section>
 
-  <section class="pane" aria-labelledby="h-out">
+  <div class="splitter" data-between="in-out" role="separator" aria-orientation="vertical" aria-label="変換前と変換後の幅" tabindex="0"></div>
+
+  <section class="pane" data-pane="out" aria-labelledby="h-out">
     <div class="pane-head">
       <h2 id="h-out">変換後</h2>
       <span class="diffstat" id="diffstat"></span>
       <div class="seg" role="group" aria-label="表示">
-        <button type="button" data-view="result" aria-pressed="true">コード</button>
-        <button type="button" data-view="diff" aria-pressed="false">差分</button>
+        <button type="button" data-view="result" aria-pressed="true" data-tip="変換後のコードだけを表示する">コード</button>
+        <button type="button" data-view="diff" aria-pressed="false" data-tip="変換前との差分を1列で表示する">差分</button>
+        <button type="button" data-view="split" aria-pressed="false" data-tip="変換前と変換後を左右に並べて表示する">左右</button>
       </div>
-      <button class="btn btn-primary" type="button" id="copy">変換結果をコピー</button>
+      <button class="btn btn-primary" type="button" id="copy" data-tip="表示している変換後のコード全体をクリップボードに入れる">コピー</button>
     </div>
     <pre id="output" data-view="result" aria-label="変換後のコード"></pre>
   </section>
 
-  <aside class="pane side" aria-labelledby="summary">
+  <div class="splitter" data-between="out-side" role="separator" aria-orientation="vertical" aria-label="変換後と一覧の幅" tabindex="0"></div>
+
+  <aside class="pane side" data-pane="side" aria-labelledby="summary">
     <div class="side-block">
       <p id="summary" role="status">解析の準備をしています…</p>
       <div id="notes"></div>
       <div class="ai-tools" id="ai-tools" hidden>
-        <button class="btn btn-ai" type="button" id="ai-names">名前を AI で提案</button>
-        <button class="btn btn-ai" type="button" id="ai-review">AI で差分を確認</button>
+        <button class="btn btn-ai" type="button" id="ai-names">名前をAIで提案</button>
+        <button class="btn btn-ai" type="button" id="ai-review">AIで差分を確認</button>
       </div>
       <p id="ai-status" role="status"></p>
-      <p id="ai-off">AI の機能（名前の提案、自動で変換できない箇所の変換案、差分の確認）は、Claude の画面でこのページを開いたときに使えます。</p>
+      <p id="ai-off">AIの機能は、Claudeの画面でこのページを開いたときに使えます。<button class="link" type="button" data-open-help="ai">詳しく</button></p>
       <div id="review" hidden></div>
     </div>
     <div id="sites"></div>
   </aside>
 </main>
 
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+<dialog class="help" id="help" aria-labelledby="help-title">
+  <div class="help-head">
+    <h2 id="help-title">変換ツールの使い方</h2>
+    <button class="icon-btn" type="button" id="close-help" aria-label="閉じる"><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="help-body">
+    <p>MUIの<code>sx</code>を、<code>styled</code>とテーマの値に書き換えた結果を表示します。貼り付けたコードはこのブラウザの中だけで変換し、どこにも送りません。元のファイルも変わりません。</p>
+
+    <h3>手順</h3>
+    <ol>
+      <li>「変換前」に、<code>sx</code>を含む<code>.tsx</code>のコードを貼り付けます。日本語の入力中は、確定してから変換します</li>
+      <li>右の一覧で、変換する箇所にチェックを入れ、<code>styled</code>の名前を決めます</li>
+      <li>「変換後」の「コピー」で、変換後のコード全体をクリップボードに入れ、元のファイルに貼り戻します</li>
+    </ol>
+
+    <h3>一覧の区分</h3>
+    <dl>
+      <dt><span class="status st-ok">変換できる</span></dt><dd>見た目を変えずに機械的に書き換えられます</dd>
+      <dt><span class="status st-warn">注意あり</span></dt><dd>書き換えますが、直書きの色など、人が確かめる点があります。理由を一覧に表示します</dd>
+      <dt><span class="status st-skip">手作業かAI</span></dt><dd>ループの変数を参照しているなど、自動では書き換えません。propsやvariantsで渡す形に直します</dd>
+    </dl>
+
+    <h3>コードの色付けと移動</h3>
+    <ul>
+      <li>一覧の項目か「◯行目」を押すと、変換前の開始タグと、変換後の置き換えたタグを濃く色付けし、その行まで送ります</li>
+      <li>閉じタグと<code>styled</code>の定義は薄く色付けします</li>
+      <li>「定義へ」を押すと、変換後のコードで<code>styled</code>の定義まで送ります。変換後のコードで名前を押しても、使っている箇所と定義の間を行き来できます</li>
+    </ul>
+
+    <h3>設定</h3>
+    <dl>
+      <dt>theme.vars</dt><dd>色などを<code>theme.vars.palette</code>経由で参照します。テーマを<code>cssVariables: true</code>で作っているときに選びます</dd>
+      <dt>定義</dt><dd>「ファイルの末尾」と「importの直後」のどちらでも、描画のときには定義が済んでいるので動きは同じです。ただし、定義がファイル内の定数を参照しているときは、その定数より前に置くと読み込みの時点で参照できずに止まるため、常に末尾に置きます</dd>
+      <dt>最初に選ぶ</dt><dd>貼り付けたときに、最初からチェックを入れておく箇所です。繰り返し描画（<code>.map()</code>の中）は、毎回の描画で<code>sx</code>を解釈する分の負荷が大きいので、そこだけを先に変換するときに使います</dd>
+      <dt>表示するパネル</dt><dd>「変換前」「変換後」「一覧」を隠すと、残りのパネルが広がります。広い画面では、パネルの間の線をドラッグして幅を変えられます。幅は保存し、「幅を戻す」で最初の状態に戻ります</dd>
+      <dt>コード・差分・左右</dt><dd>変換後のコードだけ、変換前との差分を1列で、変換前と変換後を左右に並べて、のどれかで表示します</dd>
+    </dl>
+
+    <h3 id="help-ai">AIの機能</h3>
+    <p>名前の提案、自動では書き換えない箇所の変換案、差分の確認は、Claudeの画面でこのページを開いたときに使えます。このサイトを直接開いたときは使えません。</p>
+
+    <h3>キーボード</h3>
+    <ul>
+      <li>パネルの間の線にフォーカスして、左右の矢印キーで幅を変えられます</li>
+      <li><kbd>Esc</kbd>でこの説明を閉じます</li>
+    </ul>
+  </div>
+</dialog>
+
 <script>window.__SAMPLE__ = /*SAMPLE*/;</script>
+<script>
+/*HIGHLIGHT*/
+</script>
 <script>
 /*ENGINE*/
 </script>
