@@ -340,6 +340,8 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 
 // 当たった語に色を付ける。DOMを書き換えずに済むCSS Custom Highlight APIを使い、無いブラウザでは色を付けない
 function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms: string[]) {
+  // 表示される内容は検索の語だけで決まるので、語が変わったときだけ数え直す
+  const key = terms.join(' ');
   useEffect(() => {
     const highlights = (CSS as unknown as { highlights?: Map<string, unknown> }).highlights;
     const HighlightCtor = (window as unknown as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
@@ -364,7 +366,8 @@ function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms:
     return () => {
       highlights.delete('guide-search');
     };
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- terms は key と同じ内容
+  }, [key, rootRef]);
 }
 
 function GuideView({ selected }: { selected?: string }) {
