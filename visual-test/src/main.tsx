@@ -366,7 +366,7 @@ function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms:
     return () => {
       highlights.delete('guide-search');
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- terms は key と同じ内容
+    // terms は key と同じ内容なので、依存には key を置く
   }, [key, rootRef]);
 }
 
