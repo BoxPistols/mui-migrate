@@ -18,4 +18,5 @@ jobs:
         continue-on-error: true
       - run: npm run sandbox:dry-run     # CLI のドライラン
       - run: npm run web:build
+      - run: cd visual-test && npm ci && node prepare.mjs && ../node_modules/.bin/tsc -p .   # 比較の画面と測定の型の検査
       - run: npm i -g @anthropic-ai/claude-code && npm run validate:plugin   # プラグイン定義の検証

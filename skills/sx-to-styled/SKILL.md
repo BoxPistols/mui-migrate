@@ -28,7 +28,7 @@ description: Conversion table and steps for moving MUI sx to the styled API whil
 | `width: 1` / `width: 0.5`（0より大きく1以下） | `'100%'` / `'50%'`。`height`・`min/maxWidth`・`min/maxHeight` も同じ |
 | `width: 300`（1より大きい数値） | `300`（px） |
 | `maxWidth: 'md'` | `theme.breakpoints.values.md`（px の数値） |
-| `borderRadius: 2` | `theme.shape.borderRadius * 2`。文字列ならそのまま |
+| `borderRadius: 2` | 数値のテーマなら`theme.shape.borderRadius * 2`、文字列のテーマなら`calc()`で2倍にする（下の注を参照）。`borderRadius: 1`は`theme.shape.borderRadius`。文字列ならそのまま |
 | `border: 1`（`borderTop` なども） | `'1px solid'` |
 | `boxShadow: 3` | `theme.shadows[3]` |
 | `zIndex: 'modal'` | `theme.zIndex.modal` |
@@ -40,6 +40,12 @@ description: Conversion table and steps for moving MUI sx to the styled API whil
 | `'&:hover': { mt: 1 }` などの入れ子 | 入れ子のまま移す。中の値にも同じ規則を適用する |
 | `(theme) => ({ ... })` | styled の関数の中身としてそのまま移す |
 | `theme.palette.mode === 'dark' ? a : b` | 明るい側を基本値にし、`...theme.applyStyles('dark', { ... })` で上書き |
+
+`theme.shape.borderRadius`の型は数値か文字列のどちらかなので、そのまま掛けるとTypeScriptで型の誤りになる。2倍以上は次の形で書く。
+
+```ts
+borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 2 : `calc(${theme.shape.borderRadius} * 2)`,
+```
 
 ## 条件で変わる sx
 

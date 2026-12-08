@@ -27,7 +27,7 @@ export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
 
 const StatusPanelContainer = styled('div')(({ theme }) => ({
   padding: theme.spacing(1.5),
-  borderRadius: theme.shape.borderRadius * 1,
+  borderRadius: theme.shape.borderRadius,
   backgroundColor: theme.vars.palette.action.hover,
   textAlign: 'center',
 }));

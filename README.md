@@ -256,7 +256,7 @@ Without a key, Claude applies the same criteria itself. You never need a key to 
 | `color: 'text.secondary'` | `theme.vars.palette.text.secondary` |
 | `width: 1`, `width: 0.5` | `'100%'`, `'50%'` |
 | `maxWidth: 'md'` | `theme.breakpoints.values.md` |
-| `borderRadius: 2` | `theme.shape.borderRadius * 2` |
+| `borderRadius: 2` | `theme.shape.borderRadius * 2` when it is a number, `calc(… * 2)` when it is a string (`borderRadius: 1` becomes `theme.shape.borderRadius`) |
 | `border: 1` | `'1px solid'` |
 | `boxShadow: 3` / `zIndex: 'modal'` | `theme.shadows[3]` / `theme.zIndex.modal` |
 | `typography: 'body2'` | `...theme.typography.body2` |
