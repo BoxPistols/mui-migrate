@@ -199,7 +199,7 @@ Action は tag か commit SHA で固定してください。
 
 ## Web の変換ツール
 
-貼り付けたコードを変換し、結果と差分を並べて表示する1ページのツールです。Release のたびに GitHub Pages に配置されます。手元では `npm run web:build` で作れます。
+貼り付けたコードを変換し、結果と差分を並べて表示する1ページのツールです。https://mui-migrate.netlify.app/converter/ で公開しています。手元では `npm run web:build` で作れます。
 
 - どの `sx` を変換するかを選び、生成されるコンポーネントの名前を変え、コードと差分の表示を切り替えられます
 - 各 `sx` に「変換できる」「注意あり」「手作業か AI」の区分と理由を表示します
@@ -327,12 +327,18 @@ docs/             状態、対応の一覧、CLAUDE.md に足す数行
    git push -u origin main
    ```
 
-4. **Settings → Pages** で、ソースを **GitHub Actions** にする
-5. tag を push してリリースする。ESLint プラグインの tarball が Release に付き、Web の変換ツールが配置されます
+4. tagをpushしてリリースする。ESLintプラグインのtarballがReleaseに付きます
 
    ```bash
    git tag v0.1.0
    git push origin v0.1.0
+   ```
+
+5. 比較の画面とWebの変換ツールはNetlifyに手元から配置します。検査と測定の結果が手元にしか無いため、Netlify側ではビルドしません。`visual-test`で`npm run compare`と`npm run bench`を実行してから、次を実行します
+
+   ```bash
+   npm run site:build
+   netlify deploy --no-build --prod --dir dist/site
    ```
 
 ## ライセンス

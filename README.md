@@ -197,7 +197,7 @@ Pin the action to a tag or a commit SHA.
 
 ## Web converter
 
-A single-page tool that converts pasted code and shows the result and the diff side by side. It is published to GitHub Pages on each release, and can be built locally with `npm run web:build`.
+A single-page tool that converts pasted code and shows the result and the diff side by side. It is published at https://mui-migrate.netlify.app/converter/, and can be built locally with `npm run web:build`.
 
 - Choose which `sx` to convert, rename the generated components, and switch between code and diff views
 - Each `sx` is marked as convertible, convertible with notes, or needing manual / AI work, with the reason
@@ -313,12 +313,18 @@ docs/             Status, action catalogue, CLAUDE.md snippet
    git push -u origin main
    ```
 
-4. In **Settings → Pages**, set the source to **GitHub Actions**
-5. Release by pushing a tag. This attaches the ESLint plugin tarball to the Release and deploys the web converter:
+4. Release by pushing a tag. This attaches the ESLint plugin tarball to the Release:
 
    ```bash
    git tag v0.1.0
    git push origin v0.1.0
+   ```
+
+5. The comparison screen and the web converter are deployed to Netlify from your machine. The check and benchmark results exist only locally, so Netlify does not build the site. Run `npm run compare` and `npm run bench` in `visual-test`, then:
+
+   ```bash
+   npm run site:build
+   netlify deploy --no-build --prod --dir dist/site
    ```
 
 ## License

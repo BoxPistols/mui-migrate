@@ -1,8 +1,12 @@
 // src の部品と packages/core の engine を1つの HTML に組み立てる。使い方: node build.mjs
 import fs from "node:fs";
+import { FAVICON_SVG, logoSvg } from "../brand/logo.mjs";
 const read = (p) => fs.readFileSync(new URL(p, import.meta.url), "utf8");
 let html = read("./src/shell.html");
 html = html.replace("/*STYLE*/", read("./src/style.css"));
+// 1つのHTMLだけで配れるよう、ファビコンもファイルにせずdata URIで埋め込む
+html = html.replace("/*FAVICON*/", `data:image/svg+xml,${encodeURIComponent(FAVICON_SVG)}`);
+html = html.replace("<!--LOGO-->", logoSvg());
 html = html.replace("/*SAMPLE*/", JSON.stringify(read("../engine/test/fixtures/task-list.input.tsx")).replace(/<\//g, "<\\/"));
 html = html.replace("/*ENGINE*/", read("../engine/engine.js"));
 html = html.replace("/*UI*/", read("./src/ui.js"));

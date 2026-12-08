@@ -22,6 +22,10 @@ const outDir = join(here, 'src/generated');
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 cpSync(join(root, 'sandbox/src/theme.ts'), join(outDir, 'theme.ts'));
+// ロゴの形はbrand/logo.mjsだけが持つ。vite の配信範囲の外にあるので、ここで写しを置く
+const brand = await import(join(root, 'brand/logo.mjs'));
+writeFileSync(join(outDir, 'favicon.svg'), brand.FAVICON_SVG);
+writeFileSync(join(outDir, 'logo.json'), JSON.stringify({ path: brand.LOGO_PATH }));
 
 const manifest = [];
 for (const fileName of readdirSync(srcDir).filter((f) => f.endsWith('.tsx'))) {

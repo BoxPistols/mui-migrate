@@ -14,7 +14,7 @@
 - `disable-model-invocation: true` の Skill をスラッシュコマンドで呼んだときに、Claude が実行を拒む報告がある（Claude Code の既知の問題）。起きたらこの指定を外す
 - Web の AI 機能を本物の Claude で使ったときの提案の質
 - Jev の本物の API（エンドポイントと応答の形は設計資料どおりに書いたが未実行）
-- GitHub Actions（ci.yml / release.yml）。Pages の配置はリポジトリ設定が必要
+- GitHub Actions（ci.yml / release.yml）
 
 ## 分かっている制約
 - `{` の直後に書かれたコメント（`'&:hover': { // …`）は変換で消える。それ以外のコメントは残る

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import manifest from './generated/manifest.json';
 import rulesData from './generated/rules.json';
+import logoData from './generated/logo.json';
 import { themeOptions } from './generated/theme';
 import './fonts';
 import './app.css';
@@ -57,6 +58,15 @@ const theme = createTheme({ ...themeOptions, cssVariables: { colorSchemeSelector
 const params = new URLSearchParams(location.search);
 
 // iframeの中で1つの手順だけを描く。検査のスクリーンショットもこの表示を撮る
+// 名前の文字が並ぶので、読み上げではマークを飛ばす
+function Logo() {
+  return (
+    <svg className="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="currentColor" fillRule="evenodd" d={logoData.path} />
+    </svg>
+  );
+}
+
 function RenderView() {
   const component = params.get('component') ?? '';
   const step = params.get('step') ?? '0';
@@ -663,6 +673,7 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
     <div className="app">
       <header className="toolbar">
         <div className="brand">
+          <Logo />
           <span className="brand-name">mui-migrate</span>
         </div>
         <TopNav view="process" />
@@ -849,6 +860,7 @@ function App() {
     <div className="app">
       <header className="toolbar">
         <div className="brand">
+          <Logo />
           <span className="brand-name">mui-migrate</span>
         </div>
         <TopNav view={view} />
