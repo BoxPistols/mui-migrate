@@ -7,7 +7,7 @@ const rules = loadRules();
 const REQUIRED = ["何が問題か", "どう直すか", "アンチパターン", "正解例", "確かめ方"];
 
 test("解説はすべて決まった見出しと、MUI公式のページを持つ", () => {
-  for (const r of Object.values(rules).filter((r) => r.id !== "qa")) {
+  for (const r of Object.values(rules).filter((r) => !["qa", "start"].includes(r.id))) {
     assert.deepEqual(r.sections.map((s) => s.heading), REQUIRED, r.id);
     assert.ok(r.refs.length > 0, `${r.id}: refs が無い`);
     for (const ref of r.refs) assert.match(ref.url, /^https:\/\/mui\.com\//, `${r.id}: ${ref.url}`);
@@ -40,4 +40,30 @@ test("変換の記録が、存在する解説に結びつく", () => {
 test("Markdown の HTML は文字を escape する", async () => {
   const { renderMarkdown } = await import("./rules.mjs");
   assert.equal(renderMarkdown("`<div>` と <b>"), "<p><code>&lt;div&gt;</code> と &lt;b&gt;</p>");
+});
+
+test("入口のページは使い分けの表を持ち、表の解説へのリンクはすべて存在する解説を指す", () => {
+  const start = rules.start;
+  assert.ok(start, "start.mdが無い");
+  const table = start.sections.find((s) => s.heading === "使い分けの表");
+  assert.ok(table, "使い分けの表が無い");
+  const ids = [...table.html.matchAll(/href="#guide\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+  const ruleIds = Object.keys(rules).filter((id) => !["qa", "start"].includes(id));
+  for (const id of ids) assert.ok(rules[id], `${id} の解説が無い`);
+  for (const id of ruleIds) assert.ok(ids.includes(id), `${id} が使い分けの表から引かれていない`);
+});
+
+test("各解説は入口のページへリンクする", () => {
+  for (const r of Object.values(rules).filter((r) => !["qa", "start"].includes(r.id))) {
+    assert.ok(r.sections.some((s) => s.html.includes('href="#guide/start"')), r.id);
+  }
+});
+
+test("Markdownの表と、解説どうしのリンクをHTMLにする", async () => {
+  const { renderMarkdown } = await import("./rules.mjs");
+  const html = renderMarkdown("| 場面 | 解説 |\n|---|---|\n| 1か所 | [sx](one-off-sx.md) |");
+  assert.equal(
+    html,
+    '<div class="table-scroll"><table><thead><tr><th scope="col">場面</th><th scope="col">解説</th></tr></thead><tbody><tr><td>1か所</td><td><a href="#guide/one-off-sx">sx</a></td></tr></tbody></table></div>',
+  );
 });

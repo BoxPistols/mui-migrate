@@ -41,6 +41,8 @@ MUI公式の「Performance tradeoffs」は、行がとても多く速さが問�
 </Box>
 ```
 
+ほかの書き方（sx・styled・テーマ・props/CSS変数）とどう使い分けるかは、[はじめに](start.md)の「使い分けの表」にあります。
+
 ## アンチパターン
 
 ```tsx

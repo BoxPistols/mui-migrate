@@ -37,10 +37,22 @@ const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace
 function inline(text) {
   return escapeHtml(text)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
+    // 解説どうしのリンク（start.md）は、GitHubではファイルを、画面では同じページの解説を開く
+    .replace(/\[([^\]]+)\]\(([a-z0-9-]+)\.md\)/g, '<a href="#guide/$2">$1</a>');
 }
 
-// 解説で使う書き方（段落・箇条書き・コード・小見出し・リンク）だけを HTML にする
+const cells = (row) => row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+
+// 「| 見出し | … |」の行が続いたものを表にする。2行目は区切りの行
+function renderTable(rows) {
+  const [head, , ...body] = rows.map(cells);
+  const th = head.map((c) => `<th scope="col">${inline(c)}</th>`).join("");
+  const tr = body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("");
+  return `<div class="table-scroll"><table><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
+}
+
+// 解説で使う書き方（段落・箇条書き・コード・小見出し・リンク・表）だけをHTMLにする
 export function renderMarkdown(md) {
   const out = [];
   const lines = md.split("\n");
@@ -60,6 +72,14 @@ export function renderMarkdown(md) {
       const code = [];
       for (i++; i < lines.length && !lines[i].startsWith("```"); i++) code.push(lines[i]);
       out.push(`<pre class="snippet"><code>${escapeHtml(code.join("\n"))}</code></pre>`);
+      continue;
+    }
+    if (line.startsWith("|")) {
+      flush();
+      const rows = [];
+      for (; i < lines.length && lines[i].startsWith("|"); i++) rows.push(lines[i]);
+      i--;
+      out.push(renderTable(rows));
       continue;
     }
     const h = line.match(/^(#{3,4})\s+(.*)$/);
@@ -115,6 +135,7 @@ export function loadRules(dir = RULES_DIR) {
 }
 
 const RULE_ORDER = [
+  "start",
   "one-off-sx",
   "loop-sx-to-styled",
   "dynamic-sx-in-loop",

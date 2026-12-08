@@ -13,6 +13,7 @@ description: Explain why an MUI styling change was made (or should be made), cit
 
 | ファイル | 扱う書き方 |
 |---|---|
+| `start.md` | 道具の入れ方と使い方、sx・styled・テーマ・props/CSS変数の使い分けの表、用語（variantの3つの意味など） |
 | `one-off-sx.md` | 1か所だけの調整はsxのまま残す |
 | `loop-sx-to-styled.md` | ループの中のsxをstyledにする |
 | `dynamic-sx-in-loop.md` | ループの変数で変わる見た目（props・variants・CSS変数） |
@@ -22,6 +23,8 @@ description: Explain why an MUI styling change was made (or should be made), cit
 | `raw-length-spacing.md` | 余白をテーマの間隔の倍数で書く |
 | `theme-variants.md` | 何度も出てくる見た目をテーマにまとめる |
 | `qa.md` | よくある疑問とその答え |
+
+どの書き方を選ぶかの説明は、`start.md`の「使い分けの表」を基準にする。ユーザーがmui-migrateの入れ方や動かし方を知らないときは、`start.md`の該当する節を示す。
 
 Hookやconvertの出力にある「解説: …（ファイルの場所）」の行は、どの解説に当たるかを示している。その行があれば、そのファイルを読む。
 
