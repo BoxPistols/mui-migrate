@@ -802,7 +802,6 @@ body {
   list-style: none;
   display: grid;
   gap: 2px;
-  counter-reset: guide;
 }
 
 .guide-nav li a {
@@ -817,12 +816,73 @@ body {
   text-decoration: none;
 }
 
+/* 番号は読む順。検索で絞っても元の順の番号のままにするので、数えずに属性から出す */
 .guide-nav ol li a::before {
-  counter-increment: guide;
-  content: counter(guide, decimal-leading-zero);
+  content: attr(data-index);
   flex: none;
   color: var(--ink-sub);
   font: 500 var(--font-s) / 1 var(--mono);
+}
+
+.guide-search {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-5);
+  padding: 0 var(--space-3);
+}
+
+.guide-search label {
+  color: var(--ink-sub);
+  font-size: var(--font-s);
+  font-weight: 600;
+}
+
+.guide-search input {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 var(--font-m) / 1.4 var(--sans);
+}
+
+.guide-search input::placeholder {
+  color: var(--ink-sub);
+}
+
+.guide-search-count {
+  margin: 0;
+  color: var(--ink-sub);
+  font-size: var(--font-s);
+}
+
+.guide-empty {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-6);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.guide-empty p {
+  margin: 0;
+}
+
+.guide-empty code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-sunken);
+  font: 400 max(0.92em, 14px) var(--mono);
+}
+
+/* 検索で当たった語。色だけに頼らないよう下線も付ける */
+::highlight(guide-search) {
+  background-color: rgba(255, 196, 0, 0.45);
+  color: inherit;
+  text-decoration: underline;
 }
 
 .guide-nav li a:hover {
