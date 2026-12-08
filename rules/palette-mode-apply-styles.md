@@ -16,7 +16,9 @@ mui-migrateの見本では、変換前の`StatusPanel`がダークで白いパ�
 
 ## どう直すか
 
-明るいときの値を普通に書き、ダークのときの値を`theme.applyStyles('dark', { ... })`に分けます。sxでは配列の形で書きます。
+明るいときの値を普通に書き、ダークのときの値を`theme.applyStyles('dark', { ... })`に分けます。sxでは配列の形で書きます。sxは`[{ ... }, (theme) => ({ ... })]`のように配列も受け取り、前から順に重ねて当てます。テーマを使う部分だけを関数にして、配列の2つ目に置きます。
+
+自分のプロジェクトがCSS変数のテーマかどうかは、テーマを作るコード（`createTheme`）に`cssVariables: true`があるかで分かります。ブラウザの開発者ツールで`<html>`の要素に`--mui-palette-`で始まる変数が並んでいれば、CSS変数のテーマです。
 
 `theme.applyStyles`で当てた見た目は、外で書いた見た目より強く当たります（公式ドキュメントに記載）。あとから上書きしたいときは、上書きする側も`theme.applyStyles`で書いてください。
 
@@ -31,11 +33,28 @@ mui-migrateの見本では、変換前の`StatusPanel`がダークで白いパ�
 ## 正解例
 
 ```tsx
-<Paper sx={[{ p: 2, bgcolor: 'common.white' }, (theme) => theme.applyStyles('dark', { bgcolor: '#1c2320' })]} />
+<Paper
+  sx={[
+    // 明るいときの見た目
+    { p: 2, bgcolor: 'common.white' },
+    // ダークのときだけ上書きする見た目
+    (theme) => theme.applyStyles('dark', { bgcolor: '#1c2320' }),
+  ]}
+/>
+```
+
+styledで書くときは、明るいときの見た目のあとに`...theme.applyStyles('dark', { ... })`を広げて置きます。
+
+```tsx
+const Panel = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(2),
+  backgroundColor: theme.vars.palette.common.white,
+  ...theme.applyStyles('dark', { backgroundColor: '#1c2320' }),
+}));
 ```
 
 ダークの`#1c2320`は直書きの色のままです。どのテーマの色に当てるかは人が決めます（「直書きの色はテーマの色にする」を参照）。
 
 ## 確かめ方
 
-`nr compare`では、この直しをした手順のダークだけに差が出ます。これは直したことによる「意図した差」で、画面でも分けて表示します。ダークで文字が読めるようになったことを画面で確かめてください。
+`npm run compare`（手順は[はじめに](start.md)の「見た目が変わっていないか確かめる」）では、この直しをした手順のダークだけに差が出ます。これは直したことによる「意図した差」で、画面でも分けて表示します。ダークで文字が読めるようになったことを画面で確かめてください。

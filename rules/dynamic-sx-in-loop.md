@@ -19,8 +19,8 @@ refs:
 値の種類で、渡し方を選びます。
 
 - 状態が数種類に決まるもの（進み具合が「遅れ」「順調」など）は、propsで状態を渡し、styledの`variants`で見た目を切り替えます。状態に名前が付くので、条件がJSXから消えます
-- 幅や割合のように連続した値は、CSS変数で渡します。MUIの公式ドキュメントは、値ごとにスタイルを作らないこの方法を勧めています（"This approach avoids inserting unnecessary style tags into the DOM"）
-- 1か所だけで、行数も少ないなら、sxのまま残しても構いません。速さの差は小さく（Q&Aの「styledにすると速くなりますか」を参照）、無理に部品にすると読みにくくなります
+- 幅や割合のように連続した値は、CSS変数で渡します。MUIの公式ドキュメントは、値ごとにスタイルを作らないこの方法を勧めています（"This approach avoids inserting unnecessary style tags into the DOM"、和訳：この方法は、不要なstyleタグをDOMに足さずに済む）
+- 1か所だけで、行数も少ないなら、sxのまま残しても構いません。速さの差は小さく（Q&Aの「styledにすると速くなりますか」を参照）、無理に部品にすると読みにくくなります。行数の目安は、画面に一度に出る行が100行程度までです。mui-migrateの測定では、100行の再描画でsxとstyledの差は1ms未満でした
 
 ほかの書き方（sx・styled・テーマ・props/CSS変数）とどう使い分けるかは、[はじめに](start.md)の「使い分けの表」にあります。
 
@@ -33,6 +33,13 @@ refs:
 ```
 
 ## 正解例
+
+正解例に出てくる書き方は次のとおりです。
+
+- `theme.vars.palette.…`：CSS変数のテーマで色を参照する書き方です。ライトとダークの切り替えに追従します（Q&Aの「theme.varsとtheme.paletteは、どちらを使いますか」を参照）
+- `shouldForwardProp`：`late`のように見た目のためだけに足したpropsを、元の部品（Chip）やHTMLに渡さないための指定です。渡すと、知らない属性としてブラウザの警告が出ます
+- `variants`：propsの値ごとに見た目を切り替える設定です。条件に合ったときだけ`style`が重なります
+- `as React.CSSProperties`：TypeScriptの`style`の型は`--progress`のような自分で決めたCSS変数の名前を知らないので、型を合わせるために付けます
 
 ```tsx
 // 状態に名前を付け、見た目は variants で切り替える
@@ -56,4 +63,4 @@ const Bar = styled('div')({ width: 'var(--progress)' });
 
 ## 確かめ方
 
-状態ごとの見た目が変わっていないことを、`nr compare`か画面で確かめます。境目の値（この例では19と20）を含むデータで見るのが確実です。
+状態ごとの見た目が変わっていないことを、`npm run compare`（手順は[はじめに](start.md)の「見た目が変わっていないか確かめる」）か画面で確かめます。境目の値（この例では19と20）を含むデータで見るのが確実です。

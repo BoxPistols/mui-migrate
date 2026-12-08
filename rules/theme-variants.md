@@ -19,7 +19,9 @@ refs:
 - すべてのChipに当てたい見た目は、テーマの`components.MuiChip.styleOverrides`に書きます。使う側は普通に`<Chip>`と書くだけになります
 - 一部のChipだけに当てたい見た目は、テーマの`components.MuiChip.variants`に名前を付けて登録し、`<Chip variant="status">`のように選びます
 
-この直しはプロジェクト全体の見た目に関わるので、mui-migrateは自動では行いません。auditの結果で、同じ値の組み合わせが何度も出てくる箇所を見つけ、人が判断してください。
+`styleOverrides`は、sxを書いていなかったChipも含め、プロジェクトのすべてのChipの見た目を変えます。直したい箇所以外のChipも変わることを前提に、影響する画面を確かめてください。
+
+この直しはプロジェクト全体の見た目に関わるので、mui-migrateは自動では行いません。auditの結果で、同じ値の組み合わせが何度も出てくる箇所を見つけ、人が判断してください。目安は、2つ以上の画面で同じ組み合わせが出てくることです。1つの画面の中だけで繰り返しているならstyledの部品にします。
 
 ほかの書き方（sx・styled・テーマ・props/CSS変数）とどう使い分けるかは、[はじめに](start.md)の「使い分けの表」にあります。
 
@@ -46,6 +48,28 @@ const theme = createTheme({
 
 // 使う側は既定の Chip のまま
 <Chip label="完了" />
+```
+
+一部のChipだけに当てるときは、`variants`に名前を付けて登録します。TypeScriptでは、新しい名前を`variant`に渡せるよう、型の宣言も足します。
+
+```tsx
+// theme.ts
+declare module '@mui/material/Chip' {
+  interface ChipPropsVariantOverrides {
+    status: true;
+  }
+}
+
+const theme = createTheme({
+  components: {
+    MuiChip: {
+      variants: [{ props: { variant: 'status' }, style: { borderRadius: 4, fontWeight: 600 } }],
+    },
+  },
+});
+
+// 使う側はvariantで選ぶ
+<Chip variant="status" label="完了" />
 ```
 
 ## 確かめ方
