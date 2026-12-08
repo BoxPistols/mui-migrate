@@ -329,52 +329,148 @@ function StepExplain({ entry, step }: { entry: Entry; step: Step }) {
   );
 }
 
+// 検索の語は空白で区切り、すべての語を含むものを残す。大文字と小文字は区別しない
+const termsOf = (query: string) => query.toLowerCase().split(/\s+/).filter(Boolean);
+const matches = (text: string, terms: string[]) => {
+  const t = text.toLowerCase();
+  return terms.every((term) => t.includes(term));
+};
+const ruleText = (r: Rule) => [r.title, r.summary, ...r.sections.map((s) => `${s.heading}\n${s.markdown}`)].join('\n');
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+// 当たった語に色を付ける。DOMを書き換えずに済むCSS Custom Highlight APIを使い、無いブラウザでは色を付けない
+function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms: string[]) {
+  // 表示される内容は検索の語だけで決まるので、語が変わったときだけ数え直す
+  const key = terms.join(' ');
+  useEffect(() => {
+    const highlights = (CSS as unknown as { highlights?: Map<string, unknown> }).highlights;
+    const HighlightCtor = (window as unknown as { Highlight?: new (...ranges: Range[]) => unknown }).Highlight;
+    if (!highlights || !HighlightCtor) return;
+    highlights.delete('guide-search');
+    const root = rootRef.current;
+    if (!root || terms.length === 0) return;
+    const ranges: Range[] = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent?.toLowerCase() ?? '';
+      for (const term of terms) {
+        for (let i = text.indexOf(term); i !== -1; i = text.indexOf(term, i + term.length)) {
+          const range = new Range();
+          range.setStart(node, i);
+          range.setEnd(node, i + term.length);
+          ranges.push(range);
+        }
+      }
+    }
+    highlights.set('guide-search', new HighlightCtor(...ranges));
+    return () => {
+      highlights.delete('guide-search');
+    };
+    // terms は key と同じ内容なので、依存には key を置く
+  }, [key, rootRef]);
+}
+
 function GuideView({ selected }: { selected?: string }) {
   const rules = RULES.filter((r) => r.id !== 'qa');
   const qa = RULE_BY_ID.qa;
+  const [query, setQuery] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const terms = termsOf(query);
+  const searching = terms.length > 0;
+  const shownRules = rules.map((r, i) => ({ rule: r, index: i })).filter(({ rule }) => !searching || matches(ruleText(rule), terms));
+  const shownQa = (qa?.sections ?? []).map((s, i) => ({ section: s, index: i })).filter(({ section }) => !searching || matches(`${section.heading}\n${section.markdown}`, terms));
+  const total = shownRules.length + shownQa.length;
+  useSearchHighlight(bodyRef, terms);
   useEffect(() => {
     if (selected) document.getElementById(/^qa/.test(selected) ? selected : `rule-${selected}`)?.scrollIntoView({ block: 'start' });
   }, [selected]);
+  // 「/」で検索欄へ移る。文字を入力している最中は奪わない
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.isContentEditable) return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   return (
     <div className="guide">
       <nav className="guide-nav" aria-label="解説の一覧">
-        <h2>書き方の解説</h2>
-        <ol>
-          {rules.map((r) => (
-            <li key={r.id}>
-              <a href={`#guide/${r.id}`} aria-current={selected === r.id ? 'true' : undefined}>
-                {r.title}
-              </a>
-            </li>
-          ))}
-        </ol>
-        {qa && (
+        <div className="guide-search" role="search">
+          <label htmlFor="guide-search-input">解説とQ&Aを探す</label>
+          <input
+            ref={inputRef}
+            id="guide-search-input"
+            type="search"
+            value={query}
+            placeholder="例: applyStyles、ダーク、余白"
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setQuery('');
+            }}
+            aria-describedby="guide-search-count"
+          />
+          <p id="guide-search-count" className="guide-search-count" aria-live="polite">
+            {searching ? `${total}件が当たりました` : '「/」キーでここに移れます'}
+          </p>
+        </div>
+        {shownRules.length > 0 && (
+          <>
+            <h2>書き方の解説</h2>
+            <ol>
+              {shownRules.map(({ rule: r, index }) => (
+                <li key={r.id}>
+                  <a href={`#guide/${r.id}`} data-index={pad2(index + 1)} aria-current={selected === r.id ? 'true' : undefined}>
+                    {r.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+        {qa && shownQa.length > 0 && (
           <>
             <h2>
               <a href="#guide/qa">よくある疑問</a>
             </h2>
             <ul>
-              {qa.sections.map((s, i) => (
+              {shownQa.map(({ section: s, index }) => (
                 <li key={s.heading}>
-                  <a href={`#guide/qa-${i}`} dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
+                  <a href={`#guide/qa-${index}`} dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
                 </li>
               ))}
             </ul>
           </>
         )}
       </nav>
-      <div className="guide-body">
-        <p className="guide-lead">
-          mui-migrateが直す・指摘する書き方ごとに、何が問題か、どう直すかを、アンチパターンと正解例で説明します。根拠はMUI公式のドキュメントです。同じ解説が、CLIの出力とClaude Codeのsx-explainスキルからも引かれます。
-        </p>
-        {rules.map((r) => (
+      <div className="guide-body" ref={bodyRef}>
+        {!searching && (
+          <p className="guide-lead">
+            mui-migrateが直す・指摘する書き方ごとに、何が問題か、どう直すかを、アンチパターンと正解例で説明します。根拠はMUI公式のドキュメントです。同じ解説が、CLIの出力とClaude Codeのsx-explainスキルからも引かれます。
+          </p>
+        )}
+        {searching && total === 0 && (
+          <div className="guide-empty">
+            <p>「{query.trim()}」を含む解説とQ&Aはありません。</p>
+            <p>
+              語を減らすか、別の言い方（英語の名前なら<code>sx</code>、<code>styled</code>、<code>theme</code>など）で探してください。
+            </p>
+            <button type="button" onClick={() => setQuery('')}>
+              検索をやめてすべて表示する
+            </button>
+          </div>
+        )}
+        {shownRules.map(({ rule: r }) => (
           <RuleArticle key={r.id} rule={r} />
         ))}
-        {qa && (
+        {qa && shownQa.length > 0 && (
           <section className="qa" id="qa">
             <h2>よくある疑問</h2>
-            {qa.sections.map((s, i) => (
-              <details key={s.heading} id={`qa-${i}`} open>
+            {shownQa.map(({ section: s, index }) => (
+              <details key={s.heading} id={`qa-${index}`} open>
                 <summary dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
                 <Html html={s.html} />
               </details>
