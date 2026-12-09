@@ -139,6 +139,8 @@ body {
 
 .segmented {
   display: inline-flex;
+  /* 狭い画面で項目が幅に収まらないときは折り返す（横に送る形だと、隠れた項目に気づけない） */
+  flex-wrap: wrap;
   padding: 2px;
   gap: 2px;
   border-radius: calc(var(--radius) + 3px);
