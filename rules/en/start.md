@@ -19,11 +19,12 @@ MUI components have three places to write styles.
 
 mui-migrate finds styles written in `sx` that are in the wrong place (`sx` inside loops, hardcoded colors and lengths, and so on) and rewrites them without changing the appearance. It rewrites them using the same rules MUI uses to interpret `sx` values (`p: 2` is 16px, not 2px).
 
-The tool can be used in three forms.
+The tool can be used in four forms.
 
 - Claude Code plugin: right after the AI writes code, it checks only the changed lines and has the AI fix them. If you ask "why was this changed?", it answers by citing the guides on this site
 - CLI (commands): `audit` lists the issues, and `convert` shows the rewrite as a diff. It works without the plugin
-- Comparison UI: converts the bundled samples (two files in `sandbox/src/components`) one place at a time and shows the appearance before and after side by side. The guides and the performance measurements can also be read there
+- ESLint rules: report issues in the editor and in CI, and fix them with `eslint --fix`. They also cover code written without AI
+- Comparison UI: converts the bundled samples (three files in `sandbox/src/components`) one place at a time and shows the appearance before and after side by side. The guides and the performance measurements can also be read there
 
 ## Decision table
 
@@ -67,6 +68,14 @@ npm ci
 
 The CLI reads code using the `typescript` installed in the target project. `npm install` must have been run in the target project.
 
+Run `init` once in the top-level folder of your project. It creates the settings file (`.claude/mui-migrate/config.json`) and prints the lines to add for ESLint and a pre-commit check, ready to paste.
+
+```bash
+node <path-to-mui-migrate>/cli/mui-migrate.mjs init
+```
+
+Add the two printed lines to `eslint.config.js`. ESLint then reports the issues, and `eslint --fix` (or your editor's fix-on-save) fixes them. Only changes that keep the same look are made. `sx` inside a loop becomes a `styled` component, and colors and spacing that the `tokens` setting maps become theme values. Places a person has to decide, such as `sx` that references a loop variable, are reported and left alone.
+
 ## Running
 
 Run the commands from the top-level folder of your project (where `package.json` is). `<path-to-mui-migrate>` is the folder you cloned above.
@@ -100,8 +109,8 @@ node <path-to-mui-migrate>/cli/mui-migrate.mjs check
 `audit` lists the `sx` locations as a table in order of priority. Run on the bundled samples, the top of the output looks like this.
 
 ```
-sx: 15 locations (2 files)  HIGH 6 / MEDIUM 2 / LOW 7
-Hardcoded colors 2 / hardcoded lengths 1
+sx: 22 locations (3 files)  HIGH 9 / MEDIUM 6 / LOW 7
+Hardcoded colors 7 / hardcoded lengths 9
 
 | Priority | Location | Element | Loop | Keys | Hardcoded |
 |---|---|---|---|---|---|
@@ -168,7 +177,7 @@ When you get the AI's answer, check that the diff is not larger than expected (t
 
 ## Glossary
 
-- Samples: `TaskList.tsx` and `StatusPanel.tsx` in `sandbox/src/components`, bundled with mui-migrate. They let you try the tool without touching your own project
+- Samples: the three files in `sandbox/src/components`, bundled with mui-migrate. `TaskList.tsx` shows `sx` inside a loop, `StatusPanel.tsx` shows a `palette.mode` branch, and `SummaryCard.tsx` shows a `Box` whose `sx` hard-codes colors and spacing. They let you try the tool without touching your own project
 - Comparison UI: the comparison screens (`visual-test`, http://localhost:5180/). It has the pages "Conversion steps", "Guides and Q&A", and "Performance"
 - Token: the name of a value registered in the theme (`text.primary`, `divider`, and so on). Used instead of hardcoded values
 - variant (Typography prop): a prop that selects a combination of text size and weight (`<Typography variant="h6">`)

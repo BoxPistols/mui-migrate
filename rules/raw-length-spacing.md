@@ -17,6 +17,8 @@ sxの余白（`p`、`m`、`gap`など）は数値で書きます。数値は8倍
 
 styledでは`theme.spacing(2)`と書きます。
 
+4px刻みに当たる値（`'16px'`など）は、プロジェクトの設定（`.claude/mui-migrate/config.json`の`tokens.spacingUnit`）に`theme.spacing(1)`のpx（MUIの既定は8）を書いておくと、CLIの`convert`とESLintの`--fix`が数値に置き換えます（`'16px'`は`2`）。mui-migrateはテーマを読まないので、書かれていなければ置き換えません。
+
 ほかの書き方（sx・styled・テーマ・props/CSS変数）とどう使い分けるかは、[はじめに](start.md)の「使い分けの表」にあります。
 
 ## アンチパターン

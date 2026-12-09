@@ -151,7 +151,8 @@ const RULE_ORDER = [
 export function ruleForChange(text) {
   if (/^typography:/.test(text)) return "typography-variant";
   if (/palette\.mode/.test(text)) return "palette-mode-apply-styles";
-  if (/common\.(white|black)|直書きの色/.test(text)) return "raw-color-token";
+  if (/common\.(white|black)|直書きの色|→ '(?:divider|[a-z]+\.[\w.]+)'$/.test(text)) return "raw-color-token";
+  if (/: '-?[\d.]+px' → -?[\d.]+$/.test(text)) return "raw-length-spacing";
   return "one-off-sx";
 }
 
@@ -160,7 +161,7 @@ export function ruleForStep(step) {
 }
 
 export function ruleForSkipReason(text) {
-  if (/変数 .* を参照|配列の sx|三項演算子で切り替える/.test(text)) return "dynamic-sx-in-loop";
+  if (/変数 .* を参照|配列の sx|三項演算子で切り替える|同じ見た目のまま styled に移せません/.test(text)) return "dynamic-sx-in-loop";
   if (/palette/.test(text)) return "palette-mode-apply-styles";
   return null;
 }

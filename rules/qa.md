@@ -43,7 +43,9 @@ mui-migrateが既定でループの中だけをstyledにするのはこのため
 
 ## theme.varsとtheme.paletteは、どちらを使いますか
 
-テーマに`cssVariables: true`があれば`theme.vars.palette.*`、無ければ`theme.palette.*`です。`theme.vars`は色をCSS変数（`var(--mui-palette-text-secondary)`）で返すので、ライトとダークの切り替えに追従します。mui-migrateは`--no-vars`を付けると`theme.palette`で書きます。
+テーマに`cssVariables: true`があれば`theme.vars.palette.*`、無ければ`theme.palette.*`です。`theme.vars`は色をCSS変数（`var(--mui-palette-text-secondary)`）で返すので、ライトとダークの切り替えに追従します。
+
+CLIの`convert`とESLintの`--fix`は、どちらのテーマか分からなくても動くように、既定では`(theme.vars || theme).palette.*`と書きます。CSS変数のテーマでは`theme.vars`が、そうでないテーマでは`theme`が使われます。MUIの部品自身が使っている書き方で、下の型の設定も要りません。`theme.vars.palette.*`に揃えるときは設定の`useVars`を`true`に（CLIでは`--vars`）、`theme.palette.*`に揃えるときは`false`に（CLIでは`--no-vars`）します。
 
 TypeScriptで`theme.vars`を使うと、「`theme.vars`はundefinedかもしれない」という型の誤りが出ます。MUIの既定では`theme.vars`の型が有効でないためです。プロジェクトのどこか1つのファイル（tsconfig.jsonの対象に入るもの）に、次の1行を足します。
 
@@ -59,7 +61,7 @@ import type {} from '@mui/material/themeCssVarsAugmentation';
 
 ## 直書きの色を、なぜ自動で直さないのですか
 
-`#1c2320`をどのテーマの色に当てるかは、見た目の判断だからです。近い色を機械的に選ぶと、ライトでは合っていてもダークで意図と違う色になることがあります。mui-migrateは、値がまったく同じもの（`#fff`と`common.white`など）だけを直し、それ以外は「人が決める箇所」として知らせます。
+`#1c2320`をどのテーマの色に当てるかは、見た目の判断だからです。近い色を機械的に選ぶと、ライトでは合っていてもダークで意図と違う色になることがあります。mui-migrateは、プロジェクトの設定（`tokens`）に対応が書かれた色だけを直し、それ以外は「人が決める箇所」として知らせます。設定の書き方は「直書きの色はテーマの色にする」の解説にあります。
 
 参考: [Palette: Default colors](https://mui.com/material-ui/customization/palette/#default-colors)
 

@@ -14,7 +14,7 @@ import { getLang, locale, setLang, t, useLang, type Lang } from './i18n';
 
 type DiffOp = { type: 'same' | 'add' | 'del'; text: string };
 type Action =
-  | { kind: 'styled'; line: number; tag: string; name: string; loopDepth: number; rules: string[] }
+  | { kind: 'styled'; line: number; tag: string; name: string; loopDepth: number; changes: string[]; rules: string[] }
   | { kind: 'refine'; line: number; tag: string; changes: string[]; notes: string[]; rules: string[] };
 type Step = { step: number; code: string; diff: DiffOp[]; action: Action | null };
 type Entry = {
@@ -48,19 +48,26 @@ const stepModules = import.meta.glob('./generated/*/step-*.tsx');
 const SAMPLE_PROPS: Record<string, Record<string, unknown>> = {
   TaskList: {
     tasks: [
-      { id: 'a', name: 'サンプルタスク 1', progress: 82, active: true },
-      { id: 'b', name: 'サンプルタスク 2', progress: 15, active: true },
-      { id: 'c', name: 'サンプルタスク 3', progress: 54, active: false },
-      { id: 'd', name: 'サンプルタスク 4', progress: 9, active: true },
+      { id: 'a', name: 'Sample task 1', progress: 82, active: true },
+      { id: 'b', name: 'Sample task 2', progress: 15, active: true },
+      { id: 'c', name: 'Sample task 3', progress: 54, active: false },
+      { id: 'd', name: 'Sample task 4', progress: 9, active: true },
     ],
     selectedId: 'a',
   },
   StatusPanel: {
     metrics: [
-      { label: '進行中', value: '3' },
-      { label: '未着手', value: '5' },
-      { label: '確認待ち', value: '2' },
-      { label: '警告', value: '1', warn: true },
+      { label: 'In progress', value: '3' },
+      { label: 'Not started', value: '5' },
+      { label: 'In review', value: '2' },
+      { label: 'Warnings', value: '1', warn: true },
+    ],
+  },
+  SummaryCard: {
+    items: [
+      { label: 'Open', count: 12 },
+      { label: 'Due this week', count: 5 },
+      { label: 'Done', count: 31 },
     ],
   },
 };
@@ -929,7 +936,7 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
             {step.action?.kind === 'styled' && <span className="tag">{t('ループ内 → styled', 'In a loop → styled')}</span>}
             {step.action?.kind === 'refine' && <span className="tag">{t('sxのまま直す', 'Fix within sx')}</span>}
           </div>
-          {step.action?.kind === 'refine' && (
+          {step.action && step.action.changes.length > 0 && (
             <ul className="changes">
               {step.action.changes.map((c) => (
                 <li key={c}>{msg(c)}</li>

@@ -23,17 +23,14 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
     }
   }
 
-  if (lint.available) {
-    for (const m of lint.messages) {
-      if (inChanged(m.line, changed)) violations.push({ line: m.line, kind: m.ruleId, detail: m.message });
-    }
-  } else {
-    // リンターが使えないときは監査の直書き検知で代わりにする
-    for (const r of [...audit.rawColors, ...audit.rawLengths]) {
-      if (inChanged(r.line, changed)) {
-        violations.push({ line: r.line, kind: "raw-value", detail: `${r.property}: '${r.value}' が直書きです。テーマの値にしてください` });
-      }
-    }
+  const linted = lint.available ? lint.messages.filter((m) => inChanged(m.line, changed)) : [];
+  for (const m of linted) violations.push({ line: m.line, kind: m.ruleId, detail: m.message });
+  // リンターが使えないとき、またはプロジェクトの ESLint に mui-migrate のルールが入っていないときも直書きを見逃さないように、
+  // 監査の直書き検知で補う。リンターが同じ行の同じ値をすでに指摘していれば足さない
+  for (const r of [...audit.rawColors, ...audit.rawLengths]) {
+    if (!inChanged(r.line, changed)) continue;
+    if (linted.some((m) => m.line === r.line && m.message.includes(`'${r.value}'`))) continue;
+    violations.push({ line: r.line, kind: "raw-value", detail: `${r.property}: '${r.value}' が直書きです。テーマの値にしてください` });
   }
 
   const legacyHigh = audit.sites.filter((s) => s.loopDepth > 0 && !overlaps(s, changed));

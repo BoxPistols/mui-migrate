@@ -4,9 +4,8 @@
   const STORE_KEY = "sx2styled:v1";
   const I18N = window.MM_I18N;
   const tr = I18N.tr;
-  // 見本のコードの画面の文字も、英語の表示では英語にする
-  const SAMPLE_TEXT_EN = { "タスク一覧": "Tasks", "最終更新": "Last updated" };
-  const sampleCode = () => (I18N.lang === "en" ? Object.entries(SAMPLE_TEXT_EN).reduce((code, [ja, en]) => code.split(ja).join(en), window.__SAMPLE__) : window.__SAMPLE__);
+  // 見本のコードは、画面に出る文字も英語で書いてあり、どちらの表示でも同じものを使う
+  const sampleCode = () => window.__SAMPLE__;
   // 変換の処理の文言は日本語で返るので、英語の表示のときだけ置き換える
   const msg = (text) => (I18N.lang === "en" ? translateEngineMessage(text) : text);
 

@@ -43,7 +43,9 @@ Reference: [CSS theme variables: Applying dark styles](https://mui.com/material-
 
 ## Should I use theme.vars or theme.palette?
 
-If the theme has `cssVariables: true`, use `theme.vars.palette.*`; otherwise use `theme.palette.*`. `theme.vars` returns colors as CSS variables (`var(--mui-palette-text-secondary)`), so they follow the switch between light and dark. With `--no-vars`, mui-migrate writes `theme.palette`.
+If the theme has `cssVariables: true`, use `theme.vars.palette.*`; otherwise use `theme.palette.*`. `theme.vars` returns colors as CSS variables (`var(--mui-palette-text-secondary)`), so they follow the switch between light and dark.
+
+The CLI `convert` command and ESLint `--fix` write `(theme.vars || theme).palette.*` by default, so the result works without knowing which kind of theme the project has. A CSS variables theme uses `theme.vars`; any other theme uses `theme`. This is the form MUI's own components use, and it does not need the type setup below. To write `theme.vars.palette.*` instead, set `useVars` to `true` in the settings (`--vars` on the CLI); to write `theme.palette.*`, set it to `false` (`--no-vars` on the CLI).
 
 Using `theme.vars` in TypeScript gives a type error saying that `theme.vars` may be undefined. This is because the `theme.vars` types are not enabled by default in MUI. Add the following line to any one file in the project (one included by tsconfig.json).
 
@@ -59,7 +61,7 @@ Names are generated mechanically from the file name and the element name. Rename
 
 ## Why are hardcoded colors not fixed automatically?
 
-Because choosing which theme color `#1c2320` maps to is a visual decision. Picking the nearest color mechanically can give a color that is right in light mode but unintended in dark mode. mui-migrate fixes only values that are exactly equal (such as `#fff` and `common.white`), and reports the rest as places for a person to decide.
+Because choosing which theme color `#1c2320` maps to is a visual decision. Picking the nearest color mechanically can give a color that is right in light mode but unintended in dark mode. mui-migrate fixes only the colors that the project settings (`tokens`) map to a theme color, and reports the rest as places for a person to decide. The guide on replacing hardcoded colors with theme colors shows how to write the settings.
 
 Reference: [Palette: Default colors](https://mui.com/material-ui/customization/palette/#default-colors)
 

@@ -23,7 +23,7 @@ styled の書き方と、sx の値を移すときの変換表は sx-to-styled �
 
 ## 値の書き方
 
-- 色は `theme.vars.palette.*`（CSS 変数が無効なテーマでは `theme.palette.*`）。`#333` や `rgba()` を直接書かない
+- 色は、`.claude/mui-migrate/config.json`の`useVars`に合わせて書く。`true`なら`theme.vars.palette.*`、`false`なら`theme.palette.*`、書かれていなければ`(theme.vars || theme).palette.*`（CSS変数のテーマでもそうでないテーマでも動く。CLIとESLintの自動修正もこの形を出す）。`#333` や `rgba()` を直接書かない
 - 余白は `theme.spacing(n)`。`'13px'` のような値を直接書かない
 - ダークモードで変える見た目は `theme.applyStyles('dark', { ... })` で書く。`palette.mode === 'dark'` の三項演算子は使わない
 - テーマに合う値が無いときは、値を作らずユーザーに確認する（theme-token-mapping スキル）

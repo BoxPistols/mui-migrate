@@ -9,11 +9,12 @@ description: Conversion table and steps for moving MUI sx to the styled API whil
 
 ## 着手前の確認
 
-1. テーマで CSS 変数が有効か確認する。`createTheme({ cssVariables: true, ... })` があれば色は `theme.vars.palette.*`、無ければ `theme.palette.*` を使う。以下の表は有効な場合で書いている
-2. Story の扱いは作業の種類で変える
+1. 色の書き方を決める。`.claude/mui-migrate/config.json`の`useVars`が`true`なら`theme.vars.palette.*`、`false`なら`theme.palette.*`を使う。書かれていなければ`(theme.vars || theme).palette.*`にする（CSS変数のテーマでもそうでないテーマでも動き、`theme.vars`の型の設定も要らない。CLIとESLintの自動修正もこの形を出す）。テーマを読んで有効か無効かを推測して書き分けない。以下の表は`theme.vars.palette.*`で書いている
+2. 機械的に直せる分は、手で書き換える前にCLIで直す。`node "${CLAUDE_PLUGIN_ROOT}/cli/mui-migrate.mjs" convert <ファイル>`で差分を見て、依頼された範囲に収まっていれば`--write`を付けて書き込む。CLIが「残した」と出した箇所（ループの変数を参照するsxなど）だけを、下の変換表で書き換える。/mui-migrate:sx-fixのように変更した行だけを直す作業で、CLIの差分が範囲の外に及ぶときは、CLIを使わず手で書き換える
+3. Story の扱いは作業の種類で変える
    - /mui-migrate:sx-migrate（集中移行）: 対象コンポーネントの Story が無ければ、**書き換える前に** 作り、現状の見た目を基準として残す
    - /mui-migrate:sx-fix や通常の作業: Story があれば書き換え後に確認する。無ければ作らず、報告で「見た目は未確認」と伝える
-3. 変換の範囲は依頼された範囲に限る。/mui-migrate:sx-fix では変更した行の範囲、/mui-migrate:sx-migrate では1ファイル
+4. 変換の範囲は依頼された範囲に限る。/mui-migrate:sx-fix では変更した行の範囲、/mui-migrate:sx-migrate では1ファイル
 
 ## 変換表
 

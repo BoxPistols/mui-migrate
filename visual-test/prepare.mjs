@@ -10,12 +10,19 @@ const root = join(here, '..');
 const rootRequire = createRequire(join(root, 'package.json'));
 const ts = rootRequire('typescript');
 const engine = rootRequire('./engine/engine.js')(ts);
-const opts = { useVars: true, placement: 'bottom', scope: 'loop' };
+// 見本のプロジェクトが決めた、直書きの値とテーマの値の対応（利用者のプロジェクトでは .claude/mui-migrate/config.json の tokens に書くもの）。
+// 色は sandbox/src/theme.ts のライトの値と同じなので、置き換えてもライトの見た目は変わらず、ダークだけが直る
+const tokens = {
+  colors: { '#EEF1F4': 'background.default', '#14171C': 'text.primary', '#5B6470': 'text.secondary', '#D5DBE2': 'divider' },
+  spacingUnit: 8,
+};
+const opts = { useVars: true, placement: 'bottom', scope: 'loop', tokens };
 // 解説（rules/*.md）は画面でもCLIと同じものを出す
 const { loadRules, ruleForChange, ruleForStep, ruleForSkipReason } = await import(join(root, 'rules/rules.mjs'));
 const rules = loadRules();
 const unique = (ids) => [...new Set(ids.filter(Boolean))];
-const rulesOfAction = (a) => (a.kind === 'styled' ? unique([ruleForStep(a)]) : unique([...a.changes, ...a.notes].map(ruleForChange)));
+// styledにする手順でも、設定の対応で直書きをテーマの値に置き換えたら、その解説も付ける
+const rulesOfAction = (a) => (a.kind === 'styled' ? unique([ruleForStep(a), ...a.changes.map(ruleForChange)]) : unique([...a.changes, ...a.notes].map(ruleForChange)));
 
 const srcDir = join(root, 'sandbox/src/components');
 const outDir = join(here, 'src/generated');

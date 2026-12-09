@@ -126,3 +126,49 @@ test("対象のプロジェクトのtypescriptが対応外なら、同梱のも�
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stderr, /対応していない/);
 });
+
+const cli = (dir, ...args) => run(process.execPath, [path.join(ROOT, "cli/mui-migrate.mjs"), ...args], dir);
+
+test("init は設定を作り、すでにある設定は書き換えない", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-init-"));
+  fs.mkdirSync(path.join(dir, "src"));
+  fs.writeFileSync(path.join(dir, ".gitignore"), "node_modules");
+  const first = cli(dir, "init");
+  assert.equal(first.status, 0, first.stderr);
+  const file = path.join(dir, ".claude/mui-migrate/config.json");
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), {
+    mode: "new", srcDir: "src", useVars: "fallback", tokens: { common: false, colors: {}, spacingUnit: 0 },
+  });
+  assert.equal(fs.readFileSync(path.join(dir, ".gitignore"), "utf8"), "node_modules\n.claude/mui-migrate/config.local.json\n.claude/tmp/\n");
+  assert.match(first.stdout, /eslint-plugin\/index\.js/);
+
+  fs.writeFileSync(file, JSON.stringify({ mode: "warn" }));
+  const second = cli(dir, "init");
+  assert.match(second.stdout, /すでにあります/);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")), { mode: "warn" });
+  assert.equal(fs.readFileSync(path.join(dir, ".gitignore"), "utf8").match(/config\.local\.json/g).length, 1);
+});
+
+test("convert は設定の tokens と useVars を使う", () => {
+  const dir = makeRepo();
+  fs.writeFileSync(path.join(dir, ".claude/mui-migrate/config.json"), JSON.stringify({ tokens: { colors: { "#1976d2": "primary.main" }, spacingUnit: 8 } }));
+  fs.writeFileSync(path.join(dir, "src/components/Tags.tsx"), [
+    "import { Box, Chip } from '@mui/material';",
+    "export const Tags = ({ tags }: { tags: string[] }) => (",
+    "  <Box sx={{ p: '16px', bgcolor: '#fff' }}>",
+    "    {tags.map((t) => <Chip key={t} label={t} sx={{ color: '#1976d2', mr: '8px' }} />)}",
+    "  </Box>",
+    ");",
+    "",
+  ].join("\n"));
+  const r = cli(dir, "convert", "src/components/Tags.tsx", "--write", "--no-format");
+  assert.equal(r.status, 0, r.stderr);
+  const out = fs.readFileSync(path.join(dir, "src/components/Tags.tsx"), "utf8");
+  // 余白は tokens.spacingUnit で数値に、色は tokens.colors でパレットに。#fff は common を有効にしていないので残す
+  assert.match(out, /<Box sx=\{\{ p: 2, bgcolor: '#fff' \}\}>/);
+  assert.match(out, /color: \(theme\.vars \|\| theme\)\.palette\.primary\.main,\n  marginRight: theme\.spacing\(1\),/);
+  // --vars を付けると theme.vars.palette
+  fs.writeFileSync(path.join(dir, "src/components/Tags.tsx"), "export const Tags = ({ tags }) => tags.map((t) => <Chip key={t} sx={{ color: 'text.primary' }} />);\n");
+  cli(dir, "convert", "src/components/Tags.tsx", "--write", "--no-format", "--vars");
+  assert.match(fs.readFileSync(path.join(dir, "src/components/Tags.tsx"), "utf8"), /color: theme\.vars\.palette\.text\.primary,/);
+});

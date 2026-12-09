@@ -8,7 +8,7 @@ It is designed for teams where many developers write inline `sx` and are not yet
 
 Nothing is published to the npm registry. Everything is distributed from this GitHub repository.
 
-> **Status: v0.1 (early).** The engine, CLI, ESLint rules, hooks and plugin manifests are tested. The skills and agents have not yet been exercised in a real Claude Code session. See [docs/status.md](docs/status.md) (Japanese).
+> **Status: v0.1 (early).** The engine, CLI, ESLint rules (including `--fix`), hooks and plugin manifests are tested, and `eslint --fix`, the hooks and `/mui-migrate:sx-fix` have been run against a real MUI repository. Installing from the marketplace has not been tried yet. See [docs/status.md](docs/status.md) (Japanese).
 
 ## Contents
 
@@ -30,7 +30,7 @@ Nothing is published to the npm registry. Everything is distributed from this Gi
 | Problem | What mui-migrate does |
 |---|---|
 | `sx` on elements rendered in `.map()` recomputes styles for every item | Detects it (ESLint `no-loop-sx`) and converts it to a `styled` component |
-| Hard-coded colours and lengths (`'#333'`, `'13px'`) that do not follow the theme or dark mode | Detects them (`no-raw-sx-values`) and guides replacement with `theme.vars.palette.*` / `theme.spacing()` |
+| Hard-coded colours and lengths (`'#333'`, `'13px'`) that do not follow the theme or dark mode | Detects them (`no-raw-sx-values`), replaces the ones your `tokens` setting maps to theme values, and guides the rest |
 | Converting `sx` by hand silently changes the look (`mt: 2` is 16px, not 2px) | Converts with MUI's own interpretation of `sx` values (spacing, palette paths, fractions, `borderRadius`, responsive values) |
 | Refactors mixed into feature changes, making review impossible | Checks only changed lines; large migrations are done file by file in separate commits |
 
@@ -128,6 +128,7 @@ node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
 
 | Command | Description |
 |---|---|
+| `init` | Create the settings file (`.claude/mui-migrate/config.json`) and print the lines to add for ESLint and a pre-commit check, ready to paste. Existing settings are not overwritten |
 | `audit [dir] [--json]` | List every `sx` with a priority (HIGH = inside a loop) and count hard-coded values |
 | `convert <file...>` | Show the conversion as a diff. Nothing is written |
 | `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists |
@@ -135,7 +136,7 @@ node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
 | `check --staged` | Check only staged lines (for pre-commit) |
 | `check --range origin/main` | Check lines changed since a base commit (for CI) |
 
-By default, `convert` turns only `sx` inside loops into `styled`, and keeps other `sx` as `sx` while fixing values (`typography` overrides become `variant`, `palette.mode` branches become `theme.applyStyles`, `#fff` and similar become `common.white`). `convert` options: `--all` (also turn `sx` outside loops into `styled`), `--no-vars` (use `theme.palette` instead of `theme.vars.palette`), `--after-imports` (place definitions after imports instead of at the end of the file), `--no-format` (skip Prettier).
+By default, `convert` turns only `sx` inside loops into `styled`, and keeps other `sx` as `sx` while fixing values (`typography` overrides become `variant`, `palette.mode` branches become `theme.applyStyles`, colours and spacing listed in the `tokens` setting become theme values). Identical `styled` definitions are merged into one. `convert` options: `--all` (also turn `sx` outside loops into `styled`), `--vars` (write colours as `theme.vars.palette`), `--no-vars` (write `theme.palette`), `--after-imports` (place definitions after imports instead of at the end of the file), `--no-format` (skip Prettier). Without `--vars` or `--no-vars`, the `useVars` setting applies; the default writes `(theme.vars || theme).palette`.
 
 Example: add a pre-commit check with husky:
 
@@ -167,12 +168,31 @@ export default [
 
 Your lockfile records the tarball's integrity hash, so a modified file is detected. To update, change the version in the URL.
 
-| Rule | Default | Reports |
-|---|---|---|
-| `mui-migrate/no-loop-sx` | error | `sx` on an element rendered inside `.map()` / `.flatMap()` |
-| `mui-migrate/no-raw-sx-values` | warn | Hard-coded colours (`#hex`, `rgb()`, `hsl()`) and lengths (`px`, `rem`, `em`) in `sx` |
+| Rule | Default | Reports | Fixed by `eslint --fix` |
+|---|---|---|---|
+| `mui-migrate/no-loop-sx` | error | `sx` on an element rendered inside `.map()` / `.flatMap()` | Turns `sx` that can be moved with the same look into `styled`. Adds the definition, renames the tags and adjusts imports in one pass |
+| `mui-migrate/no-raw-sx-values` | warn | Hard-coded colours (`#hex`, `rgb()`, `hsl()`) and lengths (`px`, `rem`, `em`) in `sx` | Replaces values listed in the `tokens` setting with theme values |
 
-ESLint only detects. Conversion is done by the CLI or the Claude Code plugin, because it edits several places at once (adds a definition, renames tags, adjusts imports) and needs a name.
+The fixes use the same engine as the CLI `convert` command, so the results are the same. They also run from an editor's fix-on-save (`source.fixAll.eslint`).
+
+Some findings are reported but not fixed: `sx` that references a loop variable or props, expressions that may or may not be a palette colour name, and hard-coded values with no entry in `tokens`. Fix these with `/mui-migrate:sx-fix` in Claude Code.
+
+Options are below. Anything you leave out is read from the item of the same name in `.claude/mui-migrate/config.json`, so the CLI, the hook and ESLint share one set of settings.
+
+```js
+{
+  files: ["src/**/*.tsx"],
+  ...muiMigrate.configs.recommended,
+  rules: {
+    // fix: "auto" (default, fixed by --fix) / "suggest" (editor suggestion only) / "off" (report only)
+    "mui-migrate/no-loop-sx": ["error", { fix: "auto", useVars: "fallback", placement: "bottom" }],
+    // fix: false reports only
+    "mui-migrate/no-raw-sx-values": ["warn", { tokens: { common: false, colors: { "#1976d2": "primary.main" }, spacingUnit: 8 } }],
+  },
+}
+```
+
+Names of the generated `styled` components are mechanical (component name + element name). Rename them to match their role afterwards.
 
 ## GitHub Action
 
@@ -220,7 +240,9 @@ Settings are read from, in order of priority:
   "srcDir": "src",
   "lintCommand": "npx --no eslint --no-warn-ignored --format json",
   "lintRules": ["mui-migrate/", "no-raw-values", "no-restyle"],
-  "vrtCommand": ""
+  "vrtCommand": "",
+  "useVars": "fallback",
+  "tokens": { "common": false, "colors": {}, "spacingUnit": 0 }
 }
 ```
 
@@ -231,6 +253,12 @@ Settings are read from, in order of priority:
 | `lintCommand` | A command that prints ESLint JSON output. The file path is appended. `npx --no` prevents automatic downloads |
 | `lintRules` | Rule IDs (substring match) treated as violations. An empty array means every rule |
 | `vrtCommand` | Visual regression test command (for example `npx test-storybook`). If empty, migration stops at `converted` |
+| `useVars` | How colours are written in `styled`. `"fallback"` writes `(theme.vars || theme).palette` (works with and without a CSS variables theme), `true` writes `theme.vars.palette` (assumes a CSS variables theme and the `themeCssVarsAugmentation` types), `false` writes `theme.palette` |
+| `tokens.colors` | Map of hard-coded colours to palette paths (for example `{ "#1976d2": "primary.main" }`). Only the listed colours are replaced. Letter case and 3-digit versus 6-digit hex are treated as the same colour |
+| `tokens.spacingUnit` | The px value of `theme.spacing(1)` (8 in the default MUI theme). When set, spacing such as `'16px'` becomes `2`. Values that do not fit a 0.5 step (`'13px'`) are left alone |
+| `tokens.common` | When `true`, `#fff` and `#000` become `common.white` and `common.black`. Set it only if your theme does not override `palette.common` |
+
+mui-migrate does not read your theme file. `tokens` is where the project records the mappings it has checked against the theme. The `theme-token-mapping` skill in Claude Code asks whether to add an entry here after a replacement has been decided.
 
 `lintCommand` is executed as written. Only use the plugin in repositories you trust.
 
@@ -272,7 +300,8 @@ The converter leaves these unchanged and explains why: `sx` that reads component
 ## Limitations
 
 - Default names are mechanical (`TaskListListItem`). Use the web converter's naming suggestions or rename them
-- Hard-coded colours are reported, not replaced with tokens, because the right token depends on your theme
+- Hard-coded colours are replaced only when the `tokens` setting lists them, because the right token depends on your theme and mui-migrate does not read the theme
+- `sx` that references a loop variable or props is not turned into `styled` mechanically, because someone has to decide how to pass the value (props and `variants`). Fix these with `/mui-migrate:sx-fix`
 - Hard-coded values are detected only in string literals, not inside ternaries or template strings
 - A comment placed right after `{` (for example `'&:hover': { // …`) is dropped
 - Where an official MUI codemod exists (deprecated props, system props, Grid migration), this project does not reimplement it. See [docs/action-catalog.md](docs/action-catalog.md) (Japanese)

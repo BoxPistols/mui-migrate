@@ -2,6 +2,7 @@
 id: raw-color-token
 title: Replace hardcoded colors with theme colors
 summary: Hardcoded colors such as '#fff' do not change with dark mode or with theme changes, so write them with theme color names.
+visible: Before the conversion, the hard-coded color is drawn as is in dark mode, so it does not match the surrounding surfaces and text. After the conversion, it is a theme color, and dark mode draws the dark value.
 refs:
   - Palette: Default colors | https://mui.com/material-ui/customization/palette/#default-colors
   - Default theme viewer | https://mui.com/material-ui/customization/default-theme/
@@ -16,9 +17,16 @@ When a color is written directly, as in `color: '#333'` or `bgcolor: '#f5f7fa'`,
 
 Write the color with a theme color name. In sx, use a string such as `'text.secondary'`; in styled, use `theme.vars.palette.text.secondary`.
 
-mui-migrate fixes only values that are exactly equal. It replaces `'#fff'`, `'#ffffff'`, and `'white'` with `common.white`, and `'#000'` and similar with `common.black`. The appearance does not change.
+mui-migrate fixes only values whose replacement has been decided. mui-migrate does not read the theme, so the project settings (`tokens` in `.claude/mui-migrate/config.json`) say which color maps to which theme color. The CLI `convert` command and ESLint `--fix` both apply the mappings written there.
 
-Other colors (such as `#1c2320`) are not fixed automatically, because choosing the theme color they map to is a visual decision. They are reported as places for a person to decide. Picking the nearest color mechanically can produce an unintended color in either light or dark mode.
+```json
+{ "tokens": { "common": true, "colors": { "#1976d2": "primary.main" } } }
+```
+
+- `colors`: maps hardcoded colors to theme color names. A mapping is chosen by the color value alone, not by the property it is written on (`color`, `bgcolor` and so on). If the same value is used for both text and a surface (white text and a white surface, for example), leave it out. One of the two would get an unintended color in dark mode
+- `common`: when `true`, replaces `'#fff'`, `'#ffffff'`, and `'white'` with `common.white`, and `'#000'` and similar with `common.black`. In the default MUI theme the values are equal, so the appearance does not change. In a project whose theme overrides `palette.common` the color would change, so this is off by default
+
+Colors that are not in the settings (such as `#1c2320`) are not fixed automatically, because choosing the theme color they map to is a visual decision. They are reported as places for a person to decide. Picking the nearest color mechanically can produce an unintended color in either light or dark mode.
 
 Choose the theme color by what the color is used for, not by how close the color values are. Common colors are listed below.
 

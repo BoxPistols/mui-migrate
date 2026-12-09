@@ -6,3 +6,4 @@ web/sx-to-styled-converter.html
 .claude/mui-migrate/config.local.json
 .cc-writes
 .netlify
+eslint-plugin/lib/engine.cjs

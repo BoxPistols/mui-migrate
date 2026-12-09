@@ -8,7 +8,7 @@ sx をインラインで書く開発者が多く、`styled` にまだ慣れて�
 
 npm レジストリには公開しません。配布はすべてこの GitHub リポジトリから行います。
 
-> **状態: v0.1（初期版）** エンジン、CLI、ESLint ルール、フック、プラグインの定義はテスト済みです。Skills と Agents は、実際の Claude Code のセッションではまだ動かしていません。詳しくは [docs/status.md](docs/status.md) を見てください。
+> **状態: v0.1（初期のバージョン）** エンジン、CLI、ESLintのルール（`--fix`を含む）、フック、プラグインの定義はテスト済みです。`eslint --fix`、フック、`/mui-migrate:sx-fix`は、実際のMUIのリポジトリで動かして確かめました。marketplaceからの導入はまだ試していません。詳しくは [docs/status.md](docs/status.md) を見てください。
 
 ## 目次
 
@@ -31,7 +31,7 @@ npm レジストリには公開しません。配布はすべてこの GitHub �
 | 問題 | mui-migrate がすること |
 |---|---|
 | `.map()` の中の要素に付いた `sx` が、件数ぶんスタイルを計算し直す | 検知し（ESLint の `no-loop-sx`）、`styled` コンポーネントに変換する |
-| 色や長さの直書き（`'#333'`、`'13px'`）がテーマやダークモードに追従しない | 検知し（`no-raw-sx-values`）、`theme.vars.palette.*` や `theme.spacing()` への置き換えを案内する |
+| 色や長さの直書き（`'#333'`、`'13px'`）がテーマやダークモードに追従しない | 検知し（`no-raw-sx-values`）、設定の`tokens`に対応があるものはテーマの値に置き換え、残りは置き換え方を案内する |
 | 手で `sx` を移すと見た目が変わる（`mt: 2` は 2px ではなく 16px） | MUI と同じ解釈で値を変換する（spacing、palette のパス、割合、`borderRadius`、レスポンシブ指定） |
 | 機能の変更とリファクタが混ざり、レビューできない | 変更した行だけを検査する。大きな移行はファイル単位で、別のコミットに分けて行う |
 
@@ -130,6 +130,7 @@ node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
 
 | コマンド | 内容 |
 |---|---|
+| `init` | 設定（`.claude/mui-migrate/config.json`）を作り、ESLintとコミット前チェックに足す行を、そのまま貼れる形で表示する。すでにある設定は書き換えない |
 | `audit [dir] [--json]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える |
 | `convert <file...>` | 変換を差分で表示する。書き込まない |
 | `convert <file...> --write` | ファイルを書き換え、プロジェクトに Prettier があれば整形する |
@@ -137,7 +138,7 @@ node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
 | `check --staged` | ステージした行だけを検査する（pre-commit 用） |
 | `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |
 
-`convert`は、既定ではループ内の`sx`だけを`styled`にし、ほかの`sx`は`sx`のまま値を直します（`typography`の上書きを`variant`に、`palette.mode`の分岐を`theme.applyStyles`に、`#fff`などを`common.white`に）。`convert`のオプション: `--all`（ループの外の`sx`も`styled`にする）、`--no-vars`（`theme.vars.palette`ではなく`theme.palette`を使う）、`--after-imports`（定義をファイル末尾ではなくimportの直後に置く）、`--no-format`（Prettierを使わない）。
+`convert`は、既定ではループ内の`sx`だけを`styled`にし、ほかの`sx`は`sx`のまま値を直します（`typography`の上書きを`variant`に、`palette.mode`の分岐を`theme.applyStyles`に、設定の`tokens`に書いた色と余白をテーマの値に）。中身が同じ`styled`の定義は1つにまとめます。`convert`のオプション: `--all`（ループの外の`sx`も`styled`にする）、`--vars`（色を`theme.vars.palette`で書く）、`--no-vars`（`theme.palette`で書く）、`--after-imports`（定義をファイル末尾ではなくimportの直後に置く）、`--no-format`（Prettierを使わない）。`--vars`も`--no-vars`も付けなければ設定の`useVars`に従い、既定では`(theme.vars || theme).palette`と書きます。
 
 例: husky でコミット前チェックを足す
 
@@ -169,12 +170,31 @@ export default [
 
 lockfile に tarball の integrity が記録されるので、ファイルが改ざんされれば検知できます。更新は URL の版を上げるだけです。
 
-| ルール | 既定 | 検知するもの |
-|---|---|---|
-| `mui-migrate/no-loop-sx` | error | `.map()` / `.flatMap()` の中で描画される要素の `sx` |
-| `mui-migrate/no-raw-sx-values` | warn | `sx` の中の直書きの色（`#hex`、`rgb()`、`hsl()`）と長さ（`px`、`rem`、`em`） |
+| ルール | 既定 | 検知するもの | `eslint --fix` で直すもの |
+|---|---|---|---|
+| `mui-migrate/no-loop-sx` | error | `.map()` / `.flatMap()` の中で描画される要素の `sx` | 同じ見た目のまま移せる`sx`を`styled`にする。定義の追加、タグ名の変更、importの調整を1回で行う |
+| `mui-migrate/no-raw-sx-values` | warn | `sx` の中の直書きの色（`#hex`、`rgb()`、`hsl()`）と長さ（`px`、`rem`、`em`） | 設定の`tokens`に対応が書かれた値を、テーマの値にする |
 
-ESLint は検知だけを行います。変換は CLI か Claude Code プラグインが行います。定義の追加、タグ名の変更、import の調整を同時に行い、名前も決める必要があるためです。
+自動修正はCLIの`convert`と同じengineを使うので、結果は同じになります。エディタの保存時の修正（`source.fixAll.eslint`）でも動きます。
+
+直さずに知らせるだけのものもあります。ループの変数やpropsを参照する`sx`、パレットの色名かどうかを決められない式、`tokens`に対応が無い直書きです。これらはClaude Codeの`/mui-migrate:sx-fix`で直します。
+
+オプションは次のとおりです。書かなければ`.claude/mui-migrate/config.json`の同じ名前の項目を使うので、CLIやHookと設定を分けて書く必要はありません。
+
+```js
+{
+  files: ["src/**/*.tsx"],
+  ...muiMigrate.configs.recommended,
+  rules: {
+    // fix: "auto"（既定。--fix で直す） / "suggest"（エディタの候補に出すだけ） / "off"（検知だけ）
+    "mui-migrate/no-loop-sx": ["error", { fix: "auto", useVars: "fallback", placement: "bottom" }],
+    // fix: false で検知だけ
+    "mui-migrate/no-raw-sx-values": ["warn", { tokens: { common: false, colors: { "#1976d2": "primary.main" }, spacingUnit: 8 } }],
+  },
+}
+```
+
+`styled`にした部品の名前は「コンポーネント名 + 要素名」の機械的なものです。役割に合う名前へは、あとから変えてください。
 
 ## GitHub Action
 
@@ -222,7 +242,9 @@ Action は tag か commit SHA で固定してください。
   "srcDir": "src",
   "lintCommand": "npx --no eslint --no-warn-ignored --format json",
   "lintRules": ["mui-migrate/", "no-raw-values", "no-restyle"],
-  "vrtCommand": ""
+  "vrtCommand": "",
+  "useVars": "fallback",
+  "tokens": { "common": false, "colors": {}, "spacingUnit": 0 }
 }
 ```
 
@@ -233,6 +255,12 @@ Action は tag か commit SHA で固定してください。
 | `lintCommand` | ESLint の JSON 出力を返すコマンド。末尾にファイルのパスが付く。`npx --no` は自動ダウンロードを止める指定 |
 | `lintRules` | 違反として扱うルール ID（部分一致）。空配列ならすべてのルール |
 | `vrtCommand` | 見た目の差分テストのコマンド（例: `npx test-storybook`）。空なら移行は「変換済み・未確認」で止まる |
+| `useVars` | `styled`に移した色の書き方。`"fallback"`は`(theme.vars || theme).palette`（CSS変数のテーマでもそうでないテーマでも動く）、`true`は`theme.vars.palette`（CSS変数のテーマで、`themeCssVarsAugmentation`の型を入れている前提）、`false`は`theme.palette` |
+| `tokens.colors` | 直書きの色と、paletteのパスの対応（例: `{ "#1976d2": "primary.main" }`）。書いた色だけを自動で置き換える。大文字と小文字、3桁と6桁の違いは同じ色として扱う |
+| `tokens.spacingUnit` | `theme.spacing(1)`のpx（MUIの既定は8）。書くと、余白の`'16px'`を`2`に置き換える。0.5刻みに収まらない値（`'13px'`）は置き換えない |
+| `tokens.common` | `true`にすると`#fff`と`#000`を`common.white`と`common.black`に置き換える。テーマが`palette.common`を変えていないときだけ`true`にする |
+
+mui-migrateはテーマのファイルを読みません。`tokens`は、テーマと照らして確かめた対応をプロジェクトが書く場所です。Claude Codeの`theme-token-mapping`スキルは、置き換え先を決めたあと、ここに追記するかを聞きます。
 
 `lintCommand` は書かれたとおりに実行されます。信頼できるリポジトリでだけ使ってください。
 
@@ -286,7 +314,8 @@ Action は tag か commit SHA で固定してください。
 ## 制約
 
 - 既定の名前は機械的です（`TaskListListItem`）。Web の変換ツールの名前の提案を使うか、名前を変えてください
-- 直書きの色は知らせるだけで、トークンには置き換えません。どのトークンが合うかはテーマによって変わるためです
+- 直書きの色は、設定の`tokens`に対応が書かれたものだけを置き換えます。どのトークンが合うかはテーマによって変わり、mui-migrateはテーマを読まないためです
+- ループの変数やpropsを参照する`sx`は、機械的には`styled`にしません（propsと`variants`で渡す形を決める必要があるため）。`/mui-migrate:sx-fix`で直します
 - 直書きの検知は文字列リテラルだけです。三項演算子やテンプレート文字列の中は拾いません
 - `{` の直後に書いたコメント（`'&:hover': { // …` など）は消えます
 - MUI の公式 codemod があるもの（非推奨 props、システム props、Grid の移行）は作り直しません。[docs/action-catalog.md](docs/action-catalog.md) を見てください

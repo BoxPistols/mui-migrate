@@ -17,6 +17,8 @@ Write spacing in sx (`p`, `m`, `gap`, and so on) as numbers. Numbers are multipl
 
 In styled, write `theme.spacing(2)`.
 
+For values on the 4px grid (such as `'16px'`), write the px value of `theme.spacing(1)` (8 in the default MUI theme) in the project settings (`tokens.spacingUnit` in `.claude/mui-migrate/config.json`). The CLI `convert` command and ESLint `--fix` then replace them with numbers (`'16px'` becomes `2`). mui-migrate does not read the theme, so nothing is replaced unless this is set.
+
 For how this compares with the other methods (sx, styled, the theme, props/CSS variables), see the decision table in [Getting started](start.md).
 
 ## Anti-pattern
