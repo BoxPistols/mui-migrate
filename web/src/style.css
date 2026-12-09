@@ -29,6 +29,30 @@
   --tk-attr: #764c00; --tk-prop: #09566b; --tk-type: #06624f; --tk-fn: #a3266e;
   color-scheme: light;
 }
+/* ダークの別の配色。エディタの配色に合わせ、背景を真っ黒にせずコントラストを抑える。
+   コメントとピンクは、元の配色の値だとコントラスト比4.5に届かないので明るくしてある。検査の画面（visual-test/src/app.css）と同じ値 */
+:root[data-theme="dracula"] {
+  --bg: #21222c; --surface: #282a36; --surface-2: #313442; --ink: #f8f8f2; --muted: #a7aed0; --line: #44475a;
+  --accent: #bd93f9; --accent-ink: #21222c; --focus: #bd93f9;
+  --add-bg: #22392f; --add-ink: #b9f5c9; --del-bg: #42262d; --del-ink: #ffc2c2;
+  --ok-bg: #22392f; --ok-ink: #9df5b4; --warn-bg: #3d3823; --warn-ink: #f1fa8c; --skip-bg: #343746; --skip-ink: #c3c7dc;
+  --ai: #ff92d0; --ai-bg: #3b2a3d; --info-bg: #253246; --err-bg: #42262d;
+  --sel: rgba(189, 147, 249, 0.16);
+  --hit-bg: rgba(189, 147, 249, 0.10); --hit-rel-bg: rgba(189, 147, 249, 0.05); --hit-mark: #bd93f9;
+  --tk-kw: #ff85cc; --tk-str: #f1fa8c; --tk-num: #c4a0fa; --tk-com: #a3add3; --tk-tag: #ff85cc;
+  --tk-attr: #50fa7b; --tk-prop: #ffb86c; --tk-type: #8be9fd; --tk-fn: #50fa7b;
+}
+:root[data-theme="monokai"] {
+  --bg: #1e1f1c; --surface: #272822; --surface-2: #31322b; --ink: #f8f8f2; --muted: #b0ab94; --line: #49483e;
+  --accent: #66d9ef; --accent-ink: #1e1f1c; --focus: #66d9ef;
+  --add-bg: #27331b; --add-ink: #d3f2a0; --del-bg: #3d2028; --del-ink: #ffc0cf;
+  --ok-bg: #27331b; --ok-ink: #c5ee7d; --warn-bg: #3d3618; --warn-ink: #e6db74; --skip-bg: #34352d; --skip-ink: #c9c6b5;
+  --ai: #c0a0ff; --ai-bg: #2f2a40; --info-bg: #1f3338; --err-bg: #44222c;
+  --sel: rgba(102, 217, 239, 0.14);
+  --hit-bg: rgba(102, 217, 239, 0.10); --hit-rel-bg: rgba(102, 217, 239, 0.05); --hit-mark: #66d9ef;
+  --tk-kw: #ff8aa8; --tk-str: #e6db74; --tk-num: #bda0ff; --tk-com: #b3ad94; --tk-tag: #ff8aa8;
+  --tk-attr: #a6e22e; --tk-prop: #fd971f; --tk-type: #66d9ef; --tk-fn: #a6e22e;
+}
 *, *::before, *::after { box-sizing: inherit; }
 [hidden] { display: none !important; }
 html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
@@ -52,7 +76,8 @@ header.top { background: var(--surface); padding: 0 clamp(12px, 2vw, 20px); }
 .site-nav a { padding: 6px 12px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 13px; white-space: nowrap; }
 .site-nav a:hover { color: var(--ink); background: var(--surface-2); }
 .site-nav a[aria-current="page"] { color: var(--ink); background: var(--surface-2); font-weight: 600; }
-.top-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+/* 配色の選択肢が4つあるので、狭い画面では折り返す（折り返さないと、ボタンの文字が1文字ずつ縦に並ぶ） */
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
 .tool-title { margin: 0 4px 0 0; font: 700 15px/1 var(--code); white-space: nowrap; }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .chip, .field { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
@@ -113,7 +138,7 @@ body.resizing { cursor: col-resize; user-select: none; }
 .btn:disabled { opacity: 0.55; cursor: default; }
 .link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.seg button { border: 0; background: var(--surface); padding: 4px 12px; cursor: pointer; font-size: 13px; }
+.seg button { border: 0; background: var(--surface); padding: 4px 12px; cursor: pointer; font-size: 13px; white-space: nowrap; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .diffstat { color: var(--muted); font-size: 12px; }

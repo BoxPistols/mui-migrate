@@ -27,6 +27,22 @@ type RuleSection = { heading: string; headingHtml: string; markdown: string; htm
 type Rule = { id: string; title: string; summary: string; visible?: string; refs: { label: string; url: string }[]; sections: RuleSection[] };
 type View = 'process' | 'guide' | 'bench';
 type Scheme = 'light' | 'dark';
+// 画面の配色。DraculaとMonokaiはダークの別の配色（背景を真っ黒にせず、コントラストを抑えたもの）で、見本はダークで描く
+type Palette = Scheme | 'dracula' | 'monokai';
+const PALETTES: Palette[] = ['light', 'dark', 'dracula', 'monokai'];
+// 変換ページ（web/src/ui.js）と同じキーに保存し、どちらのページで選んでも揃うようにする
+const THEME_KEY = 'sx2styled:theme';
+const schemeOf = (palette: Palette): Scheme => (palette === 'light' ? 'light' : 'dark');
+
+function savedPalette(): Palette {
+  try {
+    const v = localStorage.getItem(THEME_KEY) as Palette | null;
+    if (v && PALETTES.includes(v)) return v;
+  } catch {
+    // 保存が使えない環境では、既定のダークにする
+  }
+  return 'dark';
+}
 type CaseResult = { scheme: Scheme; width: number; state: 'normal' | 'hover'; diffPixels: number; diffImage: string; expected?: boolean };
 type Report = { generatedAt: string; results: Record<string, Record<string, CaseResult[]>> };
 
@@ -213,6 +229,39 @@ function Segmented<T extends string | number>({
         </button>
       ))}
     </div>
+  );
+}
+
+// 配色の名前のうち、DraculaとMonokaiは固有の名前なので訳さない
+function PaletteSwitch({ value, onChange }: { value: Palette; onChange: (palette: Palette) => void }) {
+  return (
+    <Segmented<Palette>
+      label={t('配色', 'Color scheme')}
+      value={value}
+      options={[
+        { value: 'light', label: t('ライト', 'Light') },
+        { value: 'dark', label: t('ダーク', 'Dark') },
+        { value: 'dracula', label: 'Dracula' },
+        { value: 'monokai', label: 'Monokai' },
+      ]}
+      onChange={onChange}
+    />
+  );
+}
+
+// 見出しと操作の種類を示すアイコン。隣に必ず文言があるので、読み上げからは隠す
+const ICON_PATHS = {
+  search: 'M14.5 9a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0ZM13 13l4 4',
+  guide: 'M5 3.5h7.5L16 7v9.5H5zM12.5 3.5V7H16M7.5 10.5h6M7.5 13.5h6',
+  question: 'M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM7.9 8.1a2.2 2.2 0 1 1 3.3 1.9c-.8.5-1.2 1-1.2 1.8M10 14.4v.1',
+  chevron: 'M7.5 5l5 5-5 5',
+};
+
+function Icon({ name }: { name: keyof typeof ICON_PATHS }) {
+  return (
+    <svg className="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+      <path d={ICON_PATHS[name]} />
+    </svg>
   );
 }
 
@@ -512,23 +561,26 @@ function GuideView({ selected }: { selected?: string }) {
       <nav className="guide-nav" aria-label={t('解説の一覧', 'Guides')}>
         <div className="guide-search" role="search">
           <label htmlFor="guide-search-input">{t('解説とQ&Aを探す', 'Search guides and Q&A')}</label>
-          <input
-            ref={inputRef}
-            id="guide-search-input"
-            type="search"
-            value={query}
-            placeholder={t('例: applyStyles、ダーク、余白', 'e.g. applyStyles, dark, spacing')}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Escape') setQuery('');
-              // Enterで次、Shift+Enterで前の当たった位置へ送る
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                move(e.shiftKey ? -1 : 1);
-              }
-            }}
-            aria-describedby="guide-search-count"
-          />
+          <div className="guide-search-field">
+            <Icon name="search" />
+            <input
+              ref={inputRef}
+              id="guide-search-input"
+              type="search"
+              value={query}
+              placeholder={t('例: applyStyles、余白', 'e.g. applyStyles, dark')}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setQuery('');
+                // Enterで次、Shift+Enterで前の当たった位置へ送る
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  move(e.shiftKey ? -1 : 1);
+                }
+              }}
+              aria-describedby="guide-search-count"
+            />
+          </div>
           <p id="guide-search-count" className="guide-search-count" aria-live="polite">
             {searching ? t(`${total}件が当たりました`, `${total} ${total === 1 ? 'match' : 'matches'}`) : t('「/」キーでここに移れます', 'Press “/” to jump here')}
           </p>
@@ -548,7 +600,11 @@ function GuideView({ selected }: { selected?: string }) {
         </div>
         {shownRules.length > 0 && (
           <>
-            <h2>{t('書き方の解説', 'Guides')}</h2>
+            <h2>
+              <Icon name="guide" />
+              {t('書き方の解説', 'Guides')}
+              <span className="guide-nav-count">{shownRules.length}</span>
+            </h2>
             <ol>
               {shownRules.map(({ rule: r, index }) => (
                 <li key={r.id}>
@@ -563,12 +619,19 @@ function GuideView({ selected }: { selected?: string }) {
         {qa && shownQa.length > 0 && (
           <>
             <h2>
-              <a href="#guide/qa">{t('よくある疑問', 'Questions')}</a>
+              <a href="#guide/qa">
+                <Icon name="question" />
+                {t('よくある疑問', 'Questions')}
+                <span className="guide-nav-count">{shownQa.length}</span>
+              </a>
             </h2>
             <ul>
               {shownQa.map(({ section: s, index }) => (
                 <li key={s.heading}>
-                  <a href={`#guide/qa-${index}`} dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
+                  {/* 題にコードが混じっても1つのまとまりとして折り返すよう、spanに入れる（aの直下に置くと列に分かれる） */}
+                  <a href={`#guide/qa-${index}`} aria-current={!searching && selected === `qa-${index}` ? 'true' : undefined}>
+                    <span dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
+                  </a>
                 </li>
               ))}
             </ul>
@@ -601,14 +664,22 @@ function GuideView({ selected }: { selected?: string }) {
         ))}
         {qa && shownQa.length > 0 && (searching || showingQa) && (
           <section className="qa" id="qa">
-            <h2>{t('よくある疑問', 'Questions')}</h2>
-            {shownQa.map(({ section: s, index }) => (
-              // 質問だけを並べ、答えは開いたときに出す。検索中と、一覧から選んだ質問は開いておく
-              <details key={s.heading} id={`qa-${index}`} open={searching || selected === `qa-${index}` || undefined}>
-                <summary dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
-                <Html html={s.html} />
-              </details>
-            ))}
+            <h2>
+              {t('よくある疑問', 'Questions')}
+              <span className="qa-count">{t(`${shownQa.length}問`, `${shownQa.length} ${shownQa.length === 1 ? 'question' : 'questions'}`)}</span>
+            </h2>
+            <div className="qa-list">
+              {shownQa.map(({ section: s, index }) => (
+                // 質問だけを並べ、答えは開いたときに出す。検索中と、一覧から選んだ質問は開いておく
+                <details key={s.heading} id={`qa-${index}`} open={searching || selected === `qa-${index}` || undefined}>
+                  <summary>
+                    <Icon name="chevron" />
+                    <span dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
+                  </summary>
+                  <Html html={s.html} />
+                </details>
+              ))}
+            </div>
           </section>
         )}
       </div>
@@ -769,7 +840,9 @@ function Spotlight({
   );
 }
 
-function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Scheme) => void }) {
+function ProcessView({ palette, setPalette }: { palette: Palette; setPalette: (p: Palette) => void }) {
+  const scheme = schemeOf(palette);
+  const setScheme: (s: Scheme) => void = setPalette;
   const [componentIndex, setComponentIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -826,15 +899,7 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
             setPlaying(false);
           }}
         />
-        <Segmented<Scheme>
-          label={t('配色', 'Color scheme')}
-          value={scheme}
-          options={[
-            { value: 'light', label: t('ライト', 'Light') },
-            { value: 'dark', label: t('ダーク', 'Dark') },
-          ]}
-          onChange={setScheme}
-        />
+        <PaletteSwitch value={palette} onChange={setPalette} />
         <Segmented<number>
           label={t('画面の幅', 'Screen width')}
           value={width}
@@ -1006,17 +1071,25 @@ function LangSwitch() {
 // 検査の画面は既定でダーク。上のバーの切り替えは3つの表示で共通にする
 function App() {
   const [view, selected] = useHashRoute();
-  const [scheme, setScheme] = useState<Scheme>('dark');
+  const [palette, setPalette] = useState<Palette>(savedPalette);
   // 言語が変わったら全体を描き直す（文言はt()が描くたびに今の言語で返す）
   const lang = useLang();
   useEffect(() => {
-    document.documentElement.dataset.theme = scheme;
-  }, [scheme]);
+    const root = document.documentElement;
+    root.dataset.theme = schemeOf(palette);
+    if (palette === 'dracula' || palette === 'monokai') root.dataset.palette = palette;
+    else delete root.dataset.palette;
+    try {
+      localStorage.setItem(THEME_KEY, palette);
+    } catch {
+      // 保存できなくても、今の表示は切り替える
+    }
+  }, [palette]);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = t('mui-migrate 変換前と変換後の比較', 'mui-migrate: before and after conversion');
   }, [lang]);
-  if (view === 'process') return <ProcessView scheme={scheme} setScheme={setScheme} />;
+  if (view === 'process') return <ProcessView palette={palette} setPalette={setPalette} />;
   return (
     <div className="app">
       <header className="toolbar">
@@ -1026,15 +1099,7 @@ function App() {
         </div>
         <TopNav view={view} />
         <LangSwitch />
-        <Segmented<Scheme>
-          label={t('配色', 'Color scheme')}
-          value={scheme}
-          options={[
-            { value: 'light', label: t('ライト', 'Light') },
-            { value: 'dark', label: t('ダーク', 'Dark') },
-          ]}
-          onChange={setScheme}
-        />
+        <PaletteSwitch value={palette} onChange={setPalette} />
       </header>
       {view === 'guide' ? <GuideView key={lang} selected={selected} /> : <BenchView />}
     </div>

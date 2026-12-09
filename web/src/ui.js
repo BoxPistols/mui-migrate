@@ -801,11 +801,11 @@
     ta.addEventListener("compositionstart", () => (state.composing = true));
     ta.addEventListener("compositionend", () => { state.composing = false; onInput(); });
     const applyTheme = (theme) => {
-      if (theme === "light") document.documentElement.dataset.theme = "light";
-      else delete document.documentElement.dataset.theme;
+      if (theme === "dark") delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = theme;
       document.querySelectorAll("[data-theme-choice]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.themeChoice === theme)));
     };
-    applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    applyTheme(document.documentElement.dataset.theme || "dark");
     document.querySelectorAll("[data-theme-choice]").forEach((b) => b.addEventListener("click", () => {
       applyTheme(b.dataset.themeChoice);
       try { localStorage.setItem(THEME_KEY, b.dataset.themeChoice); } catch (e) {}

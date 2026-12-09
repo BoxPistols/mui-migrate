@@ -7,8 +7,8 @@
 <meta name="description" content="MUIのsxをstyledとテーマの値に書き換えた結果を、元のファイルを変えずに確認できます">
 <meta name="theme-color" content="#101513">
 <script>
-// 既定はダーク。描画の前に決めて、ライトで一瞬光らないようにする
-try { if (localStorage.getItem("sx2styled:theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+// 既定はダーク。描画の前に決めて、ライトで一瞬光らないようにする。DraculaとMonokaiはダークの別の配色
+try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme === "light" || savedTheme === "dracula" || savedTheme === "monokai") document.documentElement.dataset.theme = savedTheme; } catch (e) {}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="mui-migrate: sxからstyledへの変換">
@@ -44,6 +44,8 @@ try { if (localStorage.getItem("sx2styled:theme") === "light") document.document
       <div class="seg" role="group" aria-label="配色">
         <button type="button" data-theme-choice="light" aria-pressed="false">ライト</button>
         <button type="button" data-theme-choice="dark" aria-pressed="true">ダーク</button>
+        <button type="button" data-theme-choice="dracula" aria-pressed="false">Dracula</button>
+        <button type="button" data-theme-choice="monokai" aria-pressed="false">Monokai</button>
       </div>
       <!-- 言語名はその言語で書く。今の表示が読めない人でも自分の言語を見つけられるように -->
       <div class="seg" role="group" aria-label="表示言語">
