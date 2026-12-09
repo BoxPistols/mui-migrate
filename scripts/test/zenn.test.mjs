@@ -38,7 +38,13 @@ test("解説は、qa と start の見出しを除いて、すべてどこかの�
   for (const id of ruleIds) assert.ok(used.has(id), `${id}.md がブックに入っていない`);
 });
 
+test("zenn/chaptersの章は、すべてブックに入る", () => {
+  const written = fs.readdirSync(path.join(ROOT, "zenn", "chapters")).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, "")).sort();
+  const listed = CHAPTERS.filter((c) => c.from === "chapter").map((c) => c.slug).sort();
+  assert.deepEqual(written, listed);
+});
+
 test("ユーザー名を渡すと、章どうしのリンクが Zenn の URL になる", () => {
   const files = build({ user: "example-user" });
-  assert.match(files["choosing.md"], /\]\(https:\/\/zenn\.dev\/example-user\/books\/mui-sx-styled-theme-guide\/viewer\/one-off-sx\)/);
+  assert.match(files["choosing.md"], /\]\(https:\/\/zenn\.dev\/example-user\/books\/mui-complete-manual\/viewer\/one-off-sx\)/);
 });

@@ -1,0 +1,36 @@
+title: "MUI完全マニュアル"
+summary: "MUI（Material UI）v9を、インストールから、テーマ、レイアウト、フォームや一覧などの部品、Next.js、アクセシビリティ、バージョンの上げ方まで通して説明します。見た目を書く3つの場所（sx・styled・テーマ）の使い分けは、書き方ごとに1章ずつ扱います。各章はMUI公式のドキュメントを根拠にし、章の最後に公式のページを並べています。"
+topics: ["mui", "react", "typescript", "css", "frontend"]
+published: false
+price: 0
+chapters:
+  - intro
+  - getting-started
+  - components-overview
+  - theme-basics
+  - theme-components
+  - dark-mode-css-variables
+  - theme-typescript
+  - layout
+  - responsive
+  - choosing
+  - one-off-sx
+  - loop-sx-to-styled
+  - dynamic-sx-in-loop
+  - theme-variants
+  - typography-variant
+  - raw-color-token
+  - raw-length-spacing
+  - palette-mode-apply-styles
+  - composition
+  - forms
+  - overlays
+  - lists-tables
+  - nextjs
+  - bundle-and-performance
+  - accessibility
+  - localization-and-testing
+  - upgrade
+  - tool
+  - qa
+  - glossary

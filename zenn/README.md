@@ -1,11 +1,11 @@
 # Zennのブック
 
-`rules/`の解説から、Zennのブック「MUIのsx・styled・テーマの使い分け」を作ります。価格は0円（無料）、公開の指定は`published: false`（下書き）にしてあります。
+`rules/`の解説と`zenn/chapters/`の章から、Zennのブック「MUI完全マニュアル」を作ります。価格は0円（無料）、公開の指定は`published: false`（下書き）にしてあります。
 
 ## フォルダ
 
-- `zenn/chapters/`：このブックのためだけに書いた章（「この本について」）。ここは直接直す
-- `zenn/books/mui-sx-styled-theme-guide/`：書き出したブック。直接直さず、`rules/`か`zenn/chapters/`を直してから作り直す
+- `zenn/chapters/`：このブックのために書いた章（「この本について」と、インストール・テーマ・レイアウト・部品・Next.jsなどの章）。ここは直接直す。内容はMUI公式のドキュメント（v9.6.0）で確かめ、章の最後に公式のページを並べる
+- `zenn/books/mui-complete-manual/`：書き出したブック。直接直さず、`rules/`か`zenn/chapters/`を直してから作り直す
 - `scripts/build-zenn.mjs`：章の並びと、解説のどの見出しをどの章に入れるかを決めている
 
 ## 作り直す
@@ -30,7 +30,7 @@ Zennは、連携したGitHubのリポジトリの一番上にある`books/`を�
 
 2. このリポジトリをZennに連携する。その場合は、`--out .`で一番上の`books/`に書き出してコミットする
 
-`--user`を付けると、章どうしのリンクがZennのURL（`https://zenn.dev/<ユーザー名>/books/mui-sx-styled-theme-guide/viewer/<章>`）になります。付けないと、リンクの代わりに章の名前を書きます。Zennのブックは、章どうしを相対パスで結べないためです。
+`--user`を付けると、章どうしのリンクがZennのURL（`https://zenn.dev/<ユーザー名>/books/mui-complete-manual/viewer/<章>`）になります。付けないと、リンクの代わりに章の名前を書きます。Zennのブックは、章どうしを相対パスで結べないためです。
 
 公開するときは、Zennの画面で公開にするか、`scripts/build-zenn.mjs`が書き出す`config.yaml`の`published`を`true`にします。
 

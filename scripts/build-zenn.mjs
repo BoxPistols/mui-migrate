@@ -14,10 +14,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const BOOK = {
   // Zenn の決まり: 半角英数字とハイフン・アンダースコアで 12〜50 文字
-  slug: "mui-sx-styled-theme-guide",
-  title: "MUIのsx・styled・テーマの使い分け",
+  slug: "mui-complete-manual",
+  title: "MUI完全マニュアル",
   summary:
-    "MUI（Material UI）で見た目を書く3つの場所（sx・styled・テーマ）を、どの場面でどれを選ぶか、選び方が合っていないと何が起きるか、どう直すかを、書き方ごとに1章ずつ説明します。各章はMUI公式のドキュメントを根拠にしています。検査と自動修正を行うオープンソースの道具（mui-migrate）の使い方も扱います。",
+    "MUI（Material UI）v9を、インストールから、テーマ、レイアウト、フォームや一覧などの部品、Next.js、アクセシビリティ、バージョンの上げ方まで通して説明します。見た目を書く3つの場所（sx・styled・テーマ）の使い分けは、書き方ごとに1章ずつ扱います。各章はMUI公式のドキュメントを根拠にし、章の最後に公式のページを並べています。",
   topics: ["mui", "react", "typescript", "css", "frontend"],
 };
 
@@ -25,6 +25,14 @@ export const BOOK = {
 // "sections" は解説の中の見出しを選んで1章にする（入口のページは、選び方・道具の使い方・言葉の意味に分ける）
 export const CHAPTERS = [
   { slug: "intro", from: "chapter" },
+  { slug: "getting-started", from: "chapter" },
+  { slug: "components-overview", from: "chapter" },
+  { slug: "theme-basics", from: "chapter" },
+  { slug: "theme-components", from: "chapter" },
+  { slug: "dark-mode-css-variables", from: "chapter" },
+  { slug: "theme-typescript", from: "chapter" },
+  { slug: "layout", from: "chapter" },
+  { slug: "responsive", from: "chapter" },
   { slug: "choosing", from: "sections", rule: "start", title: "sx・styled・テーマの使い分け", sections: ["mui-migrateは何をするか", "使い分けの表"], refs: true },
   { slug: "one-off-sx", from: "rule" },
   { slug: "loop-sx-to-styled", from: "rule" },
@@ -34,6 +42,15 @@ export const CHAPTERS = [
   { slug: "raw-color-token", from: "rule" },
   { slug: "raw-length-spacing", from: "rule" },
   { slug: "palette-mode-apply-styles", from: "rule" },
+  { slug: "composition", from: "chapter" },
+  { slug: "forms", from: "chapter" },
+  { slug: "overlays", from: "chapter" },
+  { slug: "lists-tables", from: "chapter" },
+  { slug: "nextjs", from: "chapter" },
+  { slug: "bundle-and-performance", from: "chapter" },
+  { slug: "accessibility", from: "chapter" },
+  { slug: "localization-and-testing", from: "chapter" },
+  { slug: "upgrade", from: "chapter" },
   { slug: "tool", from: "sections", rule: "start", title: "mui-migrateで直す", sections: ["道具を入れる", "実行する", "出力の読み方", "見た目が変わっていないか確かめる", "AIへの頼み方"] },
   { slug: "qa", from: "rule" },
   { slug: "glossary", from: "sections", rule: "start", title: "言葉の意味", sections: ["言葉の意味"], bare: true },
