@@ -61,3 +61,5 @@ for (const fileName of readdirSync(srcDir).filter((f) => f.endsWith('.tsx'))) {
 writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 // ファイルの場所は手元の絶対パスなので、画面には出さない
 writeFileSync(join(outDir, 'rules.json'), JSON.stringify(Object.values(rules).map(({ file, ...r }) => r), null, 2));
+// 英語の表示に使う解説（rules/en/*.md）。idと節の並びは日本語と同じ
+writeFileSync(join(outDir, 'rules.en.json'), JSON.stringify(Object.values(loadRules(join(root, 'rules/en'))).map(({ file, ...r }) => r), null, 2));

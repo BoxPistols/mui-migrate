@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client';
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import manifest from './generated/manifest.json';
 import rulesData from './generated/rules.json';
+import rulesEnData from './generated/rules.en.json';
 import logoData from './generated/logo.json';
 import { themeOptions } from './generated/theme';
 import './fonts';
 import './app.css';
 import { highlightTsx, type TsxSegment } from '../../web/src/highlight.mjs';
+import { translateEngineMessage } from '../../web/src/engine-messages.mjs';
+import { getLang, locale, setLang, t, useLang, type Lang } from './i18n';
 
 type DiffOp = { type: 'same' | 'add' | 'del'; text: string };
 type Action =
@@ -28,8 +31,17 @@ type CaseResult = { scheme: Scheme; width: number; state: 'normal' | 'hover'; di
 type Report = { generatedAt: string; results: Record<string, Record<string, CaseResult[]>> };
 
 const ENTRIES = manifest as Entry[];
-const RULES = rulesData as Rule[];
-const RULE_BY_ID = Object.fromEntries(RULES.map((r) => [r.id, r]));
+// 解説は言語ごとに持ち、idで引く。英語はrules/en/*.mdから作ったもの
+const RULES_BY_LANG: Record<Lang, Rule[]> = { ja: rulesData as Rule[], en: rulesEnData as Rule[] };
+const RULE_MAPS = Object.fromEntries(Object.entries(RULES_BY_LANG).map(([lang, list]) => [lang, Object.fromEntries(list.map((r) => [r.id, r]))])) as Record<Lang, Record<string, Rule>>;
+const rulesList = () => RULES_BY_LANG[getLang()];
+const ruleById = (id: string): Rule | undefined => RULE_MAPS[getLang()][id];
+// 変換の処理の文言は日本語で記録してあるので、英語の表示のときだけ置き換える
+const msg = (text: string) => (getLang() === 'en' ? translateEngineMessage(text) : text);
+// 解説の決まった見出し。比べるコードと、手順の横で省く節を見分けるのに使う
+const ANTI_HEADINGS = ['アンチパターン', 'Anti-pattern'];
+const GOOD_HEADINGS = ['正解例', 'Correct example'];
+const VERIFY_HEADINGS = ['確かめ方', 'How to verify'];
 const stepModules = import.meta.glob('./generated/*/step-*.tsx');
 
 // 見本に渡すデータ。実在の名前は使わない
@@ -78,7 +90,7 @@ function RenderView() {
   useEffect(() => {
     const load = stepModules[`./generated/${component}/step-${step}.tsx`];
     if (!load) {
-      setError(`手順が見つかりません: ${component} ${step}`);
+      setError(`Step not found: ${component} ${step}`);
       return;
     }
     load()
@@ -98,9 +110,9 @@ function RenderView() {
 }
 
 function actionTitle(action: Action | null) {
-  if (!action) return '変換前（sx）';
-  if (action.kind === 'styled') return `${action.line}行目 <${action.tag}> → ${action.name}`;
-  return `${action.line}行目 <${action.tag}>のsxを直す`;
+  if (!action) return t('変換前（sx）', 'Before (sx)');
+  if (action.kind === 'styled') return t(`${action.line}行目 <${action.tag}> → ${action.name}`, `Line ${action.line} <${action.tag}> → ${action.name}`);
+  return t(`${action.line}行目 <${action.tag}>のsxを直す`, `Line ${action.line} <${action.tag}>: fix the sx`);
 }
 
 function CodeView({ step }: { step: Step }) {
@@ -145,12 +157,12 @@ function CodeSegments({ segments }: { segments?: TsxSegment[] }) {
   );
 }
 
-const formatPixels = (n: number) => n.toLocaleString('ja-JP');
+const formatPixels = (n: number) => n.toLocaleString(locale());
 
 // 検査の結果を測定器の表示のように出す。Δ は1つ前の手順との差の画素数
 function Readout({ results, baseline }: { results?: CaseResult[]; baseline?: boolean }) {
-  if (baseline) return <span className="readout readout-muted">基準</span>;
-  if (!results) return <span className="readout readout-muted">未検査</span>;
+  if (baseline) return <span className="readout readout-muted">{t('基準', 'Baseline')}</span>;
+  if (!results) return <span className="readout readout-muted">{t('未検査', 'Not checked')}</span>;
   const failed = results.filter((r) => r.diffPixels > 0 && !r.expected);
   const intended = results.filter((r) => r.expected);
   if (failed.length) {
@@ -164,7 +176,7 @@ function Readout({ results, baseline }: { results?: CaseResult[]; baseline?: boo
   if (intended.length) {
     return (
       <span className="readout readout-intended">
-        Δ 意図した差 · {results.length - intended.length}/{results.length}一致
+        {t(`Δ 意図した差 · ${results.length - intended.length}/${results.length}一致`, `Δ intended · ${results.length - intended.length}/${results.length} match`)}
       </span>
     );
   }
@@ -253,19 +265,19 @@ function useHashRoute(): [View, string | undefined] {
 
 function TopNav({ view }: { view: View }) {
   const items: { view: View; href: string; label: string }[] = [
-    { view: 'process', href: '#', label: '変換の過程' },
-    { view: 'guide', href: '#guide', label: '解説とQ&A' },
-    { view: 'bench', href: '#bench', label: '速さの測定' },
+    { view: 'process', href: '#', label: t('変換の過程', 'Conversion steps') },
+    { view: 'guide', href: '#guide', label: t('解説とQ&A', 'Guide & Q&A') },
+    { view: 'bench', href: '#bench', label: t('速さの測定', 'Benchmarks') },
   ];
   return (
-    <nav className="segmented" aria-label="表示">
+    <nav className="segmented" aria-label={t('ページ', 'Pages')}>
       {items.map((i) => (
         <a key={i.view} href={i.href} aria-current={i.view === view ? 'page' : undefined}>
           {i.label}
         </a>
       ))}
       {/* 変換ツールは別のページ（dist/site/converter/）。変換ツールの上のバーにも同じ並びを置いて行き来できるようにする */}
-      <a href="/converter/">変換ツール</a>
+      <a href="/converter/">{t('変換ツール', 'Converter')}</a>
     </nav>
   );
 }
@@ -279,7 +291,7 @@ function RefLinks({ refs }: { refs: Rule['refs'] }) {
   if (!refs.length) return null;
   return (
     <div className="refs">
-      <span className="refs-label">MUI公式</span>
+      <span className="refs-label">{t('MUI公式', 'MUI docs')}</span>
       <ul>
         {refs.map((r) => (
           <li key={r.url}>
@@ -297,10 +309,10 @@ function RefLinks({ refs }: { refs: Rule['refs'] }) {
 // 読む量を減らすため、アンチパターンと正解例のコードを先に見せ、説明の文は「説明を読む」で開いたときだけ出す。
 // 検索中は当たった語が畳んだ中にあっても見えるよう、開いておく（expanded）
 function RuleArticle({ rule, compact, expanded }: { rule: Rule; compact?: boolean; expanded?: boolean }) {
-  const part = (heading: string) => rule.sections.find((s) => s.heading === heading);
-  const anti = part('アンチパターン');
-  const good = part('正解例');
-  const prose = rule.sections.filter((s) => !['アンチパターン', '正解例'].includes(s.heading) && !(compact && s.heading === '確かめ方'));
+  const part = (headings: string[]) => rule.sections.find((s) => headings.includes(s.heading));
+  const anti = part(ANTI_HEADINGS);
+  const good = part(GOOD_HEADINGS);
+  const prose = rule.sections.filter((s) => ![...ANTI_HEADINGS, ...GOOD_HEADINGS].includes(s.heading) && !(compact && VERIFY_HEADINGS.includes(s.heading)));
   // 比べるコードの無い解説（はじめになど）は、文が本体なので畳まない
   const sections = prose.map((s) => (
     <section key={s.heading} className="rule-section">
@@ -315,18 +327,18 @@ function RuleArticle({ rule, compact, expanded }: { rule: Rule; compact?: boolea
       {anti && good && (
         <div className="compare">
           <section className="compare-bad">
-            <h4>アンチパターン</h4>
+            <h4>{anti.heading}</h4>
             <Html html={anti.html} />
           </section>
           <section className="compare-good">
-            <h4>正解例</h4>
+            <h4>{good.heading}</h4>
             <Html html={good.html} />
           </section>
         </div>
       )}
       {anti && good ? (
         <details className="rule-more-text" open={expanded}>
-          <summary>説明を読む（{prose.map((s) => s.heading).join('・')}）</summary>
+          <summary>{t(`説明を読む（${prose.map((s) => s.heading).join('・')}）`, `Read more (${prose.map((s) => s.heading).join(', ')})`)}</summary>
           {sections}
         </details>
       ) : (
@@ -335,7 +347,7 @@ function RuleArticle({ rule, compact, expanded }: { rule: Rule; compact?: boolea
       <RefLinks refs={rule.refs} />
       {compact && (
         <a className="rule-more" href={`#guide/${rule.id}`}>
-          この解説を単独で開く
+          {t('この解説を単独で開く', 'Open this guide on its own')}
         </a>
       )}
     </article>
@@ -348,12 +360,12 @@ function StepExplain({ entry, step }: { entry: Entry; step: Step }) {
     const ids = [...new Set([...entry.steps.flatMap((s) => s.action?.rules ?? []), ...entry.notes.map((n) => n.rule), ...entry.skipped.flatMap((s) => s.rules)])];
     return (
       <section className="explain">
-        <h3 className="explain-head">この見本で直すこと</h3>
+        <h3 className="explain-head">{t('この見本で直すこと', 'What this sample fixes')}</h3>
         <ul className="rule-index">
-          {ids.map((id) => RULE_BY_ID[id] && (
+          {ids.map((id) => ruleById(id) && (
             <li key={id}>
-              <a href={`#guide/${id}`}>{RULE_BY_ID[id].title}</a>
-              <span>{RULE_BY_ID[id].summary}</span>
+              <a href={`#guide/${id}`}>{ruleById(id)?.title}</a>
+              <span>{ruleById(id)?.summary}</span>
             </li>
           ))}
         </ul>
@@ -362,8 +374,11 @@ function StepExplain({ entry, step }: { entry: Entry; step: Step }) {
   }
   return (
     <section className="explain">
-      <h3 className="explain-head">なぜ直すか</h3>
-      {step.action.rules.map((id) => RULE_BY_ID[id] && <RuleArticle key={id} rule={RULE_BY_ID[id]} compact />)}
+      <h3 className="explain-head">{t('なぜ直すか', 'Why fix it')}</h3>
+      {step.action.rules.map((id) => {
+        const rule = ruleById(id);
+        return rule && <RuleArticle key={id} rule={rule} compact />;
+      })}
     </section>
   );
 }
@@ -455,8 +470,8 @@ function scrollToRange(range: Range) {
 }
 
 function GuideView({ selected }: { selected?: string }) {
-  const rules = RULES.filter((r) => r.id !== 'qa');
-  const qa = RULE_BY_ID.qa;
+  const rules = rulesList().filter((r) => r.id !== 'qa');
+  const qa = ruleById('qa');
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -487,15 +502,15 @@ function GuideView({ selected }: { selected?: string }) {
   }, []);
   return (
     <div className="guide">
-      <nav className="guide-nav" aria-label="解説の一覧">
+      <nav className="guide-nav" aria-label={t('解説の一覧', 'Guides')}>
         <div className="guide-search" role="search">
-          <label htmlFor="guide-search-input">解説とQ&Aを探す</label>
+          <label htmlFor="guide-search-input">{t('解説とQ&Aを探す', 'Search guides and Q&A')}</label>
           <input
             ref={inputRef}
             id="guide-search-input"
             type="search"
             value={query}
-            placeholder="例: applyStyles、ダーク、余白"
+            placeholder={t('例: applyStyles、ダーク、余白', 'e.g. applyStyles, dark, spacing')}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Escape') setQuery('');
@@ -508,25 +523,25 @@ function GuideView({ selected }: { selected?: string }) {
             aria-describedby="guide-search-count"
           />
           <p id="guide-search-count" className="guide-search-count" aria-live="polite">
-            {searching ? `${total}件が当たりました` : '「/」キーでここに移れます'}
+            {searching ? t(`${total}件が当たりました`, `${total} ${total === 1 ? 'match' : 'matches'}`) : t('「/」キーでここに移れます', 'Press “/” to jump here')}
           </p>
           {found.length > 0 && (
             <div className="guide-search-jump">
               <span>
-                {cursor + 1}/{found.length}か所目
+                {t(`${cursor + 1}/${found.length}か所目`, `${cursor + 1} of ${found.length}`)}
               </span>
-              <button type="button" onClick={() => move(-1)} aria-label="前の当たった位置へ">
-                前へ
+              <button type="button" onClick={() => move(-1)} aria-label={t('前の当たった位置へ', 'Previous match')}>
+                {t('前へ', 'Previous')}
               </button>
-              <button type="button" onClick={() => move(1)} aria-label="次の当たった位置へ（Enter）">
-                次へ
+              <button type="button" onClick={() => move(1)} aria-label={t('次の当たった位置へ（Enter）', 'Next match (Enter)')}>
+                {t('次へ', 'Next')}
               </button>
             </div>
           )}
         </div>
         {shownRules.length > 0 && (
           <>
-            <h2>書き方の解説</h2>
+            <h2>{t('書き方の解説', 'Guides')}</h2>
             <ol>
               {shownRules.map(({ rule: r, index }) => (
                 <li key={r.id}>
@@ -541,7 +556,7 @@ function GuideView({ selected }: { selected?: string }) {
         {qa && shownQa.length > 0 && (
           <>
             <h2>
-              <a href="#guide/qa">よくある疑問</a>
+              <a href="#guide/qa">{t('よくある疑問', 'Questions')}</a>
             </h2>
             <ul>
               {shownQa.map(({ section: s, index }) => (
@@ -556,17 +571,21 @@ function GuideView({ selected }: { selected?: string }) {
       <div className="guide-body" ref={bodyRef}>
         {!searching && (
           <p className="guide-lead">
-            mui-migrateが直す・指摘する書き方ごとに、何が問題か、どう直すかを、アンチパターンと正解例で説明します。根拠はMUI公式のドキュメントです。同じ解説が、CLIの出力とClaude Codeのsx-explainスキルからも引かれます。
+            {t(
+              'mui-migrateが直す・指摘する書き方ごとに、何が問題か、どう直すかを、アンチパターンと正解例で説明します。根拠はMUI公式のドキュメントです。同じ解説が、CLIの出力とClaude Codeのsx-explainスキルからも引かれます。',
+              'For each pattern that mui-migrate fixes or flags, these guides explain what goes wrong and how to fix it, with an anti-pattern and a correct example. They are based on the official MUI documentation. The CLI output and the sx-explain skill for Claude Code link to the same guides.',
+            )}
           </p>
         )}
         {searching && total === 0 && (
           <div className="guide-empty">
-            <p>「{query.trim()}」を含む解説とQ&Aはありません。</p>
+            <p>{t(`「${query.trim()}」を含む解説とQ&Aはありません。`, `No guides or questions contain “${query.trim()}”.`)}</p>
             <p>
-              語を減らすか、別の言い方（英語の名前なら<code>sx</code>、<code>styled</code>、<code>theme</code>など）で探してください。
+              {t('語を減らすか、別の言い方（英語の名前なら', 'Try fewer words or other terms (for example ')}<code>sx</code>, <code>styled</code>, <code>theme</code>
+              {t('など）で探してください。', ').')}
             </p>
             <button type="button" onClick={() => setQuery('')}>
-              検索をやめてすべて表示する
+              {t('検索をやめてすべて表示する', 'Clear the search and show everything')}
             </button>
           </div>
         )}
@@ -575,7 +594,7 @@ function GuideView({ selected }: { selected?: string }) {
         ))}
         {qa && shownQa.length > 0 && (searching || showingQa) && (
           <section className="qa" id="qa">
-            <h2>よくある疑問</h2>
+            <h2>{t('よくある疑問', 'Questions')}</h2>
             {shownQa.map(({ section: s, index }) => (
               // 質問だけを並べ、答えは開いたときに出す。検索中と、一覧から選んだ質問は開いておく
               <details key={s.heading} id={`qa-${index}`} open={searching || selected === `qa-${index}` || undefined}>
@@ -597,12 +616,12 @@ type Bench = {
 };
 
 // 比べる組。左がsx、右が置き換えた書き方
-const BENCH_PAIRS: { a: string; b: string; label: string; note: string }[] = [
-  { a: 'box-sx', b: 'div-styled', label: "「Boxにsx」と「styled('div')」", note: 'MUI公式の「Performance tradeoffs」と同じ組です' },
-  { a: 'box-sx', b: 'parent-sx', label: '「Boxにsx」と「親の1つのsxに子セレクタ」', note: 'MUI公式が挙げる回避策。各行は素のdivにします' },
-  { a: 'sx-inline', b: 'styled', label: '「ListItemにsx」と「styled(ListItem)」', note: 'MUIの部品の行。部品そのものの描画が時間の大半を占めます' },
-  { a: 'sx-dynamic', b: 'styled-dynamic', label: '行ごとに変わる幅：sxとCSS変数', note: '値が行ごとに違うとき' },
-  { a: 'tasklist-before', b: 'tasklist-after', label: 'TaskList：変換前と変換後', note: 'mui-migrateで実際に変換した見本' },
+const BENCH_PAIRS = (): { a: string; b: string; label: string; note: string }[] => [
+  { a: 'box-sx', b: 'div-styled', label: t("「Boxにsx」と「styled('div')」", "Box with sx vs styled('div')"), note: t('MUI公式の「Performance tradeoffs」と同じ組です', 'The same pair as “Performance tradeoffs” in the MUI docs') },
+  { a: 'box-sx', b: 'parent-sx', label: t('「Boxにsx」と「親の1つのsxに子セレクタ」', 'Box with sx vs child selectors in one parent sx'), note: t('MUI公式が挙げる回避策。各行は素のdivにします', 'The workaround the MUI docs suggest. Each row is a plain div') },
+  { a: 'sx-inline', b: 'styled', label: t('「ListItemにsx」と「styled(ListItem)」', 'ListItem with sx vs styled(ListItem)'), note: t('MUIの部品の行。部品そのものの描画が時間の大半を占めます', 'Rows of MUI components. Rendering the components themselves takes most of the time') },
+  { a: 'sx-dynamic', b: 'styled-dynamic', label: t('行ごとに変わる幅：sxとCSS変数', 'A width that differs per row: sx vs a CSS variable'), note: t('値が行ごとに違うとき', 'When the value differs on every row') },
+  { a: 'tasklist-before', b: 'tasklist-after', label: t('TaskList：変換前と変換後', 'TaskList: before and after'), note: t('mui-migrateで実際に変換した見本', 'A sample actually converted with mui-migrate') },
 ];
 
 function BenchView() {
@@ -613,17 +632,21 @@ function BenchView() {
       .then(setBench)
       .catch(() => setBench(null));
   }, []);
-  if (!bench) return <p className="bench-empty">測定の結果がありません。visual-testフォルダでnr benchを実行してください。</p>;
+  if (!bench) return <p className="bench-empty">{t('測定の結果がありません。visual-testフォルダでnr benchを実行してください。', 'No benchmark results. Run nr bench in the visual-test folder.')}</p>;
   const sizes = [...new Set(bench.render.map((r) => r.n))];
   const find = (c: string, n: number) => bench.render.find((r) => r.case === c && r.n === n);
   const pct = (a: number, b: number) => `${b <= a ? '−' : '+'}${Math.abs(((b - a) / a) * 100).toFixed(0)}%`;
   return (
     <div className="bench">
       <p className="guide-lead">
-        sxと置き換えた書き方の、初回の描画と再描画にかかった時間の中央値です。本番ビルドをChromiumで開き、{bench.environment.iterations}回ずつ測りました。括弧の中は、中央の半分の回が入った範囲です。比べる前に、両方の見た目が画素単位で同じであることを確かめています。結果の読み方は、解説とQ&Aの「
-        <a href="#guide/qa-0">styledにすると速くなりますか</a>」にあります。
+        {t(
+          `sxと置き換えた書き方の、初回の描画と再描画にかかった時間の中央値です。本番ビルドをChromiumで開き、${bench.environment.iterations}回ずつ測りました。括弧の中は、中央の半分の回が入った範囲です。比べる前に、両方の見た目が画素単位で同じであることを確かめています。結果の読み方は、解説とQ&Aの「`,
+          `Median time for the first render and for re-renders, sx versus the replacement. Each was measured ${bench.environment.iterations} times on a production build in Chromium. The range in parentheses holds the middle half of the runs. Before comparing, both were checked to look identical pixel for pixel. How to read the results is explained in the Q&A “`,
+        )}
+        <a href="#guide/qa-0">{t('styledにすると速くなりますか', 'Does styled make it faster?')}</a>
+        {t('」にあります。', '”.')}
       </p>
-      {BENCH_PAIRS.map((p) => (
+      {BENCH_PAIRS().map((p) => (
         <section key={p.a} className="bench-pair">
           <h3>{p.label}</h3>
           <p className="bench-note">{p.note}</p>
@@ -631,13 +654,13 @@ function BenchView() {
             <table>
               <thead>
                 <tr>
-                  <th scope="col">行の数</th>
-                  <th scope="col">初回（sx）</th>
-                  <th scope="col">初回（置き換え後）</th>
-                  <th scope="col">差</th>
-                  <th scope="col">再描画（sx）</th>
-                  <th scope="col">再描画（置き換え後）</th>
-                  <th scope="col">差</th>
+                  <th scope="col">{t('行の数', 'Rows')}</th>
+                  <th scope="col">{t('初回（sx）', 'First render (sx)')}</th>
+                  <th scope="col">{t('初回（置き換え後）', 'First render (replaced)')}</th>
+                  <th scope="col">{t('差', 'Change')}</th>
+                  <th scope="col">{t('再描画（sx）', 'Re-render (sx)')}</th>
+                  <th scope="col">{t('再描画（置き換え後）', 'Re-render (replaced)')}</th>
+                  <th scope="col">{t('差', 'Change')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -647,12 +670,12 @@ function BenchView() {
                   if (!a || !b) return null;
                   const cell = (s: BenchStat) => (
                     <td>
-                      {s.median.toFixed(1)}ms<span className="iqr">（{s.p25.toFixed(1)}〜{s.p75.toFixed(1)}）</span>
+                      {s.median.toFixed(1)}ms<span className="iqr">{t(`（${s.p25.toFixed(1)}〜${s.p75.toFixed(1)}）`, ` (${s.p25.toFixed(1)}–${s.p75.toFixed(1)})`)}</span>
                     </td>
                   );
                   return (
                     <tr key={n}>
-                      <th scope="row">{n.toLocaleString('ja-JP')}</th>
+                      <th scope="row">{n.toLocaleString(locale())}</th>
                       {cell(a.mount)}
                       {cell(b.mount)}
                       <td className="delta">{pct(a.mount.median, b.mount.median)}</td>
@@ -668,7 +691,7 @@ function BenchView() {
         </section>
       ))}
       <p className="bench-env">
-        測定: {new Date(bench.environment.date).toLocaleString('ja-JP')} · {bench.environment.cpu} · Chromium {bench.environment.chromium}
+        {t('測定', 'Measured')}: {new Date(bench.environment.date).toLocaleString(locale())} · {bench.environment.cpu} · Chromium {bench.environment.chromium}
       </p>
     </div>
   );
@@ -697,17 +720,18 @@ function Spotlight({
   const schemes = [...new Set(intended.map((r) => r.scheme))];
   const visible = schemes.includes(scheme);
   const sentence =
-    (step.action?.rules ?? []).map((id) => RULE_BY_ID[id]?.visible).find(Boolean) ?? 'この手順で、見本の見た目が変わります。直すつもりで変えた箇所です。';
-  const schemeName = (s: Scheme) => (s === 'dark' ? 'ダーク' : 'ライト');
+    (step.action?.rules ?? []).map((id) => ruleById(id)?.visible).find(Boolean) ??
+    t('この手順で、見本の見た目が変わります。直すつもりで変えた箇所です。', 'This step changes how the sample looks. The change is intended.');
+  const schemeName = (s: Scheme) => (s === 'dark' ? t('ダーク', 'dark') : t('ライト', 'light'));
   return (
-    <section className="spotlight" aria-label="この手順で変わる見た目">
+    <section className="spotlight" aria-label={t('この手順で変わる見た目', 'What this step changes visually')}>
       <div className="spotlight-head">
-        <h2>この手順で見た目が変わります</h2>
+        <h2>{t('この手順で見た目が変わります', 'This step changes how it looks')}</h2>
         <p>{sentence}</p>
         {!visible && (
           <p className="spotlight-hint">
-            この違いは{schemes.map(schemeName).join('と')}で表示したときに見えます。
-            <button onClick={() => setScheme(schemes[0])}>{schemeName(schemes[0])}で見る</button>
+            {t(`この違いは${schemes.map(schemeName).join('と')}で表示したときに見えます。`, `The difference shows in the ${schemes.map(schemeName).join(' and ')} scheme. `)}
+            <button onClick={() => setScheme(schemes[0])}>{t(`${schemeName(schemes[0])}で見る`, `View in ${schemeName(schemes[0])}`)}</button>
           </p>
         )}
       </div>
@@ -716,20 +740,22 @@ function Spotlight({
         <figure className="preview">
           <figcaption>
             <span>
-              変換前（手順{step.step - 1}）{visible && `：${schemeName(scheme)}で崩れている`}
+              {t(`変換前（手順${step.step - 1}）`, `Before (step ${step.step - 1})`)}
+              {visible && t(`：${schemeName(scheme)}で崩れている`, `: broken in ${schemeName(scheme)}`)}
             </span>
             <span className="mono">{schemeName(scheme)} · {width}px</span>
           </figcaption>
-          <ScaledFrame key={`spot-${entry.component}-${step.step - 1}-${scheme}`} title="変換前" src={src(step.step - 1)} width={width} fit />
+          <ScaledFrame key={`spot-${entry.component}-${step.step - 1}-${scheme}`} title={t('変換前', 'Before')} src={src(step.step - 1)} width={width} fit />
         </figure>
         <figure className="preview">
           <figcaption>
             <span>
-              変換後（手順{step.step}）{visible && '：直った状態'}
+              {t(`変換後（手順${step.step}）`, `After (step ${step.step})`)}
+              {visible && t('：直った状態', ': fixed')}
             </span>
             <span className="mono">{schemeName(scheme)} · {width}px</span>
           </figcaption>
-          <ScaledFrame key={`spot-${entry.component}-${step.step}-${scheme}`} title="変換後" src={src(step.step)} width={width} fit />
+          <ScaledFrame key={`spot-${entry.component}-${step.step}-${scheme}`} title={t('変換後', 'After')} src={src(step.step)} width={width} fit />
         </figure>
       </div>
     </section>
@@ -782,8 +808,9 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
           <span className="brand-name">mui-migrate</span>
         </div>
         <TopNav view="process" />
+        <LangSwitch />
         <Segmented
-          label="見本"
+          label={t('見本', 'Sample')}
           value={componentIndex}
           options={ENTRIES.map((e, i) => ({ value: i, label: e.component }))}
           onChange={(i) => {
@@ -793,16 +820,16 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
           }}
         />
         <Segmented<Scheme>
-          label="配色"
+          label={t('配色', 'Color scheme')}
           value={scheme}
           options={[
-            { value: 'light', label: 'ライト' },
-            { value: 'dark', label: 'ダーク' },
+            { value: 'light', label: t('ライト', 'Light') },
+            { value: 'dark', label: t('ダーク', 'Dark') },
           ]}
           onChange={setScheme}
         />
         <Segmented<number>
-          label="画面の幅"
+          label={t('画面の幅', 'Screen width')}
           value={width}
           options={[
             { value: 375, label: '375' },
@@ -810,15 +837,15 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
           ]}
           onChange={setWidth}
         />
-        <div className="summary" title={report ? `検査: ${new Date(report.generatedAt).toLocaleString('ja-JP')}` : undefined}>
+        <div className="summary" title={report ? `${t('検査', 'Checked')}: ${new Date(report.generatedAt).toLocaleString(locale())}` : undefined}>
           {report ? (
             <>
-              <span className="summary-label">直すつもりのない見た目の変化</span>
-              <span className={`summary-value ${total.unexpected ? 'is-ng' : ''}`}>{total.unexpected}件</span>
-              <span className="summary-label">（{total.cases}枚を比較）</span>
+              <span className="summary-label">{t('直すつもりのない見た目の変化', 'Unintended visual changes')}</span>
+              <span className={`summary-value ${total.unexpected ? 'is-ng' : ''}`}>{t(`${total.unexpected}件`, String(total.unexpected))}</span>
+              <span className="summary-label">{t(`（${total.cases}枚を比較）`, `(${total.cases} screenshots compared)`)}</span>
             </>
           ) : (
-            <span className="summary-label">検査の結果なし（nr compare）</span>
+            <span className="summary-label">{t('検査の結果なし（nr compare）', 'No check results (nr compare)')}</span>
           )}
         </div>
       </header>
@@ -829,7 +856,7 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
         <aside className="steps">
           <div className="controls">
             <button onClick={() => setStepIndex((i) => Math.max(0, i - 1))} disabled={stepIndex === 0}>
-              前へ
+              {t('前へ', 'Previous')}
             </button>
             <button
               className="primary"
@@ -838,10 +865,10 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
                 setPlaying((p) => !p);
               }}
             >
-              {playing ? '一時停止' : '再生'}
+              {playing ? t('一時停止', 'Pause') : t('再生', 'Play')}
             </button>
             <button onClick={() => setStepIndex((i) => Math.min(last, i + 1))} disabled={stepIndex === last}>
-              次へ
+              {t('次へ', 'Next')}
             </button>
           </div>
           <ol className="timeline">
@@ -859,14 +886,14 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
           </ol>
           {entry.notes.length > 0 && (
             <section className="aside-block">
-              <h3>人が決める箇所</h3>
+              <h3>{t('人が決める箇所', 'Needs a decision')}</h3>
               <ul>
                 {entry.notes.map((n) => (
                   <li key={n.text}>
-                    {n.text}
-                    {RULE_BY_ID[n.rule] && (
+                    {msg(n.text)}
+                    {ruleById(n.rule) && (
                       <a className="inline-rule" href={`#guide/${n.rule}`}>
-                        解説: {RULE_BY_ID[n.rule].title}
+                        {t('解説', 'Guide')}: {ruleById(n.rule)?.title}
                       </a>
                     )}
                   </li>
@@ -876,14 +903,15 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
           )}
           {entry.skipped.length > 0 && (
             <section className="aside-block">
-              <h3>変換しないで残す箇所</h3>
+              <h3>{t('変換しないで残す箇所', 'Left unconverted')}</h3>
               <ul>
                 {entry.skipped.map((s) => (
                   <li key={s.line}>
-                    {s.line}行目 &lt;{s.tag}&gt;：{s.reasons.join(' / ')}
-                    {s.rules.map((id) => RULE_BY_ID[id] && (
+                    {t(`${s.line}行目 <${s.tag}>：`, `Line ${s.line} <${s.tag}>: `)}
+                    {s.reasons.map(msg).join(' / ')}
+                    {s.rules.map((id) => ruleById(id) && (
                       <a key={id} className="inline-rule" href={`#guide/${id}`}>
-                        解説: {RULE_BY_ID[id].title}
+                        {t('解説', 'Guide')}: {ruleById(id)?.title}
                       </a>
                     ))}
                   </li>
@@ -896,53 +924,53 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
         <section className="code-pane">
           <div className="pane-head">
             <h2>
-              手順 {step.step} / {last}
+              {t('手順', 'Step')} {step.step} / {last}
             </h2>
-            {step.action?.kind === 'styled' && <span className="tag">ループ内 → styled</span>}
-            {step.action?.kind === 'refine' && <span className="tag">sxのまま直す</span>}
+            {step.action?.kind === 'styled' && <span className="tag">{t('ループ内 → styled', 'In a loop → styled')}</span>}
+            {step.action?.kind === 'refine' && <span className="tag">{t('sxのまま直す', 'Fix within sx')}</span>}
           </div>
           {step.action?.kind === 'refine' && (
             <ul className="changes">
               {step.action.changes.map((c) => (
-                <li key={c}>{c}</li>
+                <li key={c}>{msg(c)}</li>
               ))}
             </ul>
           )}
           <StepExplain entry={entry} step={step} />
-          <h3 className="explain-head">コードの差分</h3>
+          <h3 className="explain-head">{t('コードの差分', 'Code diff')}</h3>
           <CodeView step={step} />
         </section>
 
         <section className="preview-pane">
           <figure className="preview">
             <figcaption>
-              <span>1つ前の手順</span>
+              <span>{t('1つ前の手順', 'Previous step')}</span>
               <span className="mono">step {Math.max(0, step.step - 1)} · {width}px</span>
             </figcaption>
             <ScaledFrame
               key={`${entry.component}-${Math.max(0, step.step - 1)}-${scheme}`}
-              title="1つ前の手順"
+              title={t('1つ前の手順', 'Previous step')}
               src={src(Math.max(0, step.step - 1))}
               width={width}
             />
           </figure>
           <figure className="preview">
             <figcaption>
-              <span>この手順の結果</span>
+              <span>{t('この手順の結果', 'Result of this step')}</span>
               <span className="mono">step {step.step} · {width}px</span>
             </figcaption>
-            <ScaledFrame key={`${entry.component}-${step.step}-${scheme}`} title={`手順${step.step}`} src={src(step.step)} width={width} />
+            <ScaledFrame key={`${entry.component}-${step.step}-${scheme}`} title={t(`手順${step.step}`, `Step ${step.step}`)} src={src(step.step)} width={width} />
           </figure>
           {diffs.length > 0 && (
             <section className="diffs">
-              <h2>1つ前の手順との差（赤が変わった画素）</h2>
+              <h2>{t('1つ前の手順との差（赤が変わった画素）', 'Difference from the previous step (changed pixels in red)')}</h2>
               {diffs.map((r) => (
                 <figure key={`${r.scheme}-${r.width}-${r.state}`}>
                   <figcaption>
-                    {r.expected ? '意図した差 · ' : ''}
-                    {r.scheme === 'light' ? 'ライト' : 'ダーク'} · {r.width}px · {r.state === 'hover' ? 'hover' : '通常'} · {formatPixels(r.diffPixels)} px
+                    {r.expected ? t('意図した差 · ', 'Intended · ') : ''}
+                    {r.scheme === 'light' ? t('ライト', 'Light') : t('ダーク', 'Dark')} · {r.width}px · {r.state === 'hover' ? 'hover' : t('通常', 'normal')} · {formatPixels(r.diffPixels)} px
                   </figcaption>
-                  <img src={r.diffImage} alt="1つ前の手順との差を赤で示した画像" />
+                  <img src={r.diffImage} alt={t('1つ前の手順との差を赤で示した画像', 'Image showing the difference from the previous step in red')} />
                 </figure>
               ))}
             </section>
@@ -953,13 +981,34 @@ function ProcessView({ scheme, setScheme }: { scheme: Scheme; setScheme: (s: Sch
   );
 }
 
+// 言語名はその言語で書く。今の表示が読めない人でも自分の言語を見つけられるように
+function LangSwitch() {
+  const lang = useLang();
+  return (
+    <div className="segmented" role="group" aria-label={t('表示言語', 'Language')}>
+      <button lang="ja" aria-pressed={lang === 'ja'} onClick={() => setLang('ja')}>
+        日本語
+      </button>
+      <button lang="en" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
+        English
+      </button>
+    </div>
+  );
+}
+
 // 検査の画面は既定でダーク。上のバーの切り替えは3つの表示で共通にする
 function App() {
   const [view, selected] = useHashRoute();
   const [scheme, setScheme] = useState<Scheme>('dark');
+  // 言語が変わったら全体を描き直す（文言はt()が描くたびに今の言語で返す）
+  const lang = useLang();
   useEffect(() => {
     document.documentElement.dataset.theme = scheme;
   }, [scheme]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t('mui-migrate 変換前と変換後の比較', 'mui-migrate: before and after conversion');
+  }, [lang]);
   if (view === 'process') return <ProcessView scheme={scheme} setScheme={setScheme} />;
   return (
     <div className="app">
@@ -969,17 +1018,18 @@ function App() {
           <span className="brand-name">mui-migrate</span>
         </div>
         <TopNav view={view} />
+        <LangSwitch />
         <Segmented<Scheme>
-          label="配色"
+          label={t('配色', 'Color scheme')}
           value={scheme}
           options={[
-            { value: 'light', label: 'ライト' },
-            { value: 'dark', label: 'ダーク' },
+            { value: 'light', label: t('ライト', 'Light') },
+            { value: 'dark', label: t('ダーク', 'Dark') },
           ]}
           onChange={setScheme}
         />
       </header>
-      {view === 'guide' ? <GuideView selected={selected} /> : <BenchView />}
+      {view === 'guide' ? <GuideView key={lang} selected={selected} /> : <BenchView />}
     </div>
   );
 }
