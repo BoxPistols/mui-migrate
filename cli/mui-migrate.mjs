@@ -4,6 +4,7 @@
 //   mui-migrate convert <file...> [--write]       変換結果を差分で表示する。--write でファイルを書き換える
 //   mui-migrate check [--staged | --range <ref>]  変更した行だけを検査する（pre-commit / CI 用）
 //   mui-migrate init                              対象のプロジェクトに設定を作り、残りの手順を表示する
+//   mui-migrate modernize [--out <file>]          影・リップル・大きさなどを今の画面向けに寄せるテーマの設定を作る（scripts/modernize.mjs）
 //   オプション: --vars（theme.vars.palette を使う） --no-vars（theme.palette を使う）
 //               どちらも付けなければ設定の useVars（既定は (theme.vars || theme).palette。どのテーマでも動く）
 //               --after-imports（定義を import の直後に置く）
@@ -200,7 +201,8 @@ if (cmd === "audit") delegate("audit.mjs");
 else if (cmd === "convert") convert(positional);
 else if (cmd === "check") delegate("check-changes.mjs");
 else if (cmd === "init") init();
+else if (cmd === "modernize") delegate("modernize.mjs");
 else {
-  console.log("使い方: mui-migrate init | audit [dir] | convert <file...> [--write] [--all] [--vars | --no-vars] [--after-imports] | check [--staged | --range <ref>]");
+  console.log("使い方: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | convert <file...> [--write] [--all] [--vars | --no-vars] [--after-imports] | check [--staged | --range <ref>]");
   process.exit(cmd ? 1 : 0);
 }

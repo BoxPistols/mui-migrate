@@ -13,6 +13,7 @@ npm レジストリには公開しません。配布はすべてこの GitHub �
 ## 目次
 
 - [できること](#できること)
+- [最初にやること：既定の見た目を直す](#最初にやること既定の見た目を直す)
 - [まず試す](#まず試す)
 - [Claude Code プラグイン](#claude-code-プラグイン)
 - [CLI](#cli)
@@ -36,6 +37,40 @@ npm レジストリには公開しません。配布はすべてこの GitHub �
 | 機能の変更とリファクタが混ざり、レビューできない | 変更した行だけを検査する。大きな移行はファイル単位で、別のコミットに分けて行う |
 
 書き換えは常にドライランが既定です。CLI は `--write` を付けたときだけ書き込み、Web の変換ツールはファイルに触れません。
+
+## 最初にやること：既定の見た目を直す
+
+`sx`を移す前に、部品をどう見せたいかを決めます。MUIの既定の見た目はMaterial Design 2がもとで、影を重ね、ボタンの文字は大文字、操作の部品の高さは36〜56px、入力欄のラベルは枠の中から浮き上がり、押すと波紋が広がります。情報の多い画面では、これを部品ごとに`sx`で上書きしがちで、それが`sx`の直書きが増えるもとになります。
+
+`modernize`は、アプリ全体の既定の見た目を変えるテーマのファイルを1つ作ります。部品ごとの上書きが要らなくなります。画面のコード（JSX）は書き換えません。
+
+```bash
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --list                      # レシピの一覧
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize                             # テーマのファイルの中身を表示する（書き込まない）
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --out src/theme/modern.ts   # ファイルに書く
+```
+
+```ts
+import { createModernTheme } from './theme/modern';
+
+// 自分の色やフォントを渡すと、その上に見た目の設定を重ねたテーマを返す
+const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
+```
+
+| レシピ | 変わること |
+|---|---|
+| `flat` | 影を輪郭に替える |
+| `ripple` | リップルを止め、フォーカスの輪郭を出す |
+| `compact` | 操作の部品、表、リストを1段階小さくする |
+| `corners` | 角の丸みを部品の間でそろえる |
+| `text` | ボタンの文字を大文字にしない。ツールチップの文字を12pxにする |
+| `spacing` | 既定の余白の偏りを直す |
+| `label` | 入力欄のラベルを枠の外の上に置き、動かさない |
+| `motion` | 動きを短くし、OSの「動きを減らす」設定に従う |
+
+`--recipes flat,compact`のように1つずつ足し、そのたびに画面を確かめます。`--density enhance`は`unstable_enhanceDensity`（MUI 9.6以降）を使い、`--radius 6`は角の丸みを決めます。フォーカスの輪郭と動きを減らす設定は、入っているMUIのバージョンで使える書き方で出力します。
+
+テーマで見た目が決まったら、既定の見た目を打ち消すためだけに書かれていた`sx`を、このあとの道具で減らしていきます。手順のくわしい説明は、Zennの本「MUI完全日本語マニュアル（4）」の「MUIリセット」の章にあります。
 
 ## まず試す
 
@@ -137,6 +172,7 @@ node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
 | `check` | コミットしていない変更行だけを検査する |
 | `check --staged` | ステージした行だけを検査する（pre-commit 用） |
 | `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |
+| `modernize [--out <file>] [--list]` | MUIの既定の見た目（影、リップル、大きさ、角、文字、ラベル、動き）を直すテーマのファイルを作る。[最初にやること](#最初にやること既定の見た目を直す)を参照 |
 
 `convert`は、既定ではループ内の`sx`だけを`styled`にし、ほかの`sx`は`sx`のまま値を直します（`typography`の上書きを`variant`に、`palette.mode`の分岐を`theme.applyStyles`に、設定の`tokens`に書いた色と余白をテーマの値に）。中身が同じ`styled`の定義は1つにまとめます。`convert`のオプション: `--all`（ループの外の`sx`も`styled`にする）、`--vars`（色を`theme.vars.palette`で書く）、`--no-vars`（`theme.palette`で書く）、`--after-imports`（定義をファイル末尾ではなくimportの直後に置く）、`--no-format`（Prettierを使わない）。`--vars`も`--no-vars`も付けなければ設定の`useVars`に従い、既定では`(theme.vars || theme).palette`と書きます。
 
