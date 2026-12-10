@@ -129,6 +129,8 @@ export const TaskRowBody = styled('div')(({ theme }) => ({
 }));
 ```
 
+{{demo tour-responsive/ContainerQuery}}
+
 `theme.containerQueries.up('sm')`は`@container (min-width: 600px)`になります。名前を付けた入れ物を指すときは`theme.containerQueries('sidebar').up('500px')`と書き、`@container sidebar (min-width: 500px)`になります。`sx`では、テーマを参照せずに`@<幅>`か`@<幅>/<名前>`と書けます。`<Box sx={{ p: { '@': 1, '@sm': 2 } }}>`は、入れ物の幅が600px以上で余白を広げます。
 
 ## ブレークポイントを自分で決める

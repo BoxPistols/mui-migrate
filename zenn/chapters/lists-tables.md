@@ -46,6 +46,8 @@ export function TaskList({ tasks, selectedId, onSelect }: Props) {
 }
 ```
 
+{{demo tour-lists-tables/SelectableList}}
+
 ## Tableの部品
 
 `TableContainer`（横にスクロールさせる外枠）、`Table`（`<table>`）、`TableHead`、`TableBody`、`TableFooter`、`TableRow`、`TableCell`を組み合わせます。`TableCell`は`TableHead`の中では`<th>`、`TableBody`の中では`<td>`になります。
@@ -69,6 +71,8 @@ export function TaskList({ tasks, selectedId, onSelect }: Props) {
 | CircularProgress、LinearProgress | 処理が進んでいることを示す。長さが分かるときは`variant="determinate"`と`value`、分からないときは既定の不定の表示 | 保存や書き出しのような処理を待つとき |
 
 Skeletonは`variant="text"`（既定）のとき文字の大きさから高さを決め、`children`を渡すとその大きさに合わせます。Progressには`aria-label`か`aria-labelledby`で名前を付ける必要があります。公式は、1秒を超える待ちから読み込みの表示を出すとよいと書いています。
+
+{{demo tour-lists-tables/Loading}}
 
 ## タスクの表の例
 
@@ -143,6 +147,8 @@ export function TaskTable({ tasks, loading }: { tasks: Task[]; loading: boolean 
   );
 }
 ```
+
+{{demo tour-lists-tables/TaskTable}}
 
 ## つまずきやすい点
 

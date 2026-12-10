@@ -1,0 +1,11 @@
+{
+  "start": { "使い分けの表": ["rule-start/ThreePlaces"] },
+  "one-off-sx": { "正解例": ["rule-one-off-sx/OneOff"] },
+  "loop-sx-to-styled": { "正解例": ["rule-loop-sx-to-styled/TaskRows"] },
+  "dynamic-sx-in-loop": { "正解例": ["rule-dynamic-sx-in-loop/ProgressChips"] },
+  "theme-variants": { "正解例": ["rule-theme-variants/ChipTheme"] },
+  "typography-variant": { "正解例": ["rule-typography-variant/FollowTheme"] },
+  "raw-color-token": { "正解例": ["rule-raw-color-token/HoverColor"] },
+  "raw-length-spacing": { "正解例": ["rule-raw-length-spacing/SpacingMultiples"] },
+  "palette-mode-apply-styles": { "正解例": ["rule-palette-mode-apply-styles/DarkPanel"] }
+}

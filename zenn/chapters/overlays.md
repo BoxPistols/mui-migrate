@@ -143,6 +143,8 @@ export function TaskList({ initialTasks }: { initialTasks: Task[] }) {
 }
 ```
 
+{{demo tour-overlays/ConfirmAndNotice}}
+
 ## つまずきやすい点
 
 - `onClose`で`open`を`false`にしないと、EscapeやBackdropを押しても閉じません。逆に`reason`を見ずに閉じると、Snackbarは画面のどこを押しても消えます

@@ -130,6 +130,8 @@ export default function TaskList() {
 }
 ```
 
+{{demo tour-getting-started/FirstScreen}}
+
 `createTheme()`に何も渡さないと、既定のテーマになります。色や文字の設定を変えるときに、ここへ値を足します。書き方は[テーマを作る](theme-basics.md)にあります。
 
 ## バージョンの数え方

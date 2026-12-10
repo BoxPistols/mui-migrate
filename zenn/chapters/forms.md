@@ -50,6 +50,8 @@ export function TaskNameField() {
 }
 ```
 
+{{demo tour-forms/TextFieldVariants}}
+
 FormControlの中で使える入力欄（InputBase）は1つだけです。入力欄を2つ置くと、フォーカスやエラーの状態が共有されて表示が合わなくなります。
 
 ## 制御された入力と制御されない入力
@@ -95,6 +97,8 @@ export function TaskPriorityField() {
 }
 ```
 
+{{demo tour-forms/TaskPriorityField}}
+
 ## Number Field
 
 Number Fieldは、v9.6の公式ドキュメントの目次で「New」と付いているページです。Material UIには数の入力の部品は入っていません。ページには、Base UIのNumberFieldで組み立て、Material Designに合わせて見た目を整えた部品の例が載っています。`npm install @base-ui/react`でBase UIを入れてから、例のコードをプロジェクトにコピーして使います。outlinedの例の中身は、outlinedのTextFieldと同じFormControl、OutlinedInput、InputLabel、FormHelperTextです。増減のボタンが入力欄の末尾を使うので、単位や通貨の記号は`format`で指定します。
@@ -137,6 +141,8 @@ export function AddTaskForm({ onAdd }: { onAdd: (task: { name: string; assignee:
   );
 }
 ```
+
+{{demo tour-forms/AddTaskForm}}
 
 `helperText`に空白を1文字渡しているのは、補足の文があるときとないときで欄の高さが変わらないようにするためです。公式の「Helper text」の制限の説明にある方法です。
 

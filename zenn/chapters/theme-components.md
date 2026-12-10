@@ -40,6 +40,8 @@ export default function TaskActions() {
 }
 ```
 
+{{demo tour-theme-components/DefaultProps}}
+
 使う側で同じpropsを渡すと、その値が既定値を置き換えます。`className`と`style`も既定では置き換えになります。テーマの値と使う側の値を合わせたいときは、`components.mergeClassNameAndStyle`を`true`にします。
 
 ## styleOverridesでスロットの見た目を決める
@@ -82,6 +84,8 @@ theme = createTheme(theme, {
 
 export default theme;
 ```
+
+{{demo tour-theme-components/ChipAndCard}}
 
 テーマの値を使うときは、上のようにテーマを2回に分けて作り、1回めのテーマの値を2回めで参照します。公式は、`styleOverrides`の中で`theme.unstable_sx`を使ってsxの書き方をする方法も示していますが、テーマの中でのsxは実験的な機能という扱いです。
 

@@ -25,6 +25,8 @@ export default function App() {
 }
 ```
 
+{{demo tour-theme-basics/PrimaryColor}}
+
 `createTheme`が処理するのは1つめの引数だけです。2つめ以降の引数を渡しても今は動きますが、後方互換のために残っているもので、今後なくなる可能性があります。複数の設定を合わせるときは、`@mui/utils`の`deepmerge`で1つにまとめてから渡します。既定のテーマの中身は、公式の「Default theme viewer」で木の形で見られます。
 
 ## テーマが持つ値
@@ -79,6 +81,8 @@ export default function DoneButton() {
 }
 ```
 
+{{demo tour-theme-basics/AugmentColor}}
+
 ## typographyで文字の大きさを決める
 
 `typography`は、`h1`〜`h6`、`subtitle1`、`subtitle2`、`body1`、`body2`、`button`、`caption`、`overline`の13のvariantを持ち、それぞれを個別に変えられます。全体の文字の大きさは`typography.fontSize`（既定は14px）で決まり、MUIはこれを`rem`に直して使います。公式の例には、中国語や日本語は文字が大きく見えやすいので小さめの値が合う場合がある、という注記があります。
@@ -97,6 +101,8 @@ export default function TaskHeader() {
   );
 }
 ```
+
+{{demo tour-theme-basics/TaskHeader}}
 
 画面の幅で文字の大きさを変えたいときは、variantの中にメディアクエリを書くか、`responsiveFontSizes(theme)`を使います。新しいvariant（たとえば`poster`）を足したり、使わないvariantを`undefined`で外したりもできます。その場合の型の宣言は[テーマの型を広げる](theme-typescript.md)にあります。部品の側で文字の大きさを選ぶ書き方は[文字の大きさはsxで上書きせず、Typographyのvariantで指定する](typography-variant.md)を見てください。
 

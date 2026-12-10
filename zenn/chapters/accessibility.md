@@ -102,6 +102,8 @@ export const theme = createTheme({
 });
 ```
 
+{{demo tour-accessibility/FocusVisible}}
+
 公式のページに書かれている調整は次のとおりです。
 
 - `focusVisible`にCSSのオブジェクトを渡すと、既定の輪郭に混ぜて使います。`outlineColor`だけを渡せば、太さと離れ方は2pxのまま色だけが変わります

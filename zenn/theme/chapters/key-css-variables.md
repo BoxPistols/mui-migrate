@@ -1,0 +1,380 @@
+---
+title: "テーマのキー：CSSテーマ変数の設定と関数"
+---
+
+`createTheme()`に`cssVariables: true`（またはオブジェクト）を渡すと、テーマの値はCSS変数（`--mui-palette-primary-main`など）として書き出され、部品はその変数を参照して描かれます。このとき、テーマには変数の名前や書き出し方を決めるキーと、変数を扱う関数が加わります。この章では、それらのキーを1つずつ説明します。値はMaterial UI v9.6.0の既定のテーマのものです。
+
+この本のキーの値は、`createTheme({ cssVariables: { colorSchemeSelector: 'data-theme' }, colorSchemes: { light: true, dark: true } })`で作ったテーマから取っています。`colorSchemeSelector`の値は、この設定によるものです。
+
+## キーの一覧
+
+{{keys cssVarPrefix colorSchemeSelector rootSelector colorSpace getCssVar getColorSchemeSelector generateThemeVars generateStyleSheets generateSpacing shouldSkipGeneratingVar toRuntimeSource}}
+
+`toRuntimeSource`のほかは、`cssVariables`を有効にしたときだけ作られます。`cssVarPrefix`、`colorSchemeSelector`、`rootSelector`は、`createTheme()`の`cssVariables`のオブジェクトに入れて渡します。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  cssVariables: {
+    cssVarPrefix: 'app',
+    colorSchemeSelector: 'class',
+    rootSelector: ':root',
+  },
+  colorSchemes: { light: true, dark: true },
+});
+```
+
+## 設定のキー
+
+### `cssVarPrefix`
+
+CSS変数の名前の先頭に付ける文字です。既定値は`mui`で、変数の名前は`--mui-palette-primary-main`のようになります。
+
+`cssVarPrefix: 'app'`にすると`--app-palette-primary-main`に、空の文字（`''`）にすると`--palette-primary-main`になります。部品は`theme.vars`を通して変数を参照するので、接頭辞を変えても部品のスタイルはそのまま動きます。CSSの中で`var(--mui-…)`と直接書いたところは、合わせて書き換えます。
+
+接頭辞は、入れ子の`ThemeProvider`にも関わります。外のテーマと同じ接頭辞のテーマを中の`ThemeProvider`に渡すと、中の`ThemeProvider`はCSS変数を書き出さず、外の変数をそのまま使います（`@mui/system/cssVars/createCssVarsProvider.js`）。中だけ別の色にしたいときは、接頭辞を変えます。
+
+次の見本の下の段は、接頭辞を`task`にして`primary`の色を変えたテーマを、中の`ThemeProvider`に渡したものです。
+
+{{demo key-css-variables/PrefixTheme}}
+
+### `colorSchemeSelector`
+
+ライトとダークの変数を、どのCSSセレクターに書くかを決める値です。この値で、配色の切り替え方が決まります。
+
+| 値 | ダークの変数を書くところ | 切り替え方 |
+| --- | --- | --- |
+| `media` | `@media (prefers-color-scheme: dark)`の中の`:root` | OSの設定に従う。`useColorScheme()`の`setMode`は効かない |
+| `class` | `.dark` | `<html>`に`dark`のクラスを付ける |
+| `data` | `[data-dark]` | `<html>`に`data-dark`の属性を付ける |
+| `data-theme`のように`data-`で始まる名前 | `[data-theme="dark"]` | `<html>`に`data-theme="dark"`を付ける |
+| `.theme-%s`のように`%s`を含む文字 | `.theme-dark`（`%s`が配色の名前に置き換わる） | その文字のとおり |
+
+既定値は`colorSchemes`に`light`と`dark`の両方を渡したときは`media`、配色が1つだけのときは`undefined`です。`undefined`のときは、変数はすべて`:root`に書かれます。
+
+`class`や`data`などを選ぶと、`ThemeProvider`は今の配色に合わせて、`<html>`にクラスや属性を付けます。`useColorScheme()`の`setMode('dark')`で切り替えられるのは、この場合だけです。
+
+`colorSchemeSelector`は、`theme.getColorSchemeSelector()`と`theme.applyStyles()`が返すセレクターにも使われます。
+
+### `rootSelector`
+
+配色に関わらない変数（`--mui-spacing`、`--mui-shadows-1`、`--mui-font-h1`など）と、`defaultColorScheme`の配色の変数を書くセレクターです。既定値は`:root`です。
+
+Shadow DOMの中で部品を使うときは、`:host`にします。スタイルをShadow DOMの中に書き出すと、その中の`:root`の規則はどの要素にも当たらないためです。公式のShadow DOMの説明では、あわせて`colorSchemeSelector: 'class'`と、`ThemeProvider`の`colorSchemeNode`（クラスを付ける要素）を指定します。
+
+```ts
+const theme = createTheme({
+  cssVariables: { rootSelector: ':host', colorSchemeSelector: 'class' },
+});
+```
+
+### `colorSpace`
+
+色を混ぜる計算を、CSSで行うときの色空間です。既定値は`undefined`です。
+
+`createTheme()`の`cssVariables`に`nativeColor: true`を渡すと`oklch`になります。このとき、次のように変わります。
+
+- `theme.alpha()`、`theme.lighten()`、`theme.darken()`が、計算した色ではなく、CSSの式を返します。たとえば`theme.lighten(color, 0.62)`は`color-mix(in oklch, <color>, #fff 62%)`になります
+- 部品ごとの色（`palette.LinearProgress.primaryBg`など）が、`color-mix(in oklch, var(--mui-palette-primary-main), #fff 62%)`のような、変数を参照する式になります。CSS変数の`--mui-palette-primary-main`だけを変えても、これらの色が追って変わります
+- `mainChannel`などの、赤・緑・青の値のキーは作られません
+
+`colorSpace`は`createTheme()`に直接渡すキーとしては型に入っていません。ソースのコメントでも内部のキーとされています。使うときは`nativeColor: true`を渡します。
+
+```js
+const theme = createTheme({
+  cssVariables: { nativeColor: true },
+});
+
+theme.colorSpace; // 'oklch'
+```
+
+## `vars`
+
+テーマの値を、CSS変数の参照に置き換えた写しです。形はテーマの`palette`などと同じで、値だけが`var(--mui-…)`になっています。
+
+```js
+theme.palette.primary.main; // '#1976d2'
+theme.vars.palette.primary.main; // 'var(--mui-palette-primary-main, #1976d2)'
+```
+
+`theme.vars`の下にあるのは、`spacing`、`shape`、`shadows`、`zIndex`、`font`、`palette`、`opacity`、`overlays`です。`typography`、`breakpoints`、`transitions`や`palette.mode`のように、`shouldSkipGeneratingVar`が外したキーは入りません。`zIndex`のような数も、`var(--mui-zIndex-appBar, 1100)`のような文字になります。
+
+すべての配色の変数が1つにまとめられているので、ダークだけにあるキー（`palette.AppBar.darkBg`など）も`theme.vars`にあります。値は配色ごとに変わらず、どの配色でも同じ`var()`の文字です。今の配色の値は、CSSが変数を解決するときに決まります。そのため、スタイルの中で`theme.vars`を使うと、ライトとダークのスタイルを分けて書かなくて済みます。
+
+```ts
+import { styled } from '@mui/material/styles';
+
+const TaskCard = styled('div')(({ theme }) => ({
+  // CSSテーマ変数を使わないテーマでも動くように、varsが無ければpaletteを使う
+  backgroundColor: (theme.vars || theme).palette.background.paper,
+  border: `1px solid ${(theme.vars || theme).palette.divider}`,
+}));
+```
+
+`createTheme()`が返すテーマの`vars`には、`var(--mui-palette-primary-main, #1976d2)`のように予備の値が付いています。`ThemeProvider`は、`generateThemeVars()`の結果で`vars`を置き換えるので、部品が受け取る`theme.vars`には予備の値が付きません（`var(--mui-palette-primary-main)`）。
+
+次の見本は、部品の中で`useTheme()`から読んだ値と、それを使って描いた箱です。
+
+{{demo key-css-variables/ReadVars}}
+
+## 関数のキー
+
+### `getCssVar`
+
+変数の名前の一部から、`var()`の文字を作る関数です。接頭辞は自動で付きます。
+
+```js
+theme.getCssVar('palette-primary-main');
+// 'var(--mui-palette-primary-main)'
+
+theme.getCssVar('palette-primary-main', '#000');
+// 'var(--mui-palette-primary-main, #000)'
+
+theme.getCssVar('palette-primary-main', 'palette-grey-500');
+// 'var(--mui-palette-primary-main, var(--mui-palette-grey-500))'
+```
+
+2つめからの引数は予備の値です。色や大きさ（`#`、括弧、単位の付いた数、数だけ）に見える値はそのまま、それ以外は変数の名前として`var()`に包まれます。引数の型（`ThemeCssVar`）は、テーマにある変数の名前のどれかです。
+
+### `getColorSchemeSelector`
+
+配色の名前を受け取って、その配色のときだけ効くスタイルのキーを返す関数です。返す値は`colorSchemeSelector`で決まります。
+
+| `colorSchemeSelector` | `getColorSchemeSelector('dark')`の値 |
+| --- | --- |
+| `media` | `@media (prefers-color-scheme: dark)` |
+| `class` | `.dark &` |
+| `data` | `[data-dark] &` |
+| `data-theme` | `[data-theme="dark"] &` |
+| `undefined` | `&` |
+
+`styled`や`sx`の中で、キーとして使います。
+
+```ts
+import { styled } from '@mui/material/styles';
+
+// getColorSchemeSelectorを型のうえで使うために、CSSテーマ変数を使うことを宣言する
+declare module '@mui/material/styles' {
+  interface CssThemeVariables {
+    enabled: true;
+  }
+}
+
+const TaskCard = styled('div')(({ theme }) => ({
+  border: '1px solid #e0e0e0',
+  [theme.getColorSchemeSelector('dark')]: {
+    border: '1px solid #424242',
+  },
+}));
+```
+
+同じことは`theme.applyStyles('dark', { … })`でも書けます。`applyStyles()`は、中で`getColorSchemeSelector()`を呼び、`*:where([data-theme="dark"]) &`のように詳細度を上げない形に包みます。v9.6.0の型では、`getColorSchemeSelector`は`CssThemeVariables`を広げたときだけ`Theme`に入るので、型を広げない場合は`applyStyles()`を使うのが簡単です。
+
+### `generateThemeVars`
+
+`theme.vars`と同じ形の、予備の値の付かない変数の参照を返す関数です。`ThemeProvider`は、この結果を`theme.vars`に入れます。
+
+```js
+theme.generateThemeVars().palette.primary.main;
+// 'var(--mui-palette-primary-main)'
+```
+
+### `generateStyleSheets`
+
+CSS変数を書いた規則の配列を返す関数です。`ThemeProvider`は、この配列を`GlobalStyles`に渡して、ページに書き出します。
+
+この本の設定（`colorSchemeSelector: 'data-theme'`、ライトとダーク）では、次の3つの規則が返ります。
+
+```js
+theme.generateStyleSheets();
+// [
+//   { ':root': { '--mui-spacing': '8px', '--mui-shadows-1': '…', … } },
+//   { ':root, [data-theme="light"]': { colorScheme: 'light', '--mui-palette-primary-main': '#1976d2', … } },
+//   { '[data-theme="dark"]': { colorScheme: 'dark', '--mui-palette-primary-main': '#90caf9', … } },
+// ]
+```
+
+1つめは配色に関わらない変数、2つめは`defaultColorScheme`の配色、3つめはほかの配色です。
+
+### `generateSpacing`
+
+CSS変数`--mui-spacing`を使う`spacing`の関数を作る関数です。CSSテーマ変数を使うテーマでは、`theme.spacing`はこの関数で作られます。
+
+```js
+theme.spacing(2); // 'calc(2 * var(--mui-spacing, 8px))'
+```
+
+CSSテーマ変数を使わないテーマでは`theme.spacing(2)`は`'16px'`ですが、使うテーマでは`calc()`の式になります。`theme.spacing()`の値を数として計算に使っているコードは、文字が変わるので見直しが要ります。`generateSpacing`は中で`this`を使うので、`theme.generateSpacing()`のようにテーマから呼びます。
+
+### `shouldSkipGeneratingVar`
+
+テーマのキーを1つずつ受け取り、CSS変数を作らないキーなら`true`を返す関数です。引数の`keys`は、キーの道筋の配列（`palette.primary.main`なら`['palette', 'primary', 'main']`）です。
+
+既定の関数（`@mui/material/styles/shouldSkipGeneratingVar.js`）は、次のキーを外します。
+
+- `motion`、`focusVisible`、`unstable_focusVisibleInsetOverrides`
+- 名前に`cssVarPrefix`、`colorSchemeSelector`、`modularCssLayers`、`rootSelector`、`typography`、`mixins`、`breakpoints`、`direction`、`transitions`を含むもの
+- 名前が`sxConfig`で終わるもの
+- `palette.mode`、`palette.contrastThreshold`、`palette.tonalOffset`
+
+`createTheme()`の`cssVariables`に関数を渡すと、既定の関数と置き換わります。既定のキーも外したいときは、`@mui/material/styles`の`shouldSkipGeneratingVar`を中で呼びます。外したキーは、CSS変数にも`theme.vars`にも入りません。
+
+```ts
+import { createTheme, shouldSkipGeneratingVar } from '@mui/material/styles';
+
+const theme = createTheme({
+  cssVariables: {
+    // 影の変数（--mui-shadows-0から24）を書き出さない
+    shouldSkipGeneratingVar: (keys) => shouldSkipGeneratingVar(keys) || keys[0] === 'shadows',
+  },
+});
+
+theme.vars?.shadows; // undefined
+```
+
+### `toRuntimeSource`
+
+テーマを受け取り、そのテーマを作るJavaScriptのモジュールの文字を返す関数です。ソースのコメントでは、Pigment CSSとの連携のための関数とされています。CSSテーマ変数を使わないテーマにもあります。
+
+関数や`unstable_`、`internal_`で始まるキーは、文字にできないので外されます。外した`breakpoints`と`transitions`の関数は、モジュールの中で作り直されます。引数を省くと空のテーマ（`const theme = {};`）の文字になるので、テーマを渡して呼びます。
+
+```js
+const source = theme.toRuntimeSource(theme);
+// "import { unstable_createBreakpoints as createBreakpoints, createTransitions } from '@mui/material/styles';\n\nconst theme = { … };\n…"
+```
+
+## `font`
+
+`typography`の各バリアントを、CSSの`font`のまとめ書き（太さ、大きさ/行の高さ、書体）にした文字です。CSS変数は`--mui-font-<バリアント>`です。`cssVariables`を有効にしたときだけ作られます。
+
+文字は`[fontStyle] [fontVariant] fontWeight [fontStretch] fontSize/lineHeight fontFamily`の順に、値のあるものを並べて作ります（`@mui/system/cssVars/prepareTypographyVars.js`）。`font`のまとめ書きに入らない`letterSpacing`と`textTransform`は含まれません。たとえば`font.button`には大文字にする指定（`textTransform: 'uppercase'`）が入らないので、`--mui-font-button`だけを当てた文字は大文字になりません。
+
+v9.6.0の部品は、この変数を使っていません。自分のスタイルで`typography`と同じ大きさと太さを使いたいときに、`font: theme.vars.font.body2`や`font: 'var(--mui-font-body2)'`と書きます。
+
+{{type h1 h2 h3 h4 h5 h6 subtitle1 subtitle2 body1 body2 button caption overline}}
+
+次の見本の左は`font: var(--mui-font-<バリアント>)`を当てた文字、右は同じバリアントのTypographyです。`button`と`overline`は、`textTransform`と`letterSpacing`が入らないぶん、左右で見た目が違います。
+
+{{demo key-css-variables/FontVars}}
+
+### `font.h1`
+
+`typography.h1`のまとめ書きです。既定値は`300 6rem/1.167 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-h1`です。`typography.h1`の字間（`-0.01562em`）は入りません。
+
+### `font.h2`
+
+`typography.h2`のまとめ書きです。既定値は`300 3.75rem/1.2 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-h2`です。
+
+### `font.h3`
+
+`typography.h3`のまとめ書きです。既定値は`400 3rem/1.167 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-h3`です。
+
+### `font.h4`
+
+`typography.h4`のまとめ書きです。既定値は`400 2.125rem/1.235 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-h4`です。
+
+### `font.h5`
+
+`typography.h5`のまとめ書きです。既定値は`400 1.5rem/1.334 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-h5`です。
+
+### `font.h6`
+
+`typography.h6`のまとめ書きです。既定値は`500 1.25rem/1.6 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-h6`です。
+
+### `font.subtitle1`
+
+`typography.subtitle1`のまとめ書きです。既定値は`400 1rem/1.75 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-subtitle1`です。
+
+### `font.subtitle2`
+
+`typography.subtitle2`のまとめ書きです。既定値は`500 0.875rem/1.57 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-subtitle2`です。
+
+### `font.body1`
+
+`typography.body1`のまとめ書きです。既定値は`400 1rem/1.5 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-body1`です。
+
+### `font.body2`
+
+`typography.body2`のまとめ書きです。既定値は`400 0.875rem/1.43 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-body2`です。
+
+### `font.button`
+
+`typography.button`のまとめ書きです。既定値は`500 0.875rem/1.75 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-button`です。大文字にする指定と字間は入りません。
+
+### `font.caption`
+
+`typography.caption`のまとめ書きです。既定値は`400 0.75rem/1.66 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-caption`です。
+
+### `font.overline`
+
+`typography.overline`のまとめ書きです。既定値は`400 0.75rem/2.66 "Roboto", "Helvetica", "Arial", sans-serif`、CSS変数は`--mui-font-overline`です。大文字にする指定と字間は入りません。
+
+### `font.inherit`
+
+`typography.inherit`のまとめ書きです。既定値は`inherit inherit/inherit inherit`、CSS変数は`--mui-font-inherit`です。`typography.inherit`は太さ・大きさ・行の高さ・書体のどれも`inherit`なので、それを並べた文字になります。CSSの`font`のまとめ書きでは、`inherit`は単独でしか書けないため、この変数を`font`に当てても無効になります。
+
+`font`の値は`typography`から作られます。`typography`を変えると、`font`も合わせて変わります。
+
+## 型
+
+`cssVariables`に渡すオブジェクトの型です。
+
+```ts
+interface CssVarsThemeOptions {
+  colorSchemeSelector?: 'media' | 'class' | 'data' | string;
+  cssVarPrefix?: string; // 既定値は'mui'
+  disableCssColorScheme?: boolean;
+  nativeColor?: boolean;
+  rootSelector?: string; // 既定値は':root'
+  shouldSkipGeneratingVar?: (keys: string[], value: string | number) => boolean;
+  defaultColorScheme?: SupportedColorScheme;
+  // …
+}
+```
+
+`createTheme()`の`cssVariables`には、このうち`colorSchemeSelector`、`rootSelector`、`disableCssColorScheme`、`cssVarPrefix`、`shouldSkipGeneratingVar`、`nativeColor`を渡せます。`defaultColorScheme`は`createTheme()`の直下に渡します。
+
+テーマに加わるキーの型は`CssVarsTheme`にあります。
+
+```ts
+interface CssVarsTheme {
+  rootSelector: string;
+  colorSchemeSelector: 'media' | 'class' | 'data' | string;
+  cssVarPrefix: string;
+  vars: ThemeVars;
+  getCssVar: (field: ThemeCssVar, ...vars: ThemeCssVar[]) => string;
+  getColorSchemeSelector: (colorScheme: SupportedColorScheme) => string;
+  generateThemeVars: () => ThemeVars;
+  generateStyleSheets: () => Array<Record<string, any>>;
+  generateSpacing: () => Theme['spacing'];
+  shouldSkipGeneratingVar: (keys: string[], value: string | number) => boolean;
+  // …
+}
+
+interface ThemeVars {
+  font: ExtractTypographyTokens<TypographyVariants>;
+  // paletteからmode、contrastThreshold、tonalOffsetなどを除いたもの。actionの濃さ（hoverOpacityなど）は文字になる
+  palette: Omit<ColorSystem['palette'], 'colorScheme' | 'mode' | 'contrastThreshold' | 'tonalOffset' | 'getContrastText' | 'augmentColor' | 'action'> & {
+    action: Omit<ColorSystem['palette']['action'], ActionOpacityKey> & { [K in ActionOpacityKey]: string };
+  };
+  opacity: { [K in keyof Opacity]: string };
+  overlays: Overlays;
+  shadows: Shadows;
+  shape: Shape;
+  spacing: string;
+  zIndex: { [K in keyof ZIndex]: string };
+}
+```
+
+`Theme`の型には、`CssThemeVariables`を広げたときだけ、これらのキーが入ります。広げないときは、`theme.vars`だけが省ける形（`theme.vars?.palette`）で入ります。
+
+```ts
+declare module '@mui/material/styles' {
+  interface CssThemeVariables {
+    enabled: true;
+  }
+}
+```
+
+`colorSpace`、`font`、`toRuntimeSource`は、v9.6.0の`Theme`と`CssVarsTheme`の型に入っていません。部品の中で`useTheme<CssVarsTheme>()`のように型を指定すると、`getCssVar`などを型のうえで使えます。

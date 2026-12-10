@@ -80,6 +80,8 @@ export default function AddTaskButton() {
 }
 ```
 
+{{demo tour-components-overview/AlertInSnackbar}}
+
 ## 選択肢から選ぶ部品の選び方
 
 | 部品 | 公式に書かれている用途と動き |

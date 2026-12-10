@@ -32,6 +32,8 @@ export const theme = createTheme(
 
 公式のページに書かれている注意は次のとおりです。
 
+{{demo tour-localization-and-testing/JapaneseLocale}}
+
 - Data GridとData Grid Proは、独自のlocalizationのページを持っています
 - 訳を自分で作るときや、英語の文言を変えたいときは、GitHubにあるlocaleのファイル（`packages/mui-material/src/locale/index.ts`）をプロジェクトに写し、直してから、そのファイルのlocaleをimportします
 - 右から左へ書く言語は別のガイドで扱っています

@@ -1,0 +1,4 @@
+node_modules
+dist
+# 公式のデモの写し。scripts/extract.mjs が zenn/reference/upstream/demos.json から書き出す
+src/upstream

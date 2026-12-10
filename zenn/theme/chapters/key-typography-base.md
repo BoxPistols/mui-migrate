@@ -1,0 +1,234 @@
+---
+title: "テーマのキー：typographyの基本の値"
+---
+
+`typography`は文字の書体、大きさ、太さを決めるキーです。この章では、`h1`や`body1`のようなバリアントの元になる8つのキー（書体、基準の大きさ、4つの太さ、remへの換算）を1つずつ説明します。値はMaterial UI v9.6.0の既定のテーマのものです。
+
+## キーの一覧
+
+{{keys typography.fontFamily typography.fontSize typography.htmlFontSize typography.fontWeightLight typography.fontWeightRegular typography.fontWeightMedium typography.fontWeightBold typography.pxToRem}}
+
+`typography`はライトとダークで同じ値です。`palette`のように配色ごとに分かれていません。
+
+## バリアントはこの8つのキーから作られる
+
+`createTheme()`は、渡された`typography`を`createTypography()`（`@mui/material/styles/createTypography.js`）に渡して、13のバリアント（`h1`〜`h6`、`subtitle1`、`subtitle2`、`body1`、`body2`、`button`、`caption`、`overline`）と`inherit`を作ります。各バリアントは、次の5つの値から作られます。
+
+- `fontFamily`は`typography.fontFamily`の値
+- `fontWeight`は`fontWeightLight`、`fontWeightRegular`、`fontWeightMedium`のどれか
+- `fontSize`は、Material Designの仕様のpxの値を`pxToRem()`でremにした値
+- `lineHeight`は単位の無い数
+- `letterSpacing`は、仕様のpxの字間をpxの大きさで割ったem。`fontFamily`が既定値のときだけ付きます
+
+この計算は`createTheme()`を呼んだときに1回だけ行われます。そのため、基本のキーとバリアントの関係には次の決まりがあります。
+
+- 同じ`createTheme()`の呼び出しで基本のキーを渡すと、バリアントもその値で作られます。`fontWeightMedium: 600`を渡すと、`h6`、`subtitle2`、`button`の太さも600になります
+- 作ったテーマを`createTheme(theme, { typography: { fontSize: 13 } })`のように2つ目の引数で変えても、バリアントは作り直されません。`typography.fontSize`は13になりますが、`body1.fontSize`は`1rem`のままで、`pxToRem()`も14を基準にしたままです
+- 作ったテーマの`theme.typography.fontFamily`を書き換えても、バリアントは変わりません
+
+すべてのバリアントに同じスタイルを足すときは、`allVariants`を渡します。`allVariants`は各バリアントの既定値の後に混ぜられるので、既定値より優先されます。バリアントごとに渡した値（`button: { ... }`など）は、さらにその後に混ぜられるので、`allVariants`より優先されます。渡した`allVariants`は、`theme.typography.allVariants`としても残ります。既定のテーマには、このキーはありません。
+
+```ts
+const theme = createTheme({
+  typography: {
+    allVariants: { fontFeatureSettings: '"palt"' },
+  },
+});
+```
+
+`typography`には、`palette`を受け取ってオブジェクトを返す関数も渡せます。
+
+```ts
+const theme = createTheme({
+  typography: (palette) => ({
+    caption: { color: palette.text.secondary },
+  }),
+});
+```
+
+## `typography.fontFamily`
+
+すべての文字の書体です。既定値は`"Roboto", "Helvetica", "Arial", sans-serif`です。CSSの`font-family`にそのまま入る文字列です。
+
+この値は、13のバリアントすべての`fontFamily`に写されます。バリアントを通さずに、この値を直接読む部品もあります。v9.6.0では、Avatar、Badge、BottomNavigationAction、Chip、ImageListItemBar、ListSubheader、StepIcon（丸の中の数字）、Tooltipです。
+
+`sx`では`fontFamily: 'fontFamily'`と書くと、この値になります（`fontFamily`は`typography`の下のキーを探します）。
+
+変えると、Typography、Button、TextField、Chipなど、文字を持つほぼすべての部品の書体が変わります。
+
+{{demo key-typography-base/FontFamily}}
+
+:::message
+`fontFamily`を既定値から変えると、すべてのバリアントから`letterSpacing`が無くなります。`createTypography()`が、字間はRobotoに合わせて決めた値なので、ほかの書体では付けないようにしているためです。上の見本の下の行で、Georgiaに変えたテーマの`button.letterSpacing`が無いことを確かめられます。字間が要るときは、バリアントごとに`letterSpacing`を渡します。
+:::
+
+### 日本語の書体を指定するとき
+
+`fontFamily`はCSSの`font-family`の文字列なので、CSSと同じ書き方の決まりがあります。
+
+- 名前に空白を含む書体は、引用符で囲みます。`'"Noto Sans JP", sans-serif'`のように、JavaScriptの文字列の中に`"`を入れます。配列で書いて`join(',')`でつなげる書き方もあります
+- 最後に`sans-serif`や`serif`などの総称の名前を置きます。指定した書体が無い環境では、これが使われます
+- ブラウザは、文字ごとに先頭から順に、その文字を持つ書体を探します。英数字をRobotoで、かなと漢字を日本語の書体で出したいときは、Robotoを先に、日本語の書体を後に書きます。日本語の書体を先に書くと、英数字も日本語の書体で出ます
+- テーマに名前を書くだけでは、書体は読み込まれません。Webフォントを使うときは、`<link>`や`@font-face`で読み込む必要があります。自分で配信するフォントは、`components.MuiCssBaseline.styleOverrides`に`@font-face`を書く方法が公式のページで案内されています
+- 書体が持っていない太さは、ブラウザが近い太さで代用します。`h1`と`h2`は`fontWeightLight`（300）を使うので、300を持たない書体では400などで出ます
+
+```ts
+const theme = createTheme({
+  typography: {
+    fontFamily: [
+      'Roboto',
+      '"Noto Sans JP"',
+      '"Hiragino Sans"',
+      'sans-serif',
+    ].join(','),
+  },
+});
+```
+
+この書き方でも、文字列が既定値と違うので、上の決まりのとおり`letterSpacing`は付きません。
+
+公式のTypographyのページの例には、「中国語と日本語では文字がふつう大きめなので、小さめのフォントサイズが合うことがある」というコメントとともに`fontSize: 12`を渡す例があります。大きさの変え方は次の「`typography.fontSize`」を見てください。
+
+## `typography.fontSize`
+
+基準の文字の大きさ（px）です。既定値は`14`です。数で渡します（数でないと、開発中にコンソールにエラーが出ます）。
+
+この値は、そのまま文字の大きさになるわけではありません。`pxToRem()`の計算に`fontSize / 14`の係数として入ります。既定の14のときは係数が1で、各バリアントは仕様どおりの大きさ（`body1`は16px、`body2`は14px）になります。13にすると、すべてのバリアントと、`pxToRem()`で大きさを決める部品の文字が13/14倍になります。
+
+- `fontSize: 13`のとき、`body1`は`0.92857rem`（約14.9px）、`body2`は13px、`caption`は約11.1pxになります
+- `fontSize: 16`のとき、`body1`は約18.3px、`body2`は16pxになります
+
+{{demo key-typography-base/FontSize}}
+
+部品のスタイルで`theme.typography.fontSize`を直接読むところは、v9.6.0にはありません。変わるのは、`pxToRem()`を通る値だけです。
+
+```ts
+const theme = createTheme({
+  typography: {
+    fontSize: 13,
+  },
+});
+```
+
+:::message
+`fontSize`を小さくすると、`caption`と`overline`（既定で12px）も同じ割合で小さくなります。`fontSize: 13`では約11.1pxです。小さい文字の下限を決めているときは、`caption`と`overline`の`fontSize`を別に渡します。
+:::
+
+## `typography.htmlFontSize`
+
+`<html>`要素の文字の大きさ（px）を、Material UIに伝える値です。既定値は`16`です。ブラウザの既定の文字の大きさが16pxなので、この値になっています。
+
+`pxToRem()`はpxの値をこの数で割ってremにします。`<html>`の文字の大きさをCSSで変えたときに、remで書いた大きさがpxで見て仕様どおりになるように合わせるための値です。この値を変えても、`<html>`の文字の大きさは変わりません。CSSは自分で書きます。
+
+```ts
+const theme = createTheme({
+  typography: {
+    // html { font-size: 62.5%; } で 10px にしたとき
+    htmlFontSize: 10,
+  },
+});
+```
+
+`htmlFontSize: 10`にすると、`h1`は`9.6rem`、`caption`は`1.2rem`になります。`<html>`を10pxにしていれば、どちらもpxでは既定と同じ96pxと12pxです。`<html>`を16pxのままにして`htmlFontSize`だけを10にすると、すべての文字が1.6倍になります。
+
+`responsiveFontSizes()`も、remとpxの換算にこの値を使います。
+
+## `typography.fontWeightLight`
+
+細い文字の太さです。既定値は`300`です。
+
+`h1`と`h2`の`fontWeight`になります。v9.6.0の部品のスタイルで、この値を直接読むところはありません。
+
+## `typography.fontWeightRegular`
+
+通常の文字の太さです。既定値は`400`です。
+
+`h3`、`h4`、`h5`、`subtitle1`、`body1`、`body2`、`caption`、`overline`の`fontWeight`になります。部品のスタイルで直接読むのは、タッチで開いたTooltip（`touch`のとき）の文字だけです。
+
+## `typography.fontWeightMedium`
+
+少し太い文字の太さです。既定値は`500`です。
+
+`h6`、`subtitle2`、`button`の`fontWeight`になります。Button、Fab、Tab、ToggleButtonの文字は`button`を使うので、この値で決まります。
+
+直接読む部品もあります。v9.6.0では次のとおりです。
+
+- `variant="filled"`のAlertの文字
+- AlertTitleの文字
+- Badgeの数字
+- ListSubheaderの文字
+- 見出しの行（`variant="head"`）のTableCellの文字
+- Tooltipの文字
+
+{{demo key-typography-base/FontWeights}}
+
+```ts
+const theme = createTheme({
+  typography: {
+    fontWeightMedium: 600,
+  },
+});
+```
+
+## `typography.fontWeightBold`
+
+太字の太さです。既定値は`700`です。
+
+バリアントには使われません。CssBaselineとScopedCssBaselineが、`<strong>`と`<b>`の`font-weight`にこの値を使います。CssBaselineを入れていない画面では、この値を変えても何も変わりません。
+
+`sx`では`fontWeight: 'fontWeightBold'`と書くと、この値になります。`fontWeightLight`、`fontWeightRegular`、`fontWeightMedium`も同じように書けます。
+
+## `typography.pxToRem`
+
+pxの数を受け取り、remの文字列を返す関数です。既定の計算は次のとおりです。
+
+```ts
+const coef = fontSize / 14;
+const pxToRem = (size: number) => `${(size / htmlFontSize) * coef}rem`;
+```
+
+既定のテーマでは`theme.typography.pxToRem(16)`が`1rem`、`pxToRem(13)`が`0.8125rem`です。
+
+13のバリアントの`fontSize`はこの関数で作られます。部品のスタイルでも、決まった大きさをremにするのに使われています。v9.6.0でこの関数を呼ぶ部品は、Avatar、Badge、BottomNavigationAction、Button（`small`と`large`の文字）、Chip、Icon、IconButton、ImageListItemBar、ListSubheader、PaginationItem、Rating、Slider、SvgIcon（`fontSize`の`small`、`medium`、`large`）、Tab、TableCell、TablePagination、ToggleButton、Tooltipです。たとえばChipの文字は`pxToRem(13)`、Tooltipの文字は`pxToRem(11)`です。
+
+自分のスタイルでも、`fontSize`と`htmlFontSize`に合わせた大きさにしたいときに使えます。
+
+```tsx
+import { styled } from '@mui/material/styles';
+
+const TaskCount = styled('span')(({ theme }) => ({
+  fontSize: theme.typography.pxToRem(13),
+}));
+```
+
+`createTypography()`は、`typography`に`pxToRem`の関数が渡されると、上の計算の代わりにそれを使います。ただし、v9.6.0の型（`TypographyVariantsOptions`）には`pxToRem`が無いので、TypeScriptでは`createTheme({ typography: { pxToRem } })`は型のエラーになります。
+
+## CSSテーマ変数を有効にしたとき
+
+`cssVariables: true`にすると、各バリアントが`--mui-font-<バリアント>`の変数になります。値は`font`の一括指定の形（`400 1rem/1.5 "Roboto", "Helvetica", "Arial", sans-serif`）で、`letterSpacing`と`textTransform`は入りません。この章の8つのキーは、変数になりません。
+
+## 型
+
+`theme.typography`の型は`TypographyVariants`です。基本のキーは`FontStyle`、`pxToRem`は`TypographyUtils`で宣言されています。
+
+```ts
+interface FontStyle {
+  fontFamily: React.CSSProperties['fontFamily'];
+  fontSize: number;
+  fontWeightLight: React.CSSProperties['fontWeight'];
+  fontWeightRegular: React.CSSProperties['fontWeight'];
+  fontWeightMedium: React.CSSProperties['fontWeight'];
+  fontWeightBold: React.CSSProperties['fontWeight'];
+  htmlFontSize: number;
+}
+
+interface FontStyleOptions extends Partial<FontStyle> {
+  allVariants?: React.CSSProperties | undefined;
+}
+
+interface TypographyUtils {
+  pxToRem: (px: number) => string;
+}
+```
+
+`createTheme()`に渡すときの型は`TypographyVariantsOptions`で、`FontStyleOptions`のキーとバリアントのキーをすべて省略できます。

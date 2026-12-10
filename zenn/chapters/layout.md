@@ -41,6 +41,8 @@ Gridは列を数えて並べる部品です。公式のページには次のこ�
 
 行をまたぐ配置と、子を空いた場所へ自動で置く機能はありません。公式は、それが要るならCSS Gridを使うよう勧めています。
 
+{{demo tour-layout/GridSizes}}
+
 ### 古い書き方との違い
 
 v7で、古いGridは`GridLegacy`という名前になり、非推奨になりました。今の`Grid`へ移るときの違いは次のとおりです。
@@ -137,6 +139,8 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
   );
 }
 ```
+
+{{demo tour-layout/TaskListScreen}}
 
 見出しの行は横の1方向なのでStack、集計のカードは列に分けるのでGrid、ページの幅はContainer、一覧を`<section>`にするだけの入れ物はBoxにしています。画面が狭いときにカードを縦に積むには、`size`に幅ごとの値を渡します。書き方は[画面の幅で見た目を変える](responsive.md)にあります。
 

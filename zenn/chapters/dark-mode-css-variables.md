@@ -36,6 +36,8 @@ export const theme = createTheme({
 });
 ```
 
+{{demo tour-dark-mode-css-variables/LightAndDark}}
+
 `colorSchemes`を使うと、利用者のOSやブラウザの設定に合わせた自動の切り替え、ブラウザのタブの間での同期、切り替えのときのトランジションを止める設定が使えるようになります。これらは`palette`の書き方では使えないため、公式は`colorSchemes`を勧めています。`palette`と`colorSchemes`の両方を書くと`palette`が優先され、`colorSchemes`の中の同じ値は使われません。
 
 ## cssVariablesを有効にすると何が変わるか
@@ -138,6 +140,8 @@ export default function RootLayout(props: { children: ReactNode }) {
 Next.jsで使うときの全体の手順は[Next.jsで使う](nextjs.md)にあります。`storageManager`で保存先を変えているときは、`InitColorSchemeScript`が読むため、`localStorage`への保存も残す必要があります。
 
 画面の一部だけを常にダークにしたいときは、`colorSchemeSelector`で決めたクラスや属性をその要素に付けます。`'.mode-%s'`にしているなら、`mode-dark`のクラスを付けた要素の中の部品はダークで描かれます。
+
+{{demo tour-dark-mode-css-variables/PartDark}}
 
 ## native color
 

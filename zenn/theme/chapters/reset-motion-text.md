@@ -1,0 +1,256 @@
+---
+title: "MUIリセット：リップル・動き・文字"
+---
+
+この章では、押したときに広がる波紋（リップル）を止める方法、止めたときに無くなるキーボードのフォーカスの表示を補う方法、開閉や色の変化の動きを短くする方法、ボタンの大文字とツールチップの小さい文字を直す方法を説明します。読み終えると、これらを`createTheme()`の設定で書けるようになり、リップルを止めてもキーボードで操作できる画面を保てます。値はMaterial UI v9.6.0のものです。
+
+この章の設定は、道具`mui-migrate modernize`の`ripple`、`motion`、`text`のレシピと同じ値です。
+
+## リップルを止める
+
+### 止め方
+
+リップルは、ButtonBaseの中の`TouchRipple`が描きます。Button、IconButton、Checkbox、Radio、Switch、Tab、ToggleButton、MenuItem、ListItemButton、クリックできるChipなど、ButtonBaseを使う部品のすべてに出ます。広がる動きの長さは、`TouchRipple`の中の定数で550msです。
+
+公式の「FAQ」のページ（https://mui.com/material-ui/getting-started/faq/ ）にあるとおり、`MuiButtonBase`の`defaultProps`で`disableRipple`を既定にすると、アプリ全体のリップルが止まります。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  components: {
+    MuiButtonBase: { defaultProps: { disableRipple: true } },
+  },
+});
+```
+
+### 止めると、キーボードのフォーカスの表示が無くなる
+
+ButtonBaseは、自分のスタイルで`outline: 0`を指定し、ブラウザーのフォーカスの線を消しています。代わりに、キーボードでフォーカスしたとき（`.Mui-focusVisible`のクラスが付いたとき）に、リップルを脈打たせてフォーカスを表します。ButtonBaseの型の宣言にも、リップルを止めると`:focus-visible`のスタイルが無くなるので、`.Mui-focusVisible`のクラスで別に表示を付けるように、という注意があります。
+
+v9.6.0の既定のテーマ（`focusVisible`を指定しないテーマ）でリップルを止めたとき、キーボードでフォーカスした部品は次のようになります。
+
+| 部品 | フォーカスの表示 |
+| --- | --- |
+| Button（`contained`） | `shadows[6]`の影。`disableElevation`を付けていると無し |
+| Button（`outlined`、`text`）、IconButton、Checkbox、Tab | 無し |
+| Chip、MenuItem、ListItemButton、AccordionSummary、PaginationItem、CardActionArea、Autocompleteの選択肢、Sliderのつまみ | 自分のスタイルの半透明の地が残る |
+
+「MUIリセット：影を輪郭に替え、角をそろえる」の章の設定でButtonに`disableElevation`を付けると、`contained`のButtonも表示が無くなります。マウスを使わずにキーボードで操作する人は、どこにフォーカスがあるか分からなくなります。リップルを止めるときは、次の節の表示を必ず入れます。
+
+### テーマのfocusVisibleで輪郭を出す
+
+v9.4から、テーマに`focusVisible: true`を指定すると、ButtonBaseを使う部品に、キーボードでフォーカスしたときの輪郭が付きます。公式の「Focus visible」のページ（https://mui.com/material-ui/customization/focus-visible/ ）の説明と、v9.6.0のソースで確かめた既定の輪郭は次のとおりです。
+
+- `outline`の`2px solid`、色は`palette.primary.main`、`outlineOffset`は2px（部品の外側に描く）
+- Tabのように、外に描くと切れてしまう部品は、内側に描く
+- Chip、MenuItem、ListItemButtonなどの半透明の地のフォーカスのスタイルは取り除かれ、どの部品も同じ輪郭になる
+- AppBar、Alert、SnackbarContentの中の部品には、色の付いた地の上でも見えるように、`box-shadow`の層が足される
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  focusVisible: true,
+  components: {
+    MuiButtonBase: { defaultProps: { disableRipple: true } },
+  },
+});
+```
+
+次の見本は、リップルを止めただけのテーマと、`focusVisible: true`を足したテーマです。すべての部品に、キーボードでフォーカスした状態のクラス（`Mui-focusVisible`）を最初から付けて描いています。左ではButtonとIconButtonとCheckboxとTabにフォーカスの表示が無く、Chipだけ地が濃くなっています。
+
+{{demo reset-motion-text/FocusRing}}
+
+### 輪郭の形を変える
+
+`focusVisible`にオブジェクトを渡すと、既定の輪郭に合わせて変えられます。次の例は、公式のページの例と同じ値です。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+// 色だけを変える。幅と離す長さは2pxのまま
+const recolored = createTheme({
+  focusVisible: { outlineColor: '#7b1fa2' },
+});
+
+// 内側の白い線と、外側の濃い色の線の2色にする。どの地の上でも見える
+const twoTone = createTheme({
+  focusVisible: {
+    outlineColor: '#ffffff',
+    outlineOffset: 0,
+    boxShadow: '0 0 0 4px #193146',
+  },
+});
+
+// outline を見えなくして、box-shadow だけで描く
+const shadowOnly = createTheme({
+  focusVisible: {
+    outlineColor: 'transparent',
+    boxShadow: '0 0 0 3px #1976d2',
+  },
+});
+```
+
+`outline`を消すときは、`outline: 'none'`ではなく`outlineColor: 'transparent'`にします。公式のページは、強制カラーモード（Windowsのハイコントラストなど）ではブラウザーが`box-shadow`を消し、透明にした`outline`をシステムの色で描くので、フォーカスの表示が残る、と説明しています。`boxShadow`はコンマで区切った複数の値にしないでください。内側に描く部品では、最初の値だけが内側に向きます。
+
+{{demo reset-motion-text/FocusRingStyles}}
+
+### v9.4より前のバージョン
+
+テーマの`focusVisible`はv9.4からです。それより前のバージョンでは、`.Mui-focusVisible`のクラスに輪郭を書きます。道具の`mui-migrate modernize`は、プロジェクトに入っている`@mui/material`のバージョンを読み、v9.4より前か、バージョンが分からないときは、この書き方を出します（`--focus-ring css`）。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  components: {
+    MuiButtonBase: {
+      defaultProps: { disableRipple: true },
+      styleOverrides: {
+        root: ({ theme }) => ({
+          '&.Mui-focusVisible': {
+            outline: `2px solid ${(theme.vars || theme).palette.primary.main}`,
+            outlineOffset: 2,
+          },
+        }),
+      },
+    },
+  },
+});
+```
+
+この書き方では、Checkboxの輪郭はアイコンではなく、まわりの余白を含む箱（38pxや42px）に付きます。Tabの輪郭は外側に描かれ、Tabsの`overflow`で切れることがあります。v9.4以降なら、テーマの`focusVisible`を使います。
+
+## 動きを短くする
+
+### 動きの長さを決めているところ
+
+部品の動きの長さは、`theme.transitions.duration`の7つの値で決まります。
+
+| キー | 既定値 | 使う部品の例 |
+| --- | --- | --- |
+| `shortest` | 150ms | IconButtonの地の色 |
+| `shorter` | 200ms | InputLabelの移動、Tooltipの表示、フォーカスのリップルの脈打ち |
+| `short` | 250ms | Buttonの地の色、影、枠の色 |
+| `standard` | 300ms | `transitions.create()`の既定 |
+| `complex` | 375ms | |
+| `enteringScreen` | 225ms | Dialogが開くとき（Fade） |
+| `leavingScreen` | 195ms | Dialogが閉じるとき（Fade） |
+
+キーごとの使われ方は「テーマのキー：transitions」の章にあります。
+
+MenuとPopoverの開閉は、この値を使いません。`transitionDuration`の既定値が`'auto'`で、中身の高さから`transitions.getAutoHeightDuration()`で長さを計算します（高さ200pxで281ms）。Accordionの開閉も同じ計算です。
+
+### 短くする
+
+`motion`のレシピは、`duration`の値を短くし、MenuとPopoverの開閉の長さを`defaultProps`で決めます。値は、既定の値のおよそ3分の2から半分にしたものです。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  motion: { reducedMotion: 'system' },
+  transitions: {
+    duration: {
+      shortest: 100,
+      shorter: 120,
+      short: 150,
+      standard: 200,
+      complex: 250,
+      enteringScreen: 150,
+      leavingScreen: 120,
+    },
+  },
+  components: {
+    MuiPopover: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },
+    MuiMenu: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },
+  },
+});
+```
+
+`MuiMenu`と`MuiPopover`の両方に書くのは、MenuがPopoverを使うときに、自分の`transitionDuration`（既定は`'auto'`）をPopoverに渡すためです。Selectの一覧はMenuなので、`MuiMenu`の設定で短くなります。
+
+`motion.reducedMotion`を`'system'`にすると、OSの設定で動きを減らすように求めている人（`prefers-reduced-motion: reduce`）には、部品の動きが止まります。開閉はすぐに切り替わり、リップルの動きも止まります。`motion.reducedMotion`はv9.1からです。くわしくは「テーマのキー：transitions」の章にあります。
+
+### 止める
+
+動きをすべて止めるときは、公式の「FAQ」のページにあるとおり、`transitions.create`を`'none'`を返す関数に置き換えます。部品のCSSの`transition`が`none`になります。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  transitions: {
+    create: () => 'none',
+  },
+});
+```
+
+FadeとGrowも、要素に付ける`transition`を`transitions.create()`で作るので、すぐに切り替わって見えます。ただし、閉じた要素を取り除くまでの待ち時間（`timeout`）は`duration`の値のままです。待ち時間も0にしたいときは、`motion: { reducedMotion: 'always' }`を使います。Fade、Grow、Slide、Zoom、Collapseの長さと遅れが0になります。
+
+## ボタンの大文字をやめる
+
+`typography.button`の既定値は、`textTransform: 'uppercase'`と`letterSpacing: '0.02857em'`です。v9.6.0でこのバリアントを読む部品は、Button、Tab、ToggleButton、Fabです。`text`のレシピは、大文字をやめ、字間を0にします。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  typography: {
+    button: { textTransform: 'none', letterSpacing: 0 },
+  },
+});
+```
+
+大文字は英語の文字の幅を広げます。日本語の文字は大文字にならないので、日本語のボタンの見た目は変わりませんが、英語と混ざったラベル（「CSVを出力」など）の英字が大文字になるのを止められます。大文字をやめるとボタンとタブの幅が少し狭くなるので、幅をそろえて並べている画面を確かめます。
+
+{{demo reset-motion-text/ButtonText}}
+
+## 文字の大きさと字間
+
+### 全体の文字の大きさ
+
+`typography.fontSize`（既定は14）を変えると、`typography`のすべてのバリアントが`fontSize / 14`の割合で変わります。13にするとcaptionが約11.1pxになり、12pxを下回ります。部品を小さくしたいときは、文字ではなく部品の大きさ（「MUIリセット：大きさを詰める」）で詰めます。
+
+### 字間
+
+`typography`のバリアントは、それぞれ`letterSpacing`を`em`で持っています（body1は`0.00938em`、body2は`0.01071em`、captionは`0.03333em`）。日本語の文字に字間を付けたくないときは、バリアントごとに`letterSpacing: 0`を書きます。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  typography: {
+    body1: { letterSpacing: 0 },
+    body2: { letterSpacing: 0 },
+    caption: { letterSpacing: 0 },
+    button: { textTransform: 'none', letterSpacing: 0 },
+  },
+});
+```
+
+### Tooltipの文字
+
+Tooltipの吹き出しの文字は、`pxToRem(11)`（11px）で、`typography`のバリアントを使いません。タッチで開いたときだけ14pxになります。`text`のレシピは、`MuiTooltip`の`tooltip`のスロットを12px（`0.75rem`）にします。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  components: {
+    MuiTooltip: {
+      styleOverrides: { tooltip: { fontSize: '0.75rem' } },
+    },
+  },
+});
+```
+
+Tooltipは別の場所に描かれる部品なので、この章には見本を入れていません。
+
+## 確かめること
+
+- マウスを使わずに、キーボードの<kbd>Tab</kbd>と矢印のキーだけで画面を操作して、どの部品にフォーカスがあるかが見えるか
+- AppBarの中や、色の付いた地の上のボタンで、フォーカスの輪郭が見えるか
+- OSの動きを減らす設定を切り替えて、`motion.reducedMotion: 'system'`のとおりに部品の動きが止まるか。Chromeの開発者ツールの「Rendering」のパネルの`prefers-reduced-motion`でも切り替えられる
+- ボタンやタブの幅が変わって、折り返しやはみ出しが出ていないか
