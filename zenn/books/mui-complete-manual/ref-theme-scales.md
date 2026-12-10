@@ -916,8 +916,8 @@ const theme = createTheme({
 
 デモ「DensityTool」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/density/#explore-theme-density)）
 
-:::details DensityTool.jsx（コード、121行）
-```jsx:DensityTool.jsx
+:::details DensityTool.js（コード、121行）
+```jsx:DensityTool.js
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import Input from '@mui/material/Input';

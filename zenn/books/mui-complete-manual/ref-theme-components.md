@@ -571,7 +571,7 @@ Material UIの上にコンポーネントライブラリを作っている場合
 
 デモ「StatComponent」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/creating-themed-components/#step-by-step-guide)）
 
-```jsx:StatComponent.jsx
+```jsx:StatComponent.js
 import { styled } from '@mui/material/styles';
 
 const StatRoot = styled('div')(({ theme }) => ({
@@ -627,8 +627,8 @@ export default function StatComponent() {
 
 デモ「StatSlots」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/creating-themed-components/#1-create-the-component-slots)）
 
-:::details StatSlots.jsx（コード、57行）
-```jsx:StatSlots.jsx
+:::details StatSlots.js（コード、57行）
+```jsx:StatSlots.js
 import { styled } from '@mui/material/styles';
 
 const StatRoot = styled('div')(({ theme }) => ({

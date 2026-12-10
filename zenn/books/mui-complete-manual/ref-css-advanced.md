@@ -561,7 +561,7 @@ TypeScriptを使っているときは、先に[テーマのインターフェー
 
 デモ「ShadowDOMDemoNoSnap」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/shadow-dom/#demo)）
 
-```jsx:ShadowDOMDemoNoSnap.jsx
+```jsx:ShadowDOMDemoNoSnap.js
 export default function ShadowDOMDemoNoSnap() {
   return (
     <iframe

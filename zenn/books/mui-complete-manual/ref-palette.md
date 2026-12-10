@@ -63,7 +63,7 @@ const theme = createTheme({
 
 デモ「ColorTool」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/color/#playground)）
 
-コードは312行あるので載せていません。[ColorTool.jsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/customization/color/ColorTool.jsx)
+コードは312行あるので載せていません。[ColorTool.jsの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/customization/color/ColorTool.js)
 
 色の見本に表示される出力は、そのまま[`createTheme()`](https://mui.com/material-ui/customization/theming/#createtheme-options-args-theme)関数に貼り付けられます（[`ThemeProvider`](https://mui.com/material-ui/customization/theming/#theme-provider)と一緒に使います）：
 
@@ -115,8 +115,8 @@ const color = red[500];
 
 デモ「Color」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/color/#color-palette)）
 
-:::details Color.jsx（コード、131行）
-```jsx:Color.jsx
+:::details Color.js（コード、131行）
+```jsx:Color.js
 import Box from '@mui/material/Box';
 import { styled, useTheme } from '@mui/material/styles';
 import * as colors from '@mui/material/colors';
@@ -320,8 +320,8 @@ Material Designのカラーシステムの詳細は、[色](#%E8%89%B2%EF%BC%88c
 
 デモ「Intentions」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/palette/#values)）
 
-:::details Intentions.jsx（コード、77行）
-```jsx:Intentions.jsx
+:::details Intentions.js（コード、77行）
+```jsx:Intentions.js
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';

@@ -606,8 +606,8 @@ function App() {
 
 デモ「DefaultTheme」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/default-theme/)）
 
-:::details DefaultTheme.jsx（コード、198行）
-```jsx:DefaultTheme.jsx
+:::details DefaultTheme.js（コード、198行）
+```jsx:DefaultTheme.js
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';

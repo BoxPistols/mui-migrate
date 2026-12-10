@@ -200,11 +200,13 @@ function demoBlock(marker, { id, demos, pageUrl, hash }) {
   const view = embedBlock(key);
   const label = `デモ「${path.posix.basename(name)}」（[公式サイトで動きを見る](${live})）${view ? `\n\n${view}` : ""}`;
   if (!demo) return label;
-  const file = `${path.posix.basename(name)}.${demo.lang}`;
+  // JavaScriptのデモは、公式のリポジトリでは拡張子が.js（コードの色分けはjsxのまま）
+  const ext = demo.lang === "jsx" ? "js" : demo.lang;
+  const file = `${path.posix.basename(name)}.${ext}`;
   const code = elideData(demo.code.replace(/\n+$/, ""));
   const lines = code.split("\n").length;
   if (/^:::/m.test(code)) throw new Error(`デモのコードに、行頭が ::: の行があります: ${id} ${name}`);
-  const source = `${SOURCE}/${path.posix.dirname(id)}/${name}.${demo.lang}`;
+  const source = `${SOURCE}/${path.posix.dirname(id)}/${name}.${ext}`;
   if (lines > LONGEST_DEMO) {
     const link = `コードは${lines}行あるので載せていません。[${file}の全体（GitHub）](${source})`;
     return demo.preview ? `${label}\n\n${block(demo.lang, demo.preview)}\n\n${link}` : `${label}\n\n${link}`;

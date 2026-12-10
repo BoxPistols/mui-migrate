@@ -143,8 +143,8 @@ MUIをはじめ、何千ものパッケージのメンテナーがTideliftと協
 
 デモ「ReleasedVersions」（[公式サイトで動きを見る](https://mui.com/material-ui/getting-started/versions/#released-versions)）
 
-:::details ReleasedVersions.jsx（コード、56行）
-```jsx:ReleasedVersions.jsx
+:::details ReleasedVersions.js（コード、56行）
+```jsx:ReleasedVersions.js
 import * as React from 'react';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
@@ -210,8 +210,8 @@ export default ReleasedVersions;
 
 デモ「LatestVersions」（[公式サイトで動きを見る](https://mui.com/material-ui/getting-started/versions/#latest-versions)）
 
-:::details LatestVersions.jsx（コード、64行）
-```jsx:LatestVersions.jsx
+:::details LatestVersions.js（コード、64行）
+```jsx:LatestVersions.js
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -400,8 +400,8 @@ MUIは、実用的な範囲でMaterial Designのガイドラインに従うよ�
 
 デモ「MaterialUIComponents」（[公式サイトで動きを見る](https://mui.com/material-ui/getting-started/supported-components/)）
 
-:::details MaterialUIComponents.jsx（コード、96行）
-```jsx:MaterialUIComponents.jsx
+:::details MaterialUIComponents.js（コード、96行）
+```jsx:MaterialUIComponents.js
 import Table from '@mui/material/Table';
 import TableHead from '@mui/material/TableHead';
 import TableBody from '@mui/material/TableBody';

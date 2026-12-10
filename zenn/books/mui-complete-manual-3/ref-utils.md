@@ -521,7 +521,7 @@ export default function BasicPopover() {
 
 デモ「AnchorPlayground」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popover/#anchor-playground)）
 
-コードは356行あるので載せていません。[AnchorPlayground.jsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/popover/AnchorPlayground.jsx)
+コードは356行あるので載せていません。[AnchorPlayground.jsの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/popover/AnchorPlayground.js)
 
 ## マウスのホバーでの操作（Mouse hover interaction）
 

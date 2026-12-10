@@ -378,8 +378,8 @@ const theme = enhanceHighContrast(createTheme(), {
 
 デモ「HighContrastTokens」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/palette/#windows-high-contrast-mode)）
 
-:::details HighContrastTokens.jsx（コード、111行）
-```jsx:HighContrastTokens.jsx
+:::details HighContrastTokens.js（コード、111行）
+```jsx:HighContrastTokens.js
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';

@@ -54,8 +54,8 @@ export default function App() {
 
 デモ「DarkTheme」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/dark-mode/#dark-mode-only)）
 
-:::details DarkTheme.jsx（コード、114行）
-```jsx:DarkTheme.jsx
+:::details DarkTheme.js（コード、114行）
+```jsx:DarkTheme.js
 import Typography from '@mui/material/Typography';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
