@@ -34,7 +34,7 @@ import { MobileStepper } from '@mui/material';
 | position | 'bottom'\| 'static'\| 'top' | 'bottom' | 位置の決め方の種類を設定します。 |
 | slotProps | { dot?: func\| object, dots?: func\| object, progress?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { dot?: elementType, dots?: elementType, progress?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | variant | 'dots'\| 'progress'\| 'text' | 'dots' | 使用するバリアントです。 |
 
 このコンポーネントはrefを保持できません。

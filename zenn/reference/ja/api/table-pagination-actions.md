@@ -27,7 +27,7 @@ import { TablePaginationActions } from '@mui/material';
 | 名前 | 型 | 既定値 | 説明 |
 |---|---|---|---|
 | count\* | number | \- | 行の総数です。\-1は総数が分からないこと（サーバーサイドのページネーション）を表します。このとき、次のページへのボタンは有効のままで、最後のページへのボタンは無効になります。 |
-| getItemAriaLabel\* | func\| \-\| Accepts a function which returns a string value that provides a user-friendly name for the current page. This is important for screen reader users.For localization purposes, you can use the provided [translations](https://mui.com/material-ui/guides/localization/).Signature:function(type: string) => stringtype The link or button type to format ('first' \| 'last' | 'next' | 'previous'). |
+| getItemAriaLabel\* | func | \- | 現在のページを分かりやすく表す文字列を返す関数を受け取ります。スクリーンリーダーの利用者にとって重要です。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。シグネチャ:function(type: string) => string。type：書式を整えるリンクまたはボタンの種類（'first' \| 'last' \| 'next' \| 'previous'）です。 |
 | onPageChange\* | func | \- | ページが変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.MouseEvent<HTMLButtonElement> \| null, page: number) => void。event：コールバックのイベントの発生元です。page：選ばれたページです。 |
 | page\* | number | \- | 現在のページの、0から数えるインデックスです。 |
 | rowsPerPage\* | number | \- | 1ページの行数です。\-1は、すべての行を1ページに表示することを表します。 |
@@ -37,7 +37,7 @@ import { TablePaginationActions } from '@mui/material';
 | disabled | bool | false | trueの場合、コンポーネントは無効になります。 |
 | slotProps | { firstButton?: object, firstButtonIcon?: object, lastButton?: object, lastButtonIcon?: object, nextButton?: object, nextButtonIcon?: object, previousButton?: object, previousButtonIcon?: object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { firstButton?: elementType, firstButtonIcon?: elementType, lastButton?: elementType, lastButtonIcon?: elementType, nextButton?: elementType, nextButtonIcon?: elementType, previousButton?: elementType, previousButtonIcon?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

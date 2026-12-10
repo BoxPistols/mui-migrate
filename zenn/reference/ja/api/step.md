@@ -35,7 +35,7 @@ import { Step } from '@mui/material';
 | expanded | bool | false | ステップを展開します。 |
 | index | integer | \- | ステップの位置です。既定では、親のStepperコンポーネントから受け継いだ値になります。 |
 | last | bool | \- | trueの場合、Stepを最後のステップとして表示します。このpropの既定値は、親のStepperコンポーネントから引き継いだ値です。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

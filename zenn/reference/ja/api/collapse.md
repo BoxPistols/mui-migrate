@@ -42,7 +42,7 @@ Collapseトランジションは、[縦のステッパー](/material-ui/react-st
 | orientation | 'horizontal'\| 'vertical' | 'vertical' | トランジションの向きです。 |
 | slotProps | { root?: func\| object, wrapper?: func\| object, wrapperInner?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { root?: elementType, wrapper?: elementType, wrapperInner?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | timeout | 'auto'\| number\| { appear?: number, enter?: number, exit?: number } | duration.standard | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。'auto'にすると、高さからトランジションの時間を自動で計算します。 |
 
 `ref`はルート要素に渡されます。

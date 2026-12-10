@@ -34,7 +34,7 @@ import { ListSubheader } from '@mui/material';
 | disableGutters | bool | false | trueの場合、リストの小見出しにgutterを付けません。 |
 | disableSticky | bool | false | trueの場合、スクロールしてもリストの小見出しが上に貼り付きません。 |
 | inset | bool | false | trueの場合、リストの小見出しを字下げします。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

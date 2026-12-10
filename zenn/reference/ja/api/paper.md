@@ -33,7 +33,7 @@ import { Paper } from '@mui/material';
 | component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
 | elevation | integer | 1 | 影の深さで、仕様のdpに対応します。0から24までの値を受け付けます。 |
 | square | bool | false | trueの場合、角丸を無効にします。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | variant | 'elevation'\| 'outlined'\| string | 'elevation' | 使用するバリアントです。 |
 
 `ref`はルート要素に渡されます。

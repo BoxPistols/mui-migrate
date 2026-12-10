@@ -34,7 +34,7 @@ import { BottomNavigationAction } from '@mui/material';
 | showLabel | bool | \- | trueの場合、BottomNavigationActionがラベルを表示します。既定では、BottomNavigationの中で選ばれたBottomNavigationActionだけがラベルを表示します。このpropの既定値は、親のBottomNavigationコンポーネントから引き継いだ値（false）です。 |
 | slotProps | { label?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { label?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | value | any | \- | 独自の値を指定できます。指定しない場合は、子の位置のインデックスを使います。 |
 
 `ref`はルート要素に渡されます。

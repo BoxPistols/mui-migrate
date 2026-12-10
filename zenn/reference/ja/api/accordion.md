@@ -35,7 +35,7 @@ import { Accordion } from '@mui/material';
 | onChange | func | \- | 展開と折りたたみの状態が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.SyntheticEvent, expanded: boolean) => voidevent: コールバックの元になったイベントです。警告: これはchangeイベントではなく汎用のイベントです。expanded: アコーディオンの展開の状態です。 |
 | slotProps | { heading?: func\| object, region?: func\| object, root?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { heading?: elementType, region?: elementType, root?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

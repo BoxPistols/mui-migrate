@@ -33,7 +33,7 @@ import { AppBar } from '@mui/material';
 | enableColorOnDark | bool | false | trueの場合、ダークモードでもcolor propを適用します。 |
 | position | 'absolute'\| 'fixed'\| 'relative'\| 'static'\| 'sticky' | 'fixed' | 配置の種類です。各値の動作は[MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position)で説明されています。注: stickyはすべての環境で対応しているわけではなく、使えない場合はstaticになります。 |
 | square | bool | true | falseの場合は角丸が有効になります。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

@@ -528,7 +528,7 @@ import { Tab } from '@mui/material';
 | icon | element\| string | \- | 表示するアイコンです。 |
 | iconPosition | 'bottom'\| 'end'\| 'start'\| 'top' | 'top' | ラベルを基準にしたアイコンの位置です。 |
 | label | node | \- | ラベルの要素です。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | value | any | \- | 独自の値を指定できます。指定しない場合は、子の位置のインデックスを使います。 |
 | wrapped | bool | false | タブのラベルを1行に並べます。必要なら2行目を使えます。 |
 

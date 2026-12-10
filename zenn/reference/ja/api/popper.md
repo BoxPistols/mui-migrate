@@ -41,7 +41,7 @@ import { Popper } from '@mui/material';
 | popperRef | ref | \- | 使われているpopperのインスタンスを指すrefです。 |
 | slotProps | { root?: func\| object } | {} | Popperの中の各スロットに使うpropsです。 |
 | slots | { root?: elementType } | {} | Popperの中の各スロットに使うコンポーネントです。HTML要素を使う場合は文字列を、そうでなければコンポーネントを渡します。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | transition | bool | false | react-transition-groupのTransitionコンポーネントへの対応を助けます。 |
 
 `ref`はルート要素に渡されます。

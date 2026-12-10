@@ -30,7 +30,7 @@ import { ScopedCssBaseline } from '@mui/material';
 | classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#classes)を参照してください。 |
 | component | elementType | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
 | enableColorScheme | bool | theme.palette.modeを使うために、CSSのcolor-schemeプロパティを有効にします。詳細は<https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme>を、ブラウザーの対応状況は<https://caniuse.com/?search=color-scheme>を参照してください。 |
-| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

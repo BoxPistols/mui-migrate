@@ -139,13 +139,13 @@ import { Autocomplete } from '@mui/material';
 | id | string | \- | このpropは、アクセシビリティの処理の実装に使います。idを指定しない場合は、ランダムに作ったidを使います。 |
 | includeInputInList | bool | false | trueの場合、強調表示をinputへ移せます。 |
 | inputValue | string | \- | inputの値です。 |
-| isOptionEqualToValue | func\| \- | Used to determine if the option represents the given value. Uses strict equality against the option by default, or against the value returned by getOptionValue when that prop is provided. ⚠️ Both arguments need to be handled, an option can only match with one value.Signature:function(option: Value, value: Value \| MappedValue | string) => boolean。option：判定する選択肢です。value：比べる対象の選ばれた値です。getOptionValueを指定している場合は、getOptionValueが返した値（またはfree soloの文字列）です。 |
+| isOptionEqualToValue | func | \- | 選択肢が、指定した値を表しているかどうかを判定するために使います。既定では選択肢との厳密な等価で比べ、getOptionValueを指定している場合は、getOptionValueが返した値と比べます。⚠️ 引数は両方とも扱う必要があります。1つの選択肢は1つの値にしか一致できません。シグネチャ:function(option: Value, value: Value \| MappedValue \| string) => boolean。option：判定する選択肢です。value：比べる対象の選ばれた値です。getOptionValueを指定している場合は、getOptionValueが返した値（またはfree soloの文字列）です。 |
 | limitTags | integer | \-1 | フォーカスが無いときに表示するタグの最大の数です。\-1にすると上限が無くなります。 |
 | loading | bool | false | trueの場合、コンポーネントは読み込み中の状態になります。候補の代わりにloadingTextを表示します（表示する候補が無い場合、たとえばoptionsが空の場合だけです）。 |
 | loadingText | node | 'Loading…' | 読み込み中の状態で表示する文字です。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。 |
 | multiple | bool | false | trueの場合、valueは配列でなければならず、メニューで複数の項目を選べるようになります。 |
 | noOptionsText | node | 'No options' | 選択肢が無いときに表示する文字です。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。 |
-| onChange | func\| \-\| Callback fired when the value changes.Signature:function(event: React.SyntheticEvent, value: Value \| MappedValue | Array<Value | MappedValue>, reason: string, details?: string) => voidevent: コールバックの元になったイベントです。value: コンポーネントで新しく選ばれた値です。getOptionValueを渡したときは、getOptionValueが返した値が入ります。reason: "createOption"、"selectOption"、"removeOption"、"blur"、"clear"のいずれかです。 |
+| onChange | func | \- | 値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.SyntheticEvent, value: Value \| MappedValue \| Array<Value \| MappedValue>, reason: string, details?: string) => void。event：コールバックのイベントの発生元です。value：コンポーネントで新しく選ばれた値です。getOptionValueを指定している場合は、getOptionValueが返した値です。reason："createOption"、"selectOption"、"removeOption"、"blur"、"clear"のいずれかです。 |
 | onClose | func | \- | ポップアップが閉じるよう求めたときに呼ばれるコールバックです。制御されたモードで使います（openを参照）。シグネチャ:function(event: React.SyntheticEvent, reason: string) => void。event：コールバックのイベントの発生元です。reason："toggleInput"、"escape"、"selectOption"、"removeOption"、"createOption"、"blur"のいずれかです。 |
 | onHighlightChange | func | \- | 強調表示される選択肢が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.SyntheticEvent, option: Value, reason: string) => void。event：コールバックのイベントの発生元です。option：強調表示された選択肢です。reason："keyboard"、"mouse"、"touch"のいずれかです。 |
 | onInputChange | func | \- | 入力の値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.SyntheticEvent \| null, value: string, reason: string) => void。event：コールバックのイベントの発生元です。プログラムから入力の値をリセットしたときはnullです。value：テキスト入力の新しい値です。reason："input"（利用者の入力）、"reset"（プログラムによる変更）、"clear"、"blur"、"selectOption"、"removeOption"、"createOption"のいずれかです。 |
@@ -164,7 +164,7 @@ import { Autocomplete } from '@mui/material';
 | size | 'small'\| 'medium'\| string | 'medium' | コンポーネントのサイズです。 |
 | slotProps | { chip?: func\| object, clearIndicator?: func\| object, listbox?: func\| object, status?: func\| object, paper?: func\| object, popper?: func\| object, popupIndicator?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { chip?: elementType, clearIndicator?: elementType, listbox?: elementType, paper?: elementType, popper?: elementType, popupIndicator?: elementType, root?: elementType, status?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | value | any | \- | Autocompleteの値です。getOptionValueが無い場合、選択されるには、値が選択肢と参照として等しい必要があります。getOptionValueを指定している場合は、代わりにその戻り値を使います。等しさの判定はisOptionEqualToValue propでカスタマイズできます。 |
 
 このコンポーネントはrefを保持できません。
