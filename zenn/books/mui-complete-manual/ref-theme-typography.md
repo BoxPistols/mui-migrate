@@ -187,8 +187,8 @@ export default function CustomResponsiveFontSizes() {
 
 デモ「ResponsiveFontSizesChart」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/typography/#responsive-font-sizes)）
 
-:::details ResponsiveFontSizesChart.jsx（コード、109行）
-```jsx:ResponsiveFontSizesChart.jsx
+:::details ResponsiveFontSizesChart.js（コード、109行）
+```jsx:ResponsiveFontSizesChart.js
 // import of a small, pure module in a private demo
 // bundle size and module duplication is negligible
 

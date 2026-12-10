@@ -90,7 +90,7 @@ export default function ChipsArray() {
 
 デモ「ChipsPlayground」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#chip-playground)）
 
-コードは291行あるので載せていません。[ChipsPlayground.jsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/chips/ChipsPlayground.jsx)
+コードは291行あるので載せていません。[ChipsPlayground.jsの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/chips/ChipsPlayground.js)
 
 ## アクセシビリティ（Accessibility）
 

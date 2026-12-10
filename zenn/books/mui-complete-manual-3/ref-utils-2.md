@@ -94,7 +94,7 @@ export default function PositionedPopper() {
 
 デモ「ScrollPlayground」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#scroll-playground)）
 
-コードは586行あるので載せていません。[ScrollPlayground.jsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/popper/ScrollPlayground.jsx)
+コードは586行あるので載せていません。[ScrollPlayground.jsの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/popper/ScrollPlayground.js)
 
 ## 仮の要素（Virtual element）
 

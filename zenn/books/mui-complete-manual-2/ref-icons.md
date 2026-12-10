@@ -792,4 +792,4 @@ Googleは、Material Iconsの後継として[Material Symbols](https://fonts.goo
 
 デモ「SearchIcons」（[公式サイトで動きを見る](https://mui.com/material-ui/material-icons/#search-material-icons)）
 
-コードは780行あるので載せていません。[SearchIcons.jsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/material-icons/SearchIcons.jsx)
+コードは780行あるので載せていません。[SearchIcons.jsの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/material-icons/SearchIcons.js)
