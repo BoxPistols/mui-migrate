@@ -59,50 +59,63 @@ const theme = createTheme({
 次の見本は、同じ地の色について、しきい値ごとに`getContrastText()`が選ぶ文字の色を並べたものです。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div><h6 class="x1">contrastThreshold: 3</h6><div class="x2"><div class="x3">#1976d2<br>4.61</div><div class="x4">#ed6c02<br>3.12</div><div class="x5">#2e7d32<br>5.12</div><div class="x6">#9c27b0<br>6.29</div><div class="x7">#0288d1<br>3.86</div><div class="x8">#00897b<br>4.32</div></div></div><div><h6 class="x1">contrastThreshold: 4.5</h6><div class="x2"><div class="x3">#1976d2<br>4.61</div><div class="x9">#ed6c02<br>3.12</div><div class="x5">#2e7d32<br>5.12</div><div class="x6">#9c27b0<br>6.29</div><div class="xa">#0288d1<br>3.86</div><div class="xb">#00897b<br>4.32</div></div></div><div><h6 class="x1">contrastThreshold: 7</h6><div class="x2"><div class="xc">#1976d2<br>4.61</div><div class="x9">#ed6c02<br>3.12</div><div class="xd">#2e7d32<br>5.12</div><div class="xe">#9c27b0<br>6.29</div><div class="xa">#0288d1<br>3.86</div><div class="xb">#00897b<br>4.32</div></div></div><p class="xf">The second line is the contrast ratio against white.</p></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2{display:flex}.x0{flex-direction:column;width:100%;max-width:560px}.x2{flex-direction:row;gap:var(--mui-spacing);flex-wrap:wrap}.x1,.xf{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x1{font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em;margin-bottom:var(--mui-spacing)}.xf{font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}.x3,.xc,.x4,.x9,.x5,.xd,.x6,.xe,.x7,.xa,.x8,.xb{width:84px;padding-left:var(--mui-spacing);padding-right:var(--mui-spacing);padding-top:var(--mui-spacing);padding-bottom:var(--mui-spacing);border-radius:var(--mui-shape-borderRadius);font-size:13px;line-height:1.4}.x3,.xc{background-color:#1976d2}.x3{color:#fff}.xc{color:rgba(0,0,0,0.87)}.x4,.x9{background-color:#ed6c02}.x4{color:#fff}.x9{color:rgba(0,0,0,0.87)}.x5,.xd{background-color:#2e7d32}.x5{color:#fff}.xd{color:rgba(0,0,0,0.87)}.x6,.xe{background-color:#9c27b0}.x6{color:#fff}.xe{color:rgba(0,0,0,0.87)}.x7,.xa{background-color:#0288d1}.x7{color:#fff}.xa{color:rgba(0,0,0,0.87)}.x8,.xb{background-color:#00897b}.x8{color:#fff}.xb{color:rgba(0,0,0,0.87)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><h6 class="x2">contrastThreshold: 3</h6><div class="x3"><div class="x4" style="--swatch-color: #1976d2; --swatch-text: #fff;">#1976d2<br>4.61</div><div class="x4" style="--swatch-color: #ed6c02; --swatch-text: #fff;">#ed6c02<br>3.12</div><div class="x4" style="--swatch-color: #2e7d32; --swatch-text: #fff;">#2e7d32<br>5.12</div><div class="x4" style="--swatch-color: #9c27b0; --swatch-text: #fff;">#9c27b0<br>6.29</div><div class="x4" style="--swatch-color: #0288d1; --swatch-text: #fff;">#0288d1<br>3.86</div><div class="x4" style="--swatch-color: #00897b; --swatch-text: #fff;">#00897b<br>4.32</div></div></div><div class="x1"><h6 class="x2">contrastThreshold: 4.5</h6><div class="x3"><div class="x4" style="--swatch-color: #1976d2; --swatch-text: #fff;">#1976d2<br>4.61</div><div class="x4" style="--swatch-color: #ed6c02; --swatch-text: rgba(0, 0, 0, 0.87);">#ed6c02<br>3.12</div><div class="x4" style="--swatch-color: #2e7d32; --swatch-text: #fff;">#2e7d32<br>5.12</div><div class="x4" style="--swatch-color: #9c27b0; --swatch-text: #fff;">#9c27b0<br>6.29</div><div class="x4" style="--swatch-color: #0288d1; --swatch-text: rgba(0, 0, 0, 0.87);">#0288d1<br>3.86</div><div class="x4" style="--swatch-color: #00897b; --swatch-text: rgba(0, 0, 0, 0.87);">#00897b<br>4.32</div></div></div><div class="x1"><h6 class="x2">contrastThreshold: 7</h6><div class="x3"><div class="x4" style="--swatch-color: #1976d2; --swatch-text: rgba(0, 0, 0, 0.87);">#1976d2<br>4.61</div><div class="x4" style="--swatch-color: #ed6c02; --swatch-text: rgba(0, 0, 0, 0.87);">#ed6c02<br>3.12</div><div class="x4" style="--swatch-color: #2e7d32; --swatch-text: rgba(0, 0, 0, 0.87);">#2e7d32<br>5.12</div><div class="x4" style="--swatch-color: #9c27b0; --swatch-text: rgba(0, 0, 0, 0.87);">#9c27b0<br>6.29</div><div class="x4" style="--swatch-color: #0288d1; --swatch-text: rgba(0, 0, 0, 0.87);">#0288d1<br>3.86</div><div class="x4" style="--swatch-color: #00897b; --swatch-text: rgba(0, 0, 0, 0.87);">#00897b<br>4.32</div></div></div><p class="x5">The second line is the contrast ratio against white.</p></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x0,.x3{display:flex}.x1,.x0{flex-direction:column}.x0{width:100%;max-width:560px}.x3{flex-direction:row;gap:var(--mui-spacing);flex-wrap:wrap}.x2,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x2{font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em}.x5{font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}.x4{width:84px;padding:var(--mui-spacing);border-radius:4px;font-size:0.8125rem;line-height:1.4;background-color:var(--swatch-color);color:var(--swatch-text)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:var(--mui-spacing)}</style>
 ```
 
+:::details ContrastThreshold.tsx（コード、59行）
 ```tsx:ContrastThreshold.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme, getContrastRatio } from '@mui/material/styles';
+import { createTheme, getContrastRatio, styled } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 // しきい値だけを変えたテーマを3つ作り、同じ地の色でgetContrastText()の答えを比べる
 const THRESHOLDS = [3, 4.5, 7];
 const THEMES = THRESHOLDS.map((contrastThreshold) => createTheme({ palette: { contrastThreshold } }));
 const BACKGROUNDS = ['#1976d2', '#ed6c02', '#2e7d32', '#9c27b0', '#0288d1', '#00897b'];
 
+// 6つの見本が1行に収まる幅
+const SWATCH_WIDTH = 84;
+
+// 見本を横に並べる行。幅が足りないときは折り返す
+const SwatchRow = styled(Stack)({ flexWrap: 'wrap' });
+
+// 地の色と、しきい値ごとに決まる文字の色は、見本ごとに違う値なのでCSS変数で受け取る。
+// 2行の文字が見本の幅に収まるように、文字を小さくして行を詰める
+const ContrastSwatch = styled('div')(({ theme }) => ({
+  width: SWATCH_WIDTH,
+  padding: theme.spacing(1),
+  borderRadius: theme.shape.borderRadius,
+  fontSize: theme.typography.pxToRem(13),
+  lineHeight: 1.4,
+  backgroundColor: 'var(--swatch-color)',
+  color: 'var(--swatch-text)',
+}));
+
 export default function ContrastThreshold() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
       {THEMES.map((theme, index) => (
-        <Box key={THRESHOLDS[index]}>
-          <Typography variant="subtitle2" sx={{ mb: 1 }}>
-            contrastThreshold: {THRESHOLDS[index]}
-          </Typography>
-          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+        <Stack key={THRESHOLDS[index]} spacing={1}>
+          <Typography variant="subtitle2">contrastThreshold: {THRESHOLDS[index]}</Typography>
+          <SwatchRow direction="row" spacing={1} useFlexGap>
             {BACKGROUNDS.map((background) => (
-              <Box
+              <ContrastSwatch
                 key={background}
-                sx={{
-                  width: 84,
-                  px: 1,
-                  py: 1,
-                  borderRadius: 1,
-                  fontSize: 13,
-                  lineHeight: 1.4,
-                  bgcolor: background,
-                  color: theme.palette.getContrastText(background),
-                }}
+                style={
+                  {
+                    '--swatch-color': background,
+                    '--swatch-text': theme.palette.getContrastText(background),
+                  } as CSSProperties
+                }
               >
                 {background}
                 <br />
                 {getContrastRatio(background, '#fff').toFixed(2)}
-              </Box>
+              </ContrastSwatch>
             ))}
-          </Stack>
-        </Box>
+          </SwatchRow>
+        </Stack>
       ))}
       <Typography variant="body2" color="textSecondary">
         The second line is the contrast ratio against white.
@@ -111,6 +124,7 @@ export default function ContrastThreshold() {
   );
 }
 ```
+:::
 
 ```ts
 const theme = createTheme({
@@ -138,19 +152,38 @@ const theme = createTheme({
 既定の6つの色は`light`と`dark`を持って作られるので、`tonalOffset`を変えても既定の色は変わりません。変わるのは、`main`だけを渡した色と、`augmentColor()`で作る色です。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div><h6 class="x1">tonalOffset: 0.1</h6><div class="x2"><div class="x3">light<br>rgb(48, 131, 214)</div><div class="x4">main<br>#1976d2</div><div class="x5">dark<br>rgb(21, 100, 178)</div></div></div><div><h6 class="x1">tonalOffset: 0.2</h6><div class="x2"><div class="x6">light<br>rgb(71, 145, 219)</div><div class="x4">main<br>#1976d2</div><div class="x7">dark<br>rgb(17, 82, 147)</div></div></div><div><h6 class="x1">tonalOffset: 0.4</h6><div class="x2"><div class="x8">light<br>rgb(117, 172, 228)</div><div class="x4">main<br>#1976d2</div><div class="x9">dark<br>rgb(9, 47, 83)</div></div></div><div><h6 class="x1">tonalOffset: {"light":0.5,"dark":0.1}</h6><div class="x2"><div class="xa">light<br>rgb(140, 186, 232)</div><div class="x4">main<br>#1976d2</div><div class="xb">dark<br>rgb(22, 106, 189)</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2{display:flex}.x0{flex-direction:column;width:100%;max-width:560px}.x2{flex-direction:row;gap:var(--mui-spacing);flex-wrap:wrap}.x1{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em;margin-bottom:var(--mui-spacing)}.x3,.x4,.x5,.x6,.x7,.x8,.x9,.xa,.xb{width:150px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));padding-top:var(--mui-spacing);padding-bottom:var(--mui-spacing);border-radius:var(--mui-shape-borderRadius);font-size:13px;line-height:1.4}.x3{background-color:rgb(48,131,214);color:#fff}.x4{background-color:#1976d2;color:#fff}.x5{background-color:rgb(21,100,178);color:#fff}.x6{background-color:rgb(71,145,219);color:#fff}.x7{background-color:rgb(17,82,147);color:#fff}.x8{background-color:rgb(117,172,228);color:rgba(0,0,0,0.87)}.x9{background-color:rgb(9,47,83);color:#fff}.xa{background-color:rgb(140,186,232);color:rgba(0,0,0,0.87)}.xb{background-color:rgb(22,106,189);color:#fff}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><h6 class="x2">tonalOffset: 0.1</h6><div class="x3"><div class="x4" style="--swatch-color: rgb(48, 131, 214); --swatch-text: #fff;">light<br>rgb(48, 131, 214)</div><div class="x4" style="--swatch-color: #1976d2; --swatch-text: #fff;">main<br>#1976d2</div><div class="x4" style="--swatch-color: rgb(21, 100, 178); --swatch-text: #fff;">dark<br>rgb(21, 100, 178)</div></div></div><div class="x1"><h6 class="x2">tonalOffset: 0.2</h6><div class="x3"><div class="x4" style="--swatch-color: rgb(71, 145, 219); --swatch-text: #fff;">light<br>rgb(71, 145, 219)</div><div class="x4" style="--swatch-color: #1976d2; --swatch-text: #fff;">main<br>#1976d2</div><div class="x4" style="--swatch-color: rgb(17, 82, 147); --swatch-text: #fff;">dark<br>rgb(17, 82, 147)</div></div></div><div class="x1"><h6 class="x2">tonalOffset: 0.4</h6><div class="x3"><div class="x4" style="--swatch-color: rgb(117, 172, 228); --swatch-text: rgba(0, 0, 0, 0.87);">light<br>rgb(117, 172, 228)</div><div class="x4" style="--swatch-color: #1976d2; --swatch-text: #fff;">main<br>#1976d2</div><div class="x4" style="--swatch-color: rgb(9, 47, 83); --swatch-text: #fff;">dark<br>rgb(9, 47, 83)</div></div></div><div class="x1"><h6 class="x2">tonalOffset: {"light":0.5,"dark":0.1}</h6><div class="x3"><div class="x4" style="--swatch-color: rgb(140, 186, 232); --swatch-text: rgba(0, 0, 0, 0.87);">light<br>rgb(140, 186, 232)</div><div class="x4" style="--swatch-color: #1976d2; --swatch-text: #fff;">main<br>#1976d2</div><div class="x4" style="--swatch-color: rgb(22, 106, 189); --swatch-text: #fff;">dark<br>rgb(22, 106, 189)</div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x0,.x3{display:flex}.x1,.x0{flex-direction:column}.x0{width:100%;max-width:560px}.x3{flex-direction:row;gap:var(--mui-spacing);flex-wrap:wrap}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em}.x4{width:150px;padding:var(--mui-spacing) calc(1.5 * var(--mui-spacing));border-radius:4px;font-size:0.8125rem;line-height:1.4;background-color:var(--swatch-color);color:var(--swatch-text)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:var(--mui-spacing)}</style>
 ```
 
+:::details TonalOffset.tsx（コード、62行）
 ```tsx:TonalOffset.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
 import type { Palette } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 // mainだけを渡し、lightとdarkをtonalOffsetから計算させる
 const OFFSETS: Palette['tonalOffset'][] = [0.1, 0.2, 0.4, { light: 0.5, dark: 0.1 }];
 const SHADES = ['light', 'main', 'dark'] as const;
+
+// 3つの見本を同じ幅で並べる
+const SWATCH_WIDTH = 150;
+
+// 見本を横に並べる行。幅が足りないときは折り返す
+const SwatchRow = styled(Stack)({ flexWrap: 'wrap' });
+
+// tonalOffsetごとに作ったテーマから読んだ色を見せる。色は見本ごとに違う値なので、CSS変数で受け取る。
+// 2行の文字で見本が高くなりすぎないように、文字を小さくして行を詰める
+const ShadeSwatch = styled('div')(({ theme }) => ({
+  width: SWATCH_WIDTH,
+  padding: theme.spacing(1, 1.5),
+  borderRadius: theme.shape.borderRadius,
+  fontSize: theme.typography.pxToRem(13),
+  lineHeight: 1.4,
+  backgroundColor: 'var(--swatch-color)',
+  color: 'var(--swatch-text)',
+}));
 
 export default function TonalOffset() {
   return (
@@ -160,39 +193,34 @@ export default function TonalOffset() {
         const { primary } = palette;
         const label = typeof tonalOffset === 'number' ? String(tonalOffset) : JSON.stringify(tonalOffset);
         return (
-          <Box key={label}>
-            <Typography variant="subtitle2" sx={{ mb: 1 }}>
-              tonalOffset: {label}
-            </Typography>
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <Stack key={label} spacing={1}>
+            <Typography variant="subtitle2">tonalOffset: {label}</Typography>
+            <SwatchRow direction="row" spacing={1} useFlexGap>
               {SHADES.map((shade) => (
-                <Box
+                <ShadeSwatch
                   key={shade}
-                  sx={{
-                    width: 150,
-                    px: 1.5,
-                    py: 1,
-                    borderRadius: 1,
-                    fontSize: 13,
-                    lineHeight: 1.4,
-                    bgcolor: primary[shade],
-                    // 明るくしたlightでも読めるように、文字の色は地ごとに決める
-                    color: palette.getContrastText(primary[shade]),
-                  }}
+                  style={
+                    {
+                      '--swatch-color': primary[shade],
+                      // 明るくしたlightでも読めるように、文字の色は地ごとに決める
+                      '--swatch-text': palette.getContrastText(primary[shade]),
+                    } as CSSProperties
+                  }
                 >
                   {shade}
                   <br />
                   {primary[shade]}
-                </Box>
+                </ShadeSwatch>
               ))}
-            </Stack>
-          </Box>
+            </SwatchRow>
+          </Stack>
         );
       })}
     </Stack>
   );
 }
 ```
+:::
 
 ```ts
 const theme = createTheme({

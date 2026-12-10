@@ -64,6 +64,8 @@ export function TaskSearch() {
 }
 ```
 
+`renderInput`のTextFieldに渡した`label`は、[フォームを作る](forms.md)のテーマを入れたアプリでは、入力欄の上に出ます。
+
 `slotProps`の各値は、部品の`ownerState`を受け取ってpropsを返す関数にもできます。部品のpropsや内部の状態でslotのpropsを変えたいときに使います。
 
 部品に直接書いたpropsは、`slotProps.root`に書いたのと同じ扱いでrootに渡ります。同じキーに違う値を書いたときは`slotProps.root`が優先されます。ただし`classes`と`style`は上書きされず、合わせて使われます。

@@ -16,7 +16,9 @@ Material UIをプロジェクトに入れ、テーマで包んだ最初の画面
 npm install @mui/material @emotion/react @emotion/styled
 ```
 
-`react`と`react-dom`はpeer dependencyで、Material UIより先に入っている必要があります。対応する範囲は、どちらも`^17.0.0 || ^18.0.0 || ^19.0.0`です。React 18以前を使うときは、`react-is`のバージョンを、使っている`react`と同じにそろえます。Material UIは`react-is@19`を使っていて、バージョンがずれるとpropsの型の検査で実行時のエラーが出ることがあるためです。`react@18.3.1`なら、`react-is@18.3.1`を入れ、`package.json`の`overrides`に`"react-is": "^18.3.1"`と書いて固定します。
+`react`と`react-dom`はpeer dependencyで、Material UIより先に入っている必要があります。対応する範囲は、どちらも`^17.0.0 || ^18.0.0 || ^19.0.0`です。
+
+React 18以前を使うときは、`react-is`のバージョンを、使っている`react`と同じにそろえます。Material UIは`react-is@19`を使っていて、バージョンがずれるとpropsの型の検査で実行時のエラーが出ることがあるためです。`react@18.3.1`なら、`react-is@18.3.1`を入れ、`package.json`の`overrides`に`"react-is": "^18.3.1"`と書いて固定します。
 
 Emotionの代わりにstyled-components（`@mui/styled-engine-sc`）を使う手順もありますが、公式はサーバーで描画するプロジェクトではEmotionを強く勧めています。CDNから読み込む方法は、使わない部品も含めて全体を読み込むため、本番では勧められていません。
 
@@ -180,6 +182,8 @@ export default function FirstScreen() {
 
 `createTheme()`に何も渡さないと、既定のテーマになります。色や文字の設定を変えるときに、ここへ値を足します。書き方は「早わかり：テーマ」の章の「テーマを作る」にあります。
 
+この本の入力欄の見本は、既定のテーマに、ラベルを入力欄の上に置く設定を足して描いています。設定と理由は「早わかり：画面を作る」の章の「フォームを作る」にあります。
+
 ## バージョンの数え方
 
 MUIのオープンソースのパッケージはSemantic Versioning 2.0.0に従い、`major.minor.patch`の3つの数で表します。
@@ -310,13 +314,13 @@ import Typography from '@mui/material/Typography';
 export default function AlertInSnackbar() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 420 }}>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+      <Typography variant="body2" color="textSecondary">
         Alert inside Snackbar (variant=&quot;filled&quot;)
       </Typography>
       <Alert onClose={() => {}} severity="success" variant="filled">
         Task added
       </Alert>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+      <Typography variant="body2" color="textSecondary">
         Alert in the page flow
       </Typography>
       <Alert severity="success">Task added</Alert>

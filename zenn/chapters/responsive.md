@@ -140,6 +140,14 @@ export const TaskRowBody = styled('div')(({ theme }) => ({
 ```tsx
 import { createTheme } from '@mui/material/styles';
 
+// TypeScriptでは、新しい名前を足し、使わない既定の名前を外す
+declare module '@mui/material/styles' {
+  interface BreakpointOverrides {
+    xs: false; sm: false; md: false; lg: false; xl: false;
+    mobile: true; tablet: true; laptop: true; desktop: true;
+  }
+}
+
 export const theme = createTheme({
   breakpoints: {
     values: { mobile: 0, tablet: 640, laptop: 1024, desktop: 1200 },
@@ -147,7 +155,7 @@ export const theme = createTheme({
 });
 ```
 
-決めた名前は、Gridの`size={{ mobile: 12, tablet: 6 }}`のように、ブレークポイントごとの値を書くすべての場所で使えます。TypeScriptでは、`BreakpointOverrides`を広げて新しい名前を足し、使わない既定の名前を外します。書き方は[テーマの型を広げる](theme-typescript.md)にあります。
+決めた名前は、Gridの`size={{ mobile: 12, tablet: 6 }}`のように、ブレークポイントごとの値を書くすべての場所で使えます。TypeScriptでは、上の例のように`BreakpointOverrides`を広げないと、新しい名前が型のエラーになります。宣言の書き方は[テーマの型を広げる](theme-typescript.md)にあります。
 
 ## つまずきやすい点
 

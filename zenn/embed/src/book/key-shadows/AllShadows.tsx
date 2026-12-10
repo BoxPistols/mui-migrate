@@ -1,39 +1,42 @@
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 
-// shadowsの25段を、同じ大きさの箱に順に当てる。sxのboxShadow: nはtheme.shadows[n] になる
+// shadowsの25段を、同じ大きさの箱に順に当てる。sxのboxShadow: nも、同じtheme.shadows[n]になる
 const LEVELS = Array.from({ length: 25 }, (_, index) => index);
+
+const TILE_MIN_WIDTH = 64;
+const TILE_HEIGHT = 56;
+
+const ShadowGrid = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: `repeat(auto-fill, minmax(${TILE_MIN_WIDTH}px, 1fr))`,
+  gap: theme.spacing(3),
+  padding: theme.spacing(2),
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+const ShadowTile = styled('div', { shouldForwardProp: (prop) => prop !== 'level' })<{ level: number }>(({ theme }) => ({
+  height: TILE_HEIGHT,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.paper,
+  color: (theme.vars ?? theme).palette.text.primary,
+  fontSize: 14,
+  // 段ごとの影をvariantsにする。levelに合う1つだけが当たる
+  variants: (theme.vars ?? theme).shadows.map((shadow, level) => ({ props: { level }, style: { boxShadow: shadow } })),
+}));
 
 export default function AllShadows() {
   return (
-    <Box
-      sx={{
-        width: '100%',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(64px, 1fr))',
-        gap: 3,
-        p: 2,
-        bgcolor: 'background.default',
-        color: 'text.primary',
-      }}
-    >
+    <ShadowGrid>
       {LEVELS.map((level) => (
-        <Box
-          key={level}
-          sx={{
-            height: 56,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderRadius: 1,
-            bgcolor: 'background.paper',
-            color: 'text.primary',
-            fontSize: 14,
-            boxShadow: level,
-          }}
-        >
+        <ShadowTile key={level} level={level}>
           {level}
-        </Box>
+        </ShadowTile>
       ))}
-    </Box>
+    </ShadowGrid>
   );
 }

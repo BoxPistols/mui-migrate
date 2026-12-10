@@ -24,7 +24,7 @@ MUIの部品は、キーボードの操作やARIAのロールの多くを部品�
 | 部品 | MUIが用意していること | 使う側が指定すること |
 | --- | --- | --- |
 | Dialog（Modal） | フォーカスを中身へ移し、閉じるまで中に留める。適切なARIAのロールを自動で付ける。背面の操作を止める | 題を指す`aria-labelledby`。説明があれば`aria-describedby`。確認を求める警告には`role="alertdialog"` |
-| TextField | `id`を渡すと、ラベルと補足の文を入力欄に結び付ける | 一意の`id`。FormControlで組み立てるときは`InputLabel`の`htmlFor`と、入力の`aria-describedby` |
+| TextField | `id`を渡すと、ラベルと補足の文を入力欄に結び付ける | 一意の`id`。FormControlで組み立てるときは、ラベル（`FormLabel`か`InputLabel`）の`htmlFor`と、入力の`aria-describedby` |
 | Tabs | タブの間のフォーカスとキーボードの操作。既定は矢印キーで移ってから選ぶ手動の方式 | Tabsの`aria-label`か`aria-labelledby`。各Tabと`role="tabpanel"`のパネルを`id`、`aria-controls`、`aria-labelledby`で結ぶ |
 | Tooltip | 表示中は中身を子の要素に自動で結び付ける。既定では子のラベルになる。ポインタを中身へ動かしても閉じない | 子がすでに見える文字か`aria-label`を持つなら`describeChild`で説明として結ぶ。子はフォーカスでき、ポインタを当てられる要素にする |
 | IconButton | `focusVisible`を有効にしたときのフォーカスの輪郭 | `aria-label`で名前を付ける（公式の例はすべて付けている） |

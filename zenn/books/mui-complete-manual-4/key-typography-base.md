@@ -66,17 +66,17 @@ const theme = createTheme({
 変えると、Typography、Button、TextField、Chipなど、文字を持つほぼすべての部品の書体が変わります。
 
 ```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><p class="x4">Default theme</p><h6 class="x5">Today's tasks</h6><p class="x6">3 tasks left. Review the release notes before Friday.</p><div class="x7"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x8"><span class="x9">In progress</span></div><div class="xa"><label class="xb" data-shrink="true" for="_r_3_" id="_r_3_-label">Task name</label><div class="MuiInputBase-formControl xc"><span aria-invalid="false" id="_r_3_" class="xd" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;">Write tests</span><fieldset aria-hidden="true" class="xe"><legend class="xf"><span>Task name</span></legend></fieldset></div></div></div><p class="xg">button.letterSpacing: 0.02857em</p></div><div class="x3"><p class="xh">fontFamily: Georgia, serif</p><h6 class="xi">Today's tasks</h6><p class="xj">3 tasks left. Review the release notes before Friday.</p><div class="x7"><span class="x1" role="button" style="letter-spacing: normal; text-align: center;">Add task</span><div class="xk"><span class="x9">In progress</span></div><div class="xa"><label class="xl" data-shrink="true" for="_r_6_" id="_r_6_-label">Task name</label><div class="MuiInputBase-formControl xm"><span aria-invalid="false" id="_r_6_" class="xd" style="overflow: hidden; white-space: nowrap; width: 169px; max-width: 100%;">Write tests</span><fieldset aria-hidden="true" class="xe"><legend class="xf"><span>Task name</span></legend></fieldset></div></div></div><p class="xn">button.letterSpacing: not set</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none}.x0{font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:0.875rem;line-height:1.75;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x7{display:flex}.x2{flex-direction:column;width:100%;max-width:560px}.x7{flex-direction:row;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.x3{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x4,.xg,.x6,.x5,.xh,.xn,.xj,.xi{margin:0}.x4,.xg,.x6,.x5{font-family:"Roboto","Helvetica","Arial",sans-serif}.x4,.xg,.x6{font-weight:400}.x4,.xg{font-size:0.75rem}.x4{line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.xg{line-height:1.66;letter-spacing:0.03333em}.x6{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:rgba(0,0,0,0.6);margin-bottom:16px}.x5{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em}.xh,.xn,.xj,.xi{font-family:Georgia,"Times New Roman",serif}.xh,.xn,.xj{font-weight:400}.xh,.xn{font-size:0.75rem}.xh{line-height:2.66;text-transform:uppercase;color:rgba(0,0,0,0.6)}.xn{line-height:1.66}.xj{font-size:0.875rem;line-height:1.43;color:rgba(0,0,0,0.6);margin-bottom:16px}.xi{font-weight:500;font-size:1.25rem;line-height:1.6}.x8,.xk{max-width:100%}.x8{font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#1976d2;color:#fff}.xk{font-family:Georgia,"Times New Roman",serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#1976d2;color:#fff}.x9{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xa{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xb,.xl{color:rgba(0,0,0,0.6)}.xb{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,17px) scale(1);transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%;z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(14px,9px) scale(1);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.xl{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1rem;line-height:1.4375em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,17px) scale(1);transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%;z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(14px,9px) scale(1);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.xc{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xd{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:1px;padding:16.5px 14px;padding:8.5px 14px}.xe{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(0,0,0,0.23)}.xf{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap;max-width:100%}.xm{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1rem;line-height:1.4375em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.xd::-webkit-input-placeholder{color:currentColor;opacity:0.42}.xd:invalid{box-shadow:none}.xd::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xd::-webkit-input-placeholder{opacity:0!important}.xd:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xd:-webkit-autofill{border-radius:inherit}.xf>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}</style>
+<div class="mui-demo"><div class="x2"><div class="x3"><div><p class="x4">Default theme</p><h6 class="x5">Today's tasks</h6><p class="x6">3 tasks left. Review the release notes before Friday.</p></div><div class="x7"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x8"><span class="x9">In progress</span></div><div class="xa"><span aria-label="Task name" class="xb" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;">Write tests</span><fieldset aria-hidden="true" class="xc"><legend class="xd"><span aria-hidden="true">​</span></legend></fieldset></div></div><p class="xe">button.letterSpacing: 0.02857em</p></div><div class="x3"><div><p class="xf">fontFamily: Georgia, serif</p><h6 class="xg">Today's tasks</h6><p class="xh">3 tasks left. Review the release notes before Friday.</p></div><div class="x7"><span class="x1" role="button" style="letter-spacing: normal; text-align: center;">Add task</span><div class="xi"><span class="x9">In progress</span></div><div class="xj"><span aria-label="Task name" class="xb" style="overflow: hidden; white-space: nowrap; width: 169px; max-width: 100%;">Write tests</span><fieldset aria-hidden="true" class="xc"><legend class="xd"><span aria-hidden="true">​</span></legend></fieldset></div></div><p class="xk">button.letterSpacing: not set</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none}.x0{font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:0.875rem;line-height:1.75;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x3,.x7{display:flex}.x2,.x3{flex-direction:column}.x2{width:100%;max-width:560px}.x3{gap:16px;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x7{flex-direction:row;gap:8px;flex-wrap:wrap;align-items:center}.x4,.xe,.x6,.x5,.xf,.xk,.xh,.xg{margin:0}.x4,.xe,.x6,.x5{font-family:"Roboto","Helvetica","Arial",sans-serif}.x4,.xe,.x6{font-weight:400}.x4,.xe{font-size:0.75rem}.x4{line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.xe{line-height:1.66;letter-spacing:0.03333em}.x6{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}.x5{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em}.xf,.xk,.xh,.xg{font-family:Georgia,"Times New Roman",serif}.xf,.xk,.xh{font-weight:400}.xf,.xk{font-size:0.75rem}.xf{line-height:2.66;text-transform:uppercase;color:rgba(0,0,0,0.6)}.xk{line-height:1.66}.xh{font-size:0.875rem;line-height:1.43;color:rgba(0,0,0,0.6)}.xg{font-weight:500;font-size:1.25rem;line-height:1.6}.x8,.xi{max-width:100%}.x8{font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#1976d2;color:#fff}.xi{font-family:Georgia,"Times New Roman",serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#1976d2;color:#fff}.x9{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xa{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xb{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:1px;padding:16.5px 14px;padding:8.5px 14px}.xc{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(0,0,0,0.23)}.xd{float:unset;width:auto;overflow:hidden;padding:0;line-height:11px;max-width:0}.xj{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1rem;line-height:1.4375em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.xb::-webkit-input-placeholder{color:currentColor;opacity:0.42}.xb:invalid{box-shadow:none}.xb::-webkit-search-decoration{-webkit-appearance:none}.xb:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xb:-webkit-autofill{border-radius:inherit}</style>
 ```
 
+:::details FontFamily.tsx（コード、66行）
 ```tsx:FontFamily.tsx
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import OutlinedInput from '@mui/material/OutlinedInput';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 const defaultTheme = createTheme();
 
@@ -92,34 +92,53 @@ const PANELS: Array<[string, Theme]> = [
   ['fontFamily: Georgia, serif', serifTheme],
 ];
 
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// ボタンとChipと入力欄を、上下の中央をそろえて並べる行。幅が足りないときは折り返す
+const ControlRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
 export default function FontFamily() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
       {PANELS.map(([label, theme]) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
-            <Typography variant="overline" component="p" color="textSecondary">
-              {label}
-            </Typography>
-            <Typography variant="h6">Today&apos;s tasks</Typography>
-            <Typography variant="body2" color="textSecondary" sx={{ mb: 2 }}>
-              3 tasks left. Review the release notes before Friday.
-            </Typography>
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', mb: 2 }}>
+          <Surface spacing={2} useFlexGap>
+            <div>
+              <Typography variant="overline" component="p" color="textSecondary">
+                {label}
+              </Typography>
+              <Typography variant="h6">Today&apos;s tasks</Typography>
+              <Typography variant="body2" color="textSecondary">
+                3 tasks left. Review the release notes before Friday.
+              </Typography>
+            </div>
+            <ControlRow direction="row" spacing={1} useFlexGap>
               <Button variant="contained">Add task</Button>
               <Chip label="In progress" color="primary" />
-              <TextField size="small" label="Task name" defaultValue="Write tests" />
-            </Stack>
+              <OutlinedInput size="small" defaultValue="Write tests" inputProps={{ 'aria-label': 'Task name' }} />
+            </ControlRow>
             <Typography variant="caption" component="p">
               button.letterSpacing: {theme.typography.button.letterSpacing ?? 'not set'}
             </Typography>
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
 :::message
 `fontFamily`を既定値から変えると、すべてのバリアントから`letterSpacing`が無くなります。`createTypography()`が、字間はRobotoに合わせて決めた値なので、ほかの書体では付けないようにしているためです。上の見本の下の行で、Georgiaに変えたテーマの`button.letterSpacing`が無いことを確かめられます。字間が要るときは、バリアントごとに`letterSpacing`を渡します。
@@ -161,19 +180,25 @@ const theme = createTheme({
 - `fontSize: 13`のとき、`body1`は`0.92857rem`（約14.9px）、`body2`は13px、`caption`は約11.1pxになります
 - `fontSize: 16`のとき、`body1`は約18.3px、`body2`は16pxになります
 
+入力欄のラベルの大きさも変わります。既定のテーマのTextFieldのラベルは`body1`の大きさで、入力欄の中から浮き上がって縮むと`scale(0.75)`で0.75倍に描かれます。既定では16pxが12pxに、`fontSize: 13`では約11.1pxに見えます。この本の勧める形（ラベルを枠の外の上に置く。「MUIリセット：入力欄のラベルを枠の外に置く」）では、ラベルの大きさを`pxToRem(14)`で書くので、`fontSize: 13`で13px、`fontSize: 16`で16pxになります。
+
+次の見本のラベルは、この書き方で入力欄の上に置いています。テーマを入れ子にした見本なので、FormControlの中にFormLabelとOutlinedInputを並べて、画面のコードで組んでいます。
+
 ```html-embed
-<div class="mui-demo"><div class="x3"><div class="x4"><p class="x5">fontSize: 14 (default)</p><p class="x6">Review the release notes before Friday.</p><div class="x7"><div class="x8">TL</div><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x9"><span class="xa">In progress</span></div><div class="xb"><label class="xc" data-shrink="false" for="_r_3_" id="_r_3_-label">Task name</label><div class="MuiInputBase-formControl xd"><span aria-invalid="false" id="_r_3_" class="xe" style="overflow: hidden; white-space: nowrap; width: 144.66px; max-width: 100%;"></span><fieldset aria-hidden="true" class="xf"><legend class="xg"><span>Task name</span></legend></fieldset></div></div></div><p class="xh">body1: 1rem / pxToRem(16): 1rem</p></div><div class="x4"><p class="xi">fontSize: 13</p><p class="xj">Review the release notes before Friday.</p><div class="x7"><div class="xk">TL</div><span class="x1" role="button" style="text-align: center;">Add task</span><div class="xl"><span class="xa">In progress</span></div><div class="xb"><label class="xm" data-shrink="false" for="_r_6_" id="_r_6_-label">Task name</label><div class="MuiInputBase-formControl xn"><span aria-invalid="false" id="_r_6_" class="xe" style="overflow: hidden; white-space: nowrap; width: 144.67px; max-width: 100%;"></span><fieldset aria-hidden="true" class="xf"><legend class="xg"><span>Task name</span></legend></fieldset></div></div></div><p class="xo">body1: 0.9285714285714286rem / pxToRem(16): 0.9285714285714286rem</p></div><div class="x4"><p class="xp">fontSize: 16</p><p class="xq">Review the release notes before Friday.</p><div class="x7"><div class="xr">TL</div><span class="x2" role="button" style="text-align: center;">Add task</span><div class="xs"><span class="xa">In progress</span></div><div class="xb"><label class="xt" data-shrink="false" for="_r_9_" id="_r_9_-label">Task name</label><div class="MuiInputBase-formControl xu"><span aria-invalid="false" id="_r_9_" class="xe" style="overflow: hidden; white-space: nowrap; width: 144.67px; max-width: 100%;"></span><fieldset aria-hidden="true" class="xf"><legend class="xg"><span>Task name</span></legend></fieldset></div></div></div><p class="xv">body1: 1.1428571428571428rem / pxToRem(16): 1.1428571428571428rem</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1,.x2{--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500}.x0{font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{font-size:0.8125rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x2{font-size:1rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x3{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(2 * var(--mui-spacing));align-items:start}.x4{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x5,.xi,.xp,.x6,.xv,.xh,.xj,.xo,.xq{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x5,.xi,.xp{font-weight:500}.x5{font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em;color:rgba(0,0,0,0.6)}.xi{font-size:0.8125rem;line-height:1.57;letter-spacing:0.00714em;color:rgba(0,0,0,0.6)}.xp{font-size:1rem;line-height:1.57;letter-spacing:0.00714em;color:rgba(0,0,0,0.6)}.x6,.xv,.xh,.xj,.xo,.xq{font-weight:400}.x6,.xv{font-size:1rem}.x6{line-height:1.5;letter-spacing:0.00938em;margin-bottom:12px}.xv{line-height:1.43;letter-spacing:0.01071em;overflow-wrap:anywhere}.xh{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;overflow-wrap:anywhere}.xj{font-size:0.9285714285714286rem;line-height:1.5;letter-spacing:0.00938em;margin-bottom:12px}.xo{font-size:0.8125rem;line-height:1.43;letter-spacing:0.01071em;overflow-wrap:anywhere}.xq{font-size:1.1428571428571428rem;line-height:1.5;letter-spacing:0.00938em;margin-bottom:12px}.x7{display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.x8,.xk,.xr{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif}.x8{font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:#fff;background-color:#bdbdbd}.xk{font-size:1.1607142857142858rem;line-height:1;border-radius:50%;overflow:hidden;color:#fff;background-color:#bdbdbd}.xr{font-size:1.4285714285714284rem;line-height:1;border-radius:50%;overflow:hidden;color:#fff;background-color:#bdbdbd}.x9,.xl,.xs{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif}.x9{font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xl{font-size:0.7544642857142857rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xs{font-size:0.9285714285714285rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xa{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xb{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xc,.xm,.xt{color:rgba(0,0,0,0.6);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xc{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,17px) scale(1);z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(14px,9px) scale(1)}.xm{font-size:0.9285714285714286rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,17px) scale(1);z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(14px,9px) scale(1)}.xt{font-size:1.1428571428571428rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,17px) scale(1);z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(14px,9px) scale(1)}.xd,.xn,.xu{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xd{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xn{font-size:0.9285714285714286rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xu{font-size:1.1428571428571428rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xe{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:1px;padding:16.5px 14px;padding:8.5px 14px}.xf{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(0,0,0,0.23)}.xg{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (forced-colors: active){.x8{box-sizing:border-box;border:1px solid ButtonBorder}}.xe::-webkit-input-placeholder{color:currentColor;opacity:0.42}.xe:invalid{box-shadow:none}.xe::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xe::-webkit-input-placeholder{opacity:0!important}.xe:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xe:-webkit-autofill{border-radius:inherit}.xg>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}@media (forced-colors: active){.xk{box-sizing:border-box;border:1px solid ButtonBorder}}@media (forced-colors: active){.xr{box-sizing:border-box;border:1px solid ButtonBorder}}</style>
+<div class="mui-demo"><div class="x3"><div class="x4"><div><p class="x5">fontSize: 14 (default)</p><p class="x6">Review the release notes before Friday.</p></div><div class="x7"><div class="x8">TL</div><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x9"><span class="xa">In progress</span></div><div class="xb"><label class="xc" for="font-size-task-0">Task name</label><div class="MuiInputBase-formControl xd"><span aria-invalid="false" id="font-size-task-0" class="xe" style="overflow: hidden; white-space: nowrap; width: 144.66px; max-width: 100%;">Write tests</span><fieldset aria-hidden="true" class="xf"><legend class="xg"><span aria-hidden="true">​</span></legend></fieldset></div></div></div><p class="xh">body1: 1rem / pxToRem(16): 1rem</p></div><div class="x4"><div><p class="xi">fontSize: 13</p><p class="xj">Review the release notes before Friday.</p></div><div class="x7"><div class="xk">TL</div><span class="x1" role="button" style="text-align: center;">Add task</span><div class="xl"><span class="xa">In progress</span></div><div class="xb"><label class="xm" for="font-size-task-1">Task name</label><div class="MuiInputBase-formControl xn"><span aria-invalid="false" id="font-size-task-1" class="xe" style="overflow: hidden; white-space: nowrap; width: 144.67px; max-width: 100%;">Write tests</span><fieldset aria-hidden="true" class="xf"><legend class="xg"><span aria-hidden="true">​</span></legend></fieldset></div></div></div><p class="xo">body1: 0.9285714285714286rem / pxToRem(16): 0.9285714285714286rem</p></div><div class="x4"><div><p class="xp">fontSize: 16</p><p class="xq">Review the release notes before Friday.</p></div><div class="x7"><div class="xr">TL</div><span class="x2" role="button" style="text-align: center;">Add task</span><div class="xs"><span class="xa">In progress</span></div><div class="xb"><label class="xt" for="font-size-task-2">Task name</label><div class="MuiInputBase-formControl xu"><span aria-invalid="false" id="font-size-task-2" class="xe" style="overflow: hidden; white-space: nowrap; width: 144.67px; max-width: 100%;">Write tests</span><fieldset aria-hidden="true" class="xf"><legend class="xg"><span aria-hidden="true">​</span></legend></fieldset></div></div></div><p class="xv">body1: 1.1428571428571428rem / pxToRem(16): 1.1428571428571428rem</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1,.x2{--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500}.x0{font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{font-size:0.8125rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x2{font-size:1rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x3{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(2 * var(--mui-spacing));align-items:start}.x4,.x7{display:flex}.x4{flex-direction:column;gap:12px;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x7{flex-direction:row;gap:8px;flex-wrap:wrap;align-items:center}.x5,.xi,.xp,.x6,.xv,.xh,.xj,.xo,.xq{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x5,.xi,.xp{font-weight:500}.x5{font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em;color:rgba(0,0,0,0.6)}.xi{font-size:0.8125rem;line-height:1.57;letter-spacing:0.00714em;color:rgba(0,0,0,0.6)}.xp{font-size:1rem;line-height:1.57;letter-spacing:0.00714em;color:rgba(0,0,0,0.6)}.x6,.xv,.xh,.xj,.xo,.xq{font-weight:400}.x6,.xv{font-size:1rem}.x6{line-height:1.5;letter-spacing:0.00938em}.xv{line-height:1.43;letter-spacing:0.01071em;overflow-wrap:anywhere}.xh{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;overflow-wrap:anywhere}.xj{font-size:0.9285714285714286rem;line-height:1.5;letter-spacing:0.00938em}.xo{font-size:0.8125rem;line-height:1.43;letter-spacing:0.01071em;overflow-wrap:anywhere}.xq{font-size:1.1428571428571428rem;line-height:1.5;letter-spacing:0.00938em}.x8,.xk,.xr{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif}.x8{font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:#fff;background-color:#bdbdbd}.xk{font-size:1.1607142857142858rem;line-height:1;border-radius:50%;overflow:hidden;color:#fff;background-color:#bdbdbd}.xr{font-size:1.4285714285714284rem;line-height:1;border-radius:50%;overflow:hidden;color:#fff;background-color:#bdbdbd}.x9,.xl,.xs{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif}.x9{font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xl{font-size:0.7544642857142857rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xs{font-size:0.9285714285714285rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xa{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xb{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xc,.xm,.xt{color:rgba(0,0,0,0.6);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xc{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;margin-bottom:4px;font-size:0.875rem}.xm{font-size:0.9285714285714286rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;margin-bottom:4px;font-size:0.8125rem}.xt{font-size:1.1428571428571428rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;margin-bottom:4px;font-size:1rem}.xd,.xn,.xu{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xd{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xn{font-size:0.9285714285714286rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xu{font-size:1.1428571428571428rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xe{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:1px;padding:16.5px 14px;padding:8.5px 14px}.xf{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(0,0,0,0.23)}.xg{float:unset;width:auto;overflow:hidden;padding:0;line-height:11px;max-width:0}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (forced-colors: active){.x8{box-sizing:border-box;border:1px solid ButtonBorder}}.xe::-webkit-input-placeholder{color:currentColor;opacity:0.42}.xe:invalid{box-shadow:none}.xe::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xe::-webkit-input-placeholder{opacity:0!important}.xe:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xe:-webkit-autofill{border-radius:inherit}@media (forced-colors: active){.xk{box-sizing:border-box;border:1px solid ButtonBorder}}@media (forced-colors: active){.xr{box-sizing:border-box;border:1px solid ButtonBorder}}</style>
 ```
 
+:::details FontSize.tsx（コード、85行）
 ```tsx:FontSize.tsx
 import Avatar from '@mui/material/Avatar';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+import OutlinedInput from '@mui/material/OutlinedInput';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 const PANELS: Array<[string, Theme]> = [
   ['fontSize: 14 (default)', createTheme()],
@@ -182,35 +207,76 @@ const PANELS: Array<[string, Theme]> = [
   ['fontSize: 16', createTheme({ typography: { fontSize: 16 } })],
 ];
 
+// 3つのテーマを左右に並べて比べる
+const PanelGrid = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+  alignItems: 'start',
+}));
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// AvatarとボタンとChipと入力欄を、上下の中央をそろえて並べる行。幅が足りないときは折り返す
+const ControlRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
+// 入力欄の上に置くラベル。大きさをpxToRem(14)で書くと、fontSize: 13では13px、16では16pxになる。
+// 既定の浮き上がるラベルは縮むと0.75倍になり、fontSize: 13では12pxを下回る
+const FieldLabel = styled(FormLabel)(({ theme }) => ({
+  marginBottom: theme.spacing(0.5),
+  fontSize: theme.typography.pxToRem(14),
+}));
+
+// remの値は桁が長いので、幅の狭い箱でも折り返す
+const ThemeValues = styled(Typography)({
+  overflowWrap: 'anywhere',
+});
+
 export default function FontSize() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 2, alignItems: 'start' }}>
-      {PANELS.map(([label, theme]) => (
+    <PanelGrid>
+      {PANELS.map(([label, theme], index) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
-            {/* fontSize: 13ではcaptionとoverlineが12pxを下回るので、subtitle2とbody2で書く */}
-            <Typography variant="subtitle2" component="p" color="textSecondary">
-              {label}
-            </Typography>
-            <Typography sx={{ mb: 1.5 }}>Review the release notes before Friday.</Typography>
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', mb: 1.5 }}>
+          <Surface spacing={1.5} useFlexGap>
+            <div>
+              {/* fontSize: 13ではcaptionとoverlineが12pxを下回るので、subtitle2とbody2で書く */}
+              <Typography variant="subtitle2" component="p" color="textSecondary">
+                {label}
+              </Typography>
+              <Typography>Review the release notes before Friday.</Typography>
+            </div>
+            <ControlRow direction="row" spacing={1} useFlexGap>
               <Avatar>TL</Avatar>
               <Button variant="contained">Add task</Button>
               <Chip label="In progress" />
-              {/* 値を入れるとラベルが0.75倍に縮み、fontSize: 13では12pxを下回る */}
-              <TextField size="small" label="Task name" />
-            </Stack>
-            {/* remの値は桁が長いので、幅の狭い箱でも折り返す */}
-            <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>
+              <FormControl size="small">
+                <FieldLabel htmlFor={`font-size-task-${index}`}>Task name</FieldLabel>
+                <OutlinedInput id={`font-size-task-${index}`} defaultValue="Write tests" />
+              </FormControl>
+            </ControlRow>
+            <ThemeValues variant="body2">
               body1: {theme.typography.body1.fontSize} / pxToRem(16): {theme.typography.pxToRem(16)}
-            </Typography>
-          </Box>
+            </ThemeValues>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </PanelGrid>
   );
 }
 ```
+:::
 
 部品のスタイルで`theme.typography.fontSize`を直接読むところは、v9.6.0にはありません。変わるのは、`pxToRem()`を通る値だけです。
 
@@ -276,10 +342,10 @@ const theme = createTheme({
 <div class="mui-demo"><div class="x2"><div class="x3"><p class="x4">fontWeightMedium: 500 (default)</p><h6 class="x5">Today's tasks</h6><div class="x6"><span class="x0" role="button" style="text-align: center;">Add task</span><span class="x7"><p class="x8">Inbox</p><span aria-hidden="true" class="x9" style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;">4</span></span></div><table class="xa" aria-label="Tasks"><thead class="xb"><tr class="xc"><th class="xd" scope="col">Task</th><th class="xd" scope="col">Status</th></tr></thead><tbody class="xe"><tr class="xc"><td class="xf">Write tests</td><td class="xf">Open</td></tr></tbody></table><div class="xg" role="alert" style="--Paper-shadow: none;"><div class="xh"><svg class="xi" aria-hidden="true" viewBox="0 0 24 24"><path d="M20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4C12.76,4 13.5,4.11 14.2, 4.31L15.77,2.74C14.61,2.26 13.34,2 12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0, 0 22,12M7.91,10.08L6.5,11.5L11,16L21,6L19.59,4.58L11,13.17L7.91,10.08Z"></path></svg></div><div class="xj">2 tasks completed today.</div></div></div><div class="x3"><p class="x4">fontWeightMedium: 700</p><h6 class="xk">Today's tasks</h6><div class="x6"><span class="x1" role="button" style="text-align: center;">Add task</span><span class="x7"><p class="x8">Inbox</p><span aria-hidden="true" class="xl" style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;">4</span></span></div><table class="xa" aria-label="Tasks"><thead class="xb"><tr class="xc"><th class="xm" scope="col">Task</th><th class="xm" scope="col">Status</th></tr></thead><tbody class="xe"><tr class="xc"><td class="xf">Write tests</td><td class="xf">Open</td></tr></tbody></table><div class="xn" role="alert" style="--Paper-shadow: none;"><div class="xh"><svg class="xi" aria-hidden="true" viewBox="0 0 24 24"><path d="M20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4C12.76,4 13.5,4.11 14.2, 4.31L15.77,2.74C14.61,2.26 13.34,2 12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0, 0 22,12M7.91,10.08L6.5,11.5L11,16L21,6L19.59,4.58L11,13.17L7.91,10.08Z"></path></svg></div><div class="xj">2 tasks completed today.</div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif}.x0{font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{font-weight:700;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing));align-items:start}.x3{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x4,.x8,.x5,.xk{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x4,.x8{font-weight:400}.x4{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.x8{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x5{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em}.xk{font-weight:700;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em}.x6,.x9,.xl{display:flex;flex-direction:row}.x6{gap:24px;flex-wrap:wrap;align-items:center;margin-top:12px;margin-bottom:12px}.x9,.xl{flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;position:absolute;box-sizing:border-box;font-family:"Roboto","Helvetica","Arial",sans-serif}.x9{font-weight:500;font-size:0.75rem;min-width:20px;line-height:1;padding:0 6px;height:20px;border-radius:10px;z-index:1;background-color:#1976d2;color:#fff;inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}.xl{font-weight:700;font-size:0.75rem;min-width:20px;line-height:1;padding:0 6px;height:20px;border-radius:10px;z-index:1;background-color:#1976d2;color:#fff;inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}.x7{position:relative;display:inline-flex;vertical-align:middle;flex-shrink:0}.xa{display:table;width:100%;border-collapse:collapse;border-spacing:0}.xb{display:table-header-group}.xc{color:inherit;display:table-row;vertical-align:middle}.xd,.xm,.xf{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:table-cell;vertical-align:inherit;border-bottom:1px solid rgba(224,224,224,1);text-align:left;padding:16px;color:rgba(0,0,0,0.87)}.xd,.xm{line-height:1.5rem}.xd{font-weight:500;padding:6px 16px}.xm{font-weight:700;padding:6px 16px}.xf{padding:6px 16px}.xe{display:table-row-group}.xg,.xn{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px}.xg{font-weight:500;background-color:#2e7d32;color:#fff;margin-top:12px}.xn{font-weight:700;background-color:#2e7d32;color:#fff;margin-top:12px}.xh{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.xi{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.xj{padding:8px 0;min-width:0;overflow:auto}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (forced-colors: active){.x9{border:1px solid ButtonBorder}}.xa caption{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:16px;color:rgba(0,0,0,0.6);text-align:left;caption-side:bottom}@media (forced-colors: active){.xl{border:1px solid ButtonBorder}}</style>
 ```
 
+:::details FontWeights.tsx（コード、87行）
 ```tsx:FontWeights.tsx
 import Alert from '@mui/material/Alert';
 import Badge from '@mui/material/Badge';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
@@ -288,7 +354,7 @@ import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 const PANELS: Array<[string, Theme]> = [
   ['fontWeightMedium: 500 (default)', createTheme()],
@@ -296,22 +362,52 @@ const PANELS: Array<[string, Theme]> = [
   ['fontWeightMedium: 700', createTheme({ typography: { fontWeightMedium: 700 } })],
 ];
 
+// 2つのテーマを左右に並べて比べる
+const PanelGrid = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+  alignItems: 'start',
+}));
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+const ActionRow = styled(Stack)(({ theme }) => ({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  marginTop: theme.spacing(1.5),
+  marginBottom: theme.spacing(1.5),
+}));
+
+const SummaryAlert = styled(Alert)(({ theme }) => ({
+  marginTop: theme.spacing(1.5),
+}));
+
 export default function FontWeights() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2, alignItems: 'start' }}>
+    <PanelGrid>
       {PANELS.map(([label, theme]) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
+          <Surface>
             <Typography variant="overline" component="p" color="textSecondary">
               {label}
             </Typography>
             <Typography variant="h6">Today&apos;s tasks</Typography>
-            <Stack direction="row" spacing={3} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', my: 1.5 }}>
+            <ActionRow direction="row" spacing={3} useFlexGap>
               <Button variant="contained">Add task</Button>
               <Badge badgeContent={4} color="primary">
                 <Typography>Inbox</Typography>
               </Badge>
-            </Stack>
+            </ActionRow>
             <Table size="small" aria-label="Tasks">
               <TableHead>
                 <TableRow>
@@ -326,16 +422,17 @@ export default function FontWeights() {
                 </TableRow>
               </TableBody>
             </Table>
-            <Alert variant="filled" severity="success" sx={{ mt: 1.5 }}>
+            <SummaryAlert variant="filled" severity="success">
               2 tasks completed today.
-            </Alert>
-          </Box>
+            </SummaryAlert>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </PanelGrid>
   );
 }
 ```
+:::
 
 ```ts
 const theme = createTheme({

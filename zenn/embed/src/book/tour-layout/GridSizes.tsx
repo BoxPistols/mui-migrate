@@ -2,15 +2,21 @@ import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 import type { ReactNode } from 'react';
+
+// 列の幅が見えるように、枠を付けたマス
+const CellPaper = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(1, 1.5),
+}));
+
+const CellLabel = styled(Typography)({ fontFamily: 'monospace' });
 
 function Cell({ children }: { children: ReactNode }) {
   return (
-    <Paper variant="outlined" sx={{ px: 1.5, py: 1 }}>
-      <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12 }}>
-        {children}
-      </Typography>
-    </Paper>
+    <CellPaper variant="outlined">
+      <CellLabel variant="caption">{children}</CellLabel>
+    </CellPaper>
   );
 }
 

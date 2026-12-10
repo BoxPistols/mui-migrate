@@ -373,16 +373,19 @@ export const theme = createTheme({
     MuiListItemText: {
       defaultProps: {
         slotProps: {
-          primary: { sx: { fontWeight: 500 } },
           secondary: { variant: 'caption' },
         },
+      },
+      // どの画面でも同じにする見た目は、defaultPropsのsxでなくstyleOverridesに書く
+      styleOverrides: {
+        primary: ({ theme }) => ({ fontWeight: theme.typography.fontWeightMedium }),
       },
     },
   },
 });
 ```
 
-次の見本は、同じJSXを、左は既定のテーマ、右は上のテーマで描いたものです。右では、Buttonが小さくなって影と大文字への変換が消え、Chipが小さい枠だけの形に、Paperが枠の形に、一覧の行が詰まった形になっています。
+次の見本は、同じJSXを、左は既定のテーマ、右は上のテーマで描いたものです。右では、Buttonが小さくなって影と大文字への変換が消え、Chipが小さい枠だけの形に、Paperが枠の形に、一覧の行が詰まった形になっています。一覧の行は、1つめの文字が太く、2つめの文字が小さくなっています。
 
 {{demo practice-variants/DefaultProps}}
 
@@ -401,7 +404,9 @@ export const theme = createTheme({
 
 ### `slotProps`の既定
 
-部品の中の要素（スロット）に渡すpropsも、`defaultProps.slotProps`で既定を決められます。上の例では、ListItemTextの`primary`のスロットに`sx`、`secondary`のスロットに`variant: 'caption'`を渡しています。部品に`slotProps={{ primary: { color: 'primary' } }}`を渡しても、`primary`のスロットの`sx`は残ります（スロットの中のpropごとに混ぜられるため）。
+部品の中の要素（スロット）に渡すpropsも、`defaultProps.slotProps`で既定を決められます。上の例では、ListItemTextの`secondary`のスロットに`variant: 'caption'`を渡しています。部品に`slotProps={{ secondary: { noWrap: true } }}`を渡しても、`secondary`のスロットの`variant`は残ります（スロットの中のpropごとに混ぜられるため）。
+
+スロットの`sx`は、部品の`sx`と同じく混ぜられません。`defaultProps.slotProps.primary.sx`に書いたスタイルは、使う側が`slotProps={{ primary: { sx: … } }}`を渡すと使われなくなります。上の例で、`primary`の文字の太さを`slotProps`でなく`styleOverrides.primary`に書いているのはこのためです。`slotProps`の既定には、`variant`のような見た目を選ぶpropを書きます。
 
 ## `styleOverrides`のスロットの名前の調べ方
 
@@ -436,9 +441,9 @@ export const theme = createTheme({
 
 ## `styled()`の`variants`で自分の部品にバリアントを持たせる
 
-自分で作る部品にも、同じ`variants`の書き方が使えます。`styled()`に渡すスタイルのオブジェクトに`variants`を書くと、部品に渡したpropsと照らし合わされます。
+自分で作る部品にも、同じ`variants`の書き方が使えます。`styled()`に渡すスタイルのオブジェクトに`variants`を書くと、部品に渡したpropsと照らし合わされます。どの画面でも同じにするMUIの部品の見た目はテーマに、1つの画面で繰り返す自分の部品の見た目は`styled()`に書きます。
 
-次の見本の`StatusLabel`は、タスクの状態（`status`）と大きさ（`size`）のpropで見た目が変わるラベルです。
+次の見本の`StatusLabel`は、タスクの状態（`status`）と大きさ（`size`）のpropで見た目が変わるラベルです。`.map()`で並べる行（`TaskRow`）と題（`TaskTitle`）も、`sx`でなく`styled()`の部品にしています。
 
 {{demo practice-variants/StyledVariants}}
 

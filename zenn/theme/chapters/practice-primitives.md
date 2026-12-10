@@ -2,11 +2,11 @@
 title: "実践：RowやCenterのような部品を切り出す"
 ---
 
-Tailwind CSSでは、`flex items-center gap-2`のような並べ方を、短いクラスの組み合わせで書きます。MUIで同じ並べ方を毎回`sx`に書くと、1つの並べ方に3〜4行かかります。この章を読むと、よく使う並べ方を`Row`・`Column`・`Center`・`Spacer`・`Cluster`のような小さな部品にまとめ、画面の区切りになる`PageHeader`・`Panel`・`Section`・`FormRow`のような部品を、テーマと分担して作れるようになります。
+Tailwind CSSでは、`flex items-center gap-2`のような並べ方を、短いクラスの組み合わせで要素に書きます。MUIでは、何度も使う並べ方は、`styled()`で名前を付けた部品に1回だけ書きます。この章を読むと、よく使う並べ方を`Row`・`Column`・`Center`・`Spacer`・`Cluster`のような小さな部品にまとめ、画面の区切りになる`PageHeader`・`Panel`・`Section`・`FormRow`のような部品を、テーマと分担して作れるようになります。部品に書くもの、テーマに書くもの、`sx`に残すものの分け方も説明します。
 
 ## 同じ並べ方を毎回書いたときと、部品にしたとき
 
-タスクの一覧の1行を、`sx`だけで書くと次のようになります。
+タスクの一覧の1行を、要素ごとの`sx`で書くと次のようになります。Tailwind CSSのクラスを`sx`に置き換えただけの形で、直す前の例です。並べ方の指定が要素ごとに繰り返され、行が何でできているかを読み取りにくくなります。
 
 ```tsx
 import Avatar from '@mui/material/Avatar';
@@ -14,6 +14,7 @@ import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
 
+// 直す前：並べ方を要素ごとのsxに書いている
 export function TaskRow() {
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 1.5 }}>
@@ -31,30 +32,46 @@ export function TaskRow() {
 }
 ```
 
-この章で作る部品を使うと、同じ行は次のように書けます。並べ方は部品の名前で読め、`sx`には並べ方以外のこと（余白や枠）だけが残ります。
+この章で作る部品を使うと、同じ行は次のように書けます。並べ方は部品の名前で読めます。行の余白のように、この行だけが持つ見た目は、並べ方の部品を`styled()`で包んで名前を付けます。
 
 ```tsx
 import Avatar from '@mui/material/Avatar';
 import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 import { Cluster, Row, Spacer } from './layout';
+
+// 行の見た目。並べ方はRowが決め、ここでは余白だけを足す
+const TaskRowRoot = styled(Row)(({ theme }) => ({
+  padding: theme.spacing(1.5),
+}));
+
+// minWidth: 0が無いと、長い題が省略されずに行を押し広げる
+const TaskTitle = styled(Typography)({ minWidth: 0 });
 
 export function TaskRow() {
   return (
-    <Row gap={1.5} sx={{ p: 1.5 }}>
+    <TaskRowRoot spacing={1.5}>
       <Avatar>A</Avatar>
-      <Typography noWrap sx={{ minWidth: 0 }}>
-        Write tests
-      </Typography>
+      <TaskTitle noWrap>Write tests</TaskTitle>
       <Spacer />
-      <Cluster gap={0.5}>
+      <Cluster spacing={0.5}>
         <Chip label="backend" size="small" />
         <Chip label="ci" size="small" />
       </Cluster>
-    </Row>
+    </TaskRowRoot>
   );
 }
 ```
+
+見た目を書く場所は、次のように分けます。選び方の全体は「sx・styled・テーマの使い分け」にあります。
+
+| 書くもの | 書く場所 | この章の例 |
+| --- | --- | --- |
+| 何度も使う並べ方 | `styled()`で名前を付けた部品 | `Row`、`Cluster`、`Center` |
+| 並べ方に足す、その画面の見た目 | 並べ方の部品を`styled()`で包んだ部品 | `TaskRow`、`DropZone` |
+| どの画面でも同じにしたい既定 | テーマの`components` | Stackの`useFlexGap`、Paperの`variant` |
+| 1か所だけの調整 | `sx` | 一覧の全体の幅、見出しの下の余白 |
 
 ## 公式の部品との使い分け
 
@@ -97,137 +114,113 @@ export const theme = createTheme({
 
 ## 並べ方の部品を作る
 
-### propsの設計
+### 部品の設計
 
-Tailwind CSSのクラスの名前に寄せて、次の4つのpropを持たせます。名前を短くし、値はCSSの値をそのまま受け取ります。
+部品は並べ方ごとに1つ作ります。揃え方と折り返しは部品が決め、使う側が渡すのは間隔（Stackの`spacing`）だけにします。
 
-| prop | 意味 | Tailwind CSSのクラス | 渡す先 |
+| 部品 | Tailwind CSSのクラス | 決めること | 作り方 |
 | --- | --- | --- | --- |
-| `gap` | 子の間の長さ。数は`theme.spacing()`の数 | `gap-*` | Stackの`spacing` |
-| `align` | 交わる向きの揃え方 | `items-*` | `alignItems` |
-| `justify` | 並ぶ向きの揃え方 | `justify-*` | `justifyContent` |
-| `wrap` | 折り返すか | `flex-wrap` | `flexWrap` |
+| `Row` | `flex items-center gap-2` | 横に並べ、縦の中央にそろえる | `styled(Stack)`を包んだ関数 |
+| `Column` | `flex flex-col gap-2` | 縦に並べる | Stackを包んだ関数 |
+| `Cluster` | `flex flex-wrap items-center gap-2` | 横に並べ、入りきらないぶんを折り返す | `styled(Stack)`を包んだ関数 |
+| `Center` | `flex items-center justify-center` | 中身を縦横の中央に置く | `styled('div')` |
+| `Spacer` | `flex-auto` | 残りの幅を埋め、後ろの要素を端へ寄せる | `styled('div')` |
 
-部品ごとの既定値は次のとおりです。
+`Row`・`Column`・`Cluster`の間隔の既定値は`spacing={1}`（8px）で、Tailwind CSSの`gap-2`にあたります。
 
-| 部品 | 向き | `align`の既定値 | `wrap`の既定値 |
-| --- | --- | --- | --- |
-| `Row` | 横 | `center` | `false` |
-| `Column` | 縦 | （指定しない。CSSの既定の`stretch`） | `false` |
-| `Cluster` | 横 | `center` | `true` |
-| `Center` | なし（中身を縦横の中央） | `center` | なし |
-| `Spacer` | なし（残りの幅を埋める） | なし | なし |
+揃え方を変えたいときは、部品のpropを増やす代わりに、次のどちらかにします。
+
+- 1か所だけなら、`sx`で足す（`<Row sx={{ justifyContent: 'space-between' }}>`）
+- 同じ見た目を繰り返し使うなら、`styled(Row)`で包んで名前を付ける（下の見本の`TaskRow`）
 
 ### Stackを包んで作る
 
-次のコードを`layout.tsx`のような名前で置きます。`Row`・`Column`・`Cluster`はStackを包み、`direction`・`spacing`・`useFlexGap`を決めます。ほかのprop（`component`、`ref`、`sx`、`onClick`など）は、そのままStackへ渡します。
+次のコードを`layout.tsx`のような名前で置きます。`Row`と`Cluster`は、揃え方と折り返しを`styled(Stack)`に書き、`direction`・`spacing`・`useFlexGap`を決めた関数で包みます。ほかのprop（`component`、`ref`、`sx`、`className`、`onClick`など）は、そのままStackへ渡します。
 
 ```tsx
-import type { CSSProperties, ElementType } from 'react';
-import Stack, { type StackOwnProps } from '@mui/material/Stack';
-import type { OverridableComponent, OverrideProps } from '@mui/material/OverridableComponent';
+import Stack, { type StackProps } from '@mui/material/Stack';
 import { styled } from '@mui/material/styles';
 
-interface FlexOwnProps extends Omit<StackOwnProps, 'direction' | 'spacing'> {
-  gap?: StackOwnProps['spacing'];
-  align?: CSSProperties['alignItems'];
-  justify?: CSSProperties['justifyContent'];
-  wrap?: boolean;
+// 向きとuseFlexGapは部品が決めるので、使う側からは渡せないようにする
+type FlexProps = Omit<StackProps, 'direction' | 'useFlexGap'>;
+
+// 横に並べ、縦の中央にそろえる（flex items-center gap-2）
+const RowRoot = styled(Stack)({ alignItems: 'center' });
+
+export function Row(props: FlexProps) {
+  return <RowRoot direction="row" spacing={1} useFlexGap {...props} />;
 }
 
-interface FlexTypeMap<AdditionalProps = {}, RootComponent extends ElementType = 'div'> {
-  props: AdditionalProps & FlexOwnProps;
-  defaultComponent: RootComponent;
+// 縦に並べる（flex flex-col gap-2）
+export function Column(props: FlexProps) {
+  return <Stack spacing={1} useFlexGap {...props} />;
 }
 
-type FlexProps = OverrideProps<FlexTypeMap, 'div'> & { component?: ElementType };
+// 横に並べ、入りきらないぶんを折り返す（flex flex-wrap items-center gap-2）
+const ClusterRoot = styled(Stack)({ alignItems: 'center', flexWrap: 'wrap' });
 
-function createFlex(direction: 'row' | 'column', defaults: Partial<FlexOwnProps>) {
-  function Flex({ gap = 1, align, justify, wrap = false, sx, ...other }: FlexProps) {
-    return (
-      <Stack
-        direction={direction}
-        spacing={gap}
-        useFlexGap
-        sx={[
-          {
-            alignItems: align ?? defaults.align,
-            justifyContent: justify ?? defaults.justify,
-            flexWrap: wrap || defaults.wrap ? 'wrap' : 'nowrap',
-          },
-          // 使う側のsxは、配列にして後ろへ足す（オブジェクト・関数・配列のどれでもよい）
-          ...(Array.isArray(sx) ? sx : [sx]),
-        ]}
-        {...other}
-      />
-    );
-  }
-  return Flex as OverridableComponent<FlexTypeMap>;
+export function Cluster(props: FlexProps) {
+  return <ClusterRoot direction="row" spacing={1} useFlexGap {...props} />;
 }
 
-export const Row = createFlex('row', { align: 'center' });
-export const Column = createFlex('column', {});
-export const Cluster = createFlex('row', { align: 'center', wrap: true });
-
+// 中身を縦横の中央に置く（flex items-center justify-center）
 export const Center = styled('div')({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
 });
 
+// Rowの中で残りの幅を埋め、後ろの要素を右端へ寄せる（flex-auto）
 export const Spacer = styled('div')({ flex: '1 1 auto' });
 ```
 
-次の見本は、この部品で組んだタスクの一覧です。見出しの行は`Row`と`Spacer`、一覧は`component="ul"`の`Column`と`component="li"`の`Row`、ラベルの並びは`Cluster`、ファイルを置く場所は`Center`です。
+次の見本は、この部品で組んだタスクの一覧です。見出しの行は`Row`と`Spacer`、一覧は`Column`を包んだ`TaskList`（`component="ul"`）と、`Row`を包んだ`TaskRow`（`component="li"`）、ラベルの並びは`Cluster`、ファイルを置く場所は`Center`を包んだ`DropZone`です。一覧の全体の幅だけを`sx`で書いています。
 
 {{demo practice-primitives/Primitives}}
 
-### `sx`を受け取って混ぜる
+### 使う側の`sx`をそのまま通す
 
-部品の中で決めた`sx`と、使う側が渡した`sx`を両方当てるには、`sx`を配列にします。`sx`には、オブジェクト、テーマを受け取る関数、それらの配列のどれでも渡せるので、`Array.isArray(sx) ? sx : [sx]`で配列にそろえてから後ろに並べます。配列の後ろのほうが優先されるので、使う側の`sx`が部品の既定を上書きします。公式の「The sx prop」のページの「Passing the sx prop」の節（https://mui.com/system/getting-started/the-sx-prop/#passing-the-sx-prop ）にも同じ考え方の書き方があり、そちらでは`...[sx].flat()`と書いています。
+上の部品は、受け取ったpropsをそのままStackへ渡すので、使う側が書いた`sx`も届きます。スタイルは、`styled(Stack)`に書いたもの、その部品をさらに`styled()`で包んで書いたもの、`sx`の順に書き出され、後ろのほうが優先されます。使う側の`sx`は、部品が決めた揃え方を上書きできます。
 
-`{ ...defaults, ...sx }`のようにオブジェクトを混ぜる書き方は、`sx`が関数や配列のときに働きません。
+部品の見た目を`styled()`に書いておくと、部品の中に`sx`が無いので、使う側の`sx`と混ぜる処理が要りません。部品の中にも`sx`を書いていて、使う側の`sx`と両方を当てるときは、`sx={[{ … }, ...(Array.isArray(sx) ? sx : [sx])]}`のように配列にします。`sx`には、オブジェクト、テーマを受け取る関数、それらの配列のどれでも渡せるので、`{ ...defaults, ...sx }`のようにオブジェクトを混ぜる書き方は、`sx`が関数や配列のときに働きません。公式の「The sx prop」のページの「Passing the sx prop」の節（https://mui.com/system/getting-started/the-sx-prop/#passing-the-sx-prop ）にも同じ考え方の書き方があります。
 
 ### `ref`と`component`を通す
 
-React 19では、関数の部品に渡した`ref`はpropsの1つとして届きます。上のコードは、`ref`を`...other`に含めたままStackへ渡すので、Stackの外側の要素（既定では`div`）を指します。React 18以前で使うときは、`Flex`を`forwardRef`で包みます。
+React 19では、関数の部品に渡した`ref`はpropsの1つとして届きます。上のコードは、`ref`を含むpropsをそのままStackへ渡すので、`ref`はStackの外側の要素（既定では`div`）を指します。React 18以前で使うときは、`Row`・`Column`・`Cluster`を`forwardRef`で包みます。
 
-`component`も`...other`に含めてStackへ渡します。Stackは`component`の要素で描くので、`<Row component="li">`は`li`になります。
+`component`も同じようにStackへ渡ります。Stackは`component`の要素で描くので、`<Row component="li">`は`li`になります。`Row`を`styled()`で包んだ部品（見本の`TaskRow`）でも同じです。
 
-### 型：`OverridableComponent`を使うか、単純な型にするか
+### 型：単純な型にするか、`OverridableComponent`を使うか
 
 部品の型の付け方は2つあります。
 
 | 型の付け方 | 書き方 | `component="a"`のときの`href` | `ref`の型 |
 | --- | --- | --- | --- |
-| 単純な型 | `Omit<StackProps, 'direction' \| 'spacing'> & FlexOwnProps` | 型の誤り | `div`のまま |
-| `OverridableComponent` | 上のコード（`FlexTypeMap`を作り、`as OverridableComponent<FlexTypeMap>`） | 通る | `component`の要素に合わせて変わる |
+| 単純な型 | 上のコード（`Omit<StackProps, 'direction' \| 'useFlexGap'>`） | 型の誤り | `div`のまま |
+| `OverridableComponent` | 下のコード（`as OverridableComponent<StackTypeMap>`） | 通る | `component`の要素に合わせて変わる |
 
 MUIの部品（Stack、Box、Typographyなど）は`OverridableComponent`の型です。`component`に渡した要素や部品のpropsが、そのまま型で確かめられます。単純な型でも`component`のprop自体は渡せますが、その要素だけが持つprop（`a`の`href`など）は型の誤りになります。
 
-`component`を使わない部品なら、単純な型で足ります。
+`component`で`a`や`button`に変えて使う部品は、Stackと同じ型にします。
 
 ```tsx
-import Stack, { type StackProps } from '@mui/material/Stack';
+import type { OverridableComponent } from '@mui/material/OverridableComponent';
+import Stack, { type StackProps, type StackTypeMap } from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
 
-type RowProps = Omit<StackProps, 'direction'>;
+const RowRoot = styled(Stack)({ alignItems: 'center' });
 
-export function Row({ sx, ...other }: RowProps) {
-  return (
-    <Stack
-      direction="row"
-      spacing={1}
-      useFlexGap
-      sx={[{ alignItems: 'center' }, ...(Array.isArray(sx) ? sx : [sx])]}
-      {...other}
-    />
-  );
-}
+// Stackと同じ型にすると、componentに渡した要素のpropsとrefも型で確かめられる
+export const Row = function Row(props: StackProps) {
+  return <RowRoot direction="row" spacing={1} useFlexGap {...props} />;
+} as OverridableComponent<StackTypeMap>;
 ```
+
+この型では、`<Row component="a" href="/tasks">`が通ります。`direction`と`useFlexGap`も型の上では渡せるようになるので、渡さない決まりにします。
 
 ### `styled()`で作るときは`shouldForwardProp`を書く
 
-Stackを使わず、`styled('div')`でCSSの`gap`を直接書くこともできます。このときは、`gap`・`align`・`justify`・`wrap`を`shouldForwardProp`でDOMに渡さないようにします。
+Stackを使わず、`styled('div')`でCSSの`gap`を直接書き、間隔や揃え方を自分で決めたpropで受け取る形にもできます。このときは、`gap`・`align`・`justify`・`wrap`を`shouldForwardProp`でDOMに渡さないようにします。
 
 ```tsx
 import type { CSSProperties } from 'react';
@@ -330,9 +323,9 @@ export const theme = createTheme({
 
 | 部品 | 作り方 | 中身 |
 | --- | --- | --- |
-| `PageHeader` | 関数の部品 | 題（`h1`）、説明、右端の操作。Stackの`flexWrap: 'wrap'`で、幅が狭いと操作が下へ回る |
+| `PageHeader` | 関数の部品。外側は`styled(Stack)`の`PageHeaderRoot` | 題（`h1`）、説明、右端の操作。`PageHeaderRoot`に書いた`flexWrap: 'wrap'`で、幅が狭いと操作が下へ回る |
 | `Panel` | `styled()`でPaperを包む | `variant="outlined"`のPaperに、内側の余白`theme.spacing(2)`を足す |
-| `Section` | 関数の部品 | 見出し（`h2`、`subtitle2`）と中身 |
+| `Section` | 関数の部品 | 見出し（`h2`、`subtitle2`）と中身。見出しの下の余白は1か所だけなので`sx`で書く |
 | `FormRow` | `styled('div')` | ラベルと入力欄の2列のグリッド。幅600px（`sm`）未満では1列 |
 
 ### テーマに置くものと、部品にするもの
@@ -384,6 +377,6 @@ export function TaskDetails() {
 
 v9.6.0のPaperは、`elevation`の段の影を`variant: 'elevation'`のときだけ当てます。`variant="panel"`のPaperには影が付かないので、影を消す指定は要りません。角の丸み（`square`でないときの`shape.borderRadius`）はそのまま付きます。
 
-### 部品の中では`theme.spacing()`と`sx`の名前を使う
+### 部品の中の値はテーマから読む
 
-区切りの部品の中の余白や色は、`theme.spacing()`と`palette`の名前で書きます。数を直接書くと、テーマの`spacing`を変えたときに、その部品だけが取り残されます。「実践：Tailwindの書き方との対応」で見たように、MUIの部品にも`theme.spacing()`を使うものと使わないものが混ざっています。自分の部品は`theme.spacing()`にそろえます。
+区切りの部品の中の余白や色は、`styled()`の中で`theme.spacing()`と`theme.vars.palette`から読みます。数を直接書くと、テーマの`spacing`を変えたときに、その部品だけが取り残されます。「実践：Tailwindの書き方との対応」で見たように、MUIの部品にも`theme.spacing()`を使うものと使わないものが混ざっています。自分の部品は`theme.spacing()`にそろえます。

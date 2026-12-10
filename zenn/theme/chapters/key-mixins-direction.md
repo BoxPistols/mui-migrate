@@ -50,17 +50,19 @@ v9.6.0の部品で`mixins.toolbar`を読むのは、`variant="regular"`（既定
 
 ```tsx
 import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
+import { styled } from '@mui/material/styles';
+
+// AppBarと同じ高さの空の箱
+const ToolbarOffset = styled('div')(({ theme }) => theme.mixins.toolbar);
 
 <>
   <AppBar position="fixed">
     <Toolbar>Tasks</Toolbar>
   </AppBar>
-  {/* AppBar と同じ高さの空の箱 */}
-  <Box sx={(theme) => theme.mixins.toolbar} />
+  <ToolbarOffset />
   {/* タスクの一覧 */}
-</>
+</>;
 ```
 
 中身の無い`<Toolbar />`を置いても、同じ高さの余白になります。

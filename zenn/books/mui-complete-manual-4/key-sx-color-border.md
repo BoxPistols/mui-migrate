@@ -4,6 +4,8 @@ title: "テーマのキー：sxの色と枠"
 
 `unstable_sxConfig`のうち、色（`color`・`bgcolor`・`backgroundColor`）、枠（`border`で始まるキーと`outline`・`outlineColor`）、角の丸み（`borderRadius`）、影（`boxShadow`）のキーを説明します。色のキーは`palette`、角の丸みは`shape.borderRadius`、影は`shadows`を読みます。値はMaterial UI v9.6.0の既定のテーマのものです。表の全体の仕組みは「テーマのキー：unstable_sxConfigの仕組み」の章にあります。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## キーの一覧
 
 | キー | 既定値（ライト） | 既定値（ダーク） | CSS変数 |
@@ -45,64 +47,90 @@ title: "テーマのキー：sxの色と枠"
 <div class="mui-demo"><div class="x0"><div class="x1"><div class="x2"><span class="x3">sx: bgcolor: 'primary.main'</span><div class="x4">Review PR #12</div></div><div class="x2"><span class="x5">CSS: background-color: var(--mui-palette-primary-main)</span><div class="x6" style="background-color: var(--mui-palette-primary-main); color: var(--mui-palette-primary-contrastText);">Review PR #12</div></div></div><div class="x1"><div class="x2"><span class="x3">sx: color: 'text.secondary'</span><div class="x7">Review PR #12</div></div><div class="x2"><span class="x5">CSS: color: var(--mui-palette-text-secondary)</span><div class="x6" style="color: var(--mui-palette-text-secondary);">Review PR #12</div></div></div><div class="x1"><div class="x2"><span class="x3">sx: border: 1, borderColor: 'error.main'</span><div class="x8">Review PR #12</div></div><div class="x2"><span class="x5">CSS: border: 1px solid var(--mui-palette-error-main)</span><div class="x6" style="border: 1px solid var(--mui-palette-error-main);">Review PR #12</div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-error-main:#d32f2f;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-error-main:#f44336;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x1{display:flex}.x0,.x2{flex-direction:column}.x2{width:300px;max-width:100%}.x1{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:flex-start}.x3,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}.x5{overflow-wrap:anywhere}.x6,.x4,.x7,.x8{padding:var(--mui-spacing);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x4{background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText)}.x7{color:var(--mui-palette-text-secondary)}.x8{border:1px solid;border-color:var(--mui-palette-error-main)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(0.5 * var(--mui-spacing))}</style>
 ```
 
+:::details ColorEquals.tsx（コード、80行）
 ```tsx:ColorEquals.tsx
-import Box from '@mui/material/Box';
+// このデモはsxのキー（bgcolor・color・borderColor）の説明なので、左の箱の色だけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
-import type { CSSProperties } from 'react';
-import type { SystemStyleObject, Theme } from '@mui/system';
+import { styled, useTheme } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+
+const SIDE_WIDTH = 300;
+
+const ComparisonRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+});
+
+const Side = styled(Stack)({
+  width: SIDE_WIDTH,
+  maxWidth: '100%',
+});
+
+const SxCode = styled(Typography)({
+  fontFamily: 'monospace',
+});
+
+// CSSの側は色の値で長くなるので、幅に収まらないときは語の途中でも折り返す
+const CssCode = styled(Typography)({
+  fontFamily: 'monospace',
+  overflowWrap: 'anywhere',
+});
+
+// 比べる箱の土台。色は、左はsx、右はstyleで足す
+const TaskSample = styled('div')(({ theme }) => ({
+  padding: theme.spacing(1),
+  ...theme.typography.body2,
+}));
+
+// 左はsxに色の名前を書いた箱、右は同じ結果をCSSで書いた箱
+function Comparison({ sxCode, cssCode, left, right }: { sxCode: string; cssCode: string; left: ReactNode; right: ReactNode }) {
+  return (
+    <ComparisonRow direction="row" spacing={2} useFlexGap>
+      <Side spacing={0.5}>
+        <SxCode variant="caption">sx: {sxCode}</SxCode>
+        {left}
+      </Side>
+      <Side spacing={0.5}>
+        <CssCode variant="caption">CSS: {cssCode}</CssCode>
+        {right}
+      </Side>
+    </ComparisonRow>
+  );
+}
 
 export default function ColorEquals() {
   const theme = useTheme();
   // CSSテーマ変数を有効にしたテーマではvarsにvar(--mui-…)が入る。無ければ色の値そのもの
   const palette = (theme.vars ?? theme).palette;
 
-  const rows: { sx: string; css: string; left: SystemStyleObject<Theme>; right: CSSProperties }[] = [
-    {
-      sx: "bgcolor: 'primary.main'",
-      css: `background-color: ${palette.primary.main}`,
-      left: { bgcolor: 'primary.main', color: 'primary.contrastText' },
-      right: { backgroundColor: palette.primary.main, color: palette.primary.contrastText },
-    },
-    {
-      sx: "color: 'text.secondary'",
-      css: `color: ${palette.text.secondary}`,
-      left: { color: 'text.secondary' },
-      right: { color: palette.text.secondary },
-    },
-    {
-      sx: "border: 1, borderColor: 'error.main'",
-      css: `border: 1px solid ${palette.error.main}`,
-      left: { border: 1, borderColor: 'error.main' },
-      right: { border: `1px solid ${palette.error.main}` },
-    },
-  ];
-
   return (
     <Stack spacing={2}>
-      {rows.map((row) => (
-        <Stack key={row.sx} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <Stack spacing={0.5} sx={{ width: 300, maxWidth: '100%' }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              sx: {row.sx}
-            </Typography>
-            <Box sx={{ p: 1, typography: 'body2', ...row.left }}>Review PR #12</Box>
-          </Stack>
-          <Stack spacing={0.5} sx={{ width: 300, maxWidth: '100%' }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace', overflowWrap: 'anywhere' }}>
-              CSS: {row.css}
-            </Typography>
-            <Box sx={{ p: 1, typography: 'body2' }} style={row.right}>
-              Review PR #12
-            </Box>
-          </Stack>
-        </Stack>
-      ))}
+      <Comparison
+        sxCode="bgcolor: 'primary.main'"
+        cssCode={`background-color: ${palette.primary.main}`}
+        left={<TaskSample sx={{ bgcolor: 'primary.main', color: 'primary.contrastText' }}>Review PR #12</TaskSample>}
+        right={
+          <TaskSample style={{ backgroundColor: palette.primary.main, color: palette.primary.contrastText }}>Review PR #12</TaskSample>
+        }
+      />
+      <Comparison
+        sxCode="color: 'text.secondary'"
+        cssCode={`color: ${palette.text.secondary}`}
+        left={<TaskSample sx={{ color: 'text.secondary' }}>Review PR #12</TaskSample>}
+        right={<TaskSample style={{ color: palette.text.secondary }}>Review PR #12</TaskSample>}
+      />
+      <Comparison
+        sxCode="border: 1, borderColor: 'error.main'"
+        cssCode={`border: 1px solid ${palette.error.main}`}
+        left={<TaskSample sx={{ border: 1, borderColor: 'error.main' }}>Review PR #12</TaskSample>}
+        right={<TaskSample style={{ border: `1px solid ${palette.error.main}` }}>Review PR #12</TaskSample>}
+      />
     </Stack>
   );
 }
 ```
+:::
 
 ## `unstable_sxConfig.color.themeKey` `unstable_sxConfig.color.transform`
 
@@ -204,65 +232,96 @@ export default function ColorEquals() {
 <div class="mui-demo"><div class="x0"><div class="x1"><div class="x2"><span class="x3">sx: border: 2</span><div class="x4">Plan sprint</div></div><div class="x2"><span class="x5">CSS: border: 2px solid</span><div class="x6" style="border: 2px solid;">Plan sprint</div></div></div><div class="x1"><div class="x2"><span class="x3">sx: border: 1, borderRadius: 2</span><div class="x7">Plan sprint</div></div><div class="x2"><span class="x5">CSS: border: 1px solid; border-radius: 8px</span><div class="x6" style="border: 1px solid; border-radius: 8px;">Plan sprint</div></div></div><div class="x1"><div class="x2"><span class="x3">sx: boxShadow: 3</span><div class="x8">Plan sprint</div></div><div class="x2"><span class="x5">CSS: box-shadow: theme.shadows[3]</span><div class="x6" style="box-shadow: var(--mui-shadows-3); background-color: var(--mui-palette-background-paper);">Plan sprint</div></div></div><div class="x1"><div class="x2"><span class="x3">sx: outline: 2, outlineColor: 'warning.main'</span><div class="x9">Plan sprint</div></div><div class="x2"><span class="x5">CSS: outline: 2px solid var(--mui-palette-warning-main)</span><div class="x6" style="outline: 2px solid var(--mui-palette-warning-main);">Plan sprint</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-3:0px 3px 3px -2px rgba(0,0,0,0.2),0px 3px 4px 0px rgba(0,0,0,0.14),0px 1px 8px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-warning-main:#ed6c02;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-warning-main:#ffa726;--mui-palette-text-primary:#fff;--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x1{display:flex}.x0,.x2{flex-direction:column}.x2{width:300px;max-width:100%}.x1{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:flex-start}.x3,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}.x5{overflow-wrap:anywhere}.x6,.x4,.x7,.x8,.x9{padding:calc(1.5 * var(--mui-spacing));font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x4{border:2px solid}.x7{border:1px solid;border-radius:calc(2 * var(--mui-shape-borderRadius))}.x8{box-shadow:var(--mui-shadows-3);background-color:var(--mui-palette-background-paper)}.x9{outline:2px solid;outline-color:var(--mui-palette-warning-main)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2.5 * var(--mui-spacing))}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:var(--mui-spacing)}</style>
 ```
 
+:::details BorderEquals.tsx（コード、86行）
 ```tsx:BorderEquals.tsx
-import Box from '@mui/material/Box';
+// このデモはsxのキー（border・borderRadius・boxShadow・outline）の説明なので、左の箱の見た目だけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
-import type { CSSProperties } from 'react';
-import type { SystemStyleObject, Theme } from '@mui/system';
+import { styled, useTheme } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+
+const SIDE_WIDTH = 300;
+
+const ComparisonRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+});
+
+const Side = styled(Stack)({
+  width: SIDE_WIDTH,
+  maxWidth: '100%',
+});
+
+const SxCode = styled(Typography)({
+  fontFamily: 'monospace',
+});
+
+// CSSの側は色の値で長くなるので、幅に収まらないときは語の途中でも折り返す
+const CssCode = styled(Typography)({
+  fontFamily: 'monospace',
+  overflowWrap: 'anywhere',
+});
+
+// 比べる箱の土台。枠や影は、左はsx、右はstyleで足す
+const TaskSample = styled('div')(({ theme }) => ({
+  padding: theme.spacing(1.5),
+  ...theme.typography.body2,
+}));
+
+// 左はsxの数値、右は同じ結果をCSSで書いた箱
+function Comparison({ sxCode, cssCode, left, right }: { sxCode: string; cssCode: string; left: ReactNode; right: ReactNode }) {
+  return (
+    <ComparisonRow direction="row" spacing={2} useFlexGap>
+      <Side spacing={1}>
+        <SxCode variant="caption">sx: {sxCode}</SxCode>
+        {left}
+      </Side>
+      <Side spacing={1}>
+        <CssCode variant="caption">CSS: {cssCode}</CssCode>
+        {right}
+      </Side>
+    </ComparisonRow>
+  );
+}
 
 export default function BorderEquals() {
   const theme = useTheme();
   const vars = theme.vars ?? theme;
 
-  // 左はsxの数値、右は同じ結果をCSSで書いた箱。枠の色は親から受け継いだ文字の色になる
-  const rows: { sx: string; css: string; left: SystemStyleObject<Theme>; right: CSSProperties }[] = [
-    { sx: 'border: 2', css: 'border: 2px solid', left: { border: 2 }, right: { border: '2px solid' } },
-    {
-      sx: 'border: 1, borderRadius: 2',
-      css: 'border: 1px solid; border-radius: 8px',
-      left: { border: 1, borderRadius: 2 },
-      right: { border: '1px solid', borderRadius: 8 },
-    },
-    {
-      sx: 'boxShadow: 3',
-      css: 'box-shadow: theme.shadows[3]',
-      left: { boxShadow: 3, bgcolor: 'background.paper' },
-      right: { boxShadow: vars.shadows[3], backgroundColor: vars.palette.background.paper },
-    },
-    {
-      sx: "outline: 2, outlineColor: 'warning.main'",
-      css: `outline: 2px solid ${vars.palette.warning.main}`,
-      left: { outline: 2, outlineColor: 'warning.main' },
-      right: { outline: `2px solid ${vars.palette.warning.main}` },
-    },
-  ];
-
   return (
     <Stack spacing={2.5}>
-      {rows.map((row) => (
-        <Stack key={row.sx} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <Stack spacing={1} sx={{ width: 300, maxWidth: '100%' }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              sx: {row.sx}
-            </Typography>
-            <Box sx={{ p: 1.5, typography: 'body2', ...row.left }}>Plan sprint</Box>
-          </Stack>
-          <Stack spacing={1} sx={{ width: 300, maxWidth: '100%' }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace', overflowWrap: 'anywhere' }}>
-              CSS: {row.css}
-            </Typography>
-            <Box sx={{ p: 1.5, typography: 'body2' }} style={row.right}>
-              Plan sprint
-            </Box>
-          </Stack>
-        </Stack>
-      ))}
+      {/* 枠の色は親から受け継いだ文字の色になる */}
+      <Comparison
+        sxCode="border: 2"
+        cssCode="border: 2px solid"
+        left={<TaskSample sx={{ border: 2 }}>Plan sprint</TaskSample>}
+        right={<TaskSample style={{ border: '2px solid' }}>Plan sprint</TaskSample>}
+      />
+      <Comparison
+        sxCode="border: 1, borderRadius: 2"
+        cssCode="border: 1px solid; border-radius: 8px"
+        left={<TaskSample sx={{ border: 1, borderRadius: 2 }}>Plan sprint</TaskSample>}
+        right={<TaskSample style={{ border: '1px solid', borderRadius: 8 }}>Plan sprint</TaskSample>}
+      />
+      <Comparison
+        sxCode="boxShadow: 3"
+        cssCode="box-shadow: theme.shadows[3]"
+        left={<TaskSample sx={{ boxShadow: 3, bgcolor: 'background.paper' }}>Plan sprint</TaskSample>}
+        right={
+          <TaskSample style={{ boxShadow: vars.shadows[3], backgroundColor: vars.palette.background.paper }}>Plan sprint</TaskSample>
+        }
+      />
+      <Comparison
+        sxCode="outline: 2, outlineColor: 'warning.main'"
+        cssCode={`outline: 2px solid ${vars.palette.warning.main}`}
+        left={<TaskSample sx={{ outline: 2, outlineColor: 'warning.main' }}>Plan sprint</TaskSample>}
+        right={<TaskSample style={{ outline: `2px solid ${vars.palette.warning.main}` }}>Plan sprint</TaskSample>}
+      />
     </Stack>
   );
 }
 ```
+:::
 
 ## 表に無い色と枠のキー
 

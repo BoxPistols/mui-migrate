@@ -1,45 +1,101 @@
-import Box from '@mui/material/Box';
+// このデモはsxのキー（p・px・py・pl）の説明なので、左の箱の余白だけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { CSSProperties } from 'react';
+import { styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+
+const SIDE_WIDTH = 140;
+
+const ComparisonRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+});
+
+const Side = styled(Stack)({
+  width: SIDE_WIDTH,
+});
+
+const Code = styled(Typography)({
+  fontFamily: 'monospace',
+});
+
+// 余白を書く前の外側の箱。余白は、左はsx、右はstyleで足す
+const Frame = styled('div')(({ theme }) => ({
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  backgroundColor: (theme.vars ?? theme).palette.action.hover,
+  borderRadius: theme.shape.borderRadius,
+}));
+
+// 内側の箱の地を変えて、余白の大きさが見えるようにする
+const TaskCell = styled('div')(({ theme }) => ({
+  backgroundColor: (theme.vars ?? theme).palette.background.paper,
+  paddingLeft: theme.spacing(1),
+  paddingRight: theme.spacing(1),
+  ...theme.typography.body2,
+}));
 
 // 左はsxの省略形、右は同じ値をCSSで直接書いた箱。既定のテーマでは同じ大きさになる
-const ROWS: { sx: string; css: string; left: { p?: number; px?: number; py?: number; pl?: number }; right: CSSProperties }[] = [
-  { sx: 'p: 2', css: 'padding: 16px', left: { p: 2 }, right: { padding: 16 } },
-  { sx: 'px: 3, py: 1', css: 'padding: 8px 24px', left: { px: 3, py: 1 }, right: { padding: '8px 24px' } },
-  { sx: 'pl: 0.5', css: 'padding-left: 4px', left: { pl: 0.5 }, right: { paddingLeft: 4 } },
-];
-
-const frame = { border: 1, borderColor: 'divider', bgcolor: 'action.hover', borderRadius: 1 } as const;
-
-function Task() {
-  // 内側の箱の地を変えて、余白の大きさが見えるようにする
-  return <Box sx={{ bgcolor: 'background.paper', px: 1, typography: 'body2' }}>Write report</Box>;
+function Comparison({ sxCode, cssCode, left, right }: { sxCode: string; cssCode: string; left: ReactNode; right: ReactNode }) {
+  return (
+    <ComparisonRow direction="row" spacing={2} useFlexGap>
+      <Side spacing={0.5}>
+        <Code variant="caption">sx: {sxCode}</Code>
+        {left}
+      </Side>
+      <Side spacing={0.5}>
+        <Code variant="caption">CSS: {cssCode}</Code>
+        {right}
+      </Side>
+    </ComparisonRow>
+  );
 }
 
 export default function SpacingEquals() {
   return (
     <Stack spacing={2}>
-      {ROWS.map((row) => (
-        <Stack key={row.sx} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <Stack spacing={0.5} sx={{ width: 140 }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              sx: {row.sx}
-            </Typography>
-            <Box sx={{ ...frame, ...row.left }}>
-              <Task />
-            </Box>
-          </Stack>
-          <Stack spacing={0.5} sx={{ width: 140 }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              CSS: {row.css}
-            </Typography>
-            <Box sx={frame} style={row.right}>
-              <Task />
-            </Box>
-          </Stack>
-        </Stack>
-      ))}
+      <Comparison
+        sxCode="p: 2"
+        cssCode="padding: 16px"
+        left={
+          <Frame sx={{ p: 2 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+        right={
+          <Frame style={{ padding: 16 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+      />
+      <Comparison
+        sxCode="px: 3, py: 1"
+        cssCode="padding: 8px 24px"
+        left={
+          <Frame sx={{ px: 3, py: 1 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+        right={
+          <Frame style={{ padding: '8px 24px' }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+      />
+      <Comparison
+        sxCode="pl: 0.5"
+        cssCode="padding-left: 4px"
+        left={
+          <Frame sx={{ pl: 0.5 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+        right={
+          <Frame style={{ paddingLeft: 4 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+      />
     </Stack>
   );
 }

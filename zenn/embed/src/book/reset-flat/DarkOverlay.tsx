@@ -1,8 +1,6 @@
-import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Shadows, Theme } from '@mui/material/styles';
 
 // flat レシピと同じ式。1pxの輪郭と、ごく薄い落ち影を重ねる
@@ -32,23 +30,43 @@ const THEMES: { label: string; theme: Theme }[] = [
 
 const LEVELS = [0, 1, 8, 24];
 
+// 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする
+const Surface = styled(Stack)(({ theme }) => ({
+  flex: 1,
+  minWidth: 0,
+  padding: theme.spacing(1.5),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 面の見出し。どのテーマで描いたかを示す
+const ThemeName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// elevationの段を見せるPaper
+const Sheet = styled(Paper)(({ theme }) => ({
+  ...theme.typography.body2,
+  padding: theme.spacing(1.5),
+}));
+
 export default function DarkOverlay() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
+    <Stack direction="row" spacing={1} useFlexGap sx={{ width: '100%' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={2} sx={{ p: 1.5, bgcolor: 'background.default', color: 'text.primary', minWidth: 0 }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <Surface spacing={2}>
+            <ThemeName>{label}</ThemeName>
             {LEVELS.map((level) => (
-              <Paper key={level} elevation={level} sx={{ p: 1.5, fontSize: 14 }}>
+              <Sheet key={level} elevation={level}>
                 elevation={level}
-              </Paper>
+              </Sheet>
             ))}
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Stack>
   );
 }

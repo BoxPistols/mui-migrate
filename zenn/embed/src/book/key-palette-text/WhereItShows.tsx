@@ -5,6 +5,12 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// 入力の部品を横に並べる行。幅が足りないときは折り返す
+const ControlRow = styled(Stack)({
+  flexWrap: 'wrap',
+});
 
 export default function WhereItShows() {
   return (
@@ -24,14 +30,14 @@ export default function WhereItShows() {
         <Tab label="Mine" />
         <Tab label="Done" disabled />
       </Tabs>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
+      <ControlRow direction="row" spacing={2} useFlexGap>
         <TextField label="Title" defaultValue="Review the plan" helperText="Shown in the list" />
         <TextField label="Owner" defaultValue="Unassigned" helperText="Locked" disabled />
-      </Stack>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
+      </ControlRow>
+      <ControlRow direction="row" spacing={2} useFlexGap>
         <FormControlLabel control={<Checkbox />} label="Notify me" />
         <FormControlLabel control={<Checkbox />} label="Repeat weekly" disabled />
-      </Stack>
+      </ControlRow>
     </Stack>
   );
 }

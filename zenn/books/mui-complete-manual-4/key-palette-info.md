@@ -95,15 +95,14 @@ v9.6.0で各色の`light`を読むのはAlertだけです。`severity="info"`の
 次の見本は、`light`だけを`main`と離れた緑がかった色にしたテーマです。`standard`の地と文字、`outlined`の枠と文字が`light`に合わせて変わり、アイコンと`filled`は`main`の青のままです。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><p class="x1">main: #0288d1 / light: #26a69a</p><div class="x2"><div class="x3" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x6">Tasks are sorted by due date (standard).</div></div><div class="x7" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x6">Tasks are sorted by due date (outlined).</div></div><div class="x8" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x6">Tasks are sorted by due date (filled).</div></div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{padding:16px;border-radius:4px;background-color:#fff;max-width:520px}.x1{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;margin-bottom:8px;color:rgba(0,0,0,0.87)}.x2{display:flex;flex-direction:column}.x3,.x7,.x8{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px}.x3,.x7{color:rgb(15,66,61)}.x3{background-color:rgb(233,246,244)}.x7{border:1px solid #26a69a}.x8{font-weight:500;background-color:#0288d1;color:#fff}.x4{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.x6{padding:8px 0;min-width:0;overflow:auto}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:16px}.x3 .MuiAlert-icon{color:#0288d1}.x7 .MuiAlert-icon{color:#0288d1}</style>
+<div class="mui-demo"><div class="x0"><p class="x1">main: #0288d1 / light: #26a69a</p><div class="x2"><div class="x3" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x6">Tasks are sorted by due date (standard).</div></div><div class="x7" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x6">Tasks are sorted by due date (outlined).</div></div><div class="x8" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x6">Tasks are sorted by due date (filled).</div></div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);max-width:520px}.x1{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;margin-bottom:8px}.x2{display:flex;flex-direction:column}.x3,.x7,.x8{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px}.x3,.x7{color:rgb(15,66,61)}.x3{background-color:rgb(233,246,244)}.x7{border:1px solid #26a69a}.x8{font-weight:500;background-color:#0288d1;color:#fff}.x4{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.x6{padding:8px 0;min-width:0;overflow:auto}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:16px}.x3 .MuiAlert-icon{color:#0288d1}.x7 .MuiAlert-icon{color:#0288d1}</style>
 ```
 
 ```tsx:LightInAlert.tsx
 import Alert from '@mui/material/Alert';
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // lightだけをmainと離れた色にして、Alertのどこがlightを読むかを見分ける
 const theme = createTheme({
@@ -114,11 +113,19 @@ const theme = createTheme({
 
 const VARIANTS = ['standard', 'outlined', 'filled'] as const;
 
+// 入れ子のテーマの地の色と文字の色で描く面。このテーマにはvarsが無いので、テーマの値をそのまま読む
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
 export default function LightInAlert() {
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', maxWidth: 520 }}>
-        <Typography variant="body2" sx={{ mb: 1, color: 'text.primary' }}>
+      <Surface sx={{ maxWidth: 520 }}>
+        <Typography variant="body2" sx={{ mb: 1 }}>
           main: {theme.palette.info.main} / light: {theme.palette.info.light}
         </Typography>
         <Stack spacing={2}>
@@ -128,7 +135,7 @@ export default function LightInAlert() {
             </Alert>
           ))}
         </Stack>
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

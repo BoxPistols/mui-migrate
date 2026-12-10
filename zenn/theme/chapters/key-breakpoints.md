@@ -174,24 +174,25 @@ const TaskList = styled('ul')(({ theme }) => ({
 コンテナクエリは、祖先の要素に`container-type`を付けたときだけ当たります。
 
 ```tsx
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 
-<Box sx={{ containerType: 'inline-size' }}>
-  <Box
-    sx={(theme) => ({
-      display: 'flex',
-      flexDirection: 'column',
-      [theme.containerQueries.up('sm')]: {
-        flexDirection: 'row',
-      },
-    })}
-  >
-    {/* タスクの一覧 */}
-  </Box>
-</Box>
+// 幅を測られる側の要素。中のコンテナクエリは、この要素の幅で切り替わる
+const TaskPane = styled('div')({ containerType: 'inline-size' });
+
+const TaskList = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  [theme.containerQueries.up('sm')]: {
+    flexDirection: 'row',
+  },
+}));
+
+<TaskPane>
+  <TaskList>{/* タスクの一覧 */}</TaskList>
+</TaskPane>;
 ```
 
-`sx`では、`@`で始まるキーで短く書けます。`@sm`はブレークポイントの値、`@600`は数、`@600/sidebar`は名前のコンテナを対象にします。
+1か所だけの調整を`sx`で書くときは、`@`で始まるキーで短く書けます。`@sm`はブレークポイントの値、`@600`は数、`@600/sidebar`は名前のコンテナを対象にします。
 
 ```tsx
 import Box from '@mui/material/Box';

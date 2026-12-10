@@ -1,7 +1,6 @@
-import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+import { Fragment } from 'react';
 
 // Chipのvariantにsoftを足す
 declare module '@mui/material/Chip' {
@@ -38,34 +37,42 @@ const theme = createTheme({
 
 const VARIANTS = ['filled', 'outlined', 'soft'] as const;
 
+// 入れ子のテーマの地と文字の色で囲み、variantを行、colorを列にして並べる箱。
+// 入れ子のテーマにはtheme.varsが無いので、(theme.vars ?? theme)で読む
+const Surface = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'auto repeat(5, max-content)',
+  columnGap: theme.spacing(1),
+  rowGap: theme.spacing(1.5),
+  alignItems: 'center',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 等幅のコードのラベル。右の余白で、Chipの列との間を空ける
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  paddingRight: theme.spacing(1),
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
 export default function ChipSoft() {
   return (
     <ThemeProvider theme={theme}>
-      <Box
-        sx={{
-          width: '100%',
-          display: 'grid',
-          gridTemplateColumns: 'auto repeat(5, max-content)',
-          columnGap: 1,
-          rowGap: 1.5,
-          alignItems: 'center',
-          p: 2,
-          borderRadius: 1,
-          bgcolor: 'background.default',
-          color: 'text.primary',
-        }}
-      >
+      <Surface>
         {VARIANTS.map((variant) => (
-          <Box key={variant} sx={{ display: 'contents' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 13, color: 'text.secondary', pr: 1 }}>
-              variant=&quot;{variant}&quot;
-            </Typography>
+          <Fragment key={variant}>
+            <CodeLabel>variant=&quot;{variant}&quot;</CodeLabel>
             {COLORS.map((color) => (
               <Chip key={color} label={color} color={color} variant={variant} size="small" />
             ))}
-          </Box>
+          </Fragment>
         ))}
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

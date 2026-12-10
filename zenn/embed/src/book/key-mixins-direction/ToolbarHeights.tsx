@@ -9,12 +9,12 @@ export default function ToolbarHeights() {
     <Stack spacing={2}>
       <AppBar position="static">
         <Toolbar>
-          <Typography sx={{ fontSize: 16 }}>Tasks (regular)</Typography>
+          <Typography>Tasks (regular)</Typography>
         </Toolbar>
       </AppBar>
       <AppBar position="static">
         <Toolbar variant="dense">
-          <Typography sx={{ fontSize: 16 }}>Tasks (dense)</Typography>
+          <Typography>Tasks (dense)</Typography>
         </Toolbar>
       </AppBar>
     </Stack>

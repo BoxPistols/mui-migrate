@@ -141,7 +141,7 @@ const theme = createTheme({
 
 `overline`の大文字への変換です。既定値は`'uppercase'`です。
 
-次の見本は、`caption`と`overline`を変えたテーマです。TextFieldの補足の文字、Stepperの数字、パネルの上の`overline`のラベルが変わります。
+次の見本は、`caption`と`overline`を変えたテーマです。入力欄の補足の文字（FormHelperText）、Stepperの数字、パネルの上の`overline`のラベルが変わります。入力欄は、ラベルを付けないOutlinedInputとFormHelperTextを、FormControlの中に並べて描いています。
 
 {{demo key-typography-labels/CaptionOverline}}
 

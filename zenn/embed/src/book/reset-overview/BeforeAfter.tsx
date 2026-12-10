@@ -1,5 +1,4 @@
 import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -14,7 +13,7 @@ import TableRow from '@mui/material/TableRow';
 import TextField from '@mui/material/TextField';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Shadows, Theme } from '@mui/material/styles';
 
 // 1pxの輪郭と、ごく薄い落ち影を重ねる。mui-migrate modernize の flat レシピと同じ式
@@ -102,11 +101,40 @@ const TASKS = [
   { title: 'Review budget', status: 'Done' },
 ];
 
+// 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする
+const Surface = styled(Stack)(({ theme }) => ({
+  flex: 1,
+  minWidth: 0,
+  padding: theme.spacing(1),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 面の見出し。どのテーマで描いたかを示す
+const ThemeName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 横に2つ並べ、幅を半分ずつ取る入力欄
+const HalfField = styled(TextField)({
+  flex: 1,
+  minWidth: 0,
+});
+
+// 左にChip、右にボタンを置く行
+const Actions = styled(Stack)({
+  alignItems: 'center',
+  justifyContent: 'space-between',
+});
+
 function Screen() {
   return (
     <Stack spacing={2}>
       <AppBar position="static">
         <Toolbar>
+          {/* 題が残りの幅を取り、ボタンを右に寄せる */}
           <Typography sx={{ flexGrow: 1 }}>Tasks</Typography>
           <Button color="inherit">New task</Button>
         </Toolbar>
@@ -115,18 +143,19 @@ function Screen() {
         <CardContent>
           <Stack spacing={2}>
             <Stack direction="row" spacing={1}>
-              <TextField label="Title" defaultValue="Write report" sx={{ flex: 1, minWidth: 0 }} />
-              <TextField select label="Status" defaultValue="open" sx={{ flex: 1, minWidth: 0 }}>
+              <HalfField label="Title" defaultValue="Write report" />
+              <HalfField select label="Status" defaultValue="open">
                 <MenuItem value="open">Open</MenuItem>
                 <MenuItem value="done">Done</MenuItem>
-              </TextField>
+              </HalfField>
             </Stack>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+            <Actions direction="row">
               <Chip label="Due Fri" />
-              <Box sx={{ flexGrow: 1 }} />
-              <Button variant="outlined">Cancel</Button>
-              <Button variant="contained">Save</Button>
-            </Stack>
+              <Stack direction="row" spacing={1}>
+                <Button variant="outlined">Cancel</Button>
+                <Button variant="contained">Save</Button>
+              </Stack>
+            </Actions>
           </Stack>
         </CardContent>
       </Card>
@@ -152,17 +181,15 @@ function Screen() {
 
 export default function BeforeAfter() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Stack direction="row" spacing={2} useFlexGap sx={{ width: '100%' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 1, bgcolor: 'background.default', color: 'text.primary', minWidth: 0 }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <Surface spacing={1}>
+            <ThemeName>{label}</ThemeName>
             <Screen />
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Stack>
   );
 }

@@ -112,7 +112,7 @@ const theme = createTheme({
 theme.spacing(2); // 'calc(2 * 0.5rem)'
 ```
 
-次の見本は、同じ`p: 2`と同じ`<Stack spacing={2}>`を、`spacing`の違う3つのテーマで描いたものです。
+次の見本は、同じ`theme.spacing(2)`の内側の余白と、同じ`<Stack spacing={2}>`を、`spacing`の違う3つのテーマで描いたものです。箱の余白は`styled()`の中で`padding: theme.spacing(2)`と書いています。`sx`の`p: 2`も同じ値になるので、見本のラベルには`p: 2 = …`と出しています。
 
 {{demo key-spacing/CustomSpacing}}
 

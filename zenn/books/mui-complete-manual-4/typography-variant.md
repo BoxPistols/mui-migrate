@@ -46,14 +46,14 @@ sxの`typography`を`variant`に移します。ただし`variant="h6"`にする�
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">createTheme()</code><div class="x3"><div><code class="x4">Anti-pattern: sx</code><p class="x5">Tasks</p><p class="x6">Updated 3 minutes ago</p></div><div><code class="x7">Correct: variant</code><p class="x8">Tasks</p><p class="x9">Updated 3 minutes ago</p></div></div></div><div class="x1"><code class="x2">h6: '1.1rem', body2: '0.8125rem' (13px)</code><div class="x3"><div><code class="x4">Anti-pattern: sx</code><p class="xa">Tasks</p><p class="x6">Updated 3 minutes ago</p></div><div><code class="x7">Correct: variant</code><p class="xb">Tasks</p><p class="xc">Updated 3 minutes ago</p></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:column;width:100%}.x1{padding:16px;border-radius:4px;border:1px solid;border-color:rgba(0,0,0,0.12);background-color:#fff;color:rgba(0,0,0,0.87)}.x2,.x4,.x7,.x5,.x6,.xa,.x9,.x8,.xb,.xc{margin:0}.x2,.x4,.x7,.x5,.x6,.xa,.x9,.x8{font-family:"Roboto","Helvetica","Arial",sans-serif}.x2,.x4,.x7,.x5,.x6,.xa,.x9{font-weight:400}.x2,.x4,.x7,.x5,.x6,.xa{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x2,.x4,.x7{display:block}.x2{margin-bottom:12px;font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.x4,.x7{margin-bottom:8px;font-family:monospace;font-size:12px}.x4{color:#d32f2f}.x7{color:#2e7d32}.x5{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;margin-bottom:16px}.x6{font-size:14px}.xa{font-size:1.1rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;line-height:1.6;letter-spacing:0.0075em;margin-bottom:16px}.x9{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x8{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;margin-bottom:16px}.xb{font-size:1.1rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;line-height:1.6;letter-spacing:0.0075em;margin-bottom:16px}.xc{font-size:0.8125rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;line-height:1.43;letter-spacing:0.01071em}.x3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><span class="x2">createTheme()</span><div class="x3"><div><span class="x4">Anti-pattern: sx</span><p class="x5">Tasks</p><p class="x6">Updated 3 minutes ago</p></div><div><span class="x7">Correct: variant</span><p class="x8">Tasks</p><p class="x9">Updated 3 minutes ago</p></div></div></div><div class="x1"><span class="x2">h6: '1.1rem', body2: '0.8125rem' (13px)</span><div class="x3"><div><span class="x4">Anti-pattern: sx</span><p class="xa">Tasks</p><p class="x6">Updated 3 minutes ago</p></div><div><span class="x7">Correct: variant</span><p class="xb">Tasks</p><p class="xc">Updated 3 minutes ago</p></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:column;width:100%}.x1{padding:16px;border:1px solid;border-color:rgba(0,0,0,0.12);border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x2,.x4,.x7,.x5,.x6,.xa,.x9,.x8,.xb,.xc{margin:0}.x2,.x4,.x7,.x5,.x6,.xa,.x9,.x8{font-family:"Roboto","Helvetica","Arial",sans-serif}.x2,.x4,.x7,.x5,.x6,.xa,.x9{font-weight:400}.x2,.x4,.x7{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.x2{display:block;margin-bottom:12px;font-family:monospace;color:rgba(0,0,0,0.6)}.x4{color:#d32f2f;display:block;margin-bottom:8px;font-family:monospace}.x7{color:#2e7d32;display:block;margin-bottom:8px;font-family:monospace}.x5,.x6,.xa{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x5{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;margin-bottom:16px}.x6{font-size:14px}.xa{font-size:1.1rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;line-height:1.6;letter-spacing:0.0075em;margin-bottom:16px}.x9{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x8{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;margin-bottom:16px}.xb{font-size:1.1rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;line-height:1.6;letter-spacing:0.0075em;margin-bottom:16px}.xc{font-size:0.8125rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;line-height:1.43;letter-spacing:0.01071em}.x3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
 ```
 
+:::details FollowTheme.tsx（コード、95行）
 ```tsx:FollowTheme.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // 既定のテーマと、テーマで文字の大きさを変えたもの（h6とbody2を小さくした）
 const THEMES = [
@@ -61,6 +61,39 @@ const THEMES = [
   { label: "h6: '1.1rem', body2: '0.8125rem' (13px)", theme: createTheme({ typography: { h6: { fontSize: '1.1rem' }, body2: { fontSize: '0.8125rem' } } }) },
 ];
 
+// 1つのテーマで描く面。入れ子のテーマの地の色と文字の色で描く
+const ThemeCard = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1.5),
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 2つの書き方を左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 書き方の名前。色はTypographyのcolorで渡す
+const PatternLabel = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  fontFamily: 'monospace',
+}));
+
+// 直す前の書き方
 function Before() {
   return (
     <>
@@ -71,6 +104,7 @@ function Before() {
   );
 }
 
+// 正解例の書き方
 function After() {
   return (
     <>
@@ -90,31 +124,30 @@ export default function FollowTheme() {
     <Stack spacing={2} sx={{ width: '100%' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
-            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
-              <Box>
-                <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'error.main' }}>
+          <ThemeCard>
+            <Caption variant="caption">{label}</Caption>
+            <Columns>
+              <div>
+                <PatternLabel variant="caption" color="error">
                   Anti-pattern: sx
-                </Typography>
+                </PatternLabel>
                 <Before />
-              </Box>
-              <Box>
-                <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'success.main' }}>
+              </div>
+              <div>
+                <PatternLabel variant="caption" color="success">
                   Correct: variant
-                </Typography>
+                </PatternLabel>
                 <After />
-              </Box>
-            </Box>
-          </Box>
+              </div>
+            </Columns>
+          </ThemeCard>
         </ThemeProvider>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
 ## 確かめ方
 

@@ -16,6 +16,10 @@ import Stepper from '@mui/material/Stepper';
 import Switch from '@mui/material/Switch';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// 部品を横に並べる行。幅が足りないときは折り返し、縦の中心をそろえる
+const ControlRow = styled(Stack)({ flexWrap: 'wrap', alignItems: 'center' });
 
 const STEPS = ['Draft', 'Review', 'Publish'];
 
@@ -28,7 +32,7 @@ export default function WhereItShows() {
           <Typography variant="subtitle1">Tasks</Typography>
         </Toolbar>
       </AppBar>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+      <ControlRow direction="row" spacing={2} useFlexGap>
         <Fab size="small" aria-label="Add task">
           <AddIcon />
         </Fab>
@@ -41,7 +45,7 @@ export default function WhereItShows() {
           <Button>Name</Button>
           <Button>Date</Button>
         </ButtonGroup>
-      </Stack>
+      </ControlRow>
       {/* maxItemsで畳むと、省略の印がgrey.100の地で出る */}
       <Breadcrumbs maxItems={2} aria-label="Location">
         <Link href="#home" underline="hover" color="inherit">
@@ -62,10 +66,10 @@ export default function WhereItShows() {
           </Step>
         ))}
       </Stepper>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+      <ControlRow direction="row" spacing={2} useFlexGap>
         <Switch slotProps={{ input: { 'aria-label': 'Notify me' } }} />
         <Switch disabled slotProps={{ input: { 'aria-label': 'Repeat weekly' } }} />
-      </Stack>
+      </ControlRow>
       <Slider defaultValue={30} disabled aria-label="Progress (locked)" />
       {/* 値のラベルの地はgrey.600。見本は動かないので、いつも出す */}
       <Slider defaultValue={60} valueLabelDisplay="on" aria-label="Progress" sx={{ mt: 3 }} />

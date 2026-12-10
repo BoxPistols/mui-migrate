@@ -98,6 +98,10 @@ const theme = createTheme({
 - `fontSize: 13`のとき、`body1`は`0.92857rem`（約14.9px）、`body2`は13px、`caption`は約11.1pxになります
 - `fontSize: 16`のとき、`body1`は約18.3px、`body2`は16pxになります
 
+入力欄のラベルの大きさも変わります。既定のテーマのTextFieldのラベルは`body1`の大きさで、入力欄の中から浮き上がって縮むと`scale(0.75)`で0.75倍に描かれます。既定では16pxが12pxに、`fontSize: 13`では約11.1pxに見えます。この本の勧める形（ラベルを枠の外の上に置く。「MUIリセット：入力欄のラベルを枠の外に置く」）では、ラベルの大きさを`pxToRem(14)`で書くので、`fontSize: 13`で13px、`fontSize: 16`で16pxになります。
+
+次の見本のラベルは、この書き方で入力欄の上に置いています。テーマを入れ子にした見本なので、FormControlの中にFormLabelとOutlinedInputを並べて、画面のコードで組んでいます。
+
 {{demo key-typography-base/FontSize}}
 
 部品のスタイルで`theme.typography.fontSize`を直接読むところは、v9.6.0にはありません。変わるのは、`pxToRem()`を通る値だけです。

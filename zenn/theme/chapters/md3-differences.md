@@ -44,7 +44,7 @@ MUIの`palette`は、色ごとに`main`、`light`、`dark`、`contrastText`の4�
 
 MUIには、MD2の役割にあってMD3に無い`warning`、`info`、`success`もあります。MD3の色の役割にこの3つは無いので、MD3に寄せるときも残しておきます。
 
-次の見本は、左が既定のテーマ、右がMD3の基準の配色の色を、対応するキーに入れただけのテーマです。色は変わりますが、角、影、文字の大文字、Switchの形はMD2のままです。
+次の見本は、左が既定のテーマ、右がMD3の基準の配色の色を、対応するキーに入れただけのテーマです。色は変わりますが、角、影、文字の大文字、Switchの形はMD2のままです。入力欄は、ラベルを入力欄の上に置く形（FormLabelとOutlinedInput）で描いています。ラベルの色は`palette.text.secondary`（on surface variantを入れたキー）です。
 
 {{demo md3-differences/ColorMapping}}
 
@@ -212,7 +212,8 @@ TextFieldとMenuは、MD3でも4dpで、MUIの既定と同じです。MD3に寄�
 
 左のテーマで起きていることは次のとおりです。
 
-- TextFieldのラベルの切り欠きが、左上の曲線の途中にかかる。OutlinedInputの枠（`fieldset`）は左右に`padding: '0 8px'`の固定の余白を持ち、ラベルの切り欠き（`legend`）はその内側から始まる（`OutlinedInput/NotchedOutline.js`）。ラベルは`translate(14px, -9px) scale(0.75)`の固定の位置に置かれる（`InputLabel/InputLabel.js`）。角が28pxだと、曲線の範囲が切り欠きの始まりより広くなり、曲線が途中で切れる
+- 入力欄（OutlinedInput）の角も28pxになる。MD3のTextFieldは4dpなので、MD3より丸くなる
+- 既定のテーマの浮き上がるラベルを使っている画面では、ラベルの切り欠きが、左上の曲線の途中にかかる。OutlinedInputの枠（`fieldset`）は左右に`padding: '0 8px'`の固定の余白を持ち、ラベルの切り欠き（`legend`）はその内側から始まる（`OutlinedInput/NotchedOutline.js`）。ラベルは`translate(14px, -9px) scale(0.75)`の固定の位置に置かれる（`InputLabel/InputLabel.js`）。角が28pxだと、曲線の範囲が切り欠きの始まりより広くなり、曲線が途中で切れる。見本の入力欄はラベルを付けないOutlinedInputなので、切り欠きは出ていない。ラベルを枠の外の上に置く形（「MUIリセット：入力欄のラベルを枠の外に置く」）では切り欠きを開けないので、この重なりは起きない
 - Menuの面（Popoverの`Paper`）は`overflowX: 'hidden'`なので、角の内側にはみ出す選択中の項目の地が、曲線で切られる。MenuItemは角を持たないので、選択中やポインターを乗せたときの地の角が曲線に合わない
 - 2行以上のAlertも28pxの角になる
 - `sx={{ borderRadius: 1 }}`のように数で書いた角は、`shape.borderRadius`の倍になる（`@mui/system`の`borders.js`）。既存のコードの`borderRadius: 2`は56pxになる
@@ -381,7 +382,7 @@ MD3の部品の寸法と、v9.6.0の近い部品の寸法を並べました。MD
 | MD3の部品 | MD3の寸法と色 | Material UI v9.6.0の近い部品 | v9.6.0の寸法と色 |
 | --- | --- | --- | --- |
 | Button（filled） | 高さ40px、角は完全な丸、地はprimary、影なし | Button（`contained`） | 高さ36.5px（`padding: '6px 16px'`と行の高さ1.75）、角4px、地は`primary.main`、影は`shadows[2]` |
-| Button（tonal、elevated） | tonalは地がsecondary container、elevatedは地がsurface container lowで影が高さ1 | 無い | `variant`を足すか`sx`で描く |
+| Button（tonal、elevated） | tonalは地がsecondary container、elevatedは地がsurface container lowで影が高さ1 | 無い | テーマに`variant`を足すか、`styled`の部品で描く |
 | FAB | 56px、角16px、地はprimary container、高さ3 | Fab | 56px、丸、地は`primary.main`（`color="primary"`のとき）、`shadows[6]` |
 | Navigation bar | 高さ80px、地はsurface container、選択中のアイコンの後ろに64×32pxの印 | BottomNavigation | 高さ56px、選択中は文字とアイコンの色が`primary.main`になるだけ |
 | Navigation rail | 画面の横に縦に並ぶナビゲーション | 無い | Drawerか、Listで作る |
@@ -403,7 +404,7 @@ SwitchとNavigation barは、色だけでなく形が違います。テーマの
 
 | 症状 | 原因（v9.6.0のソース） | 避け方 |
 | --- | --- | --- |
-| TextFieldのラベルの切り欠きが、角の曲線にかかる | 切り欠きの位置とラベルの位置が固定のpx（`NotchedOutline.js`の`padding: '0 8px'`、`InputLabel.js`の`translate(14px, -9px)`） | MD3でもTextFieldは4dp。`shape.borderRadius`を上げず、OutlinedInputの角を変えない |
+| 既定の浮き上がるラベルのTextFieldで、ラベルの切り欠きが角の曲線にかかる | 切り欠きの位置とラベルの位置が固定のpx（`NotchedOutline.js`の`padding: '0 8px'`、`InputLabel.js`の`translate(14px, -9px)`） | MD3でもTextFieldは4dp。`shape.borderRadius`を上げず、OutlinedInputの角を変えない。ラベルを枠の外の上に置く形では、切り欠きが無いので起きない |
 | Menuの選択中の項目の地が、角の曲線で切られる | Popoverの面は`overflowX: 'hidden'`、MenuItemは角を持たない | Menuの角を4pxのままにする。MD3のMenuも4dp |
 | 既存の`sx={{ borderRadius: 2 }}`が大きくなる | `sx`の数は`shape.borderRadius`の倍（`@mui/system/borders`） | `shape.borderRadius`を変えない。固定したいところは`'8px'`のように文字で書く |
 | `variant="contained"`のButtonGroupの影の角が四角い | 影はグループの外側の箱に付き、箱の角は`shape.borderRadius` | `MuiButtonGroup`の`root`にも角を書く |

@@ -1,7 +1,6 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // 既定のテーマと、テーマで文字の大きさを変えたもの（h6とbody2を小さくした）
 const THEMES = [
@@ -9,6 +8,39 @@ const THEMES = [
   { label: "h6: '1.1rem', body2: '0.8125rem' (13px)", theme: createTheme({ typography: { h6: { fontSize: '1.1rem' }, body2: { fontSize: '0.8125rem' } } }) },
 ];
 
+// 1つのテーマで描く面。入れ子のテーマの地の色と文字の色で描く
+const ThemeCard = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1.5),
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 2つの書き方を左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 書き方の名前。色はTypographyのcolorで渡す
+const PatternLabel = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  fontFamily: 'monospace',
+}));
+
+// 直す前の書き方
 function Before() {
   return (
     <>
@@ -19,6 +51,7 @@ function Before() {
   );
 }
 
+// 正解例の書き方
 function After() {
   return (
     <>
@@ -38,25 +71,23 @@ export default function FollowTheme() {
     <Stack spacing={2} sx={{ width: '100%' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
-            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
-              <Box>
-                <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'error.main' }}>
+          <ThemeCard>
+            <Caption variant="caption">{label}</Caption>
+            <Columns>
+              <div>
+                <PatternLabel variant="caption" color="error">
                   Anti-pattern: sx
-                </Typography>
+                </PatternLabel>
                 <Before />
-              </Box>
-              <Box>
-                <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'success.main' }}>
+              </div>
+              <div>
+                <PatternLabel variant="caption" color="success">
                   Correct: variant
-                </Typography>
+                </PatternLabel>
                 <After />
-              </Box>
-            </Box>
-          </Box>
+              </div>
+            </Columns>
+          </ThemeCard>
         </ThemeProvider>
       ))}
     </Stack>

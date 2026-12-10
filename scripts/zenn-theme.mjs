@@ -131,6 +131,9 @@ function embed(html) {
   return `\`\`\`html-embed\n${html}\n\`\`\``;
 }
 
+// これより長いデモのコードは、折りたたんで出す
+const FOLD_LINES = 40;
+
 // この本で書いたデモ。描いた見本（あれば）とコードを出す
 function demoBlock(name) {
   const file = path.join(BOOK_DEMOS, `${name}.tsx`);
@@ -139,7 +142,11 @@ function demoBlock(name) {
   const view = path.join(EMBEDS, `${name}.html`);
   const parts = [];
   if (fs.existsSync(view)) parts.push(`\`\`\`html-embed\n${fs.readFileSync(view, "utf8").trim()}\n\`\`\``);
-  parts.push(`\`\`\`tsx:${path.posix.basename(name)}.tsx\n${source}\n\`\`\``);
+  const fileName = `${path.posix.basename(name)}.tsx`;
+  const code = `\`\`\`tsx:${fileName}\n${source}\n\`\`\``;
+  const lines = source.split("\n").length;
+  // 長いコードは折りたたむ。見本のすぐ下に本文の続きが来るようにする（公式のデモと同じ扱い）
+  parts.push(lines > FOLD_LINES ? `:::details ${fileName}（コード、${lines}行）\n${code}\n:::` : code);
   return parts.join("\n\n");
 }
 

@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
@@ -54,6 +53,21 @@ const StatusLabel = styled('span', {
   ],
 }));
 
+// タスクの行。並べ方はStackのprops（direction、spacing）で書き、枠と余白をここに書く
+const TaskRow = styled(Stack)(({ theme }) => ({
+  alignItems: 'center',
+  padding: theme.spacing(1, 1.5),
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  borderRadius: (theme.vars ?? theme).shape.borderRadius,
+}));
+
+// 題は残りの幅を取る。minWidth: 0が無いと、長い題が省略されずに行からはみ出す
+const TaskTitle = styled(Typography)({
+  flex: 1,
+  minWidth: 0,
+});
+
 const TASKS: { title: string; status: Status }[] = [
   { title: 'Plan the sprint', status: 'done' },
   { title: 'Write tests', status: 'doing' },
@@ -65,18 +79,13 @@ export default function StyledVariants() {
   return (
     <Stack spacing={1} sx={{ width: '100%', maxWidth: 420 }}>
       {TASKS.map((task) => (
-        <Box
-          key={task.title}
-          sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 1.5, py: 1, border: 1, borderColor: 'divider', borderRadius: 1 }}
-        >
-          <Typography sx={{ flex: 1, minWidth: 0 }} noWrap>
-            {task.title}
-          </Typography>
+        <TaskRow key={task.title} direction="row" spacing={1.5} useFlexGap>
+          <TaskTitle noWrap>{task.title}</TaskTitle>
           <StatusLabel status={task.status}>{task.status}</StatusLabel>
-        </Box>
+        </TaskRow>
       ))}
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+        <Typography variant="body2" color="textSecondary">
           size=&quot;sm&quot;
         </Typography>
         <StatusLabel status="doing" size="sm">

@@ -4,6 +4,8 @@ title: "テーマのキー：sxの色と枠"
 
 `unstable_sxConfig`のうち、色（`color`・`bgcolor`・`backgroundColor`）、枠（`border`で始まるキーと`outline`・`outlineColor`）、角の丸み（`borderRadius`）、影（`boxShadow`）のキーを説明します。色のキーは`palette`、角の丸みは`shape.borderRadius`、影は`shadows`を読みます。値はMaterial UI v9.6.0の既定のテーマのものです。表の全体の仕組みは「テーマのキー：unstable_sxConfigの仕組み」の章にあります。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## キーの一覧
 
 {{keys unstable_sxConfig.color unstable_sxConfig.bgcolor unstable_sxConfig.backgroundColor unstable_sxConfig.border unstable_sxConfig.borderTop unstable_sxConfig.borderRight unstable_sxConfig.borderBottom unstable_sxConfig.borderLeft unstable_sxConfig.borderColor unstable_sxConfig.borderTopColor unstable_sxConfig.borderRightColor unstable_sxConfig.borderBottomColor unstable_sxConfig.borderLeftColor unstable_sxConfig.outline unstable_sxConfig.outlineColor unstable_sxConfig.borderRadius unstable_sxConfig.boxShadow}}

@@ -1,38 +1,76 @@
-import Box from '@mui/material/Box';
+// このデモはsxのキー（width・maxWidth）の説明なので、上のバーの幅だけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { CSSProperties } from 'react';
-import type { SystemStyleObject, Theme } from '@mui/system';
+import { styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
 
-// 上はsxの値、下は同じ結果をCSSで書いたバー。0〜1の数は割合、それより大きい数はpxになる
-const ROWS: { sx: string; css: string; left: SystemStyleObject<Theme>; right: CSSProperties }[] = [
-  { sx: 'width: 0.5', css: 'width: 50%', left: { width: 0.5 }, right: { width: '50%' } },
-  { sx: 'width: 1', css: 'width: 100%', left: { width: 1 }, right: { width: '100%' } },
-  { sx: 'width: 120', css: 'width: 120px', left: { width: 120 }, right: { width: 120 } },
-  { sx: "width: 1, maxWidth: 'sm'", css: 'width: 100%; max-width: 600px', left: { width: 1, maxWidth: 'sm' }, right: { width: '100%', maxWidth: 600 } },
-];
+const BAR_HEIGHT = 12;
 
-function Bar({ sx, style, label }: { sx?: SystemStyleObject<Theme>; style?: CSSProperties; label: string }) {
+// 上はsxの値、下は同じ結果をCSSで書いたバー。2本を1組として枠で囲む
+const Pair = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(1),
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+const BarLabel = styled(Typography)({
+  fontFamily: 'monospace',
+}) as typeof Typography;
+
+// 幅を書く前のバー。幅は、上はsx、下はstyleで足す
+const Bar = styled('div')(({ theme }) => ({
+  height: BAR_HEIGHT,
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+}));
+
+function LabeledBar({ label, children }: { label: string; children: ReactNode }) {
   // ラベルはバーの外に置く。幅の狭いバーでも読めるようにする
   return (
     <div>
-      <Typography variant="caption" component="div" sx={{ fontFamily: 'monospace' }}>
+      <BarLabel variant="caption" component="div">
         {label}
-      </Typography>
-      <Box sx={{ height: 12, bgcolor: 'primary.main', ...sx }} style={style} />
+      </BarLabel>
+      {children}
     </div>
   );
 }
 
+// 0〜1の数は割合、それより大きい数はpxになる
 export default function SizeEquals() {
   return (
     <Stack spacing={1}>
-      {ROWS.map((row) => (
-        <Stack key={row.sx} spacing={0.5} sx={{ p: 1, border: 1, borderColor: 'divider' }}>
-          <Bar sx={row.left} label={`sx: ${row.sx}`} />
-          <Bar style={row.right} label={`CSS: ${row.css}`} />
-        </Stack>
-      ))}
+      <Pair spacing={0.5}>
+        <LabeledBar label="sx: width: 0.5">
+          <Bar sx={{ width: 0.5 }} />
+        </LabeledBar>
+        <LabeledBar label="CSS: width: 50%">
+          <Bar style={{ width: '50%' }} />
+        </LabeledBar>
+      </Pair>
+      <Pair spacing={0.5}>
+        <LabeledBar label="sx: width: 1">
+          <Bar sx={{ width: 1 }} />
+        </LabeledBar>
+        <LabeledBar label="CSS: width: 100%">
+          <Bar style={{ width: '100%' }} />
+        </LabeledBar>
+      </Pair>
+      <Pair spacing={0.5}>
+        <LabeledBar label="sx: width: 120">
+          <Bar sx={{ width: 120 }} />
+        </LabeledBar>
+        <LabeledBar label="CSS: width: 120px">
+          <Bar style={{ width: 120 }} />
+        </LabeledBar>
+      </Pair>
+      <Pair spacing={0.5}>
+        <LabeledBar label="sx: width: 1, maxWidth: 'sm'">
+          <Bar sx={{ width: 1, maxWidth: 'sm' }} />
+        </LabeledBar>
+        <LabeledBar label="CSS: width: 100%; max-width: 600px">
+          <Bar style={{ width: '100%', maxWidth: 600 }} />
+        </LabeledBar>
+      </Pair>
     </Stack>
   );
 }

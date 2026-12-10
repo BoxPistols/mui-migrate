@@ -1,65 +1,76 @@
-import type { CSSProperties, ElementType } from 'react';
 import Avatar from '@mui/material/Avatar';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
-import Stack, { type StackOwnProps } from '@mui/material/Stack';
+import Stack, { type StackProps } from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { OverridableComponent, OverrideProps } from '@mui/material/OverridableComponent';
 import { styled } from '@mui/material/styles';
+// theme.varsを型で読めるようにする。プロジェクトのどこか1つのファイルにあれば足りる
+import type {} from '@mui/material/themeCssVarsAugmentation';
 
-// 並べ方の部品が受け取るprops。名前はTailwind CSSのクラスに寄せる（gap-2、items-center、justify-between、flex-wrap）
-interface FlexOwnProps extends Omit<StackOwnProps, 'direction' | 'spacing'> {
-  gap?: StackOwnProps['spacing'];
-  align?: CSSProperties['alignItems'];
-  justify?: CSSProperties['justifyContent'];
-  wrap?: boolean;
+// 並べ方の部品。向きとuseFlexGapは部品が決めるので、使う側からは渡せないようにする
+type FlexProps = Omit<StackProps, 'direction' | 'useFlexGap'>;
+
+// 横に並べ、縦の中央にそろえる（Tailwind CSSのflex items-center gap-2）
+const RowRoot = styled(Stack)({ alignItems: 'center' });
+
+function Row(props: FlexProps) {
+  return <RowRoot direction="row" spacing={1} useFlexGap {...props} />;
 }
 
-interface FlexTypeMap<AdditionalProps = {}, RootComponent extends ElementType = 'div'> {
-  props: AdditionalProps & FlexOwnProps;
-  defaultComponent: RootComponent;
+// 縦に並べる（flex flex-col gap-2）
+function Column(props: FlexProps) {
+  return <Stack spacing={1} useFlexGap {...props} />;
 }
 
-type FlexProps = OverrideProps<FlexTypeMap, 'div'> & { component?: ElementType };
+// 横に並べ、入りきらないぶんを折り返す（flex flex-wrap items-center gap-2）
+const ClusterRoot = styled(Stack)({ alignItems: 'center', flexWrap: 'wrap' });
 
-// Stackを包み、向きと既定値だけを決める。component・ref・sxはStackへそのまま渡す
-function createFlex(direction: 'row' | 'column', defaults: Partial<FlexOwnProps>) {
-  function Flex({ gap = 1, align, justify, wrap = false, sx, ...other }: FlexProps) {
-    return (
-      <Stack
-        direction={direction}
-        spacing={gap}
-        useFlexGap
-        sx={[
-          {
-            alignItems: align ?? defaults.align,
-            justifyContent: justify ?? defaults.justify,
-            flexWrap: wrap || defaults.wrap ? 'wrap' : 'nowrap',
-          },
-          // 使う側のsxは、配列にして後ろへ足す（オブジェクト・関数・配列のどれでもよい）
-          ...(Array.isArray(sx) ? sx : [sx]),
-        ]}
-        {...other}
-      />
-    );
-  }
-  return Flex as OverridableComponent<FlexTypeMap>;
+function Cluster(props: FlexProps) {
+  return <ClusterRoot direction="row" spacing={1} useFlexGap {...props} />;
 }
 
-const Row = createFlex('row', { align: 'center' });
-const Column = createFlex('column', {});
-const Cluster = createFlex('row', { align: 'center', wrap: true });
-
-// 中身を縦横の中央に置く
+// 中身を縦横の中央に置く（flex items-center justify-center）
 const Center = styled('div')({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
 });
 
-// Rowの中で残りの幅を埋め、後ろの要素を右端へ寄せる
+// Rowの中で残りの幅を埋め、後ろの要素を右端へ寄せる（flex-auto）
 const Spacer = styled('div')({ flex: '1 1 auto' });
+
+// ここから下は、この画面の部品。並べ方の部品に見た目を足し、役目の名前を付ける
+const AVATAR_SIZE = 28;
+const DROP_ZONE_HEIGHT = 72;
+
+const TaskList = styled(Column)({
+  margin: 0,
+  padding: 0,
+  listStyle: 'none',
+});
+
+const TaskRow = styled(Row)(({ theme }) => ({
+  padding: theme.spacing(1.5),
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.vars.shape.borderRadius,
+}));
+
+const AssigneeAvatar = styled(Avatar)(({ theme }) => ({
+  width: AVATAR_SIZE,
+  height: AVATAR_SIZE,
+  fontSize: theme.typography.body2.fontSize,
+}));
+
+// minWidth: 0が無いと、長い題が省略されずに行を押し広げる
+const TaskTitle = styled(Typography)({ minWidth: 0 });
+
+const DropZone = styled(Center)(({ theme }) => ({
+  height: DROP_ZONE_HEIGHT,
+  border: '1px dashed',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.vars.shape.borderRadius,
+}));
 
 const TASKS = [
   { title: 'Write tests', assignee: 'A', tags: ['backend', 'ci'] },
@@ -68,7 +79,7 @@ const TASKS = [
 
 export default function Primitives() {
   return (
-    <Column gap={2} sx={{ width: '100%', maxWidth: 560 }}>
+    <Column spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
       <Row>
         <Typography variant="h6" component="h2">
           Tasks
@@ -81,27 +92,25 @@ export default function Primitives() {
           Add task
         </Button>
       </Row>
-      <Column component="ul" gap={1} sx={{ m: 0, p: 0, listStyle: 'none' }}>
+      <TaskList component="ul">
         {TASKS.map((task) => (
-          <Row component="li" key={task.title} gap={1.5} sx={{ p: 1.5, border: 1, borderColor: 'divider', borderRadius: 1 }}>
-            <Avatar sx={{ width: 28, height: 28, fontSize: 14 }}>{task.assignee}</Avatar>
-            <Typography sx={{ minWidth: 0 }} noWrap>
-              {task.title}
-            </Typography>
+          <TaskRow component="li" key={task.title} spacing={1.5}>
+            <AssigneeAvatar>{task.assignee}</AssigneeAvatar>
+            <TaskTitle noWrap>{task.title}</TaskTitle>
             <Spacer />
-            <Cluster gap={0.5}>
+            <Cluster spacing={0.5}>
               {task.tags.map((tag) => (
                 <Chip key={tag} label={tag} size="small" />
               ))}
             </Cluster>
-          </Row>
+          </TaskRow>
         ))}
-      </Column>
-      <Center sx={{ height: 72, border: 1, borderStyle: 'dashed', borderColor: 'divider', borderRadius: 1 }}>
-        <Box component="span" sx={{ color: 'text.secondary', fontSize: 14 }}>
+      </TaskList>
+      <DropZone>
+        <Typography variant="body2" component="span" color="textSecondary">
           Drop files here
-        </Box>
-      </Center>
+        </Typography>
+      </DropZone>
     </Column>
   );
 }

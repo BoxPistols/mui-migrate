@@ -30,9 +30,9 @@ export const theme = createTheme(
 
 作ったテーマは、いつもどおり`ThemeProvider`でアプリを包んで渡します。公式のページの例では、TablePaginationの1ページの行数や件数の表示が、渡したlocaleの言語に変わります。
 
-公式のページに書かれている注意は次のとおりです。
-
 {{demo tour-localization-and-testing/JapaneseLocale}}
+
+公式のページに書かれている注意は次のとおりです。
 
 - Data GridとData Grid Proは、独自のlocalizationのページを持っています
 - 訳を自分で作るときや、英語の文言を変えたいときは、GitHubにあるlocaleのファイル（`packages/mui-material/src/locale/index.ts`）をプロジェクトに写し、直してから、そのファイルのlocaleをimportします
@@ -140,6 +140,8 @@ test('adds and deletes a task', async () => {
 ```
 
 `getByRole`は、当たる要素が無いと例外を投げてテストを落とします。そのため、TextFieldの`label`やIconButtonの`aria-label`を付け忘れると、このテストは要素を見つけられずに落ちます。アクセシビリティの指定は[アクセシビリティ](accessibility.md)で扱っています。
+
+ラベルを入力欄の上に置くテーマ（[フォームを作る](forms.md)）を入れても、このテストは書き換えずに済みます。テーマが変えるのはラベルの場所と大きさだけです。TextFieldのラベルは`<label>`要素のままで、`for`で入力欄の`id`に結び付いているので、`getByRole('textbox', { name: 'Task name' })`や`getByLabelText('Task name')`で同じ入力欄が見つかります。
 
 ## つまずきやすい点
 

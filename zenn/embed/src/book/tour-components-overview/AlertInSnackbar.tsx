@@ -6,13 +6,13 @@ import Typography from '@mui/material/Typography';
 export default function AlertInSnackbar() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 420 }}>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+      <Typography variant="body2" color="textSecondary">
         Alert inside Snackbar (variant=&quot;filled&quot;)
       </Typography>
       <Alert onClose={() => {}} severity="success" variant="filled">
         Task added
       </Alert>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+      <Typography variant="body2" color="textSecondary">
         Alert in the page flow
       </Typography>
       <Alert severity="success">Task added</Alert>

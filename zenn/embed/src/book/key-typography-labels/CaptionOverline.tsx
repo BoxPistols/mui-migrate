@@ -1,11 +1,12 @@
-import Box from '@mui/material/Box';
+import FormControl from '@mui/material/FormControl';
+import FormHelperText from '@mui/material/FormHelperText';
+import OutlinedInput from '@mui/material/OutlinedInput';
 import Stack from '@mui/material/Stack';
 import Step from '@mui/material/Step';
 import StepLabel from '@mui/material/StepLabel';
 import Stepper from '@mui/material/Stepper';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 // captionはFormHelperTextとStepIconの数字に、overlineはTypographyだけで使われる
 const customTheme = createTheme({
@@ -20,22 +21,44 @@ const PANELS: Array<[string, Theme]> = [
   ['caption: 13px, overline: 500', customTheme],
 ];
 
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+const FIELD_MAX_WIDTH = 280;
+
+// 入力欄と、その下の補足の文字。箱の幅に合わせて縮み、広い箱では伸びすぎない
+const NameField = styled(FormControl)({
+  width: '100%',
+  maxWidth: FIELD_MAX_WIDTH,
+});
+
 export default function CaptionOverline() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
-      {PANELS.map(([label, theme]) => (
+      {PANELS.map(([label, theme], index) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
-            <Typography variant="overline" component="p" color="textSecondary">
-              {label}
-            </Typography>
-            <TextField
-              size="small"
-              label="Task name"
-              helperText="Use a short verb phrase."
-              sx={{ mb: 2, width: '100%', maxWidth: 280 }}
-            />
-            <Stepper activeStep={1} sx={{ mb: 2 }}>
+          <Surface spacing={2} useFlexGap>
+            <div>
+              <Typography variant="overline" component="p" color="textSecondary">
+                {label}
+              </Typography>
+              <NameField size="small">
+                <OutlinedInput
+                  placeholder="Task name"
+                  inputProps={{ 'aria-label': 'Task name' }}
+                  aria-describedby={`caption-overline-help-${index}`}
+                />
+                <FormHelperText id={`caption-overline-help-${index}`}>Use a short verb phrase.</FormHelperText>
+              </NameField>
+            </div>
+            <Stepper activeStep={1}>
               <Step>
                 <StepLabel>Draft</StepLabel>
               </Step>
@@ -49,7 +72,7 @@ export default function CaptionOverline() {
             <Typography variant="caption" component="p">
               Updated 5 minutes ago
             </Typography>
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>

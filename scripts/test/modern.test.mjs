@@ -1,0 +1,67 @@
+// 既定の見た目を直すレシピ（modern/recipes.mjs）の形と、書き出すファイルの中身を確かめる。
+// 実行: node --test scripts/test/modern.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { DEFAULTS, RECIPES, RECIPE_IDS, buildOptions, merge, resolve, toSource } from "../../modern/recipes.mjs";
+
+const ts = createRequire(import.meta.url)("typescript");
+
+test("レシピは8つで、どれも題と不満と設定を持つ", () => {
+  assert.deepEqual(RECIPE_IDS, ["flat", "ripple", "compact", "corners", "text", "spacing", "label", "motion"]);
+  for (const recipe of RECIPES) {
+    assert.ok(recipe.title && recipe.complaint, recipe.id);
+    const options = recipe.build(resolve());
+    assert.ok(options && typeof options === "object" && Object.keys(options).length > 0, recipe.id);
+  }
+});
+
+test("labelのレシピは、ラベルを枠の外の上に置き、枠の切れ目を作らない", () => {
+  const { components } = buildOptions({ recipes: ["label"] });
+  assert.deepEqual(components.MuiInputLabel.defaultProps, { shrink: true });
+  assert.deepEqual(components.MuiOutlinedInput.defaultProps, { notched: false });
+  // スタイルはテーマを受け取る関数。本の章に書いた値と同じであること
+  const theme = { typography: { pxToRem: (px) => `${px / 16}rem` } };
+  assert.deepEqual(components.MuiInputLabel.styleOverrides.root({ theme }), {
+    position: "relative",
+    transform: "none",
+    maxWidth: "100%",
+    marginBottom: 4,
+    pointerEvents: "auto",
+    fontSize: "0.875rem",
+    lineHeight: 1.5,
+  });
+  assert.deepEqual(components.MuiFormHelperText.styleOverrides.contained, { marginLeft: 0, marginRight: 0 });
+});
+
+test("レシピを重ねても、先に入れたレシピの設定が残る", () => {
+  const all = buildOptions();
+  for (const recipe of RECIPES) {
+    const own = recipe.build(resolve());
+    for (const name of Object.keys(own.components ?? {})) assert.ok(all.components[name], `${recipe.id}: ${name}`);
+  }
+  assert.deepEqual(merge({ a: { b: 1, c: 2 } }, { a: { c: 3 } }), { a: { b: 1, c: 3 } });
+});
+
+test("motionのレシピは、reducedMotionを書かない指定のときにmotionのキーを出さない", () => {
+  assert.equal(buildOptions({ recipes: ["motion"] }).motion.reducedMotion, "system");
+  assert.equal(buildOptions({ recipes: ["motion"], reducedMotion: false }).motion, undefined);
+});
+
+test("無いレシピと、決まっていない指定は断る", () => {
+  assert.throws(() => resolve({ recipes: ["flat", "nothing"] }), /レシピがありません/);
+  assert.throws(() => resolve({ density: "tight" }), /density/);
+  assert.throws(() => resolve({ focusRing: "outline" }), /focusRing/);
+  assert.deepEqual(resolve({ radius: undefined }).recipes, DEFAULTS.recipes);
+});
+
+test("書き出すファイルは、TypeScriptとして構文の誤りが無い", () => {
+  for (const params of [{}, { recipes: ["label"] }, { density: "enhance" }, { focusRing: "css", reducedMotion: false }]) {
+    const source = toSource(params);
+    const { diagnostics } = ts.transpileModule(source, { reportDiagnostics: true, compilerOptions: { module: ts.ModuleKind.ESNext } });
+    assert.deepEqual(diagnostics.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")), [], JSON.stringify(params));
+    assert.match(source, /export function createModernTheme/);
+  }
+  assert.match(toSource({ recipes: ["label"] }), /\/\/ {3}label: /);
+  assert.doesNotMatch(toSource({ recipes: ["label"] }), /\/\/ {3}flat: /);
+});

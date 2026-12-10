@@ -1,9 +1,8 @@
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
+import { Fragment } from 'react';
 
 // テーマの型にbrandを足す（同じ宣言は、ほかのデモにもある）
 declare module '@mui/material/styles' {
@@ -36,14 +35,76 @@ const dark = createTheme({
 });
 
 const SHADES = ['light', 'main', 'dark', 'contrastText'] as const;
+type Shade = (typeof SHADES)[number];
+
+// 色の値の横に置く四角の1辺
+const SWATCH_SIZE = 16;
+
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地と文字の色で囲む箱。入れ子のテーマにはtheme.varsが無いので、(theme.vars ?? theme)で読む
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 等幅のコードのラベル
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+}));
+
+// brandの4つの色の名前と値を、2列に並べる一覧
+const ShadeList = styled('dl')(({ theme }) => ({
+  margin: 0,
+  display: 'grid',
+  gridTemplateColumns: 'auto 1fr',
+  columnGap: theme.spacing(1.5),
+  rowGap: theme.spacing(0.5),
+}));
+
+const ShadeName = styled('dt')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+}));
+
+const ShadeValue = styled('dd')(({ theme }) => ({
+  ...theme.typography.caption,
+  margin: 0,
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  fontFamily: 'monospace',
+}));
+
+// 色の見本の四角。地の色は、shadeごとにテーマのpalette.brandから読む。
+// shadeは見た目のためだけのpropsなので、divには渡さない
+const Swatch = styled('div', { shouldForwardProp: (prop) => prop !== 'shade' })<{ shade: Shade }>(({ theme }) => ({
+  width: SWATCH_SIZE,
+  height: SWATCH_SIZE,
+  // shape.borderRadiusは数か文字。sxのborderRadius: 0.5と同じ計算にする
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 0.5 : `calc(${theme.shape.borderRadius} * 0.5)`,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  variants: SHADES.map((shade) => ({
+    props: { shade },
+    style: { backgroundColor: (theme.vars ?? theme).palette.brand[shade] },
+  })),
+}));
 
 function Column({ theme }: { theme: Theme }) {
   return (
     <ThemeProvider theme={theme}>
-      <Stack spacing={1.5} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-        <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 13 }}>
-          mode: {theme.palette.mode}
-        </Typography>
+      <Surface spacing={1.5}>
+        <CodeLabel>mode: {theme.palette.mode}</CodeLabel>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
           <Button variant="contained" color="brand">
             Save
@@ -53,29 +114,27 @@ function Column({ theme }: { theme: Theme }) {
           </Button>
           <Chip label="In progress" color="brand" />
         </Stack>
-        <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: 1.5, rowGap: 0.5 }}>
+        <ShadeList>
           {SHADES.map((shade) => (
-            <Box key={shade} sx={{ display: 'contents' }}>
-              <Box component="dt" sx={{ fontFamily: 'monospace', fontSize: 13 }}>
-                brand.{shade}
-              </Box>
-              <Box component="dd" sx={{ m: 0, display: 'flex', alignItems: 'center', gap: 1, fontFamily: 'monospace', fontSize: 13 }}>
-                <Box sx={{ width: 16, height: 16, borderRadius: 0.5, border: 1, borderColor: 'divider', bgcolor: `brand.${shade}` }} />
+            <Fragment key={shade}>
+              <ShadeName>brand.{shade}</ShadeName>
+              <ShadeValue>
+                <Swatch shade={shade} />
                 {theme.palette.brand[shade]}
-              </Box>
-            </Box>
+              </ShadeValue>
+            </Fragment>
           ))}
-        </Box>
-      </Stack>
+        </ShadeList>
+      </Surface>
     </ThemeProvider>
   );
 }
 
 export default function BrandLightDark() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       <Column theme={light} />
       <Column theme={dark} />
-    </Box>
+    </Columns>
   );
 }

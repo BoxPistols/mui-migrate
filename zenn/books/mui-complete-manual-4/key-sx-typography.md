@@ -4,6 +4,8 @@ title: "テーマのキー：sxの文字"
 
 `unstable_sxConfig`のうち、文字のキー（`typography`・`font`・`fontFamily`・`fontSize`・`fontStyle`・`fontWeight`）を説明します。`font`以外はどれも`theme.typography`を読み、`font`はCSSテーマ変数を有効にしたときだけある`theme.font`を読みます。値はMaterial UI v9.6.0の既定のテーマのものです。表の全体の仕組みは「テーマのキー：unstable_sxConfigの仕組み」の章にあります。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## キーの一覧
 
 | キー | 既定値（ライト） | 既定値（ダーク） | CSS変数 |
@@ -26,66 +28,90 @@ title: "テーマのキー：sxの文字"
 <div class="mui-demo"><div class="x0"><div class="x1"><div class="x2"><span class="x3">sx: typography: 'h6'</span><div class="x4">Write release notes</div></div><div class="x2"><span class="x5">CSS: font: 500 1.25rem/1.6 Roboto; letter-spacing: 0.0075em</span><div style="font-family: Roboto, Helvetica, Arial, sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.6; letter-spacing: 0.0075em;">Write release notes</div></div></div><div class="x1"><div class="x2"><span class="x3">sx: font: 'h6'</span><div class="x6">Write release notes</div></div><div class="x2"><span class="x5">CSS: font: var(--mui-font-h6)</span><div style="font: 500 1.25rem / 1.6 Roboto, Helvetica, Arial, sans-serif;">Write release notes</div></div></div><div class="x1"><div class="x2"><span class="x3">sx: fontWeight: 'bold'</span><div class="x7">Write release notes</div></div><div class="x2"><span class="x5">CSS: font-weight: 700</span><div style="font-family: Roboto, Helvetica, Arial, sans-serif; font-size: 1rem; line-height: 1.5; font-weight: 700;">Write release notes</div></div></div><div class="x1"><div class="x2"><span class="x3">sx: fontSize: 'fontSize'</span><div class="x8">Write release notes</div></div><div class="x2"><span class="x5">CSS: font-size: 14px</span><div style="font-family: Roboto, Helvetica, Arial, sans-serif; font-size: 14px;">Write release notes</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-font-h6:500 1.25rem/1.6 "Roboto","Helvetica","Arial",sans-serif}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x1{display:flex}.x0,.x2{flex-direction:column}.x2{width:300px;max-width:100%}.x1{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:flex-start}.x3,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}.x5{overflow-wrap:anywhere}.x4,.x7,.x8{font-family:"Roboto","Helvetica","Arial",sans-serif}.x4{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em}.x7{font-weight:700;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x8{font-size:14px}.x6{font:var(--mui-font-h6)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(0.5 * var(--mui-spacing))}</style>
 ```
 
+:::details TypographyEquals.tsx（コード、80行）
 ```tsx:TypographyEquals.tsx
+// このデモはsxのキー（typography・font・fontWeight・fontSize・fontFamily）の説明なので、左の文字の指定だけはsxで書いている
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { CSSProperties } from 'react';
-import type { SystemStyleObject, Theme } from '@mui/system';
+import { styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
 
 const ROBOTO = '"Roboto", "Helvetica", "Arial", sans-serif';
+const SIDE_WIDTH = 300;
+
+const ComparisonRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+});
+
+const Side = styled(Stack)({
+  width: SIDE_WIDTH,
+  maxWidth: '100%',
+});
+
+const SxCode = styled(Typography)({
+  fontFamily: 'monospace',
+});
+
+// CSSの側は値が長くなるので、幅に収まらないときは語の途中でも折り返す
+const CssCode = styled(Typography)({
+  fontFamily: 'monospace',
+  overflowWrap: 'anywhere',
+});
 
 // 左はsxにテーマの名前を書いた文字、右は既定のテーマでの結果をCSSで書いた文字
-const ROWS: { sx: string; css: string; left: SystemStyleObject<Theme>; right: CSSProperties }[] = [
-  {
-    sx: "typography: 'h6'",
-    css: 'font: 500 1.25rem/1.6 Roboto; letter-spacing: 0.0075em',
-    left: { typography: 'h6' },
-    right: { fontFamily: ROBOTO, fontWeight: 500, fontSize: '1.25rem', lineHeight: 1.6, letterSpacing: '0.0075em' },
-  },
-  {
-    sx: "font: 'h6'",
-    css: 'font: var(--mui-font-h6)',
-    left: { font: 'h6' },
-    right: { font: `500 1.25rem/1.6 ${ROBOTO}` },
-  },
-  {
-    sx: "fontWeight: 'bold'",
-    css: 'font-weight: 700',
-    left: { typography: 'body1', fontWeight: 'bold' },
-    right: { fontFamily: ROBOTO, fontSize: '1rem', lineHeight: 1.5, fontWeight: 700 },
-  },
-  {
-    sx: "fontSize: 'fontSize'",
-    css: 'font-size: 14px',
-    left: { fontFamily: 'default', fontSize: 'fontSize' },
-    right: { fontFamily: ROBOTO, fontSize: 14 },
-  },
-];
+function Comparison({ sxCode, cssCode, left, right }: { sxCode: string; cssCode: string; left: ReactNode; right: ReactNode }) {
+  return (
+    <ComparisonRow direction="row" spacing={2} useFlexGap>
+      <Side spacing={0.5}>
+        <SxCode variant="caption">sx: {sxCode}</SxCode>
+        {left}
+      </Side>
+      <Side spacing={0.5}>
+        <CssCode variant="caption">CSS: {cssCode}</CssCode>
+        {right}
+      </Side>
+    </ComparisonRow>
+  );
+}
 
 export default function TypographyEquals() {
   return (
     <Stack spacing={2}>
-      {ROWS.map((row) => (
-        <Stack key={row.sx} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <Stack spacing={0.5} sx={{ width: 300, maxWidth: '100%' }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              sx: {row.sx}
-            </Typography>
-            <Box sx={row.left}>Write release notes</Box>
-          </Stack>
-          <Stack spacing={0.5} sx={{ width: 300, maxWidth: '100%' }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace', overflowWrap: 'anywhere' }}>
-              CSS: {row.css}
-            </Typography>
-            <Box style={row.right}>Write release notes</Box>
-          </Stack>
-        </Stack>
-      ))}
+      <Comparison
+        sxCode="typography: 'h6'"
+        cssCode="font: 500 1.25rem/1.6 Roboto; letter-spacing: 0.0075em"
+        left={<Box sx={{ typography: 'h6' }}>Write release notes</Box>}
+        right={
+          <div style={{ fontFamily: ROBOTO, fontWeight: 500, fontSize: '1.25rem', lineHeight: 1.6, letterSpacing: '0.0075em' }}>
+            Write release notes
+          </div>
+        }
+      />
+      <Comparison
+        sxCode="font: 'h6'"
+        cssCode="font: var(--mui-font-h6)"
+        left={<Box sx={{ font: 'h6' }}>Write release notes</Box>}
+        right={<div style={{ font: `500 1.25rem/1.6 ${ROBOTO}` }}>Write release notes</div>}
+      />
+      <Comparison
+        sxCode="fontWeight: 'bold'"
+        cssCode="font-weight: 700"
+        left={<Box sx={{ typography: 'body1', fontWeight: 'bold' }}>Write release notes</Box>}
+        right={<div style={{ fontFamily: ROBOTO, fontSize: '1rem', lineHeight: 1.5, fontWeight: 700 }}>Write release notes</div>}
+      />
+      <Comparison
+        sxCode="fontSize: 'fontSize'"
+        cssCode="font-size: 14px"
+        left={<Box sx={{ fontFamily: 'default', fontSize: 'fontSize' }}>Write release notes</Box>}
+        right={<div style={{ fontFamily: ROBOTO, fontSize: 14 }}>Write release notes</div>}
+      />
     </Stack>
   );
 }
 ```
+:::
 
 ## `unstable_sxConfig.typography.themeKey` `unstable_sxConfig.typography.cssProperty`
 
@@ -158,33 +184,61 @@ CSSテーマ変数を使わないテーマには`theme.font`が無いので、`f
 <div class="mui-demo"><div class="x0"><div class="x1"><span class="x2">fontWeight: 'light'  →  300</span><p class="x3">Ship version 2.0</p></div><div class="x1"><span class="x2">fontWeight: 'regular'  →  400</span><p class="x4">Ship version 2.0</p></div><div class="x1"><span class="x2">fontWeight: 'medium'  →  500</span><p class="x5">Ship version 2.0</p></div><div class="x1"><span class="x2">fontWeight: 'bold'  →  700</span><p class="x6">Ship version 2.0</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column}.x1{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:baseline}.x2,.x3,.x4,.x5,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;width:260px}.x3,.x4,.x5,.x6{font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-size:18px}.x3{font-weight:300}.x4{font-weight:400}.x5{font-weight:500}.x6{font-weight:700}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(1.5 * var(--mui-spacing))}</style>
 ```
 
+:::details WeightNames.tsx（コード、51行）
 ```tsx:WeightNames.tsx
+// このデモはsxのキー（fontWeight）の説明なので、文字の太さだけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+
+const CODE_WIDTH = 260;
+
+const WeightRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'baseline',
+});
+
+const WeightCode = styled(Typography)({
+  fontFamily: 'monospace',
+  width: CODE_WIDTH,
+});
+
+// 太さの違いが見分けられる大きさにする。18pxに当たるvariantが無いので、大きさをここで決める
+const SampleText = styled(Typography)({
+  fontSize: 18,
+});
+
+function WeightExample({ code, children }: { code: string; children: ReactNode }) {
+  return (
+    <WeightRow direction="row" spacing={2} useFlexGap>
+      <WeightCode variant="caption">{code}</WeightCode>
+      {children}
+    </WeightRow>
+  );
+}
 
 // fontWeightに書いた名前は、typographyのfontWeightLightなどに読み替えられる
-const WEIGHTS = [
-  { name: 'light', value: 300 },
-  { name: 'regular', value: 400 },
-  { name: 'medium', value: 500 },
-  { name: 'bold', value: 700 },
-] as const;
-
 export default function WeightNames() {
   return (
     <Stack spacing={1.5}>
-      {WEIGHTS.map((weight) => (
-        <Stack key={weight.name} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'baseline' }}>
-          <Typography variant="caption" sx={{ fontFamily: 'monospace', width: 260 }}>
-            {`fontWeight: '${weight.name}'  →  ${weight.value}`}
-          </Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: weight.name }}>Ship version 2.0</Typography>
-        </Stack>
-      ))}
+      <WeightExample code="fontWeight: 'light'  →  300">
+        <SampleText sx={{ fontWeight: 'light' }}>Ship version 2.0</SampleText>
+      </WeightExample>
+      <WeightExample code="fontWeight: 'regular'  →  400">
+        <SampleText sx={{ fontWeight: 'regular' }}>Ship version 2.0</SampleText>
+      </WeightExample>
+      <WeightExample code="fontWeight: 'medium'  →  500">
+        <SampleText sx={{ fontWeight: 'medium' }}>Ship version 2.0</SampleText>
+      </WeightExample>
+      <WeightExample code="fontWeight: 'bold'  →  700">
+        <SampleText sx={{ fontWeight: 'bold' }}>Ship version 2.0</SampleText>
+      </WeightExample>
     </Stack>
   );
 }
 ```
+:::
 
 ## 表に中身の無い文字のキー
 

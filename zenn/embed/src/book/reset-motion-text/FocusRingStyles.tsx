@@ -1,9 +1,7 @@
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 
 const noRipple = { MuiButtonBase: { defaultProps: { disableRipple: true } } };
@@ -31,16 +29,42 @@ const THEMES: { label: string; theme: Theme }[] = [
   },
 ];
 
+// 輪郭の形を2列に並べる
+const StyleGrid = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(1),
+}));
+
+// 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする
+const Surface = styled(Stack)(({ theme }) => ({
+  minWidth: 0,
+  padding: theme.spacing(2),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 面の見出し。どのテーマで描いたかを示す
+const ThemeName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 部品を、上下の中央をそろえて横に並べる
+const PartRow = styled(Stack)({
+  alignItems: 'center',
+});
+
 export default function FocusRingStyles() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 1 }}>
+    <StyleGrid>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={1.5} sx={{ p: 2, bgcolor: 'background.default', color: 'text.primary', minWidth: 0 }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
-            <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+          <Surface spacing={1.5}>
+            <ThemeName>{label}</ThemeName>
+            <PartRow direction="row" spacing={2}>
               <Button variant="contained" className="Mui-focusVisible">
                 Save
               </Button>
@@ -48,10 +72,10 @@ export default function FocusRingStyles() {
                 Cancel
               </Button>
               <Checkbox defaultChecked className="Mui-focusVisible" slotProps={{ input: { 'aria-label': 'Done' } }} />
-            </Stack>
-          </Stack>
+            </PartRow>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </StyleGrid>
   );
 }

@@ -111,15 +111,15 @@ v9.6.0で各色の`light`を読むのはAlertだけです。`severity="success"`
 `createTheme()`の`palette.success`に、`main`だけを渡すのが基本です。`light`は`main`を`palette.tonalOffset`（既定値は`0.2`）のぶん明るくした色、`dark`は`tonalOffset`の1.5倍のぶん暗くした色、`contrastText`は上の決め方で決まります。
 
 ```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4C12.76,4 13.5,4.11 14.2, 4.31L15.77,2.74C14.61,2.26 13.34,2 12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0, 0 22,12M7.91,10.08L6.5,11.5L11,16L21,6L19.59,4.58L11,13.17L7.91,10.08Z"></path></svg></div><div class="x6">The task was marked as done.</div></div><div class="x7"><span class="x0" role="button" style="text-align: center;">Complete</span><span class="x1" role="button" style="text-align: center;">Reopen</span></div><div class="x8"><div class="x9">light: rgb(51, 147, 136)</div><div class="xa">main: #00796b</div><div class="xb">dark: rgb(0, 84, 74)</div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-outlinedColor:#00796b;--variant-outlinedBorder:rgba(0,121,107,0.5);--variant-containedColor:#fff;--variant-containedBg:#00796b;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x7,.x8{display:flex}.x2{flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);max-width:520px}.x7,.x8{flex-direction:row}.x7{gap:16px;flex-wrap:wrap;align-items:center}.x8{gap:8px;flex-wrap:wrap}.x3{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px;color:rgb(20,58,54);background-color:rgb(234,244,243)}.x4{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.x6{padding:8px 0;min-width:0;overflow:auto}.x9,.xa,.xb{padding-left:16px;padding-right:16px;padding-top:8px;padding-bottom:8px;border-radius:4px;font-size:14px}.x9{background-color:rgb(51,147,136);color:#fff}.xa{background-color:#00796b;color:#fff}.xb{background-color:rgb(0,84,74);color:#fff}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:16px}.x3 .MuiAlert-icon{color:#00796b}</style>
+<div class="mui-demo"><div class="x2"><div class="x3" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4C12.76,4 13.5,4.11 14.2, 4.31L15.77,2.74C14.61,2.26 13.34,2 12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0, 0 22,12M7.91,10.08L6.5,11.5L11,16L21,6L19.59,4.58L11,13.17L7.91,10.08Z"></path></svg></div><div class="x6">The task was marked as done.</div></div><div class="x7"><span class="x0" role="button" style="text-align: center;">Complete</span><span class="x1" role="button" style="text-align: center;">Reopen</span></div><div class="x8"><div class="x9">light: rgb(51, 147, 136)</div><div class="xa">main: #00796b</div><div class="xb">dark: rgb(0, 84, 74)</div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-outlinedColor:#00796b;--variant-outlinedBorder:rgba(0,121,107,0.5);--variant-containedColor:#fff;--variant-containedBg:#00796b;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x7,.x8{display:flex}.x2{flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);max-width:520px}.x7,.x8{flex-direction:row}.x7{gap:16px;flex-wrap:wrap;align-items:center}.x8{gap:8px;flex-wrap:wrap}.x3{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px;color:rgb(20,58,54);background-color:rgb(234,244,243)}.x4{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.x6{padding:8px 0;min-width:0;overflow:auto}.x9,.xa,.xb{padding:8px 16px;border-radius:4px;font-size:0.875rem;color:#fff}.x9{background-color:rgb(51,147,136)}.xa{background-color:#00796b}.xb{background-color:rgb(0,84,74)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:16px}.x3 .MuiAlert-icon{color:#00796b}</style>
 ```
 
+:::details CustomSuccess.tsx（コード、60行）
 ```tsx:CustomSuccess.tsx
 import Alert from '@mui/material/Alert';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // mainだけを渡す。light・dark・contrastTextはmainから計算される
 const theme = createTheme({
@@ -129,11 +129,33 @@ const theme = createTheme({
 });
 
 const SHADES = ['light', 'main', 'dark'] as const;
+type Shade = (typeof SHADES)[number];
+
+// 入れ子のテーマの地の色と文字の色で描く面。読んでいる画面がダークでも、中はこのテーマの色になる。
+// 入れ子のテーマはCSSテーマ変数を使わないので、varsが無いときはテーマの値をそのまま読む
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// successの色を地にした見本。どの色かはpropsで受け取り、variantsで切り替える
+const ShadeSwatch = styled('div', { shouldForwardProp: (prop) => prop !== 'shade' })<{ shade: Shade }>(({ theme }) => ({
+  padding: theme.spacing(1, 2),
+  borderRadius: theme.shape.borderRadius,
+  fontSize: theme.typography.body2.fontSize,
+  color: (theme.vars ?? theme).palette.success.contrastText,
+  variants: SHADES.map((shade) => ({
+    props: { shade },
+    style: { backgroundColor: (theme.vars ?? theme).palette.success[shade] },
+  })),
+}));
 
 export default function CustomSuccess() {
   return (
     <ThemeProvider theme={theme}>
-      <Stack spacing={2} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', maxWidth: 520 }}>
+      <Surface spacing={2} sx={{ maxWidth: 520 }}>
         <Alert>The task was marked as done.</Alert>
         <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
           <Button variant="contained" color="success">
@@ -145,26 +167,17 @@ export default function CustomSuccess() {
         </Stack>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {SHADES.map((shade) => (
-            <Box
-              key={shade}
-              sx={{
-                px: 2,
-                py: 1,
-                borderRadius: 1,
-                fontSize: 14,
-                bgcolor: `success.${shade}`,
-                color: 'success.contrastText',
-              }}
-            >
+            <ShadeSwatch key={shade} shade={shade}>
               {shade}: {theme.palette.success[shade]}
-            </Box>
+            </ShadeSwatch>
           ))}
         </Stack>
-      </Stack>
+      </Surface>
     </ThemeProvider>
   );
 }
 ```
+:::
 
 ```ts
 const theme = createTheme({

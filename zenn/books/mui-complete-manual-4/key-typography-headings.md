@@ -91,11 +91,11 @@ title: "テーマのキー：typographyの見出し（h1〜h6）"
 h1〜h4を部品の中で使うところはありません。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><p class="MuiTypography-root x2">Default theme</p><div class="x3"><div class="x4"><div class="x5"><div class="x6"><span class="MuiTypography-root MuiCardHeader-title x7">Release tasks</span><span class="MuiTypography-root MuiCardHeader-subheader x8">Due Friday</span></div></div><div class="x9"><p class="MuiTypography-root xa">4 of 6 tasks are done.</p></div></div><div class="xb"><h2 class="MuiTypography-root xc">Delete this task?</h2><p class="MuiTypography-root xd">The task and its comments will be removed.</p></div></div></div><div class="x1"><p class="MuiTypography-root x2">h5: 1.25rem / 600, h6: 1.125rem / 700</p><div class="x3"><div class="x4"><div class="x5"><div class="x6"><span class="MuiTypography-root MuiCardHeader-title xe">Release tasks</span><span class="MuiTypography-root MuiCardHeader-subheader x8">Due Friday</span></div></div><div class="x9"><p class="MuiTypography-root xa">4 of 6 tasks are done.</p></div></div><div class="xb"><h2 class="MuiTypography-root xf">Delete this task?</h2><p class="MuiTypography-root xd">The task and its comments will be removed.</p></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing));align-items:start}.x1,.x9{padding:16px}.x1{border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x9{padding-top:0px}.x2,.x7,.x8,.xd,.xa,.xc,.xe,.xf{margin:0}.x2,.x7,.x8,.xd,.xa,.xc{font-family:"Roboto","Helvetica","Arial",sans-serif}.x2,.x7,.x8,.xd,.xa{font-weight:400}.x2{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.x7{font-size:1.5rem;line-height:1.334;letter-spacing:0em}.x8,.xd{font-size:1rem;line-height:1.5;letter-spacing:0.00938em;color:rgba(0,0,0,0.6)}.xd{padding-left:24px;padding-right:24px;padding-bottom:16px}.xa{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.xc{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;padding:16px 24px;flex:0 0 auto}.xe{font-size:1.25rem;font-weight:600;font-family:"Roboto","Helvetica","Arial",sans-serif;line-height:1.334;letter-spacing:0em}.xf{font-size:1.125rem;font-weight:700;font-family:"Roboto","Helvetica","Arial",sans-serif;line-height:1.6;letter-spacing:0.0075em;padding:16px 24px;flex:0 0 auto}.x3,.x5{display:flex}.x3{flex-direction:column}.x5{align-items:center;padding:16px}.xb,.x4{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;border:1px solid rgba(0,0,0,0.12)}.x4{overflow:hidden}.x6{flex:1 1 auto}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:16px}.MuiTypography-root:where(.x6 .MuiCardHeader-title){display:block}.MuiTypography-root:where(.x6 .MuiCardHeader-subheader){display:block}.x9:last-child{padding-bottom:24px}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><p class="MuiTypography-root x2">Default theme</p><div class="x3"><div class="x4"><div class="x5"><div class="x6"><span class="MuiTypography-root MuiCardHeader-title x7">Release tasks</span><span class="MuiTypography-root MuiCardHeader-subheader x8">Due Friday</span></div></div><div class="x9"><p class="MuiTypography-root xa">4 of 6 tasks are done.</p></div></div><div class="xb"><h2 class="MuiTypography-root xc">Delete this task?</h2><p class="MuiTypography-root xd">The task and its comments will be removed.</p></div></div></div><div class="x1"><p class="MuiTypography-root x2">h5: 1.25rem / 600, h6: 1.125rem / 700</p><div class="x3"><div class="x4"><div class="x5"><div class="x6"><span class="MuiTypography-root MuiCardHeader-title xe">Release tasks</span><span class="MuiTypography-root MuiCardHeader-subheader x8">Due Friday</span></div></div><div class="x9"><p class="MuiTypography-root xa">4 of 6 tasks are done.</p></div></div><div class="xb"><h2 class="MuiTypography-root xf">Delete this task?</h2><p class="MuiTypography-root xd">The task and its comments will be removed.</p></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing));align-items:start}.x1,.x9{padding:16px}.x1{border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x9{padding-top:0}.x2,.x7,.x8,.xd,.xa,.xc,.xe,.xf{margin:0}.x2,.x7,.x8,.xd,.xa,.xc{font-family:"Roboto","Helvetica","Arial",sans-serif}.x2,.x7,.x8,.xd,.xa{font-weight:400}.x2{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.x7{font-size:1.5rem;line-height:1.334;letter-spacing:0em}.x8,.xd{font-size:1rem;line-height:1.5;letter-spacing:0.00938em;color:rgba(0,0,0,0.6)}.xd{padding-left:24px;padding-right:24px;padding-bottom:16px}.xa{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.xc{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;padding:16px 24px;flex:0 0 auto}.xe{font-size:1.25rem;font-weight:600;font-family:"Roboto","Helvetica","Arial",sans-serif;line-height:1.334;letter-spacing:0em}.xf{font-size:1.125rem;font-weight:700;font-family:"Roboto","Helvetica","Arial",sans-serif;line-height:1.6;letter-spacing:0.0075em;padding:16px 24px;flex:0 0 auto}.x3,.x5{display:flex}.x3{flex-direction:column}.x5{align-items:center;padding:16px}.xb,.x4{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;border:1px solid rgba(0,0,0,0.12)}.x4{overflow:hidden}.x6{flex:1 1 auto}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:16px}.MuiTypography-root:where(.x6 .MuiCardHeader-title){display:block}.MuiTypography-root:where(.x6 .MuiCardHeader-subheader){display:block}.x9:last-child{padding-bottom:24px}</style>
 ```
 
+:::details InComponents.tsx（コード、82行）
 ```tsx:InComponents.tsx
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardHeader from '@mui/material/CardHeader';
@@ -104,7 +104,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 // CardHeaderのtitleはh5、DialogTitleはh6のバリアントで描かれる
 const customTheme = createTheme({
@@ -119,35 +119,67 @@ const PANELS: Array<[string, Theme]> = [
   ['h5: 1.25rem / 600, h6: 1.125rem / 700', customTheme],
 ];
 
+// 2つのテーマを左右に並べて比べる
+const PanelGrid = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+  alignItems: 'start',
+}));
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// CardHeaderのすぐ下に置く本文。上の余白はCardHeaderの下の余白に任せる
+const CardBody = styled(CardContent)({
+  paddingTop: 0,
+});
+
+// DialogContentの代わりに、DialogTitleと同じ左右の余白を持たせる
+const DialogBody = styled(DialogContentText)(({ theme }) => ({
+  paddingLeft: theme.spacing(3),
+  paddingRight: theme.spacing(3),
+  paddingBottom: theme.spacing(2),
+}));
+
 export default function InComponents() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2, alignItems: 'start' }}>
+    <PanelGrid>
       {PANELS.map(([label, theme]) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
+          <Surface>
             <Typography variant="overline" component="p" color="textSecondary">
               {label}
             </Typography>
             <Stack spacing={2}>
               <Card variant="outlined">
                 <CardHeader title="Release tasks" subheader="Due Friday" />
-                <CardContent sx={{ pt: 0 }}>
+                <CardBody>
                   <Typography variant="body2">4 of 6 tasks are done.</Typography>
-                </CardContent>
+                </CardBody>
               </Card>
               {/* DialogTitleはDialogの外でも描ける。見本は動かないので、開いたDialogの代わりにPaperに置く */}
               <Paper variant="outlined">
                 <DialogTitle>Delete this task?</DialogTitle>
-                <DialogContentText sx={{ px: 3, pb: 2 }}>The task and its comments will be removed.</DialogContentText>
+                <DialogBody>The task and its comments will be removed.</DialogBody>
               </Paper>
             </Stack>
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </PanelGrid>
   );
 }
 ```
+:::
 
 `sx`では`typography: 'h6'`と書くと、`h6`の5つのスタイルがまとめて当たります。CSSテーマ変数を有効にしたとき（`cssVariables: true`）は、`--mui-font-h1`のような変数に、`fontWeight`、`fontSize`、`lineHeight`、`fontFamily`が`font`の一括指定の形で入ります（`letterSpacing`は入りません）。
 
@@ -169,11 +201,11 @@ const theme = createTheme({
 <div class="mui-demo"><div class="x0"><div class="x1"><p class="x2">Default theme</p><h4 class="x3">Sprint 12</h4><h5 class="x4">Release tasks</h5><h6 class="x5">Write tests</h6><p class="x6">Add unit tests for the task list filters.</p></div><div class="x1"><p class="x2">h4–h6: Georgia, 700</p><h4 class="x7">Sprint 12</h4><h5 class="x8">Release tasks</h5><h6 class="x9">Write tests</h6><p class="x6">Add unit tests for the task list filters.</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:column;width:100%;max-width:560px}.x1{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x2,.x3,.x4,.x6,.x5,.x7,.x8,.x9{margin:0}.x2,.x3,.x4,.x6,.x5{font-family:"Roboto","Helvetica","Arial",sans-serif}.x2,.x3,.x4,.x6{font-weight:400}.x2{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.x3{font-size:2.125rem;line-height:1.235;letter-spacing:0.00735em}.x4{font-size:1.5rem;line-height:1.334;letter-spacing:0em}.x6{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}.x5{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em}.x7,.x8,.x9{font-family:Georgia,"Times New Roman",serif;font-weight:700}.x7{letter-spacing:-0.01em;font-size:2.125rem;line-height:1.235}.x8{font-size:1.5rem;line-height:1.334;letter-spacing:0em}.x9{line-height:1.4;font-size:1.25rem;letter-spacing:0.0075em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
 ```
 
+:::details HeadingFont.tsx（コード、51行）
 ```tsx:HeadingFont.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 const HEADING_FONT = 'Georgia, "Times New Roman", serif';
 
@@ -191,12 +223,22 @@ const PANELS: Array<[string, Theme]> = [
   ['h4–h6: Georgia, 700', customTheme],
 ];
 
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
 export default function HeadingFont() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
       {PANELS.map(([label, theme]) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
+          <Surface>
             <Typography variant="overline" component="p" color="textSecondary">
               {label}
             </Typography>
@@ -206,13 +248,14 @@ export default function HeadingFont() {
             <Typography variant="body2" color="textSecondary">
               Add unit tests for the task list filters.
             </Typography>
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
 ## `typography.h1`
 
@@ -386,24 +429,34 @@ v9.6.0の`@mui/material/styles/responsiveFontSizes.js`の動きは次のとお�
 次の見本は、`responsiveFontSizes()`を通したテーマで描いたものです。見本を描いた画面の幅によって、見出しの大きさが変わります。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><h1 class="x2">Tasks (h1)</h1><h3 class="x3">Tasks (h3)</h3><h5 class="x4">Tasks (h5)</h5><h6 class="x5">Tasks (h6)</h6></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);width:100%;max-width:560px}.x1{display:flex;flex-direction:column}.x2,.x3,.x4,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x2{font-weight:300;font-size:3.5rem;line-height:1.167;letter-spacing:-0.01562em}.x3,.x4{font-weight:400}.x3{font-size:2rem;line-height:1.167;letter-spacing:0em}.x4{font-size:1.25rem;line-height:1.334;letter-spacing:0em}.x5{font-weight:500;font-size:1.125rem;line-height:1.6;letter-spacing:0.0075em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:8px}@media (min-width:600px){.x2{font-size:4.7129rem}}@media (min-width:900px){.x2{font-size:5.3556rem}}@media (min-width:1200px){.x2{font-size:6rem}}@media (min-width:600px){.x3{font-size:2.5707rem}}@media (min-width:900px){.x3{font-size:2.7849rem}}@media (min-width:1200px){.x3{font-size:3rem}}@media (min-width:600px){.x4{font-size:1.3118rem}}@media (min-width:900px){.x4{font-size:1.4993rem}}@media (min-width:1200px){.x4{font-size:1.5rem}}@media (min-width:600px){.x5{font-size:1.25rem}}@media (min-width:900px){.x5{font-size:1.25rem}}@media (min-width:1200px){.x5{font-size:1.25rem}}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><h1 class="x2">Tasks (h1)</h1><h3 class="x3">Tasks (h3)</h3><h5 class="x4">Tasks (h5)</h5><h6 class="x5">Tasks (h6)</h6></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;max-width:560px;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x1{display:flex;flex-direction:column}.x2,.x3,.x4,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x2{font-weight:300;font-size:3.5rem;line-height:1.167;letter-spacing:-0.01562em}.x3,.x4{font-weight:400}.x3{font-size:2rem;line-height:1.167;letter-spacing:0em}.x4{font-size:1.25rem;line-height:1.334;letter-spacing:0em}.x5{font-weight:500;font-size:1.125rem;line-height:1.6;letter-spacing:0.0075em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:8px}@media (min-width:600px){.x2{font-size:4.7129rem}}@media (min-width:900px){.x2{font-size:5.3556rem}}@media (min-width:1200px){.x2{font-size:6rem}}@media (min-width:600px){.x3{font-size:2.5707rem}}@media (min-width:900px){.x3{font-size:2.7849rem}}@media (min-width:1200px){.x3{font-size:3rem}}@media (min-width:600px){.x4{font-size:1.3118rem}}@media (min-width:900px){.x4{font-size:1.4993rem}}@media (min-width:1200px){.x4{font-size:1.5rem}}@media (min-width:600px){.x5{font-size:1.25rem}}@media (min-width:900px){.x5{font-size:1.25rem}}@media (min-width:1200px){.x5{font-size:1.25rem}}</style>
 ```
 
 ```tsx:Responsive.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, responsiveFontSizes } from '@mui/material/styles';
+import { ThemeProvider, createTheme, responsiveFontSizes, styled } from '@mui/material/styles';
 
 // h1〜h6のfontSizeが、sm・md・lgの幅ごとのメディアクエリになる
 const theme = responsiveFontSizes(createTheme());
 
 const VARIANTS = ['h1', 'h3', 'h5', 'h6'] as const;
+const SURFACE_MAX_WIDTH = 560;
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  width: '100%',
+  maxWidth: SURFACE_MAX_WIDTH,
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
 
 export default function Responsive() {
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', width: '100%', maxWidth: 560 }}>
+      <Surface>
         <Stack spacing={1}>
           {VARIANTS.map((variant) => (
             <Typography key={variant} variant={variant}>
@@ -411,7 +464,7 @@ export default function Responsive() {
             </Typography>
           ))}
         </Stack>
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

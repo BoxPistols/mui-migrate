@@ -4,6 +4,8 @@ title: "テーマのキー：unstable_sxConfigの仕組み"
 
 `theme.unstable_sxConfig`は、`sx`のpropに書いたキーを、どのCSSのプロパティにし、テーマのどの値で読み替えるかを決める表です。`p: 2`が`padding: 16px`になり、`bgcolor: 'primary.main'`が`background-color: #1976d2`になるのは、この表に`p`と`bgcolor`の項目があるためです。この章では、表の項目の形と、`sx`が表を使う順番、独自の省略形の足し方を説明します。個々のキーは、下の「キーごとの章」に挙げた4つの章で説明します。値はMaterial UI v9.6.0のものです。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## どこで使われる表か
 
 `sx`のpropを処理する関数（`@mui/system`の`styleFunctionSx`）が、`theme.unstable_sxConfig`を読みます。テーマにこのキーが無いときは、`@mui/system`の`unstable_defaultSxConfig`（既定の表）を使います。次の場所の`sx`が、この表を通ります。
@@ -83,37 +85,71 @@ interface SxConfigRecord {
 <div class="mui-demo"><div class="x0"><div><div class="x1">sx: ml: 2  →  margin-left: 16px (theme.spacing)</div><div class="x2"><div class="x3">Review PR</div></div></div><div><div class="x1">sx: position: 'relative', left: 2  →  left: 2px (written as is)</div><div class="x2"><div class="x4">Review PR</div></div></div><div><div class="x1">sx: bgcolor: 'primary.main'  →  background-color: palette.primary.main</div><div class="x2"><div class="x5">Review PR</div></div></div><div><div class="x1">sx: background: 'primary.main'  →  background: primary.main (invalid CSS)</div><div class="x2"><div class="x6">Review PR</div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-hover:rgba(0,0,0,0.04);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-hover:rgba(255,255,255,0.08);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:column}.x1{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;overflow-wrap:anywhere}.x2{border:1px solid;border-color:var(--mui-palette-divider);background-color:var(--mui-palette-action-hover);max-width:320px}.x3,.x4,.x5,.x6{width:200px;padding:var(--mui-spacing);border:1px solid;border-color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x3{margin-left:calc(2 * var(--mui-spacing))}.x4{position:relative;left:2px}.x5{background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText)}.x6{background:primary.main}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
 ```
 
+:::details InTableOrNot.tsx（コード、61行）
 ```tsx:InTableOrNot.tsx
-import Box from '@mui/material/Box';
+// このデモはsxのキーの読み替えの説明なので、内側の箱に足す指定だけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { SystemStyleObject, Theme } from '@mui/system';
+import { styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+
+const FRAME_MAX_WIDTH = 320;
+const SAMPLE_WIDTH = 200;
+
+const ResultCode = styled(Typography)({
+  fontFamily: 'monospace',
+  overflowWrap: 'anywhere',
+}) as typeof Typography;
+
+// 内側の箱がどれだけ動いたかが分かるように、外側に枠と地の色を付ける
+const Frame = styled('div')(({ theme }) => ({
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  backgroundColor: (theme.vars ?? theme).palette.action.hover,
+  maxWidth: FRAME_MAX_WIDTH,
+}));
+
+// 試すキーを足す前の箱。足すキーはsxで書く
+const TaskSample = styled('div')(({ theme }) => ({
+  width: SAMPLE_WIDTH,
+  padding: theme.spacing(1),
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.typography.body2,
+}));
+
+function Example({ sxCode, result, children }: { sxCode: string; result: string; children: ReactNode }) {
+  return (
+    <div>
+      <ResultCode variant="caption" component="div">
+        {`sx: ${sxCode}  →  ${result}`}
+      </ResultCode>
+      <Frame>{children}</Frame>
+    </div>
+  );
+}
 
 // 表で読み替えるキーと、表に中身が無い・表に無いキーを並べる
-const ROWS: { sx: string; result: string; style: SystemStyleObject<Theme> }[] = [
-  { sx: 'ml: 2', result: 'margin-left: 16px (theme.spacing)', style: { ml: 2 } },
-  { sx: "position: 'relative', left: 2", result: 'left: 2px (written as is)', style: { position: 'relative', left: 2 } },
-  { sx: "bgcolor: 'primary.main'", result: 'background-color: palette.primary.main', style: { bgcolor: 'primary.main', color: 'primary.contrastText' } },
-  { sx: "background: 'primary.main'", result: 'background: primary.main (invalid CSS)', style: { background: 'primary.main' } },
-];
-
 export default function InTableOrNot() {
   return (
     <Stack spacing={2}>
-      {ROWS.map((row) => (
-        <div key={row.sx}>
-          <Typography variant="caption" component="div" sx={{ fontFamily: 'monospace', overflowWrap: 'anywhere' }}>
-            {`sx: ${row.sx}  →  ${row.result}`}
-          </Typography>
-          <Box sx={{ border: 1, borderColor: 'divider', bgcolor: 'action.hover', maxWidth: 320 }}>
-            <Box sx={{ width: 200, p: 1, border: 1, borderColor: 'text.secondary', typography: 'body2', ...row.style }}>Review PR</Box>
-          </Box>
-        </div>
-      ))}
+      <Example sxCode="ml: 2" result="margin-left: 16px (theme.spacing)">
+        <TaskSample sx={{ ml: 2 }}>Review PR</TaskSample>
+      </Example>
+      <Example sxCode="position: 'relative', left: 2" result="left: 2px (written as is)">
+        <TaskSample sx={{ position: 'relative', left: 2 }}>Review PR</TaskSample>
+      </Example>
+      <Example sxCode="bgcolor: 'primary.main'" result="background-color: palette.primary.main">
+        <TaskSample sx={{ bgcolor: 'primary.main', color: 'primary.contrastText' }}>Review PR</TaskSample>
+      </Example>
+      <Example sxCode="background: 'primary.main'" result="background: primary.main (invalid CSS)">
+        <TaskSample sx={{ background: 'primary.main' }}>Review PR</TaskSample>
+      </Example>
     </Stack>
   );
 }
 ```
+:::
 
 ## キーごとの章
 
@@ -163,14 +199,16 @@ const theme = createTheme({
 `sx={{ tone: 'warning' }}`は`background-color: #ed6c02; color: #fff`になります。表の項目なので、`tone: { xs: 'info', md: 'error' }`のように画面の幅ごとにも書けます。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><p class="x2">Write report</p><div class="x3">Done</div><span class="x4">tone: 'success'</span></div><div class="x1"><p class="x2">Review PR</p><div class="x5">Waiting</div><span class="x4">tone: 'warning'</span></div><div class="x1"><p class="x2">Fix login bug</p><div class="x6">Blocked</div><span class="x4">tone: 'error'</span></div><div class="x1"><p class="x2">Plan sprint</p><div class="x7">Next</div><span class="x4">tone: 'info'</span></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x1{flex-direction:row;gap:16px;flex-wrap:wrap;align-items:center}.x2,.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;width:120px}.x4{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}.x3{background-color:#2e7d32;color:#fff;padding-left:8px;padding-right:8px;border-radius:4px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x5{background-color:#ed6c02;color:#fff;padding-left:8px;padding-right:8px;border-radius:4px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x6{background-color:#d32f2f;color:#fff;padding-left:8px;padding-right:8px;border-radius:4px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x7{background-color:#0288d1;color:#fff;padding-left:8px;padding-right:8px;border-radius:4px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:8px}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><p class="x2">Write report</p><div class="x3">Done</div><span class="x4">tone: 'success'</span></div><div class="x1"><p class="x2">Review PR</p><div class="x5">Waiting</div><span class="x4">tone: 'warning'</span></div><div class="x1"><p class="x2">Fix login bug</p><div class="x6">Blocked</div><span class="x4">tone: 'error'</span></div><div class="x1"><p class="x2">Plan sprint</p><div class="x7">Next</div><span class="x4">tone: 'info'</span></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x1{flex-direction:row;gap:16px;flex-wrap:wrap;align-items:center}.x2,.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;width:120px}.x4{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}.x3,.x5,.x6,.x7{padding-left:8px;padding-right:8px;border-radius:4px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x3{background-color:#2e7d32;color:#fff}.x5{background-color:#ed6c02;color:#fff}.x6{background-color:#d32f2f;color:#fff}.x7{background-color:#0288d1;color:#fff}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:8px}</style>
 ```
 
+:::details CustomShorthand.tsx（コード、83行）
 ```tsx:CustomShorthand.tsx
-import Box from '@mui/material/Box';
+// このデモはsxに足した省略形toneの説明なので、toneだけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
 
 // paletteの色の名前1つで、地の色と文字の色を決める省略形toneを足す
 const theme = createTheme({
@@ -188,33 +226,69 @@ const theme = createTheme({
   },
 });
 
-const TASKS = [
-  { title: 'Write report', tone: 'success', status: 'Done' },
-  { title: 'Review PR', tone: 'warning', status: 'Waiting' },
-  { title: 'Fix login bug', tone: 'error', status: 'Blocked' },
-  { title: 'Plan sprint', tone: 'info', status: 'Next' },
-];
+const TITLE_WIDTH = 120;
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+const TaskRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
+const TaskTitle = styled(Typography)({
+  width: TITLE_WIDTH,
+});
+
+// 状態のラベルの形。地の色と文字の色は、sxのtoneで決める
+const StatusBadge = styled('div')(({ theme }) => ({
+  paddingLeft: theme.spacing(1),
+  paddingRight: theme.spacing(1),
+  borderRadius: theme.shape.borderRadius,
+  ...theme.typography.body2,
+}));
+
+const ToneCode = styled(Typography)({
+  fontFamily: 'monospace',
+});
+
+function TaskLine({ title, code, children }: { title: string; code: string; children: ReactNode }) {
+  return (
+    <TaskRow direction="row" spacing={2} useFlexGap>
+      <TaskTitle variant="body2">{title}</TaskTitle>
+      {children}
+      <ToneCode variant="caption">{code}</ToneCode>
+    </TaskRow>
+  );
+}
 
 export default function CustomShorthand() {
   return (
     <ThemeProvider theme={theme}>
-      <Stack spacing={1} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-        {TASKS.map((task) => (
-          <Stack key={task.title} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
-            <Typography variant="body2" sx={{ width: 120 }}>
-              {task.title}
-            </Typography>
-            <Box sx={{ tone: task.tone, px: 1, borderRadius: 1, typography: 'body2' }}>{task.status}</Box>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              {`tone: '${task.tone}'`}
-            </Typography>
-          </Stack>
-        ))}
-      </Stack>
+      <Surface spacing={1}>
+        <TaskLine title="Write report" code="tone: 'success'">
+          <StatusBadge sx={{ tone: 'success' }}>Done</StatusBadge>
+        </TaskLine>
+        <TaskLine title="Review PR" code="tone: 'warning'">
+          <StatusBadge sx={{ tone: 'warning' }}>Waiting</StatusBadge>
+        </TaskLine>
+        <TaskLine title="Fix login bug" code="tone: 'error'">
+          <StatusBadge sx={{ tone: 'error' }}>Blocked</StatusBadge>
+        </TaskLine>
+        <TaskLine title="Plan sprint" code="tone: 'info'">
+          <StatusBadge sx={{ tone: 'info' }}>Next</StatusBadge>
+        </TaskLine>
+      </Surface>
     </ThemeProvider>
   );
 }
 ```
+:::
 
 既定の表にあるキーの名前で項目を書くと、既定の項目は丸ごと入れ替わり、中身は混ざりません。たとえば`borderRadius: { themeKey: 'shape.borderRadius' }`と書くと、`style`が無くなるので、`borderRadius: 2`は`shape.borderRadius`の倍ではなく`2px`になります。
 

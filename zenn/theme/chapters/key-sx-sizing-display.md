@@ -4,6 +4,8 @@ title: "テーマのキー：sxの大きさと表示"
 
 `unstable_sxConfig`のうち、大きさ（`width`・`height`と、その`min`・`max`）、印刷のときの表示（`displayPrint`）、重なりの順（`zIndex`）のキーを説明します。大きさのキーは0から1までの数を割合に直し、`maxWidth`は`breakpoints.values`の名前を、`zIndex`は`theme.zIndex`の名前を読みます。値はMaterial UI v9.6.0の既定のテーマのものです。表の全体の仕組みは「テーマのキー：unstable_sxConfigの仕組み」の章にあります。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## キーの一覧
 
 {{keys unstable_sxConfig.width unstable_sxConfig.maxWidth unstable_sxConfig.minWidth unstable_sxConfig.height unstable_sxConfig.maxHeight unstable_sxConfig.minHeight unstable_sxConfig.displayPrint unstable_sxConfig.zIndex}}

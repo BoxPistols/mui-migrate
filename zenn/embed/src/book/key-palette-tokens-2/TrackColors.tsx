@@ -3,8 +3,20 @@ import Slider from '@mui/material/Slider';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 
 const COLORS = ['primary', 'secondary', 'error', 'info', 'success', 'warning'] as const;
+
+// 色の名前の幅をそろえて、進み具合のバーの始まりを合わせる
+const COLOR_NAME_WIDTH = 80;
+
+// 色の名前とバーを横に並べる行。縦の中心をそろえる
+const TrackRow = styled(Stack)({ alignItems: 'center' });
+
+const ColorName = styled(Typography)({ width: COLOR_NAME_WIDTH, flex: 'none' });
+
+// 行の残りの幅をバーに使う
+const Track = styled(LinearProgress)({ flex: 1 });
 
 export default function TrackColors() {
   return (
@@ -12,18 +24,10 @@ export default function TrackColors() {
       {/* 進んでいない部分の地がLinearProgress.<色>Bg */}
       <Stack spacing={1.5}>
         {COLORS.map((color) => (
-          <Stack key={color} direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-            <Typography variant="body2" sx={{ width: 80, flex: 'none' }}>
-              {color}
-            </Typography>
-            <LinearProgress
-              variant="determinate"
-              value={40}
-              color={color}
-              aria-label={`${color} progress`}
-              sx={{ flex: 1 }}
-            />
-          </Stack>
+          <TrackRow key={color} direction="row" spacing={2}>
+            <ColorName variant="body2">{color}</ColorName>
+            <Track variant="determinate" value={40} color={color} aria-label={`${color} progress`} />
+          </TrackRow>
         ))}
       </Stack>
       <LinearProgress variant="buffer" value={30} valueBuffer={60} aria-label="Uploading attachments" />

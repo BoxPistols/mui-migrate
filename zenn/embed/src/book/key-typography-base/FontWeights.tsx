@@ -1,6 +1,5 @@
 import Alert from '@mui/material/Alert';
 import Badge from '@mui/material/Badge';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
@@ -9,7 +8,7 @@ import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 const PANELS: Array<[string, Theme]> = [
   ['fontWeightMedium: 500 (default)', createTheme()],
@@ -17,22 +16,52 @@ const PANELS: Array<[string, Theme]> = [
   ['fontWeightMedium: 700', createTheme({ typography: { fontWeightMedium: 700 } })],
 ];
 
+// 2つのテーマを左右に並べて比べる
+const PanelGrid = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+  alignItems: 'start',
+}));
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+const ActionRow = styled(Stack)(({ theme }) => ({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  marginTop: theme.spacing(1.5),
+  marginBottom: theme.spacing(1.5),
+}));
+
+const SummaryAlert = styled(Alert)(({ theme }) => ({
+  marginTop: theme.spacing(1.5),
+}));
+
 export default function FontWeights() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2, alignItems: 'start' }}>
+    <PanelGrid>
       {PANELS.map(([label, theme]) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
+          <Surface>
             <Typography variant="overline" component="p" color="textSecondary">
               {label}
             </Typography>
             <Typography variant="h6">Today&apos;s tasks</Typography>
-            <Stack direction="row" spacing={3} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', my: 1.5 }}>
+            <ActionRow direction="row" spacing={3} useFlexGap>
               <Button variant="contained">Add task</Button>
               <Badge badgeContent={4} color="primary">
                 <Typography>Inbox</Typography>
               </Badge>
-            </Stack>
+            </ActionRow>
             <Table size="small" aria-label="Tasks">
               <TableHead>
                 <TableRow>
@@ -47,12 +76,12 @@ export default function FontWeights() {
                 </TableRow>
               </TableBody>
             </Table>
-            <Alert variant="filled" severity="success" sx={{ mt: 1.5 }}>
+            <SummaryAlert variant="filled" severity="success">
               2 tasks completed today.
-            </Alert>
-          </Box>
+            </SummaryAlert>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </PanelGrid>
   );
 }

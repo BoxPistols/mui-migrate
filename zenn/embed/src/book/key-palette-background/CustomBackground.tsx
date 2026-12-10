@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Divider from '@mui/material/Divider';
@@ -7,7 +6,7 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // 地と面を別の色にし、区切りの線を少し濃くする
 const theme = createTheme({
@@ -22,10 +21,19 @@ const theme = createTheme({
 
 const TASKS = ['Write the release notes', 'Review the plan', 'Update the changelog'];
 
+// 入れ子のテーマの地の色と文字の色で描く面。読んでいる画面がダークでも、中はこのテーマの色になる。
+// 入れ子のテーマはCSSテーマ変数を使わないので、varsが無いときはテーマの値をそのまま読む
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
 export default function CustomBackground() {
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', width: '100%', maxWidth: 560 }}>
+      <Surface sx={{ width: '100%', maxWidth: 560 }}>
         <Stack spacing={0.5} sx={{ mb: 2 }}>
           <Typography variant="body2">background.default: {theme.palette.background.default}</Typography>
           <Typography variant="body2">background.paper: {theme.palette.background.paper}</Typography>
@@ -44,7 +52,7 @@ export default function CustomBackground() {
             ))}
           </List>
         </Card>
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

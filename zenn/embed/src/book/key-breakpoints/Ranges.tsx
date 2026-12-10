@@ -1,7 +1,7 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const plain = createTheme();
 const { keys, values } = plain.breakpoints;
@@ -18,69 +18,118 @@ const ROWS: { call: string; query: string; ranges: [number, number][] }[] = [
   { call: "not('md')", query: plain.breakpoints.not('md'), ranges: [[0, 900], [1200, MAX]] },
 ];
 
+const SCALE_HEIGHT = 32;
+const TICKS_HEIGHT = 20;
+const TRACK_HEIGHT = 12;
+
+// 区間や範囲の始まり（--start）と終わり（--end）は行のデータで決まるので、CSS変数で受け取る
+const span = (start: number, end: number) => ({ '--start': pct(start), '--end': pct(end) }) as CSSProperties;
+
+const BreakpointScale = styled(Stack)({
+  height: SCALE_HEIGHT,
+});
+
+// xsからxlまでの区間。隣と見分けられるよう、1つおきに濃い色にする
+const BreakpointSegment = styled('div', { shouldForwardProp: (prop) => prop !== 'alternate' })<{ alternate: boolean }>(({ theme }) => ({
+  width: 'calc(var(--end) - var(--start))',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: 13,
+  fontWeight: theme.typography.fontWeightMedium,
+  color: (theme.vars ?? theme).palette.primary.contrastText,
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  variants: [{ props: { alternate: true }, style: { backgroundColor: (theme.vars ?? theme).palette.primary.dark } }],
+}));
+
+const TickRow = styled('div')({
+  position: 'relative',
+  height: TICKS_HEIGHT,
+});
+
+// 区間の始まりの幅（px）。等幅の12pxに当たるvariantが無いので、大きさをここで決める
+const Tick = styled(Typography)(({ theme }) => ({
+  position: 'absolute',
+  left: 'var(--start)',
+  top: 2,
+  fontSize: 12,
+  fontFamily: 'monospace',
+  borderLeft: '1px solid',
+  paddingLeft: theme.spacing(0.5),
+})) as typeof Typography;
+
+const QueryCall = styled(Typography)({
+  display: 'block',
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+const MediaQuery = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(0.5),
+  fontFamily: 'monospace',
+  fontSize: 12,
+  color: (theme.vars ?? theme).palette.text.secondary,
+  overflowWrap: 'anywhere',
+})) as typeof Typography;
+
+const RangeTrack = styled('div')(({ theme }) => ({
+  position: 'relative',
+  height: TRACK_HEIGHT,
+  backgroundColor: (theme.vars ?? theme).palette.action.hover,
+  // shape.borderRadiusは数か文字。数なら掛け、文字ならcalcにする
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 0.5 : `calc(${theme.shape.borderRadius} * 0.5)`,
+}));
+
+const RangeFill = styled('div')(({ theme }) => ({
+  position: 'absolute',
+  top: 0,
+  bottom: 0,
+  left: 'var(--start)',
+  width: 'calc(var(--end) - var(--start))',
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 0.5 : `calc(${theme.shape.borderRadius} * 0.5)`,
+}));
+
 function Track({ ranges }: { ranges: [number, number][] }) {
   return (
-    <Box sx={{ position: 'relative', height: 12, bgcolor: 'action.hover', borderRadius: 0.5 }}>
+    <RangeTrack>
       {ranges.map(([start, end]) => (
-        <Box
-          key={start}
-          sx={{ position: 'absolute', top: 0, bottom: 0, left: pct(start), width: `calc(${pct(end)} - ${pct(start)})`, bgcolor: 'primary.main', borderRadius: 0.5 }}
-        />
+        <RangeFill key={start} style={span(start, end)} />
       ))}
-    </Box>
+    </RangeTrack>
   );
 }
 
 export default function Ranges() {
   return (
     <Stack spacing={2} sx={{ width: '100%' }}>
-      <Box>
+      <div>
         {/* xsからxlまでの区間を、幅の目盛りの上に並べる */}
-        <Box sx={{ display: 'flex', height: 32 }}>
+        <BreakpointScale direction="row">
           {keys.map((key, index) => {
-            const start = values[key];
             const end = index + 1 < keys.length ? values[keys[index + 1]] : MAX;
             return (
-              <Box
-                key={key}
-                sx={{
-                  width: `calc(${pct(end)} - ${pct(start)})`,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 13,
-                  fontWeight: 500,
-                  color: 'primary.contrastText',
-                  bgcolor: index % 2 === 0 ? 'primary.main' : 'primary.dark',
-                }}
-              >
+              <BreakpointSegment key={key} alternate={index % 2 === 1} style={span(values[key], end)}>
                 {key}
-              </Box>
+              </BreakpointSegment>
             );
           })}
-        </Box>
-        <Box sx={{ position: 'relative', height: 20 }}>
+        </BreakpointScale>
+        <TickRow>
           {keys.map((key) => (
-            <Typography
-              key={key}
-              component="span"
-              sx={{ position: 'absolute', left: pct(values[key]), top: 2, fontSize: 12, fontFamily: 'monospace', borderLeft: 1, pl: 0.5 }}
-            >
+            <Tick key={key} component="span" style={{ '--start': pct(values[key]) } as CSSProperties}>
               {values[key]}
-            </Typography>
+            </Tick>
           ))}
-        </Box>
-      </Box>
+        </TickRow>
+      </div>
       {ROWS.map((row) => (
-        <Box key={row.call}>
-          <Typography component="code" sx={{ display: 'block', fontFamily: 'monospace', fontSize: 13 }}>
-            {row.call}
-          </Typography>
-          <Typography component="code" sx={{ display: 'block', mb: 0.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary', overflowWrap: 'anywhere' }}>
-            {row.query}
-          </Typography>
+        <div key={row.call}>
+          <QueryCall component="code">{row.call}</QueryCall>
+          <MediaQuery component="code">{row.query}</MediaQuery>
           <Track ranges={row.ranges} />
-        </Box>
+        </div>
       ))}
     </Stack>
   );

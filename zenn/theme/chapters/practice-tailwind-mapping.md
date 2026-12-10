@@ -2,12 +2,14 @@
 title: "実践：Tailwindの書き方との対応"
 ---
 
-Tailwind CSSのクラスで書いていた余白・色・文字・角・影・並べ方を、MUIの`sx`とテーマのキーでどう書くかを、対応の表で示します。この章を読むと、Tailwind CSSのクラスの並びを見て、同じ見た目の`sx`をその場で書けるようになります。余白の数え方をTailwind CSSと同じ4px刻みにする設定と、そのときに部品の既定の余白がどう変わるかも説明します。
+Tailwind CSSでは、見た目のクラスを要素に直接並べます。MUIでは、見た目を書く場所を3つに分けます。繰り返し使う見た目は`styled()`で名前を付けた部品に、どの画面でも同じ見た目はテーマに、1か所だけの調整は`sx`に書きます。
+
+この章では、Tailwind CSSのクラスで書いていた余白・色・文字・角・影・並べ方を、`styled()`の中とテーマのキーでどう書くかを、対応の表で示します。`sx`の省略の書き方は、1か所だけの調整で使う書き方として表に添えます。余白の数え方をTailwind CSSと同じ4px刻みにする設定と、そのときに部品の既定の余白がどう変わるかも説明します。
 
 ## 確かめたバージョン
 
 - Tailwind CSS：v4.3。値は公式ドキュメント（https://tailwindcss.com/docs ）の「Theme variables」（https://tailwindcss.com/docs/theme ）にある既定のテーマで確かめました
-- MUI：Material UI v9.6.0。`sx`の読み替えは`@mui/system`の`styleFunctionSx/defaultSxConfig.js`、既定値はテーマの`createTheme()`の出力で確かめました
+- MUI：Material UI v9.6.0。既定値と`theme.spacing()`などの戻り値はテーマの`createTheme()`の出力、`sx`の読み替えは`@mui/system`の`styleFunctionSx/defaultSxConfig.js`で確かめました
 
 Tailwind CSSの値はrem（ルートの文字の大きさを16pxとしたときのpx）で書かれています。この章では、くらべやすいようにpxに直した値も添えます。
 
@@ -15,7 +17,27 @@ Tailwind CSSの値はrem（ルートの文字の大きさを16pxとしたとき�
 
 Tailwind CSSは、1つの見た目に1つのクラスを用意し、要素にクラスを並べて見た目を作ります。クラスの値は、CSSの`@theme`に書いた変数（`--spacing`、`--color-*`、`--text-*`など）から作られます。
 
-MUIでは、部品の`sx`のpropに、CSSのプロパティ名（またはその省略形）と値を書きます。値に数や名前を書くと、テーマのキーに読み替えられます。どのプロパティがどのキーを読むかは、`@mui/system`の`defaultSxConfig`の表で決まっています（「テーマのキー：unstable_sxConfigの仕組み」）。
+MUIでは、同じ見た目を何回使うかで、書く場所を選びます。
+
+| 場面 | Tailwind CSS | MUI |
+| --- | --- | --- |
+| 繰り返し使う見た目（一覧の行、カード） | クラスを並べた要素を、自分の部品にまとめる | `styled()`で名前を付けた部品（`const TaskCard = styled('div')(…)`） |
+| どの画面でも同じ見た目（ボタンの角、入力欄の高さ） | 自分で作る部品のクラス | テーマの`components`（`styleOverrides`、`variants`、`defaultProps`） |
+| 1か所だけの調整（見出しの下の余白） | 要素にクラスを足す | `sx`のprop（`sx={{ mb: 2 }}`） |
+
+`.map()`で並べる要素や、同じファイルに2回以上出てくる見た目は、`styled()`の部品にします。`sx`に書くのは、1か所だけで、指定が1つか2つの調整です。選び方の全体は「sx・styled・テーマの使い分け」にあります。
+
+`styled()`の中では、引数の`theme`から値を読みます。余白は`theme.spacing()`、色は`theme.vars.palette`、角は`theme.vars.shape.borderRadius`、影は`theme.vars.shadows`、文字は`theme.typography`、画面の幅は`theme.breakpoints`です。`theme.vars`は、CSSテーマ変数を有効にしたテーマ（`cssVariables: true`）にあります。この章のコードは、このテーマを前提に書きます。有効にしていないテーマでは`theme.vars`が無いので、`theme.palette`のように`theme`から直接読みます。
+
+TypeScriptでは、`theme.vars`の型は既定では省略可能です。そのまま`theme.vars.palette`と書くと、`undefined`かもしれないという型の誤りになります。次の1行を、`tsconfig.json`の対象に入るファイルのどれか1つに書くと、`theme.vars`をそのまま読めます。この章のコードの例では、例ごとに型が通るように、この行を先頭に入れています。
+
+```ts
+import type {} from '@mui/material/themeCssVarsAugmentation';
+```
+
+`sx`では、CSSのプロパティ名（またはその省略形）に数や名前を書くと、テーマのキーに読み替えられます。どのプロパティがどのキーを読むかは、`@mui/system`の`defaultSxConfig`の表で決まっています（「テーマのキー：unstable_sxConfigの仕組み」）。
+
+設計上の値を置く場所は、次のように対応します。
 
 | 設計上の値 | Tailwind CSSで置く場所 | MUIで置く場所 |
 | --- | --- | --- |
@@ -33,100 +55,118 @@ MUIとTailwind CSSを1つのプロジェクトで一緒に使う手順（CSSの�
 
 ## 対応の早見表
 
-次の見本は、タスクの一覧のカードを`sx`だけで書いたものです。コードのコメントに、同じ見た目をTailwind CSSで書いたときのクラスを添えました。
+次の見本はタスクの一覧のカードです。カードの外側（`TaskCard`）、文字の列（`TaskText`）、状態のラベル（`StatusBadge`）の見た目を、`styled()`で名前を付けた部品に書いています。コードのコメントに、同じ見た目をTailwind CSSで書いたときのクラスを添えました。カードを縦に並べるところはStackのpropsで書き、幅の指定だけを`sx`に書いています。
 
-{{demo practice-tailwind-mapping/TaskCardSx}}
+{{demo practice-tailwind-mapping/TaskCard}}
 
-以下の表の「MUI」の列は、テーマを変えていない`createTheme()`での書き方です。
+以下の表の「`styled()`の中」の列は、部品に書くときの書き方です。「`sx`」の列は、1か所だけの調整で使う省略の書き方です。値は、テーマを変えていない`createTheme()`のものです。
 
 ### 余白
 
-`sx`の`p`・`m`・`gap`などに数を書くと、`theme.spacing()`を通ります。既定の単位は8pxなので、MUIの`1`はTailwind CSSの`2`と同じ長さです。文字を書くと、そのままCSSになります。
+`styled()`の中では、`theme.spacing()`に数を渡します。既定の単位は8pxなので、MUIの`1`はTailwind CSSの`2`と同じ長さです。`sx`の`p`・`m`・`gap`などに数を書いたときも、同じ`theme.spacing()`を通ります。
 
-| Tailwind CSS | 長さ | MUIの`sx` |
-| --- | --- | --- |
-| `p-1` | 4px | `p: 0.5` |
-| `p-2` | 8px | `p: 1` |
-| `p-3` | 12px | `p: 1.5` |
-| `p-4` | 16px | `p: 2` |
-| `p-6` | 24px | `p: 3` |
-| `p-8` | 32px | `p: 4` |
-| `px-4` / `py-2` | 16px / 8px | `px: 2` / `py: 1` |
-| `pt-2` / `pr-2` / `pb-2` / `pl-2` | 8px | `pt: 1` / `pr: 1` / `pb: 1` / `pl: 1` |
-| `m-4` / `mx-auto` | 16px / `auto` | `m: 2` / `mx: 'auto'` |
-| `-mt-2` | -8px | `mt: -1` |
-| `gap-2` / `gap-x-4` / `gap-y-1` | 8px / 16px / 4px | `gap: 1` / `columnGap: 2` / `rowGap: 0.5` |
-| `space-x-2`（子の間をあける） | 8px | `<Stack direction="row" spacing={1}>` |
-| `p-px` / `p-[13px]` | 1px / 13px | `p: '1px'` / `p: '13px'` |
+| Tailwind CSS | 長さ | `styled()`の中 | `sx` |
+| --- | --- | --- | --- |
+| `p-1` | 4px | `padding: theme.spacing(0.5)` | `p: 0.5` |
+| `p-2` | 8px | `padding: theme.spacing(1)` | `p: 1` |
+| `p-3` | 12px | `padding: theme.spacing(1.5)` | `p: 1.5` |
+| `p-4` | 16px | `padding: theme.spacing(2)` | `p: 2` |
+| `p-6` | 24px | `padding: theme.spacing(3)` | `p: 3` |
+| `p-8` | 32px | `padding: theme.spacing(4)` | `p: 4` |
+| `py-2 px-4` | 上下8px、左右16px | `padding: theme.spacing(1, 2)` | `py: 1, px: 2` |
+| `pt-2` | 8px | `paddingTop: theme.spacing(1)` | `pt: 1` |
+| `m-4` | 16px | `margin: theme.spacing(2)` | `m: 2` |
+| `mx-auto` | `auto` | `marginInline: 'auto'` | `mx: 'auto'` |
+| `-mt-2` | -8px | `marginTop: theme.spacing(-1)` | `mt: -1` |
+| `gap-2` | 8px | `gap: theme.spacing(1)` | `gap: 1` |
+| `gap-x-4` / `gap-y-1` | 16px / 4px | `columnGap: theme.spacing(2)` / `rowGap: theme.spacing(0.5)` | `columnGap: 2` / `rowGap: 0.5` |
+| `space-x-2`（子の間をあける） | 8px | `<Stack direction="row" spacing={1}>`（部品のprop） | 同じ |
+| `p-px` / `p-[13px]` | 1px / 13px | `padding: 1` / `padding: 13` | `p: '1px'` / `p: '13px'` |
 
-`p: 1`のように数で書くと`8px`、`p: '1px'`のように文字で書くと`1px`です。1pxの余白は文字で書きます。
+数の扱いは、`styled()`の中と`sx`で違います。`styled()`の中の数は、そのままpxになります（`padding: 8`は8px）。`theme.spacing()`を通るのは、自分で呼んだときだけです。`sx`の余白は、数で書くと`theme.spacing()`を通り（`p: 1`は8px）、文字で書くとそのままCSSになります（`p: '1px'`は1px）。`theme.spacing(1, 2)`のように数を2つ渡すと、`8px 16px`のように空白で区切った値になります（4つまで渡せます）。
 
-次の見本は、Tailwind CSSのクラスと、既定のMUI（`spacing: 8`）と、単位を4pxにしたMUI（`spacing: 4`）で、同じ長さになる書き方を並べたものです。
+次の見本は、Tailwind CSSのクラスと、既定のMUI（`spacing: 8`）と、単位を4pxにしたMUI（`spacing: 4`）で、同じ長さになる`theme.spacing()`の数を並べたものです。
 
 {{demo practice-tailwind-mapping/SpacingScale}}
 
 ### 色
 
-Tailwind CSSの色は、色の名前と段（`blue-500`）で選びます。MUIの`sx`の`color`・`bgcolor`・`borderColor`は、`palette`の中のキーを点でつないだ名前で選びます。MUIのパレットには、色の名前よりも役割の名前（`primary`、`text.secondary`、`divider`）が並んでいます。
+Tailwind CSSの色は、色の名前と段（`blue-500`）で選びます。MUIの色は、`palette`の中のキーで選びます。MUIのパレットには、色の名前よりも役割の名前（`primary`、`text.secondary`、`divider`）が並んでいます。
 
-| Tailwind CSS | MUIの`sx` | 既定値（ライト） | 既定値（ダーク） |
+| Tailwind CSS | `palette`のキー | 既定値（ライト） | 既定値（ダーク） |
 | --- | --- | --- | --- |
-| `bg-white` | `bgcolor: 'background.paper'` | `#fff` | `#121212` |
-| `text-gray-900` | `color: 'text.primary'` | `rgba(0, 0, 0, 0.87)` | `#fff` |
-| `text-gray-500` | `color: 'text.secondary'` | `rgba(0, 0, 0, 0.6)` | `rgba(255, 255, 255, 0.7)` |
-| `text-gray-400` | `color: 'text.disabled'` | `rgba(0, 0, 0, 0.38)` | `rgba(255, 255, 255, 0.5)` |
-| `border-gray-200` | `borderColor: 'divider'` | `rgba(0, 0, 0, 0.12)` | `rgba(255, 255, 255, 0.12)` |
-| `bg-gray-100` | `bgcolor: 'grey.100'` | `#f5f5f5` | `#f5f5f5` |
-| `bg-blue-700` | `bgcolor: 'primary.main'` | `#1976d2` | `#90caf9` |
-| `text-white`（色の地の上の文字） | `color: 'primary.contrastText'` | `#fff` | `rgba(0, 0, 0, 0.87)` |
-| `hover:bg-gray-100` | `'&:hover': { bgcolor: 'action.hover' }` | `rgba(0, 0, 0, 0.04)` | `rgba(255, 255, 255, 0.08)` |
+| `bg-white` | `background.paper` | `#fff` | `#121212` |
+| `text-gray-900` | `text.primary` | `rgba(0, 0, 0, 0.87)` | `#fff` |
+| `text-gray-500` | `text.secondary` | `rgba(0, 0, 0, 0.6)` | `rgba(255, 255, 255, 0.7)` |
+| `text-gray-400` | `text.disabled` | `rgba(0, 0, 0, 0.38)` | `rgba(255, 255, 255, 0.5)` |
+| `border-gray-200` | `divider` | `rgba(0, 0, 0, 0.12)` | `rgba(255, 255, 255, 0.12)` |
+| `bg-gray-100` | `grey.100` | `#f5f5f5` | `#f5f5f5` |
+| `bg-blue-700` | `primary.main` | `#1976d2` | `#90caf9` |
+| `text-white`（色の地の上の文字） | `primary.contrastText` | `#fff` | `rgba(0, 0, 0, 0.87)` |
+| `hover:bg-gray-100` | `action.hover` | `rgba(0, 0, 0, 0.04)` | `rgba(255, 255, 255, 0.08)` |
 
 左の列のTailwind CSSのクラスは、役割が近いものを選んだ例です。色の値は同じではありません。
 
-Tailwind CSSの`bg-black/75`のように、色を半透明にするときは`theme.alpha()`を使います。`sx`に関数を書くと、引数でテーマを受け取れます。
+`styled()`の中では、キーを`theme.vars.palette`の下から読みます。`sx`では、キーを点でつないだ文字をそのまま書きます。`sx`の`bgcolor`は`backgroundColor`の省略形です。
+
+| 色を当てる場所 | `styled()`の中 | `sx` |
+| --- | --- | --- |
+| 文字 | `color: theme.vars.palette.text.secondary` | `color: 'text.secondary'` |
+| 地 | `backgroundColor: theme.vars.palette.background.paper` | `bgcolor: 'background.paper'` |
+| 枠 | `borderColor: theme.vars.palette.divider` | `borderColor: 'divider'` |
+| 数の名前のキー（`grey.100`） | `backgroundColor: theme.vars.palette.grey[100]` | `bgcolor: 'grey.100'` |
+
+Tailwind CSSの`bg-black/75`のように、色を半透明にするときは`theme.alpha()`を使います。
 
 ```tsx
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
+import type {} from '@mui/material/themeCssVarsAugmentation';
 
-export function Overlay() {
-  return (
-    <Box
-      sx={(theme) => ({
-        // bg-blue-700/10にあたる。theme.varsを先に読むと、CSSテーマ変数の有無にかかわらず同じ書き方で済む
-        bgcolor: theme.alpha((theme.vars ?? theme).palette.primary.main, 0.1),
-      })}
-    />
-  );
-}
+// bg-blue-700/10にあたる
+export const Highlight = styled('div')(({ theme }) => ({
+  backgroundColor: theme.alpha(theme.vars.palette.primary.main, 0.1),
+}));
 ```
+
+CSSテーマ変数を有効にしていないテーマでも同じ部品を使うときは、`(theme.vars ?? theme).palette.primary.main`のように、`theme.vars`が無ければ`theme`から読む形にします。
 
 独自の色（`bg-brand-500`のような色）をテーマに足す手続きは、「実践：独自の色と値をテーマに足す」で説明します。
 
 ### 文字
 
-文字の大きさは、`fontSize`に文字で書くか、`typography`のバリアントを使います。`sx`の`typography: 'body2'`は、`theme.typography.body2`の大きさ・太さ・行の高さをまとめて当てます。
+文字の大きさと太さは、テーマの`typography`のバリアント（`body2`、`caption`など）で選びます。バリアントは、大きさ・太さ・行の高さ・字間の組です。
 
-| Tailwind CSS | 大きさ / 行の高さ | MUIで近いもの | MUIの大きさ / 行の高さ |
+| Tailwind CSS | 大きさ / 行の高さ | 近いバリアント | バリアントの大きさ / 行の高さ |
 | --- | --- | --- | --- |
-| `text-xs` | 12px / 16px | `typography: 'caption'` | 12px / 1.66 |
-| `text-sm` | 14px / 20px | `typography: 'body2'` | 14px / 1.43 |
-| `text-base` | 16px / 24px | `typography: 'body1'` | 16px / 1.5 |
-| `text-lg` | 18px / 28px | `fontSize: '1.125rem'` | 書いた値 |
-| `text-xl` | 20px / 28px | `typography: 'h6'`（太さ500が付く） | 20px / 1.6 |
+| `text-xs` | 12px / 16px | `caption` | 12px / 1.66 |
+| `text-sm` | 14px / 20px | `body2` | 14px / 1.43 |
+| `text-base` | 16px / 24px | `body1` | 16px / 1.5 |
+| `text-lg` | 18px / 28px | 無い | テーマの`typography`にバリアントを足す |
+| `text-xl` | 20px / 28px | `h6`（太さ500が付く） | 20px / 1.6 |
 
-`fontSize: 14`のように数を書くと`14px`になります。テーマの値には読み替えられません（「テーマのキー：sxの文字」）。
+バリアントの当て方は、場所で変わります。
 
-太さは、`fontWeight`に名前を書くと`typography`の値に読み替えられます。
+| 場所 | 書き方 |
+| --- | --- |
+| Typographyの部品 | `<Typography variant="body2">` |
+| `styled()`の中 | `...theme.typography.body2` |
+| `sx` | `typography: 'body2'` |
 
-| Tailwind CSS | 値 | MUIの`sx` | 既定値 |
+文字はTypographyの`variant`で指定するのが基本です。`styled()`で作った`span`や`div`に同じ文字のスタイルを当てるときは、`...theme.typography.body2`と広げます。タスクのカードの見本の`StatusBadge`がこの書き方です。
+
+`fontSize`を直接書くと、テーマのバリアントに無い大きさが画面ごとに増えます。`sx`の`fontSize: 14`のような数は`14px`になり、テーマの値には読み替えられません（「テーマのキー：sxの文字」）。バリアントに無い大きさが何度も要るときは、テーマにバリアントを足します（「テーマのキー：typographyのbutton・caption・overline・inherit」に例があります）。
+
+太さは、テーマの`typography`の4つの値で選びます。
+
+| Tailwind CSS | 値 | `styled()`の中 | `sx` |
 | --- | --- | --- | --- |
-| `font-light` | 300 | `fontWeight: 'light'` | 300 |
-| `font-normal` | 400 | `fontWeight: 'regular'` | 400 |
-| `font-medium` | 500 | `fontWeight: 'medium'` | 500 |
-| `font-semibold` | 600 | `fontWeight: 600` | 名前は無い |
-| `font-bold` | 700 | `fontWeight: 'bold'` | 700 |
+| `font-light` | 300 | `fontWeight: theme.typography.fontWeightLight` | `fontWeight: 'light'` |
+| `font-normal` | 400 | `fontWeight: theme.typography.fontWeightRegular` | `fontWeight: 'regular'` |
+| `font-medium` | 500 | `fontWeight: theme.typography.fontWeightMedium` | `fontWeight: 'medium'` |
+| `font-semibold` | 600 | `fontWeight: 600`（名前は無い） | `fontWeight: 600` |
+| `font-bold` | 700 | `fontWeight: theme.typography.fontWeightBold` | `fontWeight: 'bold'` |
 
-そのほかの文字のクラスは、CSSのプロパティをそのまま書きます。
+そのほかの文字のクラスは、`styled()`の中でも`sx`でも、CSSのプロパティをそのまま書きます。
 
 | Tailwind CSS | MUI |
 | --- | --- |
@@ -138,24 +178,46 @@ export function Overlay() {
 
 ### 角
 
-`sx`の`borderRadius`に数を書くと、`shape.borderRadius`（既定値は4px）の倍になります。
+角の基準の値は、テーマの`shape.borderRadius`（既定値は4px）です。Tailwind CSSの角のクラスは、この値の何倍かで表せます。`sx`の`borderRadius`に数を書くと、その数の倍になります。
 
-| Tailwind CSS | 値 | MUIの`sx` |
-| --- | --- | --- |
-| `rounded-none` | 0 | `borderRadius: 0` |
-| `rounded-xs` | 2px | `borderRadius: 0.5` |
-| `rounded-sm` | 4px | `borderRadius: 1` |
-| `rounded-md` | 6px | `borderRadius: 1.5` |
-| `rounded-lg` | 8px | `borderRadius: 2` |
-| `rounded-xl` | 12px | `borderRadius: 3` |
-| `rounded-2xl` | 16px | `borderRadius: 4` |
-| `rounded-full` | 円や両端の丸い形 | `borderRadius: '9999px'`、正方形の箱を円にするときは`'50%'` |
+| Tailwind CSS | 値 | 基準の何倍か | `sx` |
+| --- | --- | --- | --- |
+| `rounded-none` | 0 | 0 | `borderRadius: 0` |
+| `rounded-xs` | 2px | 0.5 | `borderRadius: 0.5` |
+| `rounded-sm` | 4px | 1 | `borderRadius: 1` |
+| `rounded-md` | 6px | 1.5 | `borderRadius: 1.5` |
+| `rounded-lg` | 8px | 2 | `borderRadius: 2` |
+| `rounded-xl` | 12px | 3 | `borderRadius: 3` |
+| `rounded-2xl` | 16px | 4 | `borderRadius: 4` |
+| `rounded-full` | 円や両端の丸い形 | 基準を使わない | `borderRadius: '9999px'`、正方形の箱を円にするときは`'50%'` |
+
+`styled()`の中では、基準の値を`theme.vars.shape.borderRadius`で読み、倍にするときは`calc()`で掛けます。`theme.shape.borderRadius`の型は`number | string`なので、そのまま掛け算を書くと型の検査で止まります。
+
+```tsx
+import { styled } from '@mui/material/styles';
+import type {} from '@mui/material/themeCssVarsAugmentation';
+
+// rounded-sm（4px）。基準の値をそのまま使う
+export const Tag = styled('span')(({ theme }) => ({
+  borderRadius: theme.vars.shape.borderRadius,
+}));
+
+// rounded-lg（8px）。基準の2倍
+export const Card = styled('div')(({ theme }) => ({
+  borderRadius: `calc(${theme.vars.shape.borderRadius} * 2)`,
+}));
+
+// rounded-full。styled()の中の数はpxになる
+export const Pill = styled('span')({
+  borderRadius: 9999,
+});
+```
 
 `shape.borderRadius`を変えると、倍の基準も変わります（「テーマのキー：shape」）。
 
 ### 影
 
-`sx`の`boxShadow`に数を書くと、`theme.shadows`の何番めかになります。MUIの影は3つの影を重ねた値で、Tailwind CSSの影とは作り方が違い、1対1で同じ値になる段はありません。
+MUIの影は、テーマの`shadows`の配列の何番めかで選びます。`styled()`の中では`boxShadow: theme.vars.shadows[1]`、`sx`では`boxShadow: 1`と書きます。MUIの影は3つの影を重ねた値で、Tailwind CSSの影とは作り方が違い、1対1で同じ値になる段はありません。
 
 | Tailwind CSS | 値 |
 | --- | --- |
@@ -167,30 +229,37 @@ export function Overlay() {
 | `shadow-xl` | `0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)` |
 | `shadow-2xl` | `0 25px 50px -12px rgb(0 0 0 / 0.25)` |
 
-`shadow-none`は`boxShadow: 0`（`theme.shadows[0]`の`none`）です。Tailwind CSSと同じ影にしたいときは、`sx`の`boxShadow`に上の値を文字で書くか、テーマの`shadows`の配列を書き換えます。Paperの`elevation`やButtonの影も`shadows`の段を読むので、配列を書き換えると部品の影も変わります（「テーマのキー：shadows」）。
+`shadow-none`は、`styled()`の中では`boxShadow: 'none'`、`sx`では`boxShadow: 0`（`theme.shadows[0]`の`none`）です。Tailwind CSSと同じ影にしたいときは、`boxShadow`に上の値を文字で書くか、テーマの`shadows`の配列を書き換えます。Paperの`elevation`やButtonの影も`shadows`の段を読むので、配列を書き換えると部品の影も変わります（「テーマのキー：shadows」）。
 
 ### 幅と高さ
 
-`width`・`height`などの数は、余白と違って`theme.spacing()`を通りません。1以下の数は割合、1より大きい数はpxになります（「テーマのキー：sxの大きさと表示」）。
+`width`・`height`などは、`styled()`の中でも`sx`でも`theme.spacing()`を通りません。`styled()`の中では、数はpx、割合は文字で書きます。`sx`では、1以下の数は割合、1より大きい数はpxになります（「テーマのキー：sxの大きさと表示」）。
 
-| Tailwind CSS | 値 | MUIの`sx` |
-| --- | --- | --- |
-| `w-full` | 100% | `width: 1`（または`'100%'`） |
-| `w-1/2` | 50% | `width: 0.5`（または`'50%'`） |
-| `w-64` | 256px | `width: 256` |
-| `size-8` | 32px | `width: 32, height: 32` |
-| `h-screen` | 100vh | `height: '100vh'` |
-| `min-w-0` | 0 | `minWidth: 0` |
-| `max-w-md` | 448px | `maxWidth: 448` |
-| `max-w-full` | 100% | `maxWidth: 1` |
+| Tailwind CSS | 値 | `styled()`の中 | `sx` |
+| --- | --- | --- | --- |
+| `w-full` | 100% | `width: '100%'` | `width: 1`（または`'100%'`） |
+| `w-1/2` | 50% | `width: '50%'` | `width: 0.5`（または`'50%'`） |
+| `w-64` | 256px | `width: 256` | `width: 256` |
+| `size-8` | 32px | `width: 32, height: 32` | `width: 32, height: 32` |
+| `h-screen` | 100vh | `height: '100vh'` | `height: '100vh'` |
+| `min-w-0` | 0 | `minWidth: 0` | `minWidth: 0` |
+| `max-w-md` | 448px | `maxWidth: 448` | `maxWidth: 448` |
+| `max-w-full` | 100% | `maxWidth: '100%'` | `maxWidth: 1` |
 
-`maxWidth: 'md'`は、Tailwind CSSの`max-w-md`（448px）ではありません。MUIでは`breakpoints.values.md`の幅（900px）になります。
+`sx`の`maxWidth: 'md'`は、Tailwind CSSの`max-w-md`（448px）ではありません。MUIでは`breakpoints.values.md`の幅（900px）になります。`styled()`の中で同じ幅を読むときは`theme.breakpoints.values.md`と書きます。
 
 ### flexboxとgrid
 
-flexboxとgridのクラスは、CSSのプロパティ名をそのまま書きます。`gap`だけは`theme.spacing()`を通ります。
+縦や横の1列に並べるだけなら、Stackのpropsで書けます。`useFlexGap`を付けると、間隔がCSSの`gap`になります。
 
-| Tailwind CSS | MUIの`sx` |
+| Tailwind CSS | MUI |
+| --- | --- |
+| `flex flex-col gap-2` | `<Stack spacing={1} useFlexGap>` |
+| `flex gap-2` | `<Stack direction="row" spacing={1} useFlexGap>` |
+
+折り返しや揃え方を足すときと、gridで並べるときは、`styled()`の部品にCSSのプロパティ名をそのまま書きます。`gap`には`theme.spacing()`の値を渡します。タスクのカードの見本の`TaskCard`がこの書き方です。
+
+| Tailwind CSS | `styled()`の中 |
 | --- | --- |
 | `flex` / `inline-flex` | `display: 'flex'` / `display: 'inline-flex'` |
 | `flex-col` | `flexDirection: 'column'` |
@@ -202,9 +271,11 @@ flexboxとgridのクラスは、CSSのプロパティ名をそのまま書きま
 | `grid` | `display: 'grid'` |
 | `grid-cols-3` | `gridTemplateColumns: 'repeat(3, minmax(0, 1fr))'` |
 | `col-span-2` | `gridColumn: 'span 2'` |
-| `gap-4` | `gap: 2` |
+| `gap-4` | `gap: theme.spacing(2)` |
 
-並べ方を毎回`sx`に書く代わりに、`Row`や`Center`のような部品にまとめる方法は、「実践：RowやCenterのような部品を切り出す」で説明します。
+`sx`でも、プロパティ名は同じです。`gap`だけは、数で書くと`theme.spacing()`を通ります（`gap: 2`）。
+
+よく使う並べ方を`Row`や`Center`のような部品にまとめる方法は、「実践：RowやCenterのような部品を切り出す」で説明します。
 
 ### ブレークポイント
 
@@ -219,17 +290,21 @@ flexboxとgridのクラスは、CSSのプロパティ名をそのまま書きま
 | `xl` | 80rem（1280px） | 1536px |
 | `2xl` | 96rem（1536px） | なし |
 
-Tailwind CSSの`p-2 md:p-6`は、MUIでは名前をキーにしたオブジェクトで書きます。
+Tailwind CSSの`p-2 md:p-6`は、`styled()`の中では`theme.breakpoints.up('md')`で書きます。`theme.breakpoints.up('md')`は、メディアクエリーの文字（`@media (min-width:900px)`）を返します。テーマの`styleOverrides`の中でも同じ書き方です。
 
 ```tsx
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 
-export function Responsive() {
-  return <Box sx={{ p: { xs: 1, md: 3 } }} />;
-}
+// p-2 md:p-6
+export const Panel = styled('div')(({ theme }) => ({
+  padding: theme.spacing(1),
+  [theme.breakpoints.up('md')]: {
+    padding: theme.spacing(3),
+  },
+}));
 ```
 
-`styled()`やテーマの中では、`theme.breakpoints.up('md')`でメディアクエリーの文字（`@media (min-width:900px)`）を作れます。
+1か所だけの調整を`sx`で書くときは、名前をキーにしたオブジェクトを値にします（`sx={{ p: { xs: 1, md: 3 } }}`）。
 
 MUIの幅をTailwind CSSに合わせるときは、`breakpoints.values`を書き換えます。Tailwind CSSの`2xl`にあたる名前を足すときは、`BreakpointOverrides`の型も広げます（「テーマのキー：breakpoints」）。既定の5つの名前は消さずに残します。部品のスタイルが`theme.breakpoints.up('sm')`のように名前で値を読んでいるためです。
 
@@ -249,55 +324,48 @@ export const theme = createTheme({
 });
 ```
 
-`breakpoints.values`を変えると、`sx`の`{ md: … }`だけでなく、`theme.breakpoints.up('sm')`を使う部品（Toolbarの左右の余白、Containerの左右の余白）の切り替わる幅も変わります。
+`breakpoints.values`を変えると、自分で書いた`theme.breakpoints.up('md')`や`sx`の`{ md: … }`だけでなく、`theme.breakpoints.up('sm')`を使う部品（Toolbarの左右の余白、Containerの左右の余白）の切り替わる幅も変わります。
 
 ### 状態とダーク
 
-| Tailwind CSS | MUI |
+| Tailwind CSS | `styled()`の中 |
 | --- | --- |
-| `hover:bg-gray-100` | `'&:hover': { bgcolor: 'action.hover' }` |
+| `hover:bg-gray-100` | `'&:hover': { backgroundColor: theme.vars.palette.action.hover }` |
 | `focus-visible:outline-2` | `'&:focus-visible': { outline: '2px solid' }`。ButtonBaseを使う部品は`'&.Mui-focusVisible'` |
 | `disabled:opacity-50` | `'&.Mui-disabled': { opacity: 0.5 }` |
-| `dark:bg-gray-800` | `theme.applyStyles('dark', { … })` |
-| `md:flex` | `display: { md: 'flex' }` |
+| `dark:bg-gray-800` | `...theme.applyStyles('dark', { … })` |
+| `md:flex` | `[theme.breakpoints.up('md')]: { display: 'flex' }` |
+
+`'&:hover'`のようなセレクターは、`sx`にも同じ形で書けます。
 
 Tailwind CSSの`hover:`は、`@media (hover: hover)`の中に`:hover`を書いたCSSになります（ポインターで指せる機器だけに効く）。MUIの`'&:hover'`はそのまま`:hover`になります。同じにしたいときは、メディアクエリーを書き足します。v9.6.0のButtonも、色ごとのポインターを乗せたときの地の色を`@media (hover: hover)`の中に書いています。
 
 ```tsx
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
+import type {} from '@mui/material/themeCssVarsAugmentation';
 
-export function HoverRow() {
-  return (
-    <Box
-      sx={{
-        '@media (hover: hover)': {
-          '&:hover': { bgcolor: 'action.hover' },
-        },
-      }}
-    />
-  );
-}
+export const HoverRow = styled('div')(({ theme }) => ({
+  '@media (hover: hover)': {
+    '&:hover': { backgroundColor: theme.vars.palette.action.hover },
+  },
+}));
 ```
 
 Tailwind CSSの`dark:`は、既定ではOSの設定（`prefers-color-scheme`）で切り替わります。MUIでCSSテーマ変数を有効にしたテーマ（`cssVariables: true`と`colorSchemes`の`dark`）も、既定では同じ`prefers-color-scheme`で切り替わります。どちらも、クラスや属性で切り替える設定に変えられます（Tailwind CSSは`@custom-variant dark`、MUIは`cssVariables.colorSchemeSelector`）。
 
-MUIでは、`palette`の色を`sx`の名前（`'text.secondary'`など）で書けば、ダークの値に自動で切り替わります。`dark:`のように別の値を書くのは、テーマの色では表せないときだけです。そのときは`theme.applyStyles('dark', …)`を使います。
+MUIでは、色を`theme.vars.palette`のキー（`sx`では`'text.secondary'`のような名前）で書けば、ダークの値に自動で切り替わります。`dark:`のように別の値を書くのは、テーマの色では表せないときだけです。そのときは、明るいときの見た目のあとに`...theme.applyStyles('dark', …)`を広げます。
 
 ```tsx
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
+import type {} from '@mui/material/themeCssVarsAugmentation';
 
-export function DarkAware() {
-  return (
-    <Box
-      sx={(theme) => ({
-        bgcolor: 'grey.100',
-        ...theme.applyStyles('dark', {
-          bgcolor: 'grey.900',
-        }),
-      })}
-    />
-  );
-}
+// bg-gray-100 dark:bg-gray-900
+export const Note = styled('div')(({ theme }) => ({
+  backgroundColor: theme.vars.palette.grey[100],
+  ...theme.applyStyles('dark', {
+    backgroundColor: theme.vars.palette.grey[900],
+  }),
+}));
 ```
 
 `theme.applyStyles('dark', styles)`が返すものは、テーマの設定で変わります。v9.6.0のソースと出力で確かめた値は次のとおりです。
@@ -311,12 +379,12 @@ export function DarkAware() {
 
 ## spacingを4px刻みにする
 
-Tailwind CSSに慣れた人が`sx`を書くと、`p-4`のつもりで`p: 4`（32px）と書くことがあります。これを防ぐ方法は2つあります。
+Tailwind CSSに慣れた人がMUIの余白を書くと、`p-4`のつもりで`theme.spacing(4)`や`p: 4`（32px）と書くことがあります。これを防ぐ方法は2つあります。
 
 1. 既定の`spacing: 8`のまま、Tailwind CSSの数を半分にして書く。部品の既定の余白は変わりません
 2. テーマの`spacing`を4pxにして、Tailwind CSSと同じ数で書く。`theme.spacing()`を使う部品の余白が半分になるので、元に戻す設定も書きます
 
-新しく作るプロジェクトでも、すでにMUIを使っているプロジェクトでも、1を勧めます。2は、既存の`sx`・Stackの`spacing`・Gridの`spacing`の数をすべて倍に書き直す必要があり、部品の余白を戻す設定も要るためです。
+新しく作るプロジェクトでも、すでにMUIを使っているプロジェクトでも、1を勧めます。2は、既存の`theme.spacing()`・`sx`・Stackの`spacing`・Gridの`spacing`の数をすべて倍に書き直す必要があり、部品の余白を戻す設定も要るためです。
 
 ### 単位を変える書き方
 
@@ -443,24 +511,37 @@ export const theme = createTheme({
 
 1の方法（既定の`spacing: 8`のまま）で書くときの決まりは、次の2つだけです。
 
-- 余白のクラス（`p-*`、`m-*`、`gap-*`、`space-*`）の数は、半分にして`sx`に書く。`p-4`は`p: 2`、`p-3`は`p: 1.5`、`p-1`は`p: 0.5`
-- 幅と高さのクラス（`w-*`、`h-*`、`size-*`）の数は、4倍してpxの数で書く。`w-64`は`width: 256`。`sx`の`width`は`theme.spacing()`を通らないので、半分にはしない
+- 余白のクラス（`p-*`、`m-*`、`gap-*`、`space-*`）の数は、半分にして`theme.spacing()`に渡す。`p-4`は`theme.spacing(2)`、`p-3`は`theme.spacing(1.5)`、`p-1`は`theme.spacing(0.5)`。Stackの`spacing`と`sx`の余白に書く数も同じ（`p-4`は`p: 2`）
+- 幅と高さのクラス（`w-*`、`h-*`、`size-*`）の数は、4倍してpxの数で書く。`w-64`は`width: 256`。`width`は`theme.spacing()`を通らないので、半分にはしない
 
 ## 型
 
-この章のコードで使った型は、どれも`@mui/material/styles`から読み込めます。
+`styled()`の中の関数は、`theme`を引数で受け取ります。型は`@mui/material/styles`の`Theme`で、ふつうは書く必要がありません。
 
-```ts
-import type { SxProps, Theme } from '@mui/material/styles';
+自分の部品で、使う側から1か所だけの調整を受け取るときは、`sx`のpropを用意します。型は`SxProps<Theme>`です。
 
-// 部品の外でsxを組み立てるときの型
-const cardSx: SxProps<Theme> = {
-  p: 2,
-  borderRadius: 2,
-  bgcolor: 'background.paper',
-};
+```tsx
+import type { ReactNode } from 'react';
+import Paper from '@mui/material/Paper';
+import { styled, type SxProps, type Theme } from '@mui/material/styles';
 
-export default cardSx;
+const PanelRoot = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(2),
+}));
+
+interface PanelProps {
+  children: ReactNode;
+  // 使う側が、1か所だけの調整を足すためのprop
+  sx?: SxProps<Theme>;
+}
+
+export function Panel({ children, sx }: PanelProps) {
+  return (
+    <PanelRoot variant="outlined" sx={sx}>
+      {children}
+    </PanelRoot>
+  );
+}
 ```
 
 `createTheme()`に渡す`spacing`の型は`@mui/system`の`SpacingOptions`で、数、文字、数の配列、関数のどれかを受け取ります。ブレークポイントの名前を足すときは、上の「ブレークポイント」の節のように`BreakpointOverrides`を広げます。

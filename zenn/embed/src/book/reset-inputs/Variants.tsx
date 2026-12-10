@@ -1,7 +1,6 @@
-import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // label レシピを、3つの variant に当てる。filled と standard は入力欄の側にもラベルのぶんの余白があるので、
 // ラベルを枠の外に出すと余白が残る
@@ -22,35 +21,52 @@ const theme = createTheme({
       },
     },
     MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 });
 
 const VARIANTS = ['outlined', 'filled', 'standard'] as const;
 
+// labelのレシピのテーマで描く面。variantを3列に並べる
+const Surface = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  alignItems: 'start',
+  gap: theme.spacing(2),
+  padding: theme.spacing(2),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 1つのvariantを置く場所
+const VariantCell = styled('div')({
+  minWidth: 0,
+});
+
+// variantの名前
+const VariantName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  display: 'block',
+  marginBottom: theme.spacing(1.5),
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
 export default function Variants() {
   return (
     <ThemeProvider theme={theme}>
-      <Box
-        sx={{
-          width: '100%',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-          gap: 2,
-          p: 2,
-          bgcolor: 'background.default',
-          color: 'text.primary',
-          alignItems: 'start',
-        }}
-      >
+      <Surface>
+        <Typography variant="subtitle2" sx={{ gridColumn: '1 / -1' }}>
+          label recipe on each variant
+        </Typography>
         {VARIANTS.map((variant) => (
-          <Box key={variant} sx={{ minWidth: 0 }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              variant="{variant}"
-            </Typography>
+          <VariantCell key={variant}>
+            <VariantName>variant="{variant}"</VariantName>
             <TextField variant={variant} label="Title" defaultValue="Write report" fullWidth />
-          </Box>
+          </VariantCell>
         ))}
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

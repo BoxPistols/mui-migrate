@@ -206,7 +206,7 @@ MD3を使う方法を選ぶときは、Google自身のWeb向けの実装の状�
 
 色、角、文字、影の消し方は、`createTheme()`のパレット、`shape`、`typography`、`components`で寄せられます。部品の構造（MD3にしかない部品、Navigation barの選択中の印、Switchの形など）は、スタイルの上書きで近づけるか、自分で部品を作ることになります。
 
-次の見本は、MD3のButtonの5つの色の形（elevated、filled、tonal、outlined、text）を、Material UIの3つの`variant`と`sx`で描いたものです。Material UIの`variant`にtonalとelevatedは無いので、色をテーマか`sx`で当てます。
+次の見本は、MD3のButtonの5つの色の形（elevated、filled、tonal、outlined、text）を、Material UIの3つの`variant`と、`styled`で作った部品で描いたものです。Material UIの`variant`にtonalとelevatedは無いので、色はテーマか`styled`の部品で当てます。見本では、MD3の色の値を1つの定数にまとめ、`styled`の`variants`で5つの形を切り替えています。どの画面でも使う形なら、テーマに`variant`を足します（書き方は「Material Design 3とMUI：違いと、寄せるときに起きること」）。
 
 {{demo md3-status/ButtonStyles}}
 

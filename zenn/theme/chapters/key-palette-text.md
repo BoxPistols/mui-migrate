@@ -18,9 +18,11 @@ title: "テーマのキー：palette.text"
 
 次の見本は、3つの値を文字に使っている部品です。上から順に`primary`、`secondary`、`disabled`が使われます。
 
+この章の見本は、入力欄のラベルを枠の外の上に置くテーマで描いています（設定は「MUIリセット：入力欄のラベルを枠の外に置く」）。そのため、`<TextField label="…" />`と書いたラベルが、入力欄の上に出ます。ラベルの色は、置く場所を変えても`palette.text.secondary`のままです。
+
 {{demo key-palette-text/WhereItShows}}
 
-Typographyの`color`には、`textPrimary`、`textSecondary`、`textDisabled`を渡せます。Typographyは`palette.text`の下の文字の値を順に読み、`text`に名前の頭を大文字にして付けた値を作ります。`sx`では`color: 'text.secondary'`のように、キーをそのまま書けます。
+Typographyの`color`には、`textPrimary`、`textSecondary`、`textDisabled`を渡せます。Typographyは`palette.text`の下の文字の値を順に読み、`text`に名前の頭を大文字にして付けた値を作ります。`styled()`の中では`theme.vars.palette.text.secondary`と読み、`sx`では`color: 'text.secondary'`のように、キーをそのまま書けます。
 
 ## `palette.text.primary`
 
@@ -88,7 +90,7 @@ const theme = createTheme({
 });
 ```
 
-次の見本は、上のテーマで同じ部品を描いたものです。本文、ラベル、選択していないCheckbox、無効の入力欄の文字が、それぞれ変わります。
+次の見本は、上のテーマで同じ部品を描いたものです。本文、ラベル、選択していないCheckbox、無効の入力欄の文字が、それぞれ変わります。テーマを入れ子にした見本には、ラベルを枠の外の上に置く設定が届かないので、入力欄はFormControlの中にFormLabelとOutlinedInputを並べて、画面のコードで組んでいます。
 
 {{demo key-palette-text/CustomText}}
 

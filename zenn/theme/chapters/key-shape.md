@@ -45,6 +45,8 @@ AppBar、Drawerの面、`fullScreen`のDialogは`square`か`borderRadius: 0`な�
 
 `sx`の`borderRadius`に数を書くと、`shape.borderRadius`を掛けた値になります。既定のテーマでは`borderRadius: 1`が4px、`borderRadius: 2`が8pxです。文字を書くと、そのままCSSの値として使われます。pxで書きたいときは`'4px'`のように文字で書きます。
 
+この倍の計算は`sx`だけのものです。`styled()`の中の`borderRadius: 2`は2pxになります。CSSテーマ変数を有効にしたテーマの`styled()`の中で同じ倍の角にするときは、`` `calc(${theme.vars.shape.borderRadius} * 2)` ``のように、基準の値に`calc()`で掛けます。
+
 {{demo key-shape/SxMultiples}}
 
 `shape.borderRadius`を文字にしたときは、`calc()`で掛け算をした文字になります。

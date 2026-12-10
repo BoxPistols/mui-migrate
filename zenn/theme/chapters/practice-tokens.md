@@ -6,7 +6,7 @@ Tailwind CSSでは、`@theme`に`--color-brand-500`のような変数を書く�
 
 ## 手続きの全体
 
-独自の色を足して、`<Button color="brand">`と`sx={{ bgcolor: 'brand.main' }}`を書けるようにするまでの手続きは、次の4つです。
+独自の色を足して、`<Button color="brand">`と書き、`styled()`の中で`theme.palette.brand.main`を読めるようにするまでの手続きは、次の4つです。
 
 1. `createTheme()`の`palette`（ライトとダークを分けるときは`colorSchemes`の`light`と`dark`）に、`brand`の色のオブジェクトを書く
 2. `main`から`light`・`dark`・`contrastText`を作る（`palette.augmentColor()`を使う）
@@ -159,7 +159,30 @@ CSSテーマ変数を有効にしたテーマでは、`palette`の中で値が�
 
 ### `sx`で`'brand.main'`と書ける理由
 
-`sx`の`color`・`bgcolor`・`borderColor`は、`@mui/system`の`defaultSxConfig`で`themeKey: 'palette'`を持ちます。書いた文字を点で区切り、`palette`の中をたどって値を探します。CSSテーマ変数を有効にしたテーマでは、先に`theme.vars`の中を探します。
+足した色を、部品の`color`のpropのほかで使うときは、書く場所を使い分けます。どの画面でも同じにする見た目はテーマの`styleOverrides`に、1つの画面で繰り返す見た目は`styled()`の部品に書き、色は`theme.palette.brand.main`で読みます。名前を書き違えると型の誤りになります。
+
+```tsx
+import { styled } from '@mui/material/styles';
+
+declare module '@mui/material/styles' {
+  interface Palette {
+    brand: Palette['primary'];
+  }
+  interface PaletteOptions {
+    brand?: PaletteOptions['primary'];
+  }
+}
+
+// タスクの件数のラベル。一覧の行ごとに繰り返し使う
+export const TaskCount = styled('span')(({ theme }) => ({
+  padding: theme.spacing(0.25, 1),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.brand.main,
+  color: (theme.vars ?? theme).palette.brand.contrastText,
+}));
+```
+
+1か所だけの調整は、`sx`に`'brand.main'`という名前で書けます。`sx`の`color`・`bgcolor`・`borderColor`は、`@mui/system`の`defaultSxConfig`で`themeKey: 'palette'`を持ちます。書いた文字を点で区切り、`palette`の中をたどって値を探します。CSSテーマ変数を有効にしたテーマでは、先に`theme.vars`の中を探します。
 
 ```tsx
 import Box from '@mui/material/Box';
@@ -171,7 +194,7 @@ export function BrandBox() {
 }
 ```
 
-`palette`に`brand`が無いテーマで`'brand.main'`と書くと、値が見つからず、`brand.main`という文字がそのままCSSになります（色にならないので当たりません）。`sx`の文字は型で確かめられないので、名前の書き違いに気をつけてください。
+`palette`に`brand`が無いテーマで`'brand.main'`と書くと、値が見つからず、`brand.main`という文字がそのままCSSになります（色にならないので当たりません）。`sx`の文字は型で確かめられないので、名前の書き違いに気をつけてください。同じ指定を2か所以上に書くようになったら、上の`styled()`の形に移します。
 
 ### CSSテーマ変数を有効にしたときに、部品ごとに足す色
 
@@ -318,7 +341,7 @@ declare module '@mui/material/styles' {
 
 v9.6.0の型には`CardPropsColorOverrides`もありますが、宣言の上に「使われていない」というコメントがあり、Cardに`color`のpropはありません。
 
-Typographyの`color`の型は、色の名前のほかに任意の文字も受け取ります（`string & {}`）。そのため`<Typography color="brand">`は、宣言しなくても型が通ります。色が当たるのは、Typographyのスタイルが`palette`の色ごとに作る`color`の値（`main`を持つ色の名前）と、`textPrimary`・`textSecondary`・`textDisabled`だけです。`color="brand.dark"`のような点つきの値は、型は通りますが色は当たりません。`brand`の`dark`を使うときは`sx={{ color: 'brand.dark' }}`と書きます。
+Typographyの`color`の型は、色の名前のほかに任意の文字も受け取ります（`string & {}`）。そのため`<Typography color="brand">`は、宣言しなくても型が通ります。色が当たるのは、Typographyのスタイルが`palette`の色ごとに作る`color`の値（`main`を持つ色の名前）と、`textPrimary`・`textSecondary`・`textDisabled`だけです。`color="brand.dark"`のような点つきの値は、型は通りますが色は当たりません。`brand`の`dark`を使うときは、1か所だけなら`sx={{ color: 'brand.dark' }}`と書き、繰り返すなら`styled(Typography)`の中で`theme.palette.brand.dark`を読みます。
 
 ### 全部をまとめた宣言
 
@@ -437,9 +460,13 @@ export const theme = createTheme({
 theme.palette.brand[100]; // '#e2dbf8'
 ```
 
-`sx`では、`'brand.100'`のように段の名前をそのまま書けます。CSSテーマ変数を有効にしたテーマでは、段ごとに`--mui-palette-brand-100`のような変数も作られます。段には`Channel`の変数は作られません。
+`styled()`の中では、`theme.palette.brand[100]`のように段を読みます。CSSテーマ変数を有効にしたテーマでは、段ごとに`--mui-palette-brand-100`のような変数も作られ、`theme.vars.palette.brand[100]`は`'var(--mui-palette-brand-100, #e2dbf8)'`という文字になります。段には`Channel`の変数は作られません。1か所だけの調整なら、`sx`に`'brand.100'`のように段の名前をそのまま書けます。
+
+次の見本は、段の色の四角と、段を組み合わせた状態のラベルです。どちらも`styled()`の部品で、段ごと・状態ごとの色を`variants`に並べています。
 
 {{demo practice-tokens/BrandShades}}
+
+見本のコードは、段を読むところで型を足しています（`BrandWithSteps`）。この本の見本は型の宣言を共有していて、ほかの見本の宣言（`Palette['primary']`）に段のキーが無いためです。自分のプロジェクトでは、上の例のように宣言のほうに`Partial<Color>`を足せば、この型は要りません。
 
 `Partial<Color>`の`Color`は`A100`〜`A700`も持つ型です。段を自分で決めた名前だけにしたいときは、`{ 50: string; 100: string; … }`のように型を書きます。
 
@@ -494,7 +521,7 @@ export const theme = createTheme({
 
 ```tsx
 import Box from '@mui/material/Box';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
 
 declare module '@mui/material/styles' {
   interface Shape {
@@ -509,21 +536,26 @@ export const theme = createTheme({
   shape: { borderRadiusLg: 12 },
 });
 
-export function Card() {
-  // sxのborderRadiusに'borderRadiusLg'と書いても読み替えられない。関数でテーマから読む
+// 繰り返し使う見た目は、styledの部品でテーマから読む。数はそのままpxになる
+export const TaskCard = styled('div')(({ theme }) => ({
+  borderRadius: theme.shape.borderRadiusLg,
+}));
+
+export function Notice() {
+  // 1か所だけの調整はsxで書く。sxのborderRadiusは名前を読み替えず、数は倍にするので、
+  // 関数でテーマから読んで単位を付ける
   return <Box sx={(theme) => ({ borderRadius: `${theme.shape.borderRadiusLg}px` })} />;
 }
 ```
 
-`sx`の`borderRadius`は、数を`shape.borderRadius`の倍にするだけで、名前を`shape`の中から探しません。v9.6.0で`borderRadius: 'borderRadiusLg'`を出力すると、そのまま`borderRadius: 'borderRadiusLg'`という無効なCSSになります。CSSテーマ変数を有効にしたテーマでは、`--mui-shape-borderRadiusLg`（値は`12px`）が作られ、`theme.vars.shape.borderRadiusLg`は`'var(--mui-shape-borderRadiusLg, 12px)'`です。
+`styled()`の中では、`theme.shape.borderRadiusLg`の数がそのままpxの値になります。`sx`の`borderRadius`は、数を`shape.borderRadius`の倍にするだけで、名前を`shape`の中から探しません。v9.6.0で`borderRadius: 'borderRadiusLg'`を出力すると、そのまま`borderRadius: 'borderRadiusLg'`という無効なCSSになります。CSSテーマ変数を有効にしたテーマでは、`--mui-shape-borderRadiusLg`（値は`12px`）が作られ、`theme.vars.shape.borderRadiusLg`は`'var(--mui-shape-borderRadiusLg, 12px)'`です。
 
 ### 重なりの順
 
-`zIndex`にキーを足すと、`sx`の`zIndex`に名前で書けます。`sx`の`zIndex`は`themeKey: 'zIndex'`を持つので、名前が`zIndex`の中から探されます。
+`zIndex`にキーを足すと、`styled()`の中で`theme.zIndex.taskPanel`と読めます。
 
 ```tsx
-import Box from '@mui/material/Box';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
 
 declare module '@mui/material/styles' {
   interface ZIndex {
@@ -536,16 +568,19 @@ export const theme = createTheme({
   zIndex: { taskPanel: 1250 },
 });
 
-export function TaskPanel() {
-  return <Box sx={{ position: 'fixed', zIndex: 'taskPanel' }} />;
-}
+export const TaskPanel = styled('aside')(({ theme }) => ({
+  position: 'fixed',
+  zIndex: theme.zIndex.taskPanel,
+}));
 ```
+
+1か所だけの調整なら、`sx={{ zIndex: 'taskPanel' }}`のように、`sx`の`zIndex`に名前で書けます。`sx`の`zIndex`は`themeKey: 'zIndex'`を持つので、名前が`zIndex`の中から探されます。
 
 `createTheme()`に渡す型の`ZIndexOptions`は`Partial<ZIndex>`なので、`ZIndex`だけを広げれば両方に効きます。既定の値の並びは「テーマのキー：zIndex」にあります。
 
 ### 文字のバリアント
 
-`typography`に独自のバリアントを足す手続き（`TypographyVariants`・`TypographyVariantsOptions`・`TypographyPropsVariantOverrides`の3つの型を広げる）は、「テーマのキー：typographyのbutton・caption・overline・inherit」で説明しています。足したバリアントは、`sx`の`typography: 'バリアントの名前'`でも使えます。
+`typography`に独自のバリアントを足す手続き（`TypographyVariants`・`TypographyVariantsOptions`・`TypographyPropsVariantOverrides`の3つの型を広げる）は、「テーマのキー：typographyのbutton・caption・overline・inherit」で説明しています。足したバリアントは、`<Typography variant="バリアントの名前">`で使います。Typographyでない要素に当てるときは、`styled()`の中で`...theme.typography.バリアントの名前`と広げます（1か所だけなら、`sx`の`typography: 'バリアントの名前'`でも書けます）。
 
 ### 余白の単位
 
@@ -582,4 +617,4 @@ export const DueDate = styled('span')(({ theme }) => ({
 
 CSSテーマ変数を有効にしたテーマでは、独自のキーにもCSS変数が作られます。v9.6.0で`status: { overdue: '#c62828' }`を渡すと、`--mui-status-overdue`が`:root`に書かれ、`theme.vars.status.overdue`は`'var(--mui-status-overdue, #c62828)'`になります。ただし`theme.vars`の型（`ThemeVars`）には`status`が無いので、TypeScriptでは`theme.status.overdue`を使います。
 
-独自のキーは`sx`の名前では読めません。`sx`で使うときは、`sx={(theme) => ({ color: theme.status.overdue })}`のように関数で書きます。色であれば、`palette`に足すほうが`sx`の名前と部品の`color`の両方で使えます。
+独自のキーは、上の例のように`styled()`の中で`theme.status.overdue`と読みます。`sx`の名前では読めないので、1か所だけ`sx`で使うときは、`sx={(theme) => ({ color: theme.status.overdue })}`のように関数で書きます。色であれば、`palette`に足すほうが`sx`の名前と部品の`color`の両方で使えます。

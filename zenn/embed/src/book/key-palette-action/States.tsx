@@ -1,5 +1,4 @@
 import DeleteIcon from '@mui/icons-material/Delete';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Chip from '@mui/material/Chip';
@@ -13,10 +12,23 @@ import Stack from '@mui/material/Stack';
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// 左右に同じ幅で並べる2列。列の高さは中身に合わせ、上でそろえる
+const TwoColumns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+  alignItems: 'start',
+}));
+
+// 部品を横に並べる行。幅が足りないときは折り返し、縦の中心をそろえる
+const ControlRow = styled(Stack)({ flexWrap: 'wrap', alignItems: 'center' });
 
 export default function States() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2, alignItems: 'start' }}>
+    <TwoColumns>
       <Paper variant="outlined">
         <List dense disablePadding aria-label="Task states">
           <ListItemButton>
@@ -45,7 +57,7 @@ export default function States() {
         <Typography variant="body2" color="textSecondary">
           Disabled: action.disabled and action.disabledBackground
         </Typography>
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+        <ControlRow direction="row" spacing={1} useFlexGap>
           <Button variant="contained" disabled>
             Save
           </Button>
@@ -57,11 +69,11 @@ export default function States() {
           </IconButton>
           <Checkbox disabled defaultChecked slotProps={{ input: { 'aria-label': 'Done' } }} />
           <Chip label="Archived" disabled />
-        </Stack>
+        </ControlRow>
         <Typography variant="body2" color="textSecondary">
           Active and selected: action.active and action.selected
         </Typography>
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+        <ControlRow direction="row" spacing={1} useFlexGap>
           <IconButton aria-label="Delete task">
             <DeleteIcon />
           </IconButton>
@@ -73,9 +85,9 @@ export default function States() {
               Month
             </ToggleButton>
           </ToggleButtonGroup>
-        </Stack>
+        </ControlRow>
         <Pagination count={5} page={2} size="small" aria-label="Task pages" />
       </Stack>
-    </Box>
+    </TwoColumns>
   );
 }

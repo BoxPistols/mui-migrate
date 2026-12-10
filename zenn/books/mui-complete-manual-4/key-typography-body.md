@@ -117,11 +117,11 @@ title: "テーマのキー：typographyの本文（subtitle・body）"
 <div class="mui-demo"><div class="x0"><div class="x1"><p class="x2">Default theme</p><h3 class="x3">Due today</h3><p class="x4">Write tests for the task filters</p><p class="x5">Cover the status and owner filters.</p></div><div class="x1"><p class="x2">subtitle1: 500, subtitle2: secondary text</p><h3 class="x6">Due today</h3><p class="x7">Write tests for the task filters</p><p class="x5">Cover the status and owner filters.</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:column;width:100%;max-width:560px}.x1{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x2,.x4,.x5,.x3,.x6,.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x2,.x4,.x5{font-weight:400}.x2{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.x4{font-size:1rem;line-height:1.75;letter-spacing:0.00938em}.x5{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}.x3,.x6,.x7{font-weight:500}.x3,.x6{font-size:0.875rem;line-height:1.57}.x3{letter-spacing:0.00714em}.x6{letter-spacing:0.06em;color:rgba(0,0,0,0.6);text-transform:uppercase}.x7{font-size:1rem;line-height:1.75;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
 ```
 
+:::details Subtitles.tsx（コード、52行）
 ```tsx:Subtitles.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 // typographyに関数を渡すと、paletteの値を使ってバリアントを決められる
 const customTheme = createTheme({
@@ -136,12 +136,22 @@ const PANELS: Array<[string, Theme]> = [
   ['subtitle1: 500, subtitle2: secondary text', customTheme],
 ];
 
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
 export default function Subtitles() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
       {PANELS.map(([label, theme]) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
+          <Surface>
             <Typography variant="overline" component="p" color="textSecondary">
               {label}
             </Typography>
@@ -155,13 +165,14 @@ export default function Subtitles() {
             <Typography variant="body2" color="textSecondary">
               Cover the status and owner filters.
             </Typography>
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
 ## `typography.body1`
 
@@ -191,6 +202,8 @@ Typographyの`variant`の既定値が`body1`なので、`variant`を渡さずに
 
 `body1`の大きさです。既定値は`1rem`（16px）です。入力欄の文字とラベル、メニューの項目、リストの主な文字の大きさになります。
 
+入力欄のラベル（FormLabelとInputLabel）は、既定ではこの大きさです。既定のテーマのTextFieldで、浮き上がって縮んだラベルは、この大きさを`scale(0.75)`で0.75倍に描いたものです。ラベルを枠の外の上に置く設定（「MUIリセット：入力欄のラベルを枠の外に置く」）は、InputLabelの大きさを`pxToRem(14)`で上書きするので、`body1.fontSize`を変えてもラベルの大きさは変わりません。
+
 ### `typography.body1.lineHeight`
 
 `body1`の行の高さです。既定値は`1.5`です。InputBaseとFormLabelは`lineHeight`を`1.4375em`に上書きするので、この値を変えても入力欄の高さは変わりません。
@@ -205,12 +218,12 @@ Typographyの`variant`の既定値が`body1`なので、`variant`を渡さずに
 <div class="mui-demo"><div class="x0"><div class="x1"><p class="x2">Without CssBaseline</p><p style="margin: 0px;">Plain HTML paragraph with no MUI component.</p><ul style="margin: 8px 0px 0px;"><li>Write tests</li><li>Review the release notes</li></ul></div><div class="x3"><p class="x2">Inside ScopedCssBaseline (body1: 15px / 1.7)</p><p style="margin: 0px;">Plain HTML paragraph with no MUI component.</p><ul style="margin: 8px 0px 0px;"><li>Write tests</li><li>Review the release notes</li></ul></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:column;width:100%;max-width:560px}.x1{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.x3{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%;color:rgba(0,0,0,0.87);font-size:0.9375rem;line-height:1.7;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.00938em;background-color:#fff;padding:16px;border-radius:4px;border:1px solid;border-color:rgba(0,0,0,0.12)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:16px}.x3 *,.x3 *::before,.x3 *::after{box-sizing:inherit}.x3 strong,.x3 b{font-weight:700}</style>
 ```
 
+:::details ScopedBaseline.tsx（コード、63行）
 ```tsx:ScopedBaseline.tsx
-import Box from '@mui/material/Box';
 import ScopedCssBaseline from '@mui/material/ScopedCssBaseline';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 const theme = createTheme({
   typography: {
@@ -218,6 +231,25 @@ const theme = createTheme({
   },
 });
 
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// 地の色と文字の色はScopedCssBaselineが当てるので、ここでは余白と枠だけを足す
+const BaselineScope = styled(ScopedCssBaseline)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// MUIの部品を通さない素のHTML。CssBaselineのスタイルが届くかどうかを見るために、styleだけで書く
 function PlainText() {
   return (
     <>
@@ -234,24 +266,25 @@ export default function ScopedBaseline() {
   return (
     <ThemeProvider theme={theme}>
       <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
-        <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
+        <Surface>
           <Typography variant="overline" component="p" color="textSecondary">
             Without CssBaseline
           </Typography>
           <PlainText />
-        </Box>
+        </Surface>
         {/* ScopedCssBaselineはCssBaselineのbodyのスタイル（body1を含む）を、自分の要素にだけ当てる */}
-        <ScopedCssBaseline sx={{ p: 2, borderRadius: 1, border: 1, borderColor: 'divider' }}>
+        <BaselineScope>
           <Typography variant="overline" component="p" color="textSecondary">
             Inside ScopedCssBaseline (body1: 15px / 1.7)
           </Typography>
           <PlainText />
-        </ScopedCssBaseline>
+        </BaselineScope>
       </Stack>
     </ThemeProvider>
   );
 }
 ```
+:::
 
 ## `typography.body2`
 
@@ -302,28 +335,28 @@ const theme = createTheme({
 });
 ```
 
-次の見本は、`body1`を15px、`body2`を13pxにしたテーマです。リストの主な文字と入力欄は`body1`、リストの副の文字、Alert、表は`body2`に合わせて変わります。
+次の見本は、`body1`を15px、`body2`を13pxにしたテーマです。リストの主な文字と入力欄の文字は`body1`、リストの副の文字、Alert、表は`body2`に合わせて変わります。入力欄は、ラベルを付けないOutlinedInputで描いています。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><p class="MuiTypography-root x2">Default theme (body1: 16px, body2: 14px)</p><ul class="x3"><li class="x4"><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Write tests</span><p class="MuiTypography-root MuiListItemText-secondary x7">Due Friday · 2 comments</p></div></li></ul><div class="x8"><label class="x9" data-shrink="false" for="_r_2_" id="_r_2_-label">Task name</label><div class="MuiInputBase-formControl xa"><span aria-invalid="false" id="_r_2_" class="xb" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span><fieldset aria-hidden="true" class="xc"><legend class="xd"><span>Task name</span></legend></fieldset></div></div><div class="xe" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon xf"><svg class="xg" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="xh">3 tasks are due this week.</div></div><table class="xi" aria-label="Tasks"><tbody class="xj"><tr class="xk"><td class="xl">Review the release notes</td><td class="xl">Open</td></tr></tbody></table></div><div class="x1"><p class="MuiTypography-root x2">body1: 15px, body2: 13px</p><ul class="x3"><li class="x4"><div class="x5"><span class="MuiTypography-root MuiListItemText-primary xm">Write tests</span><p class="MuiTypography-root MuiListItemText-secondary xn">Due Friday · 2 comments</p></div></li></ul><div class="x8"><label class="xo" data-shrink="false" for="_r_4_" id="_r_4_-label">Task name</label><div class="MuiInputBase-formControl xp"><span aria-invalid="false" id="_r_4_" class="xb" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span><fieldset aria-hidden="true" class="xc"><legend class="xd"><span>Task name</span></legend></fieldset></div></div><div class="xq" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon xf"><svg class="xg" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="xh">3 tasks are due this week.</div></div><table class="xr" aria-label="Tasks"><tbody class="xj"><tr class="xk"><td class="xs">Review the release notes</td><td class="xs">Open</td></tr></tbody></table></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing));align-items:start}.x1{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x2,.x6,.x7,.xm,.xn{margin:0}.x2,.x6,.x7{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.x6{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}.xm{font-size:0.9375rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;line-height:1.5;letter-spacing:0.00938em}.xn{font-size:0.8125rem;line-height:1.5;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}.x3{list-style:none;margin:0;padding:0;position:relative}.x4{display:flex;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px}.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px;margin-top:6px;margin-bottom:6px}.x8{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top;margin-top:12px;margin-bottom:12px}.x9,.xo{color:rgba(0,0,0,0.6)}.x9{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,17px) scale(1);z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(14px,9px) scale(1)}.xo{font-size:0.9375rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,17px) scale(1);z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(14px,9px) scale(1)}.xa,.xl{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xa{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xl{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:table-cell;vertical-align:inherit;border-bottom:1px solid rgba(224,224,224,1);text-align:left;padding:16px;color:rgba(0,0,0,0.87);padding:6px 16px}.xb{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:1px;padding:16.5px 14px;padding:8.5px 14px}.xc{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(0,0,0,0.23)}.xd{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}.xe,.xq{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay)}.xe{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px;color:rgb(1,67,97);background-color:rgb(229,246,253);margin-bottom:12px}.xq{font-size:0.8125rem;line-height:1.5;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px;color:rgb(1,67,97);background-color:rgb(229,246,253);margin-bottom:12px}.xf{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.xg{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.xh{padding:8px 0;min-width:0;overflow:auto}.xi,.xr{display:table;width:100%;border-collapse:collapse;border-spacing:0}.xj{display:table-row-group}.xk{color:inherit;display:table-row;vertical-align:middle}.xp{font-size:0.9375rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xs{font-size:0.8125rem;line-height:1.5;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.01071em;display:table-cell;vertical-align:inherit;border-bottom:1px solid rgba(224,224,224,1);text-align:left;padding:16px;color:rgba(0,0,0,0.87);padding:6px 16px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}.xb::-webkit-input-placeholder{color:currentColor;opacity:0.42}.xb:invalid{box-shadow:none}.xb::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xb::-webkit-input-placeholder{opacity:0!important}.xb:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xb:-webkit-autofill{border-radius:inherit}.xd>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.xe .MuiAlert-icon{color:#0288d1}.xi caption{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:16px;color:rgba(0,0,0,0.6);text-align:left;caption-side:bottom}.xq .MuiAlert-icon{color:#0288d1}.xr caption{font-size:0.8125rem;line-height:1.5;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.01071em;padding:16px;color:rgba(0,0,0,0.6);text-align:left;caption-side:bottom}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><div><p class="MuiTypography-root x2">Default theme (body1: 16px, body2: 14px)</p><ul class="x3"><li class="x4"><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Write tests</span><p class="MuiTypography-root MuiListItemText-secondary x7">Due Friday · 2 comments</p></div></li></ul></div><div class="x8"><span aria-label="Task name" class="x9" style="overflow: hidden; white-space: nowrap;">Draft the outline</span><fieldset aria-hidden="true" class="xa"><legend class="xb"><span aria-hidden="true">​</span></legend></fieldset></div><div class="xc" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon xd"><svg class="xe" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="xf">3 tasks are due this week.</div></div><table class="xg" aria-label="Tasks"><tbody class="xh"><tr class="xi"><td class="xj">Review the release notes</td><td class="xj">Open</td></tr></tbody></table></div><div class="x1"><div><p class="MuiTypography-root x2">body1: 15px, body2: 13px</p><ul class="x3"><li class="x4"><div class="x5"><span class="MuiTypography-root MuiListItemText-primary xk">Write tests</span><p class="MuiTypography-root MuiListItemText-secondary xl">Due Friday · 2 comments</p></div></li></ul></div><div class="xm"><span aria-label="Task name" class="x9" style="overflow: hidden; white-space: nowrap;">Draft the outline</span><fieldset aria-hidden="true" class="xa"><legend class="xb"><span aria-hidden="true">​</span></legend></fieldset></div><div class="xn" role="alert" style="--Paper-shadow: none;"><div class="MuiAlert-icon xd"><svg class="xe" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="xf">3 tasks are due this week.</div></div><table class="xo" aria-label="Tasks"><tbody class="xh"><tr class="xi"><td class="xp">Review the release notes</td><td class="xp">Open</td></tr></tbody></table></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing));align-items:start}.x1,.x4{display:flex}.x1{flex-direction:column;gap:12px;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);border:1px solid;border-color:rgba(0,0,0,0.12)}.x4{justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px}.x2,.x6,.x7,.xk,.xl{margin:0}.x2,.x6,.x7{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;color:rgba(0,0,0,0.6)}.x6{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}.xk{font-size:0.9375rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;line-height:1.5;letter-spacing:0.00938em}.xl{font-size:0.8125rem;line-height:1.5;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}.x3{list-style:none;margin:0;padding:0;position:relative}.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px;margin-top:6px;margin-bottom:6px}.x8,.xj{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x8{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xj{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:table-cell;vertical-align:inherit;border-bottom:1px solid rgba(224,224,224,1);text-align:left;padding:16px;color:rgba(0,0,0,0.87);padding:6px 16px}.x9{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:1px;padding:16.5px 14px;padding:8.5px 14px}.xa{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(0,0,0,0.23)}.xb{float:unset;width:auto;overflow:hidden;padding:0;line-height:11px;max-width:0}.xc,.xn{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay)}.xc{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px;color:rgb(1,67,97);background-color:rgb(229,246,253)}.xn{font-size:0.8125rem;line-height:1.5;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px;color:rgb(1,67,97);background-color:rgb(229,246,253)}.xd{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.xe{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.xf{padding:8px 0;min-width:0;overflow:auto}.xg,.xo{display:table;width:100%;border-collapse:collapse;border-spacing:0}.xh{display:table-row-group}.xi{color:inherit;display:table-row;vertical-align:middle}.xm{font-size:0.9375rem;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xp{font-size:0.8125rem;line-height:1.5;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.01071em;display:table-cell;vertical-align:inherit;border-bottom:1px solid rgba(224,224,224,1);text-align:left;padding:16px;color:rgba(0,0,0,0.87);padding:6px 16px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}.x9::-webkit-input-placeholder{color:currentColor;opacity:0.42}.x9:invalid{box-shadow:none}.x9::-webkit-search-decoration{-webkit-appearance:none}.x9:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x9:-webkit-autofill{border-radius:inherit}.xc .MuiAlert-icon{color:#0288d1}.xg caption{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:16px;color:rgba(0,0,0,0.6);text-align:left;caption-side:bottom}.xn .MuiAlert-icon{color:#0288d1}.xo caption{font-size:0.8125rem;line-height:1.5;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;letter-spacing:0.01071em;padding:16px;color:rgba(0,0,0,0.6);text-align:left;caption-side:bottom}</style>
 ```
 
+:::details WhereBodyShows.tsx（コード、78行）
 ```tsx:WhereBodyShows.tsx
 import Alert from '@mui/material/Alert';
-import Box from '@mui/material/Box';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
+import OutlinedInput from '@mui/material/OutlinedInput';
 import Stack from '@mui/material/Stack';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
-// body1はListItemTextの主な文字とTextFieldの入力欄、body2は副の文字とAlertとTableCellに出る
+// body1はListItemTextの主な文字と入力欄の文字、body2は副の文字とAlertとTableCellに出る
 const customTheme = createTheme({
   typography: {
     body1: { fontSize: '0.9375rem' },
@@ -336,24 +369,44 @@ const PANELS: Array<[string, Theme]> = [
   ['body1: 15px, body2: 13px', customTheme],
 ];
 
+// 2つのテーマを左右に並べて比べる
+const PanelGrid = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+  alignItems: 'start',
+}));
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
 export default function WhereBodyShows() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2, alignItems: 'start' }}>
+    <PanelGrid>
       {PANELS.map(([label, theme]) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
-            <Typography variant="overline" component="p" color="textSecondary">
-              {label}
-            </Typography>
-            <List disablePadding>
-              <ListItem disableGutters>
-                <ListItemText primary="Write tests" secondary="Due Friday · 2 comments" />
-              </ListItem>
-            </List>
-            <TextField size="small" label="Task name" sx={{ my: 1.5 }} />
-            <Alert severity="info" sx={{ mb: 1.5 }}>
-              3 tasks are due this week.
-            </Alert>
+          <Surface spacing={1.5} useFlexGap>
+            <div>
+              <Typography variant="overline" component="p" color="textSecondary">
+                {label}
+              </Typography>
+              <List disablePadding>
+                <ListItem disableGutters>
+                  <ListItemText primary="Write tests" secondary="Due Friday · 2 comments" />
+                </ListItem>
+              </List>
+            </div>
+            {/* 縦に並べたStackは子を幅いっぱいに伸ばすので、入力欄も箱の幅になる */}
+            <OutlinedInput size="small" defaultValue="Draft the outline" inputProps={{ 'aria-label': 'Task name' }} />
+            <Alert severity="info">3 tasks are due this week.</Alert>
             <Table size="small" aria-label="Tasks">
               <TableBody>
                 <TableRow>
@@ -362,13 +415,14 @@ export default function WhereBodyShows() {
                 </TableRow>
               </TableBody>
             </Table>
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </PanelGrid>
   );
 }
 ```
+:::
 
 `body1`と`body2`の大きさだけを、ほかのバリアントとの比を保って変えたいときは、`typography.fontSize`を変える方法もあります。このときは、見出しや`button`、部品の中の`pxToRem()`の値も一緒に変わります。
 

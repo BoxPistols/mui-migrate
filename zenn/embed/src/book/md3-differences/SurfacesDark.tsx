@@ -1,8 +1,7 @@
-import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 
 // 左: 既定のダーク。elevation の段に応じて影と白の重ね色（overlays）が付く
@@ -41,26 +40,52 @@ const COLUMNS: { label: string; theme: Theme }[] = [
   { label: 'MD3 surface containers', theme: md3Dark },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で塗る箱。読んでいる画面がライトでも、中はそのテーマのダークの色になる。
+// 入れ子のテーマにはtheme.varsが無いので、無いときはthemeから読む
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 列の見出しにする等幅のコードのラベル
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// elevationの段ごとの面。段はPaperのpropsで渡す
+const LevelCard = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(1.5),
+}));
+
 export default function SurfacesDark() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {COLUMNS.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={2} sx={{ p: 2, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <Surface spacing={2}>
+            <CodeLabel>{label}</CodeLabel>
             {LEVELS.map((level) => (
-              <Paper key={level} elevation={level} sx={{ p: 1.5 }}>
+              <LevelCard key={level} elevation={level}>
                 <Typography variant="body2">elevation={level}</Typography>
-                <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                <Typography variant="caption" color="textSecondary">
                   3 tasks due this week
                 </Typography>
-              </Paper>
+              </LevelCard>
             ))}
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }

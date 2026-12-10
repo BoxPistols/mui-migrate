@@ -32,9 +32,21 @@ export default function DefaultColors() {
         <Chip variant="outlined" avatar={<Avatar>R</Avatar>} label="Review" />
       </Stack>
       <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
-        {/* FilledInput.bgとFilledInput.disabledBg */}
-        <TextField variant="filled" label="Task name" defaultValue="Write release notes" />
-        <TextField variant="filled" label="Owner" defaultValue="Unassigned" disabled />
+        {/* FilledInput.bgとFilledInput.disabledBg。この色を読むのはfilledだけなので、この2つだけfilledで描く */}
+        {/* ラベルは付けず、hiddenLabelでラベルのぶんの上の余白を詰める */}
+        <TextField
+          variant="filled"
+          hiddenLabel
+          defaultValue="Write release notes"
+          slotProps={{ htmlInput: { 'aria-label': 'Task name' } }}
+        />
+        <TextField
+          variant="filled"
+          hiddenLabel
+          defaultValue="Unassigned"
+          disabled
+          slotProps={{ htmlInput: { 'aria-label': 'Owner' } }}
+        />
       </Stack>
     </Stack>
   );

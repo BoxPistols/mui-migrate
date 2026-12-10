@@ -50,16 +50,18 @@ CSS変数の名前の先頭に付ける文字です。既定値は`mui`で、変
 次の見本の下の段は、接頭辞を`task`にして`primary`の色を変えたテーマを、中の`ThemeProvider`に渡したものです。
 
 ```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><p class="x4">mui</p><span class="x0" role="button" style="text-align: center;">Save</span><div class="x5"><span class="x6">In progress</span></div></div><div class="x7"><div class="x8"><p class="x4">task</p><span class="x1" role="button" style="text-align: center;">Save</span><div class="x9"><span class="x6">In progress</span></div></div><code class="xa">var(--task-palette-primary-main, #00695c)</code></div></div></div><style>:root{--task-spacing:8px;--task-shape-borderRadius:4px;--task-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--task-palette-primary-main:#00695c;--task-palette-primary-contrastText:#fff;--task-palette-text-primary:rgba(0,0,0,0.87);--task-palette-background-default:#fff;--task-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--task-palette-primary-main:#80cbc4;--task-palette-primary-contrastText:rgba(0,0,0,0.87);--task-palette-text-primary:#fff;--task-palette-background-default:#121212;--task-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.x1{--variant-containedColor:var(--task-palette-primary-contrastText);--variant-containedBg:var(--task-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--task-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--task-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x3,.x8{display:flex}.x2{flex-direction:column;width:100%;max-width:520px}.x3,.x8{flex-direction:row}.x3{gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:center}.x8{gap:calc(2 * var(--task-spacing));flex-wrap:wrap;align-items:center}.x4,.xa{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x4{width:64px}.xa{display:block;margin-top:var(--task-spacing);font-family:monospace}.x5,.x9{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5}.x5{color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText)}.x9{color:var(--task-palette-text-primary);background-color:var(--task-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:var(--task-palette-primary-main);color:var(--task-palette-primary-contrastText)}.x6{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.x7{padding:calc(2 * var(--task-spacing));border-radius:var(--task-shape-borderRadius);background-color:var(--task-palette-background-default);color:var(--task-palette-text-primary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x2"><div class="x3"><p class="x4">mui</p><span class="x0" role="button" style="text-align: center;">Save</span><div class="x5"><span class="x6">In progress</span></div></div><div class="x7"><div class="x8"><p class="x4">task</p><span class="x1" role="button" style="text-align: center;">Save</span><div class="x9"><span class="x6">In progress</span></div></div><code class="xa">var(--task-palette-primary-main, #00695c)</code></div></div></div><style>:root{--task-spacing:8px;--task-shape-borderRadius:4px;--task-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--task-palette-primary-main:#00695c;--task-palette-primary-contrastText:#fff;--task-palette-text-primary:rgba(0,0,0,0.87);--task-palette-background-default:#fff;--task-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--task-palette-primary-main:#80cbc4;--task-palette-primary-contrastText:rgba(0,0,0,0.87);--task-palette-text-primary:#fff;--task-palette-background-default:#121212;--task-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.x1{--variant-containedColor:var(--task-palette-primary-contrastText);--variant-containedBg:var(--task-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--task-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--task-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x3,.x8{display:flex}.x2{flex-direction:column;width:100%;max-width:520px}.x3,.x8{flex-direction:row}.x3{gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:center}.x8{gap:calc(2 * var(--task-spacing));flex-wrap:wrap;align-items:center}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;width:64px}.x5,.x9{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5}.x5{color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText)}.x9{color:var(--task-palette-text-primary);background-color:var(--task-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:var(--task-palette-primary-main);color:var(--task-palette-primary-contrastText)}.x6{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.x7{padding:calc(2 * var(--task-spacing));border-radius:4px;background-color:var(--task-palette-background-default);color:var(--task-palette-text-primary)}.xa{font-family:monospace;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block;margin-top:var(--task-spacing)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
 ```
 
+:::details PrefixTheme.tsx（コード、63行）
 ```tsx:PrefixTheme.tsx
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // 外のテーマ（接頭辞mui）の中に置くので、接頭辞を変える。
 // 同じ接頭辞のままだと、中のThemeProviderはCSS変数を書き出さない
@@ -71,34 +73,53 @@ const theme = createTheme({
   },
 });
 
+// 接頭辞の名前の幅をそろえて、上下の行で部品の始まりを合わせる
+const PREFIX_NAME_WIDTH = 64;
+
+// 部品を横に並べる行。幅が足りないときは折り返し、縦の中心をそろえる
+const ControlRow = styled(Stack)({ flexWrap: 'wrap', alignItems: 'center' });
+
+const PrefixName = styled(Typography)({ width: PREFIX_NAME_WIDTH });
+
+// 入れ子のテーマの地の色と文字の色で描く面。中のテーマが書き出した変数（--task-…）を読む
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.vars.palette.background.default,
+  color: theme.vars.palette.text.primary,
+}));
+
+// 中のテーマの変数の名前を、そのままの文字で見せる。桁が読みやすいように等幅にする
+const VarName = styled('code')(({ theme }) => ({
+  ...theme.typography.body2,
+  display: 'block',
+  marginTop: theme.spacing(1),
+  fontFamily: 'monospace',
+}));
+
 export default function PrefixTheme() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 520 }}>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
-        <Typography variant="body2" sx={{ width: 64 }}>
-          mui
-        </Typography>
+      <ControlRow direction="row" spacing={2} useFlexGap>
+        <PrefixName variant="body2">mui</PrefixName>
         <Button variant="contained">Save</Button>
         <Chip label="In progress" color="primary" />
-      </Stack>
+      </ControlRow>
       <ThemeProvider theme={theme}>
-        <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-          <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
-            <Typography variant="body2" sx={{ width: 64 }}>
-              task
-            </Typography>
+        <Surface>
+          <ControlRow direction="row" spacing={2} useFlexGap>
+            <PrefixName variant="body2">task</PrefixName>
             <Button variant="contained">Save</Button>
             <Chip label="In progress" color="primary" />
-          </Stack>
-          <Typography variant="body2" component="code" sx={{ display: 'block', mt: 1, fontFamily: 'monospace' }}>
-            {theme.vars?.palette.primary.main}
-          </Typography>
-        </Box>
+          </ControlRow>
+          <VarName>{theme.vars?.palette.primary.main}</VarName>
+        </Surface>
       </ThemeProvider>
     </Stack>
   );
 }
 ```
+:::
 
 ### `colorSchemeSelector`
 
@@ -175,17 +196,40 @@ const TaskCard = styled('div')(({ theme }) => ({
 
 `createTheme()`が返すテーマの`vars`には、`var(--mui-palette-primary-main, #1976d2)`のように予備の値が付いています。`ThemeProvider`は、`generateThemeVars()`の結果で`vars`を置き換えるので、部品が受け取る`theme.vars`には予備の値が付きません（`var(--mui-palette-primary-main)`）。
 
-次の見本は、部品の中で`useTheme()`から読んだ値と、それを使って描いた箱です。
+次の見本の上の5行は、部品の中で`useTheme()`から読んだ値を、そのままの文字で出したものです。下の箱（`VarsSample`）は、`styled()`の中で同じ`theme.vars`の値を読み、地の色・文字の色・`font`に使っています。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div><div class="x2">theme.vars.palette.primary.main</div><code class="x3">var(--mui-palette-primary-main)</code></div><div><div class="x2">theme.getCssVar('palette-primary-main')</div><code class="x3">var(--mui-palette-primary-main)</code></div><div><div class="x2">theme.getColorSchemeSelector('dark')</div><code class="x3">[data-theme="dark"] &amp;</code></div><div><div class="x2">theme.spacing(2)</div><code class="x3">calc(2 * var(--mui-spacing))</code></div><div><div class="x2">theme.vars.font.body2</div><code class="x3">var(--mui-font-body2)</code></div></div><div class="x4">Styled with theme.vars</div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-font-body2:400 0.875rem/1.43 "Roboto","Helvetica","Arial",sans-serif}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-light:#42a5f5;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-light:#e3f2fd;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x0{display:flex;flex-direction:column}.x0{width:100%;max-width:560px}.x2,.x3{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;color:var(--mui-palette-text-secondary)}.x3{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;font-family:monospace;overflow-wrap:anywhere}.x4{padding:calc(2 * var(--mui-spacing));border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);font:var(--mui-font-body2)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:var(--mui-spacing)}[data-theme="dark"] .x4{outline:1px solid var(--mui-palette-primary-light)}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><div><div class="x2">theme.vars.palette.primary.main</div><code class="x3">var(--mui-palette-primary-main)</code></div><div><div class="x2">theme.getCssVar('palette-primary-main')</div><code class="x3">var(--mui-palette-primary-main)</code></div><div><div class="x2">theme.getColorSchemeSelector('dark')</div><code class="x3">[data-theme="dark"] &amp;</code></div><div><div class="x2">theme.spacing(2)</div><code class="x3">calc(2 * var(--mui-spacing))</code></div><div><div class="x2">theme.vars.font.body2</div><code class="x3">var(--mui-font-body2)</code></div></div><div class="x4">Styled with theme.vars</div></div></div><style>:root{--mui-spacing:8px;--mui-font-body2:400 0.875rem/1.43 "Roboto","Helvetica","Arial",sans-serif}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-light:#42a5f5;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-light:#e3f2fd;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x0{display:flex;flex-direction:column}.x0{width:100%;max-width:560px}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;color:var(--mui-palette-text-secondary)}.x3{font-family:monospace;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;overflow-wrap:anywhere}.x4{padding:calc(2 * var(--mui-spacing));border-radius:4px;background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);font:var(--mui-font-body2)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:var(--mui-spacing)}[data-theme="dark"] .x4{outline:1px solid var(--mui-palette-primary-light)}</style>
 ```
 
+:::details ReadVars.tsx（コード、52行）
 ```tsx:ReadVars.tsx
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useTheme, type CssVarsTheme } from '@mui/material/styles';
+import { styled, useTheme, type CssVarsTheme } from '@mui/material/styles';
+
+// テーマから読んだ値を、そのままの文字で見せる。
+// 長いvar()の文字が見本の幅からはみ出さないように、語の途中でも折り返す
+const VarValue = styled('code')(({ theme }) => ({
+  ...theme.typography.body2,
+  fontFamily: 'monospace',
+  overflowWrap: 'anywhere',
+}));
+
+// 文字にしたCSS変数は、そのままスタイルの値に書ける
+const VarsSample = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.vars.palette.primary.main,
+  color: theme.vars.palette.primary.contrastText,
+  font: theme.vars.font.body2,
+  [theme.getColorSchemeSelector('dark')]: {
+    outline: `1px solid ${theme.vars.palette.primary.light}`,
+  },
+}));
 
 export default function ReadVars() {
   const theme = useTheme<CssVarsTheme>();
@@ -201,34 +245,19 @@ export default function ReadVars() {
       <Stack spacing={1}>
         {rows.map(([label, value]) => (
           <Box key={label}>
-            <Typography variant="caption" component="div" sx={{ color: 'text.secondary' }}>
+            <Typography variant="caption" component="div" color="textSecondary">
               {label}
             </Typography>
-            <Typography variant="body2" component="code" sx={{ fontFamily: 'monospace', overflowWrap: 'anywhere' }}>
-              {value}
-            </Typography>
+            <VarValue>{value}</VarValue>
           </Box>
         ))}
       </Stack>
-      {/* 文字にしたCSS変数は、そのままスタイルの値に書ける */}
-      <Box
-        sx={{
-          p: theme.spacing(2),
-          borderRadius: 1,
-          bgcolor: theme.vars.palette.primary.main,
-          color: theme.vars.palette.primary.contrastText,
-          font: theme.vars.font.body2,
-          [theme.getColorSchemeSelector('dark')]: {
-            outline: `1px solid ${theme.vars.palette.primary.light}`,
-          },
-        }}
-      >
-        Styled with theme.vars
-      </Box>
+      <VarsSample>Styled with theme.vars</VarsSample>
     </Stack>
   );
 }
 ```
+:::
 
 ## 関数のキー
 
@@ -371,28 +400,44 @@ v9.6.0の部品は、この変数を使っていません。自分のスタイ�
 次の見本の左は`font: var(--mui-font-<バリアント>)`を当てた文字、右は同じバリアントのTypographyです。`button`と`overline`は、`textTransform`と`letterSpacing`が入らないぶん、左右で見た目が違います。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2">Review tasks</div><h5 class="x3">Review tasks</h5></div><div class="x1"><div class="x4">Review tasks</div><h6 class="x5">Review tasks</h6></div><div class="x1"><div class="x6">Review tasks</div><p class="x7">Review tasks</p></div><div class="x1"><div class="x8">Review tasks</div><span class="x9">Review tasks</span></div><div class="x1"><div class="xa">Review tasks</div><span class="xb">Review tasks</span></div></div></div><style>:root{--mui-spacing:8px;--mui-font-h5:400 1.5rem/1.334 "Roboto","Helvetica","Arial",sans-serif;--mui-font-subtitle1:400 1rem/1.75 "Roboto","Helvetica","Arial",sans-serif;--mui-font-body2:400 0.875rem/1.43 "Roboto","Helvetica","Arial",sans-serif;--mui-font-button:500 0.875rem/1.75 "Roboto","Helvetica","Arial",sans-serif;--mui-font-overline:400 0.75rem/2.66 "Roboto","Helvetica","Arial",sans-serif}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column;width:100%;max-width:560px}.x1{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:baseline}.x2{font:var(--mui-font-h5);min-width:200px}.x3,.x5,.x7,.xb,.x9{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x3,.x5,.x7,.xb{font-weight:400}.x3{font-size:1.5rem;line-height:1.334;letter-spacing:0em;min-width:200px}.x5{font-size:1rem;line-height:1.75;letter-spacing:0.00938em;min-width:200px}.x7{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;min-width:200px}.xb{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;min-width:200px}.x9{font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:200px}.x4{font:var(--mui-font-subtitle1);min-width:200px}.x6{font:var(--mui-font-body2);min-width:200px}.x8{font:var(--mui-font-button);min-width:200px}.xa{font:var(--mui-font-overline);min-width:200px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2">Review tasks</div><h5 class="x3">Review tasks</h5></div><div class="x1"><div class="x4">Review tasks</div><h6 class="x5">Review tasks</h6></div><div class="x1"><div class="x6">Review tasks</div><p class="x7">Review tasks</p></div><div class="x1"><div class="x8">Review tasks</div><span class="x9">Review tasks</span></div><div class="x1"><div class="xa">Review tasks</div><span class="xb">Review tasks</span></div></div></div><style>:root{--mui-spacing:8px;--mui-font-h5:400 1.5rem/1.334 "Roboto","Helvetica","Arial",sans-serif;--mui-font-subtitle1:400 1rem/1.75 "Roboto","Helvetica","Arial",sans-serif;--mui-font-body2:400 0.875rem/1.43 "Roboto","Helvetica","Arial",sans-serif;--mui-font-button:500 0.875rem/1.75 "Roboto","Helvetica","Arial",sans-serif;--mui-font-overline:400 0.75rem/2.66 "Roboto","Helvetica","Arial",sans-serif}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column;width:100%;max-width:560px}.x1{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:baseline}.x2,.x4,.x6,.x8,.xa{min-width:200px}.x2{font:var(--mui-font-h5)}.x4{font:var(--mui-font-subtitle1)}.x6{font:var(--mui-font-body2)}.x8{font:var(--mui-font-button)}.xa{font:var(--mui-font-overline)}.x3,.x5,.x7,.xb,.x9{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x3,.x5,.x7,.xb{font-weight:400}.x3{font-size:1.5rem;line-height:1.334;letter-spacing:0em;min-width:200px}.x5{font-size:1rem;line-height:1.75;letter-spacing:0.00938em;min-width:200px}.x7{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;min-width:200px}.xb{font-size:0.75rem;line-height:2.66;letter-spacing:0.08333em;text-transform:uppercase;min-width:200px}.x9{font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:200px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
 ```
 
 ```tsx:FontVars.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 
 const VARIANTS = ['h5', 'subtitle1', 'body2', 'button', 'overline'] as const;
+type Variant = (typeof VARIANTS)[number];
+
+// 左の文字の幅をそろえて、右の文字の始まりを合わせる
+const TEXT_MIN_WIDTH = 200;
+
+// 2つの文字を横に並べる行。大きさの違う文字を、文字の下の線でそろえる
+const VariantRow = styled(Stack)({ flexWrap: 'wrap', alignItems: 'baseline' });
+
+// fontのまとめ書きの変数。太さ・大きさ・行の高さ・書体だけが入る。
+// どのバリアントの変数を当てるかはpropsで受け取り、variantsで切り替える
+const FontVarText = styled('div', { shouldForwardProp: (prop) => prop !== 'variant' })<{ variant: Variant }>({
+  minWidth: TEXT_MIN_WIDTH,
+  variants: VARIANTS.map((variant) => ({
+    props: { variant },
+    style: { font: `var(--mui-font-${variant})` },
+  })),
+});
+
+// 比べるためのTypography。letterSpacingとtextTransformも当たる
+const VariantText = styled(Typography)({ minWidth: TEXT_MIN_WIDTH });
 
 export default function FontVars() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
       {VARIANTS.map((variant) => (
-        <Stack key={variant} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'baseline' }}>
-          {/* fontのまとめ書きの変数。太さ・大きさ・行の高さ・書体だけが入る */}
-          <Box sx={{ font: `var(--mui-font-${variant})`, minWidth: 200 }}>Review tasks</Box>
-          {/* 比べるためのTypography。letterSpacingとtextTransformも当たる */}
-          <Typography variant={variant} sx={{ minWidth: 200 }}>
-            Review tasks
-          </Typography>
-        </Stack>
+        <VariantRow key={variant} direction="row" spacing={2} useFlexGap>
+          <FontVarText variant={variant}>Review tasks</FontVarText>
+          <VariantText variant={variant}>Review tasks</VariantText>
+        </VariantRow>
       ))}
     </Stack>
   );

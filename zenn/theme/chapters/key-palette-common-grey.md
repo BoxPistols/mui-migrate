@@ -63,7 +63,7 @@ CSSテーマ変数を使わないときは、同じところに、`palette.mode`
 
 {{colors palette.grey}}
 
-`sx`では、`bgcolor: 'grey.100'`や`color: 'grey.700'`のように書けます。
+`styled()`の中では`theme.vars.palette.grey[100]`のように読みます。1か所だけの調整では、`sx`に`bgcolor: 'grey.100'`や`color: 'grey.700'`のように書けます。
 
 ## どの段がどこに出るか
 

@@ -4,6 +4,8 @@ title: "テーマのキー：sxの余白（m・p・gap）"
 
 `unstable_sxConfig`は、`sx`のpropに書いたキーを、どのCSSのプロパティにし、テーマのどの値で読み替えるかを決める表です。この章では、そのうち余白のキー（`m`・`p`で始まる省略形、`margin`・`padding`で始まるプロパティ、`gap`・`rowGap`・`columnGap`）を説明します。どれも数値を渡すと`theme.spacing`で長さに直し、文字を渡すとそのままCSSにします。値はMaterial UI v9.6.0の既定のテーマのものです。表の全体の仕組みは「テーマのキー：unstable_sxConfigの仕組み」の章にあります。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## キーの一覧
 
 | キー | 既定値（ライト） | 既定値（ダーク） | CSS変数 |
@@ -41,56 +43,114 @@ title: "テーマのキー：sxの余白（m・p・gap）"
 次の見本は、左が`sx`の省略形、右が同じ長さをCSSで直接書いた箱です。既定のテーマでは、左右が同じ大きさになります。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2"><span class="x3">sx: p: 2</span><div class="x4"><div class="x5">Write report</div></div></div><div class="x2"><span class="x3">CSS: padding: 16px</span><div class="x6" style="padding: 16px;"><div class="x5">Write report</div></div></div></div><div class="x1"><div class="x2"><span class="x3">sx: px: 3, py: 1</span><div class="x7"><div class="x5">Write report</div></div></div><div class="x2"><span class="x3">CSS: padding: 8px 24px</span><div class="x6" style="padding: 8px 24px;"><div class="x5">Write report</div></div></div></div><div class="x1"><div class="x2"><span class="x3">sx: pl: 0.5</span><div class="x8"><div class="x5">Write report</div></div></div><div class="x2"><span class="x3">CSS: padding-left: 4px</span><div class="x6" style="padding-left: 4px;"><div class="x5">Write report</div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-hover:rgba(0,0,0,0.04);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-hover:rgba(255,255,255,0.08);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x1{display:flex}.x0,.x2{flex-direction:column}.x2{width:140px}.x1{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:flex-start}.x3{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}.x6,.x4,.x7,.x8{border:1px solid;border-color:var(--mui-palette-divider);background-color:var(--mui-palette-action-hover);border-radius:var(--mui-shape-borderRadius)}.x4{padding:calc(2 * var(--mui-spacing))}.x7{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing));padding-top:var(--mui-spacing);padding-bottom:var(--mui-spacing)}.x8{padding-left:calc(0.5 * var(--mui-spacing))}.x5{background-color:var(--mui-palette-background-paper);padding-left:var(--mui-spacing);padding-right:var(--mui-spacing);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(0.5 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2"><span class="x3">sx: p: 2</span><div class="x4"><div class="x5">Write report</div></div></div><div class="x2"><span class="x3">CSS: padding: 16px</span><div class="x6" style="padding: 16px;"><div class="x5">Write report</div></div></div></div><div class="x1"><div class="x2"><span class="x3">sx: px: 3, py: 1</span><div class="x7"><div class="x5">Write report</div></div></div><div class="x2"><span class="x3">CSS: padding: 8px 24px</span><div class="x6" style="padding: 8px 24px;"><div class="x5">Write report</div></div></div></div><div class="x1"><div class="x2"><span class="x3">sx: pl: 0.5</span><div class="x8"><div class="x5">Write report</div></div></div><div class="x2"><span class="x3">CSS: padding-left: 4px</span><div class="x6" style="padding-left: 4px;"><div class="x5">Write report</div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-hover:rgba(0,0,0,0.04);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-hover:rgba(255,255,255,0.08);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x1{display:flex}.x0,.x2{flex-direction:column}.x2{width:140px}.x1{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:flex-start}.x3{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}.x6,.x4,.x7,.x8{border:1px solid;border-color:var(--mui-palette-divider);background-color:var(--mui-palette-action-hover);border-radius:4px}.x4{padding:calc(2 * var(--mui-spacing))}.x7{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing));padding-top:var(--mui-spacing);padding-bottom:var(--mui-spacing)}.x8{padding-left:calc(0.5 * var(--mui-spacing))}.x5{background-color:var(--mui-palette-background-paper);padding-left:var(--mui-spacing);padding-right:var(--mui-spacing);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(0.5 * var(--mui-spacing))}</style>
 ```
 
+:::details SpacingEquals.tsx（コード、101行）
 ```tsx:SpacingEquals.tsx
-import Box from '@mui/material/Box';
+// このデモはsxのキー（p・px・py・pl）の説明なので、左の箱の余白だけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { CSSProperties } from 'react';
+import { styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+
+const SIDE_WIDTH = 140;
+
+const ComparisonRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+});
+
+const Side = styled(Stack)({
+  width: SIDE_WIDTH,
+});
+
+const Code = styled(Typography)({
+  fontFamily: 'monospace',
+});
+
+// 余白を書く前の外側の箱。余白は、左はsx、右はstyleで足す
+const Frame = styled('div')(({ theme }) => ({
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  backgroundColor: (theme.vars ?? theme).palette.action.hover,
+  borderRadius: theme.shape.borderRadius,
+}));
+
+// 内側の箱の地を変えて、余白の大きさが見えるようにする
+const TaskCell = styled('div')(({ theme }) => ({
+  backgroundColor: (theme.vars ?? theme).palette.background.paper,
+  paddingLeft: theme.spacing(1),
+  paddingRight: theme.spacing(1),
+  ...theme.typography.body2,
+}));
 
 // 左はsxの省略形、右は同じ値をCSSで直接書いた箱。既定のテーマでは同じ大きさになる
-const ROWS: { sx: string; css: string; left: { p?: number; px?: number; py?: number; pl?: number }; right: CSSProperties }[] = [
-  { sx: 'p: 2', css: 'padding: 16px', left: { p: 2 }, right: { padding: 16 } },
-  { sx: 'px: 3, py: 1', css: 'padding: 8px 24px', left: { px: 3, py: 1 }, right: { padding: '8px 24px' } },
-  { sx: 'pl: 0.5', css: 'padding-left: 4px', left: { pl: 0.5 }, right: { paddingLeft: 4 } },
-];
-
-const frame = { border: 1, borderColor: 'divider', bgcolor: 'action.hover', borderRadius: 1 } as const;
-
-function Task() {
-  // 内側の箱の地を変えて、余白の大きさが見えるようにする
-  return <Box sx={{ bgcolor: 'background.paper', px: 1, typography: 'body2' }}>Write report</Box>;
+function Comparison({ sxCode, cssCode, left, right }: { sxCode: string; cssCode: string; left: ReactNode; right: ReactNode }) {
+  return (
+    <ComparisonRow direction="row" spacing={2} useFlexGap>
+      <Side spacing={0.5}>
+        <Code variant="caption">sx: {sxCode}</Code>
+        {left}
+      </Side>
+      <Side spacing={0.5}>
+        <Code variant="caption">CSS: {cssCode}</Code>
+        {right}
+      </Side>
+    </ComparisonRow>
+  );
 }
 
 export default function SpacingEquals() {
   return (
     <Stack spacing={2}>
-      {ROWS.map((row) => (
-        <Stack key={row.sx} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <Stack spacing={0.5} sx={{ width: 140 }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              sx: {row.sx}
-            </Typography>
-            <Box sx={{ ...frame, ...row.left }}>
-              <Task />
-            </Box>
-          </Stack>
-          <Stack spacing={0.5} sx={{ width: 140 }}>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              CSS: {row.css}
-            </Typography>
-            <Box sx={frame} style={row.right}>
-              <Task />
-            </Box>
-          </Stack>
-        </Stack>
-      ))}
+      <Comparison
+        sxCode="p: 2"
+        cssCode="padding: 16px"
+        left={
+          <Frame sx={{ p: 2 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+        right={
+          <Frame style={{ padding: 16 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+      />
+      <Comparison
+        sxCode="px: 3, py: 1"
+        cssCode="padding: 8px 24px"
+        left={
+          <Frame sx={{ px: 3, py: 1 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+        right={
+          <Frame style={{ padding: '8px 24px' }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+      />
+      <Comparison
+        sxCode="pl: 0.5"
+        cssCode="padding-left: 4px"
+        left={
+          <Frame sx={{ pl: 0.5 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+        right={
+          <Frame style={{ paddingLeft: 4 }}>
+            <TaskCell>Write report</TaskCell>
+          </Frame>
+        }
+      />
     </Stack>
   );
 }
 ```
+:::
 
 ## `unstable_sxConfig.m.style` `unstable_sxConfig.margin.style`
 
@@ -223,30 +283,54 @@ export default function SpacingEquals() {
 次の見本は、`gap`、`rowGap`と`columnGap`、負の`mt`です。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div><div class="x1">sx: display: 'flex', gap: 1  →  gap: 8px</div><div class="x2"><div class="x3"><span class="x4">Write report</span></div><div class="x3"><span class="x4">Review PR</span></div><div class="x3"><span class="x4">Plan sprint</span></div><div class="x3"><span class="x4">Fix login bug</span></div></div></div><div><div class="x1">sx: rowGap: 2, columnGap: 0.5  →  row-gap: 16px; column-gap: 4px</div><div class="x5"><div class="x6"><span class="x7">Write report</span></div><div class="x6"><span class="x7">Review PR</span></div><div class="x6"><span class="x7">Plan sprint</span></div><div class="x6"><span class="x7">Fix login bug</span></div></div></div><div><div class="x1">sx: mt: -1  →  margin-top: -8px</div><div class="x8">Sprint 12</div><div class="x9">Overlaps by 8px</div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-700:#616161;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-700:#616161;--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-700,#616161);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x5{display:flex}.x0{flex-direction:column}.x2,.x5{flex-wrap:wrap}.x2{gap:var(--mui-spacing)}.x5{row-gap:calc(2 * var(--mui-spacing));column-gap:calc(0.5 * var(--mui-spacing))}.x1{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;margin-bottom:calc(0.5 * var(--mui-spacing))}.x3,.x6{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.x6{background-color:transparent;border:1px solid var(--mui-palette-Chip-defaultBorder)}.x4,.x7{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.x7{padding-left:11px;padding-right:11px}.x8{border:1px solid;border-color:var(--mui-palette-divider);padding:var(--mui-spacing);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x9{margin-top:calc(-1 * var(--mui-spacing));margin-left:calc(2 * var(--mui-spacing));width:160px;padding:var(--mui-spacing);background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(3 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div><div class="x1">sx: display: 'flex', gap: 1  →  gap: 8px</div><div class="x2"><div class="x3"><span class="x4">Write report</span></div><div class="x3"><span class="x4">Review PR</span></div><div class="x3"><span class="x4">Plan sprint</span></div><div class="x3"><span class="x4">Fix login bug</span></div></div></div><div><div class="x1">sx: rowGap: 2, columnGap: 0.5  →  row-gap: 16px; column-gap: 4px</div><div class="x5"><div class="x6"><span class="x7">Write report</span></div><div class="x6"><span class="x7">Review PR</span></div><div class="x6"><span class="x7">Plan sprint</span></div><div class="x6"><span class="x7">Fix login bug</span></div></div></div><div><div class="x1">sx: mt: -1  →  margin-top: -8px</div><div class="x8">Sprint 12</div><div class="x9">Overlaps by 8px</div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-700:#616161;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-700:#616161;--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-700,#616161);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x5{display:flex}.x0{flex-direction:column}.x2,.x5{flex-wrap:wrap}.x2{gap:var(--mui-spacing)}.x5{row-gap:calc(2 * var(--mui-spacing));column-gap:calc(0.5 * var(--mui-spacing))}.x1{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;margin-bottom:calc(0.5 * var(--mui-spacing))}.x3,.x6{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.x6{background-color:transparent;border:1px solid var(--mui-palette-Chip-defaultBorder)}.x4,.x7{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.x7{padding-left:11px;padding-right:11px}.x8{border:1px solid;border-color:var(--mui-palette-divider);padding:var(--mui-spacing);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x9{margin-left:calc(2 * var(--mui-spacing));width:160px;padding:var(--mui-spacing);background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;margin-top:calc(-1 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(3 * var(--mui-spacing))}</style>
 ```
 
+:::details GapAndMargin.tsx（コード、68行）
 ```tsx:GapAndMargin.tsx
+// このデモはsxのキー（gap・rowGap・columnGap・負のmargin）の説明なので、ラベルに出したキーだけはsxで書いている
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
+import Typography, { type TypographyProps } from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 
 const TASKS = ['Write report', 'Review PR', 'Plan sprint', 'Fix login bug'];
+const OVERLAP_WIDTH = 160;
 
-function Label({ children }: { children: string }) {
-  return (
-    <Typography variant="caption" component="div" sx={{ fontFamily: 'monospace', mb: 0.5 }}>
-      {children}
-    </Typography>
-  );
-}
+const Label = styled((props: TypographyProps) => <Typography variant="caption" component="div" {...props} />)(({ theme }) => ({
+  fontFamily: 'monospace',
+  marginBottom: theme.spacing(0.5),
+}));
+
+// 折り返して並べるChipの入れ物。間隔はsxで足す
+const ChipWrap = styled('div')({
+  display: 'flex',
+  flexWrap: 'wrap',
+});
+
+const SprintBox = styled('div')(({ theme }) => ({
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  padding: theme.spacing(1),
+  ...theme.typography.body2,
+}));
+
+// 上の箱に重ねる箱。重なる量は、sxの負のmtで決める
+const OverlapBox = styled('div')(({ theme }) => ({
+  marginLeft: theme.spacing(2),
+  width: OVERLAP_WIDTH,
+  padding: theme.spacing(1),
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  color: (theme.vars ?? theme).palette.primary.contrastText,
+  ...theme.typography.body2,
+}));
 
 export default function GapAndMargin() {
   return (
     <Stack spacing={3}>
       <div>
-        {/* gapもspacingを通る。gap: 1は8px */}
+        {/* gapもspacingを通る。gap: 1は8px。ラベルに出しているので、displayもここだけsxで書く */}
         <Label>{"sx: display: 'flex', gap: 1  →  gap: 8px"}</Label>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
           {TASKS.map((task) => (
@@ -257,24 +341,23 @@ export default function GapAndMargin() {
       <div>
         {/* rowGapとcolumnGapを別の値にする */}
         <Label>{'sx: rowGap: 2, columnGap: 0.5  →  row-gap: 16px; column-gap: 4px'}</Label>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', rowGap: 2, columnGap: 0.5 }}>
+        <ChipWrap sx={{ rowGap: 2, columnGap: 0.5 }}>
           {TASKS.map((task) => (
             <Chip key={task} label={task} variant="outlined" />
           ))}
-        </Box>
+        </ChipWrap>
       </div>
       <div>
         {/* 負の数は、spacingの値に負の符号を付けた値になる */}
         <Label>{'sx: mt: -1  →  margin-top: -8px'}</Label>
-        <Box sx={{ border: 1, borderColor: 'divider', p: 1, typography: 'body2' }}>Sprint 12</Box>
-        <Box sx={{ mt: -1, ml: 2, width: 160, p: 1, bgcolor: 'primary.main', color: 'primary.contrastText', typography: 'body2' }}>
-          Overlaps by 8px
-        </Box>
+        <SprintBox>Sprint 12</SprintBox>
+        <OverlapBox sx={{ mt: -1 }}>Overlaps by 8px</OverlapBox>
       </div>
     </Stack>
   );
 }
 ```
+:::
 
 ## 表に無い長さのキー
 

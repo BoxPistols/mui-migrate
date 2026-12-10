@@ -1,10 +1,9 @@
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 let theme = createTheme();
 
@@ -40,6 +39,28 @@ const THEMES = [
   { label: 'styleOverrides + variants', theme },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で描く面
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
 function Sample() {
   return (
     <Stack spacing={1.5}>
@@ -62,17 +83,15 @@ function Sample() {
 // 同じChipとCardを、componentsを書く前と書いた後のテーマで描く
 export default function ChipAndCard() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {THEMES.map((item) => (
         <ThemeProvider key={item.label} theme={item.theme}>
-          <Stack spacing={1.5} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {item.label}
-            </Typography>
+          <Surface spacing={1.5}>
+            <Caption variant="caption">{item.label}</Caption>
             <Sample />
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }

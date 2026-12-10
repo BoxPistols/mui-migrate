@@ -36,11 +36,24 @@ const TaskCard = styled('div')(({ theme }) => [
 
 CSSテーマ変数を使うときは、どちらのモードのスタイルもCSSに書かれ、セレクターかメディアクエリで切り替わります。CSSテーマ変数を使わないときは、テーマの`palette.mode`と比べて、当てるかどうかがその場で決まります。
 
-次の見本は、同じ`sx`を、`palette.mode`の違う2つのテーマで描いたものです。
+次の見本は、同じ`styled()`の部品を、`palette.mode`の違う2つのテーマで描いたものです。
 
 {{demo key-functions/ApplyStyles}}
 
-`sx`では、テーマを受け取る関数の中で呼びます。`@mui/system`の説明では、オブジェクトのスプレッド構文（`...`）で混ぜずに、配列で並べて最後に置くことが勧められています。CSSテーマ変数を使うときは、`applyStyles()`のスタイルのほうが詳細度が高くなるため、後から上書きするスタイルも`applyStyles()`で書く必要があります。
+`styled()`の中では、明るいときのスタイルのあとに、戻り値をスプレッド構文（`...`）で広げます。見本の`DueNotice`と同じ書き方です。テーマの色で表せるところは`theme.vars.palette`のキーで書けばモードに合わせて切り替わるので、`applyStyles()`を使うのは、モードごとに別の値を書く必要があるときです。
+
+```tsx
+import { styled } from '@mui/material/styles';
+
+const DueNotice = styled('div')(({ theme }) => ({
+  backgroundColor: '#e3f2fd',
+  ...theme.applyStyles('dark', { backgroundColor: '#0d2a4a' }),
+}));
+
+<DueNotice>Review PR (due today)</DueNotice>;
+```
+
+1か所だけの調整を`sx`で書くときは、テーマを受け取る関数の中で呼びます。`@mui/system`の説明では、`sx`ではオブジェクトのスプレッド構文で混ぜずに、配列で並べて最後に置くことが勧められています。
 
 ```tsx
 import Box from '@mui/material/Box';
@@ -52,6 +65,8 @@ import Box from '@mui/material/Box';
   ]}
 />
 ```
+
+CSSテーマ変数を使うときは、`applyStyles()`のスタイルのほうが詳細度が高くなるため、後から上書きするスタイルも`applyStyles()`で書く必要があります。
 
 v9.6.0の部品では、AppBar、Avatar、Breadcrumbs（省略の印のボタン）、FilledInput、OutlinedInput、Slider、StepButtonのスタイルで使われています。
 

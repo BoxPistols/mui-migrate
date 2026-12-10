@@ -18,6 +18,8 @@ title: "テーマのキー：palette.error"
 
 次の見本は、どの部品にも`color`を指定していません。TextFieldの`error`、FormControlの`error`、StepLabelの`error`だけで、赤い部分が`palette.error.main`になります。
 
+この章の見本は、入力欄のラベルを枠の外の上に置くテーマで描いています（設定は「MUIリセット：入力欄のラベルを枠の外に置く」）。そのため、`<TextField label="…" />`と書いたラベルが、入力欄の上に出ます。
+
 {{demo key-palette-error/ErrorFields}}
 
 v9.6.0で、`color`のpropと関係なく`palette.error.main`を読む部品は次のとおりです。どれも、エラーの状態（`Mui-error`のクラスが付いたとき）だけこの色になります。
@@ -97,6 +99,8 @@ v9.6.0で各色の`light`を読むのはAlertだけです。`severity="error"`�
 ## 変え方
 
 `createTheme()`の`palette.error`に、`main`だけを渡すのが基本です。`light`は`main`を`palette.tonalOffset`（既定値は`0.2`）のぶん明るくした色、`dark`は`tonalOffset`の1.5倍のぶん暗くした色になります。入力欄の枠、ラベル、補足の文字、Alertの色が、まとめて変わります。
+
+次の見本は、テーマを入れ子にしているので、ラベルを枠の外の上に置く設定が届きません。入力欄は、FormControlの中にFormLabelとOutlinedInputとFormHelperTextを並べて、画面のコードで組んでいます。`error`はFormControlに付けます。
 
 {{demo key-palette-error/CustomError}}
 

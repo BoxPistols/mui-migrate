@@ -8,7 +8,9 @@ title: テーマの型を広げる
 
 ## module augmentationとは何をすることか
 
-TypeScriptでは、ほかのモジュールが公開しているinterfaceに、外からメンバーを足せます。これをmodule augmentationと呼びます。`declare module '@mui/material/styles' { interface ... }`と書くと、MUIの型定義の同じ名前のinterfaceに、書いたメンバーが加わります。MUIは、利用者が広げることを前提にしたinterface（名前が`Overrides`で終わるものなど）を用意していて、そこに足すと`createTheme`の引数や部品のpropsで新しい名前が使えるようになります。MUIの型は、TypeScript 5以降で動きます。公式は`tsconfig.json`で少なくとも`noImplicitAny`、`noImplicitThis`、`strictNullChecks`、`allowSyntheticDefaultImports`を有効にし、できれば`"strict": true`にすることを勧めています。
+TypeScriptでは、ほかのモジュールが公開しているinterfaceに、外からメンバーを足せます。これをmodule augmentationと呼びます。`declare module '@mui/material/styles' { interface ... }`と書くと、MUIの型定義の同じ名前のinterfaceに、書いたメンバーが加わります。MUIは、利用者が広げることを前提にしたinterface（名前が`Overrides`で終わるものなど）を用意していて、そこに足すと`createTheme`の引数や部品のpropsで新しい名前が使えるようになります。
+
+MUIの型は、TypeScript 5以降で動きます。公式は`tsconfig.json`で少なくとも`noImplicitAny`、`noImplicitThis`、`strictNullChecks`、`allowSyntheticDefaultImports`を有効にし、できれば`"strict": true`にすることを勧めています。
 
 ## 場面ごとに広げるinterface
 

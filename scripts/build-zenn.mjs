@@ -3,6 +3,7 @@
 //   node scripts/build-zenn.mjs                     zenn/books/<slug>/ に書き出す（本は4冊。BOOKS）
 //   node scripts/build-zenn.mjs --out <フォルダ>     Zenn に連携したリポジトリへ直接書き出す（<フォルダ>/books/<slug>/）
 //   node scripts/build-zenn.mjs --user <Zennのユーザー名>  章どうしのリンクを Zenn の URL にする
+//   node scripts/build-zenn.mjs --publish               本を公開の状態（published: true）で書き出す。付けなければ下書き
 //   node scripts/build-zenn.mjs --check             書き出さず、今あるファイルと同じかだけを確かめる（違えば終了コード 1）
 // 解説を直すときは rules/ を、訳を直すときは zenn/reference/ja/ を直し、ここを実行し直す。書き出したファイルは直接直さない
 import fs from "node:fs";
@@ -206,7 +207,15 @@ export const BOOKS = [
       { slug: "raw-color-token", from: "rule" },
       { slug: "raw-length-spacing", from: "rule" },
       { slug: "palette-mode-apply-styles", from: "rule" },
-      { slug: "tool", from: "sections", rule: "start", title: "mui-migrateで直す", sections: ["道具を入れる", "実行する", "出力の読み方", "見た目が変わっていないか確かめる", "AIへの頼み方"] },
+      {
+        slug: "tool",
+        from: "sections",
+        rule: "start",
+        title: "mui-migrateで直す",
+        sections: ["道具を入れる", "実行する", "出力の読み方", "見た目が変わっていないか確かめる", "AIへの頼み方"],
+        // リポジトリを公開したら、この注意を外し、解説の <owner> を置き換える
+        note: "道具mui-migrateのリポジトリは、この章を書いた時点（2026年12月）ではまだ公開していません。この章のコマンドの`<owner>`は、公開したときに実際の場所に書き換えます。それまでは、道具が何を検査してどう直すかを知るための資料として読んでください。",
+      },
       { slug: "qa", from: "rule" },
       { slug: "glossary", from: "sections", rule: "start", title: "言葉の意味", sections: ["言葉の意味"], bare: true },
     ],
@@ -288,7 +297,7 @@ function divide(draft, limit) {
 }
 
 // 返すのは { <本のslug>: { "<章>.md": 本文, "config.yaml": 設定 } }
-export function build({ user = "" } = {}) {
+export function build({ user = "", publish = false } = {}) {
   const rules = loadRules();
   // 見出しの書き誤りで、デモが黙って抜けないようにする
   for (const [id, byHeading] of Object.entries(RULE_DEMOS)) {
@@ -321,7 +330,7 @@ export function build({ user = "" } = {}) {
     });
     // 見出しが1つだけの章は、章の題と重なるので見出しを出さない
     const body = picked.map((s) => (c.bare ? `${s.markdown}\n` : `## ${s.heading}\n\n${s.markdown}\n`) + ruleDemos(rule.id, s.heading)).join("\n");
-    const lead = c.from === "rule" ? `${rule.summary}\n\n` : "";
+    const lead = c.from === "rule" ? `${rule.summary}\n\n` : c.note ? `:::message\n${c.note}\n:::\n\n` : "";
     const refs = c.from === "rule" || c.refs ? refsBlock(rule.refs) : "";
     return { ...c, title: c.title ?? rule.title, body: lead + body + refs };
   };
@@ -353,8 +362,8 @@ export function build({ user = "" } = {}) {
       `title: ${JSON.stringify(book.title)}`,
       `summary: ${JSON.stringify(book.summary)}`,
       `topics: [${book.topics.map((t) => JSON.stringify(t)).join(", ")}]`,
-      // 公開は Zenn の画面か、ここを true にして行う。価格 0 は無料
-      "published: false",
+      // 公開するときは`--publish`を付けて書き出す（付けなければ下書き）。価格の0は無料
+      `published: ${publish ? "true" : "false"}`,
       "price: 0",
       "chapters:",
       ...own.map((c) => `  - ${c.slug}`),
@@ -369,7 +378,7 @@ function main() {
   const args = process.argv.slice(2);
   const value = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : "");
   const outRoot = value("--out") ? path.resolve(value("--out")) : path.join(ROOT, "zenn");
-  const books = build({ user: value("--user") });
+  const books = build({ user: value("--user"), publish: args.includes("--publish") });
   if (args.includes("--check")) {
     const stale = Object.entries(books).flatMap(([slug, files]) => {
       const dir = path.join(outRoot, "books", slug);

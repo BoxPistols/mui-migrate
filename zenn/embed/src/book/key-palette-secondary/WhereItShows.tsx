@@ -9,6 +9,10 @@ import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import { styled } from '@mui/material/styles';
+
+// 部品を横に並べる行。幅が足りないときは折り返し、縦の中心をそろえる
+const ControlRow = styled(Stack)({ flexWrap: 'wrap', alignItems: 'center' });
 
 // secondaryは既定の色ではないので、どの部品にもcolorなどのpropで指定する
 export default function WhereItShows() {
@@ -19,7 +23,7 @@ export default function WhereItShows() {
         <Tab label="Mine" />
         <Tab label="Done" />
       </Tabs>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+      <ControlRow direction="row" spacing={2} useFlexGap>
         <Button variant="contained" color="secondary">
           Assign
         </Button>
@@ -30,11 +34,11 @@ export default function WhereItShows() {
           <AddIcon />
         </Fab>
         <Chip avatar={<Avatar>AK</Avatar>} label="Reviewer" color="secondary" />
-      </Stack>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+      </ControlRow>
+      <ControlRow direction="row" spacing={2} useFlexGap>
         <Checkbox defaultChecked color="secondary" slotProps={{ input: { 'aria-label': 'Done' } }} />
         <Switch defaultChecked color="secondary" slotProps={{ input: { 'aria-label': 'Notify me' } }} />
-      </Stack>
+      </ControlRow>
       <Pagination count={5} page={2} color="secondary" />
     </Stack>
   );

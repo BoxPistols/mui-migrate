@@ -4,7 +4,6 @@ import TodayIcon from '@mui/icons-material/Today';
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
-import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -13,7 +12,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Paper from '@mui/material/Paper';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 // spacing: 4にしたうえで、theme.spacing()を使う部品の余白を、数を倍にして元の大きさへ戻す
 const restored = createTheme({
@@ -70,11 +69,39 @@ const COLUMNS: { label: string; theme: Theme }[] = [
   { label: 'spacing: 4 + styleOverrides', theme: restored },
 ];
 
+// 左右の列で枠の寸法をそろえる。列ごとにテーマのspacingが違うので、theme.spacing()を通さずpxで決める
+const FRAME_PADDING = 12;
+const FRAME_RADIUS = 4;
+const LABEL_GAP = 8;
+
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地と文字の色で描く枠。入れ子のテーマにはtheme.varsが無い
+const Surface = styled('div')(({ theme }) => ({
+  padding: FRAME_PADDING,
+  borderRadius: FRAME_RADIUS,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 列のテーマの設定を見せるラベル
+const ThemeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.body2,
+  display: 'block',
+  marginBottom: LABEL_GAP,
+  fontFamily: 'monospace',
+}));
+
 function Sample() {
   return (
     <Paper variant="outlined" sx={{ overflow: 'hidden' }}>
       <Toolbar variant="dense" sx={{ bgcolor: 'action.hover' }}>
-        <Typography sx={{ fontWeight: 500 }}>Tasks</Typography>
+        <Typography sx={{ fontWeight: 'medium' }}>Tasks</Typography>
       </Toolbar>
       <List dense>
         <ListItem>
@@ -103,17 +130,15 @@ function Sample() {
 
 export default function Spacing4Restored() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {COLUMNS.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: '12px', borderRadius: '4px', bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ display: 'block', mb: '8px', fontFamily: 'monospace', fontSize: 13 }}>
-              {label}
-            </Typography>
+          <Surface>
+            <ThemeLabel>{label}</ThemeLabel>
             <Sample />
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }

@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
@@ -6,8 +5,9 @@ import MenuList from '@mui/material/MenuList';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, alpha, createTheme, useTheme } from '@mui/material/styles';
+import { ThemeProvider, alpha, createTheme, styled, useTheme } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 // 右: MD3 の状態の層の濃さ（ポインター 8%、フォーカス 10%）を hoverOpacity と focusOpacity に入れたテーマ。
 // action.hover は hoverOpacity から計算されないので、既定の 4% のまま残る
@@ -23,12 +23,55 @@ const COLUMNS: { label: string; theme: Theme }[] = [
   { label: 'hoverOpacity 0.08, focusOpacity 0.1', theme: md3Opacity },
 ];
 
+// 色見本の四角の大きさ
+const SWATCH_WIDTH = 32;
+const SWATCH_HEIGHT = 24;
+
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で塗る箱。読んでいる画面がダークでも、中はそのテーマの色になる。
+// 入れ子のテーマにはtheme.varsが無いので、無いときはthemeから読む
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 列の見出しにする等幅のコードのラベル
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 上下の余白を詰めたListItemButton
+const CompactItemButton = styled(ListItemButton)(({ theme }) => ({
+  paddingTop: theme.spacing(0.5),
+  paddingBottom: theme.spacing(0.5),
+}));
+
+// 色見本の四角。塗る色はテーマから計算した値なので、CSS変数--swatch-colorで受け取る
+const SwatchColor = styled('div')(({ theme }) => ({
+  width: SWATCH_WIDTH,
+  height: SWATCH_HEIGHT,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: 'var(--swatch-color)',
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
 // ポインターを乗せたときの地の色は見本では出せないので、部品のスタイルと同じ式で塗った箱で見せる
 function Swatch({ label, color }: { label: string; color: string }) {
   return (
     <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-      <Box sx={{ width: 32, height: 24, borderRadius: 1, bgcolor: color, border: 1, borderColor: 'divider' }} />
-      <Typography sx={{ fontSize: 12 }}>{label}</Typography>
+      <SwatchColor style={{ '--swatch-color': color } as CSSProperties} />
+      <Typography variant="caption">{label}</Typography>
     </Stack>
   );
 }
@@ -46,13 +89,11 @@ function Swatches() {
 
 export default function StateLayers() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {COLUMNS.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={1.5} sx={{ p: 2, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <Surface spacing={1.5}>
+            <CodeLabel>{label}</CodeLabel>
             <Paper variant="outlined">
               <MenuList dense>
                 <MenuItem>All tasks</MenuItem>
@@ -61,14 +102,14 @@ export default function StateLayers() {
               </MenuList>
             </Paper>
             <Paper variant="outlined">
-              <ListItemButton selected className="Mui-focusVisible" sx={{ py: 0.5 }}>
+              <CompactItemButton selected className="Mui-focusVisible">
                 <ListItemText primary="Selected and focused" />
-              </ListItemButton>
+              </CompactItemButton>
             </Paper>
             <Swatches />
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }

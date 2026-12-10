@@ -108,13 +108,15 @@ export default function TaskHeader() {
 
 ## spacingとshape
 
-`spacing`は余白の倍率です。既定は8で、`theme.spacing(2)`は`'16px'`を返します。`spacing`には数（`4`）、関数、配列を渡せます。配列にした場合は正の整数しか受け付けず、`theme.spacing(0.5)`や`theme.spacing(1, 'auto')`は使えません。`theme.spacing(1, 2)`のように4つまで引数を渡すと、`'8px 16px'`のような値をまとめて作れます。sxの`p`や`m`も、この倍率を掛けた値になります。余白を倍数で書く理由は[余白は'16px'でなく、テーマの間隔の倍数で書く](raw-length-spacing.md)にあります。
+`spacing`は余白の倍率です。既定は8で、`theme.spacing(2)`は`'16px'`を返します。`spacing`には数（`4`）、関数、配列を渡せます。配列にした場合は正の整数しか受け付けず、`theme.spacing(0.5)`や`theme.spacing(1, 'auto')`は使えません。`theme.spacing(1, 2)`のように4つまで引数を渡すと、`'8px 16px'`のような値をまとめて作れます。
+
+sxの`p`や`m`も、この倍率を掛けた値になります。余白を倍数で書く理由は[余白は'16px'でなく、テーマの間隔の倍数で書く](raw-length-spacing.md)にあります。
 
 `shape`は角の丸みで、持っている値は`borderRadius`（既定は4px）の1つです。いくつかの部品がこの値を使います。`borderRadiusLg`のような値を自分で足すこともできます。sxの`borderRadius: 2`は、`theme.shape.borderRadius`の2倍になります。
 
 ## 部品の中でテーマの値を読む
 
-テーマの値を読む方法は3つあります。`styled`の関数で受け取る`theme`、sxに渡す関数の引数、`useTheme`です。`useTheme`は、MUIの部品でない要素（下の例ではSVGの円）にテーマの色を渡したいときに使えます。
+テーマの値を読む方法は3つあります。`styled`の関数で受け取る`theme`、sxに渡す関数の引数、`useTheme`です。`useTheme`は、MUIの部品でない要素（下の例ではSVGの円）にテーマの色を渡したいときに使えます。下の例では、行の数だけくり返す見た目を`styled`の`TaskRow`に書き、1か所だけの指定をsxに書いています。
 
 ```tsx
 import Box from '@mui/material/Box';

@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, BOOKS, REFERENCE } from "../build-zenn.mjs";
+import { auditDir } from "../lib/audit.mjs";
 import { checkPage, loadPages } from "../mui-reference.mjs";
 import { CHAPTER_MAX_BYTES } from "../zenn-reference.mjs";
 import { CHAPTER_MAX_CHARS } from "../zenn-split.mjs";
@@ -168,4 +169,24 @@ test("この本のデモは、v9で削除されたSystem propsの書き方（col
     // 型は通るが色が当たらず、まわりの色を継ぐ。ダークのページの中の明るい箱で文字が見えなくなる
     assert.doesNotMatch(fs.readFileSync(path.join(dir, name), "utf8"), /\scolor="[A-Za-z]+\.[A-Za-z.]+"/, `zenn/embed/src/book/${name}`);
   }
+});
+
+// 直す前の書き方をわざと見せるデモ。道具が指摘する書き方を、ここに挙げた数だけ残してよい
+const BEFORE_EXAMPLES = {
+  "rule-loop-sx-to-styled/TaskRows.tsx": 1,
+  "rule-palette-mode-apply-styles/DarkPanel.tsx": 1,
+  "rule-raw-length-spacing/SpacingMultiples.tsx": 1,
+  "reset-apply/PropsWin.tsx": 1,
+};
+
+test("この本のデモは、道具の検査でループの中のsxと直書きの値が出ない（直す前を見せるデモを除く）", () => {
+  const dir = path.join(ROOT, "zenn", "embed", "src", "book");
+  const found = {};
+  for (const site of auditDir(dir).sites) {
+    if (site.priority === "LOW") continue;
+    const name = path.relative(dir, site.file).split(path.sep).join("/");
+    found[name] = (found[name] ?? 0) + 1;
+  }
+  // この本は「見た目はstyledとテーマに書く」と勧めているので、見本のコードも同じ決まりで書く
+  assert.deepEqual(found, BEFORE_EXAMPLES, "場所は`node cli/mui-migrate.mjs audit zenn/embed/src/book`で確かめる");
 });

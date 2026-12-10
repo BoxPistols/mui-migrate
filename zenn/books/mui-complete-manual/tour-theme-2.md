@@ -1,6 +1,34 @@
 ---
-title: "早わかり：テーマ（2/2）利用者が切り替えられるようにする"
+title: "早わかり：テーマ（2/2）"
 ---
+
+`colorSchemes`を使うと、利用者のOSやブラウザの設定に合わせた自動の切り替え、ブラウザのタブの間での同期、切り替えのときのトランジションを止める設定が使えるようになります。これらは`palette`の書き方では使えないため、公式は`colorSchemes`を勧めています。`palette`と`colorSchemes`の両方を書くと`palette`が優先され、`colorSchemes`の中の同じ値は使われません。
+
+## cssVariablesを有効にすると何が変わるか
+
+`createTheme({ cssVariables: true })`にすると、テーマの値がCSS変数として`:root`のスタイルシートに書き出されます。変数の名前は、テーマの中の道筋を`-`でつなぎ、前に`--mui`を付けたものです（`palette.primary.main`は`--mui-palette-primary-main`）。部品は色の値をそのまま持たず、`var(--mui-palette-primary-main)`のように変数を参照します。前に付く`--mui`は`cssVariables: { cssVarPrefix: 'app' }`で変えられ、空の文字列にすると付かなくなります。
+
+公式が挙げる利点は、ダークで最初の表示がちらつくのを防げること、`light`と`dark`のほかにも配色を作れること、開発者ツールでどのテーマの値が使われているかが分かること、配色がブラウザのタブの間で同期されること、変数がページ全体から見えるのでMUIの外のCSSや道具からも使えること、画面の一部だけをダークにするためにテーマを入れ子にする必要が減ることです。
+
+サーバーで描画するアプリでは、ライトとダークの両方の変数を書き出すぶんHTMLが大きくなり、最初の内容が出るまで（FCP）が少し長くなります。一方で、切り替えのときにスタイルシートを作り直さないため、ダークに切り替えたあとの操作できるまでの時間（TTI）は短くなります。`cssVariables: true`のテーマでは、ライトとダークを切り替えても`ThemeProvider`は描き直しをしません。描き直しが要るときは`<ThemeProvider forceThemeRerender>`にします。
+
+### theme.varsで変数を参照する
+
+CSS変数を有効にすると、テーマに`vars`が加わります。`theme.vars`はテーマと同じ形をしていて、それぞれの値が対応するCSS変数を指します。styledでは`theme.palette`の代わりに`theme.vars.palette`を使うのが公式の勧めです。
+
+```tsx
+import { styled } from '@mui/material/styles';
+
+export const TaskRow = styled('li')(({ theme }) => ({
+  padding: theme.spacing(1, 2),
+  backgroundColor: theme.vars.palette.background.paper, // var(--mui-palette-background-paper)
+  borderBottom: `1px solid ${theme.vars.palette.divider}`,
+}));
+```
+
+TypeScriptで`theme.vars`を使うには型の宣言が要ります。書き方は「早わかり：テーマ」の章の「テーマの型を広げる」にあります。`ThemeProvider`の外でも描かれる部品では、`(theme.vars || theme).palette.primary.main`のように、`vars`が無いときの値を用意します。MUIの外のCSSファイルからは`var(--mui-palette-primary-main)`のように直接参照できます。
+
+半透明の色を作るために、`mainChannel`のような名前で、透明度を除いた色の数値だけを持つ値も書き出されます。使うときは`` `rgba(${theme.vars.palette.primary.mainChannel} / 0.12)` ``のように区切りを`/`にします。`,`で区切ると効きません。
 
 ## 利用者が切り替えられるようにする
 
@@ -78,45 +106,69 @@ Next.jsで使うときの全体の手順は「早わかり：アプリに組み�
 画面の一部だけを常にダークにしたいときは、`colorSchemeSelector`で決めたクラスや属性をその要素に付けます。`'.mode-%s'`にしているなら、`mode-dark`のクラスを付けた要素の中の部品はダークで描かれます。
 
 ```html-embed
-<div class="mui-demo"><div class="x1"><div class="x2" data-theme="light"><code class="x3">data-theme="light"</code><p class="x4">Review the pull request</p><div class="x5"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x6"><span class="x7">In progress</span></div></div></div><div class="x2" data-theme="dark"><code class="x3">data-theme="dark"</code><p class="x4">Review the pull request</p><div class="x5"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x6"><span class="x7">In progress</span></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-700:#616161;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-primary-mainChannel:144 202 249;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-700:#616161;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-700,#616161);color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x2,.x5{display:flex}.x2{flex-direction:column;padding:calc(2 * var(--mui-spacing));border-radius:var(--mui-shape-borderRadius);border:1px solid;border-color:var(--mui-palette-divider);background-color:var(--mui-palette-background-default);color:var(--mui-palette-text-primary)}.x5{flex-direction:row;align-items:center}.x4,.x3{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x3{font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x6{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);background-color:transparent;border:1px solid var(--mui-palette-Chip-defaultBorder);color:var(--mui-palette-primary-main);border:1px solid rgba(var(--mui-palette-primary-mainChannel) / 0.7)}.x7{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:11px;padding-right:11px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(1.5 * var(--mui-spacing))}.x5>:not(style):not(style){margin:0}.x5>:not(style)~:not(style){margin-left:var(--mui-spacing)}</style>
+<div class="mui-demo"><div class="x1"><div class="x2" data-theme="light"><span class="x3">data-theme="light"</span><p class="x4">Review the pull request</p><div class="x5"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x6"><span class="x7">In progress</span></div></div></div><div class="x2" data-theme="dark"><span class="x3">data-theme="dark"</span><p class="x4">Review the pull request</p><div class="x5"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x6"><span class="x7">In progress</span></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-700:#616161;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-primary-mainChannel:144 202 249;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-700:#616161;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-700,#616161);color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x2,.x5{display:flex}.x2{flex-direction:column;padding:calc(2 * var(--mui-spacing));border:1px solid;border-color:var(--mui-palette-divider);border-radius:4px;background-color:var(--mui-palette-background-default);color:var(--mui-palette-text-primary)}.x5{flex-direction:row;align-items:center}.x3,.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x3{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;color:var(--mui-palette-text-secondary)}.x4{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x6{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);background-color:transparent;border:1px solid var(--mui-palette-Chip-defaultBorder);color:var(--mui-palette-primary-main);border:1px solid rgba(var(--mui-palette-primary-mainChannel) / 0.7)}.x7{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:11px;padding-right:11px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(1.5 * var(--mui-spacing))}.x5>:not(style):not(style){margin:0}.x5>:not(style)~:not(style){margin-left:var(--mui-spacing)}</style>
 ```
 
+:::details PartDark.tsx（コード、56行）
 ```tsx:PartDark.tsx
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 
 // この見本の外側のテーマは cssVariables: { colorSchemeSelector: 'data-theme' }。
 // 要素に data-theme="dark" を付けると、その中の部品はダークの変数で描かれる
 // （'.mode-%s' にしているなら className="mode-dark" を付ける）
 const PARTS = ['light', 'dark'] as const;
 
+// 2つの配色を左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 色はCSS変数で参照する。data-themeを付けた要素の中では、その配色の値になる
+const SchemeCard = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.vars.palette.background.default,
+  color: theme.vars.palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: theme.vars.palette.text.secondary,
+}));
+
+// ボタンとChipの並び
+const Actions = styled(Stack)({ alignItems: 'center' });
+
 export default function PartDark() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {PARTS.map((scheme) => (
-        <Stack
-          key={scheme}
-          data-theme={scheme}
-          spacing={1.5}
-          sx={{ p: 2, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: 'background.default', color: 'text.primary' }}
-        >
-          <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-            data-theme=&quot;{scheme}&quot;
-          </Typography>
+        <SchemeCard key={scheme} data-theme={scheme} spacing={1.5}>
+          <Caption variant="caption">data-theme=&quot;{scheme}&quot;</Caption>
           <Typography variant="body1">Review the pull request</Typography>
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+          <Actions direction="row" spacing={1}>
             <Button variant="contained">Add task</Button>
             <Chip label="In progress" color="primary" variant="outlined" />
-          </Stack>
-        </Stack>
+          </Actions>
+        </SchemeCard>
       ))}
-    </Box>
+    </Columns>
   );
 }
 ```
+:::
 
 ## native color
 
@@ -156,7 +208,9 @@ export default function PartDark() {
 
 ## module augmentationとは何をすることか
 
-TypeScriptでは、ほかのモジュールが公開しているinterfaceに、外からメンバーを足せます。これをmodule augmentationと呼びます。`declare module '@mui/material/styles' { interface ... }`と書くと、MUIの型定義の同じ名前のinterfaceに、書いたメンバーが加わります。MUIは、利用者が広げることを前提にしたinterface（名前が`Overrides`で終わるものなど）を用意していて、そこに足すと`createTheme`の引数や部品のpropsで新しい名前が使えるようになります。MUIの型は、TypeScript 5以降で動きます。公式は`tsconfig.json`で少なくとも`noImplicitAny`、`noImplicitThis`、`strictNullChecks`、`allowSyntheticDefaultImports`を有効にし、できれば`"strict": true`にすることを勧めています。
+TypeScriptでは、ほかのモジュールが公開しているinterfaceに、外からメンバーを足せます。これをmodule augmentationと呼びます。`declare module '@mui/material/styles' { interface ... }`と書くと、MUIの型定義の同じ名前のinterfaceに、書いたメンバーが加わります。MUIは、利用者が広げることを前提にしたinterface（名前が`Overrides`で終わるものなど）を用意していて、そこに足すと`createTheme`の引数や部品のpropsで新しい名前が使えるようになります。
+
+MUIの型は、TypeScript 5以降で動きます。公式は`tsconfig.json`で少なくとも`noImplicitAny`、`noImplicitThis`、`strictNullChecks`、`allowSyntheticDefaultImports`を有効にし、できれば`"strict": true`にすることを勧めています。
 
 ## 場面ごとに広げるinterface
 

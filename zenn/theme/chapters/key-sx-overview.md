@@ -4,6 +4,8 @@ title: "テーマのキー：unstable_sxConfigの仕組み"
 
 `theme.unstable_sxConfig`は、`sx`のpropに書いたキーを、どのCSSのプロパティにし、テーマのどの値で読み替えるかを決める表です。`p: 2`が`padding: 16px`になり、`bgcolor: 'primary.main'`が`background-color: #1976d2`になるのは、この表に`p`と`bgcolor`の項目があるためです。この章では、表の項目の形と、`sx`が表を使う順番、独自の省略形の足し方を説明します。個々のキーは、下の「キーごとの章」に挙げた4つの章で説明します。値はMaterial UI v9.6.0のものです。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## どこで使われる表か
 
 `sx`のpropを処理する関数（`@mui/system`の`styleFunctionSx`）が、`theme.unstable_sxConfig`を読みます。テーマにこのキーが無いときは、`@mui/system`の`unstable_defaultSxConfig`（既定の表）を使います。次の場所の`sx`が、この表を通ります。

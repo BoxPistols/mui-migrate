@@ -120,17 +120,17 @@ const theme = createTheme({
 v9.6.0の部品のソースには、この3つのキーを直接参照するところはありません。`theme.alpha(theme.vars.palette.background.paper, 0.8)`のように、変数の色に`theme.alpha()`で濃さを掛けたとき、このキーが使われます。
 
 ```tsx
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 
 // 地の色を80%の濃さにした、半透明のバー
-<Box
-  sx={(theme) => ({
-    position: 'sticky',
-    top: 0,
-    backgroundColor: theme.alpha((theme.vars || theme).palette.background.paper, 0.8),
-    backdropFilter: 'blur(8px)',
-  })}
-/>;
+const StickyBar = styled('div')(({ theme }) => ({
+  position: 'sticky',
+  top: 0,
+  backgroundColor: theme.alpha((theme.vars || theme).palette.background.paper, 0.8),
+  backdropFilter: 'blur(8px)',
+}));
+
+<StickyBar />;
 ```
 
 ## 型

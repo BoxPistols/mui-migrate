@@ -111,13 +111,15 @@ node <path-to-mui-migrate>/cli/mui-migrate.mjs check
 ```
 sx: 22 locations (3 files)  HIGH 9 / MEDIUM 6 / LOW 7
 Hardcoded colors 7 / hardcoded lengths 9
+```
+
+The following table comes next. In the terminal it is printed as text separated by `|`.
 
 | Priority | Location | Element | Loop | Keys | Hardcoded |
 |---|---|---|---|---|---|
 | HIGH | sandbox/src/components/TaskList.tsx:13 | ListItem | 1 | 5 | 1 |
 | MEDIUM | sandbox/src/components/StatusPanel.tsx:6 | Paper | 0 | 3 | 1 |
 | LOW | sandbox/src/components/TaskList.tsx:7 | Box | 0 | 4 | 0 |
-```
 
 - Priority: `HIGH` is `sx` inside a loop, to be turned into `styled`. `MEDIUM` is outside a loop and has hardcoded values or five or more properties. `LOW` can usually stay as it is
 - Location: the file and line number
@@ -143,7 +145,7 @@ TaskList.tsx: 2 moved to styled, 1 fixed within sx (dry run; add --write to writ
 
 In your own project, open the screens that use the rewritten file and check, in both light and dark mode, that they look the same as before the conversion. Also check the colors on mouse hover (`&:hover`).
 
-There is also a UI that checks, using the bundled samples, that the appearance does not change at any step of the conversion. Run the following in the mui-migrate folder and open http://localhost:5180/.
+There is also a UI that checks, using the bundled samples, that the appearance does not change at any step of the conversion. Run the following in the mui-migrate folder and open http://localhost:5180/#process.
 
 ```bash
 cd visual-test
@@ -178,7 +180,7 @@ When you get the AI's answer, check that the diff is not larger than expected (t
 ## Glossary
 
 - Samples: the three files in `sandbox/src/components`, bundled with mui-migrate. `TaskList.tsx` shows `sx` inside a loop, `StatusPanel.tsx` shows a `palette.mode` branch, and `SummaryCard.tsx` shows a `Box` whose `sx` hard-codes colors and spacing. They let you try the tool without touching your own project
-- Comparison UI: the comparison screens (`visual-test`, http://localhost:5180/). It has the pages "Conversion steps", "Guides and Q&A", and "Performance"
+- Comparison UI: the comparison screens (`visual-test`, http://localhost:5180/). It has the pages "MUI reset", "Conversion steps", "Guides and Q&A", and "Performance"
 - Token: the name of a value registered in the theme (`text.primary`, `divider`, and so on). Used instead of hardcoded values
 - variant (Typography prop): a prop that selects a combination of text size and weight (`<Typography variant="h6">`)
 - variants (inside styled): a setting that switches styles based on prop values (`variants: [{ props: { status: 'late' }, style: { ... } }]`)

@@ -6,6 +6,21 @@ title: "MUIリセット：大きさを詰める"
 
 この章の設定は、道具`mui-migrate modernize`の`compact`のレシピと同じ値です。
 
+## 得るものと失うもの
+
+得るものは次のとおりです。
+
+- 1画面に入る行と入力欄が増える（Tableの本文の行は53pxから33px、TextFieldは56pxから40px）
+- 画面のコードに`size="small"`や`dense`を書かなくて済む
+
+失うものは次のとおりです。
+
+- 指で押しやすい大きさ。Buttonは30.75px、IconButtonは34px、Checkboxは38pxになる
+- 文字の大きさの一部。Buttonの文字は14pxから13px、ListとMenuItemの文字は16pxから14pxになる
+- CheckboxとRadioのアイコンの大きさ。24pxから20pxになる
+
+入力欄のラベルを枠の外の上に置く設定（「MUIリセット：入力欄のラベルを枠の外に置く」の章）と合わせると、ラベルのぶんの25pxが入力欄の上に加わります。40pxの入力欄は、ラベルを含めて65pxです。
+
 ## 2つのやり方
 
 部品を小さくするやり方は2つあります。
@@ -77,7 +92,7 @@ const theme = createTheme({
 | Toolbar | 64px（幅600px未満は56px、横向きの狭い画面は48px） | 48px | |
 | Tabs | 48px | 48px | `size`のpropが無いので変わらない |
 
-次の見本は、操作の部品を既定と小さくした後で並べたものです。左の数は測った高さ（px）です。
+次の見本は、操作の部品を既定と小さくした後で並べたものです。左の数は測った高さ（px）です。入力欄は、枠の高さだけを比べるためにラベルを付けていません。
 
 {{demo reset-compact/Sizes}}
 
@@ -123,7 +138,7 @@ const theme = createTheme({
 | Toolbar | 64px | 48px |
 | Tabs | 48px | 32px |
 
-次の見本は、既定、`defaultProps`で`small`にしたもの、`enhanceDensity`で包んだものです。
+次の見本は、既定、`defaultProps`で`small`にしたもの、`enhanceDensity`で包んだものです。入力欄は3つとも、`FormControl`の中で`FormLabel`を入力欄の上に置く形で組んでいます。まん中のテーマで入力欄が小さくなるのは、`MuiFormControl`の`size`を`small`にしているためです。
 
 {{demo reset-compact/ThreeWays}}
 

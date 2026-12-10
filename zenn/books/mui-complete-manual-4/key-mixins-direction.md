@@ -36,7 +36,7 @@ v9.6.0の部品で`mixins.toolbar`を読むのは、`variant="regular"`（既定
 次の見本は、`regular`と`dense`のToolbarです。見本は幅700pxで描いているので、`regular`は64pxです。
 
 ```html-embed
-<div class="mui-demo"><div class="x1"><header class="x0" style="--Paper-shadow: var(--mui-shadows-4); --Paper-overlay: var(--mui-overlays-4);"><div class="x2"><p class="x3">Tasks (regular)</p></div></header><header class="x0" style="--Paper-shadow: var(--mui-shadows-4); --Paper-overlay: var(--mui-overlays-4);"><div class="x4"><p class="x3">Tasks (dense)</p></div></header></div></div><style>:root{--mui-spacing:8px;--mui-shadows-4:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-AppBar-darkBg:var(--mui-palette-background-paper,#121212);--mui-palette-AppBar-darkColor:var(--mui-palette-text-primary,#fff);--mui-overlays-4:linear-gradient(rgba(255 255 255 / 0.092),rgba(255 255 255 / 0.092));color-scheme:dark}.x0{--AppBar-background:var(--mui-palette-primary-main);--AppBar-color:var(--mui-palette-primary-contrastText);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);display:flex;flex-direction:column;width:100%;box-sizing:border-box;flex-shrink:0;position:static;background-color:var(--AppBar-background);color:var(--AppBar-color)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:flex;flex-direction:column}.x2,.x4{position:relative;display:flex;align-items:center;padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing))}.x2{min-height:56px}.x4{min-height:48px}.x3{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-size:16px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}*:where([data-theme="dark"]) .x0{background-color:var(--mui-palette-AppBar-darkBg,var(--AppBar-background));color:var(--mui-palette-AppBar-darkColor,var(--AppBar-color))}@media (min-width:600px){.x2{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (min-width:0px){@media (orientation: landscape){.x2{min-height:48px}}}@media (min-width:600px){.x2{min-height:64px}}@media (min-width:600px){.x4{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}</style>
+<div class="mui-demo"><div class="x1"><header class="x0" style="--Paper-shadow: var(--mui-shadows-4); --Paper-overlay: var(--mui-overlays-4);"><div class="x2"><p class="x3">Tasks (regular)</p></div></header><header class="x0" style="--Paper-shadow: var(--mui-shadows-4); --Paper-overlay: var(--mui-overlays-4);"><div class="x4"><p class="x3">Tasks (dense)</p></div></header></div></div><style>:root{--mui-spacing:8px;--mui-shadows-4:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-AppBar-darkBg:var(--mui-palette-background-paper,#121212);--mui-palette-AppBar-darkColor:var(--mui-palette-text-primary,#fff);--mui-overlays-4:linear-gradient(rgba(255 255 255 / 0.092),rgba(255 255 255 / 0.092));color-scheme:dark}.x0{--AppBar-background:var(--mui-palette-primary-main);--AppBar-color:var(--mui-palette-primary-contrastText);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);display:flex;flex-direction:column;width:100%;box-sizing:border-box;flex-shrink:0;position:static;background-color:var(--AppBar-background);color:var(--AppBar-color)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:flex;flex-direction:column}.x2,.x4{position:relative;display:flex;align-items:center;padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing))}.x2{min-height:56px}.x4{min-height:48px}.x3{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}*:where([data-theme="dark"]) .x0{background-color:var(--mui-palette-AppBar-darkBg,var(--AppBar-background));color:var(--mui-palette-AppBar-darkColor,var(--AppBar-color))}@media (min-width:600px){.x2{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (min-width:0px){@media (orientation: landscape){.x2{min-height:48px}}}@media (min-width:600px){.x2{min-height:64px}}@media (min-width:600px){.x4{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}</style>
 ```
 
 ```tsx:ToolbarHeights.tsx
@@ -51,12 +51,12 @@ export default function ToolbarHeights() {
     <Stack spacing={2}>
       <AppBar position="static">
         <Toolbar>
-          <Typography sx={{ fontSize: 16 }}>Tasks (regular)</Typography>
+          <Typography>Tasks (regular)</Typography>
         </Toolbar>
       </AppBar>
       <AppBar position="static">
         <Toolbar variant="dense">
-          <Typography sx={{ fontSize: 16 }}>Tasks (dense)</Typography>
+          <Typography>Tasks (dense)</Typography>
         </Toolbar>
       </AppBar>
     </Stack>
@@ -82,17 +82,19 @@ export default function ToolbarHeights() {
 
 ```tsx
 import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
+import { styled } from '@mui/material/styles';
+
+// AppBarと同じ高さの空の箱
+const ToolbarOffset = styled('div')(({ theme }) => theme.mixins.toolbar);
 
 <>
   <AppBar position="fixed">
     <Toolbar>Tasks</Toolbar>
   </AppBar>
-  {/* AppBar と同じ高さの空の箱 */}
-  <Box sx={(theme) => theme.mixins.toolbar} />
+  <ToolbarOffset />
   {/* タスクの一覧 */}
-</>
+</>;
 ```
 
 中身の無い`<Toolbar />`を置いても、同じ高さの余白になります。
@@ -210,13 +212,13 @@ export default function App() {
 <div class="mui-demo"><div class="x2"><div class="x3"><code class="x4">components: {} (default)</code><div class="x5"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x6"><span class="x7">Open</span></div><div class="x8"><span class="x9">Done</span></div></div></div><div class="x3"><code class="x4">components: { MuiButton, MuiChip }</code><div class="x5"><span class="x1" role="button" style="text-align: center;">Add task</span><div class="xa"><span class="xb">Open</span></div><div class="xc"><span class="xd">Done</span></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-textColor:#1976d2;--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em}.x0{text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x1{min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:none;text-transform:none}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x5{display:flex;flex-direction:row}.x2{gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.x5{gap:8px;flex-wrap:wrap;align-items:center}.x3{width:300px;max-width:100%;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;margin-bottom:12px;font-family:monospace;font-size:13px}.x6,.x8,.xa,.xc{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.x8{background-color:transparent;border:1px solid #bdbdbd}.xa,.xc{height:24px}.xa{font-weight:600}.xc{background-color:transparent;border:1px solid #bdbdbd;font-weight:600;border-style:dashed}.x7,.x9,.xd,.xb{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.x9,.xd{padding-left:11px;padding-right:11px}.xd{padding-left:8px;padding-right:8px;padding-left:7px;padding-right:7px}.xb{padding-left:8px;padding-right:8px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
+:::details ComponentsKey.tsx（コード、74行）
 ```tsx:ComponentsKey.tsx
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // componentsに、部品ごとのpropsの既定値・スタイル・条件つきのスタイルを書く
 const custom = createTheme({
@@ -242,28 +244,52 @@ const THEMES = [
   { label: 'components: { MuiButton, MuiChip }', theme: custom },
 ];
 
+const SURFACE_WIDTH = 300;
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  width: SURFACE_WIDTH,
+  maxWidth: '100%',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// テーマの設定は等幅で見せる。等幅の13pxに当たるvariantが無いので、大きさをここで決める
+const ThemeLabel = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1.5),
+  fontFamily: 'monospace',
+  fontSize: 13,
+})) as typeof Typography;
+
+const ControlRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
 export default function ComponentsKey() {
   return (
     <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ width: 300, maxWidth: '100%', p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 13 }}>
-              {label}
-            </Typography>
+          <Surface>
+            <ThemeLabel component="code">{label}</ThemeLabel>
             {/* どちらも同じJSX。違いはテーマのcomponentsだけ */}
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+            <ControlRow direction="row" spacing={1} useFlexGap>
               <Button>Add task</Button>
               <Chip label="Open" />
               <Chip label="Done" variant="outlined" />
-            </Stack>
-          </Box>
+            </ControlRow>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
 ```ts
 import { createTheme } from '@mui/material/styles';

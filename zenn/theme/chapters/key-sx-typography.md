@@ -4,6 +4,8 @@ title: "テーマのキー：sxの文字"
 
 `unstable_sxConfig`のうち、文字のキー（`typography`・`font`・`fontFamily`・`fontSize`・`fontStyle`・`fontWeight`）を説明します。`font`以外はどれも`theme.typography`を読み、`font`はCSSテーマ変数を有効にしたときだけある`theme.font`を読みます。値はMaterial UI v9.6.0の既定のテーマのものです。表の全体の仕組みは「テーマのキー：unstable_sxConfigの仕組み」の章にあります。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## キーの一覧
 
 {{keys unstable_sxConfig.typography unstable_sxConfig.font unstable_sxConfig.fontFamily unstable_sxConfig.fontSize unstable_sxConfig.fontStyle unstable_sxConfig.fontWeight}}

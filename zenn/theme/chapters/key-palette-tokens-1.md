@@ -164,6 +164,8 @@ Alertは`palette`の中の、`light`を持つ色すべてについてスタイ�
 
 次の見本は、AppBar（`color="default"`）、文字のAvatar、`color="inherit"`のButton、`variant="outlined"`のChip、`variant="filled"`のTextFieldです。
 
+`palette.FilledInput`の色を読むのは`variant="filled"`の入力欄だけなので、この章の見本では入力欄を`filled`で、ラベルを付けずに描いています（`hiddenLabel`で、ラベルのぶんの上の余白を詰めています）。`filled`と`standard`は、この本の勧める形（ラベルを枠の外の上に置いた`outlined`。「MUIリセット：入力欄のラベルを枠の外に置く」）ではなく、キーの説明のために描いたものです。
+
 {{demo key-palette-tokens-1/DefaultColors}}
 
 ## `palette.AppBar.defaultBg`

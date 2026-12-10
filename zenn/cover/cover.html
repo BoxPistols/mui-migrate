@@ -4,85 +4,156 @@
 <meta charset="utf-8">
 <title>表紙</title>
 <style>
-  /* Zennの表紙は 1:1.4。最終的に幅500pxに縮むので、文字は縮んでも12px以上になる大きさにする */
+  /* Zennの表紙は1:1.4。一覧では幅100pxほどに縮むので、何冊めかは大きな数字と地の色で見分けられるようにする。
+     最終的に幅500pxに縮んでも12px以上になるよう、文字は26px以上にする */
   :root {
-    --paper: #eef2f7;
-    --ink: #10233f;
-    --muted: #4a5d78;
-    --line: #9fb1c8;
-    --accent: #1b62d6;
-    --field: #ffffff;
+    --ink: #14213a;
+    --muted: #4c5a72;
+    --panel: #ffffff;
+    --on-field: #ffffff;
   }
+  /* 地の色は冊ごとに変える。白い文字とのコントラスト比はどれも6以上 */
+  html[data-v="1"] { --field: #1554c0; }
+  html[data-v="2"] { --field: #0a6b5e; }
+  html[data-v="3"] { --field: #6d33b3; }
+  html[data-v="4"] { --field: #b02a55; }
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1000px; height: 1400px; background: var(--paper); color: var(--ink); font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
-  .sheet { position: absolute; inset: 56px; border: 2px solid var(--ink); display: flex; flex-direction: column; }
-  .head { display: flex; justify-content: space-between; align-items: center; padding: 22px 32px; border-bottom: 2px solid var(--ink); font-size: 26px; font-weight: 600; letter-spacing: 0.04em; }
-  .specimens { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; flex: 1; }
-  .cell { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 24px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-  .cell:nth-child(3n) { border-right: 0; }
-  .stage { flex: 1; display: flex; align-items: center; justify-content: center; }
-  .name { font-size: 26px; color: var(--muted); display: flex; justify-content: space-between; }
-  .name b { font-weight: 600; color: var(--ink); }
-  .btn { background: var(--accent); color: #fff; font-size: 28px; font-weight: 600; padding: 14px 30px; border-radius: 8px; }
-  .input { width: 200px; height: 62px; border: 2px solid var(--ink); border-radius: 8px; background: var(--field); position: relative; }
-  .input::before { content: "名前"; position: absolute; top: -17px; left: 14px; padding: 0 8px; background: linear-gradient(var(--paper) 50%, var(--field) 50%); font-size: 24px; color: var(--accent); }
-  .input::after { content: ""; position: absolute; left: 18px; top: 16px; width: 2px; height: 28px; background: var(--ink); }
-  .switch { width: 104px; height: 44px; border-radius: 22px; background: #b9d2fb; position: relative; }
-  .switch::after { content: ""; position: absolute; right: -4px; top: -6px; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); }
-  .slider { width: 200px; height: 6px; border-radius: 3px; background: var(--line); position: relative; }
-  .slider::before { content: ""; position: absolute; left: 0; top: 0; width: 120px; height: 6px; border-radius: 3px; background: var(--accent); }
-  .slider::after { content: ""; position: absolute; left: 104px; top: -15px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); }
-  .chip { border: 2px solid var(--ink); border-radius: 30px; padding: 8px 22px; font-size: 26px; background: var(--field); }
-  .check { width: 52px; height: 52px; border-radius: 8px; background: var(--accent); position: relative; }
+  body { width: 1000px; height: 1400px; background: var(--field); color: var(--on-field); font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; font-feature-settings: "palt"; }
+  .cover { position: absolute; inset: 0; padding: 68px 72px 60px; display: flex; flex-direction: column; }
+
+  .head { display: flex; justify-content: space-between; align-items: center; }
+  .series { font-size: 34px; font-weight: 700; letter-spacing: 0.02em; }
+  /* 全4冊のうちのどれかを、4つの枠で示す */
+  .steps { display: flex; gap: 12px; }
+  .steps span { width: 52px; height: 52px; border: 3px solid var(--on-field); border-radius: 12px; display: grid; place-items: center; font-family: "Futura", "Avenir Next", sans-serif; font-size: 28px; font-weight: 700; }
+  .steps span.now { background: var(--on-field); color: var(--field); }
+
+  .numeral { margin-top: 28px; display: flex; align-items: flex-end; gap: 28px; }
+  .numeral b { font-family: "Futura", "Avenir Next", sans-serif; font-weight: 700; font-size: 600px; line-height: 0.8; letter-spacing: -0.04em; }
+  /* Futuraの「1」は左に空きがあるので、ほかの文字と左をそろえる */
+  html[data-v="1"] .numeral b { margin-left: -92px; }
+  .of { padding-bottom: 8px; }
+  .of i { display: block; font-style: normal; font-family: "Futura", "Avenir Next", sans-serif; font-weight: 500; font-size: 150px; line-height: 1; }
+  .of span { display: block; margin-top: 26px; font-size: 34px; font-weight: 600; }
+
+  .title { margin-top: 44px; }
+  .title h1 { font-size: 66px; line-height: 1.25; font-weight: 700; white-space: nowrap; }
+  .title p { margin-top: 16px; font-size: 32px; line-height: 1.5; white-space: nowrap; }
+
+  .panel { margin-top: auto; background: var(--panel); color: var(--ink); border-radius: 28px; padding: 34px 36px; display: none; flex-direction: column; gap: 26px; font-size: 28px; }
+  html[data-v="1"] .panel.v1, html[data-v="2"] .panel.v2, html[data-v="3"] .panel.v3, html[data-v="4"] .panel.v4 { display: flex; }
+  .row { display: flex; align-items: center; gap: 28px; }
+  .foot { margin-top: 26px; display: flex; justify-content: space-between; font-size: 28px; font-weight: 600; white-space: nowrap; }
+
+  /* 見本（部品の絵）。色は冊の地の色から作る */
+  .tint { background: color-mix(in srgb, var(--field) 12%, white); }
+  .code { flex: 1; border-radius: 12px; padding: 16px 22px; font-family: "SF Mono", Menlo, monospace; font-size: 28px; }
+  .btn { background: var(--field); color: #fff; font-weight: 600; padding: 14px 30px; border-radius: 10px; }
+  .btn.outlined { background: none; color: var(--field); box-shadow: inset 0 0 0 2px var(--field); }
+  .note { color: var(--muted); }
+  .field { display: grid; gap: 6px; }
+  .field span { font-size: 26px; font-weight: 600; }
+  .field div { width: 300px; height: 62px; border: 2px solid #8492a8; border-radius: 10px; padding: 0 18px; display: flex; align-items: center; }
+  .switch { width: 96px; height: 52px; border-radius: 26px; background: var(--field); position: relative; }
+  .switch::after { content: ""; position: absolute; right: 6px; top: 6px; width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+  .check { width: 52px; height: 52px; border-radius: 10px; background: var(--field); position: relative; }
   .check::after { content: ""; position: absolute; left: 18px; top: 7px; width: 14px; height: 28px; border: solid #fff; border-width: 0 6px 6px 0; transform: rotate(45deg); }
-  .tabs { display: flex; gap: 22px; font-size: 26px; border-bottom: 2px solid var(--line); }
-  .tabs span { padding: 0 2px 12px; color: var(--muted); }
-  .tabs span:first-child { color: var(--accent); font-weight: 600; box-shadow: 0 4px 0 -1px var(--accent); }
-  .progress { width: 68px; height: 68px; border-radius: 50%; border: 8px solid #b9d2fb; border-top-color: var(--accent); border-right-color: var(--accent); }
-  .dialog { width: 190px; border: 2px solid var(--ink); border-radius: 10px; background: var(--field); padding: 16px; display: grid; gap: 10px; }
-  .dialog i { display: block; height: 8px; border-radius: 4px; background: var(--line); }
-  .dialog i:first-child { width: 60%; background: var(--ink); }
-  .dialog i:last-child { width: 44%; justify-self: end; height: 22px; background: var(--accent); }
-  .title { border-top: 2px solid var(--ink); padding: 40px 36px 36px; }
-  .title h1 { font-size: 78px; white-space: nowrap; line-height: 1.22; font-weight: 700; letter-spacing: 0.01em; font-feature-settings: "palt"; }
-  .title h1 span { color: var(--accent); }
-  .title p { margin-top: 24px; font-size: 30px; line-height: 1.6; color: var(--muted); white-space: nowrap; font-feature-settings: "palt"; }
-  .title p b { display: block; color: var(--ink); font-weight: 600; }
-  .foot { display: flex; justify-content: space-between; padding: 20px 32px; border-top: 2px solid var(--ink); font-size: 26px; }
+  .slider { flex: 1; height: 8px; border-radius: 4px; background: #c9d1de; position: relative; }
+  .slider::before { content: ""; position: absolute; left: 0; top: 0; width: 60%; height: 8px; border-radius: 4px; background: var(--field); }
+  .slider::after { content: ""; position: absolute; left: calc(60% - 20px); top: -16px; width: 40px; height: 40px; border-radius: 50%; background: var(--field); }
+  .chip { border-radius: 30px; padding: 8px 24px; font-weight: 600; color: var(--field); }
+  .avatar { width: 60px; height: 60px; border-radius: 50%; background: var(--field); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .alert { flex: 1; border-radius: 12px; padding: 16px 22px; display: flex; align-items: center; gap: 16px; font-weight: 600; }
+  .alert i { width: 36px; height: 36px; border-radius: 50%; background: var(--field); position: relative; flex: none; }
+  .alert i::after { content: ""; position: absolute; left: 13px; top: 6px; width: 8px; height: 17px; border: solid #fff; border-width: 0 4px 4px 0; transform: rotate(45deg); }
+  .tabs { display: flex; gap: 30px; box-shadow: inset 0 -2px 0 #c9d1de; }
+  .tabs span { padding: 0 4px 14px; color: var(--muted); }
+  .tabs span:first-child { color: var(--field); font-weight: 700; box-shadow: inset 0 -5px 0 var(--field); }
+  .progress { width: 62px; height: 62px; border-radius: 50%; border: 8px solid color-mix(in srgb, var(--field) 22%, white); border-top-color: var(--field); border-right-color: var(--field); }
+  .grid { flex: 1; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+  .grid i { height: 56px; border-radius: 8px; }
+  .swatches { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .swatches i { height: 72px; border-radius: 10px; }
+  .spacing { display: flex; align-items: flex-end; gap: 10px; }
+  .spacing i { width: 28px; background: var(--field); border-radius: 4px; }
+  .type { display: flex; align-items: baseline; gap: 14px; font-weight: 700; }
+  .radii { display: flex; gap: 14px; margin-left: auto; }
+  .radii i { width: 60px; height: 60px; border: 4px solid var(--field); }
 </style>
 </head>
 <body>
-<div class="sheet">
-  <div class="head"><span>Material UI v9.6</span><span>非公式の日本語訳</span></div>
-  <div class="specimens">
-    <div class="cell"><div class="stage"><div class="btn">保存する</div></div><div class="name"><b>Button</b><span>ボタン</span></div></div>
-    <div class="cell"><div class="stage"><div class="input"></div></div><div class="name"><b>Text Field</b><span>入力欄</span></div></div>
-    <div class="cell"><div class="stage"><div class="switch"></div></div><div class="name"><b>Switch</b><span>スイッチ</span></div></div>
-    <div class="cell"><div class="stage"><div class="slider"></div></div><div class="name"><b>Slider</b><span>スライダー</span></div></div>
-    <div class="cell"><div class="stage"><div class="chip">進行中</div></div><div class="name"><b>Chip</b><span>チップ</span></div></div>
-    <div class="cell"><div class="stage"><div class="check"></div></div><div class="name"><b>Checkbox</b><span>選択</span></div></div>
-    <div class="cell"><div class="stage"><div class="tabs"><span>一覧</span><span>完了</span></div></div><div class="name"><b>Tabs</b><span>タブ</span></div></div>
-    <div class="cell"><div class="stage"><div class="progress"></div></div><div class="name"><b>Progress</b><span>進み具合</span></div></div>
-    <div class="cell"><div class="stage"><div class="dialog"><i></i><i></i><i></i></div></div><div class="name"><b>Dialog</b><span>ダイアログ</span></div></div>
+<div class="cover">
+  <div class="head">
+    <span class="series">MUI完全日本語マニュアル</span>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="numeral">
+    <b id="number"></b>
+    <div class="of"><i id="total"></i><span id="volume"></span></div>
   </div>
   <div class="title">
-    <h1><span>MUI</span><br>完全日本語マニュアル</h1>
-    <p><b id="label"></b><span id="about"></span></p>
+    <h1 id="name"></h1>
+    <p id="about"></p>
   </div>
-  <div class="foot"><span id="volume"></span><span>デモの見本つき</span></div>
+
+  <div class="panel v1">
+    <div class="row"><div class="code tint">npm install @mui/material</div></div>
+    <div class="row"><div class="btn">保存する</div><div class="btn outlined">キャンセル</div><span class="note">v7からv9への移行まで</span></div>
+  </div>
+  <div class="panel v2">
+    <div class="row"><div class="field"><span>名前</span><div>タスクの一覧</div></div><div class="switch"></div><div class="check"></div><div class="avatar">A</div></div>
+    <div class="row"><div class="slider"></div><div class="chip tint">進行中</div><div class="chip tint">完了</div></div>
+  </div>
+  <div class="panel v3">
+    <div class="row"><div class="alert tint"><i></i>保存しました</div><div class="progress"></div></div>
+    <div class="row"><div class="tabs"><span>一覧</span><span>完了</span><span>設定</span></div><div class="grid"><i class="tint"></i><i class="tint"></i><i class="tint"></i></div></div>
+  </div>
+  <div class="panel v4">
+    <div class="row"><div class="swatches">
+      <i style="background: color-mix(in srgb, var(--field) 12%, white)"></i>
+      <i style="background: color-mix(in srgb, var(--field) 30%, white)"></i>
+      <i style="background: color-mix(in srgb, var(--field) 55%, white)"></i>
+      <i style="background: color-mix(in srgb, var(--field) 80%, white)"></i>
+      <i style="background: var(--field)"></i>
+      <i style="background: color-mix(in srgb, var(--field) 70%, black)"></i>
+    </div></div>
+    <div class="row">
+      <div class="spacing"><i style="height: 16px"></i><i style="height: 32px"></i><i style="height: 48px"></i><i style="height: 64px"></i></div>
+      <div class="type"><span style="font-size: 56px">Aa</span><span style="font-size: 40px">Aa</span><span style="font-size: 28px">Aa</span></div>
+      <div class="radii"><i></i><i style="border-radius: 14px"></i><i style="border-radius: 50%"></i></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Material UI v9.6</span><span>非公式の日本語訳・デモの見本つき</span></div>
 </div>
 <script>
-  // 4冊ぶんの表紙を、?v=1〜4 で描き分ける（題は scripts/build-zenn.mjs の BOOKS の label と同じ）
+  // 4冊ぶんの表紙を、`?v=1`〜`4`で描き分ける（題は`scripts/build-zenn.mjs`のBOOKSのlabelと同じ）。
+  // 3つめは表紙に出す題の行。長い題は2行に分ける
   const VOLUMES = [
-    ["（1）入門・カスタマイズ・移行", "早わかりと、入門・カスタマイズ・移行の訳。"],
-    ["（2）部品：入力とデータの表示", "AutocompleteからTypographyまでの訳とAPI。"],
-    ["（3）部品：フィードバック・ナビゲーション・レイアウト", "AlertからCSS Baselineまでの訳とAPI。"],
-    ["（4）テーマ：MUIリセット・全キー・見た目を書く場所", "既定の見た目の直し方と、912個のキーの説明。"],
+    ["（1）入門・カスタマイズ・移行", "早わかりと、入門・カスタマイズ・移行の訳。", ["入門・カスタマイズ・移行"]],
+    ["（2）部品：入力とデータの表示", "AutocompleteからTypographyまでの訳とAPI。", ["部品：入力とデータの表示"]],
+    ["（3）部品：フィードバック・ナビゲーション・レイアウト", "AlertからCSS Baselineまでの訳とAPI。", ["部品：フィードバック・", "ナビゲーション・レイアウト"]],
+    ["（4）テーマ：MUIリセット・全キー・見た目を書く場所", "既定の見た目の直し方と、912個のキーの説明。", ["テーマ：MUIリセット・", "全キー・見た目を書く場所"]],
   ];
   const number = Math.min(VOLUMES.length, Math.max(1, Number(new URLSearchParams(location.search).get("v")) || 1));
-  document.getElementById("label").textContent = VOLUMES[number - 1][0];
-  document.getElementById("about").textContent = VOLUMES[number - 1][1];
+  const [, about, lines] = VOLUMES[number - 1];
+  document.documentElement.dataset.v = String(number);
+  document.getElementById("number").textContent = String(number);
+  document.getElementById("total").textContent = `/${VOLUMES.length}`;
   document.getElementById("volume").textContent = `全${VOLUMES.length}冊の${number}冊め`;
+  document.getElementById("about").textContent = about;
+  const name = document.getElementById("name");
+  lines.forEach((line, index) => {
+    if (index) name.append(document.createElement("br"));
+    name.append(line);
+  });
+  const steps = document.getElementById("steps");
+  VOLUMES.forEach((_, index) => {
+    const step = document.createElement("span");
+    step.textContent = String(index + 1);
+    if (index + 1 === number) step.className = "now";
+    steps.append(step);
+  });
 </script>
 </body>
 </html>

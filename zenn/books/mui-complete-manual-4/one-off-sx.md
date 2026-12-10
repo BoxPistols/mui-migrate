@@ -36,21 +36,45 @@ const TaskListTitle = styled(Typography)(({ theme }) => ({
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">styled(Typography)</code><h6 class="x3">Tasks</h6><ul class="x4"><li class="x5">Write the release notes</li><li class="x5">Review the pull request</li></ul></div><div class="x1"><code class="x2">sx={{ mb: 2 }}</code><h6 class="x6">Tasks</h6><ul class="x4"><li class="x5">Write the release notes</li><li class="x5">Review the pull request</li></ul></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x5{display:flex}.x0{flex-direction:row;gap:calc(2 * var(--mui-spacing));width:100%;flex-wrap:wrap}.x5{justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--mui-palette-divider);background-clip:padding-box}.x1{padding:calc(2 * var(--mui-spacing));border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius)}.x2,.x3,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x2{font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;margin-bottom:calc(1.5 * var(--mui-spacing));font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x3,.x6{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;margin-bottom:calc(2 * var(--mui-spacing))}.x4{list-style:none;margin:0;padding:0;position:relative}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>*{flex:1 1 260px}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><span class="x2">styled(Typography)</span><h6 class="x3">Tasks</h6><ul class="x4"><li class="x5">Write the release notes</li><li class="x5">Review the pull request</li></ul></div><div class="x1"><span class="x2">sx={{ mb: 2 }}</span><h6 class="x6">Tasks</h6><ul class="x4"><li class="x5">Write the release notes</li><li class="x5">Review the pull request</li></ul></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x5{display:flex}.x0{flex-direction:row;gap:calc(2 * var(--mui-spacing));width:100%;flex-wrap:wrap}.x5{justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--mui-palette-divider);background-clip:padding-box}.x1{flex:1 1 260px;padding:calc(2 * var(--mui-spacing));border:1px solid;border-color:var(--mui-palette-divider);border-radius:4px}.x2,.x3,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x2{font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;display:block;margin-bottom:calc(1.5 * var(--mui-spacing));font-family:monospace;color:var(--mui-palette-text-secondary)}.x3,.x6{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;margin-bottom:calc(2 * var(--mui-spacing))}.x4{list-style:none;margin:0;padding:0;position:relative}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
+:::details OneOff.tsx（コード、65行）
 ```tsx:OneOff.tsx
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
-import type { ReactNode } from 'react';
 
 // アンチパターン：1回しか使わない見出しのために部品を作っている
 const TaskListTitle = styled(Typography)(({ theme }) => ({
   marginBottom: theme.spacing(2),
+}));
+
+// 列がこの幅を下回ると、次の列は下の段に回る
+const COLUMN_MIN_WIDTH = 260;
+
+// 2つの書き方を並べる
+const Columns = styled(Stack)({ width: '100%', flexWrap: 'wrap' });
+
+// 1つの書き方を囲む枠
+const Column = styled('div')(({ theme }) => ({
+  flex: `1 1 ${COLUMN_MIN_WIDTH}px`,
+  padding: theme.spacing(2),
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.shape.borderRadius,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1.5),
+  fontFamily: 'monospace',
+  color: theme.vars.palette.text.secondary,
 }));
 
 function Rows() {
@@ -62,35 +86,28 @@ function Rows() {
   );
 }
 
-function Column({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <Box sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: 1 }}>
-      <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-        {label}
-      </Typography>
-      {children}
-    </Box>
-  );
-}
-
 // どちらの書き方でも、見出しの下の余白は同じ16pxになる
 export default function OneOff() {
   return (
-    <Stack direction="row" spacing={2} useFlexGap sx={{ width: '100%', '& > *': { flex: '1 1 260px' }, flexWrap: 'wrap' }}>
-      <Column label="styled(Typography)">
+    <Columns direction="row" spacing={2} useFlexGap>
+      <Column>
+        <Caption variant="caption">styled(Typography)</Caption>
         <TaskListTitle variant="h6">Tasks</TaskListTitle>
         <Rows />
       </Column>
-      <Column label="sx={{ mb: 2 }}">
+      <Column>
+        <Caption variant="caption">{'sx={{ mb: 2 }}'}</Caption>
+        {/* 正解例：1か所だけの調整は、その場にsxで書く */}
         <Typography variant="h6" sx={{ mb: 2 }}>
           Tasks
         </Typography>
         <Rows />
       </Column>
-    </Stack>
+    </Columns>
   );
 }
 ```
+:::
 
 ## 確かめ方
 

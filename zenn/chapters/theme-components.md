@@ -93,7 +93,11 @@ export default theme;
 
 ## variantsでpropsに応じた見た目を決める
 
-propsの値に応じた見た目は、スロットの中に`variants`の配列を書き、`props`と`style`の組で指定します。`props`が一致したときに`style`が当たります。`props`には関数も渡せるので、「`color`が`secondary`でない」のような条件も書けます。配列の後ろにあるものほど優先されます。前の節の例では、`variant="outlined"`のCardだけ枠が太くなります。以前の書き方の`root: ({ ownerState, theme }) => ({ ... })`のように、関数で`ownerState`を受け取る形は非推奨になり、`variants`に置き換えるよう案内されています。新しいvariantの名前を足す方法と、どの見た目をvariantsにまとめるかの判断は[何度も出てくる見た目は、テーマのvariantsにまとめる](theme-variants.md)にあります。
+propsの値に応じた見た目は、スロットの中に`variants`の配列を書き、`props`と`style`の組で指定します。`props`が一致したときに`style`が当たります。`props`には関数も渡せるので、「`color`が`secondary`でない」のような条件も書けます。配列の後ろにあるものほど優先されます。前の節の例では、`variant="outlined"`のCardだけ枠が太くなります。
+
+以前の書き方の`root: ({ ownerState, theme }) => ({ ... })`のように、関数で`ownerState`を受け取る形は非推奨になり、`variants`に置き換えるよう案内されています。
+
+新しいvariantの名前を足す方法と、どの見た目をvariantsにまとめるかの判断は[何度も出てくる見た目は、テーマのvariantsにまとめる](theme-variants.md)にあります。
 
 ## 自分で作る部品をテーマに対応させる
 

@@ -2,6 +2,10 @@
 title: "mui-migrateで直す"
 ---
 
+:::message
+道具mui-migrateのリポジトリは、この章を書いた時点（2026年12月）ではまだ公開していません。この章のコマンドの`<owner>`は、公開したときに実際の場所に書き換えます。それまでは、道具が何を検査してどう直すかを知るための資料として読んでください。
+:::
+
 ## 道具を入れる
 
 mui-migrateはnpmには公開していません。GitHubのリポジトリから入れます。リポジトリを読める権限が要ります。
@@ -68,13 +72,15 @@ node <mui-migrateの場所>/cli/mui-migrate.mjs check
 ```
 sx: 22 か所（3 ファイル） HIGH 9 / MEDIUM 6 / LOW 7
 直書きの色 7 / 直書きの長さ 9
+```
+
+続けて、次の表が出ます。端末には`|`で区切った文字として出ます。
 
 | 優先度 | 場所 | 要素 | ループ | キー数 | 直書き |
 |---|---|---|---|---|---|
 | HIGH | sandbox/src/components/TaskList.tsx:13 | ListItem | 1 | 5 | 1 |
 | MEDIUM | sandbox/src/components/StatusPanel.tsx:6 | Paper | 0 | 3 | 1 |
 | LOW | sandbox/src/components/TaskList.tsx:7 | Box | 0 | 4 | 0 |
-```
 
 - 優先度：`HIGH`はループの中の`sx`で、`styled`にする対象です。`MEDIUM`はループの外で、直書きの値があるか、指定が5つ以上あるものです。`LOW`はそのままでよいことが多いものです
 - 場所：ファイルと行の番号です
@@ -100,7 +106,7 @@ TaskList.tsx: styledにした2か所、sxのまま直した1か所（ドライ�
 
 自分のプロジェクトでは、書き換えたファイルを使っている画面を開き、ライトとダークの両方で、変換前と同じに見えるかを確かめます。マウスを載せたときの色（`&:hover`）も見ます。
 
-同梱の見本で、変換の手順ごとに見た目が変わらないことを確かめる画面もあります。mui-migrateのフォルダで次を実行し、http://localhost:5180/ を開きます。
+同梱の見本で、変換の手順ごとに見た目が変わらないことを確かめる画面もあります。mui-migrateのフォルダで次を実行し、http://localhost:5180/#process を開きます。
 
 ```bash
 cd visual-test

@@ -30,6 +30,8 @@ title: "テーマのキー：transitions"
 
 Slideの入るとき、InputLabelが上に縮んで動くとき、InputとFilledInputの下線の変化、OutlinedInputの枠のラベルの部分の切れ目の幅の変化、Radioの丸が大きくなるときに使われます。
 
+InputLabelが縮む動きと枠の切れ目の変化は、既定のテーマの浮き上がるラベルの動きです。ラベルを枠の外の上に置く形（「MUIリセット：入力欄のラベルを枠の外に置く」）では、ラベルの位置と大きさが変わらず、切れ目も開かないので、この2つの動きは出ません。フォーカスしたときのInputLabelの色の変化には、同じ曲線が使われます。
+
 ### `transitions.easing.easeIn`
 
 既定値は`cubic-bezier(0.4, 0, 1, 1)`です。ゆっくり動き始め、速いまま終わります。ソースのコメントでは、画面の外へ出ていくものに使う曲線とされています。
@@ -54,7 +56,7 @@ Slideの出ていくときに使われます。
 
 ### `transitions.duration.shorter`
 
-既定値は`200`です。キーボードでフォーカスしたときに点滅するリップル（`focusRipple`）の1回の長さ、Tooltipの吹き出しが出入りする長さ、InputLabelの動き、InputBaseのプレースホルダーの表示の変化、InputとFilledInputの下線と地の色の変化、TableSortLabelの矢印、SpeedDialActionなどに使われます。
+既定値は`200`です。キーボードでフォーカスしたときに点滅するリップル（`focusRipple`）の1回の長さ、Tooltipの吹き出しが出入りする長さ、InputLabelの動き（既定のテーマの浮き上がるラベルの位置と大きさの変化と、色の変化）、InputBaseのプレースホルダーの表示の変化、InputとFilledInputの下線と地の色の変化、TableSortLabelの矢印、SpeedDialActionなどに使われます。
 
 ### `transitions.duration.short`
 

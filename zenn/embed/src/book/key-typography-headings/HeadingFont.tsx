@@ -1,7 +1,6 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 const HEADING_FONT = 'Georgia, "Times New Roman", serif';
 
@@ -19,12 +18,22 @@ const PANELS: Array<[string, Theme]> = [
   ['h4–h6: Georgia, 700', customTheme],
 ];
 
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
 export default function HeadingFont() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
       {PANELS.map(([label, theme]) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
+          <Surface>
             <Typography variant="overline" component="p" color="textSecondary">
               {label}
             </Typography>
@@ -34,7 +43,7 @@ export default function HeadingFont() {
             <Typography variant="body2" color="textSecondary">
               Add unit tests for the task list filters.
             </Typography>
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>

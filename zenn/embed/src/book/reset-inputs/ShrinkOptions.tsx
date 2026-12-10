@@ -1,29 +1,28 @@
-import Box from '@mui/material/Box';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 
-const ROWS: { label: string; theme: Theme }[] = [
-  { label: 'A. Default', theme: createTheme() },
+// 上は、採らなかった形。ラベルを枠の線の上に固定する。ラベルはscale(0.75)で縮んだまま（12px）
+// 下は、この本が採る形（labelのレシピ）。ラベルを枠の外の上に置く。画面のコードは上下で同じ
+const ROWS: { id: string; label: string; theme: Theme }[] = [
   {
-    // TextField の既定値で shrink を渡す。FormControl と Select で組んだ欄には届かない
-    label: 'B. MuiTextField slotProps.inputLabel.shrink',
-    theme: createTheme({ components: { MuiTextField: { defaultProps: { slotProps: { inputLabel: { shrink: true } } } } } }),
+    id: 'pinned',
+    label: 'Not adopted: label pinned on the outline (shrink + notched)',
+    theme: createTheme({
+      components: {
+        MuiInputLabel: { defaultProps: { shrink: true } },
+        MuiOutlinedInput: { defaultProps: { notched: true } },
+      },
+    }),
   },
   {
-    // InputLabel だけに shrink を渡す。枠の切れ目が開かず、線がラベルを横切る
-    label: 'C. MuiInputLabel shrink only',
-    theme: createTheme({ components: { MuiInputLabel: { defaultProps: { shrink: true } } } }),
-  },
-  {
-    // label レシピ。ラベルを枠の上に出し、枠の切れ目を作らない
-    label: 'D. label recipe',
+    id: 'above',
+    label: 'Adopted: label above the field (label recipe)',
     theme: createTheme({
       components: {
         MuiInputLabel: {
@@ -47,26 +46,48 @@ const ROWS: { label: string; theme: Theme }[] = [
   },
 ];
 
+// 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(1.5, 2),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 面の見出し。どのテーマで描いたかを示す
+const ThemeName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 入力欄を3列に並べ、枠の下をそろえる
+const FieldRow = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  alignItems: 'end',
+  gap: theme.spacing(1.5),
+}));
+
 export default function ShrinkOptions() {
   return (
     <Stack spacing={1} sx={{ width: '100%' }}>
-      {ROWS.map(({ label, theme }, index) => (
-        <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ px: 2, py: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
-            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1.5, alignItems: 'end' }}>
-              <TextField size="small" label="Title" />
+      {ROWS.map(({ id, label, theme }) => (
+        <ThemeProvider key={id} theme={theme}>
+          <Surface spacing={1.5}>
+            <ThemeName>{label}</ThemeName>
+            <FieldRow>
+              <TextField size="small" label="Title" placeholder="What needs doing" />
+              {/* TextFieldを使わずにFormControlで組んだ欄 */}
               <FormControl size="small">
-                <InputLabel id={`status-${index}`}>Status</InputLabel>
-                <Select labelId={`status-${index}`} label="Status" defaultValue="">
+                <InputLabel id={`status-${id}`}>Status</InputLabel>
+                <Select labelId={`status-${id}`} label="Status" defaultValue="open">
                   <MenuItem value="open">Open</MenuItem>
+                  <MenuItem value="done">Done</MenuItem>
                 </Select>
               </FormControl>
               <TextField size="small" label="Assignee" defaultValue="Alex" />
-            </Box>
-          </Box>
+            </FieldRow>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>

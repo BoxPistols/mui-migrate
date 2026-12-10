@@ -1,10 +1,8 @@
-import Box from '@mui/material/Box';
 import MenuItem from '@mui/material/MenuItem';
 import MenuList from '@mui/material/MenuList';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Shadows, Theme } from '@mui/material/styles';
 
 // flat レシピと同じ式。1pxの輪郭と、ごく薄い落ち影を重ねる
@@ -25,28 +23,46 @@ const THEMES: { label: string; theme: Theme }[] = [
   { label: "Array(25).fill('none')", theme: createTheme({ shadows: Array(25).fill('none') as Shadows }) },
 ];
 
+// 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする
+const Surface = styled(Stack)(({ theme }) => ({
+  flex: 1,
+  minWidth: 0,
+  padding: theme.spacing(1.5),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 面の見出し。どのテーマで描いたかを示す
+const ThemeName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 影の段を見せるPaper
+const Sheet = styled(Paper)(({ theme }) => ({
+  ...theme.typography.body2,
+  padding: theme.spacing(1.5),
+}));
+
 export default function ShadowSets() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
+    <Stack direction="row" spacing={1} useFlexGap sx={{ width: '100%' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={2} sx={{ p: 1.5, bgcolor: 'background.default', color: 'text.primary', minWidth: 0 }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
-            <Paper sx={{ p: 1.5, fontSize: 14 }}>elevation 1</Paper>
+          <Surface spacing={2}>
+            <ThemeName>{label}</ThemeName>
+            <Sheet>elevation 1</Sheet>
             <Paper elevation={8}>
               <MenuList dense>
                 <MenuItem>Edit</MenuItem>
                 <MenuItem>Archive</MenuItem>
               </MenuList>
             </Paper>
-            <Paper elevation={24} sx={{ p: 1.5, fontSize: 14 }}>
-              Delete this task?
-            </Paper>
-          </Stack>
+            <Sheet elevation={24}>Delete this task?</Sheet>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Stack>
   );
 }

@@ -30,14 +30,15 @@ title: "テーマのキー：breakpoints"
 次の見本は、上が`xs`から`xl`までの区間、下がそれぞれの関数が返すメディアクエリと、それが当てはまる幅の範囲です。目盛りの右端は1800pxです。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div><div class="x1"><div class="x2">xs</div><div class="x3">sm</div><div class="x4">md</div><div class="x5">lg</div><div class="x6">xl</div></div><div class="x7"><span class="x8">0</span><span class="x9">600</span><span class="xa">900</span><span class="xb">1200</span><span class="xc">1536</span></div></div><div><code class="xd">up('md')</code><code class="xe">@media (min-width:900px)</code><div class="xf"><div class="xg"></div></div></div><div><code class="xd">down('md')</code><code class="xe">@media (max-width:899.95px)</code><div class="xf"><div class="xh"></div></div></div><div><code class="xd">between('sm', 'lg')</code><code class="xe">@media (min-width:600px) and (max-width:1199.95px)</code><div class="xf"><div class="xi"></div></div></div><div><code class="xd">only('md')</code><code class="xe">@media (min-width:900px) and (max-width:1199.95px)</code><div class="xf"><div class="xj"></div></div></div><div><code class="xd">not('md')</code><code class="xe">@media not all and (min-width:900px) and (max-width:1199.95px)</code><div class="xf"><div class="xh"></div><div class="xk"></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-dark:#1565c0;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-action-hover:rgba(0,0,0,0.04);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-dark:#42a5f5;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-action-hover:rgba(255,255,255,0.08);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column;width:100%}.x1{height:32px}.x2{width:calc(33.33333333333333% - 0%);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--mui-palette-primary-contrastText);background-color:var(--mui-palette-primary-main)}.x3{width:calc(50% - 33.33333333333333%);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--mui-palette-primary-contrastText);background-color:var(--mui-palette-primary-dark)}.x4{width:calc(66.66666666666666% - 50%);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--mui-palette-primary-contrastText);background-color:var(--mui-palette-primary-main)}.x5{width:calc(85.33333333333334% - 66.66666666666666%);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--mui-palette-primary-contrastText);background-color:var(--mui-palette-primary-dark)}.x6{width:calc(100% - 85.33333333333334%);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--mui-palette-primary-contrastText);background-color:var(--mui-palette-primary-main)}.x7,.xf{position:relative}.x7{height:20px}.xf{height:12px;background-color:var(--mui-palette-action-hover);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.x8,.x9,.xa,.xb,.xc,.xd,.xe{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x8,.x9,.xa,.xb,.xc{position:absolute}.x8{left:0%;top:2px;font-size:12px;font-family:monospace;border-left:1px solid;padding-left:calc(0.5 * var(--mui-spacing))}.x9{left:33.33333333333333%;top:2px;font-size:12px;font-family:monospace;border-left:1px solid;padding-left:calc(0.5 * var(--mui-spacing))}.xa{left:50%;top:2px;font-size:12px;font-family:monospace;border-left:1px solid;padding-left:calc(0.5 * var(--mui-spacing))}.xb{left:66.66666666666666%;top:2px;font-size:12px;font-family:monospace;border-left:1px solid;padding-left:calc(0.5 * var(--mui-spacing))}.xc{left:85.33333333333334%;top:2px;font-size:12px;font-family:monospace;border-left:1px solid;padding-left:calc(0.5 * var(--mui-spacing))}.xd,.xe{display:block}.xd{font-family:monospace;font-size:13px}.xe{margin-bottom:calc(0.5 * var(--mui-spacing));font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary);overflow-wrap:anywhere}.xg,.xj,.xh,.xi,.xk{position:absolute;top:0;bottom:0}.xg{left:50%;width:calc(100% - 50%);background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.xj{left:50%;width:calc(66.66666666666666% - 50%);background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.xh{left:0%;width:calc(50% - 0%);background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.xi{left:33.33333333333333%;width:calc(66.66666666666666% - 33.33333333333333%);background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.xk{left:66.66666666666666%;width:calc(100% - 66.66666666666666%);background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div><div class="x1"><div class="x2" style="--start: 0%; --end: 33.33333333333333%;">xs</div><div class="x3" style="--start: 33.33333333333333%; --end: 50%;">sm</div><div class="x2" style="--start: 50%; --end: 66.66666666666666%;">md</div><div class="x3" style="--start: 66.66666666666666%; --end: 85.33333333333334%;">lg</div><div class="x2" style="--start: 85.33333333333334%; --end: 100%;">xl</div></div><div class="x4"><span class="x5" style="--start: 0%;">0</span><span class="x5" style="--start: 33.33333333333333%;">600</span><span class="x5" style="--start: 50%;">900</span><span class="x5" style="--start: 66.66666666666666%;">1200</span><span class="x5" style="--start: 85.33333333333334%;">1536</span></div></div><div><code class="x6">up('md')</code><code class="x7">@media (min-width:900px)</code><div class="x8"><div class="x9" style="--start: 50%; --end: 100%;"></div></div></div><div><code class="x6">down('md')</code><code class="x7">@media (max-width:899.95px)</code><div class="x8"><div class="x9" style="--start: 0%; --end: 50%;"></div></div></div><div><code class="x6">between('sm', 'lg')</code><code class="x7">@media (min-width:600px) and (max-width:1199.95px)</code><div class="x8"><div class="x9" style="--start: 33.33333333333333%; --end: 66.66666666666666%;"></div></div></div><div><code class="x6">only('md')</code><code class="x7">@media (min-width:900px) and (max-width:1199.95px)</code><div class="x8"><div class="x9" style="--start: 50%; --end: 66.66666666666666%;"></div></div></div><div><code class="x6">not('md')</code><code class="x7">@media not all and (min-width:900px) and (max-width:1199.95px)</code><div class="x8"><div class="x9" style="--start: 0%; --end: 50%;"></div><div class="x9" style="--start: 66.66666666666666%; --end: 100%;"></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-dark:#1565c0;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-action-hover:rgba(0,0,0,0.04);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-dark:#42a5f5;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-action-hover:rgba(255,255,255,0.08);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column;width:100%}.x1{flex-direction:row;height:32px}.x2,.x3{width:calc(var(--end) - var(--start));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--mui-palette-primary-contrastText);background-color:var(--mui-palette-primary-main)}.x3{background-color:var(--mui-palette-primary-dark)}.x4,.x8{position:relative}.x4{height:20px}.x8{height:12px;background-color:var(--mui-palette-action-hover);border-radius:2px}.x5,.x6,.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x5{position:absolute;left:var(--start);top:2px;font-size:12px;font-family:monospace;border-left:1px solid;padding-left:calc(0.5 * var(--mui-spacing))}.x6,.x7{display:block}.x6{font-family:monospace;font-size:13px}.x7{margin-bottom:calc(0.5 * var(--mui-spacing));font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary);overflow-wrap:anywhere}.x9{position:absolute;top:0;bottom:0;left:var(--start);width:calc(var(--end) - var(--start));background-color:var(--mui-palette-primary-main);border-radius:2px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
 ```
 
+:::details Ranges.tsx（コード、136行）
 ```tsx:Ranges.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const plain = createTheme();
 const { keys, values } = plain.breakpoints;
@@ -54,74 +55,124 @@ const ROWS: { call: string; query: string; ranges: [number, number][] }[] = [
   { call: "not('md')", query: plain.breakpoints.not('md'), ranges: [[0, 900], [1200, MAX]] },
 ];
 
+const SCALE_HEIGHT = 32;
+const TICKS_HEIGHT = 20;
+const TRACK_HEIGHT = 12;
+
+// 区間や範囲の始まり（--start）と終わり（--end）は行のデータで決まるので、CSS変数で受け取る
+const span = (start: number, end: number) => ({ '--start': pct(start), '--end': pct(end) }) as CSSProperties;
+
+const BreakpointScale = styled(Stack)({
+  height: SCALE_HEIGHT,
+});
+
+// xsからxlまでの区間。隣と見分けられるよう、1つおきに濃い色にする
+const BreakpointSegment = styled('div', { shouldForwardProp: (prop) => prop !== 'alternate' })<{ alternate: boolean }>(({ theme }) => ({
+  width: 'calc(var(--end) - var(--start))',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  fontSize: 13,
+  fontWeight: theme.typography.fontWeightMedium,
+  color: (theme.vars ?? theme).palette.primary.contrastText,
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  variants: [{ props: { alternate: true }, style: { backgroundColor: (theme.vars ?? theme).palette.primary.dark } }],
+}));
+
+const TickRow = styled('div')({
+  position: 'relative',
+  height: TICKS_HEIGHT,
+});
+
+// 区間の始まりの幅（px）。等幅の12pxに当たるvariantが無いので、大きさをここで決める
+const Tick = styled(Typography)(({ theme }) => ({
+  position: 'absolute',
+  left: 'var(--start)',
+  top: 2,
+  fontSize: 12,
+  fontFamily: 'monospace',
+  borderLeft: '1px solid',
+  paddingLeft: theme.spacing(0.5),
+})) as typeof Typography;
+
+const QueryCall = styled(Typography)({
+  display: 'block',
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+const MediaQuery = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(0.5),
+  fontFamily: 'monospace',
+  fontSize: 12,
+  color: (theme.vars ?? theme).palette.text.secondary,
+  overflowWrap: 'anywhere',
+})) as typeof Typography;
+
+const RangeTrack = styled('div')(({ theme }) => ({
+  position: 'relative',
+  height: TRACK_HEIGHT,
+  backgroundColor: (theme.vars ?? theme).palette.action.hover,
+  // shape.borderRadiusは数か文字。数なら掛け、文字ならcalcにする
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 0.5 : `calc(${theme.shape.borderRadius} * 0.5)`,
+}));
+
+const RangeFill = styled('div')(({ theme }) => ({
+  position: 'absolute',
+  top: 0,
+  bottom: 0,
+  left: 'var(--start)',
+  width: 'calc(var(--end) - var(--start))',
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 0.5 : `calc(${theme.shape.borderRadius} * 0.5)`,
+}));
+
 function Track({ ranges }: { ranges: [number, number][] }) {
   return (
-    <Box sx={{ position: 'relative', height: 12, bgcolor: 'action.hover', borderRadius: 0.5 }}>
+    <RangeTrack>
       {ranges.map(([start, end]) => (
-        <Box
-          key={start}
-          sx={{ position: 'absolute', top: 0, bottom: 0, left: pct(start), width: `calc(${pct(end)} - ${pct(start)})`, bgcolor: 'primary.main', borderRadius: 0.5 }}
-        />
+        <RangeFill key={start} style={span(start, end)} />
       ))}
-    </Box>
+    </RangeTrack>
   );
 }
 
 export default function Ranges() {
   return (
     <Stack spacing={2} sx={{ width: '100%' }}>
-      <Box>
+      <div>
         {/* xsからxlまでの区間を、幅の目盛りの上に並べる */}
-        <Box sx={{ display: 'flex', height: 32 }}>
+        <BreakpointScale direction="row">
           {keys.map((key, index) => {
-            const start = values[key];
             const end = index + 1 < keys.length ? values[keys[index + 1]] : MAX;
             return (
-              <Box
-                key={key}
-                sx={{
-                  width: `calc(${pct(end)} - ${pct(start)})`,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: 13,
-                  fontWeight: 500,
-                  color: 'primary.contrastText',
-                  bgcolor: index % 2 === 0 ? 'primary.main' : 'primary.dark',
-                }}
-              >
+              <BreakpointSegment key={key} alternate={index % 2 === 1} style={span(values[key], end)}>
                 {key}
-              </Box>
+              </BreakpointSegment>
             );
           })}
-        </Box>
-        <Box sx={{ position: 'relative', height: 20 }}>
+        </BreakpointScale>
+        <TickRow>
           {keys.map((key) => (
-            <Typography
-              key={key}
-              component="span"
-              sx={{ position: 'absolute', left: pct(values[key]), top: 2, fontSize: 12, fontFamily: 'monospace', borderLeft: 1, pl: 0.5 }}
-            >
+            <Tick key={key} component="span" style={{ '--start': pct(values[key]) } as CSSProperties}>
               {values[key]}
-            </Typography>
+            </Tick>
           ))}
-        </Box>
-      </Box>
+        </TickRow>
+      </div>
       {ROWS.map((row) => (
-        <Box key={row.call}>
-          <Typography component="code" sx={{ display: 'block', fontFamily: 'monospace', fontSize: 13 }}>
-            {row.call}
-          </Typography>
-          <Typography component="code" sx={{ display: 'block', mb: 0.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary', overflowWrap: 'anywhere' }}>
-            {row.query}
-          </Typography>
+        <div key={row.call}>
+          <QueryCall component="code">{row.call}</QueryCall>
+          <MediaQuery component="code">{row.query}</MediaQuery>
           <Track ranges={row.ranges} />
-        </Box>
+        </div>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
 ## `breakpoints.keys`
 
@@ -281,24 +332,25 @@ const TaskList = styled('ul')(({ theme }) => ({
 コンテナクエリは、祖先の要素に`container-type`を付けたときだけ当たります。
 
 ```tsx
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 
-<Box sx={{ containerType: 'inline-size' }}>
-  <Box
-    sx={(theme) => ({
-      display: 'flex',
-      flexDirection: 'column',
-      [theme.containerQueries.up('sm')]: {
-        flexDirection: 'row',
-      },
-    })}
-  >
-    {/* タスクの一覧 */}
-  </Box>
-</Box>
+// 幅を測られる側の要素。中のコンテナクエリは、この要素の幅で切り替わる
+const TaskPane = styled('div')({ containerType: 'inline-size' });
+
+const TaskList = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  [theme.containerQueries.up('sm')]: {
+    flexDirection: 'row',
+  },
+}));
+
+<TaskPane>
+  <TaskList>{/* タスクの一覧 */}</TaskList>
+</TaskPane>;
 ```
 
-`sx`では、`@`で始まるキーで短く書けます。`@sm`はブレークポイントの値、`@600`は数、`@600/sidebar`は名前のコンテナを対象にします。
+1か所だけの調整を`sx`で書くときは、`@`で始まるキーで短く書けます。`@sm`はブレークポイントの値、`@600`は数、`@600/sidebar`は名前のコンテナを対象にします。
 
 ```tsx
 import Box from '@mui/material/Box';

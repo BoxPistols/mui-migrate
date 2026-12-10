@@ -1,8 +1,10 @@
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 // 祖先のどれかにcontainer-typeが要る
 const TaskPanel = styled('section')({ containerType: 'inline-size' });
@@ -15,14 +17,36 @@ const TaskRowBody = styled('div')(({ theme }) => ({
   [theme.containerQueries.up('sm')]: { flexDirection: 'row' },
 }));
 
+// 横に並んだとき、残りの幅を名前が取る
+const TaskName = styled(Typography)({ flex: 1 });
+
+// 入れ物の幅を見本ごとに変える。幅はCSS変数で受け取る
+const Frame = styled('div')({ width: 'var(--frame-width)', maxWidth: '100%' });
+
+// 入れ物の範囲が分かるようにする枠
+const FrameBorder = styled('div')(({ theme }) => ({
+  padding: theme.spacing(1.5),
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.shape.borderRadius,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(0.5),
+  fontFamily: 'monospace',
+  color: theme.vars.palette.text.secondary,
+}));
+
 function Row() {
   return (
     <TaskRowBody>
-      <Typography variant="body1" sx={{ flex: 1 }}>Review the pull request</Typography>
-      <Typography variant="body2" sx={{ color: 'text.secondary' }}>Due tomorrow</Typography>
-      <Box>
+      <TaskName variant="body1">Review the pull request</TaskName>
+      <Typography variant="body2" color="textSecondary">Due tomorrow</Typography>
+      <div>
         <Chip label="In progress" size="small" />
-      </Box>
+      </div>
     </TaskRowBody>
   );
 }
@@ -32,16 +56,14 @@ export default function ContainerQuery() {
   return (
     <Stack spacing={2} sx={{ width: '100%' }}>
       {[660, 260].map((width) => (
-        <Box key={width} sx={{ width, maxWidth: '100%' }}>
-          <Typography component="code" sx={{ display: 'block', mb: 0.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-            TaskPanel {width}px
-          </Typography>
-          <Box sx={{ p: 1.5, border: 1, borderColor: 'divider', borderRadius: 1 }}>
+        <Frame key={width} style={{ '--frame-width': `${width}px` } as CSSProperties}>
+          <Caption variant="caption">TaskPanel {width}px</Caption>
+          <FrameBorder>
             <TaskPanel>
               <Row />
             </TaskPanel>
-          </Box>
-        </Box>
+          </FrameBorder>
+        </Frame>
       ))}
     </Stack>
   );

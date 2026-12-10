@@ -6,6 +6,23 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// 左右に並べる列。幅が足りないときは、折り返して縦に並ぶ
+const Column = styled(Stack)({ flex: '1 1 220px' });
+
+// 囲んだ要素でCSS変数を上書きすると、その中の部品の色だけが変わる。
+// 上書きする値そのものを見せる見本なので、色はここに直接書く
+const OverriddenColumn = styled(Column)(({ theme }) => ({
+  '--mui-palette-LinearProgress-primaryBg': '#e0e0e0',
+  '--mui-palette-Slider-primaryTrack': '#e0e0e0',
+  '--mui-palette-TableCell-border': '#90caf9',
+  ...theme.applyStyles('dark', {
+    '--mui-palette-LinearProgress-primaryBg': '#424242',
+    '--mui-palette-Slider-primaryTrack': '#424242',
+    '--mui-palette-TableCell-border': '#1565c0',
+  }),
+}));
 
 function Sample({ title }: { title: string }) {
   return (
@@ -30,28 +47,12 @@ function Sample({ title }: { title: string }) {
 export default function OverrideTracks() {
   return (
     <Stack direction="row" spacing={4} useFlexGap sx={{ flexWrap: 'wrap', width: '100%' }}>
-      <Stack sx={{ flex: '1 1 220px' }}>
+      <Column>
         <Sample title="Default" />
-      </Stack>
-      {/* 囲んだ要素でCSS変数を上書きすると、その中の部品の色だけが変わる */}
-      <Stack
-        sx={[
-          {
-            flex: '1 1 220px',
-            '--mui-palette-LinearProgress-primaryBg': '#e0e0e0',
-            '--mui-palette-Slider-primaryTrack': '#e0e0e0',
-            '--mui-palette-TableCell-border': '#90caf9',
-          },
-          (theme) =>
-            theme.applyStyles('dark', {
-              '--mui-palette-LinearProgress-primaryBg': '#424242',
-              '--mui-palette-Slider-primaryTrack': '#424242',
-              '--mui-palette-TableCell-border': '#1565c0',
-            }),
-        ]}
-      >
+      </Column>
+      <OverriddenColumn>
         <Sample title="Overridden" />
-      </Stack>
+      </OverriddenColumn>
     </Stack>
   );
 }

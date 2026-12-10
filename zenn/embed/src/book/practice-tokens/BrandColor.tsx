@@ -1,6 +1,5 @@
 import MailIcon from '@mui/icons-material/Mail';
 import Badge from '@mui/material/Badge';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
 import Chip from '@mui/material/Chip';
@@ -8,7 +7,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // テーマの型にbrandを足し、colorのpropでbrandを選べる部品にも足す
 declare module '@mui/material/styles' {
@@ -60,27 +59,39 @@ const theme = createTheme(base, {
 
 const COLORS = ['primary', 'brand'] as const;
 
+// 入れ子のテーマの地と文字の色で囲み、2つの色を左右に並べる箱。
+// 入れ子のテーマにはtheme.varsが無いので、(theme.vars ?? theme)で読む
+const Surface = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 等幅のコードのラベル
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+}));
+
+// 部品を横に並べる行。折り返しと縦の位置はStackのpropsに無いので、ここに書く
+const ControlRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
 export default function BrandColor() {
   return (
     <ThemeProvider theme={theme}>
-      <Box
-        sx={{
-          width: '100%',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-          gap: 2,
-          p: 2,
-          borderRadius: 1,
-          bgcolor: 'background.default',
-          color: 'text.primary',
-        }}
-      >
+      <Surface>
         {COLORS.map((color) => (
           <Stack key={color} spacing={1.5}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 13 }}>
-              color=&quot;{color}&quot;
-            </Typography>
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+            <CodeLabel>color=&quot;{color}&quot;</CodeLabel>
+            <ControlRow direction="row" spacing={1} useFlexGap>
               <Button variant="contained" color={color}>
                 Save
               </Button>
@@ -88,23 +99,23 @@ export default function BrandColor() {
                 Cancel
               </Button>
               <Button color={color}>Details</Button>
-            </Stack>
-            <Stack direction="row" spacing={1.5} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+            </ControlRow>
+            <ControlRow direction="row" spacing={1.5} useFlexGap>
               <Chip label="In progress" color={color} />
               <Chip label="Todo" color={color} variant="outlined" />
               <Badge badgeContent={4} color={color}>
                 <MailIcon color="action" />
               </Badge>
-            </Stack>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+            </ControlRow>
+            <ControlRow direction="row" spacing={1} useFlexGap>
               <Checkbox defaultChecked color={color} slotProps={{ input: { 'aria-label': 'Done' } }} />
               <Switch defaultChecked color={color} slotProps={{ input: { 'aria-label': 'Notify me' } }} />
-            </Stack>
+            </ControlRow>
             <LinearProgress variant="determinate" value={60} color={color} aria-label="Completed tasks" />
             <Typography color={color}>3 tasks due today</Typography>
           </Stack>
         ))}
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

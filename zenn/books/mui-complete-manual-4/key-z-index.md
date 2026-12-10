@@ -20,58 +20,73 @@ title: "テーマのキー：zIndex"
 既定値はライトとダークで同じです。値が小さい順に並べると、次のようになります。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><span>tooltip</span><code class="x2">1500</code></div><div class="x3"><span>snackbar</span><code class="x2">1400</code></div><div class="x4"><span>modal</span><code class="x2">1300</code></div><div class="x5"><span>drawer</span><code class="x2">1200</code></div><div class="x6"><span>appBar</span><code class="x2">1100</code></div><div class="x7"><span>speedDial</span><code class="x2">1050</code></div><div class="x8"><span>fab</span><code class="x2">1050</code></div><div class="x9"><span>mobileStepper</span><code class="x2">1000</code></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--mui-zIndex-mobileStepper:1000;--mui-zIndex-fab:1050;--mui-zIndex-speedDial:1050;--mui-zIndex-appBar:1100;--mui-zIndex-drawer:1200;--mui-zIndex-modal:1300;--mui-zIndex-snackbar:1400;--mui-zIndex-tooltip:1500}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{position:relative;isolation:isolate;height:264px;max-width:400px}.x1,.x3,.x4,.x5,.x6,.x7,.x8,.x9{position:absolute}.x1{left:126px;top:210px;width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px;z-index:var(--mui-zIndex-tooltip)}.x3{left:108px;top:180px;width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px;z-index:var(--mui-zIndex-snackbar)}.x4{left:90px;top:150px;width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px;z-index:var(--mui-zIndex-modal)}.x5{left:72px;top:120px;width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px;z-index:var(--mui-zIndex-drawer)}.x6{left:54px;top:90px;width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px;z-index:var(--mui-zIndex-appBar)}.x7{left:36px;top:60px;width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px;z-index:var(--mui-zIndex-speedDial)}.x8{left:18px;top:30px;width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px;z-index:var(--mui-zIndex-fab)}.x9{left:0;top:0;width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px;z-index:var(--mui-zIndex-mobileStepper)}.x2{font-family:monospace}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+<div class="mui-demo"><div class="x0"><div class="x1" style="--index: 7;"><span>tooltip</span><code class="x2">1500</code></div><div class="x3" style="--index: 6;"><span>snackbar</span><code class="x2">1400</code></div><div class="x4" style="--index: 5;"><span>modal</span><code class="x2">1300</code></div><div class="x5" style="--index: 4;"><span>drawer</span><code class="x2">1200</code></div><div class="x6" style="--index: 3;"><span>appBar</span><code class="x2">1100</code></div><div class="x7" style="--index: 2;"><span>speedDial</span><code class="x2">1050</code></div><div class="x8" style="--index: 1;"><span>fab</span><code class="x2">1050</code></div><div class="x9" style="--index: 0;"><span>mobileStepper</span><code class="x2">1000</code></div></div></div><style>:root{--mui-spacing:8px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--mui-zIndex-mobileStepper:1000;--mui-zIndex-fab:1050;--mui-zIndex-speedDial:1050;--mui-zIndex-appBar:1100;--mui-zIndex-drawer:1200;--mui-zIndex-modal:1300;--mui-zIndex-snackbar:1400;--mui-zIndex-tooltip:1500}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{position:relative;isolation:isolate;height:264px;max-width:400px}.x1,.x3,.x4,.x5,.x6,.x7,.x8,.x9{position:absolute;left:calc(var(--index) * 18px);top:calc(var(--index) * 30px);width:200px;height:44px;padding-left:calc(1.5 * var(--mui-spacing));padding-right:calc(1.5 * var(--mui-spacing));display:flex;align-items:center;justify-content:space-between;border:1px solid;border-color:var(--mui-palette-divider);border-radius:4px;background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);box-shadow:var(--mui-shadows-2);font-size:13px}.x1{z-index:var(--mui-zIndex-tooltip)}.x3{z-index:var(--mui-zIndex-snackbar)}.x4{z-index:var(--mui-zIndex-modal)}.x5{z-index:var(--mui-zIndex-drawer)}.x6{z-index:var(--mui-zIndex-appBar)}.x7{z-index:var(--mui-zIndex-speedDial)}.x8{z-index:var(--mui-zIndex-fab)}.x9{z-index:var(--mui-zIndex-mobileStepper)}.x2{font-family:monospace}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
+:::details Layers.tsx（コード、60行）
 ```tsx:Layers.tsx
-import Box from '@mui/material/Box';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
 import type { ZIndex } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const plain = createTheme();
 const KEYS: (keyof ZIndex)[] = ['mobileStepper', 'fab', 'speedDial', 'appBar', 'drawer', 'modal', 'snackbar', 'tooltip'];
 
+const LAYER_WIDTH = 200;
+const LAYER_HEIGHT = 44;
+// 1つ下の箱を、右と下へずらす幅
+const STEP_X = 18;
+const STEP_Y = 30;
+
+// isolation: isolateで、この箱の外の要素と重なり順が混ざらないようにする
+const LayerStage = styled('div')({
+  position: 'relative',
+  isolation: 'isolate',
+  height: KEYS.length * STEP_Y + 24,
+  maxWidth: 400,
+});
+
+// 何番めの箱か（--index）で位置をずらし、layerの名前でテーマのzIndexを当てる
+const LayerCard = styled('div', { shouldForwardProp: (prop) => prop !== 'layer' })<{ layer: keyof ZIndex }>(({ theme }) => ({
+  position: 'absolute',
+  left: `calc(var(--index) * ${STEP_X}px)`,
+  top: `calc(var(--index) * ${STEP_Y}px)`,
+  width: LAYER_WIDTH,
+  height: LAYER_HEIGHT,
+  paddingLeft: theme.spacing(1.5),
+  paddingRight: theme.spacing(1.5),
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.paper,
+  color: (theme.vars ?? theme).palette.text.primary,
+  boxShadow: (theme.vars ?? theme).shadows[2],
+  fontSize: 13,
+  variants: KEYS.map((layer) => ({ props: { layer }, style: { zIndex: (theme.vars ?? theme).zIndex[layer] } })),
+}));
+
+const LayerValue = styled('code')({
+  fontFamily: 'monospace',
+});
+
 export default function Layers() {
   return (
-    // isolation: isolateで、この箱の外の要素と重なり順が混ざらないようにする
-    <Box sx={{ position: 'relative', isolation: 'isolate', height: 8 * 30 + 24, maxWidth: 400 }}>
+    <LayerStage>
       {/* DOMの順を逆にしても、上に来るのはzIndexの大きいほう */}
-      {[...KEYS].reverse().map((key) => {
-        const index = KEYS.indexOf(key);
-        return (
-          <Box
-            key={key}
-            sx={{
-              position: 'absolute',
-              left: index * 18,
-              top: index * 30,
-              width: 200,
-              height: 44,
-              px: 1.5,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              border: 1,
-              borderColor: 'divider',
-              borderRadius: 1,
-              bgcolor: 'background.paper',
-              color: 'text.primary',
-              boxShadow: 2,
-              fontSize: 13,
-              zIndex: key,
-            }}
-          >
-            <span>{key}</span>
-            <Box component="code" sx={{ fontFamily: 'monospace' }}>
-              {plain.zIndex[key]}
-            </Box>
-          </Box>
-        );
-      })}
-    </Box>
+      {[...KEYS].reverse().map((key) => (
+        <LayerCard key={key} layer={key} style={{ '--index': KEYS.indexOf(key) } as CSSProperties}>
+          <span>{key}</span>
+          <LayerValue>{plain.zIndex[key]}</LayerValue>
+        </LayerCard>
+      ))}
+    </LayerStage>
   );
 }
 ```
+:::
 
 見本の箱は、DOMの順を値の大きい順（`tooltip`が先）にしてあります。それでも下に並んだ箱ほど上に描かれるのは、`z-index`の値で重なり順が決まるためです。`fab`と`speedDial`は同じ`1050`なので、この2つだけはDOMで後ろにある`fab`が上になります。
 

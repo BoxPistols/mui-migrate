@@ -1,7 +1,6 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Theme, TypographyVariant } from '@mui/material/styles';
 
 // 右: MD3 の文字の段階（baseline）の値を、近い役目の既存のバリアントに入れたテーマ。
@@ -33,28 +32,51 @@ const COLUMNS: { label: string; theme: Theme; showMd3: boolean }[] = [
   { label: 'MD3 baseline values', theme: md3Type, showMd3: true },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で塗る箱。読んでいる画面がダークでも、中はそのテーマの色になる。
+// 入れ子のテーマにはtheme.varsが無いので、無いときはthemeから読む
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// バリアントの名前を出す等幅のコードのラベル。
+// 見本の高さが上限の500pxに近いので、行の高さが増えるcaptionにせず、body1の行の高さのまま文字だけ12pxにする
+const CodeLabel = styled('code')(({ theme }) => ({
+  display: 'block',
+  ...theme.typography.body1,
+  fontFamily: 'monospace',
+  fontSize: theme.typography.pxToRem(12),
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 文字の見本。buttonとcaptionは既定でspanになるので、どのバリアントも1行ずつに分ける
+const Sample = styled(Typography)({ display: 'block' });
+
 export default function TypeScale() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {COLUMNS.map(({ label, theme, showMd3 }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={1} sx={{ p: 2, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <Surface spacing={1}>
+            <CodeLabel>{label}</CodeLabel>
             {ROWS.map(({ variant, md3, text }) => (
-              <Box key={variant}>
-                <Typography component="code" sx={{ display: 'block', fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-                  {showMd3 ? `${variant} = ${md3}` : variant}
-                </Typography>
-                <Typography variant={variant} sx={{ display: 'block' }}>
-                  {text}
-                </Typography>
-              </Box>
+              <div key={variant}>
+                <CodeLabel>{showMd3 ? `${variant} = ${md3}` : variant}</CodeLabel>
+                <Sample variant={variant}>{text}</Sample>
+              </div>
             ))}
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }

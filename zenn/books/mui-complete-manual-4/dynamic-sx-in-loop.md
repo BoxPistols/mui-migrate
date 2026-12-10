@@ -58,16 +58,18 @@ const Bar = styled('div')({ width: 'var(--progress)' });
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">props + variants</code><div class="x3"><div class="x4"><div class="x5"><span class="x6">10%</span></div><p class="x7">Fix the login bug</p></div><div class="x4"><div class="x5"><span class="x6">19%</span></div><p class="x7">Write the release notes</p></div><div class="x4"><div class="x8"><span class="x6">20%</span></div><p class="x7">Update the guide</p></div><div class="x4"><div class="x8"><span class="x6">80%</span></div><p class="x7">Review the pull request</p></div></div></div><div class="x1"><code class="x2">CSS variable --progress</code><div class="x3"><div><p class="x7">Fix the login bug</p><div class="x9" style="--progress: 10%;"></div></div><div><p class="x7">Write the release notes</p><div class="x9" style="--progress: 19%;"></div></div><div><p class="x7">Update the guide</p><div class="x9" style="--progress: 20%;"></div></div><div><p class="x7">Review the pull request</p><div class="x9" style="--progress: 80%;"></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-error-light:#ef5350;--mui-palette-success-light:#4caf50;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-error-light:#e57373;--mui-palette-success-light:#81c784;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x4,.x3{display:flex}.x0,.x4{flex-direction:row}.x0{gap:calc(2 * var(--mui-spacing));width:100%;flex-wrap:wrap}.x4{align-items:center}.x3{flex-direction:column}.x1{padding:calc(2 * var(--mui-spacing));border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius)}.x2,.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;margin-bottom:calc(1.5 * var(--mui-spacing));font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x7{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x8,.x5{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:var(--mui-palette-success-light)}.x5{background-color:var(--mui-palette-error-light)}.x6{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.x9{width:var(--progress);height:8px;border-radius:4px;background-color:var(--mui-palette-primary-main)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>*{flex:1 1 260px}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:calc(1.5 * var(--mui-spacing))}.x4>:not(style):not(style){margin:0}.x4>:not(style)~:not(style){margin-left:var(--mui-spacing)}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><span class="x2">props + variants</span><div class="x3"><div class="x4"><span class="x5">10%</span></div><p class="x6">Fix the login bug</p></div><div class="x3"><div class="x4"><span class="x5">19%</span></div><p class="x6">Write the release notes</p></div><div class="x3"><div class="x7"><span class="x5">20%</span></div><p class="x6">Update the guide</p></div><div class="x3"><div class="x7"><span class="x5">80%</span></div><p class="x6">Review the pull request</p></div></div><div class="x1"><span class="x2">CSS variable --progress</span><div><p class="x6">Fix the login bug</p><div class="x8" style="--progress: 10%;"></div></div><div><p class="x6">Write the release notes</p><div class="x8" style="--progress: 19%;"></div></div><div><p class="x6">Update the guide</p><div class="x8" style="--progress: 20%;"></div></div><div><p class="x6">Review the pull request</p><div class="x8" style="--progress: 80%;"></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-error-light:#ef5350;--mui-palette-success-light:#4caf50;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-error-light:#e57373;--mui-palette-success-light:#81c784;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x3,.x1{display:flex}.x0,.x3{flex-direction:row}.x0{gap:calc(2 * var(--mui-spacing));width:100%;flex-wrap:wrap}.x3{align-items:center}.x1{flex-direction:column;flex:1 1 260px;padding:calc(2 * var(--mui-spacing));border:1px solid;border-color:var(--mui-palette-divider);border-radius:4px}.x2,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;color:var(--mui-palette-text-secondary)}.x6{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x7,.x4{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:var(--mui-palette-success-light)}.x4{background-color:var(--mui-palette-error-light)}.x5{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.x8{width:var(--progress);height:var(--mui-spacing);border-radius:4px;background-color:var(--mui-palette-primary-main)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:calc(1.5 * var(--mui-spacing))}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-left:var(--mui-spacing)}</style>
 ```
 
+:::details ProgressChips.tsx（コード、78行）
 ```tsx:ProgressChips.tsx
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 
 // 境目の19と20を含むデータ
 const tasks = [
@@ -79,52 +81,68 @@ const tasks = [
 
 // 状態に名前を付け、見た目は variants で切り替える
 const ProgressChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'late' })<{ late: boolean }>(({ theme }) => ({
-  backgroundColor: (theme.vars ?? theme).palette.success.light,
-  variants: [{ props: { late: true }, style: { backgroundColor: (theme.vars ?? theme).palette.error.light } }],
+  backgroundColor: theme.vars.palette.success.light,
+  variants: [{ props: { late: true }, style: { backgroundColor: theme.vars.palette.error.light } }],
 }));
 
 // 連続した値はCSS変数で渡す
 const Bar = styled('div')(({ theme }) => ({
   width: 'var(--progress)',
-  height: 8,
-  borderRadius: 4,
-  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  height: theme.spacing(1),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.vars.palette.primary.main,
 }));
 
-function Column({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <Box sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: 1 }}>
-      <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-        {label}
-      </Typography>
-      <Stack spacing={1.5}>{children}</Stack>
-    </Box>
-  );
-}
+// Chipとタスクの名前を横に並べた1行
+const TaskLine = styled(Stack)({ alignItems: 'center' });
+
+// 列がこの幅を下回ると、次の列は下の段に回る
+const COLUMN_MIN_WIDTH = 260;
+
+// 2つの渡し方を並べる
+const Columns = styled(Stack)({ width: '100%', flexWrap: 'wrap' });
+
+// 1つの渡し方を囲む枠
+const Column = styled(Stack)(({ theme }) => ({
+  flex: `1 1 ${COLUMN_MIN_WIDTH}px`,
+  padding: theme.spacing(2),
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.shape.borderRadius,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: theme.vars.palette.text.secondary,
+}));
 
 export default function ProgressChips() {
   return (
-    <Stack direction="row" spacing={2} useFlexGap sx={{ width: '100%', flexWrap: 'wrap', '& > *': { flex: '1 1 260px' } }}>
-      <Column label="props + variants">
+    <Columns direction="row" spacing={2} useFlexGap>
+      <Column spacing={1.5}>
+        <Caption variant="caption">props + variants</Caption>
         {tasks.map((t) => (
-          <Stack key={t.id} direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+          <TaskLine key={t.id} direction="row" spacing={1}>
             <ProgressChip label={`${t.progress}%`} late={t.progress < 20} />
             <Typography variant="body2">{t.name}</Typography>
-          </Stack>
+          </TaskLine>
         ))}
       </Column>
-      <Column label="CSS variable --progress">
+      <Column spacing={1.5}>
+        <Caption variant="caption">CSS variable --progress</Caption>
         {tasks.map((t) => (
-          <Box key={t.id}>
+          <div key={t.id}>
             <Typography variant="body2">{t.name}</Typography>
             <Bar style={{ '--progress': `${t.progress}%` } as CSSProperties} />
-          </Box>
+          </div>
         ))}
       </Column>
-    </Stack>
+    </Columns>
   );
 }
 ```
+:::
 
 ## 確かめ方
 

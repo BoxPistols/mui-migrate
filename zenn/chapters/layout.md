@@ -71,7 +71,7 @@ Containerは内容を横の中央に置き、幅の上限を決めます。
 
 ## Box
 
-Boxは、既定で`<div>`として描かれる入れ物です。`component`で描く要素を変えられます。`component="section"`と書けば`<section>`になります。見た目は`sx`で書き、`bgcolor: 'primary.main'`のようにテーマの値を参照できます。どの場面で`sx`を使い、どの場面で`styled`やテーマに移すかは[sx・styled・テーマの使い分け](choosing.md)にあります。
+Boxは、既定で`<div>`として描かれる入れ物です。`component`で描く要素を変えられます。`component="section"`と書けば`<section>`になります。`sx`を受け取り、`bgcolor: 'primary.main'`のようにテーマの値を参照できます。この本では、`sx`は1か所だけの小さな調整に使い、くり返す見た目は名前を付けたstyledの部品に、どの画面でも同じ見た目はテーマに書きます。理由と判断の基準は[sx・styled・テーマの使い分け](choosing.md)にあります。
 
 ## タスク一覧の画面を組む
 

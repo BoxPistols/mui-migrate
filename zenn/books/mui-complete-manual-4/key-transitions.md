@@ -32,15 +32,16 @@ title: "テーマのキー：transitions"
 次の見本の左は、横を時間、縦を進み具合にした曲線です。点線は一定の速さ（`linear`）です。右は、同じ間隔の時刻ごとに、動くものがどこまで進んでいるかを点で並べたものです。点の間が広いところは速く、狭いところは遅く動いています。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><svg class="x2" viewBox="-4 -4 104 104" aria-label="easeInOut curve"><rect x="0" y="0" width="96" height="96" fill="none" stroke="currentColor" stroke-opacity="0.25"></rect><line x1="0" y1="96" x2="96" y2="0" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"></line><path d="M0 96 C 38.400000000000006 96 19.200000000000003 0 96 0" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><div class="x3"><code class="x4">easing.easeInOut</code><code class="x5">cubic-bezier(0.4, 0, 0.2, 1)</code><div class="x6"><div class="x7"></div><div class="x8"></div><div class="x9"></div><div class="xa"></div><div class="xb"></div><div class="xc"></div><div class="xd"></div><div class="xe"></div><div class="xf"></div><div class="xg"></div><div class="xh"></div><div class="xi"></div></div></div></div><div class="x1"><svg class="x2" viewBox="-4 -4 104 104" aria-label="easeOut curve"><rect x="0" y="0" width="96" height="96" fill="none" stroke="currentColor" stroke-opacity="0.25"></rect><line x1="0" y1="96" x2="96" y2="0" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"></line><path d="M0 96 C 0 96 19.200000000000003 0 96 0" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><div class="x3"><code class="x4">easing.easeOut</code><code class="x5">cubic-bezier(0.0, 0, 0.2, 1)</code><div class="x6"><div class="x7"></div><div class="x8"></div><div class="xj"></div><div class="xk"></div><div class="xl"></div><div class="xm"></div><div class="xn"></div><div class="xo"></div><div class="xp"></div><div class="xq"></div><div class="xr"></div><div class="xi"></div></div></div></div><div class="x1"><svg class="x2" viewBox="-4 -4 104 104" aria-label="easeIn curve"><rect x="0" y="0" width="96" height="96" fill="none" stroke="currentColor" stroke-opacity="0.25"></rect><line x1="0" y1="96" x2="96" y2="0" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"></line><path d="M0 96 C 38.400000000000006 96 96 0 96 0" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><div class="x3"><code class="x4">easing.easeIn</code><code class="x5">cubic-bezier(0.4, 0, 1, 1)</code><div class="x6"><div class="x7"></div><div class="x8"></div><div class="xs"></div><div class="xt"></div><div class="xu"></div><div class="xv"></div><div class="xw"></div><div class="xx"></div><div class="xy"></div><div class="xz"></div><div class="x10"></div><div class="x11"></div></div></div></div><div class="x1"><svg class="x2" viewBox="-4 -4 104 104" aria-label="sharp curve"><rect x="0" y="0" width="96" height="96" fill="none" stroke="currentColor" stroke-opacity="0.25"></rect><line x1="0" y1="96" x2="96" y2="0" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"></line><path d="M0 96 C 38.400000000000006 96 57.599999999999994 0 96 0" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><div class="x3"><code class="x4">easing.sharp</code><code class="x5">cubic-bezier(0.4, 0, 0.6, 1)</code><div class="x6"><div class="x7"></div><div class="x8"></div><div class="x12"></div><div class="x13"></div><div class="x14"></div><div class="x15"></div><div class="x16"></div><div class="x17"></div><div class="x18"></div><div class="x19"></div><div class="x1a"></div><div class="xi"></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(3 * var(--mui-spacing));width:100%}.x1{display:flex;flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:center}.x2{width:96px;height:96px;flex:none;color:var(--mui-palette-primary-main)}.x3{flex:1 1 200px;min-width:0}.x4,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block}.x4{font-family:monospace;font-size:13px}.x5{margin-bottom:var(--mui-spacing);font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x6{position:relative;height:14px;margin-left:7px;margin-right:7px}.x7,.x8,.x9,.xa,.xb,.xc,.xd,.xe,.xf,.xg,.xh,.xi,.xj,.xk,.x16,.xl,.xm,.xn,.xo,.xp,.xq,.xr,.xs,.xt,.xu,.xv,.xw,.xx,.xy,.xz,.x10,.x11,.x12,.x13,.x14,.x15,.x17,.x18,.x19,.x1a{position:absolute}.x7{left:0;right:0;top:6px;height:2px;background-color:var(--mui-palette-divider)}.x8,.x9,.xa,.xb,.xc,.xd,.xe,.xf,.xg,.xh,.xi,.xj,.xk,.x16,.xl,.xm,.xn,.xo,.xp,.xq,.xr,.xs,.xt,.xu,.xv,.xw,.xx,.xy,.xz,.x10,.x11,.x12,.x13,.x14,.x15,.x17,.x18,.x19,.x1a{top:0}.x8{left:calc(6.505213032893543e-17% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.35}.x9{left:calc(2.58630150653582% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.415}.xa{left:calc(13.394677496883206% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.48}.xb{left:calc(36.72957083657044% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.5449999999999999}.xc{left:calc(61.359474605263806% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.61}.xd{left:calc(77.55613116306498% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.675}.xe{left:calc(87.59679092844652% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.74}.xf{left:calc(93.82454869854543% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.8049999999999999}.xg{left:calc(97.52675174608197% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.87}.xh{left:calc(99.43539286732866% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.935}.xi{left:calc(100% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:1}.xj{left:calc(30.384757704720595% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.415}.xk,.x16{left:calc(49.99999993015081% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main)}.xk{opacity:0.48}.x16{opacity:0.675}.xl{left:calc(64.49902108599342% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.5449999999999999}.xm{left:calc(75.52628176979972% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.61}.xn{left:calc(83.92450580955038% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.675}.xo{left:calc(90.2110895894185% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.74}.xp{left:calc(94.73695581048156% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.8049999999999999}.xq{left:calc(97.75593329010017% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.87}.xr{left:calc(99.46014181723771% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.935}.xs{left:calc(1.8372884139115742% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.415}.xt{left:calc(6.615137425756043% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.48}.xu{left:calc(13.593975158193173% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.5449999999999999}.xv{left:calc(22.316678707633535% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.61}.xw{left:calc(32.48146102350692% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.675}.xx{left:calc(43.88214826349799% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.74}.xy{left:calc(56.37853299988191% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.8049999999999999}.xz{left:calc(69.88430745842268% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.87}.x10{left:calc(84.3749999476131% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.935}.x11{left:calc(99.99999999999999% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:1}.x12{left:calc(2.1337392666584334% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.415}.x13{left:calc(8.649724216076232% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.48}.x14{left:calc(19.415746873752376% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.5449999999999999}.x15{left:calc(33.693238748263724% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.61}.x17{left:calc(66.30676125173629% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.74}.x18{left:calc(80.58425312624762% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.8049999999999999}.x19{left:calc(91.35027578392376% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.87}.x1a{left:calc(97.86626073334158% - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:0.935}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><svg viewBox="-4 -4 104 104" aria-label="easeInOut curve" class="x2"><rect x="0" y="0" width="96" height="96" fill="none" stroke="currentColor" stroke-opacity="0.25"></rect><line x1="0" y1="96" x2="96" y2="0" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"></line><path d="M0 96 C 38.400000000000006 96 19.200000000000003 0 96 0" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><div class="x3"><code class="x4">easing.easeInOut</code><code class="x5">cubic-bezier(0.4, 0, 0.2, 1)</code><div class="x6"><div class="x7"></div><div class="x8" style="--progress: 6.505213032893543e-17%; --opacity: 0.35;"></div><div class="x8" style="--progress: 2.58630150653582%; --opacity: 0.415;"></div><div class="x8" style="--progress: 13.394677496883206%; --opacity: 0.48;"></div><div class="x8" style="--progress: 36.72957083657044%; --opacity: 0.5449999999999999;"></div><div class="x8" style="--progress: 61.359474605263806%; --opacity: 0.61;"></div><div class="x8" style="--progress: 77.55613116306498%; --opacity: 0.675;"></div><div class="x8" style="--progress: 87.59679092844652%; --opacity: 0.74;"></div><div class="x8" style="--progress: 93.82454869854543%; --opacity: 0.8049999999999999;"></div><div class="x8" style="--progress: 97.52675174608197%; --opacity: 0.87;"></div><div class="x8" style="--progress: 99.43539286732866%; --opacity: 0.935;"></div><div class="x8" style="--progress: 100%; --opacity: 1;"></div></div></div></div><div class="x1"><svg viewBox="-4 -4 104 104" aria-label="easeOut curve" class="x2"><rect x="0" y="0" width="96" height="96" fill="none" stroke="currentColor" stroke-opacity="0.25"></rect><line x1="0" y1="96" x2="96" y2="0" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"></line><path d="M0 96 C 0 96 19.200000000000003 0 96 0" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><div class="x3"><code class="x4">easing.easeOut</code><code class="x5">cubic-bezier(0.0, 0, 0.2, 1)</code><div class="x6"><div class="x7"></div><div class="x8" style="--progress: 6.505213032893543e-17%; --opacity: 0.35;"></div><div class="x8" style="--progress: 30.384757704720595%; --opacity: 0.415;"></div><div class="x8" style="--progress: 49.99999993015081%; --opacity: 0.48;"></div><div class="x8" style="--progress: 64.49902108599342%; --opacity: 0.5449999999999999;"></div><div class="x8" style="--progress: 75.52628176979972%; --opacity: 0.61;"></div><div class="x8" style="--progress: 83.92450580955038%; --opacity: 0.675;"></div><div class="x8" style="--progress: 90.2110895894185%; --opacity: 0.74;"></div><div class="x8" style="--progress: 94.73695581048156%; --opacity: 0.8049999999999999;"></div><div class="x8" style="--progress: 97.75593329010017%; --opacity: 0.87;"></div><div class="x8" style="--progress: 99.46014181723771%; --opacity: 0.935;"></div><div class="x8" style="--progress: 100%; --opacity: 1;"></div></div></div></div><div class="x1"><svg viewBox="-4 -4 104 104" aria-label="easeIn curve" class="x2"><rect x="0" y="0" width="96" height="96" fill="none" stroke="currentColor" stroke-opacity="0.25"></rect><line x1="0" y1="96" x2="96" y2="0" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"></line><path d="M0 96 C 38.400000000000006 96 96 0 96 0" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><div class="x3"><code class="x4">easing.easeIn</code><code class="x5">cubic-bezier(0.4, 0, 1, 1)</code><div class="x6"><div class="x7"></div><div class="x8" style="--progress: 6.505213032893543e-17%; --opacity: 0.35;"></div><div class="x8" style="--progress: 1.8372884139115742%; --opacity: 0.415;"></div><div class="x8" style="--progress: 6.615137425756043%; --opacity: 0.48;"></div><div class="x8" style="--progress: 13.593975158193173%; --opacity: 0.5449999999999999;"></div><div class="x8" style="--progress: 22.316678707633535%; --opacity: 0.61;"></div><div class="x8" style="--progress: 32.48146102350692%; --opacity: 0.675;"></div><div class="x8" style="--progress: 43.88214826349799%; --opacity: 0.74;"></div><div class="x8" style="--progress: 56.37853299988191%; --opacity: 0.8049999999999999;"></div><div class="x8" style="--progress: 69.88430745842268%; --opacity: 0.87;"></div><div class="x8" style="--progress: 84.3749999476131%; --opacity: 0.935;"></div><div class="x8" style="--progress: 99.99999999999999%; --opacity: 1;"></div></div></div></div><div class="x1"><svg viewBox="-4 -4 104 104" aria-label="sharp curve" class="x2"><rect x="0" y="0" width="96" height="96" fill="none" stroke="currentColor" stroke-opacity="0.25"></rect><line x1="0" y1="96" x2="96" y2="0" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="3 3"></line><path d="M0 96 C 38.400000000000006 96 57.599999999999994 0 96 0" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><div class="x3"><code class="x4">easing.sharp</code><code class="x5">cubic-bezier(0.4, 0, 0.6, 1)</code><div class="x6"><div class="x7"></div><div class="x8" style="--progress: 6.505213032893543e-17%; --opacity: 0.35;"></div><div class="x8" style="--progress: 2.1337392666584334%; --opacity: 0.415;"></div><div class="x8" style="--progress: 8.649724216076232%; --opacity: 0.48;"></div><div class="x8" style="--progress: 19.415746873752376%; --opacity: 0.5449999999999999;"></div><div class="x8" style="--progress: 33.693238748263724%; --opacity: 0.61;"></div><div class="x8" style="--progress: 49.99999993015081%; --opacity: 0.675;"></div><div class="x8" style="--progress: 66.30676125173629%; --opacity: 0.74;"></div><div class="x8" style="--progress: 80.58425312624762%; --opacity: 0.8049999999999999;"></div><div class="x8" style="--progress: 91.35027578392376%; --opacity: 0.87;"></div><div class="x8" style="--progress: 97.86626073334158%; --opacity: 0.935;"></div><div class="x8" style="--progress: 100%; --opacity: 1;"></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(3 * var(--mui-spacing));width:100%}.x1{display:flex;flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap;align-items:center}.x2{width:96px;height:96px;flex:none;color:var(--mui-palette-primary-main)}.x3{flex:1 1 200px;min-width:0}.x4,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block}.x4{font-family:monospace;font-size:13px}.x5{margin-bottom:var(--mui-spacing);font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x6{position:relative;height:14px;margin-left:7px;margin-right:7px}.x7,.x8{position:absolute}.x7{left:0;right:0;top:6px;height:2px;background-color:var(--mui-palette-divider)}.x8{top:0;left:calc(var(--progress) - 7px);width:14px;height:14px;border-radius:50%;background-color:var(--mui-palette-primary-main);opacity:var(--opacity)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
+:::details EasingCurves.tsx（コード、139行）
 ```tsx:EasingCurves.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
 import type { Easing } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const plain = createTheme();
 const NAMES: (keyof Easing)[] = ['easeInOut', 'easeOut', 'easeIn', 'sharp'];
@@ -67,17 +68,88 @@ function progress(value: string, t: number) {
 
 const SIZE = 96;
 const STEPS = Array.from({ length: 11 }, (_, index) => index / 10);
+const DOT_SIZE = 14;
+const RAIL_HEIGHT = 2;
+
+const CurveGrid = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(3),
+  width: '100%',
+}));
+
+const EasingItem = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
+// 線の色はcurrentColorで描くので、文字の色としてテーマの色を渡す
+const CurveChart = styled('svg')(({ theme }) => ({
+  width: SIZE,
+  height: SIZE,
+  flex: 'none',
+  color: (theme.vars ?? theme).palette.primary.main,
+}));
+
+const EasingDetails = styled('div')({
+  flex: '1 1 200px',
+  minWidth: 0,
+});
+
+// 名前と値は等幅で見せる。等幅の13pxと12pxに当たるvariantが無いので、大きさをここで決める
+const EasingName = styled(Typography)({
+  display: 'block',
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+const EasingValue = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  fontFamily: 'monospace',
+  fontSize: 12,
+  color: (theme.vars ?? theme).palette.text.secondary,
+})) as typeof Typography;
+
+// 点の中心が両端に来られるよう、左右を点の半分だけ空ける
+const DotTrack = styled('div')({
+  position: 'relative',
+  height: DOT_SIZE,
+  marginLeft: DOT_SIZE / 2,
+  marginRight: DOT_SIZE / 2,
+});
+
+const DotRail = styled('div')(({ theme }) => ({
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  top: (DOT_SIZE - RAIL_HEIGHT) / 2,
+  height: RAIL_HEIGHT,
+  backgroundColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// 点の位置（--progress）と濃さ（--opacity）は時刻ごとに違うので、CSS変数で受け取る
+const Dot = styled('div')(({ theme }) => ({
+  position: 'absolute',
+  top: 0,
+  left: `calc(var(--progress) - ${DOT_SIZE / 2}px)`,
+  width: DOT_SIZE,
+  height: DOT_SIZE,
+  borderRadius: '50%',
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  opacity: 'var(--opacity)',
+}));
 
 export default function EasingCurves() {
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 3, width: '100%' }}>
+    <CurveGrid>
       {NAMES.map((name) => {
         const value = plain.transitions.easing[name];
         const { x1, y1, x2, y2 } = parse(value);
         return (
-          <Stack key={name} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+          <EasingItem key={name} direction="row" spacing={2} useFlexGap>
             {/* 横が時間、縦が進み具合の曲線。点線は一定の速さ（linear） */}
-            <Box component="svg" viewBox={`-4 -4 ${SIZE + 8} ${SIZE + 8}`} sx={{ width: SIZE, height: SIZE, flex: 'none', color: 'primary.main' }} aria-label={`${name} curve`}>
+            <CurveChart viewBox={`-4 -4 ${SIZE + 8} ${SIZE + 8}`} aria-label={`${name} curve`}>
               <rect x={0} y={0} width={SIZE} height={SIZE} fill="none" stroke="currentColor" strokeOpacity={0.25} />
               <line x1={0} y1={SIZE} x2={SIZE} y2={0} stroke="currentColor" strokeOpacity={0.4} strokeDasharray="3 3" />
               <path
@@ -86,41 +158,26 @@ export default function EasingCurves() {
                 stroke="currentColor"
                 strokeWidth={2.5}
               />
-            </Box>
-            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
-              <Typography component="code" sx={{ display: 'block', fontFamily: 'monospace', fontSize: 13 }}>
-                easing.{name}
-              </Typography>
-              <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-                {value}
-              </Typography>
+            </CurveChart>
+            <EasingDetails>
+              <EasingName component="code">easing.{name}</EasingName>
+              <EasingValue component="code">{value}</EasingValue>
               {/* 同じ間隔の時刻（0.1ごと）に、点がどこまで進んでいるか */}
-              <Box sx={{ position: 'relative', height: 14, mx: '7px' }}>
-                <Box sx={{ position: 'absolute', left: 0, right: 0, top: 6, height: 2, bgcolor: 'divider' }} />
+              <DotTrack>
+                <DotRail />
                 {STEPS.map((t) => (
-                  <Box
-                    key={t}
-                    sx={{
-                      position: 'absolute',
-                      top: 0,
-                      left: `calc(${progress(value, t) * 100}% - 7px)`,
-                      width: 14,
-                      height: 14,
-                      borderRadius: '50%',
-                      bgcolor: 'primary.main',
-                      opacity: 0.35 + t * 0.65,
-                    }}
-                  />
+                  <Dot key={t} style={{ '--progress': `${progress(value, t) * 100}%`, '--opacity': 0.35 + t * 0.65 } as CSSProperties} />
                 ))}
-              </Box>
-            </Box>
-          </Stack>
+              </DotTrack>
+            </EasingDetails>
+          </EasingItem>
         );
       })}
-    </Box>
+    </CurveGrid>
   );
 }
 ```
+:::
 
 ### `transitions.easing.easeInOut`
 
@@ -133,6 +190,8 @@ export default function EasingCurves() {
 既定値は`cubic-bezier(0.0, 0, 0.2, 1)`です。最初から速く動き、ゆっくり止まります。ソースのコメントでは、画面の外から入ってきて止まるものに使う曲線とされています。
 
 Slideの入るとき、InputLabelが上に縮んで動くとき、InputとFilledInputの下線の変化、OutlinedInputの枠のラベルの部分の切れ目の幅の変化、Radioの丸が大きくなるときに使われます。
+
+InputLabelが縮む動きと枠の切れ目の変化は、既定のテーマの浮き上がるラベルの動きです。ラベルを枠の外の上に置く形（「MUIリセット：入力欄のラベルを枠の外に置く」）では、ラベルの位置と大きさが変わらず、切れ目も開かないので、この2つの動きは出ません。フォーカスしたときのInputLabelの色の変化には、同じ曲線が使われます。
 
 ### `transitions.easing.easeIn`
 
@@ -151,19 +210,59 @@ Slideの出ていくときに使われます。
 長さはミリ秒の数です。次の見本は、7つの長さを棒の長さで比べたものです。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">shortest</code><div class="x3"><div class="x4"></div></div><code class="x5">150ms</code></div><div class="x1"><code class="x2">shorter</code><div class="x3"><div class="x6"></div></div><code class="x5">200ms</code></div><div class="x1"><code class="x2">leavingScreen</code><div class="x3"><div class="x7"></div></div><code class="x5">195ms</code></div><div class="x1"><code class="x2">enteringScreen</code><div class="x3"><div class="x8"></div></div><code class="x5">225ms</code></div><div class="x1"><code class="x2">short</code><div class="x3"><div class="x9"></div></div><code class="x5">250ms</code></div><div class="x1"><code class="x2">standard</code><div class="x3"><div class="xa"></div></div><code class="x5">300ms</code></div><div class="x1"><code class="x2">complex</code><div class="x3"><div class="xb"></div></div><code class="x5">375ms</code></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column;width:100%;max-width:560px}.x1{flex-direction:row;align-items:center}.x2,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x2{width:120px;flex:none;font-family:monospace;font-size:13px}.x5{width:52px;flex:none;text-align:right;font-family:monospace;font-size:13px}.x3{flex:1;min-width:0}.x4,.x6,.x7,.x8,.x9,.xa,.xb{height:14px}.x4{width:40%;background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.x6{width:53.333333333333336%;background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.x7{width:52%;background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.x8{width:60%;background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.x9{width:66.66666666666666%;background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.xa{width:80%;background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}.xb{width:100%;background-color:var(--mui-palette-primary-main);border-radius:calc(0.5 * var(--mui-shape-borderRadius))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:var(--mui-spacing)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-left:calc(1.5 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">shortest</code><div class="x3"><div class="x4" style="--length: 40%;"></div></div><code class="x5">150ms</code></div><div class="x1"><code class="x2">shorter</code><div class="x3"><div class="x4" style="--length: 53.333333333333336%;"></div></div><code class="x5">200ms</code></div><div class="x1"><code class="x2">leavingScreen</code><div class="x3"><div class="x4" style="--length: 52%;"></div></div><code class="x5">195ms</code></div><div class="x1"><code class="x2">enteringScreen</code><div class="x3"><div class="x4" style="--length: 60%;"></div></div><code class="x5">225ms</code></div><div class="x1"><code class="x2">short</code><div class="x3"><div class="x4" style="--length: 66.66666666666666%;"></div></div><code class="x5">250ms</code></div><div class="x1"><code class="x2">standard</code><div class="x3"><div class="x4" style="--length: 80%;"></div></div><code class="x5">300ms</code></div><div class="x1"><code class="x2">complex</code><div class="x3"><div class="x4" style="--length: 100%;"></div></div><code class="x5">375ms</code></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column;width:100%;max-width:560px}.x1{flex-direction:row;align-items:center}.x2,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x2{width:120px;flex:none;font-family:monospace;font-size:13px}.x5{width:52px;flex:none;text-align:right;font-family:monospace;font-size:13px}.x3{flex:1;min-width:0}.x4{height:14px;width:var(--length);background-color:var(--mui-palette-primary-main);border-radius:2px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:var(--mui-spacing)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-left:calc(1.5 * var(--mui-spacing))}</style>
 ```
 
+:::details Durations.tsx（コード、68行）
 ```tsx:Durations.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
 import type { Duration } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const plain = createTheme();
 const NAMES: (keyof Duration)[] = ['shortest', 'shorter', 'leavingScreen', 'enteringScreen', 'short', 'standard', 'complex'];
 const LONGEST = Math.max(...NAMES.map((name) => plain.transitions.duration[name]));
+
+const NAME_WIDTH = 120;
+const VALUE_WIDTH = 52;
+const BAR_HEIGHT = 14;
+
+const DurationRow = styled(Stack)({
+  alignItems: 'center',
+});
+
+// 名前と値は等幅で見せる。等幅の13pxに当たるvariantが無いので、大きさをここで決める
+const DurationName = styled(Typography)({
+  width: NAME_WIDTH,
+  flex: 'none',
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+const DurationValue = styled(Typography)({
+  width: VALUE_WIDTH,
+  flex: 'none',
+  textAlign: 'right',
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+// 棒が伸びられる幅。名前と値の間の残りをすべて使う
+const BarTrack = styled('div')({
+  flex: 1,
+  minWidth: 0,
+});
+
+// 棒の長さは行ごとに違うので、CSS変数で受け取る
+const DurationBar = styled('div')(({ theme }) => ({
+  height: BAR_HEIGHT,
+  width: 'var(--length)',
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  // shape.borderRadiusは数か文字。数なら掛け、文字ならcalcにする
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 0.5 : `calc(${theme.shape.borderRadius} * 0.5)`,
+}));
 
 export default function Durations() {
   return (
@@ -171,24 +270,21 @@ export default function Durations() {
       {NAMES.map((name) => {
         const ms = plain.transitions.duration[name];
         return (
-          <Stack key={name} direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-            <Typography component="code" sx={{ width: 120, flex: 'none', fontFamily: 'monospace', fontSize: 13 }}>
-              {name}
-            </Typography>
+          <DurationRow key={name} direction="row" spacing={1.5}>
+            <DurationName component="code">{name}</DurationName>
             {/* 棒の長さを時間に比例させる */}
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <Box sx={{ height: 14, width: `${(ms / LONGEST) * 100}%`, bgcolor: 'primary.main', borderRadius: 0.5 }} />
-            </Box>
-            <Typography component="code" sx={{ width: 52, flex: 'none', textAlign: 'right', fontFamily: 'monospace', fontSize: 13 }}>
-              {ms}ms
-            </Typography>
-          </Stack>
+            <BarTrack>
+              <DurationBar style={{ '--length': `${(ms / LONGEST) * 100}%` } as CSSProperties} />
+            </BarTrack>
+            <DurationValue component="code">{ms}ms</DurationValue>
+          </DurationRow>
         );
       })}
     </Stack>
   );
 }
 ```
+:::
 
 ### `transitions.duration.shortest`
 
@@ -196,7 +292,7 @@ export default function Durations() {
 
 ### `transitions.duration.shorter`
 
-既定値は`200`です。キーボードでフォーカスしたときに点滅するリップル（`focusRipple`）の1回の長さ、Tooltipの吹き出しが出入りする長さ、InputLabelの動き、InputBaseのプレースホルダーの表示の変化、InputとFilledInputの下線と地の色の変化、TableSortLabelの矢印、SpeedDialActionなどに使われます。
+既定値は`200`です。キーボードでフォーカスしたときに点滅するリップル（`focusRipple`）の1回の長さ、Tooltipの吹き出しが出入りする長さ、InputLabelの動き（既定のテーマの浮き上がるラベルの位置と大きさの変化と、色の変化）、InputBaseのプレースホルダーの表示の変化、InputとFilledInputの下線と地の色の変化、TableSortLabelの矢印、SpeedDialActionなどに使われます。
 
 ### `transitions.duration.short`
 

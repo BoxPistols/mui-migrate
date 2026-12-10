@@ -1,32 +1,73 @@
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { SxProps, Theme } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 
-const COLUMNS: { label: string; sx: SxProps<Theme> }[] = [
-  { label: "Anti-pattern: p: '16px', mt: '13px'", sx: { p: '16px', mt: '13px' } },
-  { label: 'Correct: p: 2, mt: 1.5', sx: { p: 2, mt: 1.5 } },
-];
+// 2つの書き方を左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: theme.vars.palette.text.secondary,
+}));
+
+// 上の余白（mt）が見えるよう、外側に付ける枠
+const Frame = styled('div')(({ theme }) => ({
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  overflow: 'hidden',
+}));
+
+// 余白（p）の範囲が見えるよう、色を付けた箱。pとmtは見本ごとにsxで渡す
+const SpacingBox = styled('div')(({ theme }) => ({
+  backgroundColor: theme.vars.palette.primary.light,
+}));
+
+// 余白の内側にある中身
+const Content = styled('div')(({ theme }) => ({
+  padding: theme.spacing(0, 1),
+  backgroundColor: theme.vars.palette.background.paper,
+  color: theme.vars.palette.text.primary,
+}));
+
+function TaskName() {
+  return (
+    <Content>
+      <Typography variant="body2">Review the pull request</Typography>
+    </Content>
+  );
+}
 
 // 色の付いた部分がp、枠の上端との隙間がmt。p: '16px'とp: 2は同じ16px、mt: '13px'は丸めてmt: 1.5（12px）にしたので1px狭い
 export default function SpacingMultiples() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
-      {COLUMNS.map((column) => (
-        <Stack key={column.label}>
-          <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-            {column.label}
-          </Typography>
-          {/* 上の余白（mt）が見えるよう、外側に枠を付ける */}
-          <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, overflow: 'hidden' }}>
-            <Box sx={[{ bgcolor: 'primary.light' }, column.sx] as SxProps<Theme>}>
-              <Box sx={{ bgcolor: 'background.paper', color: 'text.primary', px: 1 }}>
-                <Typography variant="body2">Review the pull request</Typography>
-              </Box>
-            </Box>
-          </Box>
-        </Stack>
-      ))}
-    </Box>
+    <Columns>
+      <Stack>
+        <Caption variant="caption">{"Anti-pattern: p: '16px', mt: '13px'"}</Caption>
+        <Frame>
+          {/* 直す前の書き方。長さをpxの文字で直接書いている */}
+          <SpacingBox sx={{ p: '16px', mt: '13px' }}>
+            <TaskName />
+          </SpacingBox>
+        </Frame>
+      </Stack>
+      <Stack>
+        <Caption variant="caption">Correct: p: 2, mt: 1.5</Caption>
+        <Frame>
+          {/* 正解例の書き方。テーマの間隔（既定は8px）の倍数で書く */}
+          <SpacingBox sx={{ p: 2, mt: 1.5 }}>
+            <TaskName />
+          </SpacingBox>
+        </Frame>
+      </Stack>
+    </Columns>
   );
 }

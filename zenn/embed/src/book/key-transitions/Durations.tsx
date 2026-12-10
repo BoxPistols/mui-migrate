@@ -1,12 +1,51 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
 import type { Duration } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const plain = createTheme();
 const NAMES: (keyof Duration)[] = ['shortest', 'shorter', 'leavingScreen', 'enteringScreen', 'short', 'standard', 'complex'];
 const LONGEST = Math.max(...NAMES.map((name) => plain.transitions.duration[name]));
+
+const NAME_WIDTH = 120;
+const VALUE_WIDTH = 52;
+const BAR_HEIGHT = 14;
+
+const DurationRow = styled(Stack)({
+  alignItems: 'center',
+});
+
+// 名前と値は等幅で見せる。等幅の13pxに当たるvariantが無いので、大きさをここで決める
+const DurationName = styled(Typography)({
+  width: NAME_WIDTH,
+  flex: 'none',
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+const DurationValue = styled(Typography)({
+  width: VALUE_WIDTH,
+  flex: 'none',
+  textAlign: 'right',
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+// 棒が伸びられる幅。名前と値の間の残りをすべて使う
+const BarTrack = styled('div')({
+  flex: 1,
+  minWidth: 0,
+});
+
+// 棒の長さは行ごとに違うので、CSS変数で受け取る
+const DurationBar = styled('div')(({ theme }) => ({
+  height: BAR_HEIGHT,
+  width: 'var(--length)',
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  // shape.borderRadiusは数か文字。数なら掛け、文字ならcalcにする
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 0.5 : `calc(${theme.shape.borderRadius} * 0.5)`,
+}));
 
 export default function Durations() {
   return (
@@ -14,18 +53,14 @@ export default function Durations() {
       {NAMES.map((name) => {
         const ms = plain.transitions.duration[name];
         return (
-          <Stack key={name} direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-            <Typography component="code" sx={{ width: 120, flex: 'none', fontFamily: 'monospace', fontSize: 13 }}>
-              {name}
-            </Typography>
+          <DurationRow key={name} direction="row" spacing={1.5}>
+            <DurationName component="code">{name}</DurationName>
             {/* 棒の長さを時間に比例させる */}
-            <Box sx={{ flex: 1, minWidth: 0 }}>
-              <Box sx={{ height: 14, width: `${(ms / LONGEST) * 100}%`, bgcolor: 'primary.main', borderRadius: 0.5 }} />
-            </Box>
-            <Typography component="code" sx={{ width: 52, flex: 'none', textAlign: 'right', fontFamily: 'monospace', fontSize: 13 }}>
-              {ms}ms
-            </Typography>
-          </Stack>
+            <BarTrack>
+              <DurationBar style={{ '--length': `${(ms / LONGEST) * 100}%` } as CSSProperties} />
+            </BarTrack>
+            <DurationValue component="code">{ms}ms</DurationValue>
+          </DurationRow>
         );
       })}
     </Stack>

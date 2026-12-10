@@ -111,13 +111,15 @@ node <mui-migrateの場所>/cli/mui-migrate.mjs check
 ```
 sx: 22 か所（3 ファイル） HIGH 9 / MEDIUM 6 / LOW 7
 直書きの色 7 / 直書きの長さ 9
+```
+
+続けて、次の表が出ます。端末には`|`で区切った文字として出ます。
 
 | 優先度 | 場所 | 要素 | ループ | キー数 | 直書き |
 |---|---|---|---|---|---|
 | HIGH | sandbox/src/components/TaskList.tsx:13 | ListItem | 1 | 5 | 1 |
 | MEDIUM | sandbox/src/components/StatusPanel.tsx:6 | Paper | 0 | 3 | 1 |
 | LOW | sandbox/src/components/TaskList.tsx:7 | Box | 0 | 4 | 0 |
-```
 
 - 優先度：`HIGH`はループの中の`sx`で、`styled`にする対象です。`MEDIUM`はループの外で、直書きの値があるか、指定が5つ以上あるものです。`LOW`はそのままでよいことが多いものです
 - 場所：ファイルと行の番号です
@@ -143,7 +145,7 @@ TaskList.tsx: styledにした2か所、sxのまま直した1か所（ドライ�
 
 自分のプロジェクトでは、書き換えたファイルを使っている画面を開き、ライトとダークの両方で、変換前と同じに見えるかを確かめます。マウスを載せたときの色（`&:hover`）も見ます。
 
-同梱の見本で、変換の手順ごとに見た目が変わらないことを確かめる画面もあります。mui-migrateのフォルダで次を実行し、http://localhost:5180/ を開きます。
+同梱の見本で、変換の手順ごとに見た目が変わらないことを確かめる画面もあります。mui-migrateのフォルダで次を実行し、http://localhost:5180/#process を開きます。
 
 ```bash
 cd visual-test
@@ -178,7 +180,7 @@ AIの答えを受け取ったら、差分の行数が想定より多くないか
 ## 言葉の意味
 
 - 見本：mui-migrateに同梱した`sandbox/src/components`の3つのファイルです。`TaskList.tsx`はループの中の`sx`、`StatusPanel.tsx`は`palette.mode`の分岐、`SummaryCard.tsx`は`Box`に色と余白を直書きした`sx`の例です。自分のプロジェクトを触らずに試すためのものです。画面に出る文字は英語で書いています
-- 画面：比較の画面（`visual-test`、http://localhost:5180/ ）です。「変換の過程」「解説とQ&A」「速さの測定」のページがあります
+- 画面：比較の画面（`visual-test`、http://localhost:5180/ ）です。「MUIリセット」「変換の過程」「解説とQ&A」「速さの測定」のページがあります
 - トークン：テーマに登録した値の名前です（`text.primary`、`divider`など）。直書きの値の代わりに使います
 - variant（Typographyの属性）：文字の大きさと太さの組を選ぶ属性です（`<Typography variant="h6">`）
 - variants（styledの中）：propsの値に応じて見た目を切り替える設定です（`variants: [{ props: { status: 'late' }, style: { ... } }]`）

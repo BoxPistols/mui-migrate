@@ -28,39 +28,58 @@ export default function App() {
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><code class="x4">createTheme()</code><span class="x0" role="button" style="text-align: center;">Add task</span></div><div class="x3"><code class="x4">primary.main: '#00695c'</code><span class="x1" role="button" style="text-align: center;">Add task</span></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-containedColor:#fff}.x0{--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{--variant-containedBg:#00695c;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x3{display:flex;flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);align-items:flex-start}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:13px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:12px}</style>
+<div class="mui-demo"><div class="x2"><div class="x3"><span class="x4">createTheme()</span><span class="x0" role="button" style="text-align: center;">Add task</span></div><div class="x3"><span class="x4">primary.main: '#00695c'</span><span class="x1" role="button" style="text-align: center;">Add task</span></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-containedColor:#fff}.x0{--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{--variant-containedBg:#00695c;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x3{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:12px}</style>
 ```
 
+:::details PrimaryColor.tsx（コード、45行）
 ```tsx:PrimaryColor.tsx
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 const THEMES = [
   { label: 'createTheme()', theme: createTheme() },
   { label: "primary.main: '#00695c'", theme: createTheme({ palette: { primary: { main: '#00695c' } } }) },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で描く面
+const Surface = styled(Stack)(({ theme }) => ({
+  alignItems: 'flex-start',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)({ fontFamily: 'monospace' });
+
 // 同じButtonを、primaryの色だけが違う2つのテーマで描く
 export default function PrimaryColor() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={1.5} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', alignItems: 'flex-start' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 13 }}>
-              {label}
-            </Typography>
+          <Surface spacing={1.5}>
+            <Caption variant="caption">{label}</Caption>
             <Button variant="contained">Add task</Button>
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }
 ```
+:::
 
 `createTheme`が処理するのは1つめの引数だけです。2つめ以降の引数を渡しても今は動きますが、後方互換のために残っているもので、今後なくなる可能性があります。複数の設定を合わせるときは、`@mui/utils`の`deepmerge`で1つにまとめてから渡します。既定のテーマの中身は、公式の「Default theme viewer」で木の形で見られます。
 
@@ -117,15 +136,18 @@ export default function DoneButton() {
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x1"><div class="x2"><div class="x3"><div class="x4"></div><code class="x5">done.light</code><code class="x6">rgb(87, 151, 91)</code></div><div class="x3"><div class="x7"></div><code class="x5">done.main</code><code class="x6">#2e7d32</code></div><div class="x3"><div class="x8"></div><code class="x5">done.dark</code><code class="x6">rgb(32, 87, 35)</code></div><div class="x3"><div class="x9"></div><code class="x5">done.contrastText</code><code class="x6">#fff</code></div></div><div><span class="x0" role="button" style="text-align: center;">Done</span></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:#2e7d32;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x2{display:flex}.x1{flex-direction:column;width:100%;max-width:520px}.x2{flex-direction:row;gap:var(--mui-spacing);flex-wrap:wrap}.x3{flex:1 1 110px}.x4,.x7,.x8,.x9{height:40px;border-radius:var(--mui-shape-borderRadius);border:1px solid;border-color:var(--mui-palette-divider)}.x4{background-color:rgb(87,151,91)}.x7{background-color:#2e7d32}.x8{background-color:rgb(32,87,35)}.x9{background-color:#fff}.x5,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block}.x5{margin-top:calc(0.5 * var(--mui-spacing));font-family:monospace;font-size:12px}.x6{font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x1"><div class="x2"><div class="x3"><div class="x4" style="--swatch-color: rgb(87, 151, 91);"></div><span class="x5">done.light</span><span class="x6">rgb(87, 151, 91)</span></div><div class="x3"><div class="x4" style="--swatch-color: #2e7d32;"></div><span class="x5">done.main</span><span class="x6">#2e7d32</span></div><div class="x3"><div class="x4" style="--swatch-color: rgb(32, 87, 35);"></div><span class="x5">done.dark</span><span class="x6">rgb(32, 87, 35)</span></div><div class="x3"><div class="x4" style="--swatch-color: #fff;"></div><span class="x5">done.contrastText</span><span class="x6">#fff</span></div></div><div><span class="x0" role="button" style="text-align: center;">Done</span></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:#2e7d32;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x2{display:flex}.x1{flex-direction:column;width:100%;max-width:520px}.x2{flex-direction:row;gap:var(--mui-spacing);flex-wrap:wrap}.x3{flex:1 1 110px}.x4{height:40px;margin-bottom:calc(0.5 * var(--mui-spacing));border:1px solid;border-color:var(--mui-palette-divider);border-radius:4px;background-color:var(--swatch-color)}.x5,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.x5{display:block;font-family:monospace}.x6{color:var(--mui-palette-text-secondary);display:block;font-family:monospace}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}</style>
 ```
 
+:::details AugmentColor.tsx（コード、58行）
 ```tsx:AugmentColor.tsx
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const base = createTheme({ palette: { contrastThreshold: 4.5 } });
 // mainだけを渡し、light・dark・contrastTextをaugmentColorで作る
@@ -136,31 +158,49 @@ const theme = createTheme({ palette: { primary: done } });
 
 const KEYS = ['light', 'main', 'dark', 'contrastText'] as const;
 
+// 色見本の四角の大きさ
+const SWATCH_MIN_WIDTH = 110;
+const SWATCH_HEIGHT = 40;
+
+// 色見本と、その下の名前と値
+const SwatchItem = styled('div')({ flex: `1 1 ${SWATCH_MIN_WIDTH}px` });
+
+// 色は見本ごとに違うので、CSS変数で受け取る
+const Swatch = styled('div')(({ theme }) => ({
+  height: SWATCH_HEIGHT,
+  marginBottom: theme.spacing(0.5),
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: 'var(--swatch-color)',
+}));
+
+const SwatchText = styled(Typography)({ display: 'block', fontFamily: 'monospace' });
+
 export default function AugmentColor() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 520 }}>
       <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         {KEYS.map((key) => (
-          <Box key={key} sx={{ flex: '1 1 110px' }}>
-            <Box sx={{ height: 40, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: done[key] }} />
-            <Typography component="code" sx={{ display: 'block', mt: 0.5, fontFamily: 'monospace', fontSize: 12 }}>
-              done.{key}
-            </Typography>
-            <Typography component="code" sx={{ display: 'block', fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
+          <SwatchItem key={key}>
+            <Swatch style={{ '--swatch-color': done[key] } as CSSProperties} />
+            <SwatchText variant="caption">done.{key}</SwatchText>
+            <SwatchText variant="caption" color="textSecondary">
               {done[key]}
-            </Typography>
-          </Box>
+            </SwatchText>
+          </SwatchItem>
         ))}
       </Stack>
       <ThemeProvider theme={theme}>
-        <Box>
+        <div>
           <Button variant="contained">Done</Button>
-        </Box>
+        </div>
       </ThemeProvider>
     </Stack>
   );
 }
 ```
+:::
 
 ## typographyで文字の大きさを決める
 
@@ -182,52 +222,77 @@ export default function TaskHeader() {
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">createTheme()</code><h6 class="x3">Tasks</h6><p class="x4">Write the release notes</p><p class="x5">Due tomorrow</p></div><div class="x1"><code class="x6">fontSize: 13, h6: { fontWeight: 700 }</code><h6 class="x7">Tasks</h6><p class="x8">Write the release notes</p><p class="x9">Due tomorrow</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x1{display:flex;flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4,.x2,.x5,.x8,.x6,.x9,.x3,.x7{margin:0}.x4,.x2,.x5,.x8,.x6,.x9,.x3{font-family:"Roboto","Helvetica","Arial",sans-serif}.x4,.x2,.x5,.x8,.x6,.x9{font-weight:400}.x4,.x2{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x2{font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.x5{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x8,.x6{font-size:0.9285714285714286rem;line-height:1.5;letter-spacing:0.00938em}.x6{font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.x9{font-size:0.8125rem;line-height:1.43;letter-spacing:0.01071em}.x3{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em}.x7{font-weight:700;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.1607142857142858rem;line-height:1.6;letter-spacing:0.0075em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:8px}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">createTheme()</code><h6 class="x3">Tasks</h6><p class="x4">Write the release notes</p><p class="x5">Due tomorrow</p></div><div class="x1"><code class="x2">fontSize: 13, h6: { fontWeight: 700 }</code><h6 class="x6">Tasks</h6><p class="x7">Write the release notes</p><p class="x8">Due tomorrow</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x1{display:flex;flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x2{font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.x3,.x4,.x5,.x7,.x8,.x6{margin:0}.x3,.x4,.x5,.x7,.x8{font-family:"Roboto","Helvetica","Arial",sans-serif}.x3{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em}.x4,.x5,.x7,.x8{font-weight:400}.x4{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x5{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x7{font-size:0.9285714285714286rem;line-height:1.5;letter-spacing:0.00938em}.x8{font-size:0.8125rem;line-height:1.43;letter-spacing:0.01071em}.x6{font-weight:700;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.1607142857142858rem;line-height:1.6;letter-spacing:0.0075em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:8px}</style>
 ```
 
+:::details TaskHeader.tsx（コード、50行）
 ```tsx:TaskHeader.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 const THEMES = [
   { label: 'createTheme()', theme: createTheme() },
   { label: 'fontSize: 13, h6: { fontWeight: 700 }', theme: createTheme({ typography: { fontSize: 13, h6: { fontWeight: 700 } } }) },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で描く面
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し。テーマの文字の大きさを変える見本なので、テーマに合わせず12pxに固定する
+const CAPTION_FONT_SIZE = 12;
+const Caption = styled('code')(({ theme }) => ({
+  fontFamily: 'monospace',
+  fontSize: CAPTION_FONT_SIZE,
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
 // 同じ見出しと本文を、typographyの違う2つのテーマで描く
 export default function TaskHeader() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={1} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <Surface spacing={1}>
+            <Caption>{label}</Caption>
             <Typography variant="h6">Tasks</Typography>
             <Typography variant="body1">Write the release notes</Typography>
             <Typography variant="body2">Due tomorrow</Typography>
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }
 ```
+:::
 
 画面の幅で文字の大きさを変えたいときは、variantの中にメディアクエリを書くか、`responsiveFontSizes(theme)`を使います。新しいvariant（たとえば`poster`）を足したり、使わないvariantを`undefined`で外したりもできます。その場合の型の宣言は「早わかり：テーマ」の章の「テーマの型を広げる」にあります。部品の側で文字の大きさを選ぶ書き方は「MUI完全日本語マニュアル（4）テーマ：MUIリセット・全キー・見た目を書く場所」の「文字の大きさはsxで上書きせず、Typographyのvariantで指定する」の章を見てください。
 
 ## spacingとshape
 
-`spacing`は余白の倍率です。既定は8で、`theme.spacing(2)`は`'16px'`を返します。`spacing`には数（`4`）、関数、配列を渡せます。配列にした場合は正の整数しか受け付けず、`theme.spacing(0.5)`や`theme.spacing(1, 'auto')`は使えません。`theme.spacing(1, 2)`のように4つまで引数を渡すと、`'8px 16px'`のような値をまとめて作れます。sxの`p`や`m`も、この倍率を掛けた値になります。余白を倍数で書く理由は「MUI完全日本語マニュアル（4）テーマ：MUIリセット・全キー・見た目を書く場所」の「余白は'16px'でなく、テーマの間隔の倍数で書く」の章にあります。
+`spacing`は余白の倍率です。既定は8で、`theme.spacing(2)`は`'16px'`を返します。`spacing`には数（`4`）、関数、配列を渡せます。配列にした場合は正の整数しか受け付けず、`theme.spacing(0.5)`や`theme.spacing(1, 'auto')`は使えません。`theme.spacing(1, 2)`のように4つまで引数を渡すと、`'8px 16px'`のような値をまとめて作れます。
+
+sxの`p`や`m`も、この倍率を掛けた値になります。余白を倍数で書く理由は「MUI完全日本語マニュアル（4）テーマ：MUIリセット・全キー・見た目を書く場所」の「余白は'16px'でなく、テーマの間隔の倍数で書く」の章にあります。
 
 `shape`は角の丸みで、持っている値は`borderRadius`（既定は4px）の1つです。いくつかの部品がこの値を使います。`borderRadiusLg`のような値を自分で足すこともできます。sxの`borderRadius: 2`は、`theme.shape.borderRadius`の2倍になります。
 
 ## 部品の中でテーマの値を読む
 
-テーマの値を読む方法は3つあります。`styled`の関数で受け取る`theme`、sxに渡す関数の引数、`useTheme`です。`useTheme`は、MUIの部品でない要素（下の例ではSVGの円）にテーマの色を渡したいときに使えます。
+テーマの値を読む方法は3つあります。`styled`の関数で受け取る`theme`、sxに渡す関数の引数、`useTheme`です。`useTheme`は、MUIの部品でない要素（下の例ではSVGの円）にテーマの色を渡したいときに使えます。下の例では、行の数だけくり返す見た目を`styled`の`TaskRow`に書き、1か所だけの指定をsxに書いています。
 
 ```tsx
 import Box from '@mui/material/Box';
@@ -329,15 +394,15 @@ export default function TaskActions() {
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><code class="x4">createTheme()</code><span class="x0" role="button" style="text-align: center;">Add task</span></div><div class="x3"><code class="x4">MuiButton: { defaultProps: { variant: 'contained' } }</code><span class="x1" role="button" style="text-align: center;">Add task</span></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-textColor:#1976d2;--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x1{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x3{display:flex;flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87);align-items:flex-start}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:12px}</style>
+<div class="mui-demo"><div class="x2"><div class="x3"><span class="x4">createTheme()</span><span class="x0" role="button" style="text-align: center;">Add task</span></div><div class="x3"><span class="x4">MuiButton: { defaultProps: { variant: 'contained' } }</span><span class="x1" role="button" style="text-align: center;">Add task</span></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-textColor:#1976d2;--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x1{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x3{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;color:rgba(0,0,0,0.6)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:12px}</style>
 ```
 
+:::details DefaultProps.tsx（コード、56行）
 ```tsx:DefaultProps.tsx
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 const THEMES = [
   { label: 'createTheme()', theme: createTheme() },
@@ -352,24 +417,46 @@ const THEMES = [
   },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で描く面
+const Surface = styled(Stack)(({ theme }) => ({
+  alignItems: 'flex-start',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
 // どちらも<Button>Add task</Button>と書いている。違うのはテーマだけ
 export default function DefaultProps() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={1.5} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', alignItems: 'flex-start' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <Surface spacing={1.5}>
+            <Caption variant="caption">{label}</Caption>
             <Button>Add task</Button>
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }
 ```
+:::
 
 使う側で同じpropsを渡すと、その値が既定値を置き換えます。`className`と`style`も既定では置き換えになります。テーマの値と使う側の値を合わせたいときは、`components.mergeClassNameAndStyle`を`true`にします。
 
@@ -415,17 +502,17 @@ export default theme;
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">createTheme()</code><div class="x3"><div class="x4"><div class="x5"><span class="x6">Done</span></div><div class="Mui-disabled x5"><span class="x6">On hold</span></div></div><div class="x4"><div class="x7" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"><div class="x8">Draft</div></div><div class="x9"><div class="x8">Review</div></div></div></div></div><div class="x1"><code class="x2">styleOverrides + variants</code><div class="x3"><div class="x4"><div class="xa"><span class="xb">Done</span></div><div class="Mui-disabled xa"><span class="xb">On hold</span></div></div><div class="x4"><div class="xc" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"><div class="x8">Draft</div></div><div class="xd"><div class="x8">Review</div></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x3,.x1,.x4{display:flex}.x3,.x1{flex-direction:column}.x1{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4{flex-direction:row}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.x5,.xa{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xa{border-radius:4px;font-weight:600}.x6,.xb{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xb{padding-inline:8px}.x7,.xc,.x9,.xd{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px}.x7,.xc{box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);overflow:hidden}.x9,.xd{border:1px solid rgba(0,0,0,0.12);overflow:hidden}.xd{border-width:2px;border-color:#1976d2}.x8{padding:16px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:12px}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:12px}.x4>:not(style):not(style){margin:0}.x4>:not(style)~:not(style){margin-left:8px}.x5.Mui-disabled{opacity:0.38}.x8:last-child{padding-bottom:24px}.xa.Mui-disabled{opacity:0.38}.xa.Mui-disabled{color:rgba(0,0,0,0.6)}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><span class="x2">createTheme()</span><div class="x3"><div class="x4"><div class="x5"><span class="x6">Done</span></div><div class="Mui-disabled x5"><span class="x6">On hold</span></div></div><div class="x4"><div class="x7" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"><div class="x8">Draft</div></div><div class="x9"><div class="x8">Review</div></div></div></div></div><div class="x1"><span class="x2">styleOverrides + variants</span><div class="x3"><div class="x4"><div class="xa"><span class="xb">Done</span></div><div class="Mui-disabled xa"><span class="xb">On hold</span></div></div><div class="x4"><div class="xc" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"><div class="x8">Draft</div></div><div class="xd"><div class="x8">Review</div></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x3,.x1,.x4{display:flex}.x3,.x1{flex-direction:column}.x1{padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4{flex-direction:row}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;color:rgba(0,0,0,0.6)}.x5,.xa{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xa{border-radius:4px;font-weight:600}.x6,.xb{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xb{padding-inline:8px}.x7,.xc,.x9,.xd{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px}.x7,.xc{box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);overflow:hidden}.x9,.xd{border:1px solid rgba(0,0,0,0.12);overflow:hidden}.xd{border-width:2px;border-color:#1976d2}.x8{padding:16px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:12px}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:12px}.x4>:not(style):not(style){margin:0}.x4>:not(style)~:not(style){margin-left:8px}.x5.Mui-disabled{opacity:0.38}.x8:last-child{padding-bottom:24px}.xa.Mui-disabled{opacity:0.38}.xa.Mui-disabled{color:rgba(0,0,0,0.6)}</style>
 ```
 
+:::details ChipAndCard.tsx（コード、97行）
 ```tsx:ChipAndCard.tsx
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 let theme = createTheme();
 
@@ -461,6 +548,28 @@ const THEMES = [
   { label: 'styleOverrides + variants', theme },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で描く面
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
 function Sample() {
   return (
     <Stack spacing={1.5}>
@@ -483,21 +592,20 @@ function Sample() {
 // 同じChipとCardを、componentsを書く前と書いた後のテーマで描く
 export default function ChipAndCard() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {THEMES.map((item) => (
         <ThemeProvider key={item.label} theme={item.theme}>
-          <Stack spacing={1.5} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {item.label}
-            </Typography>
+          <Surface spacing={1.5}>
+            <Caption variant="caption">{item.label}</Caption>
             <Sample />
-          </Stack>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }
 ```
+:::
 
 テーマの値を使うときは、上のようにテーマを2回に分けて作り、1回めのテーマの値を2回めで参照します。公式は、`styleOverrides`の中で`theme.unstable_sx`を使ってsxの書き方をする方法も示していますが、テーマの中でのsxは実験的な機能という扱いです。
 
@@ -505,7 +613,11 @@ export default function ChipAndCard() {
 
 ## variantsでpropsに応じた見た目を決める
 
-propsの値に応じた見た目は、スロットの中に`variants`の配列を書き、`props`と`style`の組で指定します。`props`が一致したときに`style`が当たります。`props`には関数も渡せるので、「`color`が`secondary`でない」のような条件も書けます。配列の後ろにあるものほど優先されます。前の節の例では、`variant="outlined"`のCardだけ枠が太くなります。以前の書き方の`root: ({ ownerState, theme }) => ({ ... })`のように、関数で`ownerState`を受け取る形は非推奨になり、`variants`に置き換えるよう案内されています。新しいvariantの名前を足す方法と、どの見た目をvariantsにまとめるかの判断は「MUI完全日本語マニュアル（4）テーマ：MUIリセット・全キー・見た目を書く場所」の「何度も出てくる見た目は、テーマのvariantsにまとめる」の章にあります。
+propsの値に応じた見た目は、スロットの中に`variants`の配列を書き、`props`と`style`の組で指定します。`props`が一致したときに`style`が当たります。`props`には関数も渡せるので、「`color`が`secondary`でない」のような条件も書けます。配列の後ろにあるものほど優先されます。前の節の例では、`variant="outlined"`のCardだけ枠が太くなります。
+
+以前の書き方の`root: ({ ownerState, theme }) => ({ ... })`のように、関数で`ownerState`を受け取る形は非推奨になり、`variants`に置き換えるよう案内されています。
+
+新しいvariantの名前を足す方法と、どの見た目をvariantsにまとめるかの判断は「MUI完全日本語マニュアル（4）テーマ：MUIリセット・全キー・見た目を書く場所」の「何度も出てくる見た目は、テーマのvariantsにまとめる」の章にあります。
 
 ## 自分で作る部品をテーマに対応させる
 
@@ -622,17 +734,17 @@ export const theme = createTheme({
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><code class="x4">colorSchemes.light</code><p class="x5">Review the pull request</p><p class="x6">Due tomorrow</p><div class="x7"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x8"><span class="x9">In progress</span></div></div></div><div class="xa"><code class="xb">colorSchemes.dark</code><p class="x5">Review the pull request</p><p class="xc">Due tomorrow</p><div class="x7"><span class="x1" role="button" style="text-align: center;">Add task</span><div class="xd"><span class="x9">In progress</span></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{--variant-containedColor:rgba(0,0,0,0.87);--variant-containedBg:#64b5f6;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x3,.xa,.x7{display:flex}.x3,.xa{flex-direction:column;padding:16px;border-radius:4px;border:1px solid}.x3{border-color:rgba(0,0,0,0.12);background-color:#fff;color:rgba(0,0,0,0.87)}.xa{border-color:rgba(255,255,255,0.12);background-color:#121212;color:#fff}.x7{flex-direction:row;align-items:center}.x5,.x4,.xb,.x6,.xc{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x5,.x4,.xb{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x4,.xb{font-family:monospace;font-size:12px}.x4{color:rgba(0,0,0,0.6)}.xb{color:rgba(255,255,255,0.7)}.x6,.xc{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x6{color:rgba(0,0,0,0.6)}.xc{color:rgba(255,255,255,0.7)}.x8,.xd{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5}.x8{color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#1976d2;color:#fff;background-color:transparent;border:1px solid #bdbdbd;color:#1976d2;border:1px solid rgba(25,118,210,0.7)}.xd{color:#fff;background-color:rgba(255,255,255,0.16);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#64b5f6;color:rgba(0,0,0,0.87);background-color:transparent;border:1px solid #616161;color:#64b5f6;border:1px solid rgba(100,181,246,0.7)}.x9{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:11px;padding-right:11px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:12px}.x7>:not(style):not(style){margin:0}.x7>:not(style)~:not(style){margin-left:8px}.xa>:not(style):not(style){margin:0}.xa>:not(style)~:not(style){margin-top:12px}</style>
+<div class="mui-demo"><div class="x2"><div class="x3"><span class="x4">colorSchemes.light</span><p class="x5">Review the pull request</p><p class="x6">Due tomorrow</p><div class="x7"><span class="x0" role="button" style="text-align: center;">Add task</span><div class="x8"><span class="x9">In progress</span></div></div></div><div class="xa"><span class="xb">colorSchemes.dark</span><p class="x5">Review the pull request</p><p class="xc">Due tomorrow</p><div class="x7"><span class="x1" role="button" style="text-align: center;">Add task</span><div class="xd"><span class="x9">In progress</span></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{--variant-containedColor:rgba(0,0,0,0.87);--variant-containedBg:#64b5f6;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x3,.xa,.x7{display:flex}.x3,.xa{flex-direction:column;padding:16px;border:1px solid}.x3{border-color:rgba(0,0,0,0.12);border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.xa{border-color:rgba(255,255,255,0.12);border-radius:4px;background-color:#121212;color:#fff}.x7{flex-direction:row;align-items:center}.x4,.xb,.x5,.x6,.xc{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x4,.xb{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace}.x4{color:rgba(0,0,0,0.6)}.xb{color:rgba(255,255,255,0.7)}.x5{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x6,.xc{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x6{color:rgba(0,0,0,0.6)}.xc{color:rgba(255,255,255,0.7)}.x8,.xd{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5}.x8{color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#1976d2;color:#fff;background-color:transparent;border:1px solid #bdbdbd;color:#1976d2;border:1px solid rgba(25,118,210,0.7)}.xd{color:#fff;background-color:rgba(255,255,255,0.16);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#64b5f6;color:rgba(0,0,0,0.87);background-color:transparent;border:1px solid #616161;color:#64b5f6;border:1px solid rgba(100,181,246,0.7)}.x9{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:11px;padding-right:11px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:12px}.x7>:not(style):not(style){margin:0}.x7>:not(style)~:not(style){margin-left:8px}.xa>:not(style):not(style){margin:0}.xa>:not(style)~:not(style){margin-top:12px}</style>
 ```
 
+:::details LightAndDark.tsx（コード、61行）
 ```tsx:LightAndDark.tsx
 import { blue } from '@mui/material/colors';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // 章のcolorSchemesの2つの配色を、見本では入れ子のテーマ2つで並べて描く
 const SCHEMES = [
@@ -640,55 +752,53 @@ const SCHEMES = [
   { label: 'colorSchemes.dark', theme: createTheme({ palette: { mode: 'dark', primary: { main: blue[300] } } }) },
 ];
 
+// 2つの配色を左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// その配色の地の色と文字の色で描く面
+const SchemeCard = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// ボタンとChipの並び
+const Actions = styled(Stack)({ alignItems: 'center' });
+
 export default function LightAndDark() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {SCHEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={1.5} sx={{ p: 2, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <SchemeCard spacing={1.5}>
+            <Caption variant="caption">{label}</Caption>
             <Typography variant="body1">Review the pull request</Typography>
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            <Typography variant="body2" color="textSecondary">
               Due tomorrow
             </Typography>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+            <Actions direction="row" spacing={1}>
               <Button variant="contained">Add task</Button>
               <Chip label="In progress" color="primary" variant="outlined" />
-            </Stack>
-          </Stack>
+            </Actions>
+          </SchemeCard>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }
 ```
-
-`colorSchemes`を使うと、利用者のOSやブラウザの設定に合わせた自動の切り替え、ブラウザのタブの間での同期、切り替えのときのトランジションを止める設定が使えるようになります。これらは`palette`の書き方では使えないため、公式は`colorSchemes`を勧めています。`palette`と`colorSchemes`の両方を書くと`palette`が優先され、`colorSchemes`の中の同じ値は使われません。
-
-## cssVariablesを有効にすると何が変わるか
-
-`createTheme({ cssVariables: true })`にすると、テーマの値がCSS変数として`:root`のスタイルシートに書き出されます。変数の名前は、テーマの中の道筋を`-`でつなぎ、前に`--mui`を付けたものです（`palette.primary.main`は`--mui-palette-primary-main`）。部品は色の値をそのまま持たず、`var(--mui-palette-primary-main)`のように変数を参照します。前に付く`--mui`は`cssVariables: { cssVarPrefix: 'app' }`で変えられ、空の文字列にすると付かなくなります。
-
-公式が挙げる利点は、ダークで最初の表示がちらつくのを防げること、`light`と`dark`のほかにも配色を作れること、開発者ツールでどのテーマの値が使われているかが分かること、配色がブラウザのタブの間で同期されること、変数がページ全体から見えるのでMUIの外のCSSや道具からも使えること、画面の一部だけをダークにするためにテーマを入れ子にする必要が減ることです。
-
-サーバーで描画するアプリでは、ライトとダークの両方の変数を書き出すぶんHTMLが大きくなり、最初の内容が出るまで（FCP）が少し長くなります。一方で、切り替えのときにスタイルシートを作り直さないため、ダークに切り替えたあとの操作できるまでの時間（TTI）は短くなります。`cssVariables: true`のテーマでは、ライトとダークを切り替えても`ThemeProvider`は描き直しをしません。描き直しが要るときは`<ThemeProvider forceThemeRerender>`にします。
-
-### theme.varsで変数を参照する
-
-CSS変数を有効にすると、テーマに`vars`が加わります。`theme.vars`はテーマと同じ形をしていて、それぞれの値が対応するCSS変数を指します。styledでは`theme.palette`の代わりに`theme.vars.palette`を使うのが公式の勧めです。
-
-```tsx
-import { styled } from '@mui/material/styles';
-
-export const TaskRow = styled('li')(({ theme }) => ({
-  padding: theme.spacing(1, 2),
-  backgroundColor: theme.vars.palette.background.paper, // var(--mui-palette-background-paper)
-  borderBottom: `1px solid ${theme.vars.palette.divider}`,
-}));
-```
-
-TypeScriptで`theme.vars`を使うには型の宣言が要ります。書き方は「早わかり：テーマ」の章の「テーマの型を広げる」にあります。`ThemeProvider`の外でも描かれる部品では、`(theme.vars || theme).palette.primary.main`のように、`vars`が無いときの値を用意します。MUIの外のCSSファイルからは`var(--mui-palette-primary-main)`のように直接参照できます。
-
-半透明の色を作るために、`mainChannel`のような名前で、透明度を除いた色の数値だけを持つ値も書き出されます。使うときは`` `rgba(${theme.vars.palette.primary.mainChannel} / 0.12)` ``のように区切りを`/`にします。`,`で区切ると効きません。
+:::

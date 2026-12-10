@@ -6,6 +6,8 @@ import createCache from "@emotion/cache";
 import { CacheProvider } from "@emotion/react";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
+// @ts-expect-error 型の宣言の無い.mjs（道具`mui-migrate modernize`のレシピ）
+import { RECIPES } from "../../../modern/recipes.mjs";
 
 type DemoModule = { default: React.ComponentType };
 type DemoState = { status: "ok" | "error" | "missing"; message?: string };
@@ -21,10 +23,17 @@ const modules = import.meta.glob<DemoModule>(["./upstream/**/*.tsx", "./book/**/
 
 // Zenn の埋め込みは、ダークのときに <html data-theme="dark"> を付ける。
 // テーマの色を CSS 変数で出し、同じ属性で切り替わるようにする
-const theme = createTheme({
+const base = {
   cssVariables: { colorSchemeSelector: "data-theme" },
   colorSchemes: { light: true, dark: true },
-});
+} as const;
+const theme = createTheme(base);
+
+// この本で書いたデモは、入力欄のラベルを枠の外の上に置くテーマで描く（`modern/recipes.mjs`のlabelのレシピ）。
+// 公式のデモは、公式のページと同じ既定のテーマのまま描く。
+// デモが自分のThemeProviderを持つときは、そのテーマだけが効く（ここの設定は届かない）
+const labelRecipe = RECIPES.find((recipe: { id: string }) => recipe.id === "label");
+const bookTheme = createTheme({ ...base, ...labelRecipe.build() });
 
 // speedy: false にすると、Emotion は規則を1つずつ <style> の文字として書く。
 // 取り出す側が、ブラウザが解釈し直した文字ではなく、書かれたとおりの CSS を読めるようにする
@@ -68,7 +77,7 @@ async function main() {
   const mode = params.get("mode") === "dark" ? "dark" : "light";
   createRoot(document.getElementById("root") as HTMLElement).render(
     <CacheProvider value={cache}>
-      <ThemeProvider theme={theme} defaultMode={mode} storageManager={null} disableTransitionOnChange>
+      <ThemeProvider theme={id.startsWith("book/") ? bookTheme : theme} defaultMode={mode} storageManager={null} disableTransitionOnChange>
         <CssBaseline />
         <div className="mui-demo">
           <Boundary>

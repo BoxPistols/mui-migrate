@@ -8,13 +8,27 @@ Material UIをv5から最新のv9まで上げるときに、各段階で何が�
 
 ## 各段階で変わること
 
-公式の手引きに書かれている主なものを並べます。すべての変更は各手引きにあります。
+公式の手引きに書かれている主なものを、段階ごとに並べます。すべての変更は各手引きにあります。
 
-| 段階 | 必要な条件 | 主な壊れる変更 | codemod |
-| --- | --- | --- | --- |
-| v5からv6 | React 17以上（v5と同じ）。TypeScript 4.7以上。Node.js 14以上。IE 11は対象外 | UMDのバンドルの削除。`Grid2`の大きさのpropsが`size`と`offset`に。`ListItem`の`button`などの削除。Accordionの見出しが`<h3>`で包まれる | `v6.0.0/grid-v2-props`、`v6.0.0/list-item-button-prop`、`v6.0.0/styled`、`v6.0.0/sx-prop`、`v6.0.0/theme-v6` |
-| v6からv7 | TypeScript 4.9以上 | `package.json`の`exports`による2段以上の深さのimportの禁止。`Grid`が`GridLegacy`に、`Grid2`が`Grid`に改名。`InputLabel`の`size="normal"`が`"medium"`に。v5で廃止した`createMuiTheme`や`Hidden`などの削除。`@mui/lab`の一部の部品が`@mui/material`へ | `v7.0.0/grid-props`、`v7.0.0/input-label-size-normal-medium`、`v7.0.0/lab-removed-components` |
-| v7からv9 | 既定の対象のブラウザがChrome 117、Firefox 121、Safari 17.0などに上がる | 廃止されていた書き方の削除（system propsを含む）。`GridLegacy`の削除。`Grid`の`direction="column"`の削除。`Dialog`と`Modal`の`disableEscapeKeyDown`の削除。末尾が`Outline`のアイコン23個の削除 | `deprecations/<名前>`の各codemod、`v9.0.0/system-props` |
+### v5からv6
+
+- 必要な条件: React 17以上（v5と同じ）。TypeScript 4.7以上。Node.js 14以上。IE 11は対象外
+- 主な壊れる変更: UMDのバンドルの削除。`Grid2`の大きさのpropsが`size`と`offset`に。`ListItem`の`button`などの削除。Accordionの見出しが`<h3>`で包まれる
+- codemod: `v6.0.0/grid-v2-props`、`v6.0.0/list-item-button-prop`、`v6.0.0/styled`、`v6.0.0/sx-prop`、`v6.0.0/theme-v6`
+
+### v6からv7
+
+- 必要な条件: TypeScript 4.9以上
+- 主な壊れる変更: `package.json`の`exports`による2段以上の深さのimportの禁止。`Grid`が`GridLegacy`に、`Grid2`が`Grid`に改名。`InputLabel`の`size="normal"`が`"medium"`に。v5で廃止した`createMuiTheme`や`Hidden`などの削除。`@mui/lab`の一部の部品が`@mui/material`へ
+- codemod: `v7.0.0/grid-props`、`v7.0.0/input-label-size-normal-medium`、`v7.0.0/lab-removed-components`
+
+### v7からv9
+
+- 必要な条件: 既定の対象のブラウザがChrome 117、Firefox 121、Safari 17.0などに上がる
+- 主な壊れる変更: 廃止されていた書き方の削除（system propsを含む）。`GridLegacy`の削除。`Grid`の`direction="column"`の削除。`Dialog`と`Modal`の`disableEscapeKeyDown`の削除。末尾が`Outline`のアイコン23個の削除
+- codemod: `deprecations/<名前>`の各codemod、`v9.0.0/system-props`
+
+### Reactとほかのパッケージのバージョン
 
 React 18以前を使っているときは、v6とv7の手引きが、`react-is`を使っている`react`と同じバージョンにそろえるよう書いています。v6以降は`react-is@19`を使っていて、ずれるとpropsの型の検査で実行時のエラーが出ることがあるためです。v9の手引きには、ReactとTypeScriptの最低のバージョンの記載がありません。v9で対応する範囲は[インストールと最初の画面](getting-started.md)の「対応する環境」にあります。
 
@@ -53,6 +67,8 @@ npx @mui/codemod@latest v9.0.0/system-props <path/to/folder>
 // 変更後
 <Typography sx={{ mt: 2, color: 'text.secondary' }}>Tasks</Typography>
 ```
+
+codemodは、書かれていた場所のまま`sx`に移します。移したあとの`sx`を残すか、styledの部品やテーマに移すかは、[sx・styled・テーマの使い分け](choosing.md)で決めます。
 
 ## Gridの書き方の変更
 

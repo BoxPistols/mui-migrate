@@ -120,6 +120,8 @@ Typographyの`variant`の既定値が`body1`なので、`variant`を渡さずに
 
 `body1`の大きさです。既定値は`1rem`（16px）です。入力欄の文字とラベル、メニューの項目、リストの主な文字の大きさになります。
 
+入力欄のラベル（FormLabelとInputLabel）は、既定ではこの大きさです。既定のテーマのTextFieldで、浮き上がって縮んだラベルは、この大きさを`scale(0.75)`で0.75倍に描いたものです。ラベルを枠の外の上に置く設定（「MUIリセット：入力欄のラベルを枠の外に置く」）は、InputLabelの大きさを`pxToRem(14)`で上書きするので、`body1.fontSize`を変えてもラベルの大きさは変わりません。
+
 ### `typography.body1.lineHeight`
 
 `body1`の行の高さです。既定値は`1.5`です。InputBaseとFormLabelは`lineHeight`を`1.4375em`に上書きするので、この値を変えても入力欄の高さは変わりません。
@@ -181,7 +183,7 @@ const theme = createTheme({
 });
 ```
 
-次の見本は、`body1`を15px、`body2`を13pxにしたテーマです。リストの主な文字と入力欄は`body1`、リストの副の文字、Alert、表は`body2`に合わせて変わります。
+次の見本は、`body1`を15px、`body2`を13pxにしたテーマです。リストの主な文字と入力欄の文字は`body1`、リストの副の文字、Alert、表は`body2`に合わせて変わります。入力欄は、ラベルを付けないOutlinedInputで描いています。
 
 {{demo key-typography-body/WhereBodyShows}}
 

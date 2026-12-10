@@ -28,11 +28,13 @@ title: "テーマのキー：palette.backgroundとpalette.divider"
 次の見本は、`background.default`の箱の中に、`background.paper`を地にする部品と、`divider`の線を引く部品を並べたものです。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><p class="MuiTypography-root x1">background.default</p><div class="x2"><div class="x3"><div class="x4"><h6 class="MuiTypography-root x5">Card (outlined)</h6><p class="MuiTypography-root x6">background.paper with a divider border</p></div></div><div class="x7" style="--Paper-shadow: var(--mui-shadows-3); --Paper-overlay: var(--mui-overlays-3);"><h6 class="MuiTypography-root x5">Paper (elevation 3)</h6><p class="MuiTypography-root x6">background.paper with a shadow</p></div></div><div class="x8"><ul class="x9"><li class="xa"><div class="xb"><span class="MuiTypography-root MuiListItemText-primary xc">Write the release notes</span></div></li><li class="xa"><div class="xb"><span class="MuiTypography-root MuiListItemText-primary xc">Review the plan</span></div></li><li class="xd"><div class="xb"><span class="MuiTypography-root MuiListItemText-primary xc">Update the changelog</span></div></li></ul></div><div class="xe" role="separator" aria-orientation="horizontal"><span class="xf">Done</span></div><p class="MuiTypography-root x6">Ship the first draft</p></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-3:0px 3px 3px -2px rgba(0,0,0,0.2),0px 3px 4px 0px rgba(0,0,0,0.14),0px 1px 8px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-3:linear-gradient(rgba(255 255 255 / 0.082),rgba(255 255 255 / 0.082));color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{padding:calc(2 * var(--mui-spacing));border-radius:var(--mui-shape-borderRadius);background-color:var(--mui-palette-background-default);color:var(--mui-palette-text-primary);width:100%;max-width:560px}.x6,.x1,.xc,.x5,.xe{margin:0}.x6,.x1,.xc,.x5{font-family:"Roboto","Helvetica","Arial",sans-serif}.x6,.x1,.xc{font-weight:400}.x6,.x1{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}.x1{margin-bottom:var(--mui-spacing)}.xc{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x5{font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em}.xe{flex-shrink:0;border-width:0;border-style:solid;border-color:var(--mui-palette-divider);border-bottom-width:thin;display:flex;text-align:center;border:0;border-top-style:solid;border-left-style:solid;margin-top:calc(2 * var(--mui-spacing));margin-bottom:calc(2 * var(--mui-spacing))}.x2,.xd,.xa{display:flex}.x2{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.xd,.xa{justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.xa{border-bottom:1px solid var(--mui-palette-divider);background-clip:padding-box}.x3,.x8,.x7{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius)}.x3,.x8{border:1px solid var(--mui-palette-divider)}.x3{overflow:hidden;flex:1 1 220px}.x8{margin-top:calc(2 * var(--mui-spacing))}.x7{box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);flex:1 1 220px;padding:calc(2 * var(--mui-spacing))}.x4{padding:16px}.x9{list-style:none;margin:0;padding:0;position:relative}.xb{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.xf{display:inline-block;padding-left:calc(var(--mui-spacing) * 1.2);padding-right:calc(var(--mui-spacing) * 1.2);white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4:last-child{padding-bottom:24px}.MuiTypography-root:where(.xb .MuiListItemText-primary){display:block}.MuiTypography-root:where(.xb .MuiListItemText-secondary){display:block}.xe::before,.xe::after{content:"";align-self:center}.xe::before,.xe::after{width:100%;border-top:thin solid var(--mui-palette-divider);border-top-style:inherit}</style>
+<div class="mui-demo"><div class="x0"><p class="MuiTypography-root x1">background.default</p><div class="x2"><div class="x3"><div class="x4"><h6 class="MuiTypography-root x5">Card (outlined)</h6><p class="MuiTypography-root x6">background.paper with a divider border</p></div></div><div class="x7" style="--Paper-shadow: var(--mui-shadows-3); --Paper-overlay: var(--mui-overlays-3);"><h6 class="MuiTypography-root x5">Paper (elevation 3)</h6><p class="MuiTypography-root x6">background.paper with a shadow</p></div></div><div class="x8"><ul class="x9"><li class="xa"><div class="xb"><span class="MuiTypography-root MuiListItemText-primary xc">Write the release notes</span></div></li><li class="xa"><div class="xb"><span class="MuiTypography-root MuiListItemText-primary xc">Review the plan</span></div></li><li class="xd"><div class="xb"><span class="MuiTypography-root MuiListItemText-primary xc">Update the changelog</span></div></li></ul></div><div class="xe" role="separator" aria-orientation="horizontal"><span class="xf">Done</span></div><p class="MuiTypography-root x6">Ship the first draft</p></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-3:0px 3px 3px -2px rgba(0,0,0,0.2),0px 3px 4px 0px rgba(0,0,0,0.14),0px 1px 8px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-3:linear-gradient(rgba(255 255 255 / 0.082),rgba(255 255 255 / 0.082));color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{padding:calc(2 * var(--mui-spacing));border-radius:4px;background-color:var(--mui-palette-background-default);color:var(--mui-palette-text-primary);width:100%;max-width:560px}.x6,.x1,.xc,.x5,.xe{margin:0}.x6,.x1,.xc,.x5{font-family:"Roboto","Helvetica","Arial",sans-serif}.x6,.x1,.xc{font-weight:400}.x6,.x1{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}.x1{margin-bottom:var(--mui-spacing)}.xc{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x5{font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em}.xe{flex-shrink:0;border-width:0;border-style:solid;border-color:var(--mui-palette-divider);border-bottom-width:thin;display:flex;text-align:center;border:0;border-top-style:solid;border-left-style:solid;margin-top:calc(2 * var(--mui-spacing));margin-bottom:calc(2 * var(--mui-spacing))}.x2,.xd,.xa{display:flex}.x2{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.xd,.xa{justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.xa{border-bottom:1px solid var(--mui-palette-divider);background-clip:padding-box}.x3,.x8,.x7{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius)}.x3,.x8{border:1px solid var(--mui-palette-divider)}.x3{overflow:hidden;flex:1 1 220px}.x8{margin-top:calc(2 * var(--mui-spacing))}.x7{box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);flex:1 1 220px;padding:calc(2 * var(--mui-spacing))}.x4{padding:16px}.x9{list-style:none;margin:0;padding:0;position:relative}.xb{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.xf{display:inline-block;padding-left:calc(var(--mui-spacing) * 1.2);padding-right:calc(var(--mui-spacing) * 1.2);white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4:last-child{padding-bottom:24px}.MuiTypography-root:where(.xb .MuiListItemText-primary){display:block}.MuiTypography-root:where(.xb .MuiListItemText-secondary){display:block}.xe::before,.xe::after{content:"";align-self:center}.xe::before,.xe::after{width:100%;border-top:thin solid var(--mui-palette-divider);border-top-style:inherit}</style>
 ```
 
+:::details WhereItShows.tsx（コード、62行）
 ```tsx:WhereItShows.tsx
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Divider from '@mui/material/Divider';
@@ -42,13 +44,22 @@ import ListItemText from '@mui/material/ListItemText';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
 
 const TASKS = ['Write the release notes', 'Review the plan', 'Update the changelog'];
 
+// 画面の地（background.default）で描く面。上に置くCardとPaperの面（background.paper）と見比べる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.vars.palette.background.default,
+  color: theme.vars.palette.text.primary,
+}));
+
 export default function WhereItShows() {
   return (
-    // 外側の箱がbackground.default、CardとPaperがbackground.paper
-    <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', width: '100%', maxWidth: 560 }}>
+    // 外側の面がbackground.default、CardとPaperがbackground.paper
+    <Surface sx={{ width: '100%', maxWidth: 560 }}>
       <Typography variant="body2" color="textSecondary" sx={{ mb: 1 }}>
         background.default
       </Typography>
@@ -81,10 +92,11 @@ export default function WhereItShows() {
       <Typography variant="body2" color="textSecondary">
         Ship the first draft
       </Typography>
-    </Box>
+    </Surface>
   );
 }
 ```
+:::
 
 ## `palette.background.default`
 
@@ -153,8 +165,8 @@ const theme = createTheme({
 <div class="mui-demo"><div class="x0"><div class="x1"><p class="MuiTypography-root x2">background.default: #f4f6f8</p><p class="MuiTypography-root x2">background.paper: #ffffff</p><p class="MuiTypography-root x2">divider: rgba(28, 36, 48, 0.16)</p></div><div class="x3"><div class="x4"><h6 class="MuiTypography-root x5">This week</h6></div><hr class="x6"><ul class="x7"><li class="x8"><div class="x9"><span class="MuiTypography-root MuiListItemText-primary xa">Write the release notes</span></div></li><li class="x8"><div class="x9"><span class="MuiTypography-root MuiListItemText-primary xa">Review the plan</span></div></li><li class="xb"><div class="x9"><span class="MuiTypography-root MuiListItemText-primary xa">Update the changelog</span></div></li></ul></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x4{padding:16px}.x0{border-radius:4px;background-color:#f4f6f8;color:rgba(0,0,0,0.87);width:100%;max-width:560px}.x4{padding-bottom:8px}.x1,.xb,.x8{display:flex}.x1{flex-direction:column;margin-bottom:16px}.xb,.x8{justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.x8{border-bottom:1px solid rgba(28,36,48,0.16);background-clip:padding-box}.x2,.xa,.x5,.x6{margin:0}.x2,.xa,.x5{font-family:"Roboto","Helvetica","Arial",sans-serif}.x2,.xa{font-weight:400}.x2{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.xa{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x5{font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em}.x6{flex-shrink:0;border-width:0;border-style:solid;border-color:rgba(28,36,48,0.16);border-bottom-width:thin}.x3{background-color:#ffffff;color:rgba(0,0,0,0.87);border-radius:4px;border:1px solid rgba(28,36,48,0.16);overflow:hidden}.x7{list-style:none;margin:0;padding:0;position:relative}.x9{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:4px}.x4:last-child{padding-bottom:24px}.MuiTypography-root:where(.x9 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x9 .MuiListItemText-secondary){display:block}</style>
 ```
 
+:::details CustomBackground.tsx（コード、58行）
 ```tsx:CustomBackground.tsx
-import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Divider from '@mui/material/Divider';
@@ -163,7 +175,7 @@ import ListItem from '@mui/material/ListItem';
 import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // 地と面を別の色にし、区切りの線を少し濃くする
 const theme = createTheme({
@@ -178,10 +190,19 @@ const theme = createTheme({
 
 const TASKS = ['Write the release notes', 'Review the plan', 'Update the changelog'];
 
+// 入れ子のテーマの地の色と文字の色で描く面。読んでいる画面がダークでも、中はこのテーマの色になる。
+// 入れ子のテーマはCSSテーマ変数を使わないので、varsが無いときはテーマの値をそのまま読む
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
 export default function CustomBackground() {
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', width: '100%', maxWidth: 560 }}>
+      <Surface sx={{ width: '100%', maxWidth: 560 }}>
         <Stack spacing={0.5} sx={{ mb: 2 }}>
           <Typography variant="body2">background.default: {theme.palette.background.default}</Typography>
           <Typography variant="body2">background.paper: {theme.palette.background.paper}</Typography>
@@ -200,11 +221,12 @@ export default function CustomBackground() {
             ))}
           </List>
         </Card>
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }
 ```
+:::
 
 ダークの値も変えるときは、`colorSchemes`の下にそれぞれ書きます。
 
@@ -241,17 +263,17 @@ const theme = createTheme({
 v9.6.0の部品のソースには、この3つのキーを直接参照するところはありません。`theme.alpha(theme.vars.palette.background.paper, 0.8)`のように、変数の色に`theme.alpha()`で濃さを掛けたとき、このキーが使われます。
 
 ```tsx
-import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 
 // 地の色を80%の濃さにした、半透明のバー
-<Box
-  sx={(theme) => ({
-    position: 'sticky',
-    top: 0,
-    backgroundColor: theme.alpha((theme.vars || theme).palette.background.paper, 0.8),
-    backdropFilter: 'blur(8px)',
-  })}
-/>;
+const StickyBar = styled('div')(({ theme }) => ({
+  position: 'sticky',
+  top: 0,
+  backgroundColor: theme.alpha((theme.vars || theme).palette.background.paper, 0.8),
+  backdropFilter: 'blur(8px)',
+}));
+
+<StickyBar />;
 ```
 
 ## 型

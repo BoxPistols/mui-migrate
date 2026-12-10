@@ -1,15 +1,13 @@
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
+import OutlinedInput from '@mui/material/OutlinedInput';
 import Pagination from '@mui/material/Pagination';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 
 // corners レシピ: Chip の角を shape.borderRadius にそろえる
@@ -34,15 +32,45 @@ const THEMES: { label: string; theme: Theme }[] = [
   { label: '+ Pagination, IconButton', theme: cornersPlus },
 ];
 
+// 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする
+const Surface = styled(Stack)(({ theme }) => ({
+  flex: 1,
+  minWidth: 0,
+  padding: theme.spacing(1.5),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 面の見出し。どのテーマで描いたかを示す
+const ThemeName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 幅が足りないときに折り返すChipの並び
+const ChipRow = styled(Stack)({
+  flexWrap: 'wrap',
+});
+
+// ポインターを乗せたときの地を、最初から描いたIconButton
+const HoveredIconButton = styled(IconButton)(({ theme }) => ({
+  backgroundColor: (theme.vars ?? theme).palette.action.hover,
+}));
+
+// 角を見せるPaper
+const Sheet = styled(Paper)(({ theme }) => ({
+  ...theme.typography.body2,
+  padding: theme.spacing(1.5),
+}));
+
 export default function Corners() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
+    <Stack direction="row" spacing={1} useFlexGap sx={{ width: '100%' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={2} sx={{ p: 1.5, bgcolor: 'background.default', color: 'text.primary', minWidth: 0 }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <Surface spacing={2}>
+            <ThemeName>{label}</ThemeName>
             <Stack direction="row" spacing={1}>
               <Button variant="contained" size="small">
                 Save
@@ -51,28 +79,26 @@ export default function Corners() {
                 Cancel
               </Button>
             </Stack>
-            <TextField size="small" label="Title" defaultValue="Write report" />
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            {/* 角だけを比べるので、ラベルは付けない（読み上げ用の名前はaria-labelで付ける） */}
+            <OutlinedInput size="small" defaultValue="Write report" inputProps={{ 'aria-label': 'Title' }} />
+            <ChipRow direction="row" spacing={1} useFlexGap>
               <Chip label="Open" />
               <Chip label="Done" size="small" color="success" />
               <Chip label="Mine" size="small" variant="outlined" />
-            </Stack>
-            {/* ポインターを乗せたときの地を、最初から描いておく */}
+            </ChipRow>
             <Stack direction="row" spacing={1}>
-              <IconButton aria-label="Edit task" sx={{ bgcolor: 'action.hover' }}>
+              <HoveredIconButton aria-label="Edit task">
                 <EditOutlinedIcon />
-              </IconButton>
+              </HoveredIconButton>
               <IconButton aria-label="Delete task">
                 <DeleteOutlinedIcon />
               </IconButton>
             </Stack>
             <Pagination count={3} page={1} size="small" />
-            <Paper variant="outlined" sx={{ p: 1.5, fontSize: 14 }}>
-              Paper: 3 tasks
-            </Paper>
-          </Stack>
+            <Sheet variant="outlined">Paper: 3 tasks</Sheet>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Stack>
   );
 }

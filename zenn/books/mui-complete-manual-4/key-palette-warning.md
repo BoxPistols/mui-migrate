@@ -110,16 +110,16 @@ v9.6.0で各色の`light`を読むのはAlertだけです。`severity="warning"`
 白との比が約3.1なのは、14pxの文字には足りない値です（WCAG 2.1の通常の文字の基準は4.5）。`contrastThreshold: 4.5`にすると、ライトの`palette.warning.contrastText`は`rgba(0, 0, 0, 0.87)`に変わります。このとき黒の文字との比は約6.7です。同じ指定で、`info`の文字も黒に変わりますが、`error`、`success`、`secondary`は白のままです。
 
 ```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><p class="x4">contrastThreshold: 3</p><div class="x5"><span class="x0" role="button" style="text-align: center;">Postpone</span><div class="x6"><span class="x7">Due soon</span></div></div><p class="x8">contrastText: #fff</p></div><div class="x3"><p class="x4">contrastThreshold: 4.5</p><div class="x5"><span class="x1" role="button" style="text-align: center;">Postpone</span><div class="x9"><span class="x7">Due soon</span></div></div><p class="x8">contrastText: rgba(0, 0, 0, 0.87)</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:#ed6c02;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{--variant-containedColor:rgba(0,0,0,0.87);--variant-containedBg:#ed6c02;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x5{display:flex;flex-direction:row}.x2{gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.x5{gap:8px;flex-wrap:wrap;align-items:center}.x3{width:240px;padding:16px;border-radius:4px;background-color:#fff}.x4,.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x4{margin-bottom:8px;color:rgba(0,0,0,0.87)}.x8{margin-top:8px;color:rgba(0,0,0,0.6)}.x6,.x9{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#ed6c02}.x6{color:#fff}.x9{color:rgba(0,0,0,0.87)}.x7{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+<div class="mui-demo"><div class="x2"><div class="x3"><p class="x4">contrastThreshold: 3</p><div class="x5"><span class="x0" role="button" style="text-align: center;">Postpone</span><div class="x6"><span class="x7">Due soon</span></div></div><p class="x8">contrastText: #fff</p></div><div class="x3"><p class="x4">contrastThreshold: 4.5</p><div class="x5"><span class="x1" role="button" style="text-align: center;">Postpone</span><div class="x9"><span class="x7">Due soon</span></div></div><p class="x8">contrastText: rgba(0, 0, 0, 0.87)</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:#ed6c02;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{--variant-containedColor:rgba(0,0,0,0.87);--variant-containedBg:#ed6c02;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x5,.x3{display:flex}.x2,.x5{flex-direction:row}.x2{gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.x5{gap:8px;flex-wrap:wrap;align-items:center}.x3{flex-direction:column;width:240px;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4,.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x8{color:rgba(0,0,0,0.6)}.x6,.x9{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#ed6c02}.x6{color:#fff}.x9{color:rgba(0,0,0,0.87)}.x7{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:8px}</style>
 ```
 
+:::details ContrastThreshold.tsx（コード、50行）
 ```tsx:ContrastThreshold.tsx
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // warning.main（#ed6c02）と白の比は約3.1。しきい値を4.5にすると、文字の色が黒に変わる
 const THEMES = [
@@ -127,31 +127,46 @@ const THEMES = [
   { label: 'contrastThreshold: 4.5', theme: createTheme({ palette: { contrastThreshold: 4.5 } }) },
 ];
 
+// 2つのテーマを同じ幅で並べる
+const SURFACE_WIDTH = 240;
+
+// 入れ子のテーマの地の色と文字の色で描く面。読んでいる画面がダークでも、中はこのテーマの色になる。
+// 入れ子のテーマはCSSテーマ変数を使わないので、varsが無いときはテーマの値をそのまま読む
+const Surface = styled(Stack)(({ theme }) => ({
+  width: SURFACE_WIDTH,
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 部品を横に並べる行。幅が足りないときは折り返し、縦の中心をそろえる
+const ControlRow = styled(Stack)({ flexWrap: 'wrap', alignItems: 'center' });
+
 export default function ContrastThreshold() {
   return (
     <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ width: 240, p: 2, borderRadius: 1, bgcolor: 'background.default' }}>
-            <Typography variant="body2" sx={{ mb: 1, color: 'text.primary' }}>
-              {label}
-            </Typography>
-            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+          <Surface spacing={1}>
+            <Typography variant="body2">{label}</Typography>
+            <ControlRow direction="row" spacing={1} useFlexGap>
               <Button variant="contained" color="warning">
                 Postpone
               </Button>
               <Chip label="Due soon" color="warning" />
-            </Stack>
-            <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
+            </ControlRow>
+            <Typography variant="body2" color="textSecondary">
               contrastText: {theme.palette.warning.contrastText}
             </Typography>
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
 ```ts
 const theme = createTheme({

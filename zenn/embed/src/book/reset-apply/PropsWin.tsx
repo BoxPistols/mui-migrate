@@ -1,10 +1,10 @@
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Shadows } from '@mui/material/styles';
+import { Fragment } from 'react';
 
 // flat レシピと同じ式の影
 function softShadows(): Shadows {
@@ -17,15 +17,66 @@ function softShadows(): Shadows {
   return ['none', ...Array.from({ length: 24 }, (_, i) => level(i + 1))] as Shadows;
 }
 
-// リセットの一部を当てたテーマ。左の列は画面のコードに何も書かないもの、右の列は画面のコードに値を書いたもの
+// リセットの一部（flat、compact、text、label）を当てたテーマ。
+// 左の列は画面のコードに何も書かないもの、右の列は画面のコードに値を書いたもの
 const theme = createTheme({
   shadows: softShadows(),
   typography: { button: { textTransform: 'none', letterSpacing: 0 } },
   components: {
     MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiTextField: { defaultProps: { size: 'small' } },
+    MuiInputLabel: {
+      defaultProps: { shrink: true },
+      styleOverrides: {
+        root: ({ theme }) => ({
+          position: 'relative',
+          transform: 'none',
+          maxWidth: '100%',
+          marginBottom: 4,
+          pointerEvents: 'auto',
+          fontSize: theme.typography.pxToRem(14),
+          lineHeight: 1.5,
+        }),
+      },
+    },
+    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 });
+
+// リセットのテーマで描く面。左右の2列に並べる
+const Surface = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  alignItems: 'start',
+  columnGap: theme.spacing(3),
+  rowGap: theme.spacing(1),
+  padding: theme.spacing(2),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 1つの例を置く場所
+const Example = styled('div')(({ theme }) => ({
+  minWidth: 0,
+  paddingTop: theme.spacing(1),
+}));
+
+// 例のコード
+const ExampleCode = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 影の段を見せるPaper
+const Sheet = styled(Paper)(({ theme }) => ({
+  ...theme.typography.body2,
+  padding: theme.spacing(1.5),
+}));
 
 const ROWS = [
   {
@@ -41,16 +92,18 @@ const ROWS = [
   {
     code: '<TextField>',
     left: <TextField label="Title" defaultValue="Write report" />,
+    // 画面のコードに書いたvariantとsizeは残る。labelのレシピはoutlinedが前提なので、filledの入力欄の中にラベルのぶんの余白も残る
     right: <TextField label="Title" defaultValue="Write report" variant="filled" size="medium" />,
     rightCode: 'variant="filled" size="medium"',
   },
   {
     code: '<Paper elevation={3}>',
-    left: <Paper elevation={3} sx={{ p: 1.5, fontSize: 14 }}>shadows[3] of the theme</Paper>,
+    left: <Sheet elevation={3}>shadows[3] of the theme</Sheet>,
+    // 直す前の書き方の例。sxに文字で書いた影は、テーマのshadowsを変えても変わらない
     right: (
-      <Paper elevation={3} sx={{ p: 1.5, fontSize: 14, boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)' }}>
-        Raw boxShadow in sx
-      </Paper>
+      <Sheet elevation={3} sx={{ boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)' }}>
+        Before fixing: raw boxShadow in sx
+      </Sheet>
     ),
     rightCode: "sx={{ boxShadow: '0 4px 12px …' }}",
   },
@@ -59,38 +112,22 @@ const ROWS = [
 export default function PropsWin() {
   return (
     <ThemeProvider theme={theme}>
-      <Box
-        sx={{
-          width: '100%',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-          columnGap: 3,
-          rowGap: 1,
-          p: 2,
-          bgcolor: 'background.default',
-          color: 'text.primary',
-          alignItems: 'start',
-        }}
-      >
-        <Typography sx={{ fontSize: 13, fontWeight: 500 }}>Theme only</Typography>
-        <Typography sx={{ fontSize: 13, fontWeight: 500 }}>Value written in JSX</Typography>
+      <Surface>
+        <Typography variant="subtitle2">Theme only</Typography>
+        <Typography variant="subtitle2">Value written in JSX</Typography>
         {ROWS.map((row) => (
-          <Box key={row.code} sx={{ display: 'contents' }}>
-            <Box sx={{ minWidth: 0, pt: 1 }}>
-              <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-                {row.code}
-              </Typography>
+          <Fragment key={row.code}>
+            <Example>
+              <ExampleCode>{row.code}</ExampleCode>
               {row.left}
-            </Box>
-            <Box sx={{ minWidth: 0, pt: 1 }}>
-              <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-                {row.rightCode}
-              </Typography>
+            </Example>
+            <Example>
+              <ExampleCode>{row.rightCode}</ExampleCode>
               {row.right}
-            </Box>
-          </Box>
+            </Example>
+          </Fragment>
         ))}
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

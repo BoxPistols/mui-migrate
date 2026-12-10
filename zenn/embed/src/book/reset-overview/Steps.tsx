@@ -1,11 +1,9 @@
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Shadows, ThemeOptions } from '@mui/material/styles';
 
 // flat レシピと同じ式の影
@@ -19,7 +17,8 @@ function softShadows(): Shadows {
   return ['none', ...Array.from({ length: 24 }, (_, i) => level(i + 1))] as Shadows;
 }
 
-// 直す順に1段ずつ足す。それぞれ mui-migrate modernize のレシピの一部
+// 直す順に1段ずつ足す。それぞれ`mui-migrate modernize`のレシピの一部。
+// 入力欄のラベルは、3段めまでは既定（枠の中）のままで、4段めのlabelで枠の外の上に出る
 const flat: ThemeOptions = {
   shadows: softShadows(),
   components: {
@@ -56,6 +55,7 @@ const label: ThemeOptions = {
       },
     },
     MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 };
 const rippleAndText: ThemeOptions = {
@@ -73,30 +73,61 @@ const STEPS: { title: string; options: ThemeOptions[] }[] = [
   { title: '5. + ripple, text', options: [flat, corners, compact, label, rippleAndText] },
 ];
 
+// 段を3列に並べる
+const StepGrid = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  gap: theme.spacing(1),
+}));
+
+// 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする
+const Surface = styled(Stack)(({ theme }) => ({
+  minWidth: 0,
+  padding: theme.spacing(1.5),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 段の名前
+const StepName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 入力欄とボタンを載せるPaper
+const Panel = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(1.5),
+}));
+
+// Chipとボタンを、上下の中央をそろえて並べる
+const Actions = styled(Stack)({
+  alignItems: 'center',
+});
+
 export default function Steps() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1 }}>
+    <StepGrid>
       {STEPS.map(({ title, options }, index) => (
         <ThemeProvider key={title} theme={createTheme({}, ...options)}>
-          <Box sx={{ p: 1.5, bgcolor: 'background.default', color: 'text.primary', minWidth: 0 }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {title}
-            </Typography>
-            <Paper sx={{ p: 1.5 }}>
+          <Surface spacing={1}>
+            <StepName>{title}</StepName>
+            <Panel>
               <Stack spacing={1.5}>
-                <TextField label="Assignee" sx={{ width: '100%' }} />
-                <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                <TextField label="Assignee" fullWidth />
+                <Actions direction="row" spacing={1}>
                   <Chip label="Open" />
                   {/* 最後の段では、キーボードでフォーカスしたときの輪郭を最初から描く */}
                   <Button variant="contained" className={index === STEPS.length - 1 ? 'Mui-focusVisible' : undefined}>
                     Save
                   </Button>
-                </Stack>
+                </Actions>
               </Stack>
-            </Paper>
-          </Box>
+            </Panel>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </StepGrid>
   );
 }

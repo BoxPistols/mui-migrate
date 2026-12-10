@@ -13,11 +13,15 @@ import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import { styled } from '@mui/material/styles';
+
+// 部品を横に並べる行。幅が足りないときは折り返し、縦の中心をそろえる
+const ControlRow = styled(Stack)({ flexWrap: 'wrap', alignItems: 'center' });
 
 export default function WhereItShows() {
   return (
     <Stack spacing={3} sx={{ width: '100%', maxWidth: 520 }}>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+      <ControlRow direction="row" spacing={2} useFlexGap>
         <Button variant="contained">Save</Button>
         <Button variant="outlined">Cancel</Button>
         <Button>Details</Button>
@@ -28,13 +32,13 @@ export default function WhereItShows() {
         <Badge badgeContent={4} color="primary">
           <MailIcon color="action" />
         </Badge>
-      </Stack>
-      <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+      </ControlRow>
+      <ControlRow direction="row" spacing={2} useFlexGap>
         <Checkbox defaultChecked slotProps={{ input: { 'aria-label': 'Done' } }} />
         <Radio checked slotProps={{ input: { 'aria-label': 'High priority' } }} />
         <Switch defaultChecked slotProps={{ input: { 'aria-label': 'Notify me' } }} />
         <Link href="#tasks">Open task</Link>
-      </Stack>
+      </ControlRow>
       <Slider defaultValue={40} aria-label="Progress" />
       <LinearProgress variant="determinate" value={60} aria-label="Completed tasks" />
       <Tabs value={0} aria-label="Task filters">

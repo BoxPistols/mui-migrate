@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // 独自のバリアントを、テーマの型とTypographyのvariantの型に足す
 declare module '@mui/material/styles' {
@@ -44,25 +44,37 @@ const TASKS = [
   { title: 'Review the release notes', meta: 'Due 12/18 · 0 comments' },
 ];
 
+const SURFACE_MAX_WIDTH = 560;
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  width: '100%',
+  maxWidth: SURFACE_MAX_WIDTH,
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
 export default function CustomVariant() {
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', width: '100%', maxWidth: 560 }}>
+      <Surface>
         <Stack spacing={1.5}>
           {TASKS.map((task) => (
-            <Box key={task.title}>
+            <div key={task.title}>
               <Typography>{task.title}</Typography>
               <Typography variant="taskMeta" color="textSecondary">
                 {task.meta}
               </Typography>
-            </Box>
+            </div>
           ))}
-          {/* sxのtypographyでも同じスタイルを当てられる */}
+          {/* sxのtypographyでも同じスタイルを当てられる。sxのキーの説明なので、ここだけsxで書く */}
           <Box component="span" sx={{ typography: 'taskMeta', color: 'primary.main' }}>
             2 tasks
           </Box>
         </Stack>
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

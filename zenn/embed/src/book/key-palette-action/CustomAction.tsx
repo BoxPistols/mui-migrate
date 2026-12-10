@@ -1,11 +1,10 @@
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // 色のキーと濃さのキーは互いに計算されないので、同じ状態の2つを合わせて変える
 const theme = createTheme({
@@ -22,10 +21,19 @@ const theme = createTheme({
   },
 });
 
+// 入れ子のテーマの地の色と文字の色で描く面。読んでいる画面がダークでも、中はこのテーマの色になる。
+// 入れ子のテーマはCSSテーマ変数を使わないので、varsが無いときはテーマの値をそのまま読む
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
 export default function CustomAction() {
   return (
     <ThemeProvider theme={theme}>
-      <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', width: '100%', maxWidth: 560 }}>
+      <Surface sx={{ width: '100%', maxWidth: 560 }}>
         <Paper variant="outlined">
           <List disablePadding aria-label="Task states">
             <ListItemButton>
@@ -53,7 +61,7 @@ export default function CustomAction() {
             Cancel
           </Button>
         </Stack>
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

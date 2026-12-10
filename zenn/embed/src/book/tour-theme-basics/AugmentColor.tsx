@@ -1,8 +1,10 @@
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const base = createTheme({ palette: { contrastThreshold: 4.5 } });
 // mainだけを渡し、light・dark・contrastTextをaugmentColorで作る
@@ -13,26 +15,43 @@ const theme = createTheme({ palette: { primary: done } });
 
 const KEYS = ['light', 'main', 'dark', 'contrastText'] as const;
 
+// 色見本の四角の大きさ
+const SWATCH_MIN_WIDTH = 110;
+const SWATCH_HEIGHT = 40;
+
+// 色見本と、その下の名前と値
+const SwatchItem = styled('div')({ flex: `1 1 ${SWATCH_MIN_WIDTH}px` });
+
+// 色は見本ごとに違うので、CSS変数で受け取る
+const Swatch = styled('div')(({ theme }) => ({
+  height: SWATCH_HEIGHT,
+  marginBottom: theme.spacing(0.5),
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: 'var(--swatch-color)',
+}));
+
+const SwatchText = styled(Typography)({ display: 'block', fontFamily: 'monospace' });
+
 export default function AugmentColor() {
   return (
     <Stack spacing={2} sx={{ width: '100%', maxWidth: 520 }}>
       <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         {KEYS.map((key) => (
-          <Box key={key} sx={{ flex: '1 1 110px' }}>
-            <Box sx={{ height: 40, borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: done[key] }} />
-            <Typography component="code" sx={{ display: 'block', mt: 0.5, fontFamily: 'monospace', fontSize: 12 }}>
-              done.{key}
-            </Typography>
-            <Typography component="code" sx={{ display: 'block', fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
+          <SwatchItem key={key}>
+            <Swatch style={{ '--swatch-color': done[key] } as CSSProperties} />
+            <SwatchText variant="caption">done.{key}</SwatchText>
+            <SwatchText variant="caption" color="textSecondary">
               {done[key]}
-            </Typography>
-          </Box>
+            </SwatchText>
+          </SwatchItem>
         ))}
       </Stack>
       <ThemeProvider theme={theme}>
-        <Box>
+        <div>
           <Button variant="contained">Done</Button>
-        </Box>
+        </div>
       </ThemeProvider>
     </Stack>
   );

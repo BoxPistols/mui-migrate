@@ -1,8 +1,7 @@
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+import { Fragment } from 'react';
 
 // Buttonのvariantにdashed、sizeにxsを足す
 declare module '@mui/material/Button' {
@@ -82,32 +81,54 @@ const theme = createTheme({
 const SIZES = ['xs', 'small', 'medium'] as const;
 const VARIANTS = ['contained', 'outlined', 'dashed'] as const;
 
+// 入れ子のテーマの地と文字の色で囲む箱。入れ子のテーマにはtheme.varsが無いので、(theme.vars ?? theme)で読む
+const Surface = styled(Stack)(({ theme }) => ({
+  width: '100%',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// variantを行、sizeを列にして並べる。列の幅はButtonの幅に合わせる
+const VariantGrid = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'auto repeat(3, max-content)',
+  columnGap: theme.spacing(2),
+  rowGap: theme.spacing(1.5),
+  alignItems: 'center',
+}));
+
+// 等幅のコードのラベル
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
 export default function ButtonVariants() {
   return (
     <ThemeProvider theme={theme}>
-      <Stack spacing={2} sx={{ width: '100%', p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-        <Box sx={{ display: 'grid', gridTemplateColumns: 'auto repeat(3, max-content)', columnGap: 2, rowGap: 1.5, alignItems: 'center' }}>
+      <Surface spacing={2}>
+        <VariantGrid>
           <span />
           {SIZES.map((size) => (
-            <Typography key={size} component="code" sx={{ fontFamily: 'monospace', fontSize: 13, color: 'text.secondary' }}>
-              size=&quot;{size}&quot;
-            </Typography>
+            <CodeLabel key={size}>size=&quot;{size}&quot;</CodeLabel>
           ))}
           {VARIANTS.map((variant) => (
-            <Box key={variant} sx={{ display: 'contents' }}>
-              <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 13, color: 'text.secondary' }}>
-                variant=&quot;{variant}&quot;
-              </Typography>
+            <Fragment key={variant}>
+              <CodeLabel>variant=&quot;{variant}&quot;</CodeLabel>
               {SIZES.map((size) => (
-                <Box key={size}>
+                // divで包み、Buttonが列の幅いっぱいに伸びないようにする
+                <div key={size}>
                   <Button variant={variant} size={size}>
                     Add task
                   </Button>
-                </Box>
+                </div>
               ))}
-            </Box>
+            </Fragment>
           ))}
-        </Box>
+        </VariantGrid>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           {COLORS.map((color) => (
             <Button key={color} variant="dashed" color={color}>
@@ -118,7 +139,7 @@ export default function ButtonVariants() {
             disabled
           </Button>
         </Stack>
-      </Stack>
+      </Surface>
     </ThemeProvider>
   );
 }

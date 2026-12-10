@@ -1,7 +1,8 @@
-import Box from '@mui/material/Box';
+// このデモはsxに足した省略形toneの説明なので、toneだけはsxで書いている
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
 
 // paletteの色の名前1つで、地の色と文字の色を決める省略形toneを足す
 const theme = createTheme({
@@ -19,29 +20,64 @@ const theme = createTheme({
   },
 });
 
-const TASKS = [
-  { title: 'Write report', tone: 'success', status: 'Done' },
-  { title: 'Review PR', tone: 'warning', status: 'Waiting' },
-  { title: 'Fix login bug', tone: 'error', status: 'Blocked' },
-  { title: 'Plan sprint', tone: 'info', status: 'Next' },
-];
+const TITLE_WIDTH = 120;
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+const TaskRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
+const TaskTitle = styled(Typography)({
+  width: TITLE_WIDTH,
+});
+
+// 状態のラベルの形。地の色と文字の色は、sxのtoneで決める
+const StatusBadge = styled('div')(({ theme }) => ({
+  paddingLeft: theme.spacing(1),
+  paddingRight: theme.spacing(1),
+  borderRadius: theme.shape.borderRadius,
+  ...theme.typography.body2,
+}));
+
+const ToneCode = styled(Typography)({
+  fontFamily: 'monospace',
+});
+
+function TaskLine({ title, code, children }: { title: string; code: string; children: ReactNode }) {
+  return (
+    <TaskRow direction="row" spacing={2} useFlexGap>
+      <TaskTitle variant="body2">{title}</TaskTitle>
+      {children}
+      <ToneCode variant="caption">{code}</ToneCode>
+    </TaskRow>
+  );
+}
 
 export default function CustomShorthand() {
   return (
     <ThemeProvider theme={theme}>
-      <Stack spacing={1} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-        {TASKS.map((task) => (
-          <Stack key={task.title} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
-            <Typography variant="body2" sx={{ width: 120 }}>
-              {task.title}
-            </Typography>
-            <Box sx={{ tone: task.tone, px: 1, borderRadius: 1, typography: 'body2' }}>{task.status}</Box>
-            <Typography variant="caption" sx={{ fontFamily: 'monospace' }}>
-              {`tone: '${task.tone}'`}
-            </Typography>
-          </Stack>
-        ))}
-      </Stack>
+      <Surface spacing={1}>
+        <TaskLine title="Write report" code="tone: 'success'">
+          <StatusBadge sx={{ tone: 'success' }}>Done</StatusBadge>
+        </TaskLine>
+        <TaskLine title="Review PR" code="tone: 'warning'">
+          <StatusBadge sx={{ tone: 'warning' }}>Waiting</StatusBadge>
+        </TaskLine>
+        <TaskLine title="Fix login bug" code="tone: 'error'">
+          <StatusBadge sx={{ tone: 'error' }}>Blocked</StatusBadge>
+        </TaskLine>
+        <TaskLine title="Plan sprint" code="tone: 'info'">
+          <StatusBadge sx={{ tone: 'info' }}>Next</StatusBadge>
+        </TaskLine>
+      </Surface>
     </ThemeProvider>
   );
 }

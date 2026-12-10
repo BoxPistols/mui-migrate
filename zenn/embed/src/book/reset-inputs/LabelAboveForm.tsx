@@ -1,14 +1,13 @@
 import Autocomplete from '@mui/material/Autocomplete';
-import Box from '@mui/material/Box';
 import MenuItem from '@mui/material/MenuItem';
+import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 
 const SMALL = { defaultProps: { size: 'small' } } as const;
 
-// label レシピと compact レシピ（入力欄のぶん）を合わせたテーマ。画面のコードは左右で同じ
+// labelのレシピとcompactのレシピ（入力欄のぶん）を合わせたテーマ。画面のコードは左右で同じ
 const reset = createTheme({
   components: {
     MuiTextField: SMALL,
@@ -40,17 +39,44 @@ const THEMES: { label: string; theme: Theme }[] = [
 
 const TAGS = ['Design', 'Finance', 'Support'];
 
+// 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする
+const Surface = styled(Stack)(({ theme }) => ({
+  flex: 1,
+  minWidth: 0,
+  padding: theme.spacing(2),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 面の見出し。どのテーマで描いたかを示す
+const ThemeName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 入力欄を2列に並べるフォーム
+const FormGrid = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  alignItems: 'start',
+  gap: theme.spacing(2),
+}));
+
+// フォームの幅いっぱいに置く入力欄
+const WideField = styled(TextField)({
+  gridColumn: '1 / -1',
+});
+
 export default function LabelAboveForm() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Stack direction="row" spacing={2} useFlexGap sx={{ width: '100%' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 2, bgcolor: 'background.default', color: 'text.primary', minWidth: 0 }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
-            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2, alignItems: 'start' }}>
-              <TextField label="Title" required placeholder="What needs doing" sx={{ gridColumn: '1 / -1' }} />
+          <Surface spacing={1.5}>
+            <ThemeName>{label}</ThemeName>
+            <FormGrid>
+              <WideField label="Title" required placeholder="What needs doing" />
               <TextField select label="Status" defaultValue="open">
                 <MenuItem value="open">Open</MenuItem>
                 <MenuItem value="done">Done</MenuItem>
@@ -62,10 +88,10 @@ export default function LabelAboveForm() {
                 renderInput={(params) => <TextField {...params} label="Tag" />}
               />
               <TextField label="Owner" defaultValue="Alex" disabled />
-            </Box>
-          </Box>
+            </FormGrid>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Stack>
   );
 }

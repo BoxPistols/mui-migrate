@@ -114,7 +114,7 @@ const TaskCard = styled('div')(({ theme }) => ({
 
 `createTheme()`が返すテーマの`vars`には、`var(--mui-palette-primary-main, #1976d2)`のように予備の値が付いています。`ThemeProvider`は、`generateThemeVars()`の結果で`vars`を置き換えるので、部品が受け取る`theme.vars`には予備の値が付きません（`var(--mui-palette-primary-main)`）。
 
-次の見本は、部品の中で`useTheme()`から読んだ値と、それを使って描いた箱です。
+次の見本の上の5行は、部品の中で`useTheme()`から読んだ値を、そのままの文字で出したものです。下の箱（`VarsSample`）は、`styled()`の中で同じ`theme.vars`の値を読み、地の色・文字の色・`font`に使っています。
 
 {{demo key-css-variables/ReadVars}}
 

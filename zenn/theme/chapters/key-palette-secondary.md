@@ -37,13 +37,13 @@ title: "テーマのキー：palette.secondary"
 - `color="secondary"`のPaginationで、選択中のページの地の色
 - `color="secondary"`のCheckbox、Radio、Switch、Sliderの色と、TextFieldのフォーカス中の枠とラベルの色
 
-`sx`では`color: 'secondary.main'`や`bgcolor: 'secondary.main'`と書けます。Typographyの`color="secondary"`もこの色です。`palette.text.secondary`（補助の文字の灰色）とは別の値なので、灰色の文字にしたいときは`color="textSecondary"`か`sx={{ color: 'text.secondary' }}`と書きます。
+自分の部品では、`styled()`の中で`theme.vars.palette.secondary.main`と読みます。1か所だけの調整では、`sx`に`color: 'secondary.main'`や`bgcolor: 'secondary.main'`と書けます。Typographyの`color="secondary"`もこの色です。`palette.text.secondary`（補助の文字の灰色）とは別の値なので、灰色の文字にしたいときは`color="textSecondary"`か`sx={{ color: 'text.secondary' }}`と書きます。
 
 ## `palette.secondary.light`
 
 `main`より明るい色です。既定値は、ライトが`#ba68c8`（`purple[300]`）、ダークが`#f3e5f5`（`purple[50]`）です。
 
-v9.6.0の部品で各色の`light`を読むのはAlertだけで、Alertの`color`の型には`secondary`がありません。そのため、型の通るコードで`palette.secondary.light`が部品の見た目に出ることはありません。`sx`から`bgcolor: 'secondary.light'`のように使うための色です。
+v9.6.0の部品で各色の`light`を読むのはAlertだけで、Alertの`color`の型には`secondary`がありません。そのため、型の通るコードで`palette.secondary.light`が部品の見た目に出ることはありません。自分の部品（`styled()`の中の`theme.vars.palette.secondary.light`）や、`sx`の`bgcolor: 'secondary.light'`から使うための色です。
 
 ## `palette.secondary.dark`
 

@@ -1,37 +1,53 @@
-import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import type { ReactNode } from 'react';
 
-// 既定のテーマのTextField。空でフォーカスが無いときだけ、ラベルが枠の中にある
+// 既定のテーマのTextField。空でフォーカスが無いときだけ、ラベルが枠の中にある。
+// この本が勧める形ではなく、MUIの既定の仕組みを説明するための見本
 const theme = createTheme();
+
+// 既定のテーマで描く面。状態を2列に並べる
+const Surface = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(3),
+  padding: theme.spacing(2),
+  color: (theme.vars ?? theme).palette.text.primary,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+}));
+
+// 1つの状態を置く場所
+const StateCell = styled('div')({
+  minWidth: 0,
+});
+
+// 状態の名前
+const StateName = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  display: 'block',
+  marginBottom: theme.spacing(1.5),
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
 
 function State({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Box sx={{ minWidth: 0 }}>
-      <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-        {label}
-      </Typography>
+    <StateCell>
+      <StateName>{label}</StateName>
       {children}
-    </Box>
+    </StateCell>
   );
 }
 
 export default function FloatingLabel() {
   return (
     <ThemeProvider theme={theme}>
-      <Box
-        sx={{
-          width: '100%',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-          gap: 3,
-          p: 2,
-          bgcolor: 'background.default',
-          color: 'text.primary',
-        }}
-      >
+      <Surface>
+        <Typography variant="subtitle2" sx={{ gridColumn: '1 / -1' }}>
+          Default theme: the label floats
+        </Typography>
         <State label="Empty: shrink=false">
           <TextField label="Assignee" fullWidth />
         </State>
@@ -45,7 +61,7 @@ export default function FloatingLabel() {
         <State label="Placeholder is hidden while empty">
           <TextField label="Assignee" placeholder="Type a name" fullWidth />
         </State>
-      </Box>
+      </Surface>
     </ThemeProvider>
   );
 }

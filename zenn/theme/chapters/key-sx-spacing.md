@@ -4,6 +4,8 @@ title: "テーマのキー：sxの余白（m・p・gap）"
 
 `unstable_sxConfig`は、`sx`のpropに書いたキーを、どのCSSのプロパティにし、テーマのどの値で読み替えるかを決める表です。この章では、そのうち余白のキー（`m`・`p`で始まる省略形、`margin`・`padding`で始まるプロパティ、`gap`・`rowGap`・`columnGap`）を説明します。どれも数値を渡すと`theme.spacing`で長さに直し、文字を渡すとそのままCSSにします。値はMaterial UI v9.6.0の既定のテーマのものです。表の全体の仕組みは「テーマのキー：unstable_sxConfigの仕組み」の章にあります。
 
+`sx`は1か所だけの調整のための書き方で、`.map()`で並べる要素や何度も使う見た目は、`styled()`で名前を付けた部品かテーマに書きます（「sx・styled・テーマの使い分け」）。この章は、`sx`に書いたキーがどう読み替えられるかを確かめるための資料です。
+
 ## キーの一覧
 
 {{keys unstable_sxConfig.m unstable_sxConfig.mt unstable_sxConfig.mr unstable_sxConfig.mb unstable_sxConfig.ml unstable_sxConfig.mx unstable_sxConfig.my unstable_sxConfig.p unstable_sxConfig.pt unstable_sxConfig.pr unstable_sxConfig.pb unstable_sxConfig.pl unstable_sxConfig.px unstable_sxConfig.py unstable_sxConfig.gap unstable_sxConfig.rowGap unstable_sxConfig.columnGap}}

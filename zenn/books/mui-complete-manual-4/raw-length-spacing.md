@@ -31,43 +31,86 @@ styledでは`theme.spacing(2)`と書きます。
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">Anti-pattern: p: '16px', mt: '13px'</code><div class="x3"><div class="x4"><div class="x5"><p class="x6">Review the pull request</p></div></div></div></div><div class="x1"><code class="x2">Correct: p: 2, mt: 1.5</code><div class="x3"><div class="x7"><div class="x5"><p class="x6">Review the pull request</p></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-light:#42a5f5;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-light:#e3f2fd;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x1{display:flex;flex-direction:column}.x2,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:12px;color:var(--mui-palette-text-secondary)}.x6{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x3{border:1px solid;border-color:var(--mui-palette-divider);border-radius:var(--mui-shape-borderRadius);overflow:hidden}.x4,.x7{background-color:var(--mui-palette-primary-light)}.x4{padding:16px;margin-top:13px}.x7{padding:calc(2 * var(--mui-spacing));margin-top:calc(1.5 * var(--mui-spacing))}.x5{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);padding-left:var(--mui-spacing);padding-right:var(--mui-spacing)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><span class="x2">Anti-pattern: p: '16px', mt: '13px'</span><div class="x3"><div class="x4"><div class="x5"><p class="x6">Review the pull request</p></div></div></div></div><div class="x1"><span class="x2">Correct: p: 2, mt: 1.5</span><div class="x3"><div class="x7"><div class="x5"><p class="x6">Review the pull request</p></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-light:#42a5f5;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-light:#e3f2fd;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x1{display:flex;flex-direction:column}.x2,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;color:var(--mui-palette-text-secondary)}.x6{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x3{border:1px solid;border-color:var(--mui-palette-divider);border-radius:4px;overflow:hidden}.x4,.x7{background-color:var(--mui-palette-primary-light)}.x4{padding:16px;margin-top:13px}.x7{padding:calc(2 * var(--mui-spacing));margin-top:calc(1.5 * var(--mui-spacing))}.x5{padding:0px var(--mui-spacing);background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
+:::details SpacingMultiples.tsx（コード、73行）
 ```tsx:SpacingMultiples.tsx
-import Box from '@mui/material/Box';
+// theme.varsの型を有効にする
+import type {} from '@mui/material/themeCssVarsAugmentation';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { SxProps, Theme } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 
-const COLUMNS: { label: string; sx: SxProps<Theme> }[] = [
-  { label: "Anti-pattern: p: '16px', mt: '13px'", sx: { p: '16px', mt: '13px' } },
-  { label: 'Correct: p: 2, mt: 1.5', sx: { p: 2, mt: 1.5 } },
-];
+// 2つの書き方を左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: theme.vars.palette.text.secondary,
+}));
+
+// 上の余白（mt）が見えるよう、外側に付ける枠
+const Frame = styled('div')(({ theme }) => ({
+  border: '1px solid',
+  borderColor: theme.vars.palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  overflow: 'hidden',
+}));
+
+// 余白（p）の範囲が見えるよう、色を付けた箱。pとmtは見本ごとにsxで渡す
+const SpacingBox = styled('div')(({ theme }) => ({
+  backgroundColor: theme.vars.palette.primary.light,
+}));
+
+// 余白の内側にある中身
+const Content = styled('div')(({ theme }) => ({
+  padding: theme.spacing(0, 1),
+  backgroundColor: theme.vars.palette.background.paper,
+  color: theme.vars.palette.text.primary,
+}));
+
+function TaskName() {
+  return (
+    <Content>
+      <Typography variant="body2">Review the pull request</Typography>
+    </Content>
+  );
+}
 
 // 色の付いた部分がp、枠の上端との隙間がmt。p: '16px'とp: 2は同じ16px、mt: '13px'は丸めてmt: 1.5（12px）にしたので1px狭い
 export default function SpacingMultiples() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
-      {COLUMNS.map((column) => (
-        <Stack key={column.label}>
-          <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-            {column.label}
-          </Typography>
-          {/* 上の余白（mt）が見えるよう、外側に枠を付ける */}
-          <Box sx={{ border: 1, borderColor: 'divider', borderRadius: 1, overflow: 'hidden' }}>
-            <Box sx={[{ bgcolor: 'primary.light' }, column.sx] as SxProps<Theme>}>
-              <Box sx={{ bgcolor: 'background.paper', color: 'text.primary', px: 1 }}>
-                <Typography variant="body2">Review the pull request</Typography>
-              </Box>
-            </Box>
-          </Box>
-        </Stack>
-      ))}
-    </Box>
+    <Columns>
+      <Stack>
+        <Caption variant="caption">{"Anti-pattern: p: '16px', mt: '13px'"}</Caption>
+        <Frame>
+          {/* 直す前の書き方。長さをpxの文字で直接書いている */}
+          <SpacingBox sx={{ p: '16px', mt: '13px' }}>
+            <TaskName />
+          </SpacingBox>
+        </Frame>
+      </Stack>
+      <Stack>
+        <Caption variant="caption">Correct: p: 2, mt: 1.5</Caption>
+        <Frame>
+          {/* 正解例の書き方。テーマの間隔（既定は8px）の倍数で書く */}
+          <SpacingBox sx={{ p: 2, mt: 1.5 }}>
+            <TaskName />
+          </SpacingBox>
+        </Frame>
+      </Stack>
+    </Columns>
   );
 }
 ```
+:::
 
 ## 確かめ方
 

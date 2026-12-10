@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import List from '@mui/material/List';
@@ -7,7 +6,7 @@ import ListItemText from '@mui/material/ListItemText';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme, type Theme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled, type Theme } from '@mui/material/styles';
 
 // 同じJSXを、既定のテーマと、defaultProps・styleOverridesを書いたテーマで描く
 const compact = createTheme({
@@ -29,9 +28,12 @@ const compact = createTheme({
       // slotPropsは、使う側で書いたslotPropsとスロットごとに混ぜられる
       defaultProps: {
         slotProps: {
-          primary: { sx: { fontWeight: 500 } },
           secondary: { variant: 'caption' },
         },
+      },
+      // どの画面でも同じにする見た目は、defaultPropsのsxでなくstyleOverridesに書く
+      styleOverrides: {
+        primary: ({ theme }) => ({ fontWeight: theme.typography.fontWeightMedium }),
       },
     },
   },
@@ -42,11 +44,37 @@ const COLUMNS: { label: string; theme: Theme }[] = [
   { label: 'defaultProps + styleOverrides', theme: compact },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地と文字の色で囲む箱。入れ子のテーマにはtheme.varsが無いので、(theme.vars ?? theme)で読む
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(1.5),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 等幅のコードのラベル。箱の1行めに置く
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  fontFamily: 'monospace',
+}));
+
 function Sample() {
   return (
     <Paper sx={{ p: 1.5 }}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1 }}>
-        <Typography sx={{ flex: 1, fontWeight: 500 }}>Tasks</Typography>
+        <Typography variant="subtitle1" component="p" sx={{ flex: 1, fontWeight: 'medium' }}>
+          Tasks
+        </Typography>
         <Chip label="3 open" />
         <Button variant="contained">Add task</Button>
       </Stack>
@@ -64,17 +92,15 @@ function Sample() {
 
 export default function DefaultProps() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {COLUMNS.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ p: 1.5, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 13 }}>
-              {label}
-            </Typography>
+          <Surface>
+            <CodeLabel>{label}</CodeLabel>
             <Sample />
-          </Box>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }

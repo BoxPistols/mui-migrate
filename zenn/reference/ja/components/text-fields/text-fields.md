@@ -17,6 +17,13 @@ original: "Text Field"
 - 細かく組み立てたいときは、`FormControl`・`InputLabel`・`Input`・`FormHelperText`などの小さなコンポーネントを直接使います
 :::
 
+:::annot
+補足：この本でのラベルの扱い
+- このページの見本は、公式のデモを既定のテーマで描いたものです。ラベルは枠の中から浮き上がります
+- この本が勧めるのは、ラベルを入力欄の外の上に置く形です。空の欄と値の入った欄でラベルの場所と大きさが変わらず、`placeholder`が空の欄でも見えます
+- 理由、得るものと失うもの、テーマの設定は、「MUIリセット：入力欄のラベルを枠の外に置く」の章（4冊め）にあります
+:::
+
 {{"component": "@mui/internal-core-docs/ComponentLinkHeader"}}
 
 ## 基本のTextField（Basic TextField）

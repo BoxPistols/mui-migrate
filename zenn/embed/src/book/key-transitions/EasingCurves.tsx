@@ -1,8 +1,8 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
 import type { Easing } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 const plain = createTheme();
 const NAMES: (keyof Easing)[] = ['easeInOut', 'easeOut', 'easeIn', 'sharp'];
@@ -29,17 +29,88 @@ function progress(value: string, t: number) {
 
 const SIZE = 96;
 const STEPS = Array.from({ length: 11 }, (_, index) => index / 10);
+const DOT_SIZE = 14;
+const RAIL_HEIGHT = 2;
+
+const CurveGrid = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(3),
+  width: '100%',
+}));
+
+const EasingItem = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
+// 線の色はcurrentColorで描くので、文字の色としてテーマの色を渡す
+const CurveChart = styled('svg')(({ theme }) => ({
+  width: SIZE,
+  height: SIZE,
+  flex: 'none',
+  color: (theme.vars ?? theme).palette.primary.main,
+}));
+
+const EasingDetails = styled('div')({
+  flex: '1 1 200px',
+  minWidth: 0,
+});
+
+// 名前と値は等幅で見せる。等幅の13pxと12pxに当たるvariantが無いので、大きさをここで決める
+const EasingName = styled(Typography)({
+  display: 'block',
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+const EasingValue = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  fontFamily: 'monospace',
+  fontSize: 12,
+  color: (theme.vars ?? theme).palette.text.secondary,
+})) as typeof Typography;
+
+// 点の中心が両端に来られるよう、左右を点の半分だけ空ける
+const DotTrack = styled('div')({
+  position: 'relative',
+  height: DOT_SIZE,
+  marginLeft: DOT_SIZE / 2,
+  marginRight: DOT_SIZE / 2,
+});
+
+const DotRail = styled('div')(({ theme }) => ({
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  top: (DOT_SIZE - RAIL_HEIGHT) / 2,
+  height: RAIL_HEIGHT,
+  backgroundColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// 点の位置（--progress）と濃さ（--opacity）は時刻ごとに違うので、CSS変数で受け取る
+const Dot = styled('div')(({ theme }) => ({
+  position: 'absolute',
+  top: 0,
+  left: `calc(var(--progress) - ${DOT_SIZE / 2}px)`,
+  width: DOT_SIZE,
+  height: DOT_SIZE,
+  borderRadius: '50%',
+  backgroundColor: (theme.vars ?? theme).palette.primary.main,
+  opacity: 'var(--opacity)',
+}));
 
 export default function EasingCurves() {
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 3, width: '100%' }}>
+    <CurveGrid>
       {NAMES.map((name) => {
         const value = plain.transitions.easing[name];
         const { x1, y1, x2, y2 } = parse(value);
         return (
-          <Stack key={name} direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+          <EasingItem key={name} direction="row" spacing={2} useFlexGap>
             {/* 横が時間、縦が進み具合の曲線。点線は一定の速さ（linear） */}
-            <Box component="svg" viewBox={`-4 -4 ${SIZE + 8} ${SIZE + 8}`} sx={{ width: SIZE, height: SIZE, flex: 'none', color: 'primary.main' }} aria-label={`${name} curve`}>
+            <CurveChart viewBox={`-4 -4 ${SIZE + 8} ${SIZE + 8}`} aria-label={`${name} curve`}>
               <rect x={0} y={0} width={SIZE} height={SIZE} fill="none" stroke="currentColor" strokeOpacity={0.25} />
               <line x1={0} y1={SIZE} x2={SIZE} y2={0} stroke="currentColor" strokeOpacity={0.4} strokeDasharray="3 3" />
               <path
@@ -48,37 +119,21 @@ export default function EasingCurves() {
                 stroke="currentColor"
                 strokeWidth={2.5}
               />
-            </Box>
-            <Box sx={{ flex: '1 1 200px', minWidth: 0 }}>
-              <Typography component="code" sx={{ display: 'block', fontFamily: 'monospace', fontSize: 13 }}>
-                easing.{name}
-              </Typography>
-              <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-                {value}
-              </Typography>
+            </CurveChart>
+            <EasingDetails>
+              <EasingName component="code">easing.{name}</EasingName>
+              <EasingValue component="code">{value}</EasingValue>
               {/* 同じ間隔の時刻（0.1ごと）に、点がどこまで進んでいるか */}
-              <Box sx={{ position: 'relative', height: 14, mx: '7px' }}>
-                <Box sx={{ position: 'absolute', left: 0, right: 0, top: 6, height: 2, bgcolor: 'divider' }} />
+              <DotTrack>
+                <DotRail />
                 {STEPS.map((t) => (
-                  <Box
-                    key={t}
-                    sx={{
-                      position: 'absolute',
-                      top: 0,
-                      left: `calc(${progress(value, t) * 100}% - 7px)`,
-                      width: 14,
-                      height: 14,
-                      borderRadius: '50%',
-                      bgcolor: 'primary.main',
-                      opacity: 0.35 + t * 0.65,
-                    }}
-                  />
+                  <Dot key={t} style={{ '--progress': `${progress(value, t) * 100}%`, '--opacity': 0.35 + t * 0.65 } as CSSProperties} />
                 ))}
-              </Box>
-            </Box>
-          </Stack>
+              </DotTrack>
+            </EasingDetails>
+          </EasingItem>
         );
       })}
-    </Box>
+    </CurveGrid>
   );
 }

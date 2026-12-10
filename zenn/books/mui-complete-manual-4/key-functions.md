@@ -43,51 +43,89 @@ const TaskCard = styled('div')(({ theme }) => [
 
 CSSテーマ変数を使うときは、どちらのモードのスタイルもCSSに書かれ、セレクターかメディアクエリで切り替わります。CSSテーマ変数を使わないときは、テーマの`palette.mode`と比べて、当てるかどうかがその場で決まります。
 
-次の見本は、同じ`sx`を、`palette.mode`の違う2つのテーマで描いたものです。
+次の見本は、同じ`styled()`の部品を、`palette.mode`の違う2つのテーマで描いたものです。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">palette.mode: 'light'</code><div class="x3">Review PR (due today)</div></div><div class="x4"><code class="x2">palette.mode: 'dark'</code><div class="x5">Review PR (due today)</div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.x1,.x4{width:300px;max-width:100%;padding:16px;border-radius:4px}.x1{background-color:#fff;color:rgba(0,0,0,0.87)}.x4{background-color:#121212;color:#fff}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;margin-bottom:12px;font-family:monospace;font-size:13px}.x3,.x5{padding:12px;border-radius:4px;border:2px solid;border-color:#1565c0;background-color:#e3f2fd;color:#0d47a1}.x5{border-color:#90caf9;background-color:#0d2a4a;color:#e3f2fd}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">palette.mode: 'light'</code><div class="x3">Review PR (due today)</div></div><div class="x4"><code class="x2">palette.mode: 'dark'</code><div class="x5">Review PR (due today)</div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.x1,.x4{width:300px;max-width:100%;padding:16px;border-radius:4px}.x1{background-color:#fff;color:rgba(0,0,0,0.87)}.x4{background-color:#121212;color:#fff}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;margin-bottom:12px;font-family:monospace;font-size:13px}.x3,.x5{padding:12px;border-radius:4px;border:2px solid}.x3{border-color:#1565c0;background-color:#e3f2fd;color:#0d47a1}.x5{border-color:#90caf9;background-color:#0d2a4a;color:#e3f2fd}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
 ```
 
+:::details ApplyStyles.tsx（コード、58行）
 ```tsx:ApplyStyles.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { blue } from '@mui/material/colors';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
-// 同じsxを、palette.modeの違う2つのテーマで描く
+// 同じ部品を、palette.modeの違う2つのテーマで描く
 const THEMES = [
   { label: "palette.mode: 'light'", theme: createTheme({ palette: { mode: 'light' } }) },
   { label: "palette.mode: 'dark'", theme: createTheme({ palette: { mode: 'dark' } }) },
 ];
+
+const SURFACE_WIDTH = 300;
+// ダークのときの地の色。テーマにも色の一覧（blue）にも無い色なので、名前を付けて置く
+const DARK_NOTICE_BACKGROUND = '#0d2a4a';
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  width: SURFACE_WIDTH,
+  maxWidth: '100%',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// テーマの設定は等幅で見せる。等幅の13pxに当たるvariantが無いので、大きさをここで決める
+const ThemeLabel = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1.5),
+  fontFamily: 'monospace',
+  fontSize: 13,
+})) as typeof Typography;
+
+const DueNotice = styled('div')(({ theme }) => ({
+  padding: theme.spacing(1.5),
+  borderRadius: theme.shape.borderRadius,
+  border: '2px solid',
+  borderColor: blue[800],
+  backgroundColor: blue[50],
+  color: blue[900],
+  // 明るいときのスタイルのあとに広げて置く。モードがdarkのときだけ、この中のスタイルが当たる
+  ...theme.applyStyles('dark', { borderColor: blue[200], backgroundColor: DARK_NOTICE_BACKGROUND, color: blue[50] }),
+}));
 
 export default function ApplyStyles() {
   return (
     <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ width: 300, maxWidth: '100%', p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ display: 'block', mb: 1.5, fontFamily: 'monospace', fontSize: 13 }}>
-              {label}
-            </Typography>
-            <Box
-              sx={[
-                { p: 1.5, borderRadius: 1, border: 2, borderColor: '#1565c0', bgcolor: '#e3f2fd', color: '#0d47a1' },
-                // 配列の最後に置く。モードがdarkのときだけ、この中のスタイルが当たる
-                (t) => t.applyStyles('dark', { borderColor: '#90caf9', bgcolor: '#0d2a4a', color: '#e3f2fd' }),
-              ]}
-            >
-              Review PR (due today)
-            </Box>
-          </Box>
+          <Surface>
+            <ThemeLabel component="code">{label}</ThemeLabel>
+            <DueNotice>Review PR (due today)</DueNotice>
+          </Surface>
         </ThemeProvider>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
-`sx`では、テーマを受け取る関数の中で呼びます。`@mui/system`の説明では、オブジェクトのスプレッド構文（`...`）で混ぜずに、配列で並べて最後に置くことが勧められています。CSSテーマ変数を使うときは、`applyStyles()`のスタイルのほうが詳細度が高くなるため、後から上書きするスタイルも`applyStyles()`で書く必要があります。
+`styled()`の中では、明るいときのスタイルのあとに、戻り値をスプレッド構文（`...`）で広げます。見本の`DueNotice`と同じ書き方です。テーマの色で表せるところは`theme.vars.palette`のキーで書けばモードに合わせて切り替わるので、`applyStyles()`を使うのは、モードごとに別の値を書く必要があるときです。
+
+```tsx
+import { styled } from '@mui/material/styles';
+
+const DueNotice = styled('div')(({ theme }) => ({
+  backgroundColor: '#e3f2fd',
+  ...theme.applyStyles('dark', { backgroundColor: '#0d2a4a' }),
+}));
+
+<DueNotice>Review PR (due today)</DueNotice>;
+```
+
+1か所だけの調整を`sx`で書くときは、テーマを受け取る関数の中で呼びます。`@mui/system`の説明では、`sx`ではオブジェクトのスプレッド構文で混ぜずに、配列で並べて最後に置くことが勧められています。
 
 ```tsx
 import Box from '@mui/material/Box';
@@ -99,6 +137,8 @@ import Box from '@mui/material/Box';
   ]}
 />
 ```
+
+CSSテーマ変数を使うときは、`applyStyles()`のスタイルのほうが詳細度が高くなるため、後から上書きするスタイルも`applyStyles()`で書く必要があります。
 
 v9.6.0の部品では、AppBar、Avatar、Breadcrumbs（省略の印のボタン）、FilledInput、OutlinedInput、Slider、StepButtonのスタイルで使われています。
 
@@ -118,44 +158,62 @@ v9.6.0の部品では、AppBar、Avatar、Breadcrumbs（省略の印のボタン
 `outset`は`theme.focusVisible`の値をそのまま返します。`inset`は、`outlineOffset`を線の太さのぶん内側にし、`boxShadow`に`inset`を付けたものです。`focusVisible`に`insetOverrides`を渡すと、`inset`のときだけ、そのスタイルが上に重なります。線の色は、CSSテーマ変数を使うときは`var(--mui-palette-primary-main)`になります。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">applyFocusVisible('outset')</code><div class="x3">Write report</div></div><div class="x1"><code class="x2">applyFocusVisible('inset')</code><div class="x4">Write report</div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:row;gap:24px;flex-wrap:wrap;padding:16px;border-radius:4px;background-color:#fff}.x1{flex-direction:column}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:13px;color:rgba(0,0,0,0.87)}.x3,.x4{width:200px;padding-left:16px;padding-right:16px;padding-top:12px;padding-bottom:12px;border-radius:4px;background-color:rgba(0,0,0,0.04);color:rgba(0,0,0,0.87);font-size:14px;outline-style:solid;outline-color:#1976d2;outline-width:2px}.x3{outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.x4{outline-offset:-2px;box-shadow:inset var(--_focusVisible-shadow,0 0)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:8px}</style>
+<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">applyFocusVisible('outset')</code><div class="x3">Write report</div></div><div class="x1"><code class="x2">applyFocusVisible('inset')</code><div class="x4">Write report</div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:row;gap:24px;flex-wrap:wrap;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x1{flex-direction:column}.x2{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:13px}.x3,.x4{width:200px;padding:12px 16px;border-radius:4px;background-color:rgba(0,0,0,0.04);font-size:14px;outline-style:solid;outline-color:#1976d2;outline-width:2px}.x3{outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.x4{outline-offset:-2px;box-shadow:inset var(--_focusVisible-shadow,0 0)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:8px}</style>
 ```
 
+:::details FocusRing.tsx（コード、49行）
 ```tsx:FocusRing.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 // focusVisibleを有効にしたテーマ。applyFocusVisible() はフォーカスの線のスタイルを返す
 const theme = createTheme({ focusVisible: true });
 const POSITIONS = ['outset', 'inset'] as const;
 
+const TASK_WIDTH = 200;
+
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled(Stack)(({ theme }) => ({
+  flexWrap: 'wrap',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 関数の呼び方は等幅で見せる。等幅の13pxに当たるvariantが無いので、大きさをここで決める
+const FunctionCall = styled(Typography)({
+  fontFamily: 'monospace',
+  fontSize: 13,
+}) as typeof Typography;
+
+const FocusedTask = styled('div', { shouldForwardProp: (prop) => prop !== 'ring' })<{ ring: (typeof POSITIONS)[number] }>(({ theme }) => ({
+  width: TASK_WIDTH,
+  padding: theme.spacing(1.5, 2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.action.hover,
+  fontSize: 14,
+  // 見本ではフォーカスできないので、:focus-visibleのときのスタイルを最初から当てる
+  variants: POSITIONS.map((ring) => ({ props: { ring }, style: theme.applyFocusVisible(ring) })),
+}));
+
 export default function FocusRing() {
   return (
     <ThemeProvider theme={theme}>
-      <Stack direction="row" spacing={3} useFlexGap sx={{ flexWrap: 'wrap', p: 2, borderRadius: 1, bgcolor: 'background.default' }}>
+      <Surface direction="row" spacing={3} useFlexGap>
         {POSITIONS.map((position) => (
           <Stack key={position} spacing={1}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 13, color: 'text.primary' }}>
-              applyFocusVisible(&apos;{position}&apos;)
-            </Typography>
-            {/* 見本ではフォーカスできないので、:focus-visibleのときのスタイルを最初から当てる */}
-            <Box
-              sx={[
-                { width: 200, px: 2, py: 1.5, borderRadius: 1, bgcolor: 'action.hover', color: 'text.primary', fontSize: 14 },
-                (t) => t.applyFocusVisible(position),
-              ]}
-            >
-              Write report
-            </Box>
+            <FunctionCall component="code">applyFocusVisible(&apos;{position}&apos;)</FunctionCall>
+            <FocusedTask ring={position}>Write report</FocusedTask>
           </Stack>
         ))}
-      </Stack>
+      </Surface>
     </ThemeProvider>
   );
 }
 ```
+:::
 
 v9.6.0の部品では、内側に線を描く部品が`applyFocusVisible('inset')`を使っています。Autocompleteの候補の行、BottomNavigationAction、CardActionArea、DialogContent、Input、ListItemButton、MenuItem、Tab、TablePaginationのボタンです。外側に描く部品は、`theme.focusVisible`を直接使っています。
 
@@ -216,14 +274,15 @@ CSSテーマ変数を使うときは、`var(--mui-palette-primary-main)`のよ�
 次の見本は、`palette.primary.main`（`#1976d2`）に3つの関数を当てた色です。`alpha`の色は、白と黒の縞の上に塗っています。
 
 ```html-embed
-<div class="mui-demo"><div class="x0"><div><code class="x1">theme.alpha('#1976d2', n)</code><div class="x2"><div class="x3"><div class="x4"></div><code class="x5">n = 0.08<br>rgba(25, 118, 210, 0.08)</code></div><div class="x3"><div class="x6"></div><code class="x5">n = 0.38<br>rgba(25, 118, 210, 0.38)</code></div><div class="x3"><div class="x7"></div><code class="x5">n = 0.6<br>rgba(25, 118, 210, 0.6)</code></div><div class="x3"><div class="x8"></div><code class="x5">n = 1<br>rgba(25, 118, 210, 1)</code></div></div></div><div><code class="x1">theme.lighten('#1976d2', n)</code><div class="x2"><div class="x3"><div class="x9"></div><code class="x5">n = 0.2<br>rgb(71, 145, 219)</code></div><div class="x3"><div class="xa"></div><code class="x5">n = 0.4<br>rgb(117, 172, 228)</code></div><div class="x3"><div class="xb"></div><code class="x5">n = 0.62<br>rgb(167, 202, 237)</code></div><div class="x3"><div class="xc"></div><code class="x5">n = 0.88<br>rgb(227, 238, 249)</code></div></div></div><div><code class="x1">theme.darken('#1976d2', n)</code><div class="x2"><div class="x3"><div class="xd"></div><code class="x5">n = 0.2<br>rgb(20, 94, 168)</code></div><div class="x3"><div class="xe"></div><code class="x5">n = 0.4<br>rgb(15, 70, 126)</code></div><div class="x3"><div class="xf"></div><code class="x5">n = 0.5<br>rgb(12, 59, 105)</code></div><div class="x3"><div class="xg"></div><code class="x5">n = 0.68<br>rgb(7, 37, 67)</code></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x3,.x2{display:flex}.x0,.x3{flex-direction:column}.x3{width:140px}.x2{flex-direction:row;gap:var(--mui-spacing);flex-wrap:wrap}.x1,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x1{display:block;margin-bottom:var(--mui-spacing);font-family:monospace;font-size:13px}.x5{font-family:monospace;font-size:12px}.x4,.x6,.x7,.x8,.x9,.xa,.xb,.xc,.xd,.xe,.xf,.xg{height:40px;border-radius:var(--mui-shape-borderRadius);border:1px solid;border-color:var(--mui-palette-divider)}.x4{background-image:linear-gradient(rgba(25,118,210,0.08),rgba(25,118,210,0.08)),linear-gradient(90deg,#fff 50%,#000 50%)}.x6{background-image:linear-gradient(rgba(25,118,210,0.38),rgba(25,118,210,0.38)),linear-gradient(90deg,#fff 50%,#000 50%)}.x7{background-image:linear-gradient(rgba(25,118,210,0.6),rgba(25,118,210,0.6)),linear-gradient(90deg,#fff 50%,#000 50%)}.x8{background-image:linear-gradient(rgba(25,118,210,1),rgba(25,118,210,1)),linear-gradient(90deg,#fff 50%,#000 50%)}.x9{background-image:linear-gradient(rgb(71,145,219),rgb(71,145,219)),linear-gradient(90deg,#fff 50%,#000 50%)}.xa{background-image:linear-gradient(rgb(117,172,228),rgb(117,172,228)),linear-gradient(90deg,#fff 50%,#000 50%)}.xb{background-image:linear-gradient(rgb(167,202,237),rgb(167,202,237)),linear-gradient(90deg,#fff 50%,#000 50%)}.xc{background-image:linear-gradient(rgb(227,238,249),rgb(227,238,249)),linear-gradient(90deg,#fff 50%,#000 50%)}.xd{background-image:linear-gradient(rgb(20,94,168),rgb(20,94,168)),linear-gradient(90deg,#fff 50%,#000 50%)}.xe{background-image:linear-gradient(rgb(15,70,126),rgb(15,70,126)),linear-gradient(90deg,#fff 50%,#000 50%)}.xf{background-image:linear-gradient(rgb(12,59,105),rgb(12,59,105)),linear-gradient(90deg,#fff 50%,#000 50%)}.xg{background-image:linear-gradient(rgb(7,37,67),rgb(7,37,67)),linear-gradient(90deg,#fff 50%,#000 50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:calc(0.5 * var(--mui-spacing))}</style>
+<div class="mui-demo"><div class="x0"><div><code class="x1">theme.alpha('#1976d2', n)</code><div class="x2"><div class="x3"><div class="x4" style="--result: rgba(25, 118, 210, 0.08);"></div><code class="x5">n = 0.08<br>rgba(25, 118, 210, 0.08)</code></div><div class="x3"><div class="x4" style="--result: rgba(25, 118, 210, 0.38);"></div><code class="x5">n = 0.38<br>rgba(25, 118, 210, 0.38)</code></div><div class="x3"><div class="x4" style="--result: rgba(25, 118, 210, 0.6);"></div><code class="x5">n = 0.6<br>rgba(25, 118, 210, 0.6)</code></div><div class="x3"><div class="x4" style="--result: rgba(25, 118, 210, 1);"></div><code class="x5">n = 1<br>rgba(25, 118, 210, 1)</code></div></div></div><div><code class="x1">theme.lighten('#1976d2', n)</code><div class="x2"><div class="x3"><div class="x4" style="--result: rgb(71, 145, 219);"></div><code class="x5">n = 0.2<br>rgb(71, 145, 219)</code></div><div class="x3"><div class="x4" style="--result: rgb(117, 172, 228);"></div><code class="x5">n = 0.4<br>rgb(117, 172, 228)</code></div><div class="x3"><div class="x4" style="--result: rgb(167, 202, 237);"></div><code class="x5">n = 0.62<br>rgb(167, 202, 237)</code></div><div class="x3"><div class="x4" style="--result: rgb(227, 238, 249);"></div><code class="x5">n = 0.88<br>rgb(227, 238, 249)</code></div></div></div><div><code class="x1">theme.darken('#1976d2', n)</code><div class="x2"><div class="x3"><div class="x4" style="--result: rgb(20, 94, 168);"></div><code class="x5">n = 0.2<br>rgb(20, 94, 168)</code></div><div class="x3"><div class="x4" style="--result: rgb(15, 70, 126);"></div><code class="x5">n = 0.4<br>rgb(15, 70, 126)</code></div><div class="x3"><div class="x4" style="--result: rgb(12, 59, 105);"></div><code class="x5">n = 0.5<br>rgb(12, 59, 105)</code></div><div class="x3"><div class="x4" style="--result: rgb(7, 37, 67);"></div><code class="x5">n = 0.68<br>rgb(7, 37, 67)</code></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-common-black:#000;--mui-palette-common-white:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-common-black:#000;--mui-palette-common-white:#fff;--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x3,.x2{display:flex}.x0,.x3{flex-direction:column}.x3{width:140px}.x2{flex-direction:row;gap:var(--mui-spacing);flex-wrap:wrap}.x1,.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x1{display:block;margin-bottom:var(--mui-spacing);font-family:monospace;font-size:13px}.x5{font-family:monospace;font-size:12px}.x4{height:40px;border-radius:4px;border:1px solid;border-color:var(--mui-palette-divider);background-image:linear-gradient(var(--result),var(--result)),linear-gradient(90deg,var(--mui-palette-common-white) 50%,var(--mui-palette-common-black) 50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:calc(0.5 * var(--mui-spacing))}</style>
 ```
 
+:::details ColorFunctions.tsx（コード、76行）
 ```tsx:ColorFunctions.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { createTheme } from '@mui/material/styles';
+import { createTheme, styled } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 // 色の文字は、CSSテーマ変数を使わない既定のテーマで計算する
 const plain = createTheme();
@@ -235,44 +294,69 @@ const ROWS = [
   { name: 'darken', coefficients: [0.2, 0.4, 0.5, 0.68], apply: (c: number) => plain.darken(BASE, c) },
 ];
 
+const SWATCH_WIDTH = 140;
+const SWATCH_HEIGHT = 40;
+
+// 関数の呼び方と結果は等幅で見せる。等幅の13pxと12pxに当たるvariantが無いので、大きさをここで決める
+const FunctionCall = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  marginBottom: theme.spacing(1),
+  fontFamily: 'monospace',
+  fontSize: 13,
+})) as typeof Typography;
+
+const ResultValue = styled(Typography)({
+  fontFamily: 'monospace',
+  fontSize: 12,
+}) as typeof Typography;
+
+const SwatchRow = styled(Stack)({
+  flexWrap: 'wrap',
+});
+
+const SwatchColumn = styled(Stack)({
+  width: SWATCH_WIDTH,
+});
+
+// alphaの透け具合が分かるように、白と黒の縞の上に塗る。塗る色（--result）は係数ごとに違うので、CSS変数で受け取る
+const ColorSwatch = styled('div')(({ theme }) => ({
+  height: SWATCH_HEIGHT,
+  borderRadius: theme.shape.borderRadius,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  backgroundImage: `linear-gradient(var(--result), var(--result)), linear-gradient(90deg, ${(theme.vars ?? theme).palette.common.white} 50%, ${(theme.vars ?? theme).palette.common.black} 50%)`,
+}));
+
 export default function ColorFunctions() {
   return (
     <Stack spacing={2}>
       {ROWS.map((row) => (
-        <Box key={row.name}>
-          <Typography component="code" sx={{ display: 'block', mb: 1, fontFamily: 'monospace', fontSize: 13 }}>
+        <div key={row.name}>
+          <FunctionCall component="code">
             theme.{row.name}(&apos;{BASE}&apos;, n)
-          </Typography>
-          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          </FunctionCall>
+          <SwatchRow direction="row" spacing={1} useFlexGap>
             {row.coefficients.map((coefficient) => {
               const color = row.apply(coefficient);
               return (
-                <Stack key={coefficient} spacing={0.5} sx={{ width: 140 }}>
-                  {/* alphaの透け具合が分かるように、白と黒の縞の上に塗る */}
-                  <Box
-                    sx={{
-                      height: 40,
-                      borderRadius: 1,
-                      border: 1,
-                      borderColor: 'divider',
-                      backgroundImage: `linear-gradient(${color}, ${color}), linear-gradient(90deg, #fff 50%, #000 50%)`,
-                    }}
-                  />
-                  <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12 }}>
+                <SwatchColumn key={coefficient} spacing={0.5}>
+                  <ColorSwatch style={{ '--result': color } as CSSProperties} />
+                  <ResultValue component="code">
                     n = {coefficient}
                     <br />
                     {color}
-                  </Typography>
-                </Stack>
+                  </ResultValue>
+                </SwatchColumn>
               );
             })}
-          </Stack>
-        </Box>
+          </SwatchRow>
+        </div>
       ))}
     </Stack>
   );
 }
 ```
+:::
 
 ## `unstable_sx`
 

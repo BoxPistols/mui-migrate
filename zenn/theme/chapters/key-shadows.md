@@ -8,7 +8,7 @@ title: "テーマのキー：shadows"
 
 ### 何を決める値か
 
-`theme.shadows[n]`が、`n`番めの影の`box-shadow`の値です。既定値は、ライトとダークで同じです。1番めから24番めは、3つの影を重ねた値です。
+`theme.shadows[n]`が、`n`番めの影の`box-shadow`の値です。既定値はライトとダークで同じです。1番めから24番めは、3つの影を重ねた値です。
 
 - 1つめ：まっすぐ下に落ちる、濃さ`0.2`の影
 - 2つめ：少しぼかした、濃さ`0.14`の影
@@ -44,7 +44,7 @@ title: "テーマのキー：shadows"
 | 23 | `0px 11px 14px -7px rgba(0,0,0,0.2),0px 23px 36px 3px rgba(0,0,0,0.14),0px 9px 44px 8px rgba(0,0,0,0.12)` |
 | 24 | `0px 11px 15px -7px rgba(0,0,0,0.2),0px 24px 38px 3px rgba(0,0,0,0.14),0px 9px 46px 8px rgba(0,0,0,0.12)` |
 
-次の見本は、25段を同じ大きさの箱に順に当てたものです。`sx`に`boxShadow: 3`のように数を書くと、`theme.shadows[3]`の値になります。
+次の見本は、25段を同じ大きさの箱に順に当てたものです。見本の`ShadowTile`は、`styled()`の中で`shadows`の配列から段の値を読んでいます。1か所だけの調整では、`sx`に`boxShadow: 3`のように数を書くと、`theme.shadows[3]`の値になります。
 
 {{demo key-shadows/AllShadows}}
 

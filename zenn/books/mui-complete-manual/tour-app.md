@@ -314,7 +314,7 @@ MUIの部品は、キーボードの操作やARIAのロールの多くを部品�
 | 部品 | MUIが用意していること | 使う側が指定すること |
 | --- | --- | --- |
 | Dialog（Modal） | フォーカスを中身へ移し、閉じるまで中に留める。適切なARIAのロールを自動で付ける。背面の操作を止める | 題を指す`aria-labelledby`。説明があれば`aria-describedby`。確認を求める警告には`role="alertdialog"` |
-| TextField | `id`を渡すと、ラベルと補足の文を入力欄に結び付ける | 一意の`id`。FormControlで組み立てるときは`InputLabel`の`htmlFor`と、入力の`aria-describedby` |
+| TextField | `id`を渡すと、ラベルと補足の文を入力欄に結び付ける | 一意の`id`。FormControlで組み立てるときは、ラベル（`FormLabel`か`InputLabel`）の`htmlFor`と、入力の`aria-describedby` |
 | Tabs | タブの間のフォーカスとキーボードの操作。既定は矢印キーで移ってから選ぶ手動の方式 | Tabsの`aria-label`か`aria-labelledby`。各Tabと`role="tabpanel"`のパネルを`id`、`aria-controls`、`aria-labelledby`で結ぶ |
 | Tooltip | 表示中は中身を子の要素に自動で結び付ける。既定では子のラベルになる。ポインタを中身へ動かしても閉じない | 子がすでに見える文字か`aria-label`を持つなら`describeChild`で説明として結ぶ。子はフォーカスでき、ポインタを当てられる要素にする |
 | IconButton | `focusVisible`を有効にしたときのフォーカスの輪郭 | `aria-label`で名前を付ける（公式の例はすべて付けている） |
@@ -393,49 +393,73 @@ export const theme = createTheme({
 ```
 
 ```html-embed
-<div class="mui-demo"><div class="x6"><div class="x7"><code class="x8">createTheme()</code><div class="x9"><span class="Mui-focusVisible x0" role="button" style="text-align: center;">Add task</span><span class="Mui-focusVisible x1" role="button" style="text-align: center;">Cancel</span><span class="Mui-focusVisible x2" aria-label="Delete Review PR" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><div class="Mui-focusVisible xb" tabindex="0" role="button"><span class="xc">In progress</span></div></div></div><div class="x7"><code class="x8">focusVisible: true</code><div class="x9"><span class="Mui-focusVisible x3" role="button" style="text-align: center;">Add task</span><span class="Mui-focusVisible x4" role="button" style="text-align: center;">Cancel</span><span class="Mui-focusVisible x5" aria-label="Delete Review PR" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><div class="Mui-focusVisible xd" tabindex="0" role="button"><span class="xc">In progress</span></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x3,.x1,.x4{--variant-textColor:#1976d2;--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0,.x3{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1,.x4{border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x2,.x5,.xb,.xd{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent}.x2,.x5{border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:rgba(0,0,0,0.54)}.xb,.xd{border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.mui-demo{justify-content:center;padding:24px;display:flex}.x6{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x7,.x9{display:flex}.x7{flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x9{flex-direction:row;gap:16px;flex-wrap:wrap;align-items:center}.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.xa{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xc{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x7>:not(style):not(style){margin:0}.x7>:not(style)~:not(style){margin-top:16px}.x0.Mui-focusVisible{box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12)}.xb.Mui-focusVisible{background-color:rgba(0,0,0,0.2)}.x3.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.x3.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12),var(--_focusVisible-shadow,0 0)}.x4.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.x5.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.xd.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}</style>
+<div class="mui-demo"><div class="x6"><div class="x7"><span class="x8">createTheme()</span><div class="x9"><span class="Mui-focusVisible x0" role="button" style="text-align: center;">Add task</span><span class="Mui-focusVisible x1" role="button" style="text-align: center;">Cancel</span><span class="Mui-focusVisible x2" aria-label="Delete Review PR" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><div class="Mui-focusVisible xb" tabindex="0" role="button"><span class="xc">In progress</span></div></div></div><div class="x7"><span class="x8">focusVisible: true</span><div class="x9"><span class="Mui-focusVisible x3" role="button" style="text-align: center;">Add task</span><span class="Mui-focusVisible x4" role="button" style="text-align: center;">Cancel</span><span class="Mui-focusVisible x5" aria-label="Delete Review PR" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><div class="Mui-focusVisible xd" tabindex="0" role="button"><span class="xc">In progress</span></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x3,.x1,.x4{--variant-textColor:#1976d2;--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0,.x3{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1,.x4{border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x2,.x5,.xb,.xd{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent}.x2,.x5{border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:rgba(0,0,0,0.54)}.xb,.xd{border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.mui-demo{justify-content:center;padding:24px;display:flex}.x6{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x7,.x9{display:flex}.x7{flex-direction:column;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x9{flex-direction:row;gap:16px;flex-wrap:wrap;align-items:center}.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;font-family:monospace;color:rgba(0,0,0,0.6)}.xa{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xc{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x7>:not(style):not(style){margin:0}.x7>:not(style)~:not(style){margin-top:16px}.x0.Mui-focusVisible{box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12)}.xb.Mui-focusVisible{background-color:rgba(0,0,0,0.2)}.x3.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.x3.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12),var(--_focusVisible-shadow,0 0)}.x4.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.x5.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}.xd.Mui-focusVisible{outline-style:solid;outline-color:#1976d2;outline-width:2px;outline-offset:2px;box-shadow:var(--_focusVisible-shadow,0 0)}</style>
 ```
 
+:::details FocusVisible.tsx（コード、60行）
 ```tsx:FocusVisible.tsx
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 const THEMES = [
   { label: 'createTheme()', theme: createTheme() },
   { label: 'focusVisible: true', theme: createTheme({ focusVisible: true, palette: { contrastThreshold: 4.5 } }) },
 ];
 
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で描く面
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// フォーカスの印を見比べる部品の並び
+const Controls = styled(Stack)({ flexWrap: 'wrap', alignItems: 'center' });
+
 // 見本は動かないので、キーボードでフォーカスされた状態をclassName="Mui-focusVisible"で最初から描く
 export default function FocusVisible() {
   return (
-    <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 2 }}>
+    <Columns>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Stack spacing={2} sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
-            <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+          <Surface spacing={2}>
+            <Caption variant="caption">{label}</Caption>
+            <Controls direction="row" spacing={2} useFlexGap>
               <Button variant="contained" className="Mui-focusVisible">Add task</Button>
               <Button className="Mui-focusVisible">Cancel</Button>
               <IconButton aria-label="Delete Review PR" className="Mui-focusVisible">
                 <DeleteIcon />
               </IconButton>
               <Chip label="In progress" onClick={() => {}} className="Mui-focusVisible" />
-            </Stack>
-          </Stack>
+            </Controls>
+          </Surface>
         </ThemeProvider>
       ))}
-    </Box>
+    </Columns>
   );
 }
 ```
+:::
 
 公式のページに書かれている調整は次のとおりです。
 
@@ -513,18 +537,16 @@ export const theme = createTheme(
 
 作ったテーマは、いつもどおり`ThemeProvider`でアプリを包んで渡します。公式のページの例では、TablePaginationの1ページの行数や件数の表示が、渡したlocaleの言語に変わります。
 
-公式のページに書かれている注意は次のとおりです。
-
 ```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><code class="x4">createTheme()</code><div class="x5"><div class="x6"><div class="x7"></div><p id="_r_3_" class="x8">Rows per page:</p><div class="MuiInputBase-root MuiTablePagination-select x9"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_3_" id="_r_2_" class="MuiSelect-select MuiTablePagination-select x0">10</div><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="x8">1–10 of 42</p><div class="MuiTablePagination-actions"><span class="Mui-disabled Mui-disabled x1" aria-label="Go to previous page" data-mui-pagination-action="previous" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 16.09l-4.58-4.59 4.58-4.59L14 5.5l-6 6 6 6z"></path></svg></span><span class="x1" aria-label="Go to next page" data-mui-pagination-action="next" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"></path></svg></span></div></div></div></div><div class="x3"><code class="x4">createTheme({ … }, jaJP)</code><div class="x5"><div class="x6"><div class="x7"></div><p id="_r_c_" class="x8">ページあたりの行数:</p><div class="MuiInputBase-root MuiTablePagination-select x9"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_c_" id="_r_b_" class="MuiSelect-select MuiTablePagination-select x0">10</div><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="x8">1～10 / 42</p><div class="MuiTablePagination-actions"><span class="Mui-disabled Mui-disabled x1" aria-label="前のページへ" data-mui-pagination-action="previous" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 16.09l-4.58-4.59 4.58-4.59L14 5.5l-6 6 6 6z"></path></svg></span><span class="x1" aria-label="次のページへ" data-mui-pagination-action="next" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"></path></svg></span></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.MuiInputBase-root:has(> .x0){--_endAdornment:0px}.MuiInputBase-root:has(> .x0){--_caret:24px}.MuiInputBase-root:has(> .x0 ~ .MuiInputAdornment-root){--_endAdornment:28px}.x1{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:inherit}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{display:flex;flex-direction:column;width:100%}.x3{border-radius:4px;border:1px solid;border-color:rgba(0,0,0,0.12);background-color:#fff;color:rgba(0,0,0,0.87)}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:block;padding-left:16px;padding-right:16px;padding-top:12px;font-family:monospace;font-size:12px;color:rgba(0,0,0,0.6)}.x5{overflow:auto;color:rgba(0,0,0,0.87);font-size:0.875rem}.x6{position:relative;display:flex;align-items:center;padding-left:16px;padding-right:16px;min-height:56px;min-height:52px;padding-right:2px}.x7{flex:1 1 100%}.x8,.x9{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x8{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;flex-shrink:0}.x9{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;color:inherit;font-size:inherit;flex-shrink:0;margin-right:32px;margin-left:8px}.x0{-moz-appearance:none;-webkit-appearance:none;border-radius:0;font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.xb,.xa{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xa{position:absolute;right:0;top:calc(50% - .5em);color:rgba(0,0,0,0.54)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x5:last-child{padding:0}@media (min-width:600px){.x6{padding-left:24px;padding-right:24px}}@media (min-width:0px){@media (orientation: landscape){.x6{min-height:48px}}}@media (min-width:600px){.x6{min-height:64px}}@media (min-width:0px) and (orientation: landscape){.x6{min-height:52px}}@media (min-width:600px){.x6{min-height:52px;padding-right:2px}}.x6 .MuiTablePagination-actions{flex-shrink:0;margin-left:20px}.x9.Mui-disabled{color:rgba(0,0,0,0.38)}.x9 .MuiTablePagination-select{padding-left:8px;padding-right:24px;text-align:right;text-align-last:right}.x0[multiple]{height:auto}.x0:not([multiple]) option,.x0:not([multiple]) optgroup{background-color:#fff}.x0.x0.x0{padding-right:calc(var(--_caret,24px) + var(--_endAdornment,0px));min-width:16px}.x0.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x0::-webkit-input-placeholder{color:currentColor;opacity:0.42}.x0:invalid{box-shadow:none}.x0::-webkit-search-decoration{-webkit-appearance:none}.x0.Mui-disabled{opacity:1;-webkit-text-fill-color:rgba(0,0,0,0.38)}.x0:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xa.Mui-disabled{color:rgba(0,0,0,0.26)}.x1.Mui-disabled{background-color:transparent;color:rgba(0,0,0,0.26)}</style>
+<div class="mui-demo"><div class="x2"><div class="x3"><span class="x4">createTheme()</span><div class="x5"><div class="x6"><div class="x7"></div><p id="_r_3_" class="x8">Rows per page:</p><div class="MuiInputBase-root MuiTablePagination-select x9"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_3_" id="_r_2_" class="MuiSelect-select MuiTablePagination-select x0">10</div><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="x8">1–10 of 42</p><div class="MuiTablePagination-actions"><span class="Mui-disabled Mui-disabled x1" aria-label="Go to previous page" data-mui-pagination-action="previous" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 16.09l-4.58-4.59 4.58-4.59L14 5.5l-6 6 6 6z"></path></svg></span><span class="x1" aria-label="Go to next page" data-mui-pagination-action="next" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"></path></svg></span></div></div></div></div><div class="x3"><span class="x4">createTheme({ … }, jaJP)</span><div class="x5"><div class="x6"><div class="x7"></div><p id="_r_c_" class="x8">ページあたりの行数:</p><div class="MuiInputBase-root MuiTablePagination-select x9"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_c_" id="_r_b_" class="MuiSelect-select MuiTablePagination-select x0">10</div><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="x8">1～10 / 42</p><div class="MuiTablePagination-actions"><span class="Mui-disabled Mui-disabled x1" aria-label="前のページへ" data-mui-pagination-action="previous" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 16.09l-4.58-4.59 4.58-4.59L14 5.5l-6 6 6 6z"></path></svg></span><span class="x1" aria-label="次のページへ" data-mui-pagination-action="next" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xb" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"></path></svg></span></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.MuiInputBase-root:has(> .x0){--_endAdornment:0px}.MuiInputBase-root:has(> .x0){--_caret:24px}.MuiInputBase-root:has(> .x0 ~ .MuiInputAdornment-root){--_endAdornment:28px}.x1{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:inherit}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{display:flex;flex-direction:column;width:100%}.x3{border:1px solid;border-color:rgba(0,0,0,0.12);border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;display:block;padding:12px 16px 0px;font-family:monospace;color:rgba(0,0,0,0.6)}.x5{overflow:auto;color:rgba(0,0,0,0.87);font-size:0.875rem}.x6{position:relative;display:flex;align-items:center;padding-left:16px;padding-right:16px;min-height:56px;min-height:52px;padding-right:2px}.x7{flex:1 1 100%}.x8,.x9{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x8{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;flex-shrink:0}.x9{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;color:inherit;font-size:inherit;flex-shrink:0;margin-right:32px;margin-left:8px}.x0{-moz-appearance:none;-webkit-appearance:none;border-radius:0;font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.xb,.xa{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xa{position:absolute;right:0;top:calc(50% - .5em);color:rgba(0,0,0,0.54)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x5:last-child{padding:0}@media (min-width:600px){.x6{padding-left:24px;padding-right:24px}}@media (min-width:0px){@media (orientation: landscape){.x6{min-height:48px}}}@media (min-width:600px){.x6{min-height:64px}}@media (min-width:0px) and (orientation: landscape){.x6{min-height:52px}}@media (min-width:600px){.x6{min-height:52px;padding-right:2px}}.x6 .MuiTablePagination-actions{flex-shrink:0;margin-left:20px}.x9.Mui-disabled{color:rgba(0,0,0,0.38)}.x9 .MuiTablePagination-select{padding-left:8px;padding-right:24px;text-align:right;text-align-last:right}.x0[multiple]{height:auto}.x0:not([multiple]) option,.x0:not([multiple]) optgroup{background-color:#fff}.x0.x0.x0{padding-right:calc(var(--_caret,24px) + var(--_endAdornment,0px));min-width:16px}.x0.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x0::-webkit-input-placeholder{color:currentColor;opacity:0.42}.x0:invalid{box-shadow:none}.x0::-webkit-search-decoration{-webkit-appearance:none}.x0.Mui-disabled{opacity:1;-webkit-text-fill-color:rgba(0,0,0,0.38)}.x0:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xa.Mui-disabled{color:rgba(0,0,0,0.26)}.x1.Mui-disabled{background-color:transparent;color:rgba(0,0,0,0.26)}</style>
 ```
 
+:::details JapaneseLocale.tsx（コード、43行）
 ```tsx:JapaneseLocale.tsx
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import TablePagination from '@mui/material/TablePagination';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 import { jaJP } from '@mui/material/locale';
 
 // 2つめの引数にlocaleを渡すと、TablePaginationが自分で出す文言がその言語になる
@@ -533,23 +555,41 @@ const THEMES = [
   { label: 'createTheme({ … }, jaJP)', theme: createTheme({}, jaJP) },
 ];
 
+// 入れ子のテーマの地の色と文字の色で描く、枠のある面
+const LocalePanel = styled('div')(({ theme }) => ({
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 見本の中の見出し
+const Caption = styled(Typography)(({ theme }) => ({
+  display: 'block',
+  padding: theme.spacing(1.5, 2, 0),
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
 export default function JapaneseLocale() {
   return (
     <Stack spacing={2} sx={{ width: '100%' }}>
       {THEMES.map(({ label, theme }) => (
         <ThemeProvider key={label} theme={theme}>
-          <Box sx={{ borderRadius: 1, border: 1, borderColor: 'divider', bgcolor: 'background.default', color: 'text.primary' }}>
-            <Typography component="code" sx={{ display: 'block', px: 2, pt: 1.5, fontFamily: 'monospace', fontSize: 12, color: 'text.secondary' }}>
-              {label}
-            </Typography>
+          <LocalePanel>
+            <Caption variant="caption">{label}</Caption>
             <TablePagination component="div" count={42} page={0} rowsPerPage={10} rowsPerPageOptions={[10, 25]} onPageChange={() => {}} />
-          </Box>
+          </LocalePanel>
         </ThemeProvider>
       ))}
     </Stack>
   );
 }
 ```
+:::
+
+公式のページに書かれている注意は次のとおりです。
 
 - Data GridとData Grid Proは、独自のlocalizationのページを持っています
 - 訳を自分で作るときや、英語の文言を変えたいときは、GitHubにあるlocaleのファイル（`packages/mui-material/src/locale/index.ts`）をプロジェクトに写し、直してから、そのファイルのlocaleをimportします
@@ -658,6 +698,8 @@ test('adds and deletes a task', async () => {
 
 `getByRole`は、当たる要素が無いと例外を投げてテストを落とします。そのため、TextFieldの`label`やIconButtonの`aria-label`を付け忘れると、このテストは要素を見つけられずに落ちます。アクセシビリティの指定は「早わかり：アプリに組み込んで運用する」の章の「アクセシビリティ」で扱っています。
 
+ラベルを入力欄の上に置くテーマ（「早わかり：画面を作る」の章の「フォームを作る」）を入れても、このテストは書き換えずに済みます。テーマが変えるのはラベルの場所と大きさだけです。TextFieldのラベルは`<label>`要素のままで、`for`で入力欄の`id`に結び付いているので、`getByRole('textbox', { name: 'Task name' })`や`getByLabelText('Task name')`で同じ入力欄が見つかります。
+
 ## つまずきやすい点
 
 - Data Gridを使うときは、このページの手順だけで済ませず、Data Gridのlocalizationのページも確かめます
@@ -687,13 +729,27 @@ Material UIをv5から最新のv9まで上げるときに、各段階で何が�
 
 ## 各段階で変わること
 
-公式の手引きに書かれている主なものを並べます。すべての変更は各手引きにあります。
+公式の手引きに書かれている主なものを、段階ごとに並べます。すべての変更は各手引きにあります。
 
-| 段階 | 必要な条件 | 主な壊れる変更 | codemod |
-| --- | --- | --- | --- |
-| v5からv6 | React 17以上（v5と同じ）。TypeScript 4.7以上。Node.js 14以上。IE 11は対象外 | UMDのバンドルの削除。`Grid2`の大きさのpropsが`size`と`offset`に。`ListItem`の`button`などの削除。Accordionの見出しが`<h3>`で包まれる | `v6.0.0/grid-v2-props`、`v6.0.0/list-item-button-prop`、`v6.0.0/styled`、`v6.0.0/sx-prop`、`v6.0.0/theme-v6` |
-| v6からv7 | TypeScript 4.9以上 | `package.json`の`exports`による2段以上の深さのimportの禁止。`Grid`が`GridLegacy`に、`Grid2`が`Grid`に改名。`InputLabel`の`size="normal"`が`"medium"`に。v5で廃止した`createMuiTheme`や`Hidden`などの削除。`@mui/lab`の一部の部品が`@mui/material`へ | `v7.0.0/grid-props`、`v7.0.0/input-label-size-normal-medium`、`v7.0.0/lab-removed-components` |
-| v7からv9 | 既定の対象のブラウザがChrome 117、Firefox 121、Safari 17.0などに上がる | 廃止されていた書き方の削除（system propsを含む）。`GridLegacy`の削除。`Grid`の`direction="column"`の削除。`Dialog`と`Modal`の`disableEscapeKeyDown`の削除。末尾が`Outline`のアイコン23個の削除 | `deprecations/<名前>`の各codemod、`v9.0.0/system-props` |
+### v5からv6
+
+- 必要な条件: React 17以上（v5と同じ）。TypeScript 4.7以上。Node.js 14以上。IE 11は対象外
+- 主な壊れる変更: UMDのバンドルの削除。`Grid2`の大きさのpropsが`size`と`offset`に。`ListItem`の`button`などの削除。Accordionの見出しが`<h3>`で包まれる
+- codemod: `v6.0.0/grid-v2-props`、`v6.0.0/list-item-button-prop`、`v6.0.0/styled`、`v6.0.0/sx-prop`、`v6.0.0/theme-v6`
+
+### v6からv7
+
+- 必要な条件: TypeScript 4.9以上
+- 主な壊れる変更: `package.json`の`exports`による2段以上の深さのimportの禁止。`Grid`が`GridLegacy`に、`Grid2`が`Grid`に改名。`InputLabel`の`size="normal"`が`"medium"`に。v5で廃止した`createMuiTheme`や`Hidden`などの削除。`@mui/lab`の一部の部品が`@mui/material`へ
+- codemod: `v7.0.0/grid-props`、`v7.0.0/input-label-size-normal-medium`、`v7.0.0/lab-removed-components`
+
+### v7からv9
+
+- 必要な条件: 既定の対象のブラウザがChrome 117、Firefox 121、Safari 17.0などに上がる
+- 主な壊れる変更: 廃止されていた書き方の削除（system propsを含む）。`GridLegacy`の削除。`Grid`の`direction="column"`の削除。`Dialog`と`Modal`の`disableEscapeKeyDown`の削除。末尾が`Outline`のアイコン23個の削除
+- codemod: `deprecations/<名前>`の各codemod、`v9.0.0/system-props`
+
+### Reactとほかのパッケージのバージョン
 
 React 18以前を使っているときは、v6とv7の手引きが、`react-is`を使っている`react`と同じバージョンにそろえるよう書いています。v6以降は`react-is@19`を使っていて、ずれるとpropsの型の検査で実行時のエラーが出ることがあるためです。v9の手引きには、ReactとTypeScriptの最低のバージョンの記載がありません。v9で対応する範囲は「早わかり：インストールと部品の全体像」の章の「インストールと最初の画面」の「対応する環境」にあります。
 
@@ -732,6 +788,8 @@ npx @mui/codemod@latest v9.0.0/system-props <path/to/folder>
 // 変更後
 <Typography sx={{ mt: 2, color: 'text.secondary' }}>Tasks</Typography>
 ```
+
+codemodは、書かれていた場所のまま`sx`に移します。移したあとの`sx`を残すか、styledの部品やテーマに移すかは、「MUI完全日本語マニュアル（4）テーマ：MUIリセット・全キー・見た目を書く場所」の「sx・styled・テーマの使い分け」の章で決めます。
 
 ## Gridの書き方の変更
 

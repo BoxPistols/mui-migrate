@@ -35,13 +35,13 @@ title: "テーマのキー：palette.primary"
 - Linkの文字の色
 - 選択中のMenuItemやListItemButtonの地。この色に`palette.action.selectedOpacity`の濃さを掛けた色です
 
-`sx`では`color: 'primary.main'`や`bgcolor: 'primary.main'`と書けます。
+自分の部品では、`styled()`の中で`theme.vars.palette.primary.main`（CSSテーマ変数を使わないテーマでは`theme.palette.primary.main`）と読みます。1か所だけの調整では、`sx`に`color: 'primary.main'`や`bgcolor: 'primary.main'`と書けます。
 
 ## `palette.primary.light`
 
 `main`より明るい色です。既定値は、ライトが`#42a5f5`（`blue[400]`）、ダークが`#e3f2fd`（`blue[50]`）です。
 
-部品のスタイルでは、ほとんど使われません。v9.6.0の部品のソースで各色の`light`を読むのはAlertだけです（CSSテーマ変数を使わないとき、`standard`の地と文字、`outlined`の枠と文字を`light`から計算します）。画面の中で`main`より弱く見せたい地や枠に、`sx`から使うための色と考えるとよいです。
+部品のスタイルでは、ほとんど使われません。v9.6.0の部品のソースで各色の`light`を読むのはAlertだけです（CSSテーマ変数を使わないとき、`standard`の地と文字、`outlined`の枠と文字を`light`から計算します）。画面の中で`main`より弱く見せたい地や枠に、自分の部品（`styled()`）や`sx`から使うための色と考えるとよいです。
 
 ## `palette.primary.dark`
 
@@ -61,7 +61,7 @@ title: "テーマのキー：palette.primary"
 
 ## 3つの色と文字の色の関係
 
-次の見本は、`light`、`main`、`dark`を地に、`contrastText`を文字に使った箱です。`sx`には`bgcolor: 'primary.light'`のように、キーをそのまま書けます。
+次の見本は、`light`、`main`、`dark`を地に、`contrastText`を文字に使った箱です。見本の`ShadeSwatch`は、`styled()`の中で`theme.vars.palette.primary.light`のように読んでいます。1か所だけの調整では、`sx`に`bgcolor: 'primary.light'`のように、キーをそのまま書けます。
 
 {{demo key-palette-primary/Shades}}
 

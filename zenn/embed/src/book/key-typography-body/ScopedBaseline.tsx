@@ -1,8 +1,7 @@
-import Box from '@mui/material/Box';
 import ScopedCssBaseline from '@mui/material/ScopedCssBaseline';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
 const theme = createTheme({
   typography: {
@@ -10,6 +9,25 @@ const theme = createTheme({
   },
 });
 
+// 入れ子のテーマの地の色と文字の色を持つ箱。文字の色も書かないと、ダークのページで中の文字が読めなくなる
+const Surface = styled('div')(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// 地の色と文字の色はScopedCssBaselineが当てるので、ここでは余白と枠だけを足す
+const BaselineScope = styled(ScopedCssBaseline)(({ theme }) => ({
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// MUIの部品を通さない素のHTML。CssBaselineのスタイルが届くかどうかを見るために、styleだけで書く
 function PlainText() {
   return (
     <>
@@ -26,19 +44,19 @@ export default function ScopedBaseline() {
   return (
     <ThemeProvider theme={theme}>
       <Stack spacing={2} sx={{ width: '100%', maxWidth: 560 }}>
-        <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default', color: 'text.primary', border: 1, borderColor: 'divider' }}>
+        <Surface>
           <Typography variant="overline" component="p" color="textSecondary">
             Without CssBaseline
           </Typography>
           <PlainText />
-        </Box>
+        </Surface>
         {/* ScopedCssBaselineはCssBaselineのbodyのスタイル（body1を含む）を、自分の要素にだけ当てる */}
-        <ScopedCssBaseline sx={{ p: 2, borderRadius: 1, border: 1, borderColor: 'divider' }}>
+        <BaselineScope>
           <Typography variant="overline" component="p" color="textSecondary">
             Inside ScopedCssBaseline (body1: 15px / 1.7)
           </Typography>
           <PlainText />
-        </ScopedCssBaseline>
+        </BaselineScope>
       </Stack>
     </ThemeProvider>
   );
