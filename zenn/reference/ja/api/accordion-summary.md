@@ -32,7 +32,7 @@ import { AccordionSummary } from '@mui/material';
 | focusVisibleClassName | string | \- | このpropは、キーボードのフォーカスがどの要素にあるかを見分けやすくします。要素がキーボードの操作でフォーカスを得たときに、このクラス名が適用されます。[CSSの:focus-visibleセレクター](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo)のポリフィルです。この機能を使う理由は[こちらで説明しています](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md)。必要なら、[ポリフィルを使って](https://github.com/WICG/focus-visible)ほかのコンポーネントにfocus-visibleクラスを適用できます。 |
 | slotProps | { content?: func\| object, expandIconWrapper?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { content?: elementType, expandIconWrapper?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

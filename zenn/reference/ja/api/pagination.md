@@ -32,7 +32,7 @@ import { Pagination } from '@mui/material';
 | count | integer | 1 | ページの総数です。 |
 | defaultPage | integer | 1 | コンポーネントが非制御の場合に、既定で選ばれるページです。 |
 | disabled | bool | false | trueの場合、コンポーネントは無効になります。 |
-| getItemAriaLabel | func\| \-\| Accepts a function which returns a string value that provides a user-friendly name for the current page. This is important for screen reader users.For localization purposes, you can use the provided [translations](https://mui.com/material-ui/guides/localization/).Signature:function(type: string, page: number \| null, selected: boolean) => stringtype The link or button type to format ('page'\| 'first'\| 'last'\| 'next'\| 'previous' | 'start-ellipsis' | 'end-ellipsis')。既定値は'page'です。page：書式を整えるページの番号です。selected：trueの場合、現在のページが選択されています。 |
+| getItemAriaLabel | func | \- | 現在のページを分かりやすく表す文字列を返す関数を受け取ります。スクリーンリーダーの利用者にとって重要です。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。シグネチャ:function(type: string, page: number \| null, selected: boolean) => string。type：書式を整えるリンクまたはボタンの種類（'page' \| 'first' \| 'last' \| 'next' \| 'previous' \| 'start-ellipsis' \| 'end-ellipsis'）です。既定値は'page'です。page：書式を整えるページの番号です。selected：trueの場合、現在のページが選択されています。 |
 | hideNextButton | bool | false | trueの場合、次のページへのボタンを隠します。 |
 | hidePrevButton | bool | false | trueの場合、前のページへのボタンを隠します。 |
 | onChange | func | \- | ページが変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.ChangeEvent<unknown>, page: number) => void。event：コールバックのイベントの発生元です。page：選ばれたページです。 |
@@ -43,7 +43,7 @@ import { Pagination } from '@mui/material';
 | showLastButton | bool | false | trueの場合、最後のページへのボタンを表示します。 |
 | siblingCount | integer | 1 | 現在のページの前後に常に表示するページの数です。 |
 | size | 'small'\| 'medium'\| 'large'\| string | 'medium' | コンポーネントのサイズです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | variant | 'outlined'\| 'text'\| string | 'text' | 使用するバリアントです。 |
 
 `ref`はルート要素に渡されます。

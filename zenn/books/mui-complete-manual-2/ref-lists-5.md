@@ -37,7 +37,7 @@ import { ListItemSecondaryAction } from '@mui/material';
 | children | node | コンポーネントの内容です。ふつうはIconButtonか選択のコントロールです。 |
 | classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
 | component | elementType | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
-| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 
@@ -93,7 +93,7 @@ import { ListItemText } from '@mui/material';
 | secondary | node | \- | 副次的な内容の要素です。 |
 | slotProps | { primary?: func\| object, root?: func\| object, secondary?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { primary?: elementType, root?: elementType, secondary?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 
@@ -155,7 +155,7 @@ import { ListSubheader } from '@mui/material';
 | disableGutters | bool | false | trueの場合、リストの小見出しにgutterを付けません。 |
 | disableSticky | bool | false | trueの場合、スクロールしてもリストの小見出しが上に貼り付きません。 |
 | inset | bool | false | trueの場合、リストの小見出しを字下げします。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

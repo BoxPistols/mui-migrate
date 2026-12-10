@@ -426,7 +426,7 @@ Collapseトランジションは、[縦のステッパー](https://mui.com/mater
 | orientation | 'horizontal'\| 'vertical' | 'vertical' | トランジションの向きです。 |
 | slotProps | { root?: func\| object, wrapper?: func\| object, wrapperInner?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { root?: elementType, wrapper?: elementType, wrapperInner?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | timeout | 'auto'\| number\| { appear?: number, enter?: number, exit?: number } | duration.standard | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。'auto'にすると、高さからトランジションの時間を自動で計算します。 |
 
 `ref`はルート要素に渡されます。
@@ -623,7 +623,7 @@ import { Popover } from '@mui/material';
 | onClose | func | \- | コンポーネントが閉じるよう求めたときに呼ばれるコールバックです。reason引数を使って、onCloseへの対応を変えることもできます。 |
 | slotProps | { backdrop?: func\| object, paper?: func\| object, root?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { backdrop?: elementType, paper?: elementType, root?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | transformOrigin | { horizontal: 'center'\| 'left'\| 'right'\| number, vertical: 'bottom'\| 'center'\| 'top'\| number } | { vertical: 'top', horizontal: 'left', } | ポップオーバー上の、アンカーの基準点に付く点です。選べる値: vertical: \[top, center, bottom, x(px)\]; horizontal: \[left, center, right, x(px)\]。 |
 | transitionDuration | 'auto'\| number\| { appear?: number, enter?: number, exit?: number } | 'auto' | 'auto'にすると、高さに応じてトランジションの時間を自動で計算します。 |
 
@@ -681,7 +681,7 @@ import { Popper } from '@mui/material';
 | popperRef | ref | \- | 使われているpopperのインスタンスを指すrefです。 |
 | slotProps | { root?: func\| object } | {} | Popperの中の各スロットに使うpropsです。 |
 | slots | { root?: elementType } | {} | Popperの中の各スロットに使うコンポーネントです。HTML要素を使う場合は文字列を、そうでなければコンポーネントを渡します。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | transition | bool | false | react-transition-groupのTransitionコンポーネントへの対応を助けます。 |
 
 `ref`はルート要素に渡されます。

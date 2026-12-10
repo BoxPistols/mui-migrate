@@ -118,11 +118,11 @@ export function checkPage(page) {
       break;
     }
   }
-  const same = (name, label) => {
-    if (JSON.stringify(fp[name]) === JSON.stringify(up[name])) return;
+  const same = (name, label, match = (x, y) => x === y) => {
+    if (fp[name].length === up[name].length && up[name].every((x, i) => match(x, fp[name][i]))) return;
     const rest = [...fp[name]];
     const missing = up[name].filter((x) => {
-      const at = rest.indexOf(x);
+      const at = rest.findIndex((y) => match(x, y));
       if (at < 0) return true;
       rest.splice(at, 1);
       return false;
@@ -133,7 +133,9 @@ export function checkPage(page) {
   same("fences", "コードのブロック");
   same("callouts", "注意書き（:::info など）");
   same("links", "リンク先");
-  same("rows", "表の、説明以外の列");
+  // 原文の説明の中に | があると、説明の前半までが「説明以外の列」に入る（getItemAriaLabelの'first' | 'last'など）。
+  // そのままだと説明を訳せないので、訳の列（名前・型・既定値）が原文の行の先頭と合っていればよいことにする
+  same("rows", "表の、説明以外の列", (x, y) => x === y || (y.split("|").length >= 3 && x.startsWith(`${y}|`)));
   const lost = up.codes.filter((c) => !fp.codes.includes(c));
   if (lost.length) errors.push(`インラインコードが訳にありません: ${lost.slice(0, 8).map((c) => `\`${c}\``).join(" ")}${lost.length > 8 ? ` ほか${lost.length - 8}個` : ""}`);
   if (/\*\*/.test(stripFences(raw))) errors.push("太字（**）を使っています");

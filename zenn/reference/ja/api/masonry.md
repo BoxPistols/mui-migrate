@@ -35,7 +35,7 @@ import { Masonry } from '@mui/lab';
 | defaultSpacing | number | \- | コンポーネントの既定のスペーシングです。spacingと同じく、テーマのスペーシングに掛ける係数です。サーバーサイドレンダリングのために用意されています。 |
 | sequential | bool | false | 最も短い列に足していく代わりに、順番どおりに並べます。 |
 | spacing | Array<number\| string>\| number\| object\| string | 1 | 子要素の間隔を定めます。テーマのスペーシングに掛ける係数です。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと、追加のCSSのスタイルを定義できます。詳しくは[\`sx\`のページ](/system/getting-started/the-sx-prop/)を見てください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと、追加のCSSのスタイルを定義できます。詳しくは[sxのページ](/system/getting-started/the-sx-prop/)を見てください。 |
 
 `ref`はルート要素に渡されます。
 

@@ -31,7 +31,7 @@ import { StepIcon } from '@mui/material';
 | completed | bool | false | ステップを完了として示します。子のコンポーネントに渡されます。 |
 | error | bool | false | trueの場合、ステップを失敗として示します。 |
 | icon | node | \- | ステップのアイコンに表示するラベルです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 
 `ref`はルート要素に渡されます。
 

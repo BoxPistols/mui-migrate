@@ -36,7 +36,7 @@ import { MenuItem } from '@mui/material';
 | divider | bool | false | trueの場合、メニューの項目の下に1pxの薄い境界線を加えます。 |
 | focusVisibleClassName | string | \- | このpropは、キーボードのフォーカスがどの要素にあるかを見分けやすくします。要素がキーボードの操作でフォーカスを得たときに、このクラス名が適用されます。[CSSの:focus-visibleセレクター](https://drafts.csswg.org/selectors-4/#the-focus-visible-pseudo)のポリフィルです。この機能を使う理由は[こちらで説明しています](https://github.com/WICG/focus-visible/blob/HEAD/explainer.md)。必要なら、[ポリフィルを使って](https://github.com/WICG/focus-visible)ほかのコンポーネントにfocus-visibleクラスを適用できます。 |
 | selected | bool | false | trueの場合、コンポーネントが選ばれた状態になります。menuitemcheckboxとmenuitemradioのroleでは、aria-checkedもこれで決まります。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | tabIndex | number | \- | ルート要素のtabIndexです。渡されない場合は、親のメニューのキーボードフォーカスの処理が管理します。 |
 
 `ref`はルート要素に渡されます。

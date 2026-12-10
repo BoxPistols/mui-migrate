@@ -412,7 +412,7 @@ import { Tooltip } from '@mui/material';
 | placement | 'auto-end'\| 'auto-start'\| 'auto'\| 'bottom-end'\| 'bottom-start'\| 'bottom'\| 'left-end'\| 'left-start'\| 'left'\| 'right-end'\| 'right-start'\| 'right'\| 'top-end'\| 'top-start'\| 'top' | 'bottom' | ツールチップの配置です。 |
 | slotProps | { arrow?: func\| object, popper?: func\| object, tooltip?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { arrow?: elementType, popper?: elementType, tooltip?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | title | node | \- | ツールチップのタイトルです。長さ0の文字列、undefined、null、falseのタイトルは表示されません。 |
 
 `ref`はルート要素に渡されます。
@@ -483,7 +483,7 @@ import { Typography } from '@mui/material';
 | component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
 | gutterBottom | bool | false | trueの場合、テキストの下にmarginを付けます。 |
 | noWrap | bool | false | trueの場合、テキストを折り返さず、はみ出した部分を省略記号で切り詰めます。テキストのはみ出しは、blockやinline-blockの要素でだけ起きる点に注意してください（はみ出すには要素に幅が必要です）。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | variant | 'body1'\| 'body2'\| 'button'\| 'caption'\| 'h1'\| 'h2'\| 'h3'\| 'h4'\| 'h5'\| 'h6'\| 'inherit'\| 'overline'\| 'subtitle1'\| 'subtitle2'\| string | 'body1' | テーマのタイポグラフィのスタイルを適用します。 |
 | variantMapping | object | { h1: 'h1', h2: 'h2', h3: 'h3', h4: 'h4', h5: 'h5', h6: 'h6', subtitle1: 'h6', subtitle2: 'h6', body1: 'p', body2: 'p', inherit: 'p', } | このコンポーネントは、variant propの値をそれぞれのHTML要素の種類に対応させます。たとえばsubtitle1は<h6>です。この対応を変えたい場合は、独自の対応を渡せます。または、component propを使えます。 |
 

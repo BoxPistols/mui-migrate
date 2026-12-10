@@ -41,7 +41,7 @@ import { AvatarGroup } from '@mui/material';
 | slotProps | { surplus?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { surplus?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
 | spacing | 'medium'\| 'small'\| number | 'medium' | アバターの間隔です。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | total | number | children.length | アバターの総数です。追加のアバターの数を計算するのに使われます。 |
 | variant | 'circular'\| 'rounded'\| 'square'\| string | 'circular' | 使用するバリアントです。 |
 
@@ -107,7 +107,7 @@ import { Badge } from '@mui/material';
 | showZero | bool | false | badgeContentが0のときにバッジを隠すかどうかを決めます。 |
 | slotProps | { badge?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { badge?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | variant | 'dot'\| 'standard'\| string | 'standard' | 使用するバリアントです。 |
 
 `ref`はルート要素に渡されます。
@@ -199,7 +199,7 @@ Chipは、連絡先のような複合的なものを小さなブロックで表�
 | skipFocusWhenDisabled | bool | false | trueの場合、無効になっているチップからフォーカスが外れるようにします。falseの場合、無効になっているチップがフォーカスを受け取れるようにします。 |
 | slotProps | { label?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { label?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | variant | 'filled'\| 'outlined'\| string | 'filled' | 使用するバリアントです。 |
 
 `ref`はルート要素に渡されます。
@@ -276,7 +276,7 @@ import { Divider } from '@mui/material';
 | component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
 | flexItem | bool | false | trueの場合、flexコンテナの中で使ったときに縦の区切り線が正しい高さになります（既定では、flexコンテナの子要素になった縦の区切り線の高さは0pxと計算されます）。 |
 | orientation | 'horizontal'\| 'vertical' | 'horizontal' | コンポーネントの向きです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
 | textAlign | 'center'\| 'left'\| 'right' | 'center' | 文字の揃え方です。 |
 | variant | 'fullWidth'\| 'inset'\| 'middle'\| string | 'fullWidth' | 使用するバリアントです。 |
 

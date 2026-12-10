@@ -34,7 +34,7 @@ import { AvatarGroup } from '@mui/material';
 | slotProps | { surplus?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
 | slots | { surplus?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
 | spacing | 'medium'\| 'small'\| number | 'medium' | アバターの間隔です。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | total | number | children.length | アバターの総数です。追加のアバターの数を計算するのに使われます。 |
 | variant | 'circular'\| 'rounded'\| 'square'\| string | 'circular' | 使用するバリアントです。 |
 

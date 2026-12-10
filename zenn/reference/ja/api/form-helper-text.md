@@ -36,7 +36,7 @@ import { FormHelperText } from '@mui/material';
 | focused | bool | trueの場合、補助テキストにfocusedのclassesのキーを使います。 |
 | margin | 'dense' | denseの場合、縦のスペーシングを調整します。通常はFormControlからコンテキストで受け取ります。 |
 | required | bool | trueの場合、補助テキストにrequiredのclassesのキーを使います。 |
-| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[\`sx\`のページ](/system/getting-started/the-sx-prop/)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](/system/getting-started/the-sx-prop/)を参照してください。 |
 | variant | 'filled'\| 'outlined'\| 'standard'\| string | 使用するバリアントです。 |
 
 `ref`はルート要素に渡されます。
