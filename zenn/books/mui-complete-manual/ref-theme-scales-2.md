@@ -52,7 +52,7 @@ theme.transitions.create(['background-color', 'transform']);
 
 #### 例（Example）
 
-デモ「TransitionHover」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/transitions/#example)）
+デモ「TransitionHover」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/transitions/#theme-transitions-create-props-options-transition)）
 
 ```html-embed
 <div class="mui-demo"><div class="x0">OP</div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:#fff;background-color:#bdbdbd;background-color:#673ab7}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (forced-colors: active){.x0{box-sizing:border-box;border:1px solid ButtonBorder}}</style>
