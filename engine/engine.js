@@ -131,8 +131,9 @@
   function makeCtx(sf, opts, allowed, renameFrom) {
     return {
       sf, opts, allowed, renameFrom, imports: importNames(sf), localRefs: new Set(),
-      pal: opts.useVars ? "theme.vars.palette" : "theme.palette",
-      errors: [], warnings: [], raw: [], usesTheme: false,
+      // "fallback" は CSS 変数のテーマでもそうでないテーマでも動き、型の追加の設定も要らない（MUI の部品自身が使う書き方）
+      pal: opts.useVars === "fallback" ? "(theme.vars || theme).palette" : opts.useVars ? "theme.vars.palette" : "theme.palette",
+      errors: [], warnings: [], raw: [], replaced: [], usesTheme: false,
     };
   }
 
@@ -141,7 +142,11 @@
     const idents = referencedIdents(node);
     for (const id of idents) {
       const name = id.text;
-      if (name === ctx.renameFrom || name === "theme") { ctx.usesTheme = true; continue; }
+      if (name === ctx.renameFrom || name === "theme") {
+        ctx.usesTheme = true;
+        if (name !== ctx.renameFrom) ctx.outerTheme = true;
+        continue;
+      }
       if (GLOBALS.has(name)) continue;
       if (ctx.allowed.has(name)) { if (!ctx.imports.has(name)) ctx.localRefs.add(name); continue; }
       ctx.errors.push(`変数 ${name} を参照しています（props で受け取る形に直す必要があります）`);
@@ -163,6 +168,47 @@
     return null;
   }
 
+  // 直書きの値を、見た目を変えずにテーマの値へ置き換えられるかを決める。置き換えられなければ null。
+  // tokens はプロジェクトが決めた対応（colors: { '#1976d2': 'primary.main' }、spacingUnit: theme.spacing(1) のpx）。
+  // engine はテーマを読まないので、tokens に書かれたものだけを置き換える。
+  // common.white / common.black は MUI の既定のテーマでは #fff / #000 と同じ値だが、テーマで変えているプロジェクトでは
+  // 色が変わる。tokens.common: false で、この置き換えを止められる（CLI・Hook・ESLint は既定で止めている）
+  const normColor = (v) => {
+    const s = String(v).trim().toLowerCase().replace(/\s+/g, "");
+    const m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(s);
+    return m ? `#${m[1]}${m[1]}${m[2]}${m[2]}${m[3]}${m[3]}` : s;
+  };
+  const isPalettePath = (p) => typeof p === "string" && (p === "divider" || (p.split(".").length >= 2 && PALETTE_ROOTS.has(p.split(".")[0])));
+  function tokenFor(key, value, tokens) {
+    if (typeof value !== "string") return null;
+    tokens = tokens || {};
+    if (PALETTE_KEYS.has(key)) {
+      const common = tokens.common === false ? null : COMMON_COLORS[value.toLowerCase()];
+      if (common) return { kind: "color", path: common };
+      const want = normColor(value);
+      for (const [from, to] of Object.entries(tokens.colors || {})) {
+        if (normColor(from) === want && isPalettePath(to)) return { kind: "color", path: to };
+      }
+      return null;
+    }
+    const unit = Number(tokens.spacingUnit);
+    if ((SPACING[key] || SPACING_FULL.has(key)) && unit > 0) {
+      const m = /^(-?\d+(?:\.\d+)?)px$/.exec(value);
+      if (!m) return null;
+      const n = Number(m[1]) / unit;
+      // 0.5 刻みに収まる値だけを置き換える（13px を 1.625 にしても読みやすくならない）
+      return Number.isInteger(n * 2) ? { kind: "spacing", value: n } : null;
+    }
+    return null;
+  }
+
+  // sx のまま書くときの置き換え後のテキスト（'primary.main' や 2）。ESLint の自動修正もこれを使う
+  function sxTokenText(key, value, tokens) {
+    const t = tokenFor(key, value, tokens);
+    if (!t) return null;
+    return t.kind === "color" ? quote(t.path) : fmtNum(t.value);
+  }
+
   function palettePath(value, ctx) {
     const segs = value.split(".");
     if (value === "divider") return `${ctx.pal}.divider`;
@@ -176,6 +222,13 @@
   function mapLiteral(key, lit, ctx) {
     const useTheme = (v) => { ctx.usesTheme = true; return v; };
     if (lit.kind === "null") return [];
+    // プロジェクトが決めた対応がある直書きは、テーマの値として扱う（下の直書きの記録にも載せない）
+    const token = lit.kind === "str" ? tokenFor(key, lit.value, ctx.opts.tokens) : null;
+    if (token) {
+      // 何をどのテーマの値に置き換えたかを残す（置き換えで見た目が変わる配色を、呼び出し側が見分けられるように）
+      ctx.replaced.push(`${key}: '${lit.value}' → ${sxTokenText(key, lit.value, ctx.opts.tokens)}`);
+      lit = token.kind === "color" ? { kind: "str", value: token.path } : { kind: "num", value: token.value };
+    }
     // 直書きの記録（長さはどのキーでも、色はパレット対象外のキーでここに記録する。パレット対象のキーは下で扱う）
     if (lit.kind === "str" && RAW_LENGTH.test(lit.value)) ctx.raw.push({ kind: "length", property: key, value: lit.value });
     else if (lit.kind === "str" && !PALETTE_KEYS.has(key) && RAW_COLOR.test(lit.value)) {
@@ -199,8 +252,6 @@
     }
     const outKey = key === "bgcolor" ? "backgroundColor" : key;
     if (PALETTE_KEYS.has(key) && lit.kind === "str") {
-      const common = COMMON_COLORS[lit.value.toLowerCase()];
-      if (common) return [[outKey, useTheme(palettePath(common, ctx))]];
       const p = palettePath(lit.value, ctx);
       if (p) return [[outKey, useTheme(p)]];
       if (PALETTE_ROOTS.has(lit.value)) ctx.warnings.push(`${key}: '${lit.value}' はパレットの色名だけです。'${lit.value}.main' などに直してください`);
@@ -314,7 +365,61 @@
     return { base, media };
   }
 
+  // `X.palette.mode === 'dark'` の形の条件かを調べる。戻り値は { darkWhenTrue }、違えば null
+  function modeCondition(cond) {
+    while (ts.isParenthesizedExpression(cond)) cond = cond.expression;
+    if (!ts.isBinaryExpression(cond)) return null;
+    const op = cond.operatorToken.kind;
+    const eq = op === ts.SyntaxKind.EqualsEqualsEqualsToken || op === ts.SyntaxKind.EqualsEqualsToken;
+    const ne = op === ts.SyntaxKind.ExclamationEqualsEqualsToken || op === ts.SyntaxKind.ExclamationEqualsToken;
+    if (!eq && !ne) return null;
+    const isMode = (n) => ts.isPropertyAccessExpression(n) && /\.palette\.mode$/.test(n.getText());
+    const [modeSide, litSide] = isMode(cond.left) ? [cond.left, cond.right] : [cond.right, cond.left];
+    if (!isMode(modeSide) || !ts.isStringLiteralLike(litSide) || !["dark", "light"].includes(litSide.text)) return null;
+    return { darkWhenTrue: (litSide.text === "dark") === eq, modeSide };
+  }
+
+  // ファイル直下の `const X = リテラル` の値。式の値が数値か文字列かを決めるために使う
+  function constLiteral(name, sf) {
+    for (const st of sf.statements) {
+      if (!ts.isVariableStatement(st)) continue;
+      for (const d of st.declarationList.declarations) {
+        if (ts.isIdentifier(d.name) && d.name.text === name && d.initializer) return literal(d.initializer);
+      }
+    }
+    return null;
+  }
+
+  // 式の値が、そのまま CSS に書ける文字列だと分かるか（テンプレート文字列、文字列の連結、theme.spacing() の呼び出し）
+  function isCssString(node) {
+    while (ts.isParenthesizedExpression(node)) node = node.expression;
+    if (ts.isTemplateExpression(node)) return true;
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      return [node.left, node.right].some((n) => ts.isStringLiteralLike(n) || ts.isTemplateExpression(n) || isCssString(n));
+    }
+    return ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === "spacing";
+  }
+
+  // 式の値が、パレットの色名（'primary.main'）ではなく色そのものだと分かるか。
+  // 色名かもしれない式を styled にそのまま移すと、無効な CSS になる
+  function isCssColor(node, ctx) {
+    while (ts.isParenthesizedExpression(node)) node = node.expression;
+    if (ts.isCallExpression(node)) return true;
+    if (ts.isTemplateExpression(node)) return /[(#]/.test(node.getText(ctx.sf));
+    if (ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
+      let root = node;
+      while (ts.isPropertyAccessExpression(root) || ts.isElementAccessExpression(root)) root = root.expression;
+      return ts.isIdentifier(root) && (root.text === "theme" || root.text === ctx.renameFrom);
+    }
+    if (ts.isIdentifier(node)) {
+      const lit = constLiteral(node.text, ctx.sf);
+      return Boolean(lit && lit.kind === "str" && !isPalettePath(lit.value) && !PALETTE_ROOTS.has(lit.value));
+    }
+    return false;
+  }
+
   function mapValue(key, node, ctx) {
+    while (ts.isParenthesizedExpression(node)) node = node.expression;
     const lit = literal(node);
     if (lit) return mapLiteral(key, lit, ctx);
     // プロパティ単位のコールバック（bgcolor: (t) => ...）は theme を受ける式に開く
@@ -323,34 +428,61 @@
       if (!param || ts.isIdentifier(param.name)) {
         const saved = ctx.renameFrom;
         ctx.renameFrom = param ? param.name.text : ctx.renameFrom;
-        let body = node.body;
-        while (ts.isParenthesizedExpression(body)) body = body.expression;
-        const branches = modeBranches(body);
-        if (branches) {
-          const light = mapLiteral(key, branches.light, ctx);
-          const dark = mapLiteral(key, branches.dark, ctx);
-          if (![...light, ...dark].some((e) => typeof e[1] === "object" || e[0] === "...")) {
-            ctx.usesTheme = true;
-            const darkText = dark.map(([k, v]) => `${keyOut(k)}: ${v}`).join(", ");
-            return [...light, ["...", `theme.applyStyles('dark', { ${darkText} })`]];
-          }
-        }
-        const text = exprText(body, ctx);
+        const entries = mapValue(key, node.body, ctx);
         ctx.renameFrom = saved;
         ctx.usesTheme = true;
-        if (/\.palette\.mode\b/.test(text)) ctx.warnings.push(`${key}: palette.mode の分岐は theme.applyStyles('dark', { ... }) に直してください`);
-        const outKey = key === "bgcolor" ? "backgroundColor" : key;
-        return (SPACING[key] || [outKey]).map((t) => [t, text]);
+        return entries;
       }
     }
     const outKey = key === "bgcolor" ? "backgroundColor" : key;
-    const text = exprText(node, ctx);
-    const refsTheme = referencedIdents(node).some((i) => i.text === ctx.renameFrom || i.text === "theme");
-    if (/\.palette\.mode\b/.test(text)) ctx.warnings.push(`${key}: palette.mode の分岐は theme.applyStyles('dark', { ... }) に直してください`);
-    if (!refsTheme && (SPACING[key] || SPACING_FULL.has(key) || SIZING.has(key) || PALETTE_KEYS.has(key) || key === "borderRadius" || key === "typography")) {
-      ctx.warnings.push(`${key} の値が式（${node.getText(ctx.sf).slice(0, 40)}）のため、テーマの解釈を確認してください`);
-    }
     const targets = SPACING[key] || [outKey];
+    const shown = node.getText(ctx.sf).replace(/\s+/g, " ").slice(0, 40);
+
+    // 三項演算子は、両方の値をそれぞれ sx と同じ解釈で直してから組み直す
+    // （そのまま移すと、'primary.main' や余白の数値が sx の解釈を受けずに出てしまう）
+    if (ts.isConditionalExpression(node)) {
+      const whenTrue = mapValue(key, node.whenTrue, ctx);
+      const whenFalse = mapValue(key, node.whenFalse, ctx);
+      const plain = (entries) => entries.every((e) => typeof e[1] === "string" && e[0] !== "..." && !e[0].startsWith("@"));
+      const sameKeys = whenTrue.length > 0 && whenTrue.length === whenFalse.length && whenTrue.every((e, i) => e[0] === whenFalse[i][0]);
+      if (!plain(whenTrue) || !plain(whenFalse) || !sameKeys) {
+        ctx.errors.push(`${key} の値（${shown}）は、条件ごとの値を同じ見た目のまま styled に移せません`);
+        return [];
+      }
+      const mode = modeCondition(node.condition);
+      const modeRoot = mode && referencedIdents(mode.modeSide)[0];
+      if (mode && modeRoot && (modeRoot.text === "theme" || modeRoot.text === ctx.renameFrom)) {
+        ctx.usesTheme = true;
+        if (modeRoot.text !== ctx.renameFrom) ctx.outerTheme = true;
+        const [light, dark] = mode.darkWhenTrue ? [whenFalse, whenTrue] : [whenTrue, whenFalse];
+        return [...light, ["...", `theme.applyStyles('dark', { ${dark.map(([k, v]) => `${keyOut(k)}: ${v}`).join(", ")} })`]];
+      }
+      const cond = exprText(node.condition, ctx).replace(/\s+/g, " ");
+      return whenTrue.map((e, i) => [e[0], `${cond} ? ${e[1]} : ${whenFalse[i][1]}`]);
+    }
+
+    const text = exprText(node, ctx);
+    if (/\.palette\.mode\b/.test(text)) ctx.warnings.push(`${key}: palette.mode の分岐は theme.applyStyles('dark', { ... }) に直してください`);
+    // 余白は、数値なら theme.spacing() を掛け、文字列ならそのまま通す。theme.spacing(式) がその両方を行う
+    if (SPACING[key] || SPACING_FULL.has(key)) {
+      if (isCssString(node)) return targets.map((t) => [t, text]);
+      ctx.usesTheme = true;
+      return targets.map((t) => [t, `theme.spacing(${text})`]);
+    }
+    if (PALETTE_KEYS.has(key) && !isCssColor(node, ctx)) {
+      ctx.errors.push(`${key} の値（${shown}）がパレットの色名かどうかを決められないため、同じ見た目のまま styled に移せません`);
+      return [];
+    }
+    if ((key === "borderRadius" || key === "typography") && !isCssString(node)) {
+      ctx.errors.push(`${key} の値（${shown}）をテーマがどう解釈するかを決められないため、同じ見た目のまま styled に移せません`);
+      return [];
+    }
+    if (SIZING.has(key) && !isCssString(node)) {
+      // 0 より大きく 1 以下の数値は sx では割合になる。値が分かる定数だけを通す
+      const constant = ts.isIdentifier(node) ? constLiteral(node.text, ctx.sf) : null;
+      if (constant && constant.kind === "num" && constant.value > 0 && constant.value <= 1) return [[key, quote(`${fmtNum(constant.value * 100)}%`)]];
+      if (!constant) ctx.warnings.push(`${key} の値が式（${shown}）のため、テーマの解釈を確認してください`);
+    }
     return targets.map((t) => [t, text]);
   }
 
@@ -487,6 +619,7 @@
     const ctx = makeCtx(sf, opts, allowed, renameFrom);
     const converted = convObject(obj, ctx);
     site.usesTheme = ctx.usesTheme;
+    site.outerTheme = Boolean(ctx.outerTheme);
     site.raw = ctx.raw;
     site.localRefs = [...ctx.localRefs];
     site.body = render(flatten(converted), 1);
@@ -511,8 +644,13 @@
     } else {
       site.target = tag;
     }
+    // styled(Typography) などは component の型を引き継がない。MUI の案内どおり、元の部品の型を付ける
+    // https://mui.com/material-ui/guides/typescript/#complications-with-the-component-prop
+    const keepsComponent = site.target === tag && attrs.some((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "component");
+    if (keepsComponent && opts.typescript !== false) site.castTo = tag;
 
     site.errors = ctx.errors;
+    site.replaced = ctx.replaced;
     site.warnings.push(...ctx.warnings);
     if (ctx.errors.length) {
       site.warnings = [];
@@ -526,8 +664,9 @@
 
   function definitionText(site, name) {
     const head = `const ${name} = styled(${site.target})`;
-    if (!site.body.trim()) return `${head}({});`;
-    return site.usesTheme ? `${head}(({ theme }) => ({\n${site.body}\n}));` : `${head}({\n${site.body}\n});`;
+    const tail = site.castTo ? ` as typeof ${site.castTo};` : ";";
+    if (!site.body.trim()) return `${head}({})${tail}`;
+    return site.usesTheme ? `${head}(({ theme }) => ({\n${site.body}\n}))${tail}` : `${head}({\n${site.body}\n})${tail}`;
   }
 
   // ---- 変換の適用 ----------------------------------------------------------
@@ -537,6 +676,7 @@
     opts = { placement: "bottom", ...opts };
     const edits = [];
     const defs = [];
+    const sameDefs = new Map();
     const overlapsAi = (s) => aiEdits.some((e) => e.site !== s && s.id > e.site.openingRange.start && s.id < e.site.openingRange.end);
     const skipped = selections.filter((s) => overlapsAi(s.site)).map((s) => s.site);
     const all = [
@@ -551,10 +691,14 @@
         if (site.tagRanges[1]) edits.push({ ...site.tagRanges[1], text: name });
         defs.push(sel.definition.trim());
       } else {
-        for (const r of site.tagRanges) edits.push({ ...r, text: name });
+        // opts.dedupe: 中身がまったく同じ定義は1つにまとめ、最初の名前を使い回す
+        const body = definitionText(site, "");
+        const use = opts.dedupe && sameDefs.has(body) ? sameDefs.get(body) : name;
+        for (const r of site.tagRanges) edits.push({ ...r, text: use });
         edits.push({ ...site.attrRange, text: "" });
         if (site.dropComponentAttr) edits.push({ ...site.dropComponentAttr, text: "" });
-        defs.push(definitionText(site, name));
+        if (use === name) defs.push(definitionText(site, name));
+        if (!sameDefs.has(body)) sameDefs.set(body, name);
       }
     }
     if (!defs.length) return { code: source, changed: false, skipped };
@@ -590,6 +734,35 @@
       code = code.replace(/\s*$/, "") + "\n\n" + block + "\n";
     }
 
+    // sx の中でだけ使っていた `const theme = useTheme()` は、変換のあと使われなくなるので外す
+    // （残すと、noUnusedLocals の型の誤りになる）
+    const droppedHooks = new Set();
+    if (all.some((s) => !s.ai && s.site.outerTheme)) {
+      sf = parse(code);
+      const drops = [];
+      const findUnused = (n) => {
+        if (ts.isVariableStatement(n) && n.declarationList.declarations.length === 1) {
+          const d = n.declarationList.declarations[0];
+          const init = d.initializer;
+          if (ts.isIdentifier(d.name) && d.name.text === "theme" && init && ts.isCallExpression(init) && ts.isIdentifier(init.expression) && init.expression.text === "useTheme" && init.arguments.length === 0) {
+            let fn = n.parent;
+            while (fn && !ts.isFunctionLike(fn)) fn = fn.parent;
+            if (fn && referencedIdents(fn).filter((i) => i.text === "theme").length === 1) drops.push(n);
+          }
+        }
+        ts.forEachChild(n, findUnused);
+      };
+      findUnused(sf);
+      for (const n of drops.sort((a, b) => b.getStart(sf) - a.getStart(sf))) {
+        const lineStart = code.lastIndexOf("\n", n.getStart(sf) - 1) + 1;
+        const onlyIndent = /^[ \t]*$/.test(code.slice(lineStart, n.getStart(sf)));
+        const start = onlyIndent ? lineStart : n.getStart(sf);
+        const end = n.getEnd() + (onlyIndent ? (/^[ \t]*\r?\n/.exec(code.slice(n.getEnd()))?.[0].length ?? 0) : 0);
+        code = code.slice(0, start) + code.slice(end);
+        droppedHooks.add("useTheme");
+      }
+    }
+
     // 使われなくなった import（Box など）を外す
     sf = parse(code);
     const counts = {};
@@ -599,7 +772,7 @@
     };
     visit(sf);
     const removals = [];
-    const isUnusedTag = (name) => all.some((s) => s.site.tag === name) && counts[name] === 1;
+    const isUnusedTag = (name) => (all.some((s) => s.site.tag === name) || droppedHooks.has(name)) && counts[name] === 1;
     for (const st of sf.statements) {
       if (ts.isImportDeclaration(st) && st.importClause && st.importClause.name && !st.importClause.namedBindings && isUnusedTag(st.importClause.name.text)) {
         removals.push({ start: st.getFullStart(), end: st.getEnd(), text: "" });
@@ -616,6 +789,10 @@
         const nb = st.importClause.namedBindings;
         removals.push({ start: nb.getStart(sf), end: nb.getEnd(), text: `{ ${keep.map((e) => e.getText(sf)).join(", ")} }` });
       }
+    }
+    // 先頭の import を丸ごと外すと改行だけが残るので、その改行も外す
+    for (const e of removals) {
+      if (e.start === 0 && e.text === "") e.end += /^\r?\n/.exec(code.slice(e.end))?.[0].length ?? 0;
     }
     removals.sort((a, b) => b.start - a.start);
     for (const e of removals) code = code.slice(0, e.start) + e.text + code.slice(e.end);
@@ -653,11 +830,9 @@
   }
 
   // 1つの直書きの値を sx の書き方のまま直した文字列にする。直さないものは元のテキスト
-  function sxValueText(key, lit, node, sf) {
-    if (PALETTE_KEYS.has(key) && lit.kind === "str") {
-      const common = COMMON_COLORS[lit.value.toLowerCase()];
-      if (common) return { text: quote(common), changed: true };
-    }
+  function sxValueText(key, lit, node, sf, tokens) {
+    const text = lit.kind === "str" ? sxTokenText(key, lit.value, tokens) : null;
+    if (text !== null) return { text, changed: true };
     return { text: node.getText(sf), changed: false };
   }
 
@@ -669,7 +844,7 @@
     const ops = [];
     const visit = (node) => {
       if (ts.isJsxAttribute(node) && node.name.getText(sf) === "sx" && loopDepth(node) === 0) {
-        const op = refineSite(node, sf);
+        const op = refineSite(node, sf, opts.tokens);
         if (op) ops.push(op);
       }
       ts.forEachChild(node, visit);
@@ -678,7 +853,7 @@
     return { ops };
   }
 
-  function refineSite(attr, sf) {
+  function refineSite(attr, sf, tokens) {
     const opening = attr.parent.parent;
     if (!opening || !opening.tagName) return null;
     const tag = opening.tagName.getText(sf);
@@ -720,20 +895,20 @@
       if (ts.isArrowFunction(value) && !ts.isBlock(value.body)) {
         const branches = modeBranches(value.body);
         if (branches) {
-          const light = sxValueText(key, branches.light, branches.lightNode, sf);
-          const dark = sxValueText(key, branches.dark, branches.darkNode, sf);
+          const light = sxValueText(key, branches.light, branches.lightNode, sf, tokens);
+          const dark = sxValueText(key, branches.dark, branches.darkNode, sf, tokens);
           local.push({ start: value.getStart(sf), end: value.getEnd(), text: light.text });
           darkEntries.push(`${keyOut(key)}: ${dark.text}`);
           changes.push(`${key}: palette.mode の分岐 → theme.applyStyles('dark')`);
           for (const b of [branches.light, branches.dark]) {
-            if (b.kind === "str" && RAW_COLOR.test(b.value) && !COMMON_COLORS[b.value.toLowerCase()]) notes.push(`${key}: '${b.value}' は直書きの色です（どのトークンに当てるかは人が決める）`);
+            if (b.kind === "str" && RAW_COLOR.test(b.value) && sxTokenText(key, b.value, tokens) === null) notes.push(`${key}: '${b.value}' は直書きの色です（どのトークンに当てるかは人が決める）`);
           }
           return;
         }
       }
 
       if (lit) {
-        const v = sxValueText(key, lit, value, sf);
+        const v = sxValueText(key, lit, value, sf, tokens);
         if (v.changed) {
           local.push({ start: value.getStart(sf), end: value.getEnd(), text: v.text });
           changes.push(`${key}: '${lit.value}' → ${v.text}`);
@@ -782,7 +957,7 @@
     const targets = first.sites.filter(isTarget);
     const steps = [
       ...refineOps.map((op) => ({ kind: "refine", line: op.line, tag: op.tag, changes: op.changes, notes: op.notes, op })),
-      ...targets.map((site, index) => ({ kind: "styled", line: site.line, tag: site.tag, name: site.defaultName, loopDepth: site.loopDepth, warnings: site.warnings, index })),
+      ...targets.map((site, index) => ({ kind: "styled", line: site.line, tag: site.tag, name: site.defaultName, loopDepth: site.loopDepth, warnings: site.warnings, changes: site.replaced || [], index })),
     ].sort((a, b) => a.line - b.line);
     const chosen = steps.slice(0, take);
 
@@ -846,5 +1021,5 @@
     return sf.parseDiagnostics ? sf.parseDiagnostics.map((d) => ts.flattenDiagnosticMessageText(d.messageText, "\n")) : [];
   }
 
-  return { analyze, apply, refine, applyEdits, migrate, definitionText, isValidName, checkSyntax, lineDiff };
+  return { analyze, apply, refine, applyEdits, migrate, definitionText, isValidName, checkSyntax, lineDiff, sxTokenText };
 });

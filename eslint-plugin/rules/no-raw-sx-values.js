@@ -1,4 +1,7 @@
 // sx の中の直書きの色（#hex, rgb(), hsl()）と長さ（px / rem / em）を検知する。
+// 見た目を変えずにテーマの値へ置き換えられるものだけを自動で直す（common.white / common.black と、tokens に書かれた対応）。
+import { engineFor, tokensFor, TOKENS_SCHEMA } from "../lib/engine.js";
+
 const RAW_COLOR = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
 const RAW_LENGTH = /^-?\d+(\.\d+)?(px|rem|em)$/;
 
@@ -6,14 +9,44 @@ export default {
   meta: {
     type: "suggestion",
     docs: { description: "sx に色や長さを直書きしない（テーマの値を使う）" },
-    schema: [],
+    fixable: "code",
+    schema: [
+      {
+        type: "object",
+        properties: {
+          // false にすると検知だけを行う
+          fix: { type: "boolean" },
+          tokens: TOKENS_SCHEMA,
+        },
+        additionalProperties: false,
+      },
+    ],
     messages: {
       rawColor: "{{key}}: '{{value}}' は直書きの色です。テーマの値（theme.vars.palette.*）にしてください",
       rawLength: "{{key}}: '{{value}}' は直書きの長さです。theme.spacing() などにしてください",
     },
   },
   create(context) {
+    const sourceCode = context.sourceCode ?? context.getSourceCode();
+    const option = context.options[0] ?? {};
+    const cwd = context.cwd ?? process.cwd();
+
+    // 置き換え先は engine が決める（CLI の convert と同じ結果になる）。決まらない値は検知だけ
+    function replacement(key, node) {
+      if (option.fix === false || key === null) return null;
+      try {
+        const engine = engineFor(cwd);
+        if (!engine) return null;
+        const text = engine.sxTokenText(key, node.value, tokensFor(cwd, option.tokens));
+        if (text === null) return null;
+        // 元のコードが二重引用符なら、置き換え後も二重引用符にする
+        return sourceCode.getText(node).startsWith('"') ? text.replace(/^'(.*)'$/, '"$1"') : text;
+      } catch {
+        return null;
+      }
+    }
     function keyName(prop) {
+      if (prop.computed) return null;
       const k = prop.key;
       if (k.type === "Identifier") return k.name;
       if (k.type === "Literal") return String(k.value);
@@ -22,13 +55,16 @@ export default {
     function visit(obj) {
       for (const prop of obj.properties) {
         if (prop.type !== "Property") continue;
-        const key = keyName(prop) ?? "?";
+        const name = keyName(prop);
+        const key = name ?? "?";
         const v = prop.value;
         if (v.type === "ObjectExpression") { visit(v); continue; }
         if (v.type === "ArrayExpression") { v.elements.forEach((e) => e && e.type === "ObjectExpression" && visit(e)); continue; }
         if (v.type !== "Literal" || typeof v.value !== "string") continue;
-        if (RAW_COLOR.test(v.value)) context.report({ node: v, messageId: "rawColor", data: { key, value: v.value } });
-        else if (RAW_LENGTH.test(v.value)) context.report({ node: v, messageId: "rawLength", data: { key, value: v.value } });
+        const messageId = RAW_COLOR.test(v.value) ? "rawColor" : RAW_LENGTH.test(v.value) ? "rawLength" : null;
+        if (!messageId) continue;
+        const text = replacement(name, v);
+        context.report({ node: v, messageId, data: { key, value: v.value }, fix: text === null ? null : (fixer) => fixer.replaceText(v, text) });
       }
     }
     function fromExpr(expr) {

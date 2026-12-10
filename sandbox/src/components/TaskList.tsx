@@ -5,7 +5,7 @@ type Task = { id: string; name: string; progress: number; active: boolean };
 export function TaskList({ tasks, selectedId }: { tasks: Task[]; selectedId?: string }) {
   return (
     <Box component="section" sx={{ p: 3, bgcolor: 'background.paper', borderRadius: 2, boxShadow: 1 }}>
-      <Typography sx={{ typography: 'h6', mb: 2, color: 'text.primary' }}>タスク一覧</Typography>
+      <Typography sx={{ typography: 'h6', mb: 2, color: 'text.primary' }}>Tasks</Typography>
       <List sx={{ width: 1, maxWidth: 'md', mx: 'auto' }}>
         {tasks.map((t) => (
           <ListItem
@@ -28,7 +28,7 @@ export function TaskList({ tasks, selectedId }: { tasks: Task[]; selectedId?: st
       </List>
       <Box sx={[{ mt: 2, display: 'flex', gap: 1 }, !!selectedId && { opacity: 0.6 }]} />
       <Box sx={(t) => ({ mt: 3, color: t.palette.text.secondary, [t.breakpoints.down('sm')]: { display: 'none' } })}>
-        最終更新
+        Last updated
       </Box>
     </Box>
   );

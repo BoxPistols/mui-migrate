@@ -1,0 +1,10 @@
+{/* 入口のページ。文はcontent.tsにあり、ツールバーの言語で切り替わる */}
+
+import { Meta } from '@storybook/addon-docs/blocks';
+import { LocalizedMarkdown } from './LocalizedMarkdown';
+import { introduction } from './content';
+import report from '../generated/report.json';
+
+<Meta title="Introduction" />
+
+<LocalizedMarkdown text={(locale) => introduction(locale, report)} />

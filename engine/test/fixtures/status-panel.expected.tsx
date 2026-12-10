@@ -6,7 +6,7 @@ type Metric = { label: string; value: string; warn?: boolean };
 export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
   <StatusPanelPaper>
     <Typography variant="subtitle1" mb={1}>
-      進み具合
+      Progress
     </Typography>
     <Grid container spacing={2}>
       {metrics.map((m) => (
@@ -20,7 +20,7 @@ export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
     </Grid>
     <StatusPanelStack direction="row" spacing={1}>
       <StatusPanelContainer2 />
-      <StatusPanelTypography3>すべての変更を保存済み</StatusPanelTypography3>
+      <StatusPanelTypography3>All changes saved</StatusPanelTypography3>
     </StatusPanelStack>
   </StatusPanelPaper>
 );

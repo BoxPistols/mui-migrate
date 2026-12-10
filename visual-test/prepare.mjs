@@ -10,18 +10,35 @@ const root = join(here, '..');
 const rootRequire = createRequire(join(root, 'package.json'));
 const ts = rootRequire('typescript');
 const engine = rootRequire('./engine/engine.js')(ts);
-const opts = { useVars: true, placement: 'bottom', scope: 'loop' };
+// 見本のプロジェクトが決めた、直書きの値とテーマの値の対応（利用者のプロジェクトでは .claude/mui-migrate/config.json の tokens に書くもの）。
+// 色は sandbox/src/theme.ts のライトの値と同じなので、置き換えてもライトの見た目は変わらず、ダークだけが直る
+const tokens = {
+  colors: { '#EEF1F4': 'background.default', '#14171C': 'text.primary', '#5B6470': 'text.secondary', '#D5DBE2': 'divider' },
+  spacingUnit: 8,
+};
+const opts = { useVars: true, placement: 'bottom', scope: 'loop', tokens };
 // 解説（rules/*.md）は画面でもCLIと同じものを出す
 const { loadRules, ruleForChange, ruleForStep, ruleForSkipReason } = await import(join(root, 'rules/rules.mjs'));
 const rules = loadRules();
 const unique = (ids) => [...new Set(ids.filter(Boolean))];
-const rulesOfAction = (a) => (a.kind === 'styled' ? unique([ruleForStep(a)]) : unique([...a.changes, ...a.notes].map(ruleForChange)));
+// styledにする手順でも、設定の対応で直書きをテーマの値に置き換えたら、その解説も付ける
+const rulesOfAction = (a) => (a.kind === 'styled' ? unique([ruleForStep(a), ...a.changes.map(ruleForChange)]) : unique([...a.changes, ...a.notes].map(ruleForChange)));
 
 const srcDir = join(root, 'sandbox/src/components');
 const outDir = join(here, 'src/generated');
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 cpSync(join(root, 'sandbox/src/theme.ts'), join(outDir, 'theme.ts'));
+// ロゴの形はbrand/logo.mjsだけが持つ。vite の配信範囲の外にあるので、ここで写しを置く
+const brand = await import(join(root, 'brand/logo.mjs'));
+writeFileSync(join(outDir, 'favicon.svg'), brand.FAVICON_SVG);
+writeFileSync(join(outDir, 'logo.json'), JSON.stringify({ path: brand.LOGO_PATH }));
+
+// 「MUIリセット」の画面で見せるテーマの設定のコード（`mui-migrate modernize`が出すファイルと同じもの）。
+// 設定の中の関数は、ビルドで縮めたあとの画面からは読める形で取り出せないので、ここで文字にしておく
+const { RECIPE_IDS, toSource } = await import(join(root, 'modern/recipes.mjs'));
+const resetSources = { all: toSource(), recipes: Object.fromEntries(RECIPE_IDS.map((id) => [id, toSource({ recipes: [id] })])) };
+writeFileSync(join(outDir, 'reset-sources.json'), JSON.stringify(resetSources, null, 2));
 
 const manifest = [];
 for (const fileName of readdirSync(srcDir).filter((f) => f.endsWith('.tsx'))) {
@@ -57,3 +74,5 @@ for (const fileName of readdirSync(srcDir).filter((f) => f.endsWith('.tsx'))) {
 writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 // ファイルの場所は手元の絶対パスなので、画面には出さない
 writeFileSync(join(outDir, 'rules.json'), JSON.stringify(Object.values(rules).map(({ file, ...r }) => r), null, 2));
+// 英語の表示に使う解説（rules/en/*.md）。idと節の並びは日本語と同じ
+writeFileSync(join(outDir, 'rules.en.json'), JSON.stringify(Object.values(loadRules(join(root, 'rules/en'))).map(({ file, ...r }) => r), null, 2));

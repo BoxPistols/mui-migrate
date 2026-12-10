@@ -1,0 +1,4 @@
+# 手元で組み立てたdist/siteをnetlify deployで上げる。検査と測定の結果が手元にしか無いため、Netlify側ではビルドしない
+[build]
+  publish = "dist/site"
+  command = "echo 'npm run site:buildを手元で実行してから netlify deploy で上げる' && exit 1"

@@ -20,6 +20,14 @@ const DEFAULTS = {
   lintRules: ["mui-migrate/", "no-raw-values", "no-restyle"],
   // 見た目の差分テストのコマンド。未設定なら「変換済み・未確認」で止まる
   vrtCommand: "",
+  // styled に移した色の書き方。"fallback" は (theme.vars || theme).palette（どのテーマでも動く）、
+  // true は theme.vars.palette（CSS 変数のテーマと themeCssVarsAugmentation の型がある前提）、false は theme.palette
+  useVars: "fallback",
+  // 直書きの値とテーマの値の対応。プロジェクトのテーマに合わせて書いたものだけを自動で置き換える
+  //   colors: { "#1976d2": "primary.main" }（色は palette のパス）
+  //   spacingUnit: 8（theme.spacing(1) のpx。0 なら長さは置き換えない）
+  //   common: true（#fff / #000 を common.white / common.black にする。テーマで palette.common を変えていないときだけ有効にする）
+  tokens: { common: false, colors: {}, spacingUnit: 0 },
 };
 
 export function projectDir() {
@@ -42,6 +50,8 @@ export function configPaths(root = projectDir()) {
 export function loadConfig(root = projectDir()) {
   const { shared, local } = configPaths(root);
   const cfg = { ...DEFAULTS, ...readJson(shared), ...readJson(local) };
+  // tokens は一部だけ書かれることがあるので、書かれていない項目を既定で補う
+  cfg.tokens = { ...DEFAULTS.tokens, ...cfg.tokens };
   const envMode = process.env.SX_MIGRATION_MODE;
   if (envMode) cfg.mode = envMode;
   if (!MODES.includes(cfg.mode)) cfg.mode = DEFAULTS.mode;

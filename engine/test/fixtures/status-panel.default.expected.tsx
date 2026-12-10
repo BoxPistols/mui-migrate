@@ -6,7 +6,7 @@ type Metric = { label: string; value: string; warn?: boolean };
 export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
   <Paper sx={[{ p: 2, mb: 2, bgcolor: 'common.white' }, (theme) => theme.applyStyles('dark', { bgcolor: '#1c2320' })]}>
     <Typography variant="subtitle1" mb={1}>
-      進み具合
+      Progress
     </Typography>
     <Grid container spacing={2}>
       {metrics.map((m) => (
@@ -20,7 +20,7 @@ export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
     </Grid>
     <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
       <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: 'success.main', mt: '6px' }} />
-      <Typography sx={{ fontSize: 12 }}>すべての変更を保存済み</Typography>
+      <Typography sx={{ fontSize: 12 }}>All changes saved</Typography>
     </Stack>
   </Paper>
 );

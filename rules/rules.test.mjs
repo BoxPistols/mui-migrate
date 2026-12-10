@@ -67,3 +67,15 @@ test("Markdownの表と、解説どうしのリンクをHTMLにする", async ()
     '<div class="table-scroll"><table><thead><tr><th scope="col">場面</th><th scope="col">解説</th></tr></thead><tbody><tr><td>1か所</td><td><a href="#guide/one-off-sx">sx</a></td></tr></tbody></table></div>',
   );
 });
+
+test("英語の解説は、日本語と同じidと節の数を持ち、決まった見出しで書かれている", () => {
+  const en = loadRules(new URL("./en", import.meta.url).pathname);
+  assert.deepEqual(Object.keys(en).sort(), Object.keys(rules).sort());
+  const REQUIRED_EN = ["What goes wrong", "How to fix", "Anti-pattern", "Correct example", "How to verify"];
+  for (const r of Object.values(en)) {
+    assert.equal(r.sections.length, rules[r.id].sections.length, r.id);
+    assert.ok(r.title && r.summary, `${r.id}: titleかsummaryが無い`);
+    assert.doesNotMatch(r.title + r.summary + r.sections.map((s) => s.markdown).join(""), /[぀-ヿ一-鿿]/, `${r.id}: 日本語が残っている`);
+    if (!["qa", "start"].includes(r.id)) assert.deepEqual(r.sections.map((s) => s.heading), REQUIRED_EN, r.id);
+  }
+});

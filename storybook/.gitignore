@@ -1,0 +1,6 @@
+# 依存、ビルドの出力、生成物、取得した英語の原文（scripts/fetch-upstream.mjs が作る）は入れない
+node_modules/
+storybook-static/
+src/generated/
+.cache/
+*.log

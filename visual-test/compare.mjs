@@ -28,8 +28,9 @@ async function shoot(page, component, step, scheme, state) {
   await page.waitForSelector('[data-ready="true"]');
   await page.evaluate(() => document.fonts.ready);
   if (state === 'hover') {
-    // 一覧なら最初の行、無ければ最初のカードに重ねる
-    const target = page.locator('li, .MuiPaper-root').first();
+    // 一覧なら最初の行、無ければ最初のカード、どちらも無い見本は見本そのものに重ねる
+    const rows = page.locator('li, .MuiPaper-root');
+    const target = (await rows.count()) ? rows.first() : page.locator('[data-ready="true"] > *').first();
     await target.hover();
   } else {
     await page.mouse.move(0, 0);
@@ -78,8 +79,10 @@ for (const entry of manifest) {
           const diff = new PNG({ width: w, height: h });
           const diffPixels = pixelmatch(a.data, b.data, diff.data, w, h, { threshold: 0 });
           const name = `${entry.component}-step${step.step}-${scheme}-${width}-${state}`;
-          // palette.mode の分岐を applyStyles に直した手順は、ダークの見た目が正しくなる（変わる）ことを意図している
-          const expected = scheme === 'dark' && step.action?.kind === 'refine' && step.action.changes.some((c) => c.includes('applyStyles'));
+          // palette.mode の分岐を applyStyles に直した手順と、直書きの色をテーマの色に置き換えた手順は、ダークの見た目が正しくなる（変わる）ことを意図している。
+          // common.white と common.black は配色で変わらないので、意図した差に数えない
+          const fixesDark = (c) => c.includes('applyStyles') || (/→ '(?:divider|[a-z]+\.[\w.]+)'$/.test(c) && !/→ 'common\./.test(c));
+          const expected = scheme === 'dark' && (step.action?.changes ?? []).some(fixesDark);
           let diffImage = '';
           if (diffPixels > 0) {
             diffImage = `/report/${name}.png`;

@@ -1,0 +1,42 @@
+// 変換の処理（engine）が出す日本語の文言を、画面の英語表示のときに置き換える。
+// engineはCLIとスキルでも使い、解説への結び付け（rules/rules.mjs）が日本語の文言に依存しているため、engine側の文言は変えない。
+// 表に無い文言はそのまま返す。engineに文言を足したら、ここにも足す（engine-messages.test.mjsが漏れを検出する）。
+const ENGINE_MESSAGES_EN = [
+  [/^(\d+)行目 <([^>]+)>: (.*)$/, (m) => `Line ${m[1]} <${m[2]}>: ${translateEngineMessage(m[3])}`],
+  [/^変数 (.+) を参照しています（props で受け取る形に直す必要があります）$/, (m) => `References the variable ${m[1]} (needs to be passed in as props)`],
+  [/^(.+): '(.+)' に直書きの色があります（テーマの値への置き換えは別途）$/, (m) => `${m[1]}: '${m[2]}' contains a hard-coded color (replace it with a theme value separately)`],
+  [/^(.+): '(.+)' はパレットの色名だけです。'(.+)' などに直してください$/, (m) => `${m[1]}: '${m[2]}' is only a palette name. Use '${m[3]}' or similar`],
+  [/^(.+): '(.+)' は直書きの色です（テーマの値への置き換えは別途）$/, (m) => `${m[1]}: '${m[2]}' is a hard-coded color (replace it with a theme value separately)`],
+  [/^(.+): '(.+)' は直書きの色です（どのトークンに当てるかは人が決める）$/, (m) => `${m[1]}: '${m[2]}' is a hard-coded color (a person decides which token it maps to)`],
+  [/^スプレッド（\.\.\.(.+)）の中身は変換していません$/, (m) => `The contents of the spread (...${m[1]}) were not converted`],
+  [/^省略記法 (.+) はそのまま移しました$/, (m) => `The shorthand property ${m[1]} was moved as is`],
+  [/^メソッドなど、変換できない書き方が含まれています$/, () => "Contains syntax that cannot be converted, such as methods"],
+  [/^(.+) のオブジェクトはそのまま移しました$/, (m) => `The object in ${m[1]} was moved as is`],
+  [/^(.+): palette\.mode の分岐は theme\.applyStyles\('dark', \{ \.\.\. \}\) に直してください$/, (m) => `${m[1]}: replace the palette.mode branch with theme.applyStyles('dark', { ... })`],
+  [/^(.+) の値（([\s\S]*)）は、条件ごとの値を同じ見た目のまま styled に移せません$/, (m) => `${m[1]} (${m[2]}) cannot be moved to styled with the same look for each branch`],
+  [/^(.+) の値（([\s\S]*)）がパレットの色名かどうかを決められないため、同じ見た目のまま styled に移せません$/, (m) => `Cannot tell whether ${m[1]} (${m[2]}) is a palette colour name, so it cannot be moved to styled with the same look`],
+  [/^(.+) の値（([\s\S]*)）をテーマがどう解釈するかを決められないため、同じ見た目のまま styled に移せません$/, (m) => `Cannot tell how the theme resolves ${m[1]} (${m[2]}), so it cannot be moved to styled with the same look`],
+  [/^(.+) の値が式（([\s\S]*)）のため、テーマの解釈を確認してください$/, (m) => `${m[1]} is an expression (${m[2]}); check how the theme resolves it`],
+  [/^<(.+)> は HTML 要素なので sx が効いていません。削除するか MUI の要素に直してください$/, (m) => `<${m[1]}> is an HTML element, so sx has no effect. Remove it or use an MUI component`],
+  [/^sx の値を読み取れません$/, () => "Cannot read the sx value"],
+  [/^引数を分割代入している関数（\(\{ palette \}\) => \.\.\.）は自動では変換しません$/, () => "Functions that destructure their argument (({ palette }) => ...) are not converted automatically"],
+  [/^本体がブロックの関数は自動では変換しません$/, () => "Functions with a block body are not converted automatically"],
+  [/^配列の sx（条件で足し合わせる書き方）は、props と variants を使う形に直す必要があります$/, () => "An array sx (styles combined by conditions) needs to be rewritten with props and variants"],
+  [/^三項演算子で切り替える sx は、props と variants を使う形に直す必要があります$/, () => "An sx switched by a ternary needs to be rewritten with props and variants"],
+  [/^外で定義したスタイル（(.+)）を参照しています。定義元を直接直してください$/, (m) => `References a style defined elsewhere (${m[1]}). Fix it where it is defined`],
+  [/^この書き方の sx は自動では変換しません$/, () => "This form of sx is not converted automatically"],
+  [/^Box に (.+) の指定があるため styled\(Box\) にしました。これらも styled に移すと軽くなります$/, (m) => `Used styled(Box) because Box has ${m[1]}. Moving these into styled too makes rendering lighter`],
+  [/^component に要素以外が指定されているため styled\(Box\) にしました$/, () => "Used styled(Box) because component is set to something other than an element"],
+  [/^ファイル内の定数（(.+)）を参照しているため、定義はファイル末尾に置きました$/, (m) => `The definitions were placed at the end of the file because they reference constants in the file (${m[1]})`],
+  [/^AI の提案を含むため、定義はファイル末尾に置きました$/, () => "The definitions were placed at the end of the file because they include AI proposals"],
+  [/^(.+): palette\.mode の分岐 → theme\.applyStyles\('dark'\)$/, (m) => `${m[1]}: palette.mode branch → theme.applyStyles('dark')`],
+];
+
+/** @param {string} text @returns {string} */
+export function translateEngineMessage(text) {
+  for (const [re, fn] of ENGINE_MESSAGES_EN) {
+    const m = text.match(re);
+    if (m) return fn(m);
+  }
+  return text;
+}

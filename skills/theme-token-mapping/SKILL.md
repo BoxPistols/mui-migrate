@@ -30,7 +30,25 @@ description: Replace hard-coded colours, spacing and radii in sx or styled with 
 
 - 値が近いからという理由だけで選ばない。役割が合っているものを選ぶ（`#fafafa` の背景を `grey[50]` にせず `background.default` にする、など）
 - `grey[500]` のような色の段階を直接参照する置き換えは、ダークモードで切り替わらないので最後の手段にする
-- CSS 変数が無効なテーマでは `theme.vars` を `theme.palette` に読み替える
+- 色の書き方は`.claude/mui-migrate/config.json`の`useVars`に合わせる（`true`は`theme.vars.palette.*`、`false`は`theme.palette.*`、書かれていなければ`(theme.vars || theme).palette.*`）
+
+## 決めた対応を設定に残す
+
+ユーザーが置き換え先を承認した直書きの値は、`.claude/mui-migrate/config.json`の`tokens`に書いておくと、以後はCLIの`convert`とESLintの`--fix`が同じ置き換えを確認なしで行う。書く前に、追記してよいかをユーザーに聞く（リポジトリ全体に効く設定で、コミットが要る）。
+
+```json
+{
+  "tokens": {
+    "common": false,
+    "colors": { "#1976d2": "primary.main", "#e0e0e0": "divider" },
+    "spacingUnit": 8
+  }
+}
+```
+
+- `colors`: 直書きの色と、paletteのパスの対応。値が同じもの、またはチームがその色に置き換えると決めたものだけを書く
+- `spacingUnit`: `theme.spacing(1)`のpx。テーマの`spacing`を読んで確かめた値を書く。書くと、余白の`'16px'`が`2`に置き換わる
+- `common`: `true`にすると`#fff`と`#000`が`common.white`と`common.black`に置き換わる。テーマが`palette.common`を変えていないことを確かめてから`true`にする
 
 ## 見つからないとき
 

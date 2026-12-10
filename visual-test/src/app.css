@@ -35,6 +35,16 @@
   --shadow: 0 0 0 1px rgba(17, 19, 22, 0.06), 0 1px 2px rgba(17, 19, 22, 0.04), 0 12px 32px -16px rgba(17, 19, 22, 0.14);
   --bad-tint: rgba(168, 45, 36, 0.045);
   --good-tint: rgba(27, 122, 80, 0.05);
+  /* コードの色分け。変換ページと同じ値で、追加・削除の行の背景の上でもコントラスト比4.5以上 */
+  --tk-kw: #7a2fc4;
+  --tk-str: #286318;
+  --tk-num: #8f3f00;
+  --tk-com: #4f5660;
+  --tk-tag: #1857b8;
+  --tk-attr: #764c00;
+  --tk-prop: #09566b;
+  --tk-type: #06624f;
+  --tk-fn: #a3266e;
   color-scheme: light;
 }
 
@@ -61,6 +71,81 @@
   --shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
   --bad-tint: rgba(242, 117, 106, 0.06);
   --good-tint: rgba(76, 195, 138, 0.06);
+  --tk-kw: #c9a7ff;
+  --tk-str: #a8dba0;
+  --tk-num: #f5b97f;
+  --tk-com: #b2b8bf;
+  --tk-tag: #82b6ff;
+  --tk-attr: #e8c27e;
+  --tk-prop: #9ad0ec;
+  --tk-type: #6dd3b8;
+  --tk-fn: #f0a6c8;
+}
+
+/* ダークの別の配色。エディタの配色に合わせ、背景を真っ黒にせずコントラストを抑える。
+   コメントとピンクは、元の配色の値だとコントラスト比4.5に届かないので明るくしてある */
+:root[data-theme='dark'][data-palette='dracula'] {
+  --canvas: #21222c;
+  --surface: #282a36;
+  --surface-sunken: #1d1e26;
+  --ink: #f8f8f2;
+  --ink-sub: #a7aed0;
+  --line: #3a3d4e;
+  --line-strong: #565a73;
+  --accent: #bd93f9;
+  --accent-soft: rgba(189, 147, 249, 0.14);
+  --accent-ink: #21222c;
+  --ok: #50fa7b;
+  --ng: #ff6e6e;
+  --add-bg: #22392f;
+  --add-ink: #b9f5c9;
+  --del-bg: #42262d;
+  --del-ink: #ffc2c2;
+  --ring: 0 0 0 1px rgba(248, 248, 242, 0.08);
+  --shadow: 0 0 0 1px rgba(248, 248, 242, 0.08), 0 16px 40px -20px rgba(0, 0, 0, 0.55);
+  --bad-tint: rgba(255, 110, 110, 0.07);
+  --good-tint: rgba(80, 250, 123, 0.06);
+  --tk-kw: #ff85cc;
+  --tk-str: #f1fa8c;
+  --tk-num: #c4a0fa;
+  --tk-com: #a3add3;
+  --tk-tag: #ff85cc;
+  --tk-attr: #50fa7b;
+  --tk-prop: #ffb86c;
+  --tk-type: #8be9fd;
+  --tk-fn: #50fa7b;
+}
+
+:root[data-theme='dark'][data-palette='monokai'] {
+  --canvas: #1e1f1c;
+  --surface: #272822;
+  --surface-sunken: #1b1c18;
+  --ink: #f8f8f2;
+  --ink-sub: #b0ab94;
+  --line: #3e3d32;
+  --line-strong: #5c5b4c;
+  --accent: #66d9ef;
+  --accent-soft: rgba(102, 217, 239, 0.13);
+  --accent-ink: #1e1f1c;
+  --ok: #a6e22e;
+  --ng: #ff8aa8;
+  --add-bg: #27331b;
+  --add-ink: #d3f2a0;
+  --del-bg: #3d2028;
+  --del-ink: #ffc0cf;
+  --ring: 0 0 0 1px rgba(248, 248, 242, 0.08);
+  --shadow: 0 0 0 1px rgba(248, 248, 242, 0.08), 0 16px 40px -20px rgba(0, 0, 0, 0.55);
+  --bad-tint: rgba(255, 138, 168, 0.07);
+  --good-tint: rgba(166, 226, 46, 0.06);
+  --tk-kw: #ff8aa8;
+  --tk-str: #e6db74;
+  --tk-num: #bda0ff;
+  --tk-com: #b3ad94;
+  --tk-tag: #ff8aa8;
+  --tk-attr: #a6e22e;
+  --tk-prop: #fd971f;
+  --tk-type: #66d9ef;
+  --tk-fn: #a6e22e;
 }
 
 * {
@@ -84,7 +169,10 @@ body {
 }
 
 /* ---- ボタンと切り替え ---- */
-.app button {
+/* 「MUIリセット」の見本（.reset-sample）の中はMUIの部品で、見た目はテーマが決める。
+   この画面のボタンとフォーカスの指定が当たると既定の見た目が変わってしまうので、見本の中は外す。
+   `:where()`で囲み、指定の強さ（詳細度）は元のままにする */
+.app button:where(:not(.reset-sample *)) {
   min-height: 44px;
   min-width: 44px;
   padding: 0 var(--space-4);
@@ -97,29 +185,31 @@ body {
   transition: background-color 120ms, border-color 120ms, color 120ms;
 }
 
-.app button:hover:not(:disabled) {
+.app button:where(:not(.reset-sample *)):hover:not(:disabled) {
   border-color: var(--line-strong);
 }
 
-.app button:disabled {
+.app button:where(:not(.reset-sample *)):disabled {
   cursor: default;
   color: var(--ink-sub);
   opacity: 0.55;
 }
 
-.app button.primary {
+.app button:where(:not(.reset-sample *)).primary {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--canvas);
 }
 
-.app :focus-visible {
+.app :focus-visible:where(:not(.reset-sample *)) {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .segmented {
   display: inline-flex;
+  /* 狭い画面で項目が幅に収まらないときは折り返す（横に送る形だと、隠れた項目に気づけない） */
+  flex-wrap: wrap;
   padding: 2px;
   gap: 2px;
   border-radius: calc(var(--radius) + 3px);
@@ -141,6 +231,13 @@ body {
   box-shadow: var(--ring);
 }
 
+/* 狭い画面では左右の余白を詰め、配色の4つの選択肢が1行に収まるようにする */
+@media (max-width: 480px) {
+  .app .segmented button {
+    padding: 0 var(--space-3);
+  }
+}
+
 /* 表示の切り替えはページ内のリンクなので a で作り、見た目は切り替えのボタンにそろえる */
 .app .segmented a {
   display: inline-flex;
@@ -159,6 +256,18 @@ body {
   color: var(--ink);
 }
 
+/* 線で描くアイコン。色は置いた場所の文字色に従う */
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* ---- 上のバー ---- */
 .toolbar {
   position: sticky;
@@ -173,6 +282,19 @@ body {
   background: var(--surface);
 }
 
+/* 上のバーの中の切り替えは、左右の余白を1段詰める。ナビが5項目あり、16pxのままだと幅1280pxで1行多く折り返す */
+.app .toolbar .segmented button,
+.app .toolbar .segmented a {
+  padding: 0 var(--space-3);
+}
+
+/* 狭い画面では切り替えが何段にも折り返し、固定したままだと画面の半分を覆うので、固定をやめて一緒に送る */
+@media (max-width: 600px) {
+  .toolbar {
+    position: static;
+  }
+}
+
 /* ぼかしが効くブラウザだけ、下の内容がうっすら透ける表示にする。効かないブラウザでは不透明のまま */
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .toolbar {
@@ -184,9 +306,15 @@ body {
 
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-2);
-  margin-right: var(--space-3);
+}
+
+.brand-logo {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--accent);
 }
 
 .brand-name {
@@ -261,8 +389,9 @@ body {
 }
 
 @media (max-width: 1100px) {
+  /* 1frだけだとコードの長い行の幅まで列が広がり、ページが横にはみ出す */
   .body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -459,6 +588,16 @@ body {
   background: var(--del-bg);
   color: var(--del-ink);
 }
+
+.tk-kw { color: var(--tk-kw); }
+.tk-str { color: var(--tk-str); }
+.tk-num { color: var(--tk-num); }
+.tk-com { color: var(--tk-com); font-style: italic; }
+.tk-tag { color: var(--tk-tag); }
+.tk-attr { color: var(--tk-attr); }
+.tk-prop { color: var(--tk-prop); }
+.tk-type { color: var(--tk-type); }
+.tk-fn { color: var(--tk-fn); }
 
 .line-add .mark,
 .line-del .mark {
@@ -775,11 +914,19 @@ body {
 
 .guide-nav {
   position: sticky;
-  top: 90px;
+  /* 上のバーの実際の高さ（main.tsxが--toolbar-heightに入れる）の下に留める */
+  top: calc(var(--toolbar-height, 70px) + 20px);
   align-self: start;
-  max-height: calc(100vh - 110px);
+  max-height: calc(100vh - var(--toolbar-height, 70px) - 40px);
   overflow-y: auto;
   font-size: var(--font-s);
+}
+
+.guide-nav h2,
+.guide-nav h2 a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .guide-nav h2 {
@@ -787,12 +934,29 @@ body {
   padding: 0 var(--space-3);
   font-size: var(--font-s);
   font-weight: 600;
-  color: var(--ink-sub);
+  color: var(--ink);
 }
 
 .guide-nav h2 a {
+  flex: 1;
   color: inherit;
   text-decoration: none;
+}
+
+.guide-nav h2 .icon {
+  color: var(--accent);
+}
+
+.guide-nav-count {
+  margin-left: auto;
+  color: var(--ink-sub);
+  font: 500 var(--font-s) / 1 var(--mono);
+}
+
+/* 2つめのまとまり（よくある疑問）は、線と余白で解説の一覧から切り離す */
+.guide-nav ol ~ h2 {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
 }
 
 .guide-nav ol,
@@ -816,6 +980,17 @@ body {
   text-decoration: none;
 }
 
+/* 疑問は解説より一段弱く見せ、2つのまとまりを色でも分ける */
+.guide-nav ul li a {
+  color: var(--ink-sub);
+}
+
+/* 一覧はスクロールする枠の中にあり、外側に描く枠は左右が切れるので内側に描く */
+.app .guide-nav a:focus-visible,
+.app .qa summary:focus-visible {
+  outline-offset: -2px;
+}
+
 /* 番号は読む順。検索で絞っても元の順の番号のままにするので、数えずに属性から出す */
 .guide-nav ol li a::before {
   content: attr(data-index);
@@ -837,9 +1012,23 @@ body {
   font-weight: 600;
 }
 
+.guide-search-field {
+  position: relative;
+  display: grid;
+}
+
+.guide-search-field .icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  transform: translateY(-50%);
+  color: var(--ink-sub);
+  pointer-events: none;
+}
+
 .guide-search input {
   min-height: 44px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-3) 0 calc(var(--space-3) + 18px + var(--space-2));
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
@@ -879,6 +1068,35 @@ body {
 }
 
 /* 検索で当たった語。色だけに頼らないよう下線も付ける */
+::highlight(guide-search-current) {
+  background-color: rgba(255, 140, 0, 0.85);
+  color: #111316;
+}
+
+.guide-search-jump {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--ink-sub);
+  font-size: 13px;
+}
+
+.guide-search-jump span {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-search-jump button {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
 ::highlight(guide-search) {
   background-color: rgba(255, 196, 0, 0.45);
   color: inherit;
@@ -887,6 +1105,7 @@ body {
 
 .guide-nav li a:hover {
   background: var(--surface-sunken);
+  color: var(--ink);
 }
 
 .guide-nav a[aria-current='true'] {
@@ -910,37 +1129,109 @@ body {
 }
 
 .rule {
-  scroll-margin-top: 90px;
+  scroll-margin-top: calc(var(--toolbar-height, 70px) + 20px);
 }
 
 .qa {
-  scroll-margin-top: 90px;
+  scroll-margin-top: calc(var(--toolbar-height, 70px) + 20px);
 }
 
 .qa h2 {
-  margin: var(--space-3) 0;
-  font-size: var(--font-l);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
-.qa details {
-  scroll-margin-top: 90px;
-  margin-bottom: var(--space-3);
-  padding: var(--space-1) var(--space-5);
+.qa-count {
+  color: var(--ink-sub);
+  font: 500 var(--font-s) / 1 var(--mono);
+  letter-spacing: 0;
+}
+
+/* 質問は1つの面に並べ、線で区切る。質問ごとに面を分けると、同じ重さの箱が続いて読みにくい */
+.qa-list {
+  overflow: hidden;
   border-radius: var(--radius-l);
   background: var(--surface);
   box-shadow: var(--shadow);
 }
 
+.qa details {
+  scroll-margin-top: calc(var(--toolbar-height, 70px) + 20px);
+}
+
+.qa details + details {
+  border-top: 1px solid var(--line);
+}
+
 .qa summary {
-  min-height: 44px;
   display: flex;
   align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: var(--space-3) var(--space-5);
   font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
   cursor: pointer;
 }
 
-.qa details[open] {
-  padding-bottom: var(--space-3);
+.qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa summary:hover {
+  background: var(--surface-sunken);
+}
+
+/* 矢印は開くと下を向く。開いている質問は文字の色でも分かるようにする */
+.qa summary .icon {
+  color: var(--ink-sub);
+  transition: transform 120ms;
+}
+
+.qa details[open] > summary,
+.qa details[open] > summary .icon {
+  color: var(--accent);
+}
+
+.qa details[open] > summary .icon {
+  transform: rotate(90deg);
+}
+
+/* 答えは質問の文字の位置にそろえる（矢印の幅と間隔のぶん字下げする） */
+.qa details > div {
+  padding: 0 var(--space-5) var(--space-5) calc(var(--space-5) + 18px + var(--space-3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qa summary .icon {
+    transition: none;
+  }
+}
+
+/* 説明の文を畳んだときの開閉。コードの比較の下に置き、押せる範囲を44px取る */
+.rule-more-text {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.rule-more-text > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: var(--font-s);
+  cursor: pointer;
+}
+
+.rule-more-text[open] > summary {
+  color: var(--ink-sub);
 }
 
 @media (max-width: 900px) {
@@ -955,11 +1246,20 @@ body {
     position: static;
     max-height: none;
   }
+  .qa summary {
+    padding: var(--space-3) var(--space-4);
+  }
+  /* 狭い画面では字下げをやめ、答えの行の長さを確保する */
+  .qa details > div {
+    padding: 0 var(--space-4) var(--space-4);
+  }
 }
 
 /* ---- 速さの測定のページ ---- */
 .bench {
   display: grid;
+  /* 列の幅を中身の最大幅に合わせず、画面の幅に収める */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   max-width: 1080px;
   padding: var(--space-5);
@@ -974,6 +1274,11 @@ body {
   margin: var(--space-1) 0 var(--space-3);
   color: var(--ink-sub);
   font-size: var(--font-s);
+}
+
+/* 狭い幅では表だけを横に送り、ページは画面の幅に収める */
+.table-scroll {
+  overflow-x: auto;
 }
 
 .bench table {
@@ -1017,4 +1322,386 @@ body {
 
 .bench-empty {
   padding: var(--space-5);
+}
+
+/* ---- MUIリセットのページ ---- */
+.reset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+.reset-intro h1 {
+  margin: 0 0 var(--space-2);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.reset-intro p {
+  margin: 0;
+  color: var(--ink-sub);
+}
+
+.reset p,
+.reset dd {
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
+.reset-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--space-5) var(--space-6);
+  align-items: start;
+}
+
+/* 段の一覧は、見本を下へ送っても見えるように上のバーの下に留める。
+   上のバーは幅によって1行にも2行にもなるので、留める位置は実際の高さ（ResetView.tsxが--toolbar-heightに入れる）から決める。
+   スクロールする枠はフォーカスの輪郭を切るので、輪郭のぶんの余白を内側に取り、同じだけ外へ広げて位置を保つ */
+.reset-nav {
+  position: sticky;
+  top: calc(var(--toolbar-height, 70px) + var(--space-4));
+  max-height: calc(100vh - var(--toolbar-height, 70px) - var(--space-6));
+  margin: calc(var(--space-1) * -1);
+  padding: var(--space-1);
+  overflow-y: auto;
+}
+
+.reset-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.reset-keys {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--ink-sub);
+  font-size: var(--font-s);
+}
+
+.reset-steps {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app .reset-steps a {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: var(--font-s);
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.app .reset-steps a:hover {
+  background: var(--surface);
+}
+
+/* 今の段は、4辺の線と地の色、番号の色、文字の太さで示す */
+.app .reset-steps a[aria-current='step'] {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+/* 一覧はスクロールする枠の中にあり、外側に描く枠は左右が切れるので内側に描く */
+.app .reset-steps a:focus-visible {
+  outline-offset: -2px;
+}
+
+.reset-step-index {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--canvas);
+  color: var(--ink-sub);
+  font: 500 var(--font-s) / 1 var(--mono);
+}
+
+.reset-steps li.is-done .reset-step-index {
+  border-color: var(--ink-sub);
+  color: var(--ink);
+}
+
+.reset-steps a[aria-current='step'] .reset-step-index {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.reset-step-body {
+  display: grid;
+  min-width: 0;
+}
+
+.reset-step-id {
+  color: var(--ink-sub);
+  font: 400 var(--font-s) / 1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.reset-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* 読み上げにだけ伝える文。画面には出さない */
+.reset-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 全部の段の説明を同じ場所に重ね、今の段だけを見せる。高さはいちばん長い段に合う */
+.reset-explain-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.reset-explain {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.reset-explain[aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.reset-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.reset-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.reset-count {
+  color: var(--ink-sub);
+  font: 500 var(--font-s) / 1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.reset-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin: 0;
+}
+
+.reset-points dt {
+  margin-bottom: var(--space-1);
+  color: var(--ink-sub);
+  font-size: var(--font-s);
+  font-weight: 600;
+}
+
+.reset-points dd {
+  margin: 0;
+}
+
+.reset-points .reset-try {
+  margin-top: var(--space-2);
+  color: var(--ink-sub);
+  font-size: var(--font-s);
+}
+
+.reset-stage {
+  margin: 0;
+}
+
+.reset-stage figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: var(--font-s);
+  font-weight: 600;
+}
+
+.reset-stage figcaption .mono {
+  color: var(--ink-sub);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+/* 見本は自分の地の色を持つので、枠は1pxの輪郭だけにする */
+.reset-sample {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--ring);
+}
+
+/* テーマの設定のコード。中身を見てから写せるよう、開いて読む形にする */
+.reset-code {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.reset-code > summary {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-s);
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.app .reset-code > summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.reset-code-part + .reset-code-part {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+}
+
+.reset-code-note {
+  margin: 0 var(--space-4) var(--space-2);
+  color: var(--ink-sub);
+  font-size: var(--font-s);
+}
+
+.reset-code .reset-snippet {
+  max-height: 420px;
+  margin: 0 var(--space-4) var(--space-4);
+  overflow: auto;
+}
+
+.reset p code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font: 400 max(0.92em, 14px) var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.reset-next h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-l);
+  font-weight: 600;
+}
+
+/* 幅が足りないときは1列にする。min()で、列の最小の幅が画面の幅を超えないようにする */
+.reset-next-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.reset-next-list > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.reset-next h3 {
+  margin: 0;
+  font-size: var(--font-l);
+  font-weight: 600;
+}
+
+.reset-next p {
+  margin: 0;
+}
+
+.reset-next .reset-snippet {
+  margin: 0;
+}
+
+.reset-next .reset-code .reset-snippet {
+  margin: 0 var(--space-4) var(--space-4);
+}
+
+.app .reset-next-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--canvas);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .reset {
+    padding: var(--space-3);
+  }
+  .reset-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reset-nav {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+  /* 狭い画面では段の一覧を番号だけにして横に並べ、見本までの距離を短くする。題は下の説明の見出しに出る */
+  .reset-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  .app .reset-steps a {
+    grid-template-columns: 28px;
+    justify-content: center;
+    min-width: 44px;
+    padding: var(--space-2);
+  }
+  .reset-step-body {
+    display: none;
+  }
+  .reset-explain {
+    padding: var(--space-4);
+  }
+  .reset-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reset-next-list > section {
+    padding: var(--space-4);
+  }
 }

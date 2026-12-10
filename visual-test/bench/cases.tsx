@@ -13,7 +13,7 @@ const TaskListAfter = steps[lastPath].TaskList;
 export type CaseProps = { n: number; tick: number };
 
 const makeRows = (n: number, tick: number): Row[] =>
-  Array.from({ length: n }, (_, i) => ({ id: i, name: `サンプルタスク ${i + 1}`, progress: (i * 7 + tick) % 100 }));
+  Array.from({ length: n }, (_, i) => ({ id: i, name: `Sample task ${i + 1}`, progress: (i * 7 + tick) % 100 }));
 const makeTasks = (n: number, tick: number) =>
   makeRows(n, tick).map((r) => ({ id: String(r.id), name: r.name, progress: r.progress, active: true }));
 

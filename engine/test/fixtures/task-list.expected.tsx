@@ -6,7 +6,7 @@ type Task = { id: string; name: string; progress: number; active: boolean };
 export function TaskList({ tasks, selectedId }: { tasks: Task[]; selectedId?: string }) {
   return (
     <TaskListSection>
-      <TaskListTypography>タスク一覧</TaskListTypography>
+      <TaskListTypography>Tasks</TaskListTypography>
       <TaskListList>
         {tasks.map((t) => (
           <TaskListListItem
@@ -22,7 +22,7 @@ export function TaskList({ tasks, selectedId }: { tasks: Task[]; selectedId?: st
       </TaskListList>
       <Box sx={[{ mt: 2, display: 'flex', gap: 1 }, !!selectedId && { opacity: 0.6 }]} />
       <TaskListContainer2>
-        最終更新
+        Last updated
       </TaskListContainer2>
     </TaskListSection>
   );

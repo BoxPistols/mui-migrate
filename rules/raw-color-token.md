@@ -2,6 +2,7 @@
 id: raw-color-token
 title: 直書きの色はテーマの色にする
 summary: '#fff'のような直書きの色は、ダークモードでもテーマの変更でも切り替わらないので、テーマの色の名前で書きます。
+visible: 変換前は、ダークに切り替えても直書きの色のまま描かれ、周りの面や文字の色と合わなくなります。変換後は、テーマの色になり、ダークでは暗い側の色で描かれます。
 refs:
   - Palette: Default colors | https://mui.com/material-ui/customization/palette/#default-colors
   - Default theme viewer | https://mui.com/material-ui/customization/default-theme/
@@ -16,9 +17,16 @@ refs:
 
 テーマにある色の名前で書きます。sxでは`'text.secondary'`のような文字列、styledでは`theme.vars.palette.text.secondary`です。
 
-mui-migrateが自動で直すのは、値がまったく同じものだけです。`'#fff'`と`'#ffffff'`と`'white'`は`common.white`に、`'#000'`などは`common.black`に置き換えます。見た目は変わりません。
+mui-migrateが自動で直すのは、置き換え先が決まっているものだけです。mui-migrateはテーマを読まないので、どの色をどのテーマの色にするかは、プロジェクトの設定（`.claude/mui-migrate/config.json`の`tokens`）に書いて決めます。ここに書いた対応は、CLIの`convert`とESLintの`--fix`が同じように置き換えます。
 
-それ以外の色（`#1c2320`など）は、どのテーマの色に当てるかが見た目の判断になるので、自動では直さず「人が決める箇所」として知らせます。近い色を機械的に選ぶと、ライトとダークの片方で意図と違う色になることがあるためです。
+```json
+{ "tokens": { "common": true, "colors": { "#1976d2": "primary.main" } } }
+```
+
+- `colors`：直書きの色と、テーマの色の名前の対応です。対応は色の値だけで決まり、どの指定（`color`、`bgcolor`など）に書かれているかは見ません。同じ値を文字の色と面の色の両方に使っているとき（白の文字と白の面など）は、その値を書かないでください。片方がダークで意図と違う色になります
+- `common`：`true`にすると、`'#fff'`と`'#ffffff'`と`'white'`を`common.white`に、`'#000'`などを`common.black`に置き換えます。MUIの既定のテーマでは同じ値なので見た目は変わりません。テーマで`palette.common`を変えているプロジェクトでは色が変わるので、既定では置き換えません
+
+設定に無い色（`#1c2320`など）は、どのテーマの色に当てるかが見た目の判断になるので、自動では直さず「人が決める箇所」として知らせます。近い色を機械的に選ぶと、ライトとダークの片方で意図と違う色になることがあるためです。
 
 色の値の近さではなく、その色を何に使っているか（用途）でテーマの色を選びます。よく使う色は次のとおりです。
 

@@ -2,7 +2,12 @@
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
   const STORE_KEY = "sx2styled:v1";
-  const SAMPLE = window.__SAMPLE__;
+  const I18N = window.MM_I18N;
+  const tr = I18N.tr;
+  // 見本のコードは、画面に出る文字も英語で書いてあり、どちらの表示でも同じものを使う
+  const sampleCode = () => window.__SAMPLE__;
+  // 変換の処理の文言は日本語で返るので、英語の表示のときだけ置き換える
+  const msg = (text) => (I18N.lang === "en" ? translateEngineMessage(text) : text);
 
   const state = {
     E: null,
@@ -17,7 +22,11 @@
     result: null,
     sample: null,
     composing: false,
+    focusKey: null, // 一覧で押した箇所。コードの色付けとスクロールに使う
+    converted: new Map(), // key -> 変換後の名前（今の結果でstyledに置き換わっている箇所）
   };
+  const THEME_KEY = "sx2styled:theme";
+  const LINE_HEIGHT = 20;
 
   // ---- 保存 -------------------------------------------------------------
   function load() {
@@ -25,7 +34,7 @@
       const v = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
       if (v) Object.assign(state, { source: v.source ?? "", useVars: v.useVars ?? true, placement: v.placement ?? "bottom", initial: v.initial ?? "all" });
     } catch (e) {}
-    if (!state.source) state.source = SAMPLE;
+    if (!state.source) state.source = sampleCode();
   }
   function save() {
     try {
@@ -85,16 +94,18 @@
       state.result = { code: state.source, changed: false, error: e.message };
     }
     state.result.count = selections.length + aiEdits.length;
+    state.converted = new Map([...selections.map((x) => [keyOf(x.site), x.name]), ...aiEdits.map((x) => [keyOf(x.site), x.name])]);
     renderOutput();
     renderSummary();
+    updateJumps();
     save();
   }
 
   // ---- 描画: 一覧 -------------------------------------------------------
   const STATUS = {
-    ok: { label: "変換できる", cls: "st-ok" },
-    warn: { label: "注意あり", cls: "st-warn" },
-    skip: { label: "手作業か AI", cls: "st-skip" },
+    ok: { label: () => tr("変換できる", "Convertible"), cls: "st-ok" },
+    warn: { label: () => tr("注意あり", "Check"), cls: "st-warn" },
+    skip: { label: () => tr("手作業か AI", "Manual or AI"), cls: "st-skip" },
   };
 
   function renderSummary() {
@@ -102,13 +113,14 @@
     const c = { ok: 0, warn: 0, skip: 0 };
     sites.forEach((s) => c[s.status]++);
     $("#summary").textContent = sites.length
-      ? `sx ${sites.length} か所（変換できる ${c.ok}・注意あり ${c.warn}・手作業か AI ${c.skip}）。${state.result ? state.result.count : 0} か所を変換中`
-      : "sx は見つかりませんでした";
+      ? tr(`sx ${sites.length} か所（変換できる ${c.ok}・注意あり ${c.warn}・手作業か AI ${c.skip}）。${state.result ? state.result.count : 0} か所を変換中`,
+        `${sites.length} sx props (${c.ok} convertible, ${c.warn} to check, ${c.skip} manual or AI). Converting ${state.result ? state.result.count : 0}`)
+      : tr("sx は見つかりませんでした", "No sx props found");
     const notes = [];
-    if (state.analysis && state.analysis.parseErrors) notes.push({ cls: "note-err", text: `入力に構文エラーが ${state.analysis.parseErrors} 件あります。変換結果が崩れることがあります` });
-    if (state.result && state.result.syntaxErrors) notes.push({ cls: "note-err", text: `変換後のコードに構文エラーが ${state.result.syntaxErrors} 件あります。差分を確認してください` });
-    if (state.result && state.result.notice) notes.push({ cls: "note-info", text: state.result.notice });
-    if (state.result && state.result.error) notes.push({ cls: "note-err", text: `変換できませんでした: ${state.result.error}` });
+    if (state.analysis && state.analysis.parseErrors) notes.push({ cls: "note-err", text: tr(`入力に構文エラーが ${state.analysis.parseErrors} 件あります。変換結果が崩れることがあります`, `The input has ${state.analysis.parseErrors} syntax errors. The result may be broken`) });
+    if (state.result && state.result.syntaxErrors) notes.push({ cls: "note-err", text: tr(`変換後のコードに構文エラーが ${state.result.syntaxErrors} 件あります。差分を確認してください`, `The converted code has ${state.result.syntaxErrors} syntax errors. Check the diff`) });
+    if (state.result && state.result.notice) notes.push({ cls: "note-info", text: msg(state.result.notice) });
+    if (state.result && state.result.error) notes.push({ cls: "note-err", text: tr(`変換できませんでした: ${state.result.error}`, `Could not convert: ${msg(state.result.error)}`) });
     const box = $("#notes");
     box.replaceChildren(...notes.map((n) => { const p = document.createElement("p"); p.className = `note ${n.cls}`; p.textContent = n.text; return p; }));
   }
@@ -130,7 +142,7 @@
     const list = $("#sites");
     const sites = state.analysis ? state.analysis.sites : [];
     if (!sites.length) {
-      list.replaceChildren(el("p", { class: "empty", text: state.analysis && state.analysis.error ? `解析できませんでした: ${state.analysis.error}` : "左に sx を含む .tsx のコードを貼り付けると、ここに変換する箇所が並びます。" }));
+      list.replaceChildren(el("p", { class: "empty", text: state.analysis && state.analysis.error ? tr(`解析できませんでした: ${state.analysis.error}`, `Could not analyze: ${state.analysis.error}`) : tr("左に sx を含む .tsx のコードを貼り付けると、ここに変換する箇所が並びます。", "Paste .tsx code that uses sx on the left, and the places to convert are listed here.") }));
       return;
     }
     list.replaceChildren(...sites.map(renderSite));
@@ -156,10 +168,12 @@
       checkbox,
       el("label", { for: `cb-${site.id}`, class: "site-title" },
         el("code", { text: `<${site.tag}>` }),
-        site.loopDepth > 0 ? el("span", { class: "tag-loop", text: "繰り返し描画" }) : null,
+        site.loopDepth > 0 ? el("span", { class: "tag-loop", text: tr("繰り返し描画", "Repeated render") }) : null,
       ),
-      el("button", { class: "link site-line", type: "button", title: "変換前のコードでこの行を選択します", onclick: () => focusLine(site.line), text: `${site.line}行目` }),
-      el("span", { class: `status ${st.cls}`, text: st.label }),
+      el("button", { class: "link site-line", type: "button", title: tr("変換前と変換後のコードで、この箇所と関連する行を色付けして表示します", "Highlight this place and related lines in Before and After"), onclick: () => selectSite(site), text: tr(`${site.line}行目`, `Line ${site.line}`) }),
+      el("span", { class: "site-jumps" },
+        el("button", { class: "link", type: "button", "data-def-key": k, hidden: !state.converted.has(k), onclick: () => selectSite(site, "def"), "data-tip": tr("変換後のコードで、このstyledの定義まで送ります", "Scroll After to this styled definition"), text: tr("定義へ", "Definition") })),
+      el("span", { class: `status ${st.cls}`, text: st.label() }),
     );
 
     const body = el("div", { class: "site-body" });
@@ -168,7 +182,7 @@
       const err = el("p", { class: "field-error", role: "alert" });
       const input = el("input", {
         class: "name-input", type: "text", value: o.name ?? currentName(site), spellcheck: "false",
-        "aria-label": `${site.line}行目の styled の名前`,
+        "aria-label": tr(`${site.line}行目の styled の名前`, `Name of the styled component on line ${site.line}`),
       });
       const commit = () => {
         const v = input.value.trim();
@@ -177,21 +191,26 @@
         const oo = state.overrides.get(k) || {};
         oo.name = v;
         if (state.E.isValidName(v, taken) || v === site.defaultName) { oo.validName = v; err.textContent = ""; }
-        else { oo.validName = null; err.textContent = "大文字で始まる英数字で、ファイル内の他の名前と重ならないものにしてください。今は元の名前で変換しています"; }
+        else { oo.validName = null; err.textContent = tr("大文字で始まる英数字で、ファイル内の他の名前と重ならないものにしてください。今は元の名前で変換しています", "Use letters and digits starting with a capital letter, not used elsewhere in the file. The original name is used for now"); }
         state.overrides.set(k, oo);
         applyAll();
       };
       input.addEventListener("compositionstart", () => (state.composing = true));
       input.addEventListener("compositionend", () => { state.composing = false; });
       input.addEventListener("change", commit);
-      body.append(el("div", { class: "name-row" }, el("span", { class: "name-label", text: "名前" }), input), err);
-      body.append(el("p", { class: "target", text: `styled(${site.target}) にします` }));
+      body.append(el("div", { class: "name-row" }, el("span", { class: "name-label", text: tr("名前", "Name") }), input), err);
+      body.append(el("p", { class: "target", text: tr(`styled(${site.target}) にします`, `Becomes styled(${site.target})`) }));
     }
     const msgs = [...(site.reasons || []), ...(site.warnings || [])];
-    if (msgs.length) body.append(el("ul", { class: "msgs" }, msgs.map((m) => el("li", { text: m }))));
+    if (msgs.length) body.append(el("ul", { class: "msgs" }, msgs.map((m) => el("li", { text: msg(m) }))));
 
     if (site.status === "skip" && !site.htmlElement) body.append(renderAi(site, ai));
-    return el("article", { class: `site ${site.status}` }, head, body);
+    return el("article", {
+      class: `site ${site.status}`,
+      "aria-current": state.focusKey === k ? "true" : false,
+      // 入力欄やチェックボックスの操作は、その部品の働きだけにする
+      onclick: (e) => { if (!e.target.closest("input, select, textarea, button, label, a, pre")) selectSite(site); },
+    }, head, body);
   }
 
   // ---- AI --------------------------------------------------------------
@@ -199,26 +218,26 @@
     const k = keyOf(site);
     const wrap = el("div", { class: "ai-box" });
     if (!state.sample) {
-      wrap.append(el("p", { class: "muted", text: "AI の変換案は、Claude の画面でこのページを開いたときに使えます。" }));
+      wrap.append(el("p", { class: "muted", text: tr("AI の変換案は、Claude の画面でこのページを開いたときに使えます。", "AI proposals work when this page is opened inside Claude.") }));
       return wrap;
     }
     if (!ai || ai.status === "idle" || ai.status === "error") {
-      wrap.append(el("button", { class: "btn btn-ai", type: "button", onclick: () => aiConvert(site), text: "AI で変換案を作る" }));
+      wrap.append(el("button", { class: "btn btn-ai", type: "button", onclick: () => aiConvert(site), text: tr("AI で変換案を作る", "Propose a conversion with AI") }));
       if (ai && ai.error) wrap.append(el("p", { class: "field-error", text: ai.error }));
       return wrap;
     }
     if (ai.status === "running") {
-      wrap.append(el("p", { class: "muted", text: "変換案を作っています（数十秒かかることがあります）" }),
-        el("button", { class: "btn", type: "button", onclick: () => ai.controller && ai.controller.abort(), text: "止める" }));
+      wrap.append(el("p", { class: "muted", text: tr("変換案を作っています（数十秒かかることがあります）", "Writing a proposal (this can take tens of seconds)") }),
+        el("button", { class: "btn", type: "button", onclick: () => ai.controller && ai.controller.abort(), text: tr("止める", "Stop") }));
       return wrap;
     }
     const p = ai.proposal;
     const use = el("input", { type: "checkbox", id: `ai-${site.id}`, checked: ai.use, onchange: (e) => { ai.use = e.target.checked; applyAll(); } });
     wrap.append(
-      el("div", { class: "ai-head" }, use, el("label", { for: `ai-${site.id}`, text: `AI の案を使う（${p.name}）` })),
+      el("div", { class: "ai-head" }, use, el("label", { for: `ai-${site.id}`, text: tr(`AI の案を使う（${p.name}）`, `Use the AI proposal (${p.name})`) })),
       el("pre", { class: "ai-code" }, el("code", { text: `${p.definition}\n\n${p.opening}` })),
       p.notes ? el("p", { class: "ai-notes", text: p.notes }) : null,
-      el("button", { class: "link", type: "button", onclick: () => aiConvert(site), text: "作り直す" }),
+      el("button", { class: "link", type: "button", onclick: () => aiConvert(site), text: tr("作り直す", "Try again") }),
     );
     return wrap;
   }
@@ -260,7 +279,8 @@
       "要素のまわり:",
       site.snippet,
       "",
-      '次の JSON だけを返してください: {"name": "...", "definition": "...", "opening": "...", "notes": "日本語で1〜2文。何を変えたか、確認が必要な点"}',
+      // notesは画面にそのまま出すので、表示している言語で書いてもらう
+      `次の JSON だけを返してください: {"name": "...", "definition": "...", "opening": "...", "notes": "${tr("日本語で1〜2文。何を変えたか、確認が必要な点", "1-2 sentences in English: what changed and what needs checking")}"}`,
     ].join("\n");
     try {
       const out = await state.sample.json(prompt, { signal: ai.controller.signal, modelTier: "default" });
@@ -268,21 +288,21 @@
       const definition = String(out.definition || "").trim();
       const opening = String(out.opening || "").trim();
       const problems = [];
-      if (!state.E.isValidName(name, taken)) problems.push("名前が使えない形でした");
-      if (!definition.startsWith(`const ${name} = styled(`)) problems.push("定義の形が違いました");
-      if (state.E.checkSyntax(definition).length) problems.push("定義に構文エラーがありました");
-      if (!opening.startsWith(`<${name}`)) problems.push("開始タグの名前が違いました");
-      if (selfClosing !== /\/>$/.test(opening)) problems.push("開始タグの閉じ方が元と違いました");
+      if (!state.E.isValidName(name, taken)) problems.push(tr("名前が使えない形でした", "the name is not valid"));
+      if (!definition.startsWith(`const ${name} = styled(`)) problems.push(tr("定義の形が違いました", "the definition has the wrong shape"));
+      if (state.E.checkSyntax(definition).length) problems.push(tr("定義に構文エラーがありました", "the definition has a syntax error"));
+      if (!opening.startsWith(`<${name}`)) problems.push(tr("開始タグの名前が違いました", "the opening tag has the wrong name"));
+      if (selfClosing !== /\/>$/.test(opening)) problems.push(tr("開始タグの閉じ方が元と違いました", "the opening tag closes differently from the original"));
       const probe = selfClosing ? `const __x = (${opening});` : `const __x = (${opening}</${name}>);`;
-      if (state.E.checkSyntax(probe).length) problems.push("開始タグに構文エラーがありました");
-      if (problems.length) throw { code: "invalid", message: `${problems.join("、")}。作り直してください` };
+      if (state.E.checkSyntax(probe).length) problems.push(tr("開始タグに構文エラーがありました", "the opening tag has a syntax error"));
+      if (problems.length) throw { code: "invalid", message: tr(`${problems.join("、")}。作り直してください`, `The proposal was rejected: ${problems.join(", ")}. Try again`) };
       Object.assign(ai, { status: "done", proposal: { name, definition, opening, notes: String(out.notes || "") } });
     } catch (e) {
       const code = e && e.code;
-      const msg = code === "cancelled" ? "止めました"
-        : code === "not_granted" ? "AI の利用が許可されませんでした"
-        : code === "rate_limited" ? "混み合っています。少し待ってから作り直してください"
-        : (e && e.message) || "変換案を作れませんでした";
+      const msg = code === "cancelled" ? tr("止めました", "Stopped")
+        : code === "not_granted" ? tr("AI の利用が許可されませんでした", "AI use was not allowed")
+        : code === "rate_limited" ? tr("混み合っています。少し待ってから作り直してください", "AI is busy. Wait a moment and try again")
+        : (e && e.message) || tr("変換案を作れませんでした", "Could not write a proposal");
       if (code === "not_granted") { state.sample = null; }
       Object.assign(ai, { status: "error", error: msg });
     }
@@ -295,7 +315,7 @@
     const targets = state.analysis.sites.filter((s) => s.status !== "skip");
     if (!targets.length) return;
     btn.disabled = true;
-    btn.textContent = "名前を考えています…";
+    btn.textContent = tr("名前を考えています…", "Suggesting names…");
     $("#ai-status").textContent = "";
     const reserved = new Set(state.analysis.usedNames);
     const items = targets.map((s) => ({
@@ -331,13 +351,14 @@
         state.overrides.set(id, o);
         applied++;
       }
-      $("#ai-status").textContent = `${applied} か所の名前を変えました${rejected ? `（${rejected} か所は使えない名前だったため元のまま）` : ""}`;
+      $("#ai-status").textContent = tr(`${applied} か所の名前を変えました${rejected ? `（${rejected} か所は使えない名前だったため元のまま）` : ""}`,
+        `Renamed ${applied}${rejected ? ` (${rejected} kept their original names because the suggestions were not valid)` : ""}`);
     } catch (e) {
-      $("#ai-status").textContent = e && e.code === "not_granted" ? "AI の利用が許可されませんでした" : "名前を提案できませんでした";
+      $("#ai-status").textContent = e && e.code === "not_granted" ? tr("AI の利用が許可されませんでした", "AI use was not allowed") : tr("名前を提案できませんでした", "Could not suggest names");
       if (e && e.code === "not_granted") { state.sample = null; updateAiVisibility(); }
     }
     btn.disabled = false;
-    btn.textContent = "名前を AI で提案";
+    btn.textContent = tr("名前を AI で提案", "Suggest names with AI");
     renderList();
     applyAll();
   }
@@ -349,25 +370,27 @@
     if (reviewController) { reviewController.abort(); return; }
     const ops = lineDiff(state.source.split("\n"), state.result.code.split("\n"));
     const diff = ops.filter((o) => o.type !== "same").map((o) => (o.type === "add" ? "+ " : "- ") + o.text).join("\n").slice(0, 14000);
-    if (!diff) { out.hidden = false; out.textContent = "変更がありません"; return; }
+    if (!diff) { out.hidden = false; out.textContent = tr("変更がありません", "No changes"); return; }
     reviewController = new AbortController();
-    btn.textContent = "確認を止める";
+    btn.textContent = tr("確認を止める", "Stop review");
     out.hidden = false;
-    out.textContent = "差分を確認しています…";
+    out.textContent = tr("差分を確認しています…", "Reviewing the diff…");
     const prompt = [
       "MUI の sx を styled に変換した差分です。見た目が変わってしまう変換ミスだけを探してください。",
       "特に: spacing の数値が px のまま、palette の文字列パスが文字列のまま、割合の幅、borderRadius の倍数、レスポンシブ指定、入れ子セレクタの中の値、DOM に不要な props が渡る、ダーク用の分岐。",
-      "問題があれば、該当する行と直し方を日本語で短く箇条書きにしてください。無ければ「見た目が変わる変換は見つかりませんでした」とだけ書いてください。",
+      // 結果は画面にそのまま出すので、表示している言語で書いてもらう
+      tr("問題があれば、該当する行と直し方を日本語で短く箇条書きにしてください。無ければ「見た目が変わる変換は見つかりませんでした」とだけ書いてください。",
+        "If there are problems, list each affected line and how to fix it as short bullet points in English. If there are none, write only \"No conversion that changes the appearance was found.\""),
       "",
       diff,
     ].join("\n");
     try {
       await state.sample(prompt, { signal: reviewController.signal, onText: ({ text }) => (out.textContent = text) });
     } catch (e) {
-      out.textContent = e && e.code === "cancelled" ? (e.text || "止めました") : "確認できませんでした";
+      out.textContent = e && e.code === "cancelled" ? (e.text || tr("止めました", "Stopped")) : tr("確認できませんでした", "Could not review");
     }
     reviewController = null;
-    btn.textContent = "AI で差分を確認";
+    btn.textContent = tr("AI で差分を確認", "Review the diff with AI");
   }
 
   function updateAiVisibility() {
@@ -378,41 +401,203 @@
   }
 
   // ---- 描画: コード ---------------------------------------------------
+  // 色分けした1行を、文字の断片のspanにする
+  function codeLine(segs) {
+    if (!segs || !segs.length) return [" "];
+    return segs.map((g) => (g.cls ? el("span", { class: `tk-${g.cls}`, text: g.text }) : g.text));
+  }
+
+  const lineOfOffset = (text, offset) => {
+    let n = 1;
+    for (let i = text.indexOf("\n"); i !== -1 && i < offset; i = text.indexOf("\n", i + 1)) n++;
+    return n;
+  };
+  const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const escapeRe = (t) => t.replace(/[$.*+?^{}()|[\]\\]/g, "\\$&");
+
+  // 押した箇所について、色付けする行を変換前と変換後で求める。
+  // 該当: sxを持つ開始タグと、変換後にそれを置き換えたタグ。関連: 閉じタグとstyledの定義
+  function hitsOf(site) {
+    const hits = { inHit: new Set(), inRel: new Set(), outHit: new Set(), outRel: new Set(), outDef: new Set() };
+    if (!site || !state.result) return hits;
+    const src = state.source;
+    range(lineOfOffset(src, site.openingRange.start), lineOfOffset(src, site.openingRange.end)).forEach((n) => hits.inHit.add(n));
+    (site.tagRanges || []).slice(1).forEach((r) => hits.inRel.add(lineOfOffset(src, r.start)));
+    const out = state.result.code.split("\n");
+    const name = state.converted.get(keyOf(site));
+    if (name) {
+      const def = new RegExp(`^\\s*(?:export\\s+)?const\\s+${escapeRe(name)}\\b\\s*=`);
+      const open = new RegExp(`<${escapeRe(name)}(?![\\w$])`);
+      const close = new RegExp(`</${escapeRe(name)}\\s*>`);
+      const tagEnds = (t) => /(^|[^=])>/.test(t);
+      for (let i = 0; i < out.length; i++) {
+        if (def.test(out[i])) {
+          // 定義は ; で終わる行まで
+          let j = i;
+          while (j < out.length - 1 && !/;\s*$/.test(out[j])) j++;
+          range(i + 1, j + 1).forEach((n) => { hits.outRel.add(n); hits.outDef.add(n); });
+        }
+        const m = open.exec(out[i]);
+        if (m) {
+          // 開始タグが複数行にわたるときは > の行まで
+          let j = i;
+          let rest = out[i].slice(m.index + 1);
+          while (!tagEnds(rest) && j < out.length - 1) rest = out[++j];
+          range(i + 1, j + 1).forEach((n) => hits.outHit.add(n));
+        }
+        if (close.test(out[i])) hits.outRel.add(i + 1);
+      }
+    } else {
+      // 変換していない箇所は、変わっていない行どうしを対応させて同じ行を示す
+      const map = new Map();
+      let nA = 0, nB = 0;
+      for (const o of lineDiff(src.split("\n"), out)) {
+        if (o.type !== "add") nA++;
+        if (o.type !== "del") nB++;
+        if (o.type === "same") map.set(nA, nB);
+      }
+      hits.inHit.forEach((n) => map.has(n) && hits.outHit.add(map.get(n)));
+      hits.inRel.forEach((n) => map.has(n) && hits.outRel.add(map.get(n)));
+    }
+    return hits;
+  }
+
+  const focusedSite = () => (state.focusKey && state.analysis ? state.analysis.sites.find((s) => keyOf(s) === state.focusKey) : null);
+  const hitClass = (hit, rel, n) => (hit.has(n) ? " hit" : rel.has(n) ? " hit-rel" : "");
+
+  // 変換後のコードの中のstyledの名前は、押すと使っている箇所と定義の間を行き来できるボタンにする
+  function outLine(segs) {
+    if (!segs || !segs.length) return [" "];
+    const focused = state.focusKey && state.converted.get(state.focusKey);
+    const names = new Set(state.converted.values());
+    return segs.map((g) => {
+      if ((g.cls === "tag" || g.cls === "type") && names.has(g.text)) {
+        return el("button", { type: "button", class: `sym tk-${g.cls}${g.text === focused ? " mark" : ""}`, "data-name": g.text, tabindex: "-1", text: g.text });
+      }
+      return g.cls ? el("span", { class: `tk-${g.cls}`, text: g.text }) : g.text;
+    });
+  }
+
   function renderOutput() {
     const pre = $("#output");
     const r = state.result;
     if (!r) return;
     const a = state.source.split("\n");
     const b = r.code.split("\n");
+    const hlA = highlightTsx(state.source);
+    const hlB = highlightTsx(r.code);
+    const hits = hitsOf(focusedSite());
     const ops = lineDiff(a, b);
     const frag = document.createDocumentFragment();
+    const inMark = (n) => hitClass(hits.inHit, hits.inRel, n);
+    const outMark = (n) => hitClass(hits.outHit, hits.outRel, n);
     let nA = 0, nB = 0;
-    if (state.view === "diff") {
+    if (state.view === "split") {
+      // 変わった塊ごとに、削除した行と追加した行を上から順に組にして並べる
+      let dels = [], adds = [];
+      const half = (side, n, kind, segs) => {
+        const cls = `half ${kind}${n ? (side === "a" ? inMark(n) : outMark(n)) : ""}`;
+        return [el("span", { class: `gut ${cls}`, text: n ? String(n) : "" }),
+          el("span", { class: `tx ${cls} side-${side}` }, n ? (side === "a" ? codeLine(segs) : outLine(segs)) : [" "])];
+      };
+      const flush = () => {
+        for (let i = 0; i < Math.max(dels.length, adds.length); i++) {
+          const d = dels[i], ad = adds[i];
+          frag.append(el("div", { class: "ln", "data-n": ad ? String(ad) : "" },
+            ...half("a", d, d ? "del" : "empty", d && hlA[d - 1]),
+            ...half("b", ad, ad ? "add" : "empty", ad && hlB[ad - 1])));
+        }
+        dels = []; adds = [];
+      };
+      for (const o of ops) {
+        if (o.type === "del") { dels.push(++nA); continue; }
+        if (o.type === "add") { adds.push(++nB); continue; }
+        flush();
+        nA++; nB++;
+        frag.append(el("div", { class: "ln", "data-n": String(nB) }, ...half("a", nA, "", hlA[nA - 1]), ...half("b", nB, "", hlB[nB - 1])));
+      }
+      flush();
+    } else if (state.view === "diff") {
       for (const o of ops) {
         if (o.type !== "del") nB++;
         if (o.type !== "add") nA++;
-        const row = el("div", { class: `ln ${o.type}` },
+        const mark = o.type === "del" ? inMark(nA) : outMark(nB);
+        frag.append(el("div", { class: `ln ${o.type}${mark}`, "data-n": o.type === "del" ? "" : String(nB) },
           el("span", { class: "gut", text: o.type === "add" ? "" : String(nA) }),
           el("span", { class: "gut", text: o.type === "del" ? "" : String(nB) }),
           el("span", { class: "sign", text: o.type === "add" ? "+" : o.type === "del" ? "−" : "" }),
-          el("span", { class: "tx", text: o.text || " " }));
-        frag.append(row);
+          el("span", { class: "tx" }, o.type === "del" ? codeLine(hlA[nA - 1]) : outLine(hlB[nB - 1]))));
       }
     } else {
       for (const o of ops) {
         if (o.type === "del") continue;
         nB++;
-        frag.append(el("div", { class: `ln ${o.type === "add" ? "add" : "same"}` },
+        frag.append(el("div", { class: `ln ${o.type === "add" ? "add" : "same"}${outMark(nB)}`, "data-n": String(nB) },
           el("span", { class: "gut", text: String(nB) }),
-          el("span", { class: "tx", text: o.text || " " })));
+          el("span", { class: "tx" }, outLine(hlB[nB - 1]))));
       }
     }
     pre.replaceChildren(frag);
     pre.dataset.view = state.view;
     const added = ops.filter((o) => o.type === "add").length;
     const removed = ops.filter((o) => o.type === "del").length;
-    $("#diffstat").textContent = r.changed ? `追加 ${added} 行・削除 ${removed} 行` : "変更なし";
+    $("#diffstat").textContent = r.changed ? tr(`追加${added}行・削除${removed}行`, `+${added} −${removed} lines`) : tr("変更なし", "No changes");
+    renderInputLayer(hits);
   }
+
+  // 変換前の入力欄の下に敷く、色分けと色付けの層
+  function renderInputLayer(hits = hitsOf(focusedSite())) {
+    const ta = $("#input");
+    const inner = el("div", { class: "hl-inner" },
+      highlightTsx(ta.value).map((segs, i) => el("span", { class: `hl-line${hitClass(hits.inHit, hits.inRel, i + 1)}` }, codeLine(segs))));
+    $("#input-hl").replaceChildren(inner);
+    $("#input-gutter").querySelectorAll("span").forEach((g, i) => g.classList.toggle("hit", hits.inHit.has(i + 1) || hits.inRel.has(i + 1)));
+    syncScroll();
+  }
+
+  const smooth = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+  // 一覧で押した箇所を、変換前と変換後の両方で色付けし、その行まで送る
+  // 一覧で押した箇所を、変換前と変換後の両方で色付けし、その行まで送る。targetが"def"なら変換後はstyledの定義まで送る
+  function selectSite(site, target = "use") {
+    state.focusKey = keyOf(site);
+    renderList();
+    updateJumps();
+    renderOutput();
+    const hits = hitsOf(site);
+    const ta = $("#input");
+    const first = Math.min(...hits.inHit);
+    if (Number.isFinite(first)) ta.scrollTo({ top: Math.max(0, (first - 1) * LINE_HEIGHT - ta.clientHeight / 3), behavior: smooth() });
+    const pre = $("#output");
+    const want = target === "def" ? hits.outDef : hits.outHit;
+    const firstOut = Math.min(...want);
+    const row = Number.isFinite(firstOut) ? pre.querySelector(`.ln[data-n="${firstOut}"]`) : pre.querySelector(".ln.hit, .ln.hit-rel, .half.hit");
+    if (row) {
+      pre.scrollTo({ top: Math.max(0, row.offsetTop - pre.clientHeight / 3), behavior: smooth() });
+      // 送った先の行を一瞬囲んで、目で探さなくても分かるようにする
+      row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");
+    }
+    // 縦に並ぶ幅では、コードの枠が画面の外にあるときだけページを送る
+    const work = $("main.work");
+    if (work.getBoundingClientRect().top < 0 || ta.getBoundingClientRect().top > innerHeight) work.scrollIntoView({ block: "start", behavior: smooth() });
+  }
+
+  // 一覧の「定義へ」は、今の結果でstyledに置き換わっている箇所だけに出す
+  function updateJumps() {
+    document.querySelectorAll("#sites [data-def-key]").forEach((b) => (b.hidden = !state.converted.has(b.dataset.defKey)));
+  }
+
+  function onOutputClick(e) {
+    const btn = e.target.closest(".sym");
+    if (!btn || !state.analysis) return;
+    const key = [...state.converted].find(([, n]) => n === btn.dataset.name)?.[0];
+    const site = key && state.analysis.sites.find((s) => keyOf(s) === key);
+    if (!site) return;
+    const row = btn.closest(".ln");
+    const onDef = row && hitsOf(site).outDef.has(Number(row.dataset.n));
+    selectSite(site, onDef ? "use" : "def");
+  }
+
 
   // ---- 入力 -----------------------------------------------------------
   function syncGutter() {
@@ -424,24 +609,23 @@
       for (let i = 1; i <= n; i++) frag.append(el("span", { text: String(i) }));
       g.replaceChildren(frag);
     }
-    g.scrollTop = ta.scrollTop;
+    syncScroll();
   }
 
-  function focusLine(line) {
+  function syncScroll() {
     const ta = $("#input");
-    const lines = ta.value.split("\n");
-    let start = 0;
-    for (let i = 0; i < line - 1; i++) start += lines[i].length + 1;
-    ta.focus();
-    ta.setSelectionRange(start, start + (lines[line - 1] || "").length);
-    const lh = parseFloat(getComputedStyle(ta).lineHeight) || 20;
-    ta.scrollTop = Math.max(0, (line - 4) * lh);
-    syncGutter();
+    const layer = $("#input-hl");
+    $("#input-gutter").scrollTop = ta.scrollTop;
+    layer.scrollTop = ta.scrollTop;
+    layer.scrollLeft = ta.scrollLeft;
   }
 
   let timer = null;
   function onInput() {
     syncGutter();
+    // 文字を書き換えたら色付けの対象の行がずれるので外す。色分けは打つたびに描き直す
+    state.focusKey = null;
+    renderInputLayer({ inHit: new Set(), inRel: new Set() });
     if (state.composing) return;
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -465,8 +649,147 @@
       try { document.execCommand("copy"); } catch (e2) {}
       ta.remove();
     }
-    btn.textContent = "コピーしました";
-    setTimeout(() => (btn.textContent = "変換結果をコピー"), 1600);
+    btn.textContent = tr("コピーしました", "Copied");
+    setTimeout(() => (btn.textContent = tr("コピー", "Copy")), 1600);
+  }
+
+  // ---- パネルの配置 ---------------------------------------------------
+  const LAYOUT_KEY = "sx2styled:layout";
+  const PANES = ["in", "out", "side"];
+  const PANE_MIN = { in: 240, out: 240, side: 260 };
+  const DEFAULT_LAYOUT = () => ({ show: { in: true, out: true, side: true }, w: { in: 1, out: 1, side: 0.7 } });
+  let layout = DEFAULT_LAYOUT();
+
+  const paneEl = (p) => document.querySelector(`[data-pane="${p}"]`);
+
+  function applyLayout() {
+    const vis = PANES.filter((p) => layout.show[p]);
+    PANES.forEach((p) => (paneEl(p).hidden = !layout.show[p]));
+    // 線は、隣り合って見えているパネルの間にだけ置く
+    document.querySelector('[data-between="in-out"]').hidden = !(layout.show.in && (layout.show.out || layout.show.side));
+    document.querySelector('[data-between="out-side"]').hidden = !(layout.show.out && layout.show.side);
+    $("#work").style.setProperty("--cols", vis.map((p) => `minmax(${PANE_MIN[p]}px, ${layout.w[p]}fr)`).join(" 1px "));
+    $("#work").classList.toggle("solo", layout.show.in !== layout.show.out);
+    document.querySelectorAll("[data-panel]").forEach((b) => b.setAttribute("aria-pressed", String(layout.show[b.dataset.panel])));
+  }
+
+  function saveLayout() {
+    try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)); } catch (e) {}
+  }
+
+  // 線の左右で見えているパネル
+  function neighbors(splitter) {
+    const [a, b] = splitter.dataset.between.split("-");
+    const right = b === "out" && !layout.show.out ? "side" : b;
+    return [a, right];
+  }
+
+  function resizeBy(splitter, dx) {
+    const [a, b] = neighbors(splitter);
+    const wa = paneEl(a).getBoundingClientRect().width;
+    const wb = paneEl(b).getBoundingClientRect().width;
+    const total = wa + wb;
+    const na = Math.min(Math.max(wa + dx, PANE_MIN[a]), total - PANE_MIN[b]);
+    const sum = layout.w[a] + layout.w[b];
+    layout.w[a] = (na / total) * sum;
+    layout.w[b] = sum - layout.w[a];
+    applyLayout();
+  }
+
+  function bindLayout() {
+    try {
+      const v = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "null");
+      if (v && v.show && v.w) layout = { show: { ...layout.show, ...v.show }, w: { ...layout.w, ...v.w } };
+    } catch (e) {}
+    applyLayout();
+    document.querySelectorAll("[data-panel]").forEach((b) => b.addEventListener("click", () => {
+      const p = b.dataset.panel;
+      // すべて隠すと何も見えなくなるので、最後の1つは隠さない
+      if (layout.show[p] && PANES.filter((x) => layout.show[x]).length === 1) return;
+      layout.show[p] = !layout.show[p];
+      applyLayout();
+      saveLayout();
+    }));
+    $("#reset-layout").addEventListener("click", () => { layout = DEFAULT_LAYOUT(); applyLayout(); saveLayout(); });
+    document.querySelectorAll(".splitter").forEach((sp) => {
+      sp.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        sp.setPointerCapture(e.pointerId);
+        let x = e.clientX;
+        sp.classList.add("dragging");
+        document.body.classList.add("resizing");
+        const move = (ev) => { resizeBy(sp, ev.clientX - x); x = ev.clientX; };
+        const up = () => {
+          sp.removeEventListener("pointermove", move);
+          sp.classList.remove("dragging");
+          document.body.classList.remove("resizing");
+          saveLayout();
+        };
+        sp.addEventListener("pointermove", move);
+        sp.addEventListener("pointerup", up, { once: true });
+        sp.addEventListener("pointercancel", up, { once: true });
+      });
+      sp.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        resizeBy(sp, e.key === "ArrowLeft" ? -24 : 24);
+        saveLayout();
+      });
+    });
+  }
+
+  // ---- ツールチップ ---------------------------------------------------
+  // 説明はヘルプにもあるので、ツールチップはマウスとキーボードのフォーカスのときだけ出す（タッチでは出さない）
+  function bindTooltip() {
+    const tip = $("#tooltip");
+    let owner = null;
+    const show = (t) => {
+      owner = t;
+      tip.textContent = t.dataset.tip;
+      tip.hidden = false;
+      t.setAttribute("aria-describedby", "tooltip");
+      const r = t.getBoundingClientRect();
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+      const top = r.bottom + 8 + h > innerHeight ? r.top - h - 8 : r.bottom + 8;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    };
+    const hide = () => {
+      if (owner) owner.removeAttribute("aria-describedby");
+      owner = null;
+      tip.hidden = true;
+    };
+    document.addEventListener("pointerover", (e) => {
+      const t = e.target.closest("[data-tip]");
+      if (e.pointerType !== "mouse" || t === owner) return;
+      if (t) show(t); else hide();
+    });
+    document.addEventListener("focusin", (e) => {
+      const t = e.target.closest("[data-tip]");
+      if (t && e.target.matches(":focus-visible")) show(t); else hide();
+    });
+    document.addEventListener("focusout", hide);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    addEventListener("scroll", hide, true);
+  }
+
+  // ---- ヘルプ ---------------------------------------------------------
+  function bindHelp() {
+    const dlg = $("#help");
+    const open = (section) => {
+      dlg.showModal();
+      const target = section ? $(`#help-${section}${I18N.lang === "en" ? "-en" : ""}`) : null;
+      if (target) target.scrollIntoView({ block: "start" });
+    };
+    $("#open-help").addEventListener("click", () => open());
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-open-help]");
+      if (b) open(b.dataset.openHelp);
+    });
+    $("#close-help").addEventListener("click", () => dlg.close());
+    // 枠の外（背景）を押したら閉じる
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   }
 
   // ---- 起動 -----------------------------------------------------------
@@ -474,9 +797,19 @@
     const ta = $("#input");
     ta.value = state.source;
     ta.addEventListener("input", onInput);
-    ta.addEventListener("scroll", () => ($("#input-gutter").scrollTop = ta.scrollTop));
+    ta.addEventListener("scroll", syncScroll);
     ta.addEventListener("compositionstart", () => (state.composing = true));
     ta.addEventListener("compositionend", () => { state.composing = false; onInput(); });
+    const applyTheme = (theme) => {
+      if (theme === "dark") delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = theme;
+      document.querySelectorAll("[data-theme-choice]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.themeChoice === theme)));
+    };
+    applyTheme(document.documentElement.dataset.theme || "dark");
+    document.querySelectorAll("[data-theme-choice]").forEach((b) => b.addEventListener("click", () => {
+      applyTheme(b.dataset.themeChoice);
+      try { localStorage.setItem(THEME_KEY, b.dataset.themeChoice); } catch (e) {}
+    }));
     $("#use-vars").checked = state.useVars;
     $("#use-vars").addEventListener("change", (e) => { state.useVars = e.target.checked; analyze(); });
     $("#placement").value = state.placement;
@@ -488,26 +821,44 @@
       renderList();
       applyAll();
     });
-    document.querySelectorAll("[data-view]").forEach((b) =>
+    document.querySelectorAll(".seg [data-view]").forEach((b) =>
       b.addEventListener("click", () => {
         state.view = b.dataset.view;
-        document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        document.querySelectorAll(".seg [data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
         renderOutput();
       }));
     $("#copy").addEventListener("click", copyOutput);
-    $("#load-sample").addEventListener("click", () => { ta.value = SAMPLE; onInput(); });
+    $("#output").addEventListener("click", onOutputClick);
+    bindLayout();
+    bindTooltip();
+    bindHelp();
+    $("#load-sample").addEventListener("click", () => { ta.value = sampleCode(); onInput(); });
     $("#clear").addEventListener("click", () => { ta.value = ""; onInput(); ta.focus(); });
     $("#ai-names").addEventListener("click", aiNames);
     $("#ai-review").addEventListener("click", aiReview);
     syncGutter();
+    renderInputLayer({ inHit: new Set(), inRel: new Set() });
   }
 
   function start() {
+    I18N.init();
     load();
     bind();
+    // 言語を変えたら、組み立てた文言を作り直す
+    I18N.onChange(() => {
+      // 見本のままなら、見本の画面の文字も切り替える。手で書き換えたコードには触らない
+      const ta = $("#input");
+      const other = Object.entries(SAMPLE_TEXT_EN).reduce((code, [ja, en]) => code.split(ja).join(en), window.__SAMPLE__);
+      if (ta.value === window.__SAMPLE__ || ta.value === other) { ta.value = sampleCode(); onInput(); }
+      if (!state.E) return;
+      renderSummary();
+      renderList();
+      renderOutput();
+      if (!reviewController) $("#ai-review").textContent = tr("AI で差分を確認", "Review the diff with AI");
+    });
     const ready = () => {
       if (!window.ts) {
-        $("#summary").textContent = "解析に使う TypeScript を読み込めませんでした。ページを開き直してください";
+        $("#summary").textContent = tr("解析に使う TypeScript を読み込めませんでした。ページを開き直してください", "Could not load TypeScript, which the analyzer needs. Reload the page");
         return;
       }
       state.E = window.SxEngine(window.ts);

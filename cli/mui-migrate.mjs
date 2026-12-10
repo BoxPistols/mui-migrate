@@ -3,7 +3,11 @@
 //   mui-migrate audit [dir]                       sx の箇所を優先度付きで一覧にする
 //   mui-migrate convert <file...> [--write]       変換結果を差分で表示する。--write でファイルを書き換える
 //   mui-migrate check [--staged | --range <ref>]  変更した行だけを検査する（pre-commit / CI 用）
-//   オプション: --no-vars（theme.vars ではなく theme.palette を使う） --after-imports（定義を import の直後に置く）
+//   mui-migrate init                              対象のプロジェクトに設定を作り、残りの手順を表示する
+//   mui-migrate modernize [--out <file>]          影・リップル・大きさなどを今の画面向けに寄せるテーマの設定を作る（scripts/modernize.mjs）
+//   オプション: --vars（theme.vars.palette を使う） --no-vars（theme.palette を使う）
+//               どちらも付けなければ設定の useVars（既定は (theme.vars || theme).palette。どのテーマでも動く）
+//               --after-imports（定義を import の直後に置く）
 //               --no-format（--write のあと、プロジェクトの prettier があっても掛けない）
 //               --all（繰り返し描画されないsxもstyledにする。既定は繰り返し描画のsxだけをstyledにし、
 //                      ほかはsxのまま値を直す） --json（auditをJSONで出す）
@@ -14,6 +18,7 @@ import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { loadRules, ruleForChange, ruleForStep, ruleForSkipReason, ruleLine } from "../rules/rules.mjs";
 import { loadTypescript } from "../scripts/lib/typescript.mjs";
+import { loadConfig, configPaths } from "../scripts/lib/config.mjs";
 
 const rules = loadRules();
 
@@ -37,10 +42,13 @@ const args = process.argv.slice(2);
 const cmd = args[0];
 const flags = new Set(args.filter((a) => a.startsWith("--")));
 const positional = args.slice(1).filter((a) => !a.startsWith("--"));
+const config = loadConfig();
 const opts = {
-  useVars: !flags.has("--no-vars"),
+  useVars: flags.has("--no-vars") ? false : flags.has("--vars") ? true : config.useVars,
   placement: flags.has("--after-imports") ? "afterImports" : "bottom",
   scope: flags.has("--all") ? "all" : "loop",
+  tokens: config.tokens,
+  dedupe: true,
 };
 
 function printDiff(file, before, after) {
@@ -78,7 +86,8 @@ function convert(files) {
   let changed = 0;
   for (const file of files) {
     const src = fs.readFileSync(file, "utf8");
-    const r = engineOf().migrate(src, opts);
+    // .jsx / .js には型の指定（as typeof ...）を書けない
+    const r = engineOf().migrate(src, { ...opts, typescript: /\.[cm]?tsx?$/.test(file) });
     if (!r.changed) { console.log(`${file}: 変換する箇所がありません`); continue; }
     changed++;
     const styledCount = r.steps.filter((s) => s.kind === "styled").length;
@@ -105,6 +114,9 @@ function convert(files) {
         s.changes.forEach((c) => ruleIds.add(ruleForChange(c)));
       } else {
         ruleIds.add(ruleForStep(s));
+        // styledに移すときにテーマの値へ置き換えた直書き（設定のtokens）も、何を何にしたかを出す
+        if (s.changes.length) console.log(`  styledにした${s.line}行目 <${s.tag}>: ${s.changes.join(" / ")}`);
+        s.changes.forEach((c) => ruleIds.add(ruleForChange(c)));
       }
     }
     for (const n of r.notes) {
@@ -121,6 +133,65 @@ function convert(files) {
   if (!write && changed) console.log("ファイルは変更していません。内容を確認したら --write を付けて実行してください。");
 }
 
+// 対象のプロジェクトで最初に1回実行する。設定を作り、手で行う残りの手順を、そのまま貼れる形で表示する。
+// すでにある設定は書き換えない
+function init() {
+  const root = process.cwd();
+  const { shared } = configPaths(root);
+  const rel = (p) => path.relative(root, p) || ".";
+  if (fs.existsSync(shared)) {
+    console.log(`設定はすでにあります: ${rel(shared)}（書き換えていません）`);
+  } else {
+    fs.mkdirSync(path.dirname(shared), { recursive: true });
+    const initial = {
+      mode: "new",
+      srcDir: fs.existsSync(path.join(root, "src")) ? "src" : ".",
+      useVars: "fallback",
+      tokens: { common: false, colors: {}, spacingUnit: 0 },
+    };
+    fs.writeFileSync(shared, JSON.stringify(initial, null, 2) + "\n");
+    console.log(`設定を作りました: ${rel(shared)}`);
+  }
+  const ignore = path.join(root, ".gitignore");
+  const wanted = [".claude/mui-migrate/config.local.json", ".claude/tmp/"];
+  const current = fs.existsSync(ignore) ? fs.readFileSync(ignore, "utf8") : "";
+  const missing = wanted.filter((line) => !current.split(/\r?\n/).includes(line));
+  if (missing.length) {
+    fs.writeFileSync(ignore, current + (current && !current.endsWith("\n") ? "\n" : "") + missing.join("\n") + "\n");
+    console.log(`.gitignore に足しました: ${missing.join("、")}`);
+  }
+  const cli = path.join(HERE, "mui-migrate.mjs");
+  const plugin = path.join(HERE, "..", "eslint-plugin", "index.js");
+  console.log(`
+残りの手順（必要なものだけ）
+
+1. ESLint で検知と自動修正（eslint --fix）を使う。eslint.config.js に足す:
+
+   import muiMigrate from "${plugin}";
+   // 配列に足す
+   { files: ["${fs.existsSync(path.join(root, "src")) ? "src/" : ""}**/*.{tsx,jsx}"], ...muiMigrate.configs.recommended },
+
+2. コミット前に、変更した行だけを検査する（.husky/pre-commit など）:
+
+   node "${cli}" check --staged
+
+3. いまある sx を調べて、機械的に直せる分を直す:
+
+   node "${cli}" audit
+   node "${cli}" convert <ファイル>          差分を表示するだけ
+   node "${cli}" convert <ファイル> --write  書き込む
+
+4. 直書きの色と余白も自動で置き換えるには、${rel(shared)} の tokens に、テーマと照らした対応を書く:
+
+   "tokens": { "common": false, "colors": { "#1976d2": "primary.main" }, "spacingUnit": 8 }
+
+   common は、テーマが palette.common を変えていないときだけ true にする（#fff / #000 を common.white / common.black にする）。
+   spacingUnit は theme.spacing(1) のpx。
+
+5. styled の色は (theme.vars || theme).palette の形で出る（どのテーマでも動く）。
+   CSS 変数のテーマで themeCssVarsAugmentation の型を入れているなら、useVars を true にすると theme.vars.palette になる。`);
+}
+
 const delegate = (script) => {
   const r = spawnSync(process.execPath, [path.join(HERE, "..", "scripts", script), ...args.slice(1)], { stdio: "inherit" });
   process.exit(r.status ?? 1);
@@ -129,7 +200,9 @@ const delegate = (script) => {
 if (cmd === "audit") delegate("audit.mjs");
 else if (cmd === "convert") convert(positional);
 else if (cmd === "check") delegate("check-changes.mjs");
+else if (cmd === "init") init();
+else if (cmd === "modernize") delegate("modernize.mjs");
 else {
-  console.log("使い方: mui-migrate audit [dir] | convert <file...> [--write] [--all] [--no-vars] [--after-imports] | check [--staged | --range <ref>]");
+  console.log("使い方: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | convert <file...> [--write] [--all] [--vars | --no-vars] [--after-imports] | check [--staged | --range <ref>]");
   process.exit(cmd ? 1 : 0);
 }

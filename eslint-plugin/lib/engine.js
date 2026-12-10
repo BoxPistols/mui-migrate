@@ -1,0 +1,83 @@
+// 自動修正で使う変換エンジンを用意する。CLI・Hook・変換ページと同じ engine を使い、直し方を揃える。
+// 配布の tarball では同じフォルダの engine.cjs（npm pack のときに写す）、リポジトリの中では ../../engine/engine.js を読む
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+
+const localRequire = createRequire(import.meta.url);
+const SUPPORTED_MAJORS = [5, 6];
+
+function engineFactory() {
+  try {
+    return localRequire("./engine.cjs");
+  } catch (e) {
+    if (e.code !== "MODULE_NOT_FOUND") throw e;
+    return localRequire("../../engine/engine.js");
+  }
+}
+
+// typescript 7 は engine が使う JavaScript の API を持たないので、5系と6系だけを使う
+const isSupported = (ts) =>
+  SUPPORTED_MAJORS.includes(Number(String(ts?.version ?? "").split(".")[0])) && typeof ts.createSourceFile === "function";
+
+function tryTypescript(from) {
+  try {
+    const ts = createRequire(from)("typescript");
+    return isSupported(ts) ? ts : null;
+  } catch {
+    return null;
+  }
+}
+
+const engines = new Map();
+
+// 使える typescript が無いときは null。ルールは検知だけを続け、自動修正を出さない
+export function engineFor(cwd) {
+  if (!engines.has(cwd)) {
+    let engine = null;
+    try {
+      const ts = tryTypescript(path.join(cwd, "package.json")) ?? tryTypescript(import.meta.url);
+      if (ts) engine = engineFactory()(ts);
+    } catch {
+      engine = null;
+    }
+    engines.set(cwd, engine);
+  }
+  return engines.get(cwd);
+}
+
+const sharedConfigs = new Map();
+
+// CLI と Hook が読む .claude/mui-migrate/config.json。ルールのオプションに無い項目はここから補う
+// （tokens や useVars を2か所に書かなくて済むように）
+function sharedConfig(cwd) {
+  if (!sharedConfigs.has(cwd)) {
+    let config = {};
+    for (const name of ["config.json", "config.local.json"]) {
+      try {
+        config = { ...config, ...JSON.parse(fs.readFileSync(path.join(cwd, ".claude", "mui-migrate", name), "utf8")) };
+      } catch {
+        // 設定が無い、または読めないときは既定のまま
+      }
+    }
+    sharedConfigs.set(cwd, config);
+  }
+  return sharedConfigs.get(cwd);
+}
+
+// common（#fff / #000 を common.white / common.black にする）は、テーマで palette.common を変えていると色が変わるので、
+// 明示されたときだけ有効にする
+export const tokensFor = (cwd, option) => ({ common: false, ...(option ?? sharedConfig(cwd).tokens) });
+
+// 既定の "fallback" は (theme.vars || theme).palette。CSS 変数を使わないテーマでも実行時に落ちない
+export const useVarsFor = (cwd, option) => option ?? sharedConfig(cwd).useVars ?? "fallback";
+
+export const TOKENS_SCHEMA = {
+  type: "object",
+  properties: {
+    common: { type: "boolean" },
+    colors: { type: "object", additionalProperties: { type: "string" } },
+    spacingUnit: { type: "number", minimum: 0 },
+  },
+  additionalProperties: false,
+};

@@ -1,0 +1,5431 @@
+{
+ "book/key-breakpoints/Ranges": {
+  "status": "ok",
+  "height": 448,
+  "shrunk": true,
+  "bytes": 4365,
+  "diff": 0
+ },
+ "book/key-color-schemes/OpacityTokens": {
+  "status": "ok",
+  "height": 164,
+  "shrunk": true,
+  "bytes": 8291,
+  "diff": 0
+ },
+ "book/key-color-schemes/Overlays": {
+  "status": "ok",
+  "height": 185,
+  "shrunk": true,
+  "bytes": 3385,
+  "diff": 0
+ },
+ "book/key-color-schemes/SchemeValues": {
+  "status": "ok",
+  "height": 193,
+  "shrunk": true,
+  "bytes": 2565,
+  "diff": 0
+ },
+ "book/key-css-variables/FontVars": {
+  "status": "ok",
+  "height": 249,
+  "shrunk": true,
+  "bytes": 2737,
+  "diff": 0
+ },
+ "book/key-css-variables/PrefixTheme": {
+  "status": "ok",
+  "height": 198,
+  "shrunk": true,
+  "bytes": 5401,
+  "diff": 0
+ },
+ "book/key-css-variables/ReadVars": {
+  "status": "ok",
+  "height": 368,
+  "shrunk": true,
+  "bytes": 2749,
+  "diff": 0
+ },
+ "book/key-functions/ApplyStyles": {
+  "status": "ok",
+  "height": 164,
+  "shrunk": true,
+  "bytes": 1728,
+  "diff": 0
+ },
+ "book/key-functions/ColorFunctions": {
+  "status": "ok",
+  "height": 421,
+  "shrunk": true,
+  "bytes": 3841,
+  "diff": 0
+ },
+ "book/key-functions/FocusRing": {
+  "status": "ok",
+  "height": 153,
+  "shrunk": true,
+  "bytes": 1795,
+  "diff": 0
+ },
+ "book/key-mixins-direction/ComponentsKey": {
+  "status": "ok",
+  "height": 148,
+  "shrunk": true,
+  "bytes": 3437,
+  "diff": 0
+ },
+ "book/key-mixins-direction/ToolbarHeights": {
+  "status": "ok",
+  "height": 176,
+  "shrunk": true,
+  "bytes": 3126,
+  "diff": 0
+ },
+ "book/key-palette-action/CustomAction": {
+  "status": "ok",
+  "height": 471,
+  "shrunk": true,
+  "bytes": 5487,
+  "diff": 0
+ },
+ "book/key-palette-action/Opacities": {
+  "status": "ok",
+  "height": 376,
+  "shrunk": true,
+  "bytes": 2403,
+  "diff": 0.00005
+ },
+ "book/key-palette-action/States": {
+  "status": "ok",
+  "height": 411,
+  "shrunk": true,
+  "bytes": 14776,
+  "diff": 0
+ },
+ "book/key-palette-background/CustomBackground": {
+  "status": "ok",
+  "height": 360,
+  "shrunk": true,
+  "bytes": 3012,
+  "diff": 0.00008
+ },
+ "book/key-palette-background/WhereItShows": {
+  "status": "ok",
+  "height": 453,
+  "shrunk": true,
+  "bytes": 4709,
+  "diff": 0
+ },
+ "book/key-palette-common-grey/CustomGrey": {
+  "status": "ok",
+  "height": 301,
+  "shrunk": true,
+  "bytes": 7577,
+  "diff": 0
+ },
+ "book/key-palette-common-grey/WhereItShows": {
+  "status": "ok",
+  "height": 415,
+  "shrunk": true,
+  "bytes": 19290,
+  "diff": 0
+ },
+ "book/key-palette-error/CustomError": {
+  "status": "ok",
+  "height": 300,
+  "shrunk": true,
+  "bytes": 5543,
+  "diff": 0.00017
+ },
+ "book/key-palette-error/ErrorColorProp": {
+  "status": "ok",
+  "height": 279,
+  "shrunk": true,
+  "bytes": 8190,
+  "diff": 0
+ },
+ "book/key-palette-error/ErrorFields": {
+  "status": "ok",
+  "height": 289,
+  "shrunk": true,
+  "bytes": 10294,
+  "diff": 0.00001
+ },
+ "book/key-palette-info/LightInAlert": {
+  "status": "ok",
+  "height": 287,
+  "shrunk": true,
+  "bytes": 3392,
+  "diff": 0.00002
+ },
+ "book/key-palette-info/WhereItShows": {
+  "status": "ok",
+  "height": 279,
+  "shrunk": true,
+  "bytes": 7837,
+  "diff": 0.0001
+ },
+ "book/key-palette-options/ContrastThreshold": {
+  "status": "ok",
+  "height": 364,
+  "shrunk": true,
+  "bytes": 3846,
+  "diff": 0
+ },
+ "book/key-palette-options/TonalOffset": {
+  "status": "ok",
+  "height": 426,
+  "shrunk": true,
+  "bytes": 3179,
+  "diff": 0.00003
+ },
+ "book/key-palette-primary/CustomPrimary": {
+  "status": "ok",
+  "height": 178,
+  "shrunk": true,
+  "bytes": 3476,
+  "diff": 0.00037
+ },
+ "book/key-palette-primary/Shades": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 1655,
+  "diff": 0
+ },
+ "book/key-palette-primary/WhereItShows": {
+  "status": "ok",
+  "height": 308,
+  "shrunk": true,
+  "bytes": 12456,
+  "diff": 0
+ },
+ "book/key-palette-secondary/ColorObject": {
+  "status": "ok",
+  "height": 195,
+  "shrunk": true,
+  "bytes": 2229,
+  "diff": 0.00004
+ },
+ "book/key-palette-secondary/WhereItShows": {
+  "status": "ok",
+  "height": 282,
+  "shrunk": true,
+  "bytes": 10875,
+  "diff": 0
+ },
+ "book/key-palette-success/CustomSuccess": {
+  "status": "ok",
+  "height": 234,
+  "shrunk": true,
+  "bytes": 3706,
+  "diff": 0.00074
+ },
+ "book/key-palette-success/WhereItShows": {
+  "status": "ok",
+  "height": 301,
+  "shrunk": true,
+  "bytes": 9569,
+  "diff": 0
+ },
+ "book/key-palette-text/CustomText": {
+  "status": "ok",
+  "height": 374,
+  "shrunk": true,
+  "bytes": 5774,
+  "diff": 0.00011
+ },
+ "book/key-palette-text/WhereItShows": {
+  "status": "ok",
+  "height": 362,
+  "shrunk": true,
+  "bytes": 9294,
+  "diff": 0
+ },
+ "book/key-palette-tokens-1/AlertTokens": {
+  "status": "ok",
+  "height": 459,
+  "shrunk": true,
+  "bytes": 8318,
+  "diff": 0
+ },
+ "book/key-palette-tokens-1/DefaultColors": {
+  "status": "ok",
+  "height": 232,
+  "shrunk": true,
+  "bytes": 10435,
+  "diff": 0
+ },
+ "book/key-palette-tokens-1/OverrideTokens": {
+  "status": "ok",
+  "height": 209,
+  "shrunk": true,
+  "bytes": 7973,
+  "diff": 0
+ },
+ "book/key-palette-tokens-2/OverrideTracks": {
+  "status": "ok",
+  "height": 218,
+  "shrunk": true,
+  "bytes": 5668,
+  "diff": 0
+ },
+ "book/key-palette-tokens-2/Surfaces": {
+  "status": "ok",
+  "height": 320,
+  "shrunk": true,
+  "bytes": 8924,
+  "diff": 0
+ },
+ "book/key-palette-tokens-2/TrackColors": {
+  "status": "ok",
+  "height": 411,
+  "shrunk": true,
+  "bytes": 13680,
+  "diff": 0
+ },
+ "book/key-palette-warning/ContrastThreshold": {
+  "status": "ok",
+  "height": 173,
+  "shrunk": true,
+  "bytes": 3715,
+  "diff": 0
+ },
+ "book/key-palette-warning/WhereItShows": {
+  "status": "ok",
+  "height": 299,
+  "shrunk": true,
+  "bytes": 7086,
+  "diff": 0
+ },
+ "book/key-shadows/AllShadows": {
+  "status": "ok",
+  "height": 376,
+  "shrunk": true,
+  "bytes": 5863,
+  "diff": 0
+ },
+ "book/key-shadows/ComponentShadows": {
+  "status": "ok",
+  "height": 375,
+  "shrunk": true,
+  "bytes": 8523,
+  "diff": 0
+ },
+ "book/key-shape/Corners": {
+  "status": "ok",
+  "height": 445,
+  "shrunk": true,
+  "bytes": 11095,
+  "diff": 0
+ },
+ "book/key-shape/SxMultiples": {
+  "status": "ok",
+  "height": 152,
+  "shrunk": true,
+  "bytes": 2366,
+  "diff": 0
+ },
+ "book/key-spacing/Arguments": {
+  "status": "ok",
+  "height": 153,
+  "shrunk": true,
+  "bytes": 2592,
+  "diff": 0.00036
+ },
+ "book/key-spacing/CustomSpacing": {
+  "status": "ok",
+  "height": 329,
+  "shrunk": true,
+  "bytes": 3072,
+  "diff": 0
+ },
+ "book/key-spacing/Scale": {
+  "status": "ok",
+  "height": 260,
+  "shrunk": true,
+  "bytes": 2648,
+  "diff": 0
+ },
+ "book/key-sx-color-border/BorderEquals": {
+  "status": "ok",
+  "height": 422,
+  "shrunk": true,
+  "bytes": 3389,
+  "diff": 0
+ },
+ "book/key-sx-color-border/ColorEquals": {
+  "status": "ok",
+  "height": 302,
+  "shrunk": true,
+  "bytes": 3177,
+  "diff": 0
+ },
+ "book/key-sx-overview/CustomShorthand": {
+  "status": "ok",
+  "height": 185,
+  "shrunk": true,
+  "bytes": 2195,
+  "diff": 0
+ },
+ "book/key-sx-overview/InTableOrNot": {
+  "status": "ok",
+  "height": 336,
+  "shrunk": true,
+  "bytes": 2826,
+  "diff": 0
+ },
+ "book/key-sx-sizing-display/SizeEquals": {
+  "status": "ok",
+  "height": 416,
+  "shrunk": true,
+  "bytes": 2457,
+  "diff": 0
+ },
+ "book/key-sx-sizing-display/ZIndexOrder": {
+  "status": "ok",
+  "height": 208,
+  "shrunk": true,
+  "bytes": 2562,
+  "diff": 0
+ },
+ "book/key-sx-spacing/GapAndMargin": {
+  "status": "ok",
+  "height": 298,
+  "shrunk": true,
+  "bytes": 3988,
+  "diff": 0
+ },
+ "book/key-sx-spacing/SpacingEquals": {
+  "status": "ok",
+  "height": 326,
+  "shrunk": true,
+  "bytes": 3156,
+  "diff": 0
+ },
+ "book/key-sx-typography/TypographyEquals": {
+  "status": "ok",
+  "height": 321,
+  "shrunk": true,
+  "bytes": 3146,
+  "diff": 0
+ },
+ "book/key-sx-typography/WeightNames": {
+  "status": "ok",
+  "height": 192,
+  "shrunk": true,
+  "bytes": 1924,
+  "diff": 0
+ },
+ "book/key-transitions/Durations": {
+  "status": "ok",
+  "height": 233,
+  "shrunk": true,
+  "bytes": 2763,
+  "diff": 0
+ },
+ "book/key-transitions/EasingCurves": {
+  "status": "ok",
+  "height": 264,
+  "shrunk": true,
+  "bytes": 7977,
+  "diff": 0
+ },
+ "book/key-typography-base/FontFamily": {
+  "status": "ok",
+  "height": 484,
+  "shrunk": true,
+  "bytes": 6638,
+  "diff": 0
+ },
+ "book/key-typography-base/FontSize": {
+  "status": "ok",
+  "height": 459,
+  "shrunk": true,
+  "bytes": 9976,
+  "diff": 0.00131
+ },
+ "book/key-typography-base/FontWeights": {
+  "status": "ok",
+  "height": 337,
+  "shrunk": true,
+  "bytes": 7288,
+  "diff": 0
+ },
+ "book/key-typography-body/ScopedBaseline": {
+  "status": "ok",
+  "height": 361,
+  "shrunk": true,
+  "bytes": 2245,
+  "diff": 0
+ },
+ "book/key-typography-body/Subtitles": {
+  "status": "ok",
+  "height": 336,
+  "shrunk": true,
+  "bytes": 2181,
+  "diff": 0
+ },
+ "book/key-typography-body/WhereBodyShows": {
+  "status": "ok",
+  "height": 375,
+  "shrunk": true,
+  "bytes": 8053,
+  "diff": 0.00081
+ },
+ "book/key-typography-headings/HeadingFont": {
+  "status": "ok",
+  "height": 444,
+  "shrunk": true,
+  "bytes": 2395,
+  "diff": 0
+ },
+ "book/key-typography-headings/InComponents": {
+  "status": "ok",
+  "height": 394,
+  "shrunk": true,
+  "bytes": 3694,
+  "diff": 0
+ },
+ "book/key-typography-headings/Responsive": {
+  "status": "ok",
+  "height": 300,
+  "shrunk": true,
+  "bytes": 2183,
+  "diff": 0
+ },
+ "book/key-typography-labels/ButtonText": {
+  "status": "ok",
+  "height": 498,
+  "shrunk": true,
+  "bytes": 9375,
+  "diff": 0
+ },
+ "book/key-typography-labels/CaptionOverline": {
+  "status": "ok",
+  "height": 475,
+  "shrunk": true,
+  "bytes": 8522,
+  "diff": 0
+ },
+ "book/key-typography-labels/CustomVariant": {
+  "status": "ok",
+  "height": 211,
+  "shrunk": true,
+  "bytes": 1671,
+  "diff": 0
+ },
+ "book/key-z-index/Layers": {
+  "status": "ok",
+  "height": 312,
+  "shrunk": true,
+  "bytes": 2982,
+  "diff": 0
+ },
+ "book/md3-differences/ColorMapping": {
+  "status": "ok",
+  "height": 365,
+  "shrunk": true,
+  "bytes": 13127,
+  "diff": 0
+ },
+ "book/md3-differences/LargeCorners": {
+  "status": "ok",
+  "height": 472,
+  "shrunk": true,
+  "bytes": 12507,
+  "diff": 0
+ },
+ "book/md3-differences/StateLayers": {
+  "status": "ok",
+  "height": 348,
+  "shrunk": true,
+  "bytes": 6083,
+  "diff": 0
+ },
+ "book/md3-differences/SurfacesDark": {
+  "status": "ok",
+  "height": 436,
+  "shrunk": true,
+  "bytes": 4811,
+  "diff": 0
+ },
+ "book/md3-differences/TypeScale": {
+  "status": "ok",
+  "height": 492,
+  "shrunk": true,
+  "bytes": 4443,
+  "diff": 0
+ },
+ "book/md3-status/ButtonStyles": {
+  "status": "ok",
+  "height": 443,
+  "shrunk": true,
+  "bytes": 4923,
+  "diff": 0
+ },
+ "book/md3-status/NavigationBar": {
+  "status": "ok",
+  "height": 192,
+  "shrunk": true,
+  "bytes": 5509,
+  "diff": 0
+ },
+ "book/md3-status/Overview": {
+  "status": "ok",
+  "height": 355,
+  "shrunk": true,
+  "bytes": 10645,
+  "diff": 0
+ },
+ "book/practice-primitives/Blocks": {
+  "status": "ok",
+  "height": 369,
+  "shrunk": true,
+  "bytes": 5024,
+  "diff": 0
+ },
+ "book/practice-primitives/FlexGapWrap": {
+  "status": "ok",
+  "height": 183,
+  "shrunk": true,
+  "bytes": 3365,
+  "diff": 0
+ },
+ "book/practice-primitives/Primitives": {
+  "status": "ok",
+  "height": 300,
+  "shrunk": true,
+  "bytes": 5688,
+  "diff": 0
+ },
+ "book/practice-tailwind-mapping/Spacing4Components": {
+  "status": "ok",
+  "height": 332,
+  "shrunk": true,
+  "bytes": 7350,
+  "diff": 0
+ },
+ "book/practice-tailwind-mapping/Spacing4Restored": {
+  "status": "ok",
+  "height": 332,
+  "shrunk": true,
+  "bytes": 7338,
+  "diff": 0
+ },
+ "book/practice-tailwind-mapping/SpacingScale": {
+  "status": "ok",
+  "height": 265,
+  "shrunk": true,
+  "bytes": 3198,
+  "diff": 0.00085
+ },
+ "book/practice-tailwind-mapping/TaskCard": {
+  "status": "ok",
+  "height": 196,
+  "shrunk": true,
+  "bytes": 2868,
+  "diff": 0.00006
+ },
+ "book/practice-tokens/BrandColor": {
+  "status": "ok",
+  "height": 299,
+  "shrunk": true,
+  "bytes": 10582,
+  "diff": 0.00001
+ },
+ "book/practice-tokens/BrandLightDark": {
+  "status": "ok",
+  "height": 253,
+  "shrunk": true,
+  "bytes": 6020,
+  "diff": 0
+ },
+ "book/practice-tokens/BrandShades": {
+  "status": "ok",
+  "height": 186,
+  "shrunk": true,
+  "bytes": 2801,
+  "diff": 0
+ },
+ "book/practice-tokens/NeutralColor": {
+  "status": "ok",
+  "height": 193,
+  "shrunk": true,
+  "bytes": 4408,
+  "diff": 0
+ },
+ "book/practice-variants/ButtonVariants": {
+  "status": "ok",
+  "height": 343,
+  "shrunk": true,
+  "bytes": 10300,
+  "diff": 0.00002
+ },
+ "book/practice-variants/ChipSoft": {
+  "status": "ok",
+  "height": 176,
+  "shrunk": true,
+  "bytes": 3853,
+  "diff": 0
+ },
+ "book/practice-variants/DefaultProps": {
+  "status": "ok",
+  "height": 313,
+  "shrunk": true,
+  "bytes": 5786,
+  "diff": 0
+ },
+ "book/practice-variants/StyledVariants": {
+  "status": "ok",
+  "height": 275,
+  "shrunk": true,
+  "bytes": 3717,
+  "diff": 0
+ },
+ "book/reset-apply/Layering": {
+  "status": "ok",
+  "height": 262,
+  "shrunk": true,
+  "bytes": 8392,
+  "diff": 0
+ },
+ "book/reset-apply/LightDark": {
+  "status": "ok",
+  "height": 436,
+  "shrunk": true,
+  "bytes": 15215,
+  "diff": 0
+ },
+ "book/reset-apply/PropsWin": {
+  "status": "ok",
+  "height": 396,
+  "shrunk": true,
+  "bytes": 7584,
+  "diff": 0
+ },
+ "book/reset-compact/Sizes": {
+  "status": "ok",
+  "height": 489,
+  "shrunk": true,
+  "bytes": 15583,
+  "diff": 0
+ },
+ "book/reset-compact/TableList": {
+  "status": "ok",
+  "height": 493,
+  "shrunk": true,
+  "bytes": 5973,
+  "diff": 0
+ },
+ "book/reset-compact/ThreeWays": {
+  "status": "ok",
+  "height": 347,
+  "shrunk": true,
+  "bytes": 13281,
+  "diff": 0
+ },
+ "book/reset-flat/Corners": {
+  "status": "ok",
+  "height": 403,
+  "shrunk": true,
+  "bytes": 13870,
+  "diff": 0
+ },
+ "book/reset-flat/DarkOverlay": {
+  "status": "ok",
+  "height": 332,
+  "shrunk": true,
+  "bytes": 4472,
+  "diff": 0
+ },
+ "book/reset-flat/ShadowSets": {
+  "status": "ok",
+  "height": 308,
+  "shrunk": true,
+  "bytes": 4140,
+  "diff": 0
+ },
+ "book/reset-flat/ShadowToOutline": {
+  "status": "ok",
+  "height": 468,
+  "shrunk": true,
+  "bytes": 6547,
+  "diff": 0
+ },
+ "book/reset-inputs/ComposedLabel": {
+  "status": "ok",
+  "height": 200,
+  "shrunk": true,
+  "bytes": 6422,
+  "diff": 0
+ },
+ "book/reset-inputs/FloatingLabel": {
+  "status": "ok",
+  "height": 326,
+  "shrunk": true,
+  "bytes": 5749,
+  "diff": 0
+ },
+ "book/reset-inputs/LabelAboveForm": {
+  "status": "ok",
+  "height": 363,
+  "shrunk": true,
+  "bytes": 18991,
+  "diff": 0
+ },
+ "book/reset-inputs/ShrinkOptions": {
+  "status": "ok",
+  "height": 273,
+  "shrunk": true,
+  "bytes": 8019,
+  "diff": 0
+ },
+ "book/reset-inputs/Variants": {
+  "status": "ok",
+  "height": 231,
+  "shrunk": true,
+  "bytes": 6595,
+  "diff": 0
+ },
+ "book/reset-motion-text/ButtonText": {
+  "status": "ok",
+  "height": 372,
+  "shrunk": true,
+  "bytes": 9117,
+  "diff": 0
+ },
+ "book/reset-motion-text/FocusRing": {
+  "status": "ok",
+  "height": 278,
+  "shrunk": true,
+  "bytes": 8764,
+  "diff": 0
+ },
+ "book/reset-motion-text/FocusRingStyles": {
+  "status": "ok",
+  "height": 268,
+  "shrunk": true,
+  "bytes": 8303,
+  "diff": 0
+ },
+ "book/reset-overview/BeforeAfter": {
+  "status": "ok",
+  "height": 500,
+  "shrunk": true,
+  "bytes": 15643,
+  "diff": 0
+ },
+ "book/reset-overview/Steps": {
+  "status": "ok",
+  "height": 421,
+  "shrunk": true,
+  "bytes": 11355,
+  "diff": 0
+ },
+ "book/reset-overview/Traits": {
+  "status": "ok",
+  "height": 434,
+  "shrunk": true,
+  "bytes": 8693,
+  "diff": 0
+ },
+ "book/rule-dynamic-sx-in-loop/ProgressChips": {
+  "status": "ok",
+  "height": 278,
+  "shrunk": true,
+  "bytes": 3803,
+  "diff": 0
+ },
+ "book/rule-loop-sx-to-styled/TaskRows": {
+  "status": "ok",
+  "height": 305,
+  "shrunk": true,
+  "bytes": 2878,
+  "diff": 0
+ },
+ "book/rule-one-off-sx/OneOff": {
+  "status": "ok",
+  "height": 244,
+  "shrunk": true,
+  "bytes": 2424,
+  "diff": 0
+ },
+ "book/rule-palette-mode-apply-styles/DarkPanel": {
+  "status": "ok",
+  "height": 164,
+  "shrunk": true,
+  "bytes": 2803,
+  "diff": 0,
+  "faint": {
+   "light": [
+    "Review the pull request"
+   ],
+   "dark": [
+    "Review the pull request"
+   ]
+  }
+ },
+ "book/rule-raw-color-token/HoverColor": {
+  "status": "ok",
+  "height": 412,
+  "shrunk": true,
+  "bytes": 3111,
+  "diff": 0,
+  "faint": {
+   "light": [
+    "Review the pull request (hover)"
+   ],
+   "dark": [
+    "Review the pull request (hover)"
+   ]
+  }
+ },
+ "book/rule-raw-length-spacing/SpacingMultiples": {
+  "status": "ok",
+  "height": 135,
+  "shrunk": true,
+  "bytes": 2386,
+  "diff": 0
+ },
+ "book/rule-start/ThreePlaces": {
+  "status": "ok",
+  "height": 299,
+  "shrunk": true,
+  "bytes": 3091,
+  "diff": 0
+ },
+ "book/rule-theme-variants/ChipTheme": {
+  "status": "ok",
+  "height": 146,
+  "shrunk": true,
+  "bytes": 3556,
+  "diff": 0
+ },
+ "book/rule-typography-variant/FollowTheme": {
+  "status": "ok",
+  "height": 386,
+  "shrunk": true,
+  "bytes": 3174,
+  "diff": 0
+ },
+ "book/tour-accessibility/FocusVisible": {
+  "status": "ok",
+  "height": 204,
+  "shrunk": true,
+  "bytes": 5638,
+  "diff": 0
+ },
+ "book/tour-components-overview/AlertInSnackbar": {
+  "status": "ok",
+  "height": 233,
+  "shrunk": true,
+  "bytes": 5027,
+  "diff": 0
+ },
+ "book/tour-dark-mode-css-variables/LightAndDark": {
+  "status": "ok",
+  "height": 219,
+  "shrunk": true,
+  "bytes": 4811,
+  "diff": 0
+ },
+ "book/tour-dark-mode-css-variables/PartDark": {
+  "status": "ok",
+  "height": 187,
+  "shrunk": true,
+  "bytes": 4699,
+  "diff": 0
+ },
+ "book/tour-forms/AddTaskForm": {
+  "status": "ok",
+  "height": 356,
+  "shrunk": true,
+  "bytes": 10405,
+  "diff": 0
+ },
+ "book/tour-forms/LabelAbove": {
+  "status": "ok",
+  "height": 152,
+  "shrunk": true,
+  "bytes": 6165,
+  "diff": 0
+ },
+ "book/tour-forms/LabelByHand": {
+  "status": "ok",
+  "height": 215,
+  "shrunk": true,
+  "bytes": 5600,
+  "diff": 0
+ },
+ "book/tour-forms/TaskPriorityField": {
+  "status": "ok",
+  "height": 111,
+  "shrunk": true,
+  "bytes": 3848,
+  "diff": 0
+ },
+ "book/tour-forms/TextFieldVariants": {
+  "status": "ok",
+  "height": 367,
+  "shrunk": true,
+  "bytes": 13691,
+  "diff": 0
+ },
+ "book/tour-getting-started/FirstScreen": {
+  "status": "ok",
+  "height": 229,
+  "shrunk": true,
+  "bytes": 4528,
+  "diff": 0
+ },
+ "book/tour-layout/GridSizes": {
+  "status": "ok",
+  "height": 206,
+  "shrunk": true,
+  "bytes": 3464,
+  "diff": 0
+ },
+ "book/tour-layout/TaskListScreen": {
+  "status": "ok",
+  "height": 345,
+  "shrunk": true,
+  "bytes": 5457,
+  "diff": 0
+ },
+ "book/tour-lists-tables/Loading": {
+  "status": "ok",
+  "height": 204,
+  "shrunk": true,
+  "bytes": 5242,
+  "diff": 0
+ },
+ "book/tour-lists-tables/SelectableList": {
+  "status": "ok",
+  "height": 284,
+  "shrunk": true,
+  "bytes": 3436,
+  "diff": 0
+ },
+ "book/tour-lists-tables/TaskTable": {
+  "status": "ok",
+  "height": 271,
+  "shrunk": true,
+  "bytes": 8343,
+  "diff": 0
+ },
+ "book/tour-localization-and-testing/JapaneseLocale": {
+  "status": "ok",
+  "height": 236,
+  "shrunk": true,
+  "bytes": 6679,
+  "diff": 0
+ },
+ "book/tour-overlays/ConfirmAndNotice": {
+  "status": "ok",
+  "height": 377,
+  "shrunk": true,
+  "bytes": 6035,
+  "diff": 0
+ },
+ "book/tour-responsive/ContainerQuery": {
+  "status": "ok",
+  "height": 274,
+  "shrunk": true,
+  "bytes": 3187,
+  "diff": 0
+ },
+ "book/tour-theme-basics/AugmentColor": {
+  "status": "ok",
+  "height": 185,
+  "shrunk": true,
+  "bytes": 3094,
+  "diff": 0
+ },
+ "book/tour-theme-basics/PrimaryColor": {
+  "status": "ok",
+  "height": 149,
+  "shrunk": true,
+  "bytes": 2891,
+  "diff": 0
+ },
+ "book/tour-theme-basics/TaskHeader": {
+  "status": "ok",
+  "height": 199,
+  "shrunk": true,
+  "bytes": 2204,
+  "diff": 0
+ },
+ "book/tour-theme-components/ChipAndCard": {
+  "status": "ok",
+  "height": 224,
+  "shrunk": true,
+  "bytes": 3460,
+  "diff": 0
+ },
+ "book/tour-theme-components/DefaultProps": {
+  "status": "ok",
+  "height": 169,
+  "shrunk": true,
+  "bytes": 2485,
+  "diff": 0
+ },
+ "components/accordion/AccordionExpandDefault": {
+  "status": "ok",
+  "height": 248,
+  "shrunk": true,
+  "bytes": 5170,
+  "diff": 0
+ },
+ "components/accordion/AccordionExpandIcon": {
+  "status": "ok",
+  "height": 144,
+  "shrunk": true,
+  "bytes": 4741,
+  "diff": 0
+ },
+ "components/accordion/AccordionTransition": {
+  "status": "ok",
+  "height": 144,
+  "shrunk": true,
+  "bytes": 5464,
+  "diff": 0
+ },
+ "components/accordion/AccordionUsage": {
+  "status": "ok",
+  "height": 349,
+  "shrunk": true,
+  "bytes": 6846,
+  "diff": 0
+ },
+ "components/accordion/ControlledAccordions": {
+  "status": "ok",
+  "height": 264,
+  "shrunk": true,
+  "bytes": 6777,
+  "diff": 0
+ },
+ "components/accordion/CustomizedAccordions": {
+  "status": "ok",
+  "height": 301,
+  "shrunk": true,
+  "bytes": 6340,
+  "diff": 0
+ },
+ "components/accordion/DisabledAccordion": {
+  "status": "ok",
+  "height": 192,
+  "shrunk": true,
+  "bytes": 5842,
+  "diff": 0
+ },
+ "components/alert/ActionAlerts": {
+  "status": "ok",
+  "height": 161,
+  "shrunk": true,
+  "bytes": 5163,
+  "diff": 0
+ },
+ "components/alert/BasicAlerts": {
+  "status": "ok",
+  "height": 289,
+  "shrunk": true,
+  "bytes": 5954,
+  "diff": 0
+ },
+ "components/alert/ColorAlerts": {
+  "status": "ok",
+  "height": 97,
+  "shrunk": true,
+  "bytes": 2731,
+  "diff": 0
+ },
+ "components/alert/DescriptionAlerts": {
+  "status": "ok",
+  "height": 399,
+  "shrunk": true,
+  "bytes": 6348,
+  "diff": 0
+ },
+ "components/alert/FilledAlerts": {
+  "status": "ok",
+  "height": 289,
+  "shrunk": true,
+  "bytes": 5516,
+  "diff": 0
+ },
+ "components/alert/IconAlerts": {
+  "status": "ok",
+  "height": 225,
+  "shrunk": true,
+  "bytes": 3401,
+  "diff": 0
+ },
+ "components/alert/OutlinedAlerts": {
+  "status": "ok",
+  "height": 297,
+  "shrunk": true,
+  "bytes": 5814,
+  "diff": 0
+ },
+ "components/alert/SimpleAlert": {
+  "status": "ok",
+  "height": 97,
+  "shrunk": true,
+  "bytes": 2566,
+  "diff": 0
+ },
+ "components/alert/TransitionAlerts": {
+  "status": "ok",
+  "height": 149,
+  "shrunk": true,
+  "bytes": 5173,
+  "diff": 0
+ },
+ "components/app-bar/BackToTop": {
+  "status": "ok",
+  "height": 1040,
+  "shrunk": true,
+  "bytes": 8010,
+  "diff": 0
+ },
+ "components/app-bar/BottomAppBar": {
+  "status": "ok",
+  "height": 847,
+  "shrunk": true,
+  "bytes": 14093,
+  "diff": 0
+ },
+ "components/app-bar/ButtonAppBar": {
+  "status": "ok",
+  "height": 112,
+  "shrunk": true,
+  "bytes": 3900,
+  "diff": 0
+ },
+ "components/app-bar/DenseAppBar": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3310,
+  "diff": 0
+ },
+ "components/app-bar/DrawerAppBar": {
+  "status": "ok",
+  "height": 856,
+  "shrunk": true,
+  "bytes": 7380,
+  "diff": 0
+ },
+ "components/app-bar/ElevateAppBar": {
+  "status": "ok",
+  "height": 1040,
+  "shrunk": true,
+  "bytes": 6449,
+  "diff": 0
+ },
+ "components/app-bar/EnableColorOnDarkAppBar": {
+  "status": "ok",
+  "height": 192,
+  "shrunk": true,
+  "bytes": 3571,
+  "diff": 0
+ },
+ "components/app-bar/HideAppBar": {
+  "status": "ok",
+  "height": 1040,
+  "shrunk": true,
+  "bytes": 6605,
+  "diff": 0
+ },
+ "components/app-bar/MenuAppBar": {
+  "status": "ok",
+  "height": 150,
+  "shrunk": true,
+  "bytes": 6410,
+  "diff": 0
+ },
+ "components/app-bar/PrimarySearchAppBar": {
+  "status": "ok",
+  "height": 112,
+  "shrunk": true,
+  "bytes": 8915,
+  "diff": 0
+ },
+ "components/app-bar/ProminentAppBar": {
+  "status": "ok",
+  "height": 176,
+  "shrunk": true,
+  "bytes": 4807,
+  "diff": 0
+ },
+ "components/app-bar/ResponsiveAppBar": {
+  "status": "ok",
+  "height": 112,
+  "shrunk": true,
+  "bytes": 7331,
+  "diff": 0
+ },
+ "components/app-bar/SearchAppBar": {
+  "status": "ok",
+  "height": 112,
+  "shrunk": true,
+  "bytes": 5455,
+  "diff": 0
+ },
+ "components/autocomplete/Asynchronous": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5489,
+  "diff": 0
+ },
+ "components/autocomplete/AutocompleteHint": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5824,
+  "diff": 0
+ },
+ "components/autocomplete/CheckboxesTags": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5582,
+  "diff": 0
+ },
+ "components/autocomplete/ComboBox": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5475,
+  "diff": 0
+ },
+ "components/autocomplete/ControllableStates": {
+  "status": "ok",
+  "height": 176,
+  "shrunk": true,
+  "bytes": 6555,
+  "diff": 0
+ },
+ "components/autocomplete/CountrySelect": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5539,
+  "diff": 0
+ },
+ "components/autocomplete/CustomInputAutocomplete": {
+  "status": "skip",
+  "height": 76,
+  "shrunk": true,
+  "bytes": 1639,
+  "diff": 1,
+  "reason": "元の画面と違います（大きさが違う（700×72 と 700×76））"
+ },
+ "components/autocomplete/CustomSingleValueRendering": {
+  "status": "ok",
+  "height": 184,
+  "shrunk": true,
+  "bytes": 7056,
+  "diff": 0
+ },
+ "components/autocomplete/CustomizedHook": {
+  "status": "ok",
+  "height": 107,
+  "shrunk": true,
+  "bytes": 2655,
+  "diff": 0
+ },
+ "components/autocomplete/DisabledOptions": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5497,
+  "diff": 0
+ },
+ "components/autocomplete/Filter": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5491,
+  "diff": 0
+ },
+ "components/autocomplete/FixedTags": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 9401,
+  "diff": 0
+ },
+ "components/autocomplete/FreeSolo": {
+  "status": "ok",
+  "height": 248,
+  "shrunk": true,
+  "bytes": 6287,
+  "diff": 0
+ },
+ "components/autocomplete/FreeSoloCreateOption": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 4414,
+  "diff": 0
+ },
+ "components/autocomplete/FreeSoloCreateOptionDialog": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 4389,
+  "diff": 0
+ },
+ "components/autocomplete/GitHubLabel": {
+  "status": "ok",
+  "height": 118,
+  "shrunk": true,
+  "bytes": 2653,
+  "diff": 0
+ },
+ "components/autocomplete/GloballyCustomizedOptions": {
+  "status": "ok",
+  "height": 192,
+  "shrunk": true,
+  "bytes": 7730,
+  "diff": 0
+ },
+ "components/autocomplete/GoogleMaps": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5493,
+  "diff": 0
+ },
+ "components/autocomplete/Grouped": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5495,
+  "diff": 0
+ },
+ "components/autocomplete/Highlights": {
+  "status": "ok",
+  "height": 128,
+  "shrunk": true,
+  "bytes": 5519,
+  "diff": 0
+ },
+ "components/autocomplete/InfiniteLoading": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5475,
+  "diff": 0
+ },
+ "components/autocomplete/LimitTags": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 8647,
+  "diff": 0
+ },
+ "components/autocomplete/OptionValueMapping": {
+  "status": "ok",
+  "height": 152,
+  "shrunk": true,
+  "bytes": 6445,
+  "diff": 0
+ },
+ "components/autocomplete/Playground": {
+  "status": "ok",
+  "height": 992,
+  "shrunk": true,
+  "bytes": 18025,
+  "diff": 0
+ },
+ "components/autocomplete/RenderGroup": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5495,
+  "diff": 0
+ },
+ "components/autocomplete/Sizes": {
+  "status": "ok",
+  "height": 394,
+  "shrunk": true,
+  "bytes": 24382,
+  "diff": 0
+ },
+ "components/autocomplete/Tags": {
+  "status": "ok",
+  "height": 344,
+  "shrunk": true,
+  "bytes": 17418,
+  "diff": 0
+ },
+ "components/autocomplete/UseAutocomplete": {
+  "status": "skip",
+  "height": 100,
+  "shrunk": true,
+  "bytes": 1481,
+  "diff": 1,
+  "reason": "元の画面と違います（大きさが違う（700×96 と 700×100））"
+ },
+ "components/autocomplete/Virtualize": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5493,
+  "diff": 0
+ },
+ "components/avatars/BackgroundLetterAvatars": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2038,
+  "diff": 0
+ },
+ "components/avatars/BadgeAvatars": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 5518,
+  "diff": 0
+ },
+ "components/avatars/CustomSurplusAvatars": {
+  "status": "ok",
+  "height": 92,
+  "shrunk": true,
+  "bytes": 4034,
+  "diff": 0
+ },
+ "components/avatars/FallbackAvatars": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2871,
+  "diff": 0
+ },
+ "components/avatars/GroupAvatars": {
+  "status": "ok",
+  "height": 92,
+  "shrunk": true,
+  "bytes": 3497,
+  "diff": 0
+ },
+ "components/avatars/IconAvatars": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2913,
+  "diff": 0
+ },
+ "components/avatars/ImageAvatars": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2859,
+  "diff": 0
+ },
+ "components/avatars/LetterAvatars": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2007,
+  "diff": 0
+ },
+ "components/avatars/SizeAvatars": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 2917,
+  "diff": 0
+ },
+ "components/avatars/Spacing": {
+  "status": "ok",
+  "height": 244,
+  "shrunk": true,
+  "bytes": 6415,
+  "diff": 0
+ },
+ "components/avatars/TotalAvatars": {
+  "status": "ok",
+  "height": 92,
+  "shrunk": true,
+  "bytes": 4021,
+  "diff": 0
+ },
+ "components/avatars/UploadAvatars": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2261,
+  "diff": 0
+ },
+ "components/avatars/VariantAvatars": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2458,
+  "diff": 0
+ },
+ "components/backdrop/SimpleBackdrop": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2485,
+  "diff": 0
+ },
+ "components/badges/BadgeIntro": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2702,
+  "diff": 0
+ },
+ "components/badges/BadgeListItem": {
+  "status": "ok",
+  "height": 194,
+  "shrunk": true,
+  "bytes": 5014,
+  "diff": 0
+ },
+ "components/badges/BadgeMax": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 3857,
+  "diff": 0
+ },
+ "components/badges/BadgeOverlap": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 3012,
+  "diff": 0
+ },
+ "components/badges/BadgeVisibility": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 5167,
+  "diff": 0
+ },
+ "components/badges/ColorBadge": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 4736,
+  "diff": 0
+ },
+ "components/badges/CustomizedBadges": {
+  "status": "ok",
+  "height": 267,
+  "shrunk": true,
+  "bytes": 6213,
+  "diff": 0
+ },
+ "components/badges/DotBadge": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2785,
+  "diff": 0
+ },
+ "components/badges/ShowZeroBadge": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 3580,
+  "diff": 0
+ },
+ "components/badges/SimpleBadge": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2672,
+  "diff": 0
+ },
+ "components/bottom-navigation/FixedBottomNavigation": {
+  "status": "ok",
+  "height": 4102,
+  "shrunk": true,
+  "bytes": 47553,
+  "diff": 0
+ },
+ "components/bottom-navigation/LabelBottomNavigation": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 3715,
+  "diff": 0
+ },
+ "components/bottom-navigation/SimpleBottomNavigation": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 3259,
+  "diff": 0
+ },
+ "components/box/BoxBasic": {
+  "status": "ok",
+  "height": 106,
+  "shrunk": true,
+  "bytes": 995,
+  "diff": 0
+ },
+ "components/box/BoxSx": {
+  "status": "ok",
+  "height": 148,
+  "shrunk": true,
+  "bytes": 927,
+  "diff": 0
+ },
+ "components/breadcrumbs/ActiveLastBreadcrumb": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1819,
+  "diff": 0
+ },
+ "components/breadcrumbs/BasicBreadcrumbs": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1670,
+  "diff": 0
+ },
+ "components/breadcrumbs/CollapsedBreadcrumbs": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 2901,
+  "diff": 0
+ },
+ "components/breadcrumbs/CondensedWithMenu": {
+  "status": "ok",
+  "height": 82,
+  "shrunk": true,
+  "bytes": 2781,
+  "diff": 0
+ },
+ "components/breadcrumbs/CustomSeparator": {
+  "status": "ok",
+  "height": 152,
+  "shrunk": true,
+  "bytes": 2654,
+  "diff": 0
+ },
+ "components/breadcrumbs/CustomizedBreadcrumbs": {
+  "status": "ok",
+  "height": 73,
+  "shrunk": true,
+  "bytes": 4468,
+  "diff": 0
+ },
+ "components/breadcrumbs/IconBreadcrumbs": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 2854,
+  "diff": 0
+ },
+ "components/breadcrumbs/RouterBreadcrumbs": {
+  "status": "ok",
+  "height": 288,
+  "shrunk": true,
+  "bytes": 3881,
+  "diff": 0
+ },
+ "components/button-group/BasicButtonGroup": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 3064,
+  "diff": 0
+ },
+ "components/button-group/DisableElevation": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2790,
+  "diff": 0
+ },
+ "components/button-group/GroupOrientation": {
+  "status": "ok",
+  "height": 176,
+  "shrunk": true,
+  "bytes": 6016,
+  "diff": 0
+ },
+ "components/button-group/GroupSizesColors": {
+  "status": "ok",
+  "height": 206,
+  "shrunk": true,
+  "bytes": 4838,
+  "diff": 0
+ },
+ "components/button-group/LoadingButtonGroup": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 4530,
+  "diff": 0
+ },
+ "components/button-group/SplitButton": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 3352,
+  "diff": 0
+ },
+ "components/button-group/VariantButtonGroup": {
+  "status": "ok",
+  "height": 153,
+  "shrunk": true,
+  "bytes": 4259,
+  "diff": 0
+ },
+ "components/buttons/BasicButtons": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2872,
+  "diff": 0
+ },
+ "components/buttons/ButtonBaseDemo": {
+  "status": "ok",
+  "height": 248,
+  "shrunk": true,
+  "bytes": 4264,
+  "diff": 0,
+  "faint": {
+   "light": [
+    "Breakfast",
+    "Burgers",
+    "Camera"
+   ],
+   "dark": []
+  }
+ },
+ "components/buttons/ButtonSizes": {
+  "status": "ok",
+  "height": 223,
+  "shrunk": true,
+  "bytes": 4236,
+  "diff": 0
+ },
+ "components/buttons/ColorButtons": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 4626,
+  "diff": 0
+ },
+ "components/buttons/ContainedButtons": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2615,
+  "diff": 0
+ },
+ "components/buttons/CustomizedButtons": {
+  "status": "ok",
+  "height": 86,
+  "shrunk": true,
+  "bytes": 2417,
+  "diff": 0
+ },
+ "components/buttons/DisableElevation": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1739,
+  "diff": 0
+ },
+ "components/buttons/IconButtonColors": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 5302,
+  "diff": 0
+ },
+ "components/buttons/IconButtonSizes": {
+  "status": "ok",
+  "height": 100,
+  "shrunk": true,
+  "bytes": 2765,
+  "diff": 0
+ },
+ "components/buttons/IconButtonWithBadge": {
+  "status": "ok",
+  "height": 84,
+  "shrunk": true,
+  "bytes": 2914,
+  "diff": 0
+ },
+ "components/buttons/IconButtons": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 3747,
+  "diff": 0
+ },
+ "components/buttons/IconLabelButtons": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 3247,
+  "diff": 0
+ },
+ "components/buttons/InputFileUpload": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2374,
+  "diff": 0
+ },
+ "components/buttons/LoadingButtons": {
+  "status": "ok",
+  "height": 242,
+  "shrunk": true,
+  "bytes": 8390,
+  "diff": 0,
+  "faint": {
+   "light": [
+    "Submit",
+    "Fetch data"
+   ],
+   "dark": [
+    "Submit",
+    "Fetch data"
+   ]
+  }
+ },
+ "components/buttons/LoadingButtonsTransition": {
+  "status": "ok",
+  "height": 186,
+  "shrunk": true,
+  "bytes": 13979,
+  "diff": 0,
+  "faint": {
+   "light": [
+    "Disabled",
+    "Fetch data"
+   ],
+   "dark": [
+    "Disabled",
+    "Fetch data"
+   ]
+  }
+ },
+ "components/buttons/LoadingIconButton": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2187,
+  "diff": 0
+ },
+ "components/buttons/OutlinedButtons": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2481,
+  "diff": 0
+ },
+ "components/buttons/TextButtons": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2003,
+  "diff": 0
+ },
+ "components/cards/ActionAreaCard": {
+  "status": "ok",
+  "height": 321,
+  "shrunk": true,
+  "bytes": 3353,
+  "diff": 0
+ },
+ "components/cards/BasicCard": {
+  "status": "ok",
+  "height": 261,
+  "shrunk": true,
+  "bytes": 3240,
+  "diff": 0
+ },
+ "components/cards/ImgMediaCard": {
+  "status": "ok",
+  "height": 368,
+  "shrunk": true,
+  "bytes": 3583,
+  "diff": 0
+ },
+ "components/cards/MediaCard": {
+  "status": "ok",
+  "height": 368,
+  "shrunk": true,
+  "bytes": 3612,
+  "diff": 0
+ },
+ "components/cards/MediaControlCard": {
+  "status": "ok",
+  "height": 203,
+  "shrunk": true,
+  "bytes": 4056,
+  "diff": 0
+ },
+ "components/cards/MultiActionAreaCard": {
+  "status": "ok",
+  "height": 368,
+  "shrunk": true,
+  "bytes": 4141,
+  "diff": 0
+ },
+ "components/cards/OutlinedCard": {
+  "status": "ok",
+  "height": 263,
+  "shrunk": true,
+  "bytes": 3038,
+  "diff": 0
+ },
+ "components/cards/RecipeReviewCard": {
+  "status": "ok",
+  "height": 483,
+  "shrunk": true,
+  "bytes": 6384,
+  "diff": 0
+ },
+ "components/cards/SelectActionCard": {
+  "status": "ok",
+  "height": 153,
+  "shrunk": true,
+  "bytes": 3730,
+  "diff": 0
+ },
+ "components/checkboxes/CheckboxLabels": {
+  "status": "ok",
+  "height": 174,
+  "shrunk": true,
+  "bytes": 3426,
+  "diff": 0.00012
+ },
+ "components/checkboxes/Checkboxes": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 3102,
+  "diff": 0
+ },
+ "components/checkboxes/CheckboxesGroup": {
+  "status": "ok",
+  "height": 268,
+  "shrunk": true,
+  "bytes": 5087,
+  "diff": 0
+ },
+ "components/checkboxes/ColorCheckboxes": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 3749,
+  "diff": 0
+ },
+ "components/checkboxes/ControlledCheckbox": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 1947,
+  "diff": 0
+ },
+ "components/checkboxes/CustomizedCheckbox": {
+  "status": "ok",
+  "height": 82,
+  "shrunk": true,
+  "bytes": 3280,
+  "diff": 0
+ },
+ "components/checkboxes/FormControlLabelPosition": {
+  "status": "ok",
+  "height": 137,
+  "shrunk": true,
+  "bytes": 2877,
+  "diff": 0
+ },
+ "components/checkboxes/IconCheckboxes": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 2304,
+  "diff": 0
+ },
+ "components/checkboxes/IndeterminateCheckbox": {
+  "status": "ok",
+  "height": 174,
+  "shrunk": true,
+  "bytes": 3073,
+  "diff": 0
+ },
+ "components/checkboxes/SizeCheckboxes": {
+  "status": "ok",
+  "height": 94,
+  "shrunk": true,
+  "bytes": 2841,
+  "diff": 0
+ },
+ "components/chips/AvatarChips": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 3979,
+  "diff": 0
+ },
+ "components/chips/BasicChips": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 2117,
+  "diff": 0
+ },
+ "components/chips/ChipsArray": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 5813,
+  "diff": 0
+ },
+ "components/chips/ClickableAndDeletableChips": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 3464,
+  "diff": 0
+ },
+ "components/chips/ClickableChips": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 2442,
+  "diff": 0
+ },
+ "components/chips/ClickableLinkChips": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 2416,
+  "diff": 0
+ },
+ "components/chips/ColorChips": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 3423,
+  "diff": 0
+ },
+ "components/chips/CustomDeleteIconChips": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 3227,
+  "diff": 0
+ },
+ "components/chips/DeletableChips": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 3444,
+  "diff": 0
+ },
+ "components/chips/IconChips": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 3680,
+  "diff": 0
+ },
+ "components/chips/MultilineChips": {
+  "status": "ok",
+  "height": 126,
+  "shrunk": true,
+  "bytes": 1626,
+  "diff": 0
+ },
+ "components/chips/SizesChips": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 2224,
+  "diff": 0
+ },
+ "components/click-away-listener/ClickAway": {
+  "status": "skip",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1223,
+  "diff": 0.0127,
+  "reason": "元の画面と違います（1.27%）"
+ },
+ "components/click-away-listener/LeadingClickAway": {
+  "status": "skip",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1223,
+  "diff": 0.0127,
+  "reason": "元の画面と違います（1.27%）"
+ },
+ "components/click-away-listener/PortalClickAway": {
+  "status": "skip",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1190,
+  "diff": 0.0127,
+  "reason": "元の画面と違います（1.27%）"
+ },
+ "components/container/FixedContainer": {
+  "status": "ok",
+  "height": 948,
+  "shrunk": true,
+  "bytes": 1943,
+  "diff": 0
+ },
+ "components/container/SimpleContainer": {
+  "status": "ok",
+  "height": 948,
+  "shrunk": true,
+  "bytes": 1753,
+  "diff": 0
+ },
+ "components/dialogs/AlertDialog": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1832,
+  "diff": 0
+ },
+ "components/dialogs/AlertDialogSlide": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1836,
+  "diff": 0
+ },
+ "components/dialogs/ConfirmationDialog": {
+  "status": "ok",
+  "height": 260,
+  "shrunk": true,
+  "bytes": 3484,
+  "diff": 0
+ },
+ "components/dialogs/CookiesBanner": {
+  "status": "ok",
+  "height": 312,
+  "shrunk": true,
+  "bytes": 7281,
+  "diff": 0
+ },
+ "components/dialogs/CustomizedDialogs": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1826,
+  "diff": 0
+ },
+ "components/dialogs/DraggableDialog": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1836,
+  "diff": 0
+ },
+ "components/dialogs/FormDialog": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1831,
+  "diff": 0
+ },
+ "components/dialogs/FullScreenDialog": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1838,
+  "diff": 0
+ },
+ "components/dialogs/MaxWidthDialog": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1836,
+  "diff": 0
+ },
+ "components/dialogs/ResponsiveDialog": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1837,
+  "diff": 0
+ },
+ "components/dialogs/ScrollDialog": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1625,
+  "diff": 0
+ },
+ "components/dialogs/SimpleDialogDemo": {
+  "status": "ok",
+  "height": 137,
+  "shrunk": true,
+  "bytes": 2034,
+  "diff": 0.00018
+ },
+ "components/dividers/DividerText": {
+  "status": "ok",
+  "height": 389,
+  "shrunk": true,
+  "bytes": 3622,
+  "diff": 0
+ },
+ "components/dividers/DividerVariants": {
+  "status": "ok",
+  "height": 245,
+  "shrunk": true,
+  "bytes": 2902,
+  "diff": 0
+ },
+ "components/dividers/FlexDivider": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 2314,
+  "diff": 0
+ },
+ "components/dividers/IntroDivider": {
+  "status": "ok",
+  "height": 245,
+  "shrunk": true,
+  "bytes": 3525,
+  "diff": 0
+ },
+ "components/dividers/ListDividers": {
+  "status": "ok",
+  "height": 245,
+  "shrunk": true,
+  "bytes": 2717,
+  "diff": 0
+ },
+ "components/dividers/VerticalDividerMiddle": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 2748,
+  "diff": 0
+ },
+ "components/dividers/VerticalDividers": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 2663,
+  "diff": 0
+ },
+ "components/drawers/AnchorTemporaryDrawer": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1763,
+  "diff": 0
+ },
+ "components/drawers/ClippedDrawer": {
+  "status": "ok",
+  "height": 1032,
+  "shrunk": true,
+  "bytes": 10334,
+  "diff": 0
+ },
+ "components/drawers/MiniDrawer": {
+  "status": "ok",
+  "height": 768,
+  "shrunk": true,
+  "bytes": 12036,
+  "diff": 0
+ },
+ "components/drawers/PermanentDrawerLeft": {
+  "status": "ok",
+  "height": 1032,
+  "shrunk": true,
+  "bytes": 10443,
+  "diff": 0
+ },
+ "components/drawers/PermanentDrawerRight": {
+  "status": "ok",
+  "height": 1032,
+  "shrunk": true,
+  "bytes": 10444,
+  "diff": 0
+ },
+ "components/drawers/PersistentDrawerLeft": {
+  "status": "ok",
+  "height": 696,
+  "shrunk": true,
+  "bytes": 11636,
+  "diff": 0
+ },
+ "components/drawers/PersistentDrawerRight": {
+  "status": "ok",
+  "height": 696,
+  "shrunk": true,
+  "bytes": 11579,
+  "diff": 0
+ },
+ "components/drawers/ResponsiveDrawer": {
+  "status": "ok",
+  "height": 1032,
+  "shrunk": true,
+  "bytes": 11227,
+  "diff": 0
+ },
+ "components/drawers/SwipeableEdgeDrawer": {
+  "status": "ok",
+  "height": 93,
+  "shrunk": true,
+  "bytes": 2372,
+  "diff": 0
+ },
+ "components/drawers/SwipeableTemporaryDrawer": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2094,
+  "diff": 0
+ },
+ "components/drawers/TemporaryDrawer": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1558,
+  "diff": 0
+ },
+ "components/floating-action-button/FloatingActionButtonExtendedSize": {
+  "status": "ok",
+  "height": 112,
+  "shrunk": true,
+  "bytes": 3477,
+  "diff": 0
+ },
+ "components/floating-action-button/FloatingActionButtonSize": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 3052,
+  "diff": 0
+ },
+ "components/floating-action-button/FloatingActionButtonZoom": {
+  "status": "ok",
+  "height": 248,
+  "shrunk": true,
+  "bytes": 5866,
+  "diff": 0
+ },
+ "components/floating-action-button/FloatingActionButtons": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 4483,
+  "diff": 0
+ },
+ "components/grid/AutoGrid": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2845,
+  "diff": 0
+ },
+ "components/grid/BasicGrid": {
+  "status": "ok",
+  "height": 137,
+  "shrunk": true,
+  "bytes": 3094,
+  "diff": 0
+ },
+ "components/grid/CenteredElementGrid": {
+  "status": "ok",
+  "height": 208,
+  "shrunk": true,
+  "bytes": 3228,
+  "diff": 0
+ },
+ "components/grid/ColumnLayoutInsideGrid": {
+  "status": "ok",
+  "height": 189,
+  "shrunk": true,
+  "bytes": 3347,
+  "diff": 0
+ },
+ "components/grid/ColumnsGrid": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2625,
+  "diff": 0
+ },
+ "components/grid/FullBorderedGrid": {
+  "status": "skip",
+  "height": 561,
+  "shrunk": true,
+  "bytes": 2547,
+  "diff": 0.01466,
+  "reason": "元の画面と違います（1.47%）"
+ },
+ "components/grid/FullWidthGrid": {
+  "status": "ok",
+  "height": 137,
+  "shrunk": true,
+  "bytes": 3331,
+  "diff": 0
+ },
+ "components/grid/HalfBorderedGrid": {
+  "status": "skip",
+  "height": 561,
+  "shrunk": true,
+  "bytes": 2882,
+  "diff": 0.01106,
+  "reason": "元の画面と違います（1.11%）"
+ },
+ "components/grid/NestedGrid": {
+  "status": "ok",
+  "height": 427,
+  "shrunk": true,
+  "bytes": 6737,
+  "diff": 0
+ },
+ "components/grid/NestedGridColumns": {
+  "status": "ok",
+  "height": 137,
+  "shrunk": true,
+  "bytes": 3972,
+  "diff": 0
+ },
+ "components/grid/OffsetGrid": {
+  "status": "ok",
+  "height": 205,
+  "shrunk": true,
+  "bytes": 4515,
+  "diff": 0
+ },
+ "components/grid/ResponsiveGrid": {
+  "status": "ok",
+  "height": 237,
+  "shrunk": true,
+  "bytes": 3902,
+  "diff": 0
+ },
+ "components/grid/RowAndColumnSpacing": {
+  "status": "ok",
+  "height": 129,
+  "shrunk": true,
+  "bytes": 3134,
+  "diff": 0
+ },
+ "components/grid/VariableWidthGrid": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2951,
+  "diff": 0
+ },
+ "components/icons/CreateSvgIcon": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 2020,
+  "diff": 0
+ },
+ "components/icons/FontAwesomeIcon": {
+  "status": "skip",
+  "reason": "描けませんでした: Cannot read properties of undefined (reading 'createElement')"
+ },
+ "components/icons/FontAwesomeIconSize": {
+  "status": "skip",
+  "reason": "描けませんでした: Cannot read properties of undefined (reading 'createElement')"
+ },
+ "components/icons/Icons": {
+  "status": "ok",
+  "height": 78,
+  "shrunk": true,
+  "bytes": 1599,
+  "diff": 0
+ },
+ "components/icons/SvgIconChildren": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1540,
+  "diff": 0
+ },
+ "components/icons/SvgIconsColor": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 2562,
+  "diff": 0
+ },
+ "components/icons/SvgIconsSize": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1677,
+  "diff": 0
+ },
+ "components/icons/SvgMaterialIcons": {
+  "status": "ok",
+  "height": 234,
+  "shrunk": true,
+  "bytes": 6828,
+  "diff": 0
+ },
+ "components/icons/TwoToneIcons": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 997,
+  "diff": 0
+ },
+ "components/image-list/CustomImageList": {
+  "status": "ok",
+  "height": 530,
+  "shrunk": true,
+  "bytes": 15015,
+  "diff": 0
+ },
+ "components/image-list/MasonryImageList": {
+  "status": "ok",
+  "height": 498,
+  "shrunk": true,
+  "bytes": 8099,
+  "diff": 0
+ },
+ "components/image-list/QuiltedImageList": {
+  "status": "ok",
+  "height": 530,
+  "shrunk": true,
+  "bytes": 8150,
+  "diff": 0
+ },
+ "components/image-list/StandardImageList": {
+  "status": "ok",
+  "height": 530,
+  "shrunk": true,
+  "bytes": 8235,
+  "diff": 0
+ },
+ "components/image-list/TitlebarBelowImageList": {
+  "status": "ok",
+  "height": 530,
+  "shrunk": true,
+  "bytes": 10305,
+  "diff": 0.00002
+ },
+ "components/image-list/TitlebarBelowMasonryImageList": {
+  "status": "ok",
+  "height": 498,
+  "shrunk": true,
+  "bytes": 9532,
+  "diff": 0
+ },
+ "components/image-list/TitlebarImageList": {
+  "status": "ok",
+  "height": 530,
+  "shrunk": true,
+  "bytes": 14937,
+  "diff": 0
+ },
+ "components/image-list/WovenImageList": {
+  "status": "ok",
+  "height": 530,
+  "shrunk": true,
+  "bytes": 8023,
+  "diff": 0
+ },
+ "components/links/ButtonLink": {
+  "status": "ok",
+  "height": 69,
+  "shrunk": true,
+  "bytes": 1590,
+  "diff": 0
+ },
+ "components/links/Links": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 2057,
+  "diff": 0
+ },
+ "components/links/UnderlineLink": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1831,
+  "diff": 0
+ },
+ "components/lists/AlignItemsList": {
+  "status": "ok",
+  "height": 343,
+  "shrunk": true,
+  "bytes": 5211,
+  "diff": 0
+ },
+ "components/lists/BasicList": {
+  "status": "ok",
+  "height": 273,
+  "shrunk": true,
+  "bytes": 3898,
+  "diff": 0
+ },
+ "components/lists/CheckboxList": {
+  "status": "ok",
+  "height": 264,
+  "shrunk": true,
+  "bytes": 6535,
+  "diff": 0
+ },
+ "components/lists/CheckboxListSecondary": {
+  "status": "ok",
+  "height": 256,
+  "shrunk": true,
+  "bytes": 7545,
+  "diff": 0
+ },
+ "components/lists/CustomizedList": {
+  "status": "ok",
+  "height": 354,
+  "shrunk": true,
+  "bytes": 8763,
+  "diff": 0,
+  "faint": {
+   "light": [
+    "Authentication, Firestore Database, Real"
+   ],
+   "dark": [
+    "Authentication, Firestore Database, Real"
+   ]
+  }
+ },
+ "components/lists/FolderList": {
+  "status": "ok",
+  "height": 281,
+  "shrunk": true,
+  "bytes": 4198,
+  "diff": 0
+ },
+ "components/lists/GutterlessList": {
+  "status": "ok",
+  "height": 208,
+  "shrunk": true,
+  "bytes": 3616,
+  "diff": 0
+ },
+ "components/lists/InsetList": {
+  "status": "ok",
+  "height": 160,
+  "shrunk": true,
+  "bytes": 3142,
+  "diff": 0
+ },
+ "components/lists/InteractiveList": {
+  "status": "ok",
+  "height": 1130,
+  "shrunk": true,
+  "bytes": 10086,
+  "diff": 0
+ },
+ "components/lists/NestedList": {
+  "status": "ok",
+  "height": 296,
+  "shrunk": true,
+  "bytes": 4700,
+  "diff": 0
+ },
+ "components/lists/PinnedSubheaderList": {
+  "status": "ok",
+  "height": 348,
+  "shrunk": true,
+  "bytes": 4151,
+  "diff": 0
+ },
+ "components/lists/SelectedListItem": {
+  "status": "ok",
+  "height": 273,
+  "shrunk": true,
+  "bytes": 3983,
+  "diff": 0
+ },
+ "components/lists/SwitchListSecondary": {
+  "status": "ok",
+  "height": 212,
+  "shrunk": true,
+  "bytes": 5675,
+  "diff": 0
+ },
+ "components/lists/VirtualizedList": {
+  "status": "ok",
+  "height": 448,
+  "shrunk": true,
+  "bytes": 7068,
+  "diff": 0
+ },
+ "components/masonry/BasicMasonry": {
+  "status": "ok",
+  "height": 488,
+  "shrunk": true,
+  "bytes": 4945,
+  "diff": 0
+ },
+ "components/masonry/FixedColumns": {
+  "status": "ok",
+  "height": 342,
+  "shrunk": true,
+  "bytes": 4187,
+  "diff": 0
+ },
+ "components/masonry/FixedSpacing": {
+  "status": "ok",
+  "height": 434,
+  "shrunk": true,
+  "bytes": 4075,
+  "diff": 0
+ },
+ "components/masonry/ImageMasonry": {
+  "status": "ok",
+  "height": 990,
+  "shrunk": true,
+  "bytes": 14446,
+  "diff": 0
+ },
+ "components/masonry/MasonryWithVariableHeightItems": {
+  "status": "ok",
+  "height": 425,
+  "shrunk": true,
+  "bytes": 14711,
+  "diff": 0
+ },
+ "components/masonry/ResponsiveColumns": {
+  "status": "ok",
+  "height": 342,
+  "shrunk": true,
+  "bytes": 4299,
+  "diff": 0
+ },
+ "components/masonry/ResponsiveSpacing": {
+  "status": "ok",
+  "height": 425,
+  "shrunk": true,
+  "bytes": 4566,
+  "diff": 0
+ },
+ "components/masonry/SSRMasonry": {
+  "status": "ok",
+  "height": 488,
+  "shrunk": true,
+  "bytes": 4945,
+  "diff": 0
+ },
+ "components/masonry/Sequential": {
+  "status": "ok",
+  "height": 512,
+  "shrunk": true,
+  "bytes": 4945,
+  "diff": 0
+ },
+ "components/menubar/BasicMenubar": {
+  "status": "ok",
+  "height": 81,
+  "shrunk": true,
+  "bytes": 2498,
+  "diff": 0
+ },
+ "components/menubar/CheckboxItemsMenubar": {
+  "status": "ok",
+  "height": 81,
+  "shrunk": true,
+  "bytes": 2500,
+  "diff": 0
+ },
+ "components/menubar/GroupLabelMenubar": {
+  "status": "ok",
+  "height": 81,
+  "shrunk": true,
+  "bytes": 2497,
+  "diff": 0
+ },
+ "components/menubar/IconItemsMenubar": {
+  "status": "ok",
+  "height": 81,
+  "shrunk": true,
+  "bytes": 2498,
+  "diff": 0
+ },
+ "components/menubar/RadioGroupItemsMenubar": {
+  "status": "ok",
+  "height": 81,
+  "shrunk": true,
+  "bytes": 2348,
+  "diff": 0
+ },
+ "components/menubar/ShortcutHintsMenubar": {
+  "status": "ok",
+  "height": 81,
+  "shrunk": true,
+  "bytes": 2498,
+  "diff": 0
+ },
+ "components/menus/AccountMenu": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 2535,
+  "diff": 0
+ },
+ "components/menus/BasicMenu": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1617,
+  "diff": 0
+ },
+ "components/menus/CheckboxMenu": {
+  "status": "ok",
+  "height": 172,
+  "shrunk": true,
+  "bytes": 4229,
+  "diff": 0
+ },
+ "components/menus/ContextMenu": {
+  "status": "ok",
+  "height": 216,
+  "shrunk": true,
+  "bytes": 1606,
+  "diff": 0
+ },
+ "components/menus/CustomizedMenus": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2144,
+  "diff": 0
+ },
+ "components/menus/DenseMenu": {
+  "status": "ok",
+  "height": 322,
+  "shrunk": true,
+  "bytes": 5132,
+  "diff": 0
+ },
+ "components/menus/FadeMenu": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1616,
+  "diff": 0
+ },
+ "components/menus/GroupedMenu": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1617,
+  "diff": 0
+ },
+ "components/menus/IconMenu": {
+  "status": "ok",
+  "height": 225,
+  "shrunk": true,
+  "bytes": 5720,
+  "diff": 0
+ },
+ "components/menus/LongMenu": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1761,
+  "diff": 0
+ },
+ "components/menus/MenuListComposition": {
+  "status": "ok",
+  "height": 172,
+  "shrunk": true,
+  "bytes": 3384,
+  "diff": 0
+ },
+ "components/menus/MenuPopupState": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1883,
+  "diff": 0
+ },
+ "components/menus/PositionedMenu": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1627,
+  "diff": 0
+ },
+ "components/menus/RadioMenu": {
+  "status": "ok",
+  "height": 172,
+  "shrunk": true,
+  "bytes": 4733,
+  "diff": 0
+ },
+ "components/menus/SimpleListMenu": {
+  "status": "ok",
+  "height": 137,
+  "shrunk": true,
+  "bytes": 2587,
+  "diff": 0
+ },
+ "components/menus/TypographyMenu": {
+  "status": "ok",
+  "height": 172,
+  "shrunk": true,
+  "bytes": 3644,
+  "diff": 0
+ },
+ "components/modal/BasicModal": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1557,
+  "diff": 0
+ },
+ "components/modal/KeepMountedModal": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1557,
+  "diff": 0
+ },
+ "components/modal/NestedModal": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1557,
+  "diff": 0
+ },
+ "components/modal/ServerModal": {
+  "status": "ok",
+  "height": 348,
+  "shrunk": true,
+  "bytes": 2380,
+  "diff": 0
+ },
+ "components/modal/SpringModal": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1557,
+  "diff": 0
+ },
+ "components/modal/TransitionsModal": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1557,
+  "diff": 0
+ },
+ "components/no-ssr/FrameDeferring": {
+  "status": "skip",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 1629,
+  "diff": 0.01805,
+  "reason": "元の画面と違います（1.80%）"
+ },
+ "components/no-ssr/SimpleNoSsr": {
+  "status": "ok",
+  "height": 160,
+  "shrunk": true,
+  "bytes": 1519,
+  "diff": 0
+ },
+ "components/number-field/FieldDemo": {
+  "status": "ok",
+  "height": 319,
+  "shrunk": true,
+  "bytes": 11798,
+  "diff": 0.00026
+ },
+ "components/number-field/SpinnerDemo": {
+  "status": "ok",
+  "height": 329,
+  "shrunk": true,
+  "bytes": 11602,
+  "diff": 0.00005
+ },
+ "components/pagination/BasicPagination": {
+  "status": "ok",
+  "height": 224,
+  "shrunk": true,
+  "bytes": 8366,
+  "diff": 0
+ },
+ "components/pagination/CustomIcons": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 3791,
+  "diff": 0
+ },
+ "components/pagination/PaginationButtons": {
+  "status": "ok",
+  "height": 128,
+  "shrunk": true,
+  "bytes": 4795,
+  "diff": 0
+ },
+ "components/pagination/PaginationControlled": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 3931,
+  "diff": 0
+ },
+ "components/pagination/PaginationLink": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 3719,
+  "diff": 0
+ },
+ "components/pagination/PaginationOutlined": {
+  "status": "ok",
+  "height": 224,
+  "shrunk": true,
+  "bytes": 9028,
+  "diff": 0
+ },
+ "components/pagination/PaginationRanges": {
+  "status": "ok",
+  "height": 224,
+  "shrunk": true,
+  "bytes": 6001,
+  "diff": 0
+ },
+ "components/pagination/PaginationRounded": {
+  "status": "ok",
+  "height": 128,
+  "shrunk": true,
+  "bytes": 5548,
+  "diff": 0
+ },
+ "components/pagination/PaginationSize": {
+  "status": "ok",
+  "height": 178,
+  "shrunk": true,
+  "bytes": 6961,
+  "diff": 0
+ },
+ "components/pagination/TablePaginationDemo": {
+  "status": "ok",
+  "height": 100,
+  "shrunk": true,
+  "bytes": 5050,
+  "diff": 0
+ },
+ "components/pagination/UsePagination": {
+  "status": "skip",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 3672,
+  "diff": 0.02329,
+  "lightOnly": true,
+  "reason": "元の画面と違います（2.33%）"
+ },
+ "components/paper/Elevation": {
+  "status": "ok",
+  "height": 824,
+  "shrunk": true,
+  "bytes": 6311,
+  "diff": 0
+ },
+ "components/paper/SimplePaper": {
+  "status": "ok",
+  "height": 192,
+  "shrunk": true,
+  "bytes": 2059,
+  "diff": 0
+ },
+ "components/paper/SquareCorners": {
+  "status": "ok",
+  "height": 168,
+  "shrunk": true,
+  "bytes": 2277,
+  "diff": 0
+ },
+ "components/paper/Variants": {
+  "status": "ok",
+  "height": 168,
+  "shrunk": true,
+  "bytes": 2252,
+  "diff": 0
+ },
+ "components/popover/BasicPopover": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1876,
+  "diff": 0
+ },
+ "components/popover/MouseHoverPopover": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1041,
+  "diff": 0
+ },
+ "components/popover/PopoverPopupState": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1897,
+  "diff": 0
+ },
+ "components/popover/VirtualElementPopover": {
+  "status": "ok",
+  "height": 216,
+  "shrunk": true,
+  "bytes": 1576,
+  "diff": 0
+ },
+ "components/popper/PopperPopupState": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1877,
+  "diff": 0
+ },
+ "components/popper/PositionedPopper": {
+  "status": "ok",
+  "height": 231,
+  "shrunk": true,
+  "bytes": 2695,
+  "diff": 0
+ },
+ "components/popper/SimplePopper": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1185,
+  "diff": 0.00905
+ },
+ "components/popper/SpringPopper": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1185,
+  "diff": 0.00905
+ },
+ "components/popper/TransitionsPopper": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1185,
+  "diff": 0.00905
+ },
+ "components/popper/VirtualElementPopper": {
+  "status": "ok",
+  "height": 216,
+  "shrunk": true,
+  "bytes": 1576,
+  "diff": 0
+ },
+ "components/portal/SimplePortal": {
+  "status": "ok",
+  "height": 156,
+  "shrunk": true,
+  "bytes": 1398,
+  "diff": 0.00425
+ },
+ "components/progress/CircularColor": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2540,
+  "diff": 0
+ },
+ "components/progress/CircularCustomScale": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1382,
+  "diff": 0
+ },
+ "components/progress/CircularDeterminate": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 3077,
+  "diff": 0
+ },
+ "components/progress/CircularEnableTrack": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3911,
+  "diff": 0
+ },
+ "components/progress/CircularIndeterminate": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1706,
+  "diff": 0
+ },
+ "components/progress/CircularIntegration": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 3438,
+  "diff": 0
+ },
+ "components/progress/CircularSize": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 2333,
+  "diff": 0
+ },
+ "components/progress/CircularUnderLoad": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1419,
+  "diff": 0
+ },
+ "components/progress/CircularWithValueLabel": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1884,
+  "diff": 0
+ },
+ "components/progress/CustomizedProgressBars": {
+  "status": "ok",
+  "height": 210,
+  "shrunk": true,
+  "bytes": 4512,
+  "diff": 0.00097
+ },
+ "components/progress/DelayingAppearance": {
+  "status": "ok",
+  "height": 265,
+  "shrunk": true,
+  "bytes": 1807,
+  "diff": 0
+ },
+ "components/progress/LinearBuffer": {
+  "status": "ok",
+  "height": 52,
+  "shrunk": true,
+  "bytes": 2220,
+  "diff": 0.00346
+ },
+ "components/progress/LinearColor": {
+  "status": "ok",
+  "height": 92,
+  "shrunk": true,
+  "bytes": 3625,
+  "diff": 0
+ },
+ "components/progress/LinearDeterminate": {
+  "status": "ok",
+  "height": 52,
+  "shrunk": true,
+  "bytes": 1510,
+  "diff": 0
+ },
+ "components/progress/LinearIndeterminate": {
+  "status": "ok",
+  "height": 52,
+  "shrunk": true,
+  "bytes": 2033,
+  "diff": 0
+ },
+ "components/progress/LinearQuery": {
+  "status": "ok",
+  "height": 52,
+  "shrunk": true,
+  "bytes": 2058,
+  "diff": 0
+ },
+ "components/progress/LinearWithAriaValueText": {
+  "status": "ok",
+  "height": 89,
+  "shrunk": true,
+  "bytes": 2150,
+  "diff": 0
+ },
+ "components/progress/LinearWithValueLabel": {
+  "status": "ok",
+  "height": 89,
+  "shrunk": true,
+  "bytes": 2040,
+  "diff": 0
+ },
+ "components/radio-buttons/ColorRadioButtons": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 4923,
+  "diff": 0
+ },
+ "components/radio-buttons/ControlledRadioButtonsGroup": {
+  "status": "ok",
+  "height": 155,
+  "shrunk": true,
+  "bytes": 3682,
+  "diff": 0
+ },
+ "components/radio-buttons/CustomizedRadios": {
+  "status": "ok",
+  "height": 207,
+  "shrunk": true,
+  "bytes": 4924,
+  "diff": 0
+ },
+ "components/radio-buttons/ErrorRadios": {
+  "status": "ok",
+  "height": 271,
+  "shrunk": true,
+  "bytes": 4849,
+  "diff": 0
+ },
+ "components/radio-buttons/FormControlLabelPlacement": {
+  "status": "ok",
+  "height": 137,
+  "shrunk": true,
+  "bytes": 3586,
+  "diff": 0
+ },
+ "components/radio-buttons/RadioButtons": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 2883,
+  "diff": 0
+ },
+ "components/radio-buttons/RadioButtonsGroup": {
+  "status": "ok",
+  "height": 197,
+  "shrunk": true,
+  "bytes": 4278,
+  "diff": 0
+ },
+ "components/radio-buttons/RowRadioButtonsGroup": {
+  "status": "ok",
+  "height": 113,
+  "shrunk": true,
+  "bytes": 5331,
+  "diff": 0
+ },
+ "components/radio-buttons/SizeRadioButtons": {
+  "status": "ok",
+  "height": 94,
+  "shrunk": true,
+  "bytes": 3730,
+  "diff": 0
+ },
+ "components/radio-buttons/UseRadioGroup": {
+  "status": "ok",
+  "height": 132,
+  "shrunk": true,
+  "bytes": 3359,
+  "diff": 0
+ },
+ "components/rating/BasicRating": {
+  "status": "ok",
+  "height": 403,
+  "shrunk": true,
+  "bytes": 13120,
+  "diff": 0
+ },
+ "components/rating/CustomizedRating": {
+  "status": "ok",
+  "height": 190,
+  "shrunk": true,
+  "bytes": 12975,
+  "diff": 0
+ },
+ "components/rating/HalfRating": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 9534,
+  "diff": 0
+ },
+ "components/rating/HoverRating": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 6103,
+  "diff": 0
+ },
+ "components/rating/RadioGroupRating": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 5370,
+  "diff": 0
+ },
+ "components/rating/RatingSize": {
+  "status": "ok",
+  "height": 136,
+  "shrunk": true,
+  "bytes": 8882,
+  "diff": 0
+ },
+ "components/rating/TextRating": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 3961,
+  "diff": 0
+ },
+ "components/selects/BasicSelect": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5039,
+  "diff": 0
+ },
+ "components/selects/ControlledOpenSelect": {
+  "status": "ok",
+  "height": 173,
+  "shrunk": true,
+  "bytes": 5841,
+  "diff": 0
+ },
+ "components/selects/CustomizedSelects": {
+  "status": "ok",
+  "height": 133,
+  "shrunk": true,
+  "bytes": 6236,
+  "diff": 0.00789
+ },
+ "components/selects/DialogSelect": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1565,
+  "diff": 0
+ },
+ "components/selects/GroupedSelect": {
+  "status": "skip",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 6470,
+  "diff": 0.01321,
+  "reason": "元の画面と違います（1.32%）"
+ },
+ "components/selects/MultipleSelect": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 5055,
+  "diff": 0
+ },
+ "components/selects/MultipleSelectCheckmarks": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 5065,
+  "diff": 0
+ },
+ "components/selects/MultipleSelectChip": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 5055,
+  "diff": 0
+ },
+ "components/selects/MultipleSelectNative": {
+  "status": "skip",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 4711,
+  "diff": 1,
+  "reason": "元の画面と違います（大きさが違う（700×178 と 700×120））"
+ },
+ "components/selects/MultipleSelectPlaceholder": {
+  "status": "ok",
+  "height": 136,
+  "shrunk": true,
+  "bytes": 4260,
+  "diff": 0
+ },
+ "components/selects/NativeSelectDemo": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 4419,
+  "diff": 0
+ },
+ "components/selects/SelectAutoWidth": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 5086,
+  "diff": 0
+ },
+ "components/selects/SelectLabels": {
+  "status": "ok",
+  "height": 143,
+  "shrunk": true,
+  "bytes": 5901,
+  "diff": 0
+ },
+ "components/selects/SelectOtherProps": {
+  "status": "ok",
+  "height": 143,
+  "shrunk": true,
+  "bytes": 8428,
+  "diff": 0
+ },
+ "components/selects/SelectSmall": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 5154,
+  "diff": 0
+ },
+ "components/selects/SelectVariants": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 9722,
+  "diff": 0
+ },
+ "components/skeleton/Animations": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 2227,
+  "diff": 0
+ },
+ "components/skeleton/Facebook": {
+  "status": "ok",
+  "height": 737,
+  "shrunk": true,
+  "bytes": 7507,
+  "diff": 0
+ },
+ "components/skeleton/SkeletonChildren": {
+  "status": "ok",
+  "height": 247,
+  "shrunk": true,
+  "bytes": 4734,
+  "diff": 0
+ },
+ "components/skeleton/SkeletonColor": {
+  "status": "ok",
+  "height": 294,
+  "shrunk": true,
+  "bytes": 1628,
+  "diff": 0
+ },
+ "components/skeleton/SkeletonTypography": {
+  "status": "ok",
+  "height": 260,
+  "shrunk": true,
+  "bytes": 2506,
+  "diff": 0
+ },
+ "components/skeleton/Variants": {
+  "status": "ok",
+  "height": 256,
+  "shrunk": true,
+  "bytes": 2130,
+  "diff": 0
+ },
+ "components/skeleton/YouTube": {
+  "status": "ok",
+  "height": 592,
+  "shrunk": true,
+  "bytes": 5174,
+  "diff": 0
+ },
+ "components/slider/ColorSlider": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2326,
+  "diff": 0
+ },
+ "components/slider/ContinuousSlider": {
+  "status": "ok",
+  "height": 123,
+  "shrunk": true,
+  "bytes": 3386,
+  "diff": 0
+ },
+ "components/slider/CustomMarks": {
+  "status": "ok",
+  "height": 106,
+  "shrunk": true,
+  "bytes": 4368,
+  "diff": 0
+ },
+ "components/slider/CustomizedSlider": {
+  "status": "ok",
+  "height": 395,
+  "shrunk": true,
+  "bytes": 6369,
+  "diff": 0,
+  "lightOnly": true
+ },
+ "components/slider/DiscreteSlider": {
+  "status": "ok",
+  "height": 122,
+  "shrunk": true,
+  "bytes": 4966,
+  "diff": 0
+ },
+ "components/slider/DiscreteSliderLabel": {
+  "status": "ok",
+  "height": 105,
+  "shrunk": true,
+  "bytes": 4512,
+  "diff": 0
+ },
+ "components/slider/DiscreteSliderMarks": {
+  "status": "ok",
+  "height": 105,
+  "shrunk": true,
+  "bytes": 4421,
+  "diff": 0
+ },
+ "components/slider/DiscreteSliderSteps": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 4312,
+  "diff": 0
+ },
+ "components/slider/DiscreteSliderValues": {
+  "status": "ok",
+  "height": 105,
+  "shrunk": true,
+  "bytes": 4421,
+  "diff": 0
+ },
+ "components/slider/InputSlider": {
+  "status": "ok",
+  "height": 115,
+  "shrunk": true,
+  "bytes": 4828,
+  "diff": 0
+ },
+ "components/slider/MinimumDistanceSlider": {
+  "status": "ok",
+  "height": 122,
+  "shrunk": true,
+  "bytes": 3595,
+  "diff": 0
+ },
+ "components/slider/MusicPlayerSlider": {
+  "status": "ok",
+  "height": 361,
+  "shrunk": true,
+  "bytes": 9135,
+  "diff": 0
+ },
+ "components/slider/NonLinearSlider": {
+  "status": "ok",
+  "height": 115,
+  "shrunk": true,
+  "bytes": 3318,
+  "diff": 0
+ },
+ "components/slider/RangeSlider": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 3234,
+  "diff": 0
+ },
+ "components/slider/SliderSizes": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 4066,
+  "diff": 0
+ },
+ "components/slider/TrackFalseSlider": {
+  "status": "ok",
+  "height": 246,
+  "shrunk": true,
+  "bytes": 4834,
+  "diff": 0
+ },
+ "components/slider/TrackInvertedSlider": {
+  "status": "ok",
+  "height": 246,
+  "shrunk": true,
+  "bytes": 5003,
+  "diff": 0
+ },
+ "components/slider/VerticalSlider": {
+  "status": "ok",
+  "height": 348,
+  "shrunk": true,
+  "bytes": 5459,
+  "diff": 0
+ },
+ "components/snackbars/AutohideSnackbar": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1560,
+  "diff": 0
+ },
+ "components/snackbars/ConsecutiveSnackbars": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1641,
+  "diff": 0
+ },
+ "components/snackbars/CustomizedSnackbars": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1560,
+  "diff": 0
+ },
+ "components/snackbars/DialogSnackbar": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1547,
+  "diff": 0
+ },
+ "components/snackbars/FabIntegrationSnackbar": {
+  "status": "ok",
+  "height": 112,
+  "shrunk": true,
+  "bytes": 7419,
+  "diff": 0
+ },
+ "components/snackbars/IntegrationNotistack": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1636,
+  "diff": 0
+ },
+ "components/snackbars/LongTextSnackbar": {
+  "status": "ok",
+  "height": 319,
+  "shrunk": true,
+  "bytes": 3965,
+  "diff": 0
+ },
+ "components/snackbars/PositionedSnackbar": {
+  "status": "ok",
+  "height": 194,
+  "shrunk": true,
+  "bytes": 2667,
+  "diff": 0
+ },
+ "components/snackbars/SimpleSnackbar": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1560,
+  "diff": 0
+ },
+ "components/snackbars/TransitionsSnackbar": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1725,
+  "diff": 0
+ },
+ "components/speed-dial/BasicSpeedDial": {
+  "status": "ok",
+  "height": 368,
+  "shrunk": true,
+  "bytes": 4905,
+  "diff": 0
+ },
+ "components/speed-dial/ControlledOpenSpeedDial": {
+  "status": "ok",
+  "height": 368,
+  "shrunk": true,
+  "bytes": 4933,
+  "diff": 0
+ },
+ "components/speed-dial/OpenIconSpeedDial": {
+  "status": "ok",
+  "height": 368,
+  "shrunk": true,
+  "bytes": 5231,
+  "diff": 0
+ },
+ "components/speed-dial/PlaygroundSpeedDial": {
+  "status": "ok",
+  "height": 503,
+  "shrunk": true,
+  "bytes": 10296,
+  "diff": 0
+ },
+ "components/speed-dial/SpeedDialTooltipOpen": {
+  "status": "ok",
+  "height": 378,
+  "shrunk": true,
+  "bytes": 6857,
+  "diff": 0
+ },
+ "components/stack/BasicStack": {
+  "status": "ok",
+  "height": 189,
+  "shrunk": true,
+  "bytes": 2304,
+  "diff": 0
+ },
+ "components/stack/DirectionStack": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2276,
+  "diff": 0
+ },
+ "components/stack/DividerStack": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2709,
+  "diff": 0
+ },
+ "components/stack/FlexboxGapStack": {
+  "status": "ok",
+  "height": 137,
+  "shrunk": true,
+  "bytes": 2345,
+  "diff": 0
+ },
+ "components/stack/ResponsiveStack": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2603,
+  "diff": 0
+ },
+ "components/stack/ZeroWidthStack": {
+  "status": "ok",
+  "height": 216,
+  "shrunk": true,
+  "bytes": 3802,
+  "diff": 0
+ },
+ "components/steppers/CustomizedSteppers": {
+  "status": "ok",
+  "height": 225,
+  "shrunk": true,
+  "bytes": 8049,
+  "diff": 0
+ },
+ "components/steppers/DotsMobileStepper": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3039,
+  "diff": 0
+ },
+ "components/steppers/HorizontalLinearAlternativeLabelStepper": {
+  "status": "ok",
+  "height": 129,
+  "shrunk": true,
+  "bytes": 4243,
+  "diff": 0
+ },
+ "components/steppers/HorizontalLinearStepper": {
+  "status": "ok",
+  "height": 193,
+  "shrunk": true,
+  "bytes": 5749,
+  "diff": 0
+ },
+ "components/steppers/HorizontalNonLinearStepper": {
+  "status": "ok",
+  "height": 190,
+  "shrunk": true,
+  "bytes": 7358,
+  "diff": 0
+ },
+ "components/steppers/HorizontalStepperWithError": {
+  "status": "ok",
+  "height": 93,
+  "shrunk": true,
+  "bytes": 4144,
+  "diff": 0
+ },
+ "components/steppers/ProgressMobileStepper": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3263,
+  "diff": 0
+ },
+ "components/steppers/TextMobileStepper": {
+  "status": "ok",
+  "height": 401,
+  "shrunk": true,
+  "bytes": 3486,
+  "diff": 0
+ },
+ "components/steppers/VerticalLinearAlternativeLabelStepper": {
+  "status": "ok",
+  "height": 417,
+  "shrunk": true,
+  "bytes": 7705,
+  "diff": 0
+ },
+ "components/steppers/VerticalLinearStepper": {
+  "status": "ok",
+  "height": 417,
+  "shrunk": true,
+  "bytes": 6115,
+  "diff": 0
+ },
+ "components/switches/BasicSwitches": {
+  "status": "ok",
+  "height": 86,
+  "shrunk": true,
+  "bytes": 4443,
+  "diff": 0
+ },
+ "components/switches/ColorSwitches": {
+  "status": "ok",
+  "height": 86,
+  "shrunk": true,
+  "bytes": 5131,
+  "diff": 0
+ },
+ "components/switches/ControlledSwitches": {
+  "status": "ok",
+  "height": 86,
+  "shrunk": true,
+  "bytes": 2994,
+  "diff": 0
+ },
+ "components/switches/CustomizedSwitches": {
+  "status": "ok",
+  "height": 202,
+  "shrunk": true,
+  "bytes": 8506,
+  "diff": 0
+ },
+ "components/switches/FormControlLabelPosition": {
+  "status": "ok",
+  "height": 133,
+  "shrunk": true,
+  "bytes": 3753,
+  "diff": 0
+ },
+ "components/switches/SwitchLabels": {
+  "status": "ok",
+  "height": 162,
+  "shrunk": true,
+  "bytes": 4872,
+  "diff": 0.00013
+ },
+ "components/switches/SwitchesGroup": {
+  "status": "ok",
+  "height": 208,
+  "shrunk": true,
+  "bytes": 4522,
+  "diff": 0
+ },
+ "components/switches/SwitchesSize": {
+  "status": "ok",
+  "height": 86,
+  "shrunk": true,
+  "bytes": 3535,
+  "diff": 0
+ },
+ "components/table/AccessibleTable": {
+  "status": "ok",
+  "height": 317,
+  "shrunk": true,
+  "bytes": 3481,
+  "diff": 0
+ },
+ "components/table/BasicTable": {
+  "status": "ok",
+  "height": 370,
+  "shrunk": true,
+  "bytes": 3785,
+  "diff": 0
+ },
+ "components/table/CollapsibleTable": {
+  "status": "ok",
+  "height": 440,
+  "shrunk": true,
+  "bytes": 7303,
+  "diff": 0
+ },
+ "components/table/ColumnGroupingTable": {
+  "status": "ok",
+  "height": 540,
+  "shrunk": true,
+  "bytes": 9796,
+  "diff": 0
+ },
+ "components/table/CustomPaginationActionsTable": {
+  "status": "ok",
+  "height": 367,
+  "shrunk": true,
+  "bytes": 8372,
+  "diff": 0
+ },
+ "components/table/CustomizedTables": {
+  "status": "ok",
+  "height": 370,
+  "shrunk": true,
+  "bytes": 4744,
+  "diff": 0
+ },
+ "components/table/DataTable": {
+  "status": "ok",
+  "height": 448,
+  "shrunk": true,
+  "bytes": 38989,
+  "diff": 0
+ },
+ "components/table/DenseTable": {
+  "status": "ok",
+  "height": 250,
+  "shrunk": true,
+  "bytes": 3828,
+  "diff": 0
+ },
+ "components/table/EnhancedTable": {
+  "status": "ok",
+  "height": 542,
+  "shrunk": true,
+  "bytes": 16082,
+  "diff": 0
+ },
+ "components/table/ReactVirtualizedTable": {
+  "status": "ok",
+  "height": 448,
+  "shrunk": true,
+  "bytes": 5655,
+  "diff": 0
+ },
+ "components/table/SpanningTable": {
+  "status": "ok",
+  "height": 481,
+  "shrunk": true,
+  "bytes": 3759,
+  "diff": 0
+ },
+ "components/table/StickyHeadTable": {
+  "status": "ok",
+  "height": 540,
+  "shrunk": true,
+  "bytes": 9510,
+  "diff": 0
+ },
+ "components/tabs/AccessibleTabs1": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 2489,
+  "diff": 0
+ },
+ "components/tabs/AccessibleTabs2": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 2504,
+  "diff": 0
+ },
+ "components/tabs/BasicTabs": {
+  "status": "ok",
+  "height": 169,
+  "shrunk": true,
+  "bytes": 3200,
+  "diff": 0
+ },
+ "components/tabs/CenteredTabs": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 2598,
+  "diff": 0
+ },
+ "components/tabs/ColorTabs": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 2485,
+  "diff": 0
+ },
+ "components/tabs/CustomizedTabs": {
+  "status": "ok",
+  "height": 241,
+  "shrunk": true,
+  "bytes": 3963,
+  "diff": 0
+ },
+ "components/tabs/DisabledTabs": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 2611,
+  "diff": 0
+ },
+ "components/tabs/FullWidthTabs": {
+  "status": "ok",
+  "height": 168,
+  "shrunk": true,
+  "bytes": 4449,
+  "diff": 0
+ },
+ "components/tabs/IconLabelTabs": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 3557,
+  "diff": 0
+ },
+ "components/tabs/IconPositionTabs": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 4564,
+  "diff": 0
+ },
+ "components/tabs/IconTabs": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3441,
+  "diff": 0
+ },
+ "components/tabs/KeepMountedLabTabs": {
+  "status": "ok",
+  "height": 201,
+  "shrunk": true,
+  "bytes": 6220,
+  "diff": 0
+ },
+ "components/tabs/KeepMountedStandardTabs": {
+  "status": "ok",
+  "height": 201,
+  "shrunk": true,
+  "bytes": 6286,
+  "diff": 0
+ },
+ "components/tabs/LabTabs": {
+  "status": "ok",
+  "height": 169,
+  "shrunk": true,
+  "bytes": 3069,
+  "diff": 0
+ },
+ "components/tabs/NavTabs": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 2574,
+  "diff": 0
+ },
+ "components/tabs/ScrollableTabsButtonAuto": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3973,
+  "diff": 0
+ },
+ "components/tabs/ScrollableTabsButtonForce": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3861,
+  "diff": 0
+ },
+ "components/tabs/ScrollableTabsButtonPrevent": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3227,
+  "diff": 0
+ },
+ "components/tabs/ScrollableTabsButtonVisible": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 4036,
+  "diff": 0
+ },
+ "components/tabs/TabsWrappedLabel": {
+  "status": "ok",
+  "height": 117,
+  "shrunk": true,
+  "bytes": 2632,
+  "diff": 0
+ },
+ "components/tabs/VerticalTabs": {
+  "status": "ok",
+  "height": 272,
+  "shrunk": true,
+  "bytes": 5723,
+  "diff": 0
+ },
+ "components/text-fields/BasicTextFields": {
+  "status": "ok",
+  "height": 184,
+  "shrunk": true,
+  "bytes": 6899,
+  "diff": 0
+ },
+ "components/text-fields/ColorTextFields": {
+  "status": "ok",
+  "height": 184,
+  "shrunk": true,
+  "bytes": 7849,
+  "diff": 0
+ },
+ "components/text-fields/ComposedTextField": {
+  "status": "ok",
+  "height": 222,
+  "shrunk": true,
+  "bytes": 10413,
+  "diff": 0
+ },
+ "components/text-fields/CustomizedInputBase": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 4685,
+  "diff": 0
+ },
+ "components/text-fields/CustomizedInputsStyleOverrides": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 7214,
+  "diff": 0
+ },
+ "components/text-fields/CustomizedInputsStyled": {
+  "status": "ok",
+  "height": 189,
+  "shrunk": true,
+  "bytes": 8224,
+  "diff": 0.00272
+ },
+ "components/text-fields/FormPropsTextFields": {
+  "status": "ok",
+  "height": 741,
+  "shrunk": true,
+  "bytes": 17880,
+  "diff": 0
+ },
+ "components/text-fields/FormattedInputs": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3964,
+  "diff": 0
+ },
+ "components/text-fields/FullWidthTextField": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 3918,
+  "diff": 0
+ },
+ "components/text-fields/HelperTextAligned": {
+  "status": "ok",
+  "height": 143,
+  "shrunk": true,
+  "bytes": 4984,
+  "diff": 0
+ },
+ "components/text-fields/HelperTextMisaligned": {
+  "status": "ok",
+  "height": 143,
+  "shrunk": true,
+  "bytes": 4837,
+  "diff": 0
+ },
+ "components/text-fields/InputAdornments": {
+  "status": "ok",
+  "height": 949,
+  "shrunk": true,
+  "bytes": 29318,
+  "diff": 0
+ },
+ "components/text-fields/InputSuffixShrink": {
+  "status": "ok",
+  "height": 184,
+  "shrunk": true,
+  "bytes": 8501,
+  "diff": 0
+ },
+ "components/text-fields/InputWithIcon": {
+  "status": "ok",
+  "height": 176,
+  "shrunk": true,
+  "bytes": 5781,
+  "diff": 0
+ },
+ "components/text-fields/Inputs": {
+  "status": "ok",
+  "height": 144,
+  "shrunk": true,
+  "bytes": 3512,
+  "diff": 0
+ },
+ "components/text-fields/LayoutTextFields": {
+  "status": "ok",
+  "height": 332,
+  "shrunk": true,
+  "bytes": 5082,
+  "diff": 0
+ },
+ "components/text-fields/MultilineTextFields": {
+  "status": "ok",
+  "height": 671,
+  "shrunk": true,
+  "bytes": 10622,
+  "diff": 0
+ },
+ "components/text-fields/SelectTextFields": {
+  "status": "ok",
+  "height": 325,
+  "shrunk": true,
+  "bytes": 15461,
+  "diff": 0
+ },
+ "components/text-fields/StateTextFields": {
+  "status": "ok",
+  "height": 120,
+  "shrunk": true,
+  "bytes": 4577,
+  "diff": 0
+ },
+ "components/text-fields/TextFieldHiddenLabel": {
+  "status": "ok",
+  "height": 160,
+  "shrunk": true,
+  "bytes": 4650,
+  "diff": 0
+ },
+ "components/text-fields/TextFieldSizes": {
+  "status": "ok",
+  "height": 256,
+  "shrunk": true,
+  "bytes": 10731,
+  "diff": 0
+ },
+ "components/text-fields/UseFormControl": {
+  "status": "ok",
+  "height": 127,
+  "shrunk": true,
+  "bytes": 3528,
+  "diff": 0
+ },
+ "components/text-fields/ValidationTextFields": {
+  "status": "ok",
+  "height": 325,
+  "shrunk": true,
+  "bytes": 9893,
+  "diff": 0
+ },
+ "components/textarea-autosize/EmptyTextarea": {
+  "status": "ok",
+  "height": 68,
+  "shrunk": true,
+  "bytes": 1266,
+  "diff": 0.00158
+ },
+ "components/textarea-autosize/MaxHeightTextarea": {
+  "status": "ok",
+  "height": 110,
+  "shrunk": true,
+  "bytes": 1359,
+  "diff": 0.00018
+ },
+ "components/textarea-autosize/MinHeightTextarea": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 1273,
+  "diff": 0.00275
+ },
+ "components/timeline/AlternateReverseTimeline": {
+  "status": "ok",
+  "height": 372,
+  "shrunk": true,
+  "bytes": 2518,
+  "diff": 0
+ },
+ "components/timeline/AlternateTimeline": {
+  "status": "ok",
+  "height": 372,
+  "shrunk": true,
+  "bytes": 2520,
+  "diff": 0
+ },
+ "components/timeline/BasicTimeline": {
+  "status": "ok",
+  "height": 302,
+  "shrunk": true,
+  "bytes": 2193,
+  "diff": 0
+ },
+ "components/timeline/ColorsTimeline": {
+  "status": "ok",
+  "height": 232,
+  "shrunk": true,
+  "bytes": 2650,
+  "diff": 0
+ },
+ "components/timeline/CustomizedTimeline": {
+  "status": "ok",
+  "height": 412,
+  "shrunk": true,
+  "bytes": 5600,
+  "diff": 0
+ },
+ "components/timeline/LeftAlignedTimeline": {
+  "status": "ok",
+  "height": 232,
+  "shrunk": true,
+  "bytes": 2453,
+  "diff": 0
+ },
+ "components/timeline/LeftPositionedTimeline": {
+  "status": "ok",
+  "height": 372,
+  "shrunk": true,
+  "bytes": 2339,
+  "diff": 0
+ },
+ "components/timeline/NoOppositeContent": {
+  "status": "ok",
+  "height": 232,
+  "shrunk": true,
+  "bytes": 2168,
+  "diff": 0
+ },
+ "components/timeline/OppositeContentTimeline": {
+  "status": "ok",
+  "height": 372,
+  "shrunk": true,
+  "bytes": 3069,
+  "diff": 0
+ },
+ "components/timeline/OutlinedTimeline": {
+  "status": "ok",
+  "height": 372,
+  "shrunk": true,
+  "bytes": 2554,
+  "diff": 0
+ },
+ "components/timeline/RightAlignedTimeline": {
+  "status": "ok",
+  "height": 232,
+  "shrunk": true,
+  "bytes": 2493,
+  "diff": 0
+ },
+ "components/toggle-button/ColorToggleButton": {
+  "status": "ok",
+  "height": 97,
+  "shrunk": true,
+  "bytes": 3119,
+  "diff": 0
+ },
+ "components/toggle-button/CustomizedDividers": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 7697,
+  "diff": 0
+ },
+ "components/toggle-button/HorizontalSpacingToggleButton": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 5085,
+  "diff": 0
+ },
+ "components/toggle-button/StandaloneToggleButton": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 1941,
+  "diff": 0
+ },
+ "components/toggle-button/ToggleButtonNotEmpty": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 5036,
+  "diff": 0
+ },
+ "components/toggle-button/ToggleButtonSizes": {
+  "status": "ok",
+  "height": 224,
+  "shrunk": true,
+  "bytes": 7229,
+  "diff": 0
+ },
+ "components/toggle-button/ToggleButtons": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 4485,
+  "diff": 0
+ },
+ "components/toggle-button/ToggleButtonsMultiple": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 4951,
+  "diff": 0
+ },
+ "components/toggle-button/VerticalSpacingToggleButton": {
+  "status": "ok",
+  "height": 333,
+  "shrunk": true,
+  "bytes": 5100,
+  "diff": 0
+ },
+ "components/toggle-button/VerticalToggleButtons": {
+  "status": "ok",
+  "height": 190,
+  "shrunk": true,
+  "bytes": 3673,
+  "diff": 0
+ },
+ "components/tooltips/AccessibilityTooltips": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 2382,
+  "diff": 0
+ },
+ "components/tooltips/AnchorElTooltips": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 1194,
+  "diff": 0
+ },
+ "components/tooltips/ArrowTooltips": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1553,
+  "diff": 0
+ },
+ "components/tooltips/BasicTooltip": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1622,
+  "diff": 0
+ },
+ "components/tooltips/ControlledTooltips": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1558,
+  "diff": 0
+ },
+ "components/tooltips/CustomizedTooltips": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1721,
+  "diff": 0
+ },
+ "components/tooltips/DelayTooltips": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1562,
+  "diff": 0
+ },
+ "components/tooltips/DisabledTooltips": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1781,
+  "diff": 0
+ },
+ "components/tooltips/FollowCursorTooltips": {
+  "status": "ok",
+  "height": 104,
+  "shrunk": true,
+  "bytes": 1242,
+  "diff": 0
+ },
+ "components/tooltips/NonInteractiveTooltips": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1563,
+  "diff": 0
+ },
+ "components/tooltips/PositionedTooltips": {
+  "status": "ok",
+  "height": 231,
+  "shrunk": true,
+  "bytes": 2854,
+  "diff": 0
+ },
+ "components/tooltips/TooltipMargin": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1554,
+  "diff": 0
+ },
+ "components/tooltips/TooltipOffset": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1554,
+  "diff": 0
+ },
+ "components/tooltips/TransitionsTooltips": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1727,
+  "diff": 0
+ },
+ "components/tooltips/TriggersTooltips": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2157,
+  "diff": 0
+ },
+ "components/tooltips/VariableWidth": {
+  "status": "ok",
+  "height": 101,
+  "shrunk": true,
+  "bytes": 2427,
+  "diff": 0
+ },
+ "components/transfer-list/SelectAllTransferList": {
+  "status": "ok",
+  "height": 328,
+  "shrunk": true,
+  "bytes": 11809,
+  "diff": 0
+ },
+ "components/transfer-list/TransferList": {
+  "status": "ok",
+  "height": 278,
+  "shrunk": true,
+  "bytes": 9775,
+  "diff": 0
+ },
+ "components/transitions/SimpleCollapse": {
+  "status": "ok",
+  "height": 348,
+  "shrunk": true,
+  "bytes": 5136,
+  "diff": 0
+ },
+ "components/transitions/SimpleFade": {
+  "status": "ok",
+  "height": 228,
+  "shrunk": true,
+  "bytes": 3828,
+  "diff": 0
+ },
+ "components/transitions/SimpleGrow": {
+  "status": "ok",
+  "height": 228,
+  "shrunk": true,
+  "bytes": 4159,
+  "diff": 0
+ },
+ "components/transitions/SimpleSlide": {
+  "status": "ok",
+  "height": 228,
+  "shrunk": true,
+  "bytes": 2957,
+  "diff": 0
+ },
+ "components/transitions/SimpleZoom": {
+  "status": "ok",
+  "height": 228,
+  "shrunk": true,
+  "bytes": 4105,
+  "diff": 0
+ },
+ "components/transitions/SlideFromContainer": {
+  "status": "ok",
+  "height": 250,
+  "shrunk": true,
+  "bytes": 4161,
+  "diff": 0
+ },
+ "components/transitions/TransitionGroupExample": {
+  "status": "ok",
+  "height": 253,
+  "shrunk": true,
+  "bytes": 4915,
+  "diff": 0
+ },
+ "components/typography/Types": {
+  "status": "ok",
+  "height": 992,
+  "shrunk": true,
+  "bytes": 3293,
+  "diff": 0
+ },
+ "components/typography/TypographyTheme": {
+  "status": "ok",
+  "height": 89,
+  "shrunk": true,
+  "bytes": 1236,
+  "diff": 0
+ },
+ "components/use-media-query/JavaScriptMedia": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 877,
+  "diff": 0
+ },
+ "components/use-media-query/ServerSide": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 877,
+  "diff": 0
+ },
+ "components/use-media-query/SimpleMediaQuery": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 877,
+  "diff": 0
+ },
+ "components/use-media-query/ThemeHelper": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 886,
+  "diff": 0
+ },
+ "components/use-media-query/UseWidth": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 855,
+  "diff": 0
+ },
+ "customization/breakpoints/MediaQuery": {
+  "status": "ok",
+  "height": 136,
+  "shrunk": true,
+  "bytes": 1308,
+  "diff": 0
+ },
+ "customization/color/Color": {
+  "status": "skip",
+  "reason": "描けませんでした: customization/color/Color"
+ },
+ "customization/container-queries/BasicContainerQueries": {
+  "status": "ok",
+  "height": 202,
+  "shrunk": true,
+  "bytes": 4435,
+  "diff": 0
+ },
+ "customization/container-queries/SxPropContainerQueries": {
+  "status": "ok",
+  "height": 202,
+  "shrunk": true,
+  "bytes": 4531,
+  "diff": 0
+ },
+ "customization/creating-themed-components/StatComponent": {
+  "status": "skip",
+  "reason": "描けませんでした: customization/creating-themed-components/StatComponent"
+ },
+ "customization/creating-themed-components/StatFullTemplate": {
+  "status": "ok",
+  "height": 181,
+  "shrunk": true,
+  "bytes": 1943,
+  "diff": 0
+ },
+ "customization/creating-themed-components/StatSlots": {
+  "status": "skip",
+  "reason": "描けませんでした: customization/creating-themed-components/StatSlots"
+ },
+ "customization/css-layers/CssLayersCaveat": {
+  "status": "ok",
+  "height": 302,
+  "shrunk": true,
+  "bytes": 6753,
+  "diff": 0
+ },
+ "customization/css-layers/CssLayersInput": {
+  "status": "ok",
+  "height": 136,
+  "shrunk": true,
+  "bytes": 4978,
+  "diff": 0.00338
+ },
+ "customization/css-theme-variables/AliasColorVariables": {
+  "status": "ok",
+  "height": 117,
+  "shrunk": true,
+  "bytes": 2200,
+  "diff": 0
+ },
+ "customization/css-theme-variables/ContrastTextDemo": {
+  "status": "ok",
+  "height": 398,
+  "shrunk": true,
+  "bytes": 5081,
+  "diff": 0
+ },
+ "customization/css-theme-variables/DisableTransitionOnChange": {
+  "status": "ok",
+  "height": 190,
+  "shrunk": true,
+  "bytes": 6937,
+  "diff": 0
+ },
+ "customization/css-theme-variables/ModernColorSpaces": {
+  "status": "ok",
+  "height": 281,
+  "shrunk": true,
+  "bytes": 6942,
+  "diff": 0
+ },
+ "customization/css-theme-variables/NativeCssColors": {
+  "status": "ok",
+  "height": 182,
+  "shrunk": true,
+  "bytes": 5700,
+  "diff": 0
+ },
+ "customization/css-theme-variables/ThemeColorFunctions": {
+  "status": "ok",
+  "height": 417,
+  "shrunk": true,
+  "bytes": 5041,
+  "diff": 0,
+  "lightOnly": true
+ },
+ "customization/dark-mode/DarkTheme": {
+  "status": "skip",
+  "reason": "描けませんでした: customization/dark-mode/DarkTheme"
+ },
+ "customization/dark-mode/ToggleColorMode": {
+  "status": "ok",
+  "height": 161,
+  "shrunk": true,
+  "bytes": 4249,
+  "diff": 0
+ },
+ "customization/focus-visible/FocusVisibleBoxShadow": {
+  "status": "ok",
+  "height": 230,
+  "shrunk": true,
+  "bytes": 5254,
+  "diff": 0
+ },
+ "customization/focus-visible/FocusVisibleColoredSurface": {
+  "status": "ok",
+  "height": 322,
+  "shrunk": true,
+  "bytes": 5997,
+  "diff": 0
+ },
+ "customization/focus-visible/FocusVisibleCustomIcons": {
+  "status": "ok",
+  "height": 211,
+  "shrunk": true,
+  "bytes": 4656,
+  "diff": 0,
+  "lightOnly": true
+ },
+ "customization/focus-visible/FocusVisibleDefault": {
+  "status": "ok",
+  "height": 126,
+  "shrunk": true,
+  "bytes": 2789,
+  "diff": 0
+ },
+ "customization/focus-visible/FocusVisibleInner": {
+  "status": "ok",
+  "height": 134,
+  "shrunk": true,
+  "bytes": 2528,
+  "diff": 0,
+  "lightOnly": true
+ },
+ "customization/focus-visible/FocusVisibleInsetOverrides": {
+  "status": "ok",
+  "height": 348,
+  "shrunk": true,
+  "bytes": 7269,
+  "diff": 0
+ },
+ "customization/focus-visible/FocusVisibleOffset": {
+  "status": "ok",
+  "height": 172,
+  "shrunk": true,
+  "bytes": 2188,
+  "diff": 0
+ },
+ "customization/focus-visible/FocusVisibleRecolor": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1548,
+  "diff": 0
+ },
+ "customization/focus-visible/FullFocusVisibleDemo": {
+  "status": "ok",
+  "height": 2072,
+  "shrunk": true,
+  "bytes": 44927,
+  "diff": 0,
+  "lightOnly": true
+ },
+ "customization/how-to-customize/DevTools": {
+  "status": "ok",
+  "height": 78,
+  "shrunk": true,
+  "bytes": 2473,
+  "diff": 0
+ },
+ "customization/how-to-customize/DynamicCSS": {
+  "status": "ok",
+  "height": 86,
+  "shrunk": true,
+  "bytes": 4404,
+  "diff": 0
+ },
+ "customization/how-to-customize/DynamicCSSVariables": {
+  "status": "ok",
+  "height": 86,
+  "shrunk": true,
+  "bytes": 4457,
+  "diff": 0
+ },
+ "customization/how-to-customize/GlobalCssOverride": {
+  "status": "ok",
+  "height": 139,
+  "shrunk": true,
+  "bytes": 871,
+  "diff": 0
+ },
+ "customization/how-to-customize/GlobalCssOverrideTheme": {
+  "status": "ok",
+  "height": 139,
+  "shrunk": true,
+  "bytes": 874,
+  "diff": 0
+ },
+ "customization/how-to-customize/OverrideCallbackCssBaseline": {
+  "status": "ok",
+  "height": 139,
+  "shrunk": true,
+  "bytes": 1280,
+  "diff": 0
+ },
+ "customization/how-to-customize/OverrideCssBaseline": {
+  "status": "ok",
+  "height": 139,
+  "shrunk": true,
+  "bytes": 1282,
+  "diff": 0
+ },
+ "customization/how-to-customize/StyledCustomization": {
+  "status": "ok",
+  "height": 78,
+  "shrunk": true,
+  "bytes": 2308,
+  "diff": 0
+ },
+ "customization/how-to-customize/SxProp": {
+  "status": "ok",
+  "height": 78,
+  "shrunk": true,
+  "bytes": 2402,
+  "diff": 0
+ },
+ "customization/overriding-component-structure/OverridingInternalSlot": {
+  "status": "ok",
+  "height": 268,
+  "shrunk": true,
+  "bytes": 7411,
+  "diff": 0
+ },
+ "customization/overriding-component-structure/OverridingRootSlot": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1525,
+  "diff": 0
+ },
+ "customization/palette/AddingColorTokens": {
+  "status": "ok",
+  "height": 89,
+  "shrunk": true,
+  "bytes": 1569,
+  "diff": 0
+ },
+ "customization/palette/ContrastThreshold": {
+  "status": "ok",
+  "height": 149,
+  "shrunk": true,
+  "bytes": 2674,
+  "diff": 0
+ },
+ "customization/palette/HighContrastTokens": {
+  "status": "skip",
+  "reason": "描けませんでした: customization/palette/HighContrastTokens"
+ },
+ "customization/palette/Intentions": {
+  "status": "skip",
+  "reason": "描けませんでした: customization/palette/Intentions"
+ },
+ "customization/palette/ManuallyProvideCustomColor": {
+  "status": "ok",
+  "height": 141,
+  "shrunk": true,
+  "bytes": 2224,
+  "diff": 0
+ },
+ "customization/palette/ManuallyProvidePaletteColor": {
+  "status": "ok",
+  "height": 141,
+  "shrunk": true,
+  "bytes": 3406,
+  "diff": 0
+ },
+ "customization/palette/TonalOffset": {
+  "status": "ok",
+  "height": 153,
+  "shrunk": true,
+  "bytes": 2633,
+  "diff": 0
+ },
+ "customization/palette/UsingAugmentColor": {
+  "status": "ok",
+  "height": 141,
+  "shrunk": true,
+  "bytes": 2237,
+  "diff": 0
+ },
+ "customization/palette/UsingColorObject": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2276,
+  "diff": 0
+ },
+ "customization/palette/UsingStylesUtils": {
+  "status": "ok",
+  "height": 141,
+  "shrunk": true,
+  "bytes": 2270,
+  "diff": 0
+ },
+ "customization/right-to-left/RtlDemo": {
+  "status": "ok",
+  "height": 127,
+  "shrunk": true,
+  "bytes": 3526,
+  "diff": 0,
+  "lightOnly": true
+ },
+ "customization/right-to-left/RtlOptOut": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 3239,
+  "diff": 0
+ },
+ "customization/shadow-dom/ShadowDOMDemoNoSnap": {
+  "status": "skip",
+  "reason": "描けませんでした: customization/shadow-dom/ShadowDOMDemoNoSnap"
+ },
+ "customization/theme-components/DefaultProps": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1414,
+  "diff": 0
+ },
+ "customization/theme-components/GlobalThemeOverride": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1392,
+  "diff": 0
+ },
+ "customization/theme-components/GlobalThemeOverrideSx": {
+  "status": "ok",
+  "height": 80,
+  "shrunk": true,
+  "bytes": 1920,
+  "diff": 0
+ },
+ "customization/theme-components/GlobalThemeVariants": {
+  "status": "ok",
+  "height": 116,
+  "shrunk": true,
+  "bytes": 1954,
+  "diff": 0
+ },
+ "customization/theme-components/ThemeVariables": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1392,
+  "diff": 0
+ },
+ "customization/theming/CustomStyles": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 1759,
+  "diff": 0
+ },
+ "customization/theming/ThemeNesting": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 2076,
+  "diff": 0
+ },
+ "customization/theming/ThemeNestingExtend": {
+  "status": "ok",
+  "height": 90,
+  "shrunk": true,
+  "bytes": 2403,
+  "diff": 0
+ },
+ "customization/transitions/TransitionHover": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1238,
+  "diff": 0
+ },
+ "customization/typography/CustomResponsiveFontSizes": {
+  "status": "ok",
+  "height": 84,
+  "shrunk": true,
+  "bytes": 988,
+  "diff": 0
+ },
+ "customization/typography/FontSizeTheme": {
+  "status": "ok",
+  "height": 87,
+  "shrunk": true,
+  "bytes": 995,
+  "diff": 0
+ },
+ "customization/typography/ResponsiveFontSizes": {
+  "status": "ok",
+  "height": 160,
+  "shrunk": true,
+  "bytes": 1658,
+  "diff": 0
+ },
+ "customization/typography/ResponsiveFontSizesChart": {
+  "status": "skip",
+  "reason": "描けませんでした: customization/typography/ResponsiveFontSizesChart"
+ },
+ "customization/typography/TypographyCustomVariant": {
+  "status": "ok",
+  "height": 173,
+  "shrunk": true,
+  "bytes": 975,
+  "diff": 0
+ },
+ "customization/typography/TypographyVariants": {
+  "status": "ok",
+  "height": 130,
+  "shrunk": true,
+  "bytes": 1742,
+  "diff": 0
+ },
+ "experimental-api/enhance-density/AllComponentsDemo": {
+  "status": "ok",
+  "height": 470,
+  "shrunk": true,
+  "bytes": 19732,
+  "diff": 0
+ },
+ "experimental-api/enhance-density/DensityRecipesDemo": {
+  "status": "ok",
+  "height": 874,
+  "shrunk": true,
+  "bytes": 19019,
+  "diff": 0,
+  "lightOnly": true
+ },
+ "experimental-api/enhance-density/EnhanceDensityDemo": {
+  "status": "ok",
+  "height": 379,
+  "shrunk": true,
+  "bytes": 14141,
+  "diff": 0
+ },
+ "experimental-api/enhance-density/TouchTargetDemo": {
+  "status": "ok",
+  "height": 321,
+  "shrunk": true,
+  "bytes": 15100,
+  "diff": 0
+ },
+ "getting-started/learn/../usage/ButtonUsage": {
+  "status": "skip",
+  "reason": "描けませんでした: getting-started/learn/../usage/ButtonUsage"
+ },
+ "getting-started/usage/ButtonUsage": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1864,
+  "diff": 0
+ },
+ "guides/building-extensible-themes/ExtensibleThemes": {
+  "status": "ok",
+  "height": 200,
+  "shrunk": true,
+  "bytes": 3205,
+  "diff": 0,
+  "lightOnly": true
+ },
+ "guides/composition/Composition": {
+  "status": "ok",
+  "height": 88,
+  "shrunk": true,
+  "bytes": 1685,
+  "diff": 0
+ },
+ "guides/localization/Locales": {
+  "status": "ok",
+  "height": 156,
+  "shrunk": true,
+  "bytes": 9715,
+  "diff": 0
+ },
+ "integrations/interoperability/EmotionCSS": {
+  "status": "ok",
+  "height": 122,
+  "shrunk": true,
+  "bytes": 2547,
+  "diff": 0
+ },
+ "integrations/interoperability/StyledComponents": {
+  "status": "ok",
+  "height": 122,
+  "shrunk": true,
+  "bytes": 2547,
+  "diff": 0
+ },
+ "integrations/interoperability/StyledComponentsDeep": {
+  "status": "ok",
+  "height": 122,
+  "shrunk": true,
+  "bytes": 2650,
+  "diff": 0
+ },
+ "integrations/interoperability/StyledComponentsPortal": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1890,
+  "diff": 0
+ },
+ "integrations/interoperability/StyledComponentsTheme": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 2197,
+  "diff": 0
+ },
+ "integrations/routing/ButtonDemo": {
+  "status": "ok",
+  "height": 85,
+  "shrunk": true,
+  "bytes": 1822,
+  "diff": 0
+ },
+ "integrations/routing/ButtonRouter": {
+  "status": "ok",
+  "height": 121,
+  "shrunk": true,
+  "bytes": 1636,
+  "diff": 0
+ },
+ "integrations/routing/LinkDemo": {
+  "status": "ok",
+  "height": 72,
+  "shrunk": true,
+  "bytes": 1472,
+  "diff": 0
+ },
+ "integrations/routing/LinkRouter": {
+  "status": "ok",
+  "height": 96,
+  "shrunk": true,
+  "bytes": 1575,
+  "diff": 0
+ },
+ "integrations/routing/LinkRouterWithTheme": {
+  "status": "ok",
+  "height": 117,
+  "shrunk": true,
+  "bytes": 2149,
+  "diff": 0
+ },
+ "integrations/routing/ListRouter": {
+  "status": "ok",
+  "height": 310,
+  "shrunk": true,
+  "bytes": 4541,
+  "diff": 0
+ },
+ "integrations/routing/TabsRouter": {
+  "status": "ok",
+  "height": 133,
+  "shrunk": true,
+  "bytes": 2808,
+  "diff": 0
+ },
+ "integrations/tailwindcss/TextFieldTailwind": {
+  "status": "ok",
+  "height": 119,
+  "shrunk": true,
+  "bytes": 3801,
+  "diff": 0
+ }
+}

@@ -1,0 +1,185 @@
+/* Docsのページの見た目。文字は12px以上、文字と背景のコントラスト比は4.5以上にする。
+   配色はツールバーの「配色」に合わせて、html[data-ref-scheme] で切り替える */
+:root {
+  --ref-bg: #ffffff;
+  --ref-fg: #1f2328;
+  --ref-muted: #4f5761;
+  --ref-border: #d0d7de;
+  --ref-link: #0b5cad;
+  --ref-surface: #f6f8fa;
+  --ref-info-bg: #eef5fd;
+  --ref-info-border: #6aa7e8;
+  --ref-success-bg: #eef8f0;
+  --ref-success-border: #5fb36d;
+  --ref-warning-bg: #fdf6e7;
+  --ref-warning-border: #d6a23a;
+  --ref-error-bg: #fdeeee;
+  --ref-error-border: #e07a7a;
+  --ref-annot-bg: #f3f0fb;
+  --ref-annot-border: #9a86d6;
+}
+
+html[data-ref-scheme="dark"] {
+  --ref-bg: #16181c;
+  --ref-fg: #e8eaed;
+  --ref-muted: #b3b9c2;
+  --ref-border: #3a3f47;
+  --ref-link: #8cc4ff;
+  --ref-surface: #1f2228;
+  --ref-info-bg: #172433;
+  --ref-info-border: #3d6fa3;
+  --ref-success-bg: #16271b;
+  --ref-success-border: #3f7f4b;
+  --ref-warning-bg: #2b2414;
+  --ref-warning-border: #8f6d26;
+  --ref-error-bg: #2f1a1a;
+  --ref-error-border: #9a4a4a;
+  --ref-annot-bg: #221d33;
+  --ref-annot-border: #6b5aa8;
+}
+
+/* Storybookが描くDocsの枠と、デモを置く面 */
+html[data-ref-scheme] .sbdocs-wrapper,
+html[data-ref-scheme] .sbdocs.sbdocs-wrapper {
+  background: var(--ref-bg);
+}
+
+html[data-ref-scheme="dark"] .sbdocs-preview {
+  border-color: var(--ref-border);
+  background: #121212;
+}
+
+html[data-ref-scheme="dark"] .docs-story,
+html[data-ref-scheme="dark"] .docs-story > div {
+  background: #121212;
+}
+
+/* 「Show code」「Copy code」の文字。既定の色はダークの地でコントラスト比が足りない */
+html[data-ref-scheme="dark"] .docblock-code-toggle,
+html[data-ref-scheme="dark"] .sbdocs-preview + div button {
+  color: var(--ref-muted);
+}
+
+.mui-ref {
+  color: var(--ref-fg);
+}
+
+/* Storybookの本文の文字色（.sbdocsの見出しや段落）を、配色に合わせる */
+html[data-ref-scheme] .mui-ref :is(h1, h2, h3, h4, h5, h6, p, li, td, th, summary, dt, dd, blockquote) {
+  color: var(--ref-fg);
+}
+
+html[data-ref-scheme] .mui-ref a:not(.sb-unstyled a) {
+  color: var(--ref-link);
+}
+
+html[data-ref-scheme="dark"] .mui-ref :is(table, tr, td, th) {
+  background: var(--ref-bg);
+  border-color: var(--ref-border);
+}
+
+html[data-ref-scheme="dark"] .mui-ref tr:nth-of-type(2n) td {
+  background: var(--ref-surface);
+}
+
+html[data-ref-scheme="dark"] .mui-ref :not(pre) > code {
+  background: var(--ref-surface);
+  border-color: var(--ref-border);
+  color: var(--ref-fg);
+}
+
+/* 本文のコードの囲み。Storybookは明るい配色で描くので、ダークでは明暗だけを反転する（色相は戻す）。
+   デモの「Show code」の囲みは、Storybookが最初から暗い配色で描くので除く */
+html[data-ref-scheme="dark"] .mui-ref .docblock-source:not(.sbdocs-preview .docblock-source) {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+html[data-ref-scheme="dark"] .mui-ref hr {
+  border-color: var(--ref-border);
+}
+
+.mui-ref img {
+  max-width: 100%;
+}
+
+.mui-ref-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ref-muted);
+  background: var(--ref-surface);
+  border: 1px solid var(--ref-border);
+  border-radius: 6px;
+}
+
+.mui-ref-bar a {
+  color: var(--ref-link);
+  word-break: break-all;
+}
+
+/* 囲み（情報・ヒント・注意・警告・この本の注釈）。種類は色だけでなく、先頭のラベルの文字でも示す */
+.mui-ref-callout {
+  margin: 20px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--ref-info-border);
+  border-radius: 6px;
+  background: var(--ref-info-bg);
+}
+
+.mui-ref-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.mui-ref-callout--success {
+  border-color: var(--ref-success-border);
+  background: var(--ref-success-bg);
+}
+
+.mui-ref-callout--warning {
+  border-color: var(--ref-warning-border);
+  background: var(--ref-warning-bg);
+}
+
+.mui-ref-callout--error {
+  border-color: var(--ref-error-border);
+  background: var(--ref-error-bg);
+}
+
+.mui-ref-callout--annot {
+  border-style: dashed;
+  border-color: var(--ref-annot-border);
+  background: var(--ref-annot-bg);
+}
+
+.mui-ref .mui-ref-callout__label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ref-fg);
+}
+
+.mui-ref-excluded {
+  margin: 20px 0;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px dashed var(--ref-border);
+  border-radius: 6px;
+  background: var(--ref-surface);
+}
+
+.mui-ref .mui-ref-excluded p {
+  margin: 0;
+  color: var(--ref-muted);
+}
+
+/* 列の多い表（APIのprops、外したデモの一覧）は、本文の幅からはみ出さずに横へスクロールする */
+.mui-ref table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
