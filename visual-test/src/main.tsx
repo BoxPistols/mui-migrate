@@ -11,6 +11,7 @@ import './app.css';
 import { highlightTsx, type TsxSegment } from '../../web/src/highlight.mjs';
 import { translateEngineMessage } from '../../web/src/engine-messages.mjs';
 import { getLang, locale, setLang, t, useLang, type Lang } from './i18n';
+import { ResetView } from './ResetView';
 
 type DiffOp = { type: 'same' | 'add' | 'del'; text: string };
 type Action =
@@ -25,7 +26,7 @@ type Entry = {
 };
 type RuleSection = { heading: string; headingHtml: string; markdown: string; html: string };
 type Rule = { id: string; title: string; summary: string; visible?: string; refs: { label: string; url: string }[]; sections: RuleSection[] };
-type View = 'process' | 'guide' | 'bench';
+type View = 'reset' | 'process' | 'guide' | 'bench';
 type Scheme = 'light' | 'dark';
 // 画面の配色。DraculaとMonokaiはダークの別の配色（背景を真っ黒にせず、コントラストを抑えたもの）で、見本はダークで描く
 type Palette = Scheme | 'dracula' | 'monokai';
@@ -304,11 +305,12 @@ function ScaledFrame({ src, title, width, fit = false }: { src: string; title: s
   );
 }
 
-// 画面の切り替えはURLの#で持つ（#guide/loop-sx-to-styledのように解説を直接開ける）
+// 画面の切り替えはURLの#で持つ（#guide/loop-sx-to-styledのように解説を、#reset/3のように段を直接開ける）。
+// #が無いときは、最初に見せる「MUIリセット」を開く
 function useHashRoute(): [View, string | undefined] {
   const read = () => {
     const [view, id] = location.hash.replace(/^#/, '').split('/');
-    return [(['guide', 'bench'].includes(view) ? view : 'process') as View, id] as [View, string | undefined];
+    return [(['process', 'guide', 'bench'].includes(view) ? view : 'reset') as View, id] as [View, string | undefined];
   };
   const [route, setRoute] = useState(read);
   useEffect(() => {
@@ -321,7 +323,8 @@ function useHashRoute(): [View, string | undefined] {
 
 function TopNav({ view }: { view: View }) {
   const items: { view: View; href: string; label: string }[] = [
-    { view: 'process', href: '#', label: t('変換の過程', 'Conversion steps') },
+    { view: 'reset', href: '#reset', label: t('MUIリセット', 'MUI reset') },
+    { view: 'process', href: '#process', label: t('変換の過程', 'Conversion steps') },
     { view: 'guide', href: '#guide', label: t('解説とQ&A', 'Guide & Q&A') },
     { view: 'bench', href: '#bench', label: t('速さの測定', 'Benchmarks') },
   ];
@@ -1068,7 +1071,7 @@ function LangSwitch() {
   );
 }
 
-// 検査の画面は既定でダーク。上のバーの切り替えは3つの表示で共通にする
+// 検査の画面は既定でダーク。上のバーの切り替えは4つの表示で共通にする
 function App() {
   const [view, selected] = useHashRoute();
   const [palette, setPalette] = useState<Palette>(savedPalette);
@@ -1085,6 +1088,15 @@ function App() {
       // 保存できなくても、今の表示は切り替える
     }
   }, [palette]);
+  // 上のバーは幅によって1行にも2行にもなる。左の一覧を留める位置と、見出しへ移ったときの空きを、実際の高さに合わせる
+  useEffect(() => {
+    const toolbar = document.querySelector('.toolbar');
+    if (!toolbar) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => root.style.setProperty('--toolbar-height', `${Math.ceil(toolbar.getBoundingClientRect().height)}px`));
+    observer.observe(toolbar);
+    return () => observer.disconnect();
+  }, [view, lang]);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = t('mui-migrate 変換前と変換後の比較', 'mui-migrate: before and after conversion');
@@ -1101,7 +1113,7 @@ function App() {
         <LangSwitch />
         <PaletteSwitch value={palette} onChange={setPalette} />
       </header>
-      {view === 'guide' ? <GuideView key={lang} selected={selected} /> : <BenchView />}
+      {view === 'reset' ? <ResetView step={selected} mode={schemeOf(palette)} /> : view === 'guide' ? <GuideView key={lang} selected={selected} /> : <BenchView />}
     </div>
   );
 }

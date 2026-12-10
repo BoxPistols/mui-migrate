@@ -318,7 +318,7 @@ mui-migrateはテーマのファイルを読みません。`tokens`は、テー�
 
 - CLIの`convert`と、Hookの指摘: 当たる解説の場所と、MUI公式のURLを1行ずつ添える
 - Claude Codeの`sx-explain`スキル: 「なぜ直したのか」と聞かれたときに、解説を読んで、ユーザーのコードに当てはめて説明する
-- 検査の画面（`visual-test`で`nr dev`、http://localhost:5180/ ）: 変換の手順ごとに「なぜ直すか」を出し、「解説とQ&A」と「速さの測定」のページも持つ
+- 検査の画面（`visual-test`で`nr dev`、http://localhost:5180/#process ）: 変換の手順ごとに「なぜ直すか」を出し、「解説とQ&A」と「速さの測定」のページも持つ
 
 解説を直すときは`rules/`だけを直し、`npm test`で見出しの形と結びつきを確かめます。
 

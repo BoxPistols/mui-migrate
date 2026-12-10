@@ -34,6 +34,12 @@ const brand = await import(join(root, 'brand/logo.mjs'));
 writeFileSync(join(outDir, 'favicon.svg'), brand.FAVICON_SVG);
 writeFileSync(join(outDir, 'logo.json'), JSON.stringify({ path: brand.LOGO_PATH }));
 
+// 「MUIリセット」の画面で見せるテーマの設定のコード（`mui-migrate modernize`が出すファイルと同じもの）。
+// 設定の中の関数は、ビルドで縮めたあとの画面からは読める形で取り出せないので、ここで文字にしておく
+const { RECIPE_IDS, toSource } = await import(join(root, 'modern/recipes.mjs'));
+const resetSources = { all: toSource(), recipes: Object.fromEntries(RECIPE_IDS.map((id) => [id, toSource({ recipes: [id] })])) };
+writeFileSync(join(outDir, 'reset-sources.json'), JSON.stringify(resetSources, null, 2));
+
 const manifest = [];
 for (const fileName of readdirSync(srcDir).filter((f) => f.endsWith('.tsx'))) {
   const component = basename(fileName, '.tsx');

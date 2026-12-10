@@ -19,6 +19,7 @@
     "mui-migrate: sxからstyledへの変換": "mui-migrate: convert sx to styled",
     "mui-migrateのトップへ": "Go to the mui-migrate home page",
     "ページ": "Pages",
+    "MUIリセット": "MUI reset",
     "変換の過程": "Conversion steps",
     "解説とQ&A": "Guide & Q&A",
     "速さの測定": "Benchmarks",
