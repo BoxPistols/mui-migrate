@@ -51,6 +51,8 @@ node scripts/build-zenn.mjs --out <Zennに連携したリポジトリの場所> 
 
 公開するときは、Zennの画面で公開にするか、`scripts/build-zenn.mjs`が書き出す`config.yaml`の`published`を`true`にします。
 
+書き出すときに`--publish 4`のように冊の番号（か本のslug）を付けると、その冊だけを公開の状態で書き出します。カンマで区切ると複数、番号を付けなければ全部です。書き出し先で公開済みの冊は、`--publish`を付けなくても公開のまま残ります。下書きへ戻すときは、連携するリポジトリの`config.yaml`を直します。
+
 手元での確認は、連携するリポジトリで次を実行します（http://localhost:8000 で開きます）。
 
 ```bash
