@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { build, BOOKS, REFERENCE } from "../build-zenn.mjs";
+import { build, BOOKS, keepPublished, publishTargets, REFERENCE } from "../build-zenn.mjs";
 import { auditDir } from "../lib/audit.mjs";
 import { checkPage, loadPages } from "../mui-reference.mjs";
 import { CHAPTER_MAX_BYTES } from "../zenn-reference.mjs";
@@ -112,6 +112,20 @@ test("ユーザー名を渡すと、章どうしのリンクが Zenn の URL に
   assert.match(books["mui-complete-manual-4"]["choosing.md"], /\]\(https:\/\/zenn\.dev\/example-user\/books\/mui-complete-manual-4\/viewer\/one-off-sx\)/);
   // 訳の中のリンクは、ほかの本の章にも向く
   assert.match(Object.values(books["mui-complete-manual-2"]).join("\n"), /\]\(https:\/\/zenn\.dev\/example-user\/books\/mui-complete-manual\/viewer\/ref-/);
+});
+
+test("公開の指定は冊ごとにでき、書き出し先で公開済みの冊は公開のまま残る", () => {
+  const last = BOOKS.at(-1).slug;
+  assert.deepEqual(publishTargets(String(BOOKS.length)), [last]);
+  assert.deepEqual(publishTargets(`1, ${last}`), [BOOKS[0].slug, last]);
+  assert.deepEqual(publishTargets(""), BOOKS.map((book) => book.slug));
+  assert.throws(() => publishTargets("9"), /本がありません/);
+  const books = build({ publish: [last] });
+  for (const book of BOOKS) assert.match(books[book.slug]["config.yaml"], new RegExp(`^published: ${book.slug === last ? "true" : "false"}$`, "m"), book.slug);
+  const draft = buildOnce()[BOOKS[0].slug]["config.yaml"];
+  assert.match(keepPublished(draft, draft.replace("published: false", "published: true")), /^published: true$/m);
+  assert.match(keepPublished(draft, draft), /^published: false$/m);
+  assert.match(keepPublished(draft, ""), /^published: false$/m);
 });
 
 test("公式ドキュメントの訳は、原文の構成と合っている", () => {

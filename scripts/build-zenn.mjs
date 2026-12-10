@@ -4,6 +4,7 @@
 //   node scripts/build-zenn.mjs --out <フォルダ>     Zenn に連携したリポジトリへ直接書き出す（<フォルダ>/books/<slug>/）
 //   node scripts/build-zenn.mjs --user <Zennのユーザー名>  章どうしのリンクを Zenn の URL にする
 //   node scripts/build-zenn.mjs --publish               本を公開の状態（published: true）で書き出す。付けなければ下書き
+//   node scripts/build-zenn.mjs --publish 4             4冊めだけを公開の状態にする（番号かslugをカンマで区切って並べる）。書き出し先で公開済みの冊は、付けなくても公開のまま
 //   node scripts/build-zenn.mjs --check             書き出さず、今あるファイルと同じかだけを確かめる（違えば終了コード 1）
 // 解説を直すときは rules/ を、訳を直すときは zenn/reference/ja/ を直し、ここを実行し直す。書き出したファイルは直接直さない
 import fs from "node:fs";
@@ -296,8 +297,25 @@ function divide(draft, limit) {
   });
 }
 
-// 返すのは { <本のslug>: { "<章>.md": 本文, "config.yaml": 設定 } }
+// `--publish`の後ろの指定（冊の番号かslug、カンマ区切り）を、本のslugの並びにする。指定が無ければ全部
+export function publishTargets(spec = "") {
+  if (!spec) return BOOKS.map((book) => book.slug);
+  return spec.split(",").map((raw) => {
+    const name = raw.trim();
+    const book = /^\d+$/.test(name) ? BOOKS[Number(name) - 1] : BOOKS.find((b) => b.slug === name);
+    if (!book) throw new Error(`--publish: 本がありません: ${name}（1〜${BOOKS.length}の番号か、本のslugを書きます）`);
+    return book.slug;
+  });
+}
+
+// 書き出し先で公開済みの冊は、公開のままにする。1冊ずつ公開していくときに、前に公開した冊を下書きへ戻さないため
+export function keepPublished(config, existing = "") {
+  return /^published: true$/m.test(existing) ? config.replace(/^published: false$/m, "published: true") : config;
+}
+
+// 返すのは { <本のslug>: { "<章>.md": 本文, "config.yaml": 設定 } }。publishは、公開の状態にする本のslugの並び（trueなら全部）
 export function build({ user = "", publish = false } = {}) {
+  const published = (slug) => publish === true || (Array.isArray(publish) && publish.includes(slug));
   const rules = loadRules();
   // 見出しの書き誤りで、デモが黙って抜けないようにする
   for (const [id, byHeading] of Object.entries(RULE_DEMOS)) {
@@ -363,7 +381,7 @@ export function build({ user = "", publish = false } = {}) {
       `summary: ${JSON.stringify(book.summary)}`,
       `topics: [${book.topics.map((t) => JSON.stringify(t)).join(", ")}]`,
       // 公開するときは`--publish`を付けて書き出す（付けなければ下書き）。価格の0は無料
-      `published: ${publish ? "true" : "false"}`,
+      `published: ${published(book.slug) ? "true" : "false"}`,
       "price: 0",
       "chapters:",
       ...own.map((c) => `  - ${c.slug}`),
@@ -378,7 +396,13 @@ function main() {
   const args = process.argv.slice(2);
   const value = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : "");
   const outRoot = value("--out") ? path.resolve(value("--out")) : path.join(ROOT, "zenn");
-  const books = build({ user: value("--user"), publish: args.includes("--publish") });
+  const next = args[args.indexOf("--publish") + 1];
+  const publish = args.includes("--publish") ? publishTargets(next && !next.startsWith("--") ? next : "") : false;
+  const books = build({ user: value("--user"), publish });
+  for (const [slug, files] of Object.entries(books)) {
+    const config = path.join(outRoot, "books", slug, "config.yaml");
+    if (fs.existsSync(config)) files["config.yaml"] = keepPublished(files["config.yaml"], fs.readFileSync(config, "utf8"));
+  }
   if (args.includes("--check")) {
     const stale = Object.entries(books).flatMap(([slug, files]) => {
       const dir = path.join(outRoot, "books", slug);
