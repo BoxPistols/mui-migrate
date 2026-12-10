@@ -1,0 +1,10 @@
+{/* 出どころ、原文から変えたところ、描いていないデモ、ライセンス。文はcontent.tsにある */}
+
+import { Meta } from '@storybook/addon-docs/blocks';
+import { LocalizedMarkdown } from './LocalizedMarkdown';
+import { about } from './content';
+import report from '../generated/report.json';
+
+<Meta title="About" />
+
+<LocalizedMarkdown text={(locale) => about(locale, report)} />

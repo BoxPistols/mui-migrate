@@ -1,0 +1,6 @@
+{
+  "customization/typography/ResponsiveFontSizesChart": {
+    "ja": "パッケージが公開していないモジュール（@mui/material/styles/cssUtils）を読み込み、ビルドで落ちるため",
+    "en": "It imports a module that the package does not export (@mui/material/styles/cssUtils), so the build fails."
+  }
+}
