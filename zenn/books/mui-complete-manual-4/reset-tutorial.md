@@ -582,13 +582,17 @@ npm run build
 
 誤りが出なければ、次の2つを試します。どちらも、`src/theme.ts`の最後の1行だけを変えます。
 
-1つめは、自分の色を渡すことです。`createTheme()`は、渡したものを前から順に重ねます。色を先に、`reset`を後に渡すと、色を変えたテーマの上にリセットの設定が乗ります。上のバーとボタンの色が変わり、大きさや影は変わりません。
+### 自分の色を渡す
+
+`createTheme()`は、渡したものを前から順に重ねます。色を先に、`reset`を後に渡すと、色を変えたテーマの上にリセットの設定が乗ります。上のバーとボタンの色が変わり、大きさや影は変わりません。
 
 ```ts
 export const theme = createTheme({ palette: { primary: { main: '#00695c' } } }, reset);
 ```
 
-2つめは、ダークにすることです。
+### ダークにする
+
+`palette.mode`を`'dark'`にしたテーマに、同じ`reset`を重ねます。
 
 ```ts
 export const theme = createTheme({ palette: { mode: 'dark' } }, reset);
