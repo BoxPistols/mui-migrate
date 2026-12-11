@@ -61,6 +61,9 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
       <label class="chip" data-tip="paletteなどをtheme.vars経由で参照します。CSS変数のテーマ（cssVariables: true）を使っているときに選びます">
         <input type="checkbox" id="use-vars"> theme.vars
       </label>
+      <label class="chip" data-tip="ループの変数などで変わる値も、styledに移します。条件で切り替わる値はpropsとvariantsに、文字列の値はCSS変数にします">
+        <input type="checkbox" id="dynamic-props"> 変わる値も移す
+      </label>
       <label class="field" data-tip="styledの定義を置く場所。ファイル内の定数を参照しているときは、常に末尾に置きます">
         <span class="field-label">定義</span>
         <span class="select"><select id="placement" aria-label="定義の置き場所">
@@ -170,6 +173,7 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
     <h3>設定</h3>
     <dl>
       <dt>theme.vars</dt><dd>色などを<code>theme.vars.palette</code>経由で参照します。テーマを<code>cssVariables: true</code>で作っているときに選びます</dd>
+      <dt>変わる値も移す</dt><dd>ループの変数など、部品の中の変数で変わる値も<code>styled</code>に移します。条件で切り替わる値（<code>task.done ? … : …</code>）は真偽値のpropsと<code>variants</code>に、文字列だと分かる値は<code>style</code>で渡すCSS変数にします。propsの名前は条件から機械的に決めるので、変換のあとに確かめてください。数値かもしれない値（余白や色名）は移さず、理由を一覧に出します</dd>
       <dt>定義</dt><dd>「ファイルの末尾」と「importの直後」のどちらでも、描画のときには定義が済んでいるので動きは同じです。ただし、定義がファイル内の定数を参照しているときは、その定数より前に置くと読み込みの時点で参照できずに止まるため、常に末尾に置きます</dd>
       <dt>最初に選ぶ</dt><dd>貼り付けたときに、最初からチェックを入れておく箇所です。繰り返し描画（<code>.map()</code>の中）は、毎回の描画で<code>sx</code>を解釈する分の負荷が大きいので、そこだけを先に変換するときに使います</dd>
       <dt>表示するパネル</dt><dd>「変換前」「変換後」「一覧」を隠すと、残りのパネルが広がります。広い画面では、パネルの間の線をドラッグして幅を変えられます。幅は保存し、「幅を戻す」で最初の状態に戻ります</dd>
@@ -212,6 +216,7 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
     <h3>Settings</h3>
     <dl>
       <dt>theme.vars</dt><dd>References colors and other values through <code>theme.vars.palette</code>. Choose it when your theme is created with <code>cssVariables: true</code></dd>
+      <dt>Move dynamic values</dt><dd>Also moves values that depend on loop variables and other variables inside the component into <code>styled</code>. Values switched by a condition (<code>task.done ? … : …</code>) become boolean props and <code>variants</code>; values known to be strings become CSS variables passed through <code>style</code>. Prop names are derived mechanically from the condition, so check them after converting. Values that may be numbers (spacing or palette names) are not moved, and the list shows the reason</dd>
       <dt>Definitions</dt><dd>“End of file” and “After imports” behave the same, because the definitions exist by the time the component renders. When a definition references a constant in the file, placing it before that constant fails when the module loads, so in that case the definitions always go at the end</dd>
       <dt>Preselect</dt><dd>Which places are checked when you paste code. Repeated renders (inside <code>.map()</code>) pay the cost of resolving <code>sx</code> on every render, so use this to convert only those first</dd>
       <dt>Panels to show</dt><dd>Hiding “Before”, “After” or “List” gives the remaining panels more room. On wide screens, drag the line between panels to change their widths. Widths are saved; “Reset widths” restores the defaults</dd>

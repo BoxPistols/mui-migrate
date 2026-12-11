@@ -13,6 +13,7 @@
     E: null,
     source: "",
     useVars: true,
+    dynamicProps: false,
     placement: "bottom",
     initial: "all",
     view: "result",
@@ -32,13 +33,13 @@
   function load() {
     try {
       const v = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-      if (v) Object.assign(state, { source: v.source ?? "", useVars: v.useVars ?? true, placement: v.placement ?? "bottom", initial: v.initial ?? "all" });
+      if (v) Object.assign(state, { source: v.source ?? "", useVars: v.useVars ?? true, dynamicProps: v.dynamicProps === true, placement: v.placement ?? "bottom", initial: v.initial ?? "all" });
     } catch (e) {}
     if (!state.source) state.source = sampleCode();
   }
   function save() {
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ source: state.source, useVars: state.useVars, placement: state.placement, initial: state.initial }));
+      localStorage.setItem(STORE_KEY, JSON.stringify({ source: state.source, useVars: state.useVars, dynamicProps: state.dynamicProps, placement: state.placement, initial: state.initial }));
     } catch (e) {}
   }
 
@@ -67,7 +68,7 @@
   function analyze() {
     if (!state.E) return;
     try {
-      state.analysis = state.E.analyze(state.source, { useVars: state.useVars });
+      state.analysis = state.E.analyze(state.source, { useVars: state.useVars, dynamicProps: state.dynamicProps });
     } catch (e) {
       state.analysis = { sites: [], error: e.message, usedNames: [] };
     }
@@ -812,6 +813,8 @@
     }));
     $("#use-vars").checked = state.useVars;
     $("#use-vars").addEventListener("change", (e) => { state.useVars = e.target.checked; analyze(); });
+    $("#dynamic-props").checked = state.dynamicProps;
+    $("#dynamic-props").addEventListener("change", (e) => { state.dynamicProps = e.target.checked; analyze(); });
     $("#placement").value = state.placement;
     $("#placement").addEventListener("change", (e) => { state.placement = e.target.value; applyAll(); });
     $("#initial").value = state.initial;
