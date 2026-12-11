@@ -167,6 +167,7 @@ node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
 | `audit [dir] [--json]` | List every `sx` with a priority (HIGH = inside a loop) and count hard-coded values |
 | `convert <file...>` | Show the conversion as a diff. Nothing is written |
 | `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists |
+| `convert <file...> --lang en` | Print the summary, reasons and guide links in English (or set `MUI_MIGRATE_LANG=en`). The other commands print Japanese only |
 | `check` | Check only uncommitted changed lines |
 | `check --staged` | Check only staged lines (for pre-commit) |
 | `check --range origin/main` | Check lines changed since a base commit (for CI) |

@@ -127,18 +127,18 @@ The following table comes next. In the terminal it is printed as text separated 
 - Keys: the number of properties (`p`, `color`, and so on) written in the `sx`
 - Hardcoded: the number of colors and lengths that do not use theme values
 
-`convert` shows the code before and after as `-` and `+` lines, and ends with a summary and the location of the relevant guide.
+`convert` shows the code before and after as `-` and `+` lines, and ends with a summary and the location of the relevant guide. The output is in Japanese by default; add `--lang en` (or set `MUI_MIGRATE_LANG=en`) to get it in English, as below.
 
 ```
-TaskList.tsx: 2 moved to styled, 1 fixed within sx (dry run; add --write to write the changes)
-  fixed within sx, line 8 <Typography>: typography: 'h6' → variant="h6"
-  left as is, line 24 <Chip>: refers to the variable t (needs to be changed to receive it through props)
-  Guide: Turn sx inside a loop into a named styled component (…/rules/loop-sx-to-styled.md)  Docs: https://mui.com/…
+TaskList.tsx: 2 moved to styled, 1 fixed in sx (dry run; add --write to write)
+  Kept in sx, line 8 <Typography>: typography: 'h6' → variant="h6"
+  Left as is, line 24 <Chip>: References the variable t (needs to be passed in as props)
+  Guide: Turn sx inside a loop into a named styled component (…/rules/en/loop-sx-to-styled.md)  MUI docs: https://mui.com/…
 ```
 
 - "moved to styled": the number of `sx` inside loops moved into `styled` components created at the end of the file. Component names (such as `TaskListListItem`) are generated mechanically, so rename them to describe their role
-- "fixed within sx": places where the `sx` stays and only the values were rewritten to theme values
-- "left as is": places that cannot be fixed automatically and need a person to decide. A one-line reason is attached. Where the reason is "refers to the variable …", adding `--props` to `convert` can move some of them (values switched by a condition become props and `variants`; string values become CSS variables). [Pass styles that depend on loop variables through props or CSS variables](dynamic-sx-in-loop.md) lists what can and cannot be moved
+- "fixed in sx" (listed as "Kept in sx"): places where the `sx` stays and only the values were rewritten to theme values
+- "Left as is": places that cannot be fixed automatically and need a person to decide. A one-line reason is attached. Where the reason is "References the variable …", adding `--props` to `convert` can move some of them (values switched by a condition become props and `variants`; string values become CSS variables). [Pass styles that depend on loop variables through props or CSS variables](dynamic-sx-in-loop.md) lists what can and cannot be moved
 - "Guide": the location of the page for that fix, and the official MUI page it is based on
 
 ## Check that the appearance has not changed

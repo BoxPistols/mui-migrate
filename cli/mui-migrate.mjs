@@ -20,9 +20,15 @@ import { createRequire } from "node:module";
 import { spawnSync } from "node:child_process";
 import { loadRules, ruleForChange, ruleForStep, ruleForSkipReason, ruleLine } from "../rules/rules.mjs";
 import { loadTypescript } from "../scripts/lib/typescript.mjs";
+import { translateEngineMessage } from "../web/src/engine-messages.mjs";
 import { loadConfig, configPaths } from "../scripts/lib/config.mjs";
 
-const rules = loadRules();
+// --lang en（または環境変数 MUI_MIGRATE_LANG=en）で、convert と使い方の表示を英語にする。
+// engine の文言は日本語のまま返るので、変換ページと同じ表（web/src/engine-messages.mjs）で置き換える
+const EN = process.argv.includes("--lang=en") || process.argv.slice(2).join(" ").includes("--lang en") || process.env.MUI_MIGRATE_LANG === "en";
+const t = (ja, en) => (EN ? en : ja);
+const msg = (text) => (EN ? translateEngineMessage(text) : text);
+const rules = loadRules(EN ? path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "rules", "en") : undefined);
 
 // typescript は対象プロジェクトのものを使う（プラグインとして配布されたとき、この場所には node_modules が無い）
 // audit と check は別のプロセスに任せ、そちらで読むので、ここでは convert のときだけ読む（知らせが2回出ないように）
@@ -43,7 +49,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const cmd = args[0];
 const flags = new Set(args.filter((a) => a.startsWith("--")));
-const positional = args.slice(1).filter((a) => !a.startsWith("--"));
+const positional = args.slice(1).filter((a, i, all) => !a.startsWith("--") && !(a === "en" && all[i - 1] === "--lang"));
 const config = loadConfig();
 const opts = {
   useVars: flags.has("--no-vars") ? false : flags.has("--vars") ? true : config.useVars,
@@ -60,7 +66,7 @@ const DYNAMIC_REASON = /変数 .* を参照しています|配列の sx|三項�
 
 function printDiff(file, before, after) {
   const ops = engineOf().lineDiff(before.split("\n"), after.split("\n"));
-  console.log(`--- ${file}\n+++ ${file}（変換後）`);
+  console.log(`--- ${file}\n+++ ${file}${t("（変換後）", " (converted)")}`);
   let ctx = [];
   let shown = 0;
   ops.forEach((o, idx) => {
@@ -86,8 +92,8 @@ function prettierBin() {
 }
 
 function convert(files) {
-  if (flags.has("--json")) { console.error("--json は audit だけで使えます"); process.exit(1); }
-  if (!files.length) { console.error("変換するファイルを指定してください"); process.exit(1); }
+  if (flags.has("--json")) { console.error(t("--json は audit だけで使えます", "--json works only with audit")); process.exit(1); }
+  if (!files.length) { console.error(t("変換するファイルを指定してください", "Specify the files to convert")); process.exit(1); }
   const write = flags.has("--write");
   const prettier = write && !flags.has("--no-format") ? prettierBin() : null;
   let changed = 0;
@@ -95,56 +101,66 @@ function convert(files) {
     const src = fs.readFileSync(file, "utf8");
     // .jsx / .js には型の指定（as typeof ...）を書けない
     const r = engineOf().migrate(src, { ...opts, typescript: /\.[cm]?tsx?$/.test(file) });
-    if (!r.changed) { console.log(`${file}: 変換する箇所がありません`); continue; }
+    if (!r.changed) { console.log(`${file}: ${t("変換する箇所がありません", "nothing to convert")}`); continue; }
     changed++;
     const styledCount = r.steps.filter((s) => s.kind === "styled").length;
     const refineCount = r.steps.filter((s) => s.kind === "refine").length;
-    const summary = [styledCount && `styledにした${styledCount}か所`, refineCount && `sxのまま直した${refineCount}か所`].filter(Boolean).join("、");
+    const summary = EN
+      ? [styledCount && `${styledCount} moved to styled`, refineCount && `${refineCount} fixed in sx`].filter(Boolean).join(", ")
+      : [styledCount && `styledにした${styledCount}か所`, refineCount && `sxのまま直した${refineCount}か所`].filter(Boolean).join("、");
     if (write) {
       fs.writeFileSync(file, r.code);
       let formatted = "";
       if (prettier) {
         const p = spawnSync(prettier, ["--write", file], { encoding: "utf8" });
-        formatted = p.status === 0 ? "、prettier で整形しました" : "（prettier の整形に失敗）";
+        formatted = p.status === 0 ? t("、prettier で整形しました", ", formatted with prettier") : t("（prettier の整形に失敗）", " (prettier failed to format)");
       }
-      console.log(`${file}: ${summary}を書き換えました${formatted}${r.syntaxErrors ? `（構文エラー${r.syntaxErrors}件。確認してください）` : ""}`);
+      const syntax = r.syntaxErrors ? t(`（構文エラー${r.syntaxErrors}件。確認してください）`, ` (${r.syntaxErrors} syntax errors; check the file)`) : "";
+      console.log(EN ? `${file}: wrote ${summary}${formatted}${syntax}` : `${file}: ${summary}を書き換えました${formatted}${syntax}`);
     } else {
       printDiff(file, src, r.code);
-      console.log(`${file}: ${summary}（ドライラン。書き込むには --write）`);
+      console.log(`${file}: ${summary}${t("（ドライラン。書き込むには --write）", " (dry run; add --write to write)")}`);
     }
-    if (r.notice) console.log(`  ${r.notice}`);
+    if (r.notice) console.log(`  ${msg(r.notice)}`);
     // 直した理由を、当たる解説とMUI公式のページで示す（同じ解説は1回だけ）
     const ruleIds = new Set();
     for (const s of r.steps) {
       if (s.kind === "refine") {
-        console.log(`  sxのまま${s.line}行目 <${s.tag}>: ${s.changes.join(" / ")}`);
+        console.log(`  ${t(`sxのまま${s.line}行目`, `Kept in sx, line ${s.line}`)} <${s.tag}>: ${s.changes.map(msg).join(" / ")}`);
         s.changes.forEach((c) => ruleIds.add(ruleForChange(c)));
       } else {
         ruleIds.add(ruleForStep(s));
         // styledに移すときにテーマの値へ置き換えた直書き（設定のtokens）も、何を何にしたかを出す
-        if (s.changes.length) console.log(`  styledにした${s.line}行目 <${s.tag}>: ${s.changes.join(" / ")}`);
+        const movedAt = t(`styledにした${s.line}行目`, `Moved to styled, line ${s.line}`);
+        if (s.changes.length) console.log(`  ${movedAt} <${s.tag}>: ${s.changes.map(msg).join(" / ")}`);
         s.changes.forEach((c) => ruleIds.add(ruleForChange(c)));
         // props と CSS 変数に移した値は、名前を機械的に決めている。確かめられるように、何を足したかを出す
         const moved = s.warnings.filter((w) => DYNAMIC_NOTE.test(w));
-        if (moved.length) console.log(`  styledにした${s.line}行目 <${s.tag}>: ${moved.join(" / ")}`);
+        if (moved.length) console.log(`  ${movedAt} <${s.tag}>: ${moved.map(msg).join(" / ")}`);
         if (moved.length) ruleIds.add("dynamic-sx-in-loop");
       }
     }
     for (const n of r.notes) {
-      console.log(`  注意${n}`);
+      console.log(`  ${t("注意", "Note: ")}${msg(n)}`);
       ruleIds.add(ruleForChange(n));
     }
     for (const s of r.skipped) {
-      console.log(`  残した${s.line}行目 <${s.tag}>: ${s.reasons.join(" / ") || "対象外"}`);
+      console.log(`  ${t(`残した${s.line}行目`, `Left as is, line ${s.line}`)} <${s.tag}>: ${s.reasons.map(msg).join(" / ") || t("対象外", "out of scope")}`);
       s.reasons.forEach((reason) => ruleIds.add(ruleForSkipReason(reason)));
     }
     if (!opts.dynamicProps && r.skipped.some((s) => s.reasons.some((reason) => DYNAMIC_REASON.test(reason)))) {
-      console.log("  変数で変わる値は、--props を付けると styled に移せます（条件で切り替わる値は props と variants、文字列の値は CSS 変数）");
+      console.log(t("  変数で変わる値は、--props を付けると styled に移せます（条件で切り替わる値は props と variants、文字列の値は CSS 変数）", "  Add --props to move values that change with variables to styled (conditional values become props and variants, string values become CSS variables)"));
     }
-    for (const id of ruleIds) if (id) console.log(`  ${ruleLine(rules, id)}`);
+    for (const id of ruleIds) if (id) console.log(`  ${EN ? ruleLineEn(id) : ruleLine(rules, id)}`);
     console.log("");
   }
-  if (!write && changed) console.log("ファイルは変更していません。内容を確認したら --write を付けて実行してください。");
+  if (!write && changed) console.log(t("ファイルは変更していません。内容を確認したら --write を付けて実行してください。", "No files were changed. Review the output, then run again with --write."));
+}
+
+function ruleLineEn(id) {
+  const r = rules[id];
+  if (!r) return "";
+  return `Guide: ${r.title} (${r.file})${r.refs[0] ? `  MUI docs: ${r.refs[0].url}` : ""}`;
 }
 
 // 対象のプロジェクトで最初に1回実行する。設定を作り、手で行う残りの手順を、そのまま貼れる形で表示する。
@@ -217,6 +233,6 @@ else if (cmd === "check") delegate("check-changes.mjs");
 else if (cmd === "init") init();
 else if (cmd === "modernize") delegate("modernize.mjs");
 else {
-  console.log("使い方: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | convert <file...> [--write] [--all] [--props] [--vars | --no-vars] [--after-imports] | check [--staged | --range <ref>]");
+  console.log(`${t("使い方", "Usage")}: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | convert <file...> [--write] [--all] [--props] [--vars | --no-vars] [--after-imports] [--lang en] | check [--staged | --range <ref>]`);
   process.exit(cmd ? 1 : 0);
 }
