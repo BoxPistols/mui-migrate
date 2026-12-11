@@ -232,8 +232,20 @@ export function renderPage(id, { shift = 0 } = {}) {
   const pageUrl = urls[id];
   if (!pageUrl) throw new Error(`公式サイトのURLが分かりません: ${id}`);
 
+  // 公式サイトがidを付けるのはh2とh3だけ。ページの題（h1）にはidを付けず、同じ名前の数にも入れない。h4・h5・h6にも付けない
+  // （Alertのページのh4「Filled」にidが無いことを、公式サイトのHTMLで確かめた）。
+  // h4から下の見出しのデモは、すぐ上のh2かh3の位置へつなぐ（liveが公式サイトの位置、keyが本の中で見出しを見分ける名前）
   const usedHashes = new Set();
-  const hashes = page.fp.headings.map((h) => muiHash(h.text, usedHashes));
+  const deepHashes = new Set();
+  let near = "";
+  const hashes = page.fp.headings.map((h) => {
+    if (h.level === 1) return { key: "", live: "" };
+    if (h.level <= 3) {
+      near = muiHash(h.text, usedHashes);
+      return { key: near, live: near };
+    }
+    return { key: `deep:${muiHash(h.text, deepHashes)}`, live: near };
+  });
   let index = -1;
   let currentHash = "";
   let fence = null;
@@ -261,8 +273,8 @@ export function renderPage(id, { shift = 0 } = {}) {
     const heading = line.match(/^(#{1,6}) (.*)$/);
     if (heading) {
       index += 1;
-      currentHash = index === 0 ? "" : hashes[index] ?? "";
-      out.push(`${"#".repeat(Math.min(6, heading[1].length + shift))} ${heading[2]}${OPEN}H${id}#${hashes[index] ?? ""}${CLOSE}`);
+      currentHash = hashes[index]?.live ?? "";
+      out.push(`${"#".repeat(Math.min(6, heading[1].length + shift))} ${heading[2]}${OPEN}H${id}#${hashes[index]?.key ?? ""}${CLOSE}`);
       continue;
     }
     const open = line.match(/^(\s*):::(info|success|warning|error|annot)\s*$/);
