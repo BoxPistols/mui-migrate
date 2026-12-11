@@ -344,7 +344,7 @@ export const stateTheme = createTheme({
 
 MD3の文字の段階は、display、headline、title、body、labelの5つの役割に、それぞれlarge、medium、smallの3つの大きさを持つ15のスタイルです。Material 3 Expressiveで、太さを上げた強調のスタイル15個が足されました（https://m3.material.io/styles/typography/type-scale-tokens ）。MUIの`typography`は、h1〜h6、subtitle1・2、body1・2、button、caption、overlineの13のバリアントです。
 
-基準の15のスタイルの値は次のとおりです（Material Webの`_md-sys-typescale.scss`）。字体は、display・headlineがbrand、title・body・labelがplainで、どちらも既定はRobotoです。
+基準の15のスタイルの値は次のとおりです（Material Webの`_md-sys-typescale.scss`）。字体は、display・headline・title largeがbrand、title medium・title small・body・labelがplainで、どちらも既定はRobotoです。
 
 | MD3のスタイル | 大きさ | 行の高さ | 太さ | 近いMUIのバリアント（既定の大きさ） |
 | --- | --- | --- | --- | --- |
@@ -507,7 +507,7 @@ MD3の部品の寸法と、v9.6.0の近い部品の寸法を並べました。MD
 | Navigation rail | 画面の横に縦に並ぶナビゲーション | 無い | Drawerか、Listで作る |
 | Segmented button（outlined） | 高さ40px、角は完全な丸、選択中の地はsecondary container | ToggleButtonGroup | 角は`shape.borderRadius`、選択中の地は`text.primary`を`selectedOpacity`の濃さで |
 | Chip（filter chip） | 高さ32px、角8px | Chip | 高さ32px、角16px |
-| TextField（outlined） | 高さ56px、角4px、枠はoutline | TextField（`outlined`） | 高さ56px、角4px、枠は`rgba(0, 0, 0, 0.23)` |
+| TextField（outlined） | 高さ56px（上下の余白16pxずつと、行の高さ24px）、角4px、枠はoutline | TextField（`outlined`） | 高さ56px、角4px、枠は`rgba(0, 0, 0, 0.23)` |
 | Switch | 溝52×32px、つまみはオフで16px、オンで24px | Switch | 溝34×14px、つまみ20px（全体は58×38px） |
 | Slider | 溝の高さ4px、つまみ20px | Slider | 溝の高さ4px、つまみ20px |
 | Menu | 角4px、地はsurface container、高さ2 | Menu | 角4px、地は`background.paper`、`elevation`8 |

@@ -37,7 +37,7 @@ For how this compares with the other methods (sx, styled, the theme, props/CSS v
 The correct example uses the following:
 
 - `theme.vars.palette.…`: refers to colors in a CSS-variables theme. It follows the switch between light and dark (see the Q&A entry "Should I use theme.vars or theme.palette?")
-- `shouldForwardProp`: keeps props added only for styling, such as `late`, from being passed to the underlying component (Chip) or to the HTML. If they are passed, the browser warns about an unknown attribute
+- `shouldForwardProp`: keeps props added only for styling, such as `late`, from being passed to the underlying component (Chip) or to the HTML. If they are passed, React warns that a non-boolean attribute received `true`
 - `variants`: switches the style by prop value. The `style` is applied on top only when the condition matches
 - `as React.CSSProperties`: the TypeScript type of `style` does not know custom CSS variable names such as `--progress`, so this cast makes the types match
 

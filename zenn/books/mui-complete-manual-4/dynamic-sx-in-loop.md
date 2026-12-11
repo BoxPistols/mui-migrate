@@ -33,7 +33,7 @@ sxがループの変数（行のデータ）を参照しているときは、自
 正解例に出てくる書き方は次のとおりです。
 
 - `theme.vars.palette.…`：CSS変数のテーマで色を参照する書き方です。ライトとダークの切り替えに追従します（Q&Aの「theme.varsとtheme.paletteは、どちらを使いますか」を参照）
-- `shouldForwardProp`：`late`のように見た目のためだけに足したpropsを、元の部品（Chip）やHTMLに渡さないための指定です。渡すと、知らない属性としてブラウザの警告が出ます
+- `shouldForwardProp`：`late`のように見た目のためだけに足したpropsを、元の部品（Chip）やHTMLに渡さないための指定です。渡すと、真偽値でない属性に`true`が渡されたという警告をReactが出します
 - `variants`：propsの値ごとに見た目を切り替える設定です。条件に合ったときだけ`style`が重なります
 - `as React.CSSProperties`：TypeScriptの`style`の型は`--progress`のような自分で決めたCSS変数の名前を知らないので、型を合わせるために付けます
 
