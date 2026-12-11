@@ -231,7 +231,7 @@ const theme = createTheme({
 });
 ```
 
-`light`か`dark`を自分で渡した色は、渡したキーが計算されません。色のオブジェクト（`@mui/material/colors`の`teal`など）を渡したときも、`light`には`300`、`dark`には`700`の段が使われ、`tonalOffset`は使われません。
+`light`か`dark`を自分で渡した色は、渡したキーが計算されません。色のオブジェクト（`@mui/material/colors`の`teal`など）を渡したときも、`light`には`300`、`dark`には`700`の段（`secondary`だけは`A200`と`A700`）が使われ、`tonalOffset`は使われません。
 
 ## `palette.getContrastText`
 

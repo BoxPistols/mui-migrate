@@ -292,7 +292,7 @@ export default function Durations() {
 
 ### `transitions.duration.shorter`
 
-既定値は`200`です。キーボードでフォーカスしたときに点滅するリップル（`focusRipple`）の1回の長さ、Tooltipの吹き出しが出入りする長さ、InputLabelの動き（既定のテーマの浮き上がるラベルの位置と大きさの変化と、色の変化）、InputBaseのプレースホルダーの表示の変化、InputとFilledInputの下線と地の色の変化、TableSortLabelの矢印、SpeedDialActionなどに使われます。
+既定値は`200`です。キーボードでフォーカスしたときに点滅するリップル（`focusRipple`）が現れるときの長さ（点滅の1周は2500msで固定）、Tooltipの吹き出しが出入りする長さ、InputLabelの動き（既定のテーマの浮き上がるラベルの位置と大きさの変化と、色の変化）、InputBaseのプレースホルダーの表示の変化、InputとFilledInputの下線と地の色の変化、TableSortLabelの矢印、SpeedDialActionなどに使われます。
 
 ### `transitions.duration.short`
 
@@ -310,7 +310,7 @@ Collapseの`timeout`の既定値も300msですが、これはテーマではな�
 
 ### `transitions.duration.enteringScreen`
 
-既定値は`225`です。画面に入ってくるものの長さです。Fade、Slide、Zoomの入るときの既定の長さで、これらを使うDialog、Drawer、Snackbar、SwipeableDrawer、SpeedDial、Badgeの表示も、この長さになります。
+既定値は`225`です。画面に入ってくるものの長さです。Fade、Slide、Zoomの入るときの既定の長さで、これらを使うDialog、Drawer、SwipeableDrawer、SpeedDialの表示も、この長さになります。SnackbarはGrowにこの長さを渡し、Badgeは自分の`transition`にこの長さを書いています。
 
 ### `transitions.duration.leavingScreen`
 

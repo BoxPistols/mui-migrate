@@ -22,7 +22,7 @@ title: "テーマのキー：palette.secondary"
 
 一方で、次のpropは`primary`と`secondary`の2つしか選べません。error、warning、info、successの色は使えないので、2つ目の色が要るときは`secondary`を使います。
 
-- Tabsの`indicatorColor`と`textColor`（`textColor`は、Tabsが中のTabに渡します）
+- Tabsの`indicatorColor`と`textColor`（`textColor`は`inherit`も選べます。Tabsが中のTabに渡します）
 - PaginationとPaginationItemの`color`（このほかに`standard`も選べます）
 
 ## `palette.secondary.main`
@@ -53,6 +53,7 @@ v9.6.0の部品で各色の`light`を読むのはAlertだけで、Alertの`color
 
 - `color="secondary"`のChipの中に置いたAvatarの地。文字は`palette.secondary.contrastText`です（上の見本の「AK」）
 - `variant="contained"`で`color="secondary"`のButton、`color="secondary"`のFabとPaginationItem（選択中）に、ポインターを乗せたときの地
+- `color="secondary"`の`filled`のChipのうち、押せるものにポインターを乗せたときとフォーカスしたとき、削除できるものにフォーカスしたときの地
 - `variant="contained"`で`color="secondary"`のButtonGroupの、Buttonの間の区切りの線
 
 ## `palette.secondary.contrastText`

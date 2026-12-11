@@ -262,7 +262,7 @@ v9.6.0のChipは、`color`の地の色（`main`）と文字の色（`contrastTex
 
 {{demo practice-variants/ChipSoft}}
 
-上の`COLORS`に`warning`を入れていないのは、`warning.dark`（ライトでは`#e65100`）を`warning.main`の12%の地に置くと、コントラスト比が約3.3で、通常の大きさの文字の基準の4.5に届かないためです（v9.6.0の既定の色で計算しました）。ほかの5つの色の`dark`は4.6〜6.8です。`warning`の`soft`を使うときは、文字の色に`warning.dark`より暗い色を書きます。
+上の`COLORS`に`warning`を入れていないのは、`warning.dark`（ライトでは`#e65100`）を`warning.main`の12%の地に置くと、コントラスト比が約3.3で、通常の大きさの文字の基準の4.5に届かないためです（v9.6.0の既定の色で計算しました）。ほかの5つの色の`dark`は4.7〜6.8です。`warning`の`soft`を使うときは、文字の色に`warning.dark`より暗い色を書きます。
 
 ### 2つの書き方：`components.MuiChip.variants`と`styleOverrides.root.variants`
 
@@ -449,7 +449,7 @@ export const theme = createTheme({
 
 見本のコードの要点は3つです。
 
-- `status`と`size`は、`shouldForwardProp`でDOMに渡さないようにしています。`styled()`にHTMLの要素を渡したときの既定の判定では、`size`は`input`や`select`の属性の名前として正しいので、`span`の属性として書き出されます（「実践：RowやCenterのような部品を切り出す」）
+- `status`と`size`は、`shouldForwardProp`でDOMに渡さないようにしています。`styled()`にHTMLの要素を渡したときの既定の判定では、`size`は`input`や`select`の属性の名前として正しいと判定され、DOMに渡されます（「実践：RowやCenterのような部品を切り出す」）。Reactが`span`に書き出すのは`size`が1以上の数のときだけで、`'sm'`や`'md'`では属性は出ませんが、見た目のためのpropはDOMに渡さない形にそろえています
 - `size`を渡さないときも`md`の見た目にするため、`md`の`props`は関数で`size === undefined || size === 'md'`と書いています。オブジェクトの`{ size: 'md' }`は、`size`を渡さないときは一致しません。`styled()`だけで作った部品には、既定値を埋めた`ownerState`が無いためです
 - 色は`(theme.vars ?? theme).palette`から読んでいます。CSSテーマ変数を有効にしたテーマでは、ダークの配色で色が切り替わります
 

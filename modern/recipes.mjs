@@ -191,10 +191,19 @@ export function resolve(params = {}) {
   return p;
 }
 
-// createTheme(元の設定, ここが返すもの) の形で重ねる ThemeOptions
+// 元の設定の上に重ねるThemeOptions。createTheme()には、themeArgs(元の設定, ここが返すもの)の並びで渡す
 export function buildOptions(params = {}) {
   const p = resolve(params);
   return RECIPES.filter((r) => p.recipes.includes(r.id)).reduce((acc, r) => merge(acc, r.build(p)), {});
+}
+
+// createTheme()に渡す引数の並びを作る。
+// transitions.create()の既定の長さは、1つめの引数のtransitionsで決まる。2つめ以降に書くとdurationの値は変わるが、
+// 長さを渡さずにcreate()を呼ぶ部品（Paperの影、Chipの地の色など）は元の長さのまま残る。そのためtransitionsだけは1つめに入れる
+export function themeArgs(base = {}, options = buildOptions()) {
+  const { transitions, ...rest } = options;
+  if (!transitions) return [base, options];
+  return [{ ...base, transitions: { ...base.transitions, ...transitions } }, rest];
 }
 
 const KEY = /^[A-Za-z_$][\w$]*$/;
@@ -218,6 +227,11 @@ export function toSource(params = {}) {
   const enhance = p.recipes.includes("compact") && p.density === "enhance";
   const used = RECIPES.filter((r) => p.recipes.includes(r.id));
   const imports = ["createTheme", ...(enhance ? ["unstable_enhanceDensity as enhanceDensity"] : []), "type ThemeOptions"];
+  const options = buildOptions(p);
+  // 動きの長さを含むときは、書き出す関数もthemeArgs()と同じ並びで渡す
+  const layered = options.transitions
+    ? "createTheme({ ...base, transitions: { ...base.transitions, ...transitions } }, rest)"
+    : "createTheme(base, modernThemeOptions)";
   return [
     "// mui-migrate modernize が作ったテーマの設定。MUIの既定の見た目を、情報の多い画面に合う形へ寄せる。",
     "// 入っているレシピ:",
@@ -225,13 +239,17 @@ export function toSource(params = {}) {
     "// 値を変えたいときは、このファイルを直すか、mui-migrate modernize を別の指定で実行し直す",
     `import { ${imports.join(", ")} } from '@mui/material/styles';`,
     "",
-    `export const modernThemeOptions: ThemeOptions = ${print(buildOptions(p), 0)};`,
+    `export const modernThemeOptions: ThemeOptions = ${print(options, 0)};`,
     "",
     "// 自分のテーマの設定（色やフォント）を渡すと、その上にこの設定を重ねたテーマを返す",
     "export function createModernTheme(base: ThemeOptions = {}) {",
-    enhance
-      ? `  return enhanceDensity(createTheme(base, modernThemeOptions), { touchTarget: ${p.touchTarget} });`
-      : "  return createTheme(base, modernThemeOptions);",
+    ...(options.transitions
+      ? [
+          "  // transitions.create()の既定の長さは、createTheme()の1つめの引数で決まる。2つめ以降に書いても変わらないので、transitionsだけは1つめに入れる",
+          "  const { transitions, ...rest } = modernThemeOptions;",
+        ]
+      : []),
+    enhance ? `  return enhanceDensity(${layered}, { touchTarget: ${p.touchTarget} });` : `  return ${layered};`,
     "}",
     "",
   ].join("\n");

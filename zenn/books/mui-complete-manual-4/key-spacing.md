@@ -189,6 +189,7 @@ v9.6.0の部品のスタイルで`theme.spacing()`を呼んでいるところは
 | AccordionSummary | 内側の余白`theme.spacing(0, 2)` | 上下0、左右16px |
 | AccordionDetails | 内側の余白`theme.spacing(1, 2, 2)` | 上8px、左右16px、下16px |
 | Toolbar | 左右の余白（`disableGutters`でないとき） | 16px。幅600px以上で24px |
+| Container | 左右の余白（`disableGutters`でないとき）。実装は`@mui/system`の側にあります | 16px。幅600px以上で24px |
 | ListItemIcon | 最小の幅`theme.spacing(4.5)` | 36px |
 | MenuItem | 直後に置いた`Divider`の上下の外側の余白 | 8px |
 | Tab | アイコンと文字の間（`iconPosition`が`start`・`end`のとき） | 8px |

@@ -17,7 +17,7 @@ const LayerStage = styled('div')({
 });
 
 // 何番めの箱か（--step）で位置をずらす。いちばん上に来る箱は、frontで色を変えて見分ける
-const LayerCard = styled('div', { shouldForwardProp: (prop) => prop !== 'front' })<{ front?: boolean }>(({ theme }) => ({
+const LayerCard = styled('div', { shouldForwardProp: (prop) => prop !== 'front' && prop !== 'sx' })<{ front?: boolean }>(({ theme }) => ({
   position: 'absolute',
   top: `calc(var(--step) * ${STEP}px)`,
   left: `calc(var(--step) * ${STEP}px)`,

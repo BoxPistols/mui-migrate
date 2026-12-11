@@ -150,7 +150,7 @@ export default function StyledVariants() {
 
 見本のコードの要点は3つです。
 
-- `status`と`size`は、`shouldForwardProp`でDOMに渡さないようにしています。`styled()`にHTMLの要素を渡したときの既定の判定では、`size`は`input`や`select`の属性の名前として正しいので、`span`の属性として書き出されます（「実践：RowやCenterのような部品を切り出す」）
+- `status`と`size`は、`shouldForwardProp`でDOMに渡さないようにしています。`styled()`にHTMLの要素を渡したときの既定の判定では、`size`は`input`や`select`の属性の名前として正しいと判定され、DOMに渡されます（「実践：RowやCenterのような部品を切り出す」）。Reactが`span`に書き出すのは`size`が1以上の数のときだけで、`'sm'`や`'md'`では属性は出ませんが、見た目のためのpropはDOMに渡さない形にそろえています
 - `size`を渡さないときも`md`の見た目にするため、`md`の`props`は関数で`size === undefined || size === 'md'`と書いています。オブジェクトの`{ size: 'md' }`は、`size`を渡さないときは一致しません。`styled()`だけで作った部品には、既定値を埋めた`ownerState`が無いためです
 - 色は`(theme.vars ?? theme).palette`から読んでいます。CSSテーマ変数を有効にしたテーマでは、ダークの配色で色が切り替わります
 

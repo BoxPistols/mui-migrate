@@ -149,7 +149,7 @@ export function TaskList({ initialTasks }: { initialTasks: Task[] }) {
 
 - `onClose`で`open`を`false`にしないと、EscapeやBackdropを押しても閉じません。逆に`reason`を見ずに閉じると、Snackbarは画面のどこを押しても消えます
 - 無効のButtonに直接Tooltipを付けると、hoverしても出ません。`span`で包みます
-- 題の要素に`id`を付け忘れると、`aria-labelledby`が何も指さず、読み上げでダイアログの名前が出ません
+- 題にDialogTitle以外の要素を使うときは、その要素に`id`を付けます。付け忘れると、`aria-labelledby`が何も指さず、読み上げでダイアログの名前が出ません。DialogTitleは、Dialogの`aria-labelledby`の値を自分の`id`に使うので、`id`を書かなくても結び付きます
 
 ## 確かめ方
 

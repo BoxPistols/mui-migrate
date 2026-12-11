@@ -253,6 +253,10 @@ const finalTheme = createTheme({
 
 テーマでコンポーネントをカスタマイズした場合でも、`sx`のpropでさらに上書きできます。`sx`のpropのほうがCSSの詳細度が高いためです。テーマの中で実験的な`sx`の構文を使っている場合も同じです。
 
+:::annot
+補足：v9.6.0では、`sx`のスタイルと`styleOverrides`のスタイルは同じ1つのクラスに書き出され、`sx`のほうが後ろに置かれます。`styleOverrides`の側で`&.Mui-disabled`のように詳細度を上げた指定には、`sx`の同じプロパティは勝ちません（根拠：MUI v9.6.0で描いたCSS）。
+:::
+
 ## テーマの変数（Theme variables）
 
 すべてのコンポーネントのインスタンスの見た目を上書きするもう1つの方法は、[テーマの設定の変数](/material-ui/customization/theming/#theme-configuration-variables)を調整することです。

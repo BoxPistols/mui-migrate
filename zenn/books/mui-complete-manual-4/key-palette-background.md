@@ -108,7 +108,7 @@ export default function WhereItShows() {
 - MobileStepperの地
 - `stickyHeader`のTableの見出しのセル（TableCell）の地
 - AvatarGroupの各Avatarの周りの2pxの枠。重なったAvatarの間を、地の色で切り離して見せます
-- 画像も文字も無いAvatar（`colorDefault`）のアイコンの色
+- 画像を表示していないAvatar（`colorDefault`）の文字とアイコンの色
 - SnackbarContentの地と文字。CSSテーマ変数を使わないとき、地はこの色を反対の明るさに寄せた色（ライトで`0.8`、ダークで`0.98`）で、文字はその地から`getContrastText()`で決めます
 - テーマに`focusVisible`を指定したときの、Alert（`filled`）、AppBar、SnackbarContentの中のフォーカスの輪の外側の色
 

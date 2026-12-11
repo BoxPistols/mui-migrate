@@ -139,7 +139,9 @@ export const resetOptions: ThemeOptions = {
 
 // 自分のテーマの設定（色やフォント）を渡すと、その上にリセットを重ねたテーマを返す
 export function createResetTheme(base: ThemeOptions = {}) {
-  return createTheme(base, resetOptions);
+  // transitions.create()の既定の長さは、createTheme()の1つめの引数で決まる。2つめ以降に書いても変わらないので、transitionsだけは1つめに入れる
+  const { transitions, ...rest } = resetOptions;
+  return createTheme({ ...base, transitions: { ...base.transitions, ...transitions } }, rest);
 }
 ```
 
@@ -167,7 +169,7 @@ export default function App() {
 
 `spacing`のレシピは、ほかの章では扱っていない1つの設定です。CardContentは、最後の子のとき下のpaddingを24pxにします（上と左右は16px）。業務の画面ではカードの上下の余白をそろえたいことが多いので、16pxにしています。
 
-次の見本は、このテーマのライトとダークです。ダークのテーマは`createTheme({ palette: { mode: 'dark' } }, resetOptions)`で作っています。
+次の見本は、このテーマのライトとダークです。ダークのテーマは`createResetTheme({ palette: { mode: 'dark' } })`で作っています。
 
 {{demo reset-apply/LightDark}}
 
@@ -175,12 +177,11 @@ export default function App() {
 
 ### createTheme(base, reset)
 
-`createTheme()`は、1つめの引数のあとに渡したものを、順に深く重ねます（後ろが勝ちます）。すでにあるテーマの設定を1つめ、リセットを2つめに渡すと、色やフォントを保ったまま、リセットの設定が上に乗ります。
+`createTheme()`は、1つめの引数のあとに渡したものを、順に深く重ねます（後ろが勝ちます）。すでにあるテーマの設定を1つめ、リセットを2つめに渡すと、色やフォントを保ったまま、リセットの設定が上に乗ります。上の`createResetTheme()`が、この形で重ねています。
 
 ```ts
-import { createTheme } from '@mui/material/styles';
 import type { ThemeOptions } from '@mui/material/styles';
-import { resetOptions } from './theme/reset';
+import { createResetTheme } from './theme/reset';
 
 // プロジェクトにすでにあるテーマの設定
 const base: ThemeOptions = {
@@ -189,7 +190,7 @@ const base: ThemeOptions = {
   typography: { fontFamily: 'system-ui, sans-serif' },
 };
 
-export const theme = createTheme(base, resetOptions);
+export const theme = createResetTheme(base);
 ```
 
 重なり方は次のとおりです。
@@ -197,6 +198,7 @@ export const theme = createTheme(base, resetOptions);
 - オブジェクトは、キーごとに重なる。`base`の`typography.fontFamily`は残り、`typography.button`だけがリセットの値になる
 - `components.MuiButton`のように、両方に同じ部品があるときも、`defaultProps`と`styleOverrides`のキーごとに重なる
 - 配列（`shadows`）と関数（`styleOverrides`の中の`({ theme }) => …`）は、丸ごと置き換わる。`base`の`components.MuiChip.styleOverrides.root`が関数なら、リセットの関数に置き換わる
+- `transitions`だけは、2つめに渡さず、1つめの設定に入れてから渡す。`createTheme()`は1つめの引数から`transitions.create()`を作るので、2つめ以降に書いた`duration.standard`は、長さを渡さずに`create()`を呼ぶ部品（Paperの影、Chipの地の色の変化など）に効かず、300msのまま残る。`createResetTheme()`が`transitions`を取り出して1つめに入れているのは、このため
 
 `base`のほうを優先したい設定（たとえば`base`で決めたCardの`variant`）があるときは、3つめの引数に渡します。
 
@@ -204,9 +206,11 @@ export const theme = createTheme(base, resetOptions);
 import { createTheme } from '@mui/material/styles';
 import { resetOptions } from './theme/reset';
 
+const { transitions, ...reset } = resetOptions;
+
 export const theme = createTheme(
-  { palette: { primary: { main: '#00695c' } } },
-  resetOptions,
+  { palette: { primary: { main: '#00695c' } }, transitions },
+  reset,
   { components: { MuiCard: { defaultProps: { variant: 'elevation' } } } },
 );
 ```
@@ -239,7 +243,7 @@ const resetWithoutSize: ThemeOptions = {
   },
 };
 
-export const theme = enhanceDensity(createTheme({}, resetWithoutSize), { touchTarget: 32 });
+export const theme = enhanceDensity(createTheme(resetWithoutSize), { touchTarget: 32 });
 ```
 
 ## 1つずつ入れる順と、確かめること
@@ -293,7 +297,7 @@ node <mui-migrateの場所>/cli/mui-migrate.mjs modernize
 node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --out src/theme/modern.ts
 ```
 
-書いたファイルは、`modernThemeOptions`（`ThemeOptions`）と、`createModernTheme(base)`の関数をexportします。`createModernTheme`は、上の`createResetTheme`と同じく`createTheme(base, modernThemeOptions)`を返します。
+書いたファイルは、`modernThemeOptions`（`ThemeOptions`）と、`createModernTheme(base)`の関数をexportします。`createModernTheme`は、上の`createResetTheme`と同じ形で、`base`の上に`modernThemeOptions`を重ねたテーマを返します。
 
 ```ts
 import { createModernTheme } from './theme/modern';

@@ -390,7 +390,7 @@ theme.palette.mode; // 'dark'
 
 ## CSSテーマ変数を使わないテーマの`colorSchemes`
 
-`cssVariables`を付けずに`colorSchemes`を渡すと、テーマは`colorSchemes`と`defaultColorScheme`を持ちますが、中身は`palette`だけで、`opacity`と`overlays`はありません。部品ごとの色（`palette.Alert`など）も作られません。CSS変数も作られないので、配色の切り替えはテーマを作り直して行います。
+`cssVariables`を付けずに`colorSchemes`を渡すと、テーマは`colorSchemes`と`defaultColorScheme`を持ちますが、中身は`palette`だけで、`opacity`と`overlays`はありません。部品ごとの色（`palette.Alert`など）も作られません。CSS変数も作られないので、配色が変わると、`ThemeProvider`がその配色の`palette`をテーマに重ねて、部品を描き直します。
 
 ## 型
 
@@ -420,7 +420,7 @@ interface CssVarsTheme extends ColorSystem {
 
 `createTheme()`の`colorSchemes`に渡す型は`ColorSystemOptions`で、`palette`、`opacity`、`overlays`のどれも省けます。`opacity`は`Partial<Opacity>`なので、キーを1つだけ渡せます。
 
-`theme.colorSchemes`や`theme.opacity`を型のうえで読むには、`CssThemeVariables`を広げて、CSSテーマ変数を使うことを宣言します。
+`theme.colorSchemes`や`theme.vars`を型のうえで読むには、`CssThemeVariables`を広げて、CSSテーマ変数を使うことを宣言します。`opacity`と`overlays`は、広げても`Theme`の型の直下には入りません。`theme.vars.opacity`か`theme.colorSchemes.light?.opacity`で読みます。
 
 ```ts
 declare module '@mui/material/styles' {

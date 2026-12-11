@@ -313,7 +313,8 @@ v9.6.0の部品では、次のところに使われます。
 
 フォーカスしたときの地の濃さです。既定値は、ライトとダークのどちらも`0.12`です。
 
-- `color`を指定した押せるChipにフォーカスしたときの地。`palette[color].main`に掛けます
+- `variant="outlined"`で`color`を指定した押せるChipにフォーカスしたときの地。`palette[color].main`に掛けます（`filled`のChipは`palette[color].dark`が地になり、この値を使いません）
+- `variant="outlined"`で`color`を指定したPaginationの選択中のページに、ポインターを乗せたときとフォーカスしたとき。`activatedOpacity`に足します
 - 選択中のListItemButton、MenuItem、PaginationItem、Autocompleteの候補にフォーカスしたとき。`selectedOpacity`に足します
 - `color="default"`の、削除できるChipと押せるChipにフォーカスしたとき。`selectedOpacity`に足し、`palette.action.selected`の濃さを置き換えます
 - CardActionAreaにフォーカスしたときに重ねる層の透明度
@@ -324,7 +325,7 @@ v9.6.0の部品では、次のところに使われます。
 
 v9.6.0の部品で使うのは2つです。
 
-- `variant="outlined"`で`color`を指定したPaginationの、選択中のページの地。`palette[color].main`に掛けます。ポインターを乗せると、`hoverOpacity`を足します
+- `variant="outlined"`で`color`を指定したPaginationの、選択中のページの地。`palette[color].main`に掛けます。ポインターを乗せたときとフォーカスしたときは、`focusOpacity`を足します
 - `enableTrackSlot`を付けたCircularProgressの、輪の下に敷く線の透明度
 
 ## 変え方

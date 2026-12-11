@@ -422,10 +422,11 @@ interface RowProps {
   wrap?: boolean;
 }
 
-const OWN_PROPS = ['gap', 'align', 'justify', 'wrap'];
+// shouldForwardPropを自分で書くと、この関数だけで判定される。sxとasがDOMの属性として出ないように、一緒に外す
+const NOT_FORWARDED = ['gap', 'align', 'justify', 'wrap', 'sx', 'as'];
 
 export const Row = styled('div', {
-  shouldForwardProp: (prop) => !OWN_PROPS.includes(prop as string),
+  shouldForwardProp: (prop) => !NOT_FORWARDED.includes(prop as string),
 })<RowProps>(({ theme, gap = 1, align = 'center', justify = 'flex-start', wrap = false }) => ({
   display: 'flex',
   gap: theme.spacing(gap),
@@ -435,7 +436,9 @@ export const Row = styled('div', {
 }));
 ```
 
-`shouldForwardProp`を書かないと、v9.6.0の`styled()`は、HTMLの要素（`'div'`など）に対してEmotionの既定の判定を使います。この判定は、HTMLやSVGの属性として正しい名前のpropをDOMに渡します。`gap`・`align`・`justify`は渡されませんが、`wrap`と`direction`は属性の名前として正しいと判定され、`div`の属性として書き出されます（`@emotion/is-prop-valid`で確かめました）。`styled()`に`slot: 'Root'`を渡したときは、`ownerState`・`theme`・`sx`・`as`・`classes`のほかはすべてDOMに渡されます。どちらの場合も、自分で決めたpropは`shouldForwardProp`で外します。
+`shouldForwardProp`を書かないと、v9.6.0の`styled()`は、HTMLの要素（`'div'`など）に対してEmotionの既定の判定を使います。この判定は、HTMLやSVGの属性として正しい名前のpropをDOMに渡します。`gap`・`align`・`justify`は渡されませんが、`wrap`と`direction`は属性の名前として正しいと判定され、DOMに渡されます（`@emotion/is-prop-valid`で確かめました）。文字の`direction`は`div`の属性として書き出され、真偽値の`wrap`はReactが属性を書き出さずに警告を出します。`styled()`に`slot: 'Root'`を渡したときは、`ownerState`・`theme`・`sx`・`as`・`classes`のほかはすべてDOMに渡されます。どちらの場合も、自分で決めたpropは`shouldForwardProp`で外します。
+
+`shouldForwardProp`を自分で書くと、上の既定の判定は使われず、書いた関数だけで判定されます。自分のpropだけを外す関数にすると、`sx`と`as`もDOMに渡り、`sx="[object Object]"`のような属性として出ます（`as`は要素を変えなくなります）。上の`Row`のように、`sx`と`as`も一緒に外します。外しても、`sx`のスタイルと`as`での要素の切り替えは働きます。
 
 `styled()`で作った部品は、要素を変えるときに`component`ではなく`as`のpropを使います（`<Row as="ul">`）。`sx`は、`styled()`の部品にもそのまま渡せます。
 
@@ -473,7 +476,7 @@ declare module '@mui/material/styles' {
 const AppRowRoot = styled('div', {
   name: 'AppRow',
   slot: 'root',
-  shouldForwardProp: (prop) => prop !== 'density',
+  shouldForwardProp: (prop) => prop !== 'density' && prop !== 'sx' && prop !== 'as',
 })<AppRowProps>({
   display: 'flex',
   alignItems: 'center',

@@ -349,7 +349,9 @@ export const TaskPanel = styled('aside')(({ theme }) => ({
 
 ### 余白の単位
 
-`spacing`は関数で、名前の付いたキーを足す形ではありません。余白の段を名前で使いたいときは、数の配列を渡して添字で選ぶか、「実践：Tailwindの書き方との対応」の方法で単位を決めます（「テーマのキー：spacing」）。
+`spacing`は関数で、`palette`のように名前の付いたキーを足して`sx`から使う形ではありません。余白の段を選びたいときは、数の配列を渡して添字で選ぶか、「実践：Tailwindの書き方との対応」の方法で単位を決めます（「テーマのキー：spacing」）。
+
+`spacing`に文字も受け取る関数を渡すと、`theme.spacing('sm')`のように名前で呼べます。v9.6.0の`@mui/system`には、この名前を型に登録するための`SpacingKeyOverrides`があります。ただし型だけの仕組みで、名前を値に直す関数は自分で書きます。`sx`の`p: 'sm'`は`theme.spacing()`を通らず、`padding: sm`のまま出るので、名前で書けるのは`styled()`の中などで`theme.spacing()`を呼ぶところだけです。
 
 ### 独自のキー
 

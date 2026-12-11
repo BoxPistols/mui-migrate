@@ -20,7 +20,7 @@ v9.6.0の部品のソースには、`color`や`severity`のpropと関係なく`p
 
 Alertは、`severity`で色とアイコンを決めます。`severity="warning"`では、警告の三角のアイコン（`ReportProblemOutlined`）が付きます。`color="warning"`を指定すると、アイコンは`severity`のまま、色だけが`palette.warning`になります。
 
-`color`のpropで`warning`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、Typographyです。PaginationとTabsでは選べません。
+`color`のpropで`warning`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、ToggleButtonGroup、Typographyです。PaginationとTabsでは選べません。
 
 ## `palette.warning.main`
 
@@ -52,17 +52,20 @@ v9.6.0で各色の`light`を読むのはAlertだけです。`severity="warning"`
 次のところに出ます。
 
 - `variant="contained"`で`color="warning"`のButtonと、`color="warning"`のFabに、ポインターを乗せたときの地
+- `color="warning"`の`filled`のChipのうち、押せるものにポインターを乗せたときとフォーカスしたとき、削除できるものにフォーカスしたときの地
 - ダークのときの、`variant="filled"`で`severity="warning"`のAlertの地。ダークでは`main`ではなく`dark`が地になります
 
 ## `palette.warning.contrastText`
 
 `main`の上に置く文字の色です。既定値は、ライトが`#fff`、ダークが`rgba(0, 0, 0, 0.87)`です。
 
-`color="warning"`のButton（`contained`）、Chip、Fab、Badgeの文字とアイコン、`variant="filled"`のAlertの文字が、この色です。
+`color="warning"`のButton（`contained`）、Chip、Fab、Badgeの文字とアイコンが、この色です。
+
+`variant="filled"`のAlertの文字は、`contrastText`を読みません。CSSテーマ変数を使わないときは`main`から同じ決め方で計算し、使うときは`palette.Alert.warningFilledColor`を読みます。既定値では`contrastText`と同じ色になりますが、`contrastText`を渡してもAlertの文字は変わりません。
 
 渡さなければ、`main`と白の文字のコントラスト比が`palette.contrastThreshold`（既定値は`3`）以上なら白、足りなければ`rgba(0, 0, 0, 0.87)`になります。ライトの`#ed6c02`と白の比は約3.1で、`3`をわずかに上回るので白になります。ダークの`#ffa726`と白の比は約1.9なので、黒の文字になります。
 
-白との比が約3.1なのは、14pxの文字には足りない値です（WCAG 2.1の通常の文字の基準は4.5）。`contrastThreshold: 4.5`にすると、ライトの`palette.warning.contrastText`は`rgba(0, 0, 0, 0.87)`に変わります。このとき黒の文字との比は約6.7です。同じ指定で、`info`の文字も黒に変わりますが、`error`、`success`、`secondary`は白のままです。
+白との比が約3.1なのは、14pxの文字には足りない値です（WCAG 2.1の通常の文字の基準は4.5）。`contrastThreshold: 4.5`にすると、ライトの`palette.warning.contrastText`は`rgba(0, 0, 0, 0.87)`に変わります。このとき、地に重ねた`rgba(0, 0, 0, 0.87)`の文字との比は約6.0です。同じ指定で、`info`の文字も黒に変わりますが、`error`、`success`、`secondary`は白のままです。
 
 {{demo key-palette-warning/ContrastThreshold}}
 

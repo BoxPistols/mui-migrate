@@ -105,6 +105,10 @@ function App() {
 `colorSchemes`のAPIは、以前からある機能の限られた`palette`のAPIを強化したものです。上に挙げた機能は`colorSchemes`のAPIでしか使えないため、`palette`のAPIよりも`colorSchemes`のAPIを使うことを勧めます。`colorSchemes`と`palette`の両方を渡すと、`palette`が優先されます。
 :::
 
+:::annot
+補足：`palette`が上書きするのは、既定の配色（`palette.mode`と同じ側。指定が無ければライト）だけです。もう一方の配色には、`colorSchemes`に書いた値がそのまま使われます（根拠：MUI v9.6.0の`createTheme()`が返す`colorSchemes`の値）。
+:::
+
 :::success
 システムの設定の機能を試すには、[CSSのメディア機能`prefers-color-scheme`をエミュレートする](https://developer.chrome.com/docs/devtools/rendering/emulate-css#emulate_css_media_feature_prefers-color-scheme)ガイドに従ってください。
 :::

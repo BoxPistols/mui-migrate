@@ -157,7 +157,7 @@ export default function ErrorColorProp() {
 }
 ```
 
-`color`のpropで`error`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、Typographyです。PaginationとTabsでは選べません。
+`color`のpropで`error`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、ToggleButtonGroup、Typographyです。PaginationとTabsでは選べません。
 
 ## `palette.error.main`
 
@@ -186,13 +186,16 @@ v9.6.0で各色の`light`を読むのはAlertだけです。`severity="error"`�
 次のところに出ます。
 
 - `variant="contained"`で`color="error"`のButtonと、`color="error"`のFabに、ポインターを乗せたときの地
+- `color="error"`の`filled`のChipのうち、押せるものにポインターを乗せたときとフォーカスしたとき、削除できるものにフォーカスしたときの地
 - ダークのときの、`variant="filled"`で`severity="error"`のAlertの地。ダークでは`main`ではなく`dark`が地になります
 
 ## `palette.error.contrastText`
 
 `main`の上に置く文字の色です。既定値は、ライトとダークのどちらも`#fff`です。
 
-`color="error"`のButton（`contained`）、Chip、Fab、Badgeの文字とアイコン、`variant="filled"`のAlertの文字が、この色です。
+`color="error"`のButton（`contained`）、Chip、Fab、Badgeの文字とアイコンが、この色です。
+
+`variant="filled"`のAlertの文字は、`contrastText`を読みません。CSSテーマ変数を使わないときは`main`から同じ決め方で計算し、使うときは`palette.Alert.errorFilledColor`を読みます。既定値では`contrastText`と同じ色になりますが、`contrastText`を渡してもAlertの文字は変わりません。
 
 渡さなければ、`main`と白の文字のコントラスト比が`palette.contrastThreshold`（既定値は`3`）以上なら白、足りなければ`rgba(0, 0, 0, 0.87)`になります。ほかの色はダークで`main`が明るい段になり、文字が黒に変わりますが、`error`のダークの`main`（`#f44336`）は白との比が約3.7で、`3`を上回ります。そのため、`palette.error.contrastText`はダークでも白です。`contrastThreshold: 4.5`にしても、ライトの`#d32f2f`は白との比が約5.0なので白のままです。
 

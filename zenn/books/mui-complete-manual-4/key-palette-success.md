@@ -64,7 +64,7 @@ export default function WhereItShows() {
 
 上の見本の3つのAlertには、どれも`severity`を書いていません。エラーや注意を出すつもりで`severity`を書き忘れると、緑の知らせとして表示されます。
 
-`color`のpropで`success`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、Typographyです。PaginationとTabsでは選べません。
+`color`のpropで`success`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、ToggleButtonGroup、Typographyです。PaginationとTabsでは選べません。
 
 ## `palette.success.main`
 
@@ -94,6 +94,7 @@ v9.6.0で各色の`light`を読むのはAlertだけです。`severity="success"`
 次のところに出ます。
 
 - `variant="contained"`で`color="success"`のButtonと、`color="success"`のFabに、ポインターを乗せたときの地
+- `color="success"`の`filled`のChipのうち、押せるものにポインターを乗せたときとフォーカスしたとき、削除できるものにフォーカスしたときの地
 - ダークのときの、`variant="filled"`で`severity="success"`のAlertの地。ダークでは`main`ではなく`dark`が地になります
 
 ダークの`filled`のAlertの文字の色は、CSSテーマ変数を使うかどうかで変わります。CSSテーマ変数を使うときは`dark`（`#388e3c`）から計算して`#fff`、使わないときは`main`（`#66bb6a`）から計算して`rgba(0, 0, 0, 0.87)`です。地はどちらも`#388e3c`です。

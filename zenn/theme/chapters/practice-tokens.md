@@ -198,7 +198,7 @@ export function BrandBox() {
 
 ### CSSテーマ変数を有効にしたときに、部品ごとに足す色
 
-CSSテーマ変数を有効にしたテーマでは、4つの部品が、`palette`の中の部品ごとの色（`palette.LinearProgress.primaryBg`など）を読みます。これらは既定の6つの色（`primary`・`secondary`・`error`・`warning`・`info`・`success`）の分しか作られません。独自の色では値が無く、次のスタイルが当たりません。
+CSSテーマ変数を有効にしたテーマでは、4つの部品が、`palette`の中の部品ごとの色（`palette.LinearProgress.primaryBg`など）を読みます。これらは既定の色の分しか作られません。LinearProgress・Slider・Switchは6つの色（`primary`・`secondary`・`error`・`warning`・`info`・`success`）、Alertは`severity`に使う4つの色（`error`・`warning`・`info`・`success`）の分です。独自の色では値が無く、次のスタイルが当たりません。
 
 | 部品 | 読むキー | 当たらなくなるところ |
 | --- | --- | --- |
@@ -584,7 +584,9 @@ export const TaskPanel = styled('aside')(({ theme }) => ({
 
 ### 余白の単位
 
-`spacing`は関数で、名前の付いたキーを足す形ではありません。余白の段を名前で使いたいときは、数の配列を渡して添字で選ぶか、「実践：Tailwindの書き方との対応」の方法で単位を決めます（「テーマのキー：spacing」）。
+`spacing`は関数で、`palette`のように名前の付いたキーを足して`sx`から使う形ではありません。余白の段を選びたいときは、数の配列を渡して添字で選ぶか、「実践：Tailwindの書き方との対応」の方法で単位を決めます（「テーマのキー：spacing」）。
+
+`spacing`に文字も受け取る関数を渡すと、`theme.spacing('sm')`のように名前で呼べます。v9.6.0の`@mui/system`には、この名前を型に登録するための`SpacingKeyOverrides`があります。ただし型だけの仕組みで、名前を値に直す関数は自分で書きます。`sx`の`p: 'sm'`は`theme.spacing()`を通らず、`padding: sm`のまま出るので、名前で書けるのは`styled()`の中などで`theme.spacing()`を呼ぶところだけです。
 
 ### 独自のキー
 

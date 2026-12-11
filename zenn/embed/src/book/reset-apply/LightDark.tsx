@@ -89,9 +89,15 @@ const resetOptions: ThemeOptions = {
   },
 };
 
+function createResetTheme(base: ThemeOptions = {}) {
+  // transitions.create()の既定の長さは、createTheme()の1つめの引数で決まる。2つめ以降に書いても変わらないので、transitionsだけは1つめに入れる
+  const { transitions, ...rest } = resetOptions;
+  return createTheme({ ...base, transitions: { ...base.transitions, ...transitions } }, rest);
+}
+
 const THEMES: { label: string; theme: Theme }[] = [
-  { label: 'Reset theme (light)', theme: createTheme({ palette: { mode: 'light' } }, resetOptions) },
-  { label: 'Reset theme (dark)', theme: createTheme({ palette: { mode: 'dark' } }, resetOptions) },
+  { label: 'Reset theme (light)', theme: createResetTheme({ palette: { mode: 'light' } }) },
+  { label: 'Reset theme (dark)', theme: createResetTheme({ palette: { mode: 'dark' } }) },
 ];
 
 // 入れ子のテーマで描く面。地の色と文字の色を、そのテーマの値にする

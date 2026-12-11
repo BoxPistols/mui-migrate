@@ -87,9 +87,9 @@ export default function WhereItShows() {
 ```
 :::
 
-`color`のpropで色を選べる部品は、`palette`の中の色（`main`を持つもの）を順に読んで、色ごとのスタイルを作ります。v9.6.0でこの作り方をしている部品は、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FilledInput、FormLabel、Icon、IconButton、Input、LinearProgress、Link、OutlinedInput、PaginationItem、Radio、Slider、Switch、ToggleButton、Typographyです。これらの部品の`color`の既定値が`primary`のとき、`palette.primary`を変えると見た目が変わります。
+`color`のpropで色を選べる部品は、`palette`の中の色（`main`を持つもの）を順に読んで、色ごとのスタイルを作ります。v9.6.0でこの作り方をしている部品は、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FilledInput、FormLabel、Icon、IconButton、Input、LinearProgress、Link、OutlinedInput、PaginationItem、Radio、Slider、SvgIcon、Switch、ToggleButton、Typographyです。これらの部品の`color`の既定値が`primary`のとき、`palette.primary`を変えると見た目が変わります。
 
-`color`のpropに関係なく、いつも`palette.primary`を使う部品もあります。選択中のTabの文字とTabsの下線、選択中のMenuItemとListItemButtonの地、選択中のTableRowの地、選択中のBottomNavigationActionの文字、進行中と完了のStepIcon、MobileStepperの現在位置の点、`color="primary"`のListSubheaderです。
+`color`のpropに関係なく、いつも`palette.primary`を使う部品もあります。選択中のTabの文字とTabsの下線、選択中のMenuItemとListItemButtonの地、選択中のTableRowの地、選択中のAutocompleteの候補の地、選択中のBottomNavigationActionの文字、進行中と完了のStepIcon、MobileStepperの現在位置の点、`color="primary"`のListSubheaderです。
 
 ## `palette.primary.main`
 
@@ -311,7 +311,7 @@ v9では、半透明の色を作るには`theme.alpha()`を使うのが簡単で
 
 ## 型
 
-`palette.primary`の型は`PaletteColor`です。`createTheme()`に渡すときの型は`PaletteColorOptions`で、`main`だけが必須です。
+`palette.primary`の型は`PaletteColor`です。`createTheme()`に渡すときの型は`PaletteColorOptions`で、`main`だけが必須の形（`SimplePaletteColorOptions`）か、`@mui/material/colors`の色のオブジェクト（`ColorPartial`）のどちらかです。
 
 ```ts
 interface PaletteColor {
