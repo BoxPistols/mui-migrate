@@ -169,6 +169,7 @@ node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
 | `audit [dir] [--json]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える |
 | `convert <file...>` | 変換を差分で表示する。書き込まない |
 | `convert <file...> --write` | ファイルを書き換え、プロジェクトに Prettier があれば整形する |
+| `convert <file...> --lang en` | 要約・理由・解説の案内を英語で出す（環境変数`MUI_MIGRATE_LANG=en`でも同じ）。ほかのコマンドは日本語だけ |
 | `check` | コミットしていない変更行だけを検査する |
 | `check --staged` | ステージした行だけを検査する（pre-commit 用） |
 | `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |

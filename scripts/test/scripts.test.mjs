@@ -172,3 +172,25 @@ test("convert は設定の tokens と useVars を使う", () => {
   cli(dir, "convert", "src/components/Tags.tsx", "--write", "--no-format", "--vars");
   assert.match(fs.readFileSync(path.join(dir, "src/components/Tags.tsx"), "utf8"), /color: theme\.vars\.palette\.text\.primary,/);
 });
+
+test("convert は --lang en で、要約・理由・解説を英語で出し、日本語を混ぜない", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-lang-"));
+  for (const name of ["TaskList", "StatusPanel", "SummaryCard"]) {
+    fs.copyFileSync(path.join(ROOT, `sandbox/src/components/${name}.tsx`), path.join(dir, `${name}.tsx`));
+  }
+  const files = ["TaskList.tsx", "StatusPanel.tsx", "SummaryCard.tsx"];
+  const en = cli(dir, "convert", ...files, "--lang", "en");
+  assert.equal(en.status, 0, en.stderr);
+  // 差分の行（コードの中身）を除いた、道具が書いた行だけを見る
+  const own = en.stdout.split("\n").filter((l) => l && !/^(---|\+\+\+|[+\- ] |@@|  …)/.test(l) || /^  (Kept|Moved|Left|Note|Guide|Add)/.test(l));
+  assert.ok(own.some((l) => /moved to styled .*\(dry run; add --write to write\)$/.test(l)), en.stdout);
+  assert.ok(own.some((l) => /^  Left as is, line \d+ <Chip>: References the variable t/.test(l)), en.stdout);
+  assert.ok(own.some((l) => /^  Guide: .*rules\/en\/loop-sx-to-styled\.md/.test(l)), en.stdout);
+  for (const line of own) assert.doesNotMatch(line, /[぀-ヿ一-鿿]/, `日本語が残っています: ${line}`);
+  // 環境変数でも同じ。指定が無ければ日本語のまま
+  const env = run(process.execPath, [path.join(ROOT, "cli/mui-migrate.mjs"), "convert", "TaskList.tsx"], dir, { MUI_MIGRATE_LANG: "en" });
+  assert.match(env.stdout, /Left as is, line/);
+  assert.match(cli(dir, "convert", "TaskList.tsx").stdout, /残した\d+行目 <Chip>/);
+  // --lang の値をファイルとして読まない
+  assert.doesNotMatch(en.stderr, /ENOENT/);
+});
