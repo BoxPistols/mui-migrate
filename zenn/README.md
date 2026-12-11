@@ -26,7 +26,7 @@ Zennの本には次の上限があり、1つでも超えるとその回の取り
 - `zenn/chapters/`：この本のために書いた章（「この本について」「ライセンス」、早わかりの章）。ここは直接直す
 - `zenn/reference/ja/`：公式ドキュメントの訳と注釈。決まりは`zenn/reference/README.md`
 - `zenn/reference/embeds/`：デモの見本（Zennの`html-embed`に入れるHTMLとCSS）。`zenn/embed/`が作る
-- `zenn/theme/chapters/`：テーマのキーの章（`key-*`）と、テーマで見た目を直す手順の章（`reset-*`、`practice-*`、`md3-*`）。決まりは`zenn/theme/README.md`
+- `zenn/theme/chapters/`：テーマのキーの章（`key-*`）と、テーマで見た目を直す手順の章（`reset-*`、`practice-*`、`md3-*`）、手を動かすチュートリアルの章（`reset-tutorial`、`sx-tutorial`）。決まりは`zenn/theme/README.md`
 - `zenn/cover/cover.html`：表紙。`?v=1`〜`?v=4`で冊ごとに描き分け、幅1000px・高さ1400pxで撮った画像を`cover-1.png`〜`cover-4.png`に置く
 - `zenn/books/<本のslug>/`：書き出した本。直接直さず、もとを直してから作り直す
 - `scripts/build-zenn.mjs`：本の並び、章の分割、章どうしのリンク、書き出し

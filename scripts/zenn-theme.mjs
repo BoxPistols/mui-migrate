@@ -6,6 +6,7 @@
 //   {{colors palette.primary}}          色の見本（ライトとダークの値を、それぞれの地の上に出す）
 //   {{type h1 h2 h3}}                   文字の見本（typography のバリアント）
 //   {{demo palette-primary/Usage}}      この本で書いたデモ（zenn/embed/src/book/）を描いた見本とコード
+//   {{code reset-tutorial/theme.ts src/theme.ts}}  同じフォルダのファイルを、コードとしてそのまま出す（2つめは表示するファイル名）
 //
 //   node scripts/zenn-theme.mjs coverage   どの章にも見出しが無いキーを出す
 import fs from "node:fs";
@@ -150,13 +151,22 @@ function demoBlock(name) {
   return parts.join("\n\n");
 }
 
+// デモのフォルダにあるファイルを、コードとしてそのまま出す。型の検査にかけたファイルを、章と見本で共有する
+function codeBlock(name, label) {
+  const file = path.join(BOOK_DEMOS, name);
+  if (!fs.existsSync(file)) throw new Error(`ファイルがありません: zenn/embed/src/book/${name}`);
+  const source = fs.readFileSync(file, "utf8").replace(/\n+$/, "");
+  return `\`\`\`${path.extname(name).slice(1)}:${label ?? path.posix.basename(name)}\n${source}\n\`\`\``;
+}
+
 export function expandTheme(markdown, slug = "") {
-  return markdown.replace(/^\{\{(keys|colors|type|demo) ([^}]+)\}\}$/gm, (_, kind, rest) => {
+  return markdown.replace(/^\{\{(keys|colors|type|demo|code) ([^}]+)\}\}$/gm, (_, kind, rest) => {
     const args = rest.trim().split(/\s+/);
     try {
       if (kind === "keys") return keysTable(args);
       if (kind === "colors") return colorsEmbed(args);
       if (kind === "type") return typeEmbed(args);
+      if (kind === "code") return codeBlock(args[0], args[1]);
       return demoBlock(args[0]);
     } catch (error) {
       throw new Error(`${slug}: {{${kind} ${rest}}} ${error.message}`);
