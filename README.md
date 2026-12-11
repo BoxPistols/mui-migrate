@@ -221,6 +221,7 @@ Options are below. Anything you leave out is read from the item of the same name
   ...muiMigrate.configs.recommended,
   rules: {
     // fix: "auto" (default, fixed by --fix) / "suggest" (editor suggestion only) / "off" (report only)
+    // dynamicProps: true also fixes values that depend on loop variables (default false; same as --props in the CLI)
     "mui-migrate/no-loop-sx": ["error", { fix: "auto", useVars: "fallback", placement: "bottom" }],
     // fix: false reports only
     "mui-migrate/no-raw-sx-values": ["warn", { tokens: { common: false, colors: { "#1976d2": "primary.main" }, spacingUnit: 8 } }],
@@ -290,6 +291,7 @@ Settings are read from, in order of priority:
 | `lintRules` | Rule IDs (substring match) treated as violations. An empty array means every rule |
 | `vrtCommand` | Visual regression test command (for example `npx test-storybook`). If empty, migration stops at `converted` |
 | `useVars` | How colours are written in `styled`. `"fallback"` writes `(theme.vars || theme).palette` (works with and without a CSS variables theme), `true` writes `theme.vars.palette` (assumes a CSS variables theme and the `themeCssVarsAugmentation` types), `false` writes `theme.palette` |
+| `dynamicProps` | When `true`, values that depend on loop variables and other local variables also move into `styled` (values switched by a condition become boolean props and `variants`; string values become CSS variables). Prop names are derived mechanically from the condition, so check them after converting. Defaults to `false`; same as `--props` for `convert` |
 | `tokens.colors` | Map of hard-coded colours to palette paths (for example `{ "#1976d2": "primary.main" }`). Only the listed colours are replaced. Letter case and 3-digit versus 6-digit hex are treated as the same colour |
 | `tokens.spacingUnit` | The px value of `theme.spacing(1)` (8 in the default MUI theme). When set, spacing such as `'16px'` becomes `2`. Values that do not fit a 0.5 step (`'13px'`) are left alone |
 | `tokens.common` | When `true`, `#fff` and `#000` become `common.white` and `common.black`. Set it only if your theme does not override `palette.common` |

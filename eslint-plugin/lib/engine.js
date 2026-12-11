@@ -72,6 +72,9 @@ export const tokensFor = (cwd, option) => ({ common: false, ...(option ?? shared
 // 既定の "fallback" は (theme.vars || theme).palette。CSS 変数を使わないテーマでも実行時に落ちない
 export const useVarsFor = (cwd, option) => option ?? sharedConfig(cwd).useVars ?? "fallback";
 
+// 変数で変わる値を props と variants、CSS 変数に移すか。props の名前を機械的に決めるので、明示されたときだけ有効にする
+export const dynamicPropsFor = (cwd, option) => (option ?? sharedConfig(cwd).dynamicProps) === true;
+
 export const TOKENS_SCHEMA = {
   type: "object",
   properties: {
