@@ -1,7 +1,7 @@
 ---
 id: dynamic-sx-in-loop
 title: Pass styles that depend on loop variables through props or CSS variables
-summary: When sx refers to a loop variable (the row's data), mui-migrate does not convert it by default; a person decides whether to pass the value through props, variants, or CSS variables. With `--props`, it moves the patterns that have a fixed shape automatically.
+summary: When sx refers to a loop variable (the row's data), mui-migrate does not convert it by default; a person decides whether to pass the value through props, variants, or CSS variables. With an option, it moves the patterns that have a fixed shape automatically.
 refs:
   - The sx prop: Dynamic values | https://mui.com/system/getting-started/the-sx-prop/#dynamic-values
   - How to customize: Dynamic overrides | https://mui.com/material-ui/customization/how-to-customize/#dynamic-overrides
