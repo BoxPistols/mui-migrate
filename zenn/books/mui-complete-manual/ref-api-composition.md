@@ -51,6 +51,10 @@ Sebastian Markbageが[指摘したように](https://2014.jsconf.eu/speakers/seb
 
 `disableRipple` propは、[`MenuItem`](https://mui.com/material-ui/api/menu-item/) > [`ListItem`](https://mui.com/material-ui/api/list-item/) > [`ButtonBase`](https://mui.com/material-ui/api/button-base/)の順に渡っていきます。
 
+:::message
+【この本の注釈】補足：v9.6.0のMenuItemは、ListItemを通らず、ButtonBaseを直接のルート要素にしています。`disableRipple`は、MenuItemからButtonBaseへ渡ります（根拠：MUI v9.6.0のMenuItemの実装）。
+:::
+
 ### ネイティブのプロパティ（Native properties）
 
 [`className`](https://mui.com/material-ui/customization/how-to-customize/#overriding-styles-with-class-names)のように、DOMがサポートするネイティブのプロパティはドキュメントに書かないようにしています。

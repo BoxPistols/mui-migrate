@@ -153,14 +153,14 @@ export default function InTableOrNot() {
 
 ## キーごとの章
 
-v9.6.0の既定の表には111個の項目があり、そのうち75個が設定を持ち、36個は空です。設定を持つ項目は、次の4つの章で1つずつ説明します。
+v9.6.0の既定の表には111個の項目があり、そのうち74個が設定を持ち、37個は空です。設定を持つ項目は、次の4つの章で1つずつ説明します。
 
 - 「テーマのキー：sxの余白（m・p・gap）」: `m`・`p`で始まる省略形、`margin`・`padding`で始まる名前、`gap`・`rowGap`・`columnGap`。`theme.spacing`を読みます
 - 「テーマのキー：sxの色と枠」: `color`・`bgcolor`・`backgroundColor`、`border`で始まるキー、`outline`・`outlineColor`、`borderRadius`、`boxShadow`。`palette`、`shape.borderRadius`、`shadows`を読みます
 - 「テーマのキー：sxの大きさと表示」: `width`・`height`とその`min`・`max`、`displayPrint`、`zIndex`。`breakpoints.values`と`zIndex`を読みます
 - 「テーマのキー：sxの文字」: `typography`・`font`・`fontFamily`・`fontSize`・`fontStyle`・`fontWeight`。`typography`と`font`を読みます
 
-空の項目は次の36個です。テーマの値を読まないので、CSSを直接書いたのと同じ結果になります。
+空の項目は次の37個です。テーマの値を読まないので、CSSを直接書いたのと同じ結果になります。
 
 - 表示: `display`、`overflow`、`textOverflow`、`visibility`、`whiteSpace`
 - flexbox: `flexBasis`、`flexDirection`、`flexWrap`、`justifyContent`、`alignItems`、`alignContent`、`order`、`flex`、`flexGrow`、`flexShrink`、`alignSelf`、`justifyItems`、`justifySelf`

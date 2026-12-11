@@ -1,6 +1,70 @@
 ---
-title: "MUIリセット：1つのテーマにまとめて、段階的に入れる（2/2）直せないものが残ったとき"
+title: "MUIリセット：1つのテーマにまとめて、段階的に入れる（2/2）道具で作る：mui-migrate modernize"
 ---
+
+## 道具で作る：mui-migrate modernize
+
+### 使い方
+
+:::message
+道具mui-migrateのリポジトリは、この章を書いた時点（2026年12月）ではまだ公開していません。公開するまでは、この章の「テーマの全体」のファイルを写して使ってください。道具が作るファイルと同じ値です。
+:::
+
+道具`mui-migrate modernize`は、この章の`resetOptions`と同じ形のファイルを作ります。テーマを使うプロジェクトのルート（`@mui/material`が入っている場所）で実行します。
+
+```bash
+# レシピの一覧を表示する
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --list
+
+# ファイルの中身を表示する（書き込まない）
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize
+
+# ファイルに書く。あるときは --force を付けると上書きする
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --out src/theme/modern.ts
+```
+
+書いたファイルは、`modernThemeOptions`（`ThemeOptions`）と、`createModernTheme(base)`の関数をexportします。`createModernTheme`は、上の`createResetTheme`と同じ形で、`base`の上に`modernThemeOptions`を重ねたテーマを返します。
+
+```ts
+import { createModernTheme } from './theme/modern';
+
+const theme = createModernTheme({ palette: { primary: { main: '#00695c' } } });
+```
+
+### レシピ
+
+`--list`で表示されるレシピと、この本の章の対応は次のとおりです。
+
+| レシピ | 中身 | 章 |
+| --- | --- | --- |
+| `flat` | 影を輪郭に替える | 「MUIリセット：影を輪郭に替え、角をそろえる」 |
+| `ripple` | リップルを止め、フォーカスの輪郭を出す | 「MUIリセット：リップル・動き・文字」 |
+| `compact` | 大きさを1段階小さくする | 「MUIリセット：大きさを詰める」 |
+| `corners` | 角の丸みをそろえる | 「MUIリセット：影を輪郭に替え、角をそろえる」 |
+| `text` | ボタンの大文字とツールチップの文字を直す | 「MUIリセット：リップル・動き・文字」 |
+| `spacing` | Cardの最後の要素の下の余白を直す | この章 |
+| `label` | 入力欄のラベルを枠の外の上に置く | 「MUIリセット：入力欄のラベルを枠の外に置く」 |
+| `motion` | 動きを短くする | 「MUIリセット：リップル・動き・文字」 |
+
+### オプション
+
+| オプション | 中身 |
+| --- | --- |
+| `--recipes flat,compact` | 入れるレシピをコンマで区切って選ぶ。付けなければ全部。1つずつ入れるときは、ここで足していく |
+| `--density props` または `enhance` | `compact`のやり方。`props`（既定）は`defaultProps`で`small`にする。`enhance`は`unstable_enhanceDensity`で包む（v9.6以降。それより前のバージョンが入っていると止まる） |
+| `--touch-target 32` | `enhance`のときの`touchTarget` |
+| `--radius 6` | `shape.borderRadius`。付けなければテーマの値のまま |
+| `--focus-ring theme` または `css` | フォーカスの輪郭の書き方。`theme`はテーマの`focusVisible`、`css`は`.Mui-focusVisible`に`outline`を書く。付けなければ、入っている`@mui/material`がv9.4以降なら`theme`、それより前か、見つからなければ`css` |
+
+`motion`のレシピの`motion.reducedMotion`はv9.1からのキーです。道具は、入っている`@mui/material`がv9.1以降のときだけこのキーを書きます。それより前か、見つからないときは、動きの長さだけを書きます。
+
+1つずつ入れるときは、たとえば次のように、`--recipes`に足しながら実行し直して、`--force`で上書きします。
+
+```bash
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --recipes flat --out src/theme/modern.ts
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --recipes flat,corners --out src/theme/modern.ts --force
+node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --recipes flat,corners,compact --out src/theme/modern.ts --force
+```
 
 ## 直せないものが残ったとき
 

@@ -228,7 +228,7 @@ export default function ComponentShadows() {
 :::
 
 :::message
-ダークのとき、`elevation`のあるPaperには影に加えて、段に応じた白の半透明の色が地に重なります。段が大きいほど、地が明るく見えます。この色は`shadows`ではなく、`palette`の隣の`overlays`で決まります。
+ダークのとき、`elevation`のあるPaperには影に加えて、段に応じた白の半透明の色が地に重なります。段が大きいほど、地が明るく見えます。この色は`shadows`では決まりません。CSSテーマ変数を使うテーマでは`palette`の隣の`overlays`で決まり、使わないテーマではPaperが`elevation`からその場で計算します。
 :::
 
 ### 変え方

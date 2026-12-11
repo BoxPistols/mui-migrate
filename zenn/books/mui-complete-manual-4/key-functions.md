@@ -15,7 +15,7 @@ title: "テーマのキー：テーマの関数"
 | `darken` | 関数 | 関数 | なし |
 | `unstable_sx` | 関数 | 関数 | なし |
 
-関数なので、ライトとダークで同じ関数です。結果は、テーマの設定（CSSテーマ変数の有無、`palette.mode`、`colorSpace`、`focusVisible`）によって変わります。
+関数なので、ライトとダークで同じ関数です。結果は、テーマの設定（CSSテーマ変数の有無、`palette.mode`、`cssVariables`の`nativeColor`、`focusVisible`）によって変わります。
 
 ## `applyStyles`
 
@@ -125,7 +125,7 @@ const DueNotice = styled('div')(({ theme }) => ({
 <DueNotice>Review PR (due today)</DueNotice>;
 ```
 
-1か所だけの調整を`sx`で書くときは、テーマを受け取る関数の中で呼びます。`@mui/system`の説明では、`sx`ではオブジェクトのスプレッド構文で混ぜずに、配列で並べて最後に置くことが勧められています。
+1か所だけの調整を`sx`で書くときは、テーマを受け取る関数の中で呼びます。`@mui/system`の型の説明は、`sx`でも`styled()`でも、オブジェクトのスプレッド構文で混ぜずに、配列で並べて`applyStyles()`を最後に置くことを勧めています。`styled()`では`styled('div')(({ theme }) => [{ … }, theme.applyStyles('dark', { … })])`の形です。スプレッド構文で広げる書き方も動き、MUI自身の部品（Sliderなど）はこの書き方です。この本の見本と道具`mui-migrate`も、`styled()`の中ではスプレッド構文で書いています。CSSテーマ変数を使うテーマで、同じモードの`applyStyles()`を2回広げると、セレクターのキーが同じなので後のものだけが残ります。2回に分けるときは配列で並べます。
 
 ```tsx
 import Box from '@mui/material/Box';
@@ -235,7 +235,7 @@ const TaskRow = styled('li')(({ theme }) => ({
 | --- | --- |
 | CSSテーマ変数なし | `theme.alpha('#1976d2', 0.5)`が`'rgba(25, 118, 210, 0.5)'` |
 | `cssVariables: true` | `theme.alpha(theme.vars.palette.primary.main, 0.5)`が`'rgba(var(--mui-palette-primary-mainChannel, 25 118 210) / 0.5)'` |
-| `colorSpace: 'oklch'` | `theme.alpha('#1976d2', 0.5)`が`'oklch(from #1976d2 l c h / 0.5)'` |
+| `cssVariables: { nativeColor: true }` | `theme.alpha('#1976d2', 0.5)`が`'oklch(from #1976d2 l c h / 0.5)'` |
 
 CSSテーマ変数を使うときは、`var(--mui-palette-primary-main)`のような変数を渡すと、`mainChannel`の変数に置き換えて半透明の色を作ります。`value`に文字を渡すと`calc()`の中に入るので、`theme.alpha(theme.vars.palette.primary.main, theme.vars.palette.action.hoverOpacity)`のように、不透明度も変数で渡せます。CSSテーマ変数を使わないときに文字を渡すと、その中の数を足した値になります（`'0.12 + 0.04'`は`0.16`）。
 
@@ -250,12 +250,12 @@ CSSテーマ変数を使うときは、`var(--mui-palette-primary-main)`のよ�
 | 呼び方 | 戻り値 |
 | --- | --- |
 | `theme.lighten('#1976d2', 0.2)` | `'rgb(71, 145, 219)'` |
-| `colorSpace: 'oklch'`のテーマで`theme.lighten('#1976d2', 0.2)` | `'color-mix(in oklch, #1976d2, #fff 20%)'` |
+| `cssVariables: { nativeColor: true }`のテーマで`theme.lighten('#1976d2', 0.2)` | `'color-mix(in oklch, #1976d2, #fff 20%)'` |
 
 `palette`の`light`の色（`tonalOffset`で`main`から計算する色）も、`@mui/system`の同じ計算の`lighten`で作られます。v9.6.0の部品では、CSSテーマ変数を使わないテーマで、LinearProgressの地の色、`track="inverted"`のSliderの線の色、無効にしたSwitchの色、TableCellの下の線の色に使われています。
 
 :::message
-`theme.lighten`と`theme.darken`は、`colorSpace`を指定していないとき、`var()`を含む色を受け付けません。`theme.lighten(theme.vars.palette.primary.main, 0.2)`は、`MUI: Unsupported … color`という誤りになります。CSSテーマ変数を使うテーマでも、`theme.palette.primary.main`のように、変数でない色を渡します。
+`theme.lighten`と`theme.darken`は、`nativeColor`を指定していないとき、`var()`を含む色を受け付けません。`theme.lighten(theme.vars.palette.primary.main, 0.2)`は、`MUI: Unsupported … color`という誤りになります。CSSテーマ変数を使うテーマでも、`theme.palette.primary.main`のように、変数でない色を渡します。
 :::
 
 ## `darken`
@@ -265,7 +265,7 @@ CSSテーマ変数を使うときは、`var(--mui-palette-primary-main)`のよ�
 | 呼び方 | 戻り値 |
 | --- | --- |
 | `theme.darken('#1976d2', 0.3)` | `'rgb(17, 82, 147)'` |
-| `colorSpace: 'oklch'`のテーマで`theme.darken('#1976d2', 0.3)` | `'color-mix(in oklch, #1976d2, #000 30%)'` |
+| `cssVariables: { nativeColor: true }`のテーマで`theme.darken('#1976d2', 0.3)` | `'color-mix(in oklch, #1976d2, #000 30%)'` |
 
 `palette`の`dark`の色も、`@mui/system`の同じ計算の`darken`で作られます。v9.6.0の部品では、`lighten`と同じ部品で、主にダークのときの色に使われています。
 

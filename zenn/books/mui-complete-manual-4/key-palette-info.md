@@ -67,7 +67,7 @@ export default function WhereItShows() {
 
 `severity="info"`のAlertには、丸の中に「i」のアイコン（`InfoOutlined`）が付きます。
 
-`color`のpropで`info`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、Typographyです。PaginationとTabsでは選べません。
+`color`のpropで`info`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、ToggleButtonGroup、Typographyです。PaginationとTabsでは選べません。
 
 既定の`info`はライトで`#0288d1`、`primary`は`#1976d2`で、どちらも青です。同じ画面に`color="primary"`の部品と`severity="info"`のAlertを並べると、色で見分けにくいことがあります。Alertにはアイコンが付くので、アイコンを消さずに使うと見分けやすくなります。
 
@@ -156,6 +156,7 @@ const theme = createTheme({
 次のところに出ます。
 
 - `variant="contained"`で`color="info"`のButtonと、`color="info"`のFabに、ポインターを乗せたときの地
+- `color="info"`の`filled`のChipのうち、押せるものにポインターを乗せたときとフォーカスしたとき、削除できるものにフォーカスしたときの地
 - ダークのときの、`variant="filled"`で`severity="info"`のAlertの地。ダークでは`main`ではなく`dark`が地になります
 
 ダークの`filled`のAlertの文字の色は、CSSテーマ変数を使うかどうかで変わります。

@@ -473,7 +473,7 @@ export function BrandBox() {
 
 ### CSSテーマ変数を有効にしたときに、部品ごとに足す色
 
-CSSテーマ変数を有効にしたテーマでは、4つの部品が、`palette`の中の部品ごとの色（`palette.LinearProgress.primaryBg`など）を読みます。これらは既定の6つの色（`primary`・`secondary`・`error`・`warning`・`info`・`success`）の分しか作られません。独自の色では値が無く、次のスタイルが当たりません。
+CSSテーマ変数を有効にしたテーマでは、4つの部品が、`palette`の中の部品ごとの色（`palette.LinearProgress.primaryBg`など）を読みます。これらは既定の色の分しか作られません。LinearProgress・Slider・Switchは6つの色（`primary`・`secondary`・`error`・`warning`・`info`・`success`）、Alertは`severity`に使う4つの色（`error`・`warning`・`info`・`success`）の分です。独自の色では値が無く、次のスタイルが当たりません。
 
 | 部品 | 読むキー | 当たらなくなるところ |
 | --- | --- | --- |

@@ -12,7 +12,7 @@ MUIの部品は、どれも同じ決まりで作られています。渡したpr
 
 公式の「API design approach」には、すべての部品に当てはまる決まりが書かれています。
 
-- 説明に載っていないpropsは、外側の要素（root）に渡ります。`className`もrootに付きます。`<MenuItem disableRipple />`の`disableRipple`は、MenuItemからListItem、ButtonBaseへと順に渡ります
+- 説明に載っていないpropsは、外側の要素（root）に渡ります。`className`もrootに付きます。`<MenuItem disableRipple />`の`disableRipple`は、MenuItemから、そのrootのButtonBaseへ渡ります（公式の説明は「MenuItem、ListItem、ButtonBaseの順」ですが、v9.6.0のMenuItemはButtonBaseを直接rootにしています）
 - `className`のようなDOMがもともと持つ属性は、各部品の説明に載せていません
 - すべての部品が`classes`を受け取ります。rootに付くクラスの名前はいつも`root`です。root以外の要素に付くクラスは要素の名前で始まり（Dialogの`paperWidthXs`など）、真偽値のpropsで付くクラスは前に何も付かず（`rounded`）、列挙のpropsで付くクラスはprops名で始まります（`color="primary"`なら`colorPrimary`）
 - 内側の部品を操作したいときのために、`inputRef`のような`xxxRef`のprops、`xxxProps`のprops、`xxxComponent`のpropsを用意している部品があります
@@ -43,7 +43,7 @@ TypeScriptで、自分の部品のpropsに`component`を含めたいときは、
 
 ## slotsとslotPropsで内側の要素を替える
 
-部品の作りは、slotと呼ぶ場所に何が入るかで決まります。どの部品にもrootのslotがあり、Autocompleteのように複雑な部品には、input、popper、clearIndicatorのような内側のslotもあります。どの部品にどのslotがあるかは、各部品のAPIのページの「Slots」に載っています。
+部品の作りは、slotと呼ぶ場所に何が入るかで決まります。どの部品にもrootのslotがあり、Autocompleteのように複雑な部品には、listbox、popper、clearIndicatorのような内側のslotもあります。どの部品にどのslotがあるかは、各部品のAPIのページの「Slots」に載っています。
 
 - `component`はrootのslotを替えます
 - `slots`は内側のslotとrootを替えます

@@ -201,6 +201,7 @@ export default function Ranges() {
 既定値は`600`です。v9.6.0の部品のスタイルでは、いちばん多く使われる区切りです。`theme.breakpoints.up('sm')`を使って、幅600px以上で次のように変わります。
 
 - Toolbarの左右の余白が16pxから24pxになる。`mixins.toolbar`の高さが56pxから64pxになる
+- Containerの左右の余白（`disableGutters`でないとき）が16pxから24pxになる
 - Snackbarの画面の端からの距離が8pxから24pxになる。`anchorOrigin.horizontal`が`center`のときは、画面の幅いっぱいでなく中央に置かれる。SnackbarContentは横に広がらず、最小の幅が288pxになる
 - MenuItem（`dense`でないもの）の最小の高さが48pxから`auto`になる
 - Autocompleteの候補の行の最小の高さが48pxから`auto`になる
@@ -243,13 +244,12 @@ theme.breakpoints.down('md'); // '@media (max-width:59.95rem)'
 
 ## `breakpoints.up`
 
-`up(key)`はそのブレークポイント以上の幅に当たるメディアクエリを返します。名前のほかに、数や単位の付いた文字も渡せます。
+`up(key)`はそのブレークポイント以上の幅に当たるメディアクエリを返します。名前のほかに、数も渡せます。単位の付いた文字（`'40em'`）は、実行すると`'@media (min-width:40em)'`を返しますが、TypeScriptの型（`Breakpoint | number`）が通りません。
 
 | 呼び方 | 戻り値 |
 | --- | --- |
 | `up('md')` | `'@media (min-width:900px)'` |
 | `up(700)` | `'@media (min-width:700px)'` |
-| `up('40em')` | `'@media (min-width:40em)'` |
 
 `styled`や`styleOverrides`の中で、オブジェクトのキーとして使います。
 

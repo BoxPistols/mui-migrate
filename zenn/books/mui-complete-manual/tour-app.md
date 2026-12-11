@@ -482,7 +482,7 @@ export default function FocusVisible() {
 - `<IconButton><DeleteIcon /></IconButton>`と書くと、ボタンに名前がありません。`aria-label`を付けるか、`describeChild`の無いTooltipで包みます
 - Tooltipは既定で子のラベルになります。公式は、子がすでに見える文字か`aria-label`を持つときは、`describeChild`を付けて説明として結ぶよう書いています
 - `id`を渡さないTextFieldは、画面がハイドレートされるまでラベルが入力欄に結び付きません。サーバーで描く画面では`id`を渡します
-- DialogTitleを置くだけでは、題とダイアログは結び付きません。公式は、題を指す`aria-labelledby`をModal（Dialog）に付けるよう書いています
+- Dialogの中にDialogTitleを置くと、Dialogが作ったidで題とダイアログが結び付きます。Modalを直接使うときと、DialogTitle以外の要素を題にするときは結び付かないので、題に`id`を付け、それを指す`aria-labelledby`を自分で付けます
 - 色の付いたToggleButtonは、選ばれた状態をほぼ色の違いだけで示します。公式はアイコンのような色以外の手がかりを足すよう書いています
 - 読み込み中のButtonや、エラーになったTextFieldの状態の変化は読み上げられません。公式は自前の`aria-live`の領域を隣に置くよう書いています
 - テーマを広げて`createTheme({ ...base, palette })`のように色だけを変えると、フォーカスの色は元のパレットのままです。同じ呼び出しで`focusVisible`も渡し直します

@@ -155,7 +155,7 @@ sxでは、`{ height: (theme) => theme.spacing(10) }`のように値の位置に
 
 - 自分で足した色に`main`だけを書くと、`light`・`dark`・`contrastText`は作られません。`theme.palette.done.light`が`undefined`になります。4つを書くか、`augmentColor`を使います
 - 同じ`createTheme`の呼び出しの中では、そのテーマの値（`theme.palette.augmentColor`や`theme.palette.secondary.main`）を参照できません。テーマを2回に分けて作ります
-- `palette`と`colorSchemes`の両方を書くと、`palette`の値が`colorSchemes`の値を上書きします
+- `palette`と`colorSchemes`の両方を書くと、既定の配色（`palette.mode`と同じ側。指定が無ければライト）で、`palette`の値が`colorSchemes`の値を上書きします
 - `spacing`を配列にすると、`theme.spacing(0.5)`のような小数や負の数が使えなくなります
 - `ThemeProvider`の外にある部品には、自分のテーマが届かず既定のテーマが使われます
 - テーマの値はそのままスタイルシートに書き込まれます。利用者の入力からテーマを作るときは、先に値の形を確かめます

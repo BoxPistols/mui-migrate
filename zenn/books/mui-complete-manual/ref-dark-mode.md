@@ -231,6 +231,10 @@ function App() {
 :::
 
 :::message
+【この本の注釈】補足：`palette`が上書きするのは、既定の配色（`palette.mode`と同じ側。指定が無ければライト）だけです。もう一方の配色には、`colorSchemes`に書いた値がそのまま使われます（根拠：MUI v9.6.0の`createTheme()`が返す`colorSchemes`の値）。
+:::
+
+:::message
 システムの設定の機能を試すには、[CSSのメディア機能`prefers-color-scheme`をエミュレートする](https://developer.chrome.com/docs/devtools/rendering/emulate-css#emulate_css_media_feature_prefers-color-scheme)ガイドに従ってください。
 :::
 

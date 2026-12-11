@@ -173,12 +173,14 @@ import createCache from '@emotion/cache';
 import { CacheProvider } from '@emotion/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import rtlPlugin from '@mui/stylis-plugin-rtl';
+import { prefixer } from 'stylis';
 
 const theme = createTheme({ direction: 'rtl' });
 
 const cacheRtl = createCache({
   key: 'muirtl',
-  stylisPlugins: [rtlPlugin],
+  // stylisPluginsを渡すと、Emotionが既定で入れるprefixerが外れるので、自分で並べる
+  stylisPlugins: [prefixer, rtlPlugin],
 });
 
 export default function App() {

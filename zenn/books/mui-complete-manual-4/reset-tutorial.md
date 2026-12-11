@@ -425,7 +425,7 @@ export const theme = createTheme(reset);
 - 空のTitleの欄に、`placeholder`に書いた「What needs to be done?」が見える。手順3までは、同じ場所にラベルがあるので、フォーカスするまで見えなかった
 - Statusの枠の上の辺にあった、ラベルのぶんの切れ目が無くなる
 
-入力欄の枠の高さは40pxのままで、ラベルのぶん、1つの欄の高さは65pxになります。画面のコードは`<TextField label="Title" />`のままです。ラベルと入力欄の結び付き（`for`と`id`）は、TextFieldが付けたものがそのまま残ります。この設定の理由と、`filled`や`standard`の入力欄で合わない点は、「MUIリセット：入力欄のラベルを枠の外に置く」の章にあります。
+入力欄の枠の高さは40pxのままで、ラベルのぶん、1つの欄の高さは65pxになります。画面のコードは`<TextField label="Title" />`のままです。ラベルと入力欄の結び付き（Titleは`for`と`id`、Statusは`aria-labelledby`）は、TextFieldが付けたものがそのまま残ります。この設定の理由と、`filled`や`standard`の入力欄で合わない点は、「MUIリセット：入力欄のラベルを枠の外に置く」の章にあります。
 
 ## 手順5：リップルを止め、動きを短くする
 
@@ -584,18 +584,20 @@ npm run build
 
 ### 自分の色を渡す
 
-`createTheme()`は、渡したものを前から順に重ねます。色を先に、`reset`を後に渡すと、色を変えたテーマの上にリセットの設定が乗ります。上のバーとボタンの色が変わり、大きさや影は変わりません。
+`reset`に自分の色を足した設定を、`createTheme()`に渡します。上のバーとボタンの色が変わり、大きさや影は変わりません。
 
 ```ts
-export const theme = createTheme({ palette: { primary: { main: '#00695c' } } }, reset);
+export const theme = createTheme({ ...reset, palette: { primary: { main: '#00695c' } } });
 ```
+
+`createTheme({ palette: … }, reset)`のように2つに分けて渡しても、色・大きさ・影は同じ結果になります。違うのは動きの長さです。`transitions.create()`の既定の長さは1つめの引数で決まるので、2つめに渡した`reset`の`standard: 200`は効かず、Paperの影やChipの地の色の変化が300msのまま残ります。すでにテーマがあるプロジェクトに重ねるときの書き方は、「MUIリセット：1つのテーマにまとめて、段階的に入れる」にあります。
 
 ### ダークにする
 
-`palette.mode`を`'dark'`にしたテーマに、同じ`reset`を重ねます。
+`reset`に`palette.mode: 'dark'`を足します。
 
 ```ts
-export const theme = createTheme({ palette: { mode: 'dark' } }, reset);
+export const theme = createTheme({ ...reset, palette: { mode: 'dark' } });
 ```
 
 ダークでは、件数のカードと表の面が、輪郭で地と区別されます。手順1で`MuiPaper`に書いた`backgroundImage: 'none'`を外すと、表を載せた面の地が少し明るくなることも確かめられます。

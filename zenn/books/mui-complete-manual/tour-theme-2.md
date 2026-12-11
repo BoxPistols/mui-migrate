@@ -2,7 +2,7 @@
 title: "早わかり：テーマ（2/2）"
 ---
 
-`colorSchemes`を使うと、利用者のOSやブラウザの設定に合わせた自動の切り替え、ブラウザのタブの間での同期、切り替えのときのトランジションを止める設定が使えるようになります。これらは`palette`の書き方では使えないため、公式は`colorSchemes`を勧めています。`palette`と`colorSchemes`の両方を書くと`palette`が優先され、`colorSchemes`の中の同じ値は使われません。
+`colorSchemes`を使うと、利用者のOSやブラウザの設定に合わせた自動の切り替え、ブラウザのタブの間での同期、切り替えのときのトランジションを止める設定が使えるようになります。これらは`palette`の書き方では使えないため、公式は`colorSchemes`を勧めています。`palette`と`colorSchemes`の両方を書くと、既定の配色（`palette.mode`と同じ側。指定が無ければライト）では`palette`が優先され、`colorSchemes`の中の同じ値は使われません。もう一方の配色には、`colorSchemes`の値がそのまま使われます。
 
 ## cssVariablesを有効にすると何が変わるか
 

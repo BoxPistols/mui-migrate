@@ -160,7 +160,7 @@ export default function FocusRing() {
 
 ### 輪郭の形を変える
 
-`focusVisible`にオブジェクトを渡すと、既定の輪郭に合わせて変えられます。次の例は、公式のページの例と同じ値です。
+`focusVisible`にオブジェクトを渡すと、既定の輪郭に合わせて変えられます。次の例は、公式のページの例と同じ形です（色は見本に合わせて変えています）。
 
 ```ts
 import { createTheme } from '@mui/material/styles';
@@ -328,7 +328,7 @@ MenuとPopoverの開閉は、この値を使いません。`transitionDuration`�
 
 ### 短くする
 
-`motion`のレシピは、`duration`の値を短くし、MenuとPopoverの開閉の長さを`defaultProps`で決めます。値は、既定の値のおよそ3分の2から半分にしたものです。
+`motion`のレシピは、`duration`の値を短くし、MenuとPopoverの開閉の長さを`defaultProps`で決めます。値は、既定の値のおよそ3分の2にしたものです。
 
 ```ts
 import { createTheme } from '@mui/material/styles';
@@ -352,6 +352,8 @@ const theme = createTheme({
   },
 });
 ```
+
+`transitions`は、`createTheme()`の1つめの引数に書きます。`createTheme(base, { transitions: … })`のように2つめ以降に書くと、`theme.transitions.duration`の値は変わりますが、長さを渡さずに`transitions.create()`を呼ぶ部品（Paperの影、Chipの地の色の変化など）は300msのまま残ります。
 
 `MuiMenu`と`MuiPopover`の両方に書くのは、MenuがPopoverを使うときに、自分の`transitionDuration`（既定は`'auto'`）をPopoverに渡すためです。Selectの一覧はMenuなので、`MuiMenu`の設定で短くなります。
 

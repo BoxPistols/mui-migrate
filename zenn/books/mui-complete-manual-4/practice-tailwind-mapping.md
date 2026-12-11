@@ -526,7 +526,7 @@ export const Note = styled('div')(({ theme }) => ({
 | テーマ | 戻り値 |
 | --- | --- |
 | `cssVariables: true`、`colorSchemes: { dark: true }` | `{ '@media (prefers-color-scheme: dark)': styles }` |
-| `cssVariables: { colorSchemeSelector: 'class' }` | `{ '*:where(.dark) &': styles }` |
+| `cssVariables: { colorSchemeSelector: 'class' }`、`colorSchemes: { dark: true }` | `{ '*:where(.dark) &': styles }` |
 | CSSテーマ変数なし、`palette.mode: 'dark'` | `styles` |
 | CSSテーマ変数なし、`palette.mode: 'light'` | `{}` |
 

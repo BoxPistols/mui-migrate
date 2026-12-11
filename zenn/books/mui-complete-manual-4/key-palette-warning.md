@@ -65,7 +65,7 @@ export default function WhereItShows() {
 
 Alertは、`severity`で色とアイコンを決めます。`severity="warning"`では、警告の三角のアイコン（`ReportProblemOutlined`）が付きます。`color="warning"`を指定すると、アイコンは`severity`のまま、色だけが`palette.warning`になります。
 
-`color`のpropで`warning`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、Typographyです。PaginationとTabsでは選べません。
+`color`のpropで`warning`を選べるのは、Alert、AppBar、Badge、Button、ButtonGroup、Checkbox、Chip、CircularProgress、Fab、FormControl、FormLabel、Icon、IconButton、InputBase、LinearProgress、Radio、Slider、SvgIcon、Switch、TextField、ToggleButton、ToggleButtonGroup、Typographyです。PaginationとTabsでは選べません。
 
 ## `palette.warning.main`
 
@@ -97,17 +97,20 @@ v9.6.0で各色の`light`を読むのはAlertだけです。`severity="warning"`
 次のところに出ます。
 
 - `variant="contained"`で`color="warning"`のButtonと、`color="warning"`のFabに、ポインターを乗せたときの地
+- `color="warning"`の`filled`のChipのうち、押せるものにポインターを乗せたときとフォーカスしたとき、削除できるものにフォーカスしたときの地
 - ダークのときの、`variant="filled"`で`severity="warning"`のAlertの地。ダークでは`main`ではなく`dark`が地になります
 
 ## `palette.warning.contrastText`
 
 `main`の上に置く文字の色です。既定値は、ライトが`#fff`、ダークが`rgba(0, 0, 0, 0.87)`です。
 
-`color="warning"`のButton（`contained`）、Chip、Fab、Badgeの文字とアイコン、`variant="filled"`のAlertの文字が、この色です。
+`color="warning"`のButton（`contained`）、Chip、Fab、Badgeの文字とアイコンが、この色です。
+
+`variant="filled"`のAlertの文字は、`contrastText`を読みません。CSSテーマ変数を使わないときは`main`から同じ決め方で計算し、使うときは`palette.Alert.warningFilledColor`を読みます。既定値では`contrastText`と同じ色になりますが、`contrastText`を渡してもAlertの文字は変わりません。
 
 渡さなければ、`main`と白の文字のコントラスト比が`palette.contrastThreshold`（既定値は`3`）以上なら白、足りなければ`rgba(0, 0, 0, 0.87)`になります。ライトの`#ed6c02`と白の比は約3.1で、`3`をわずかに上回るので白になります。ダークの`#ffa726`と白の比は約1.9なので、黒の文字になります。
 
-白との比が約3.1なのは、14pxの文字には足りない値です（WCAG 2.1の通常の文字の基準は4.5）。`contrastThreshold: 4.5`にすると、ライトの`palette.warning.contrastText`は`rgba(0, 0, 0, 0.87)`に変わります。このとき黒の文字との比は約6.7です。同じ指定で、`info`の文字も黒に変わりますが、`error`、`success`、`secondary`は白のままです。
+白との比が約3.1なのは、14pxの文字には足りない値です（WCAG 2.1の通常の文字の基準は4.5）。`contrastThreshold: 4.5`にすると、ライトの`palette.warning.contrastText`は`rgba(0, 0, 0, 0.87)`に変わります。このとき、地に重ねた`rgba(0, 0, 0, 0.87)`の文字との比は約6.0です。同じ指定で、`info`の文字も黒に変わりますが、`error`、`success`、`secondary`は白のままです。
 
 ```html-embed
 <div class="mui-demo"><div class="x2"><div class="x3"><p class="x4">contrastThreshold: 3</p><div class="x5"><span class="x0" role="button" style="text-align: center;">Postpone</span><div class="x6"><span class="x7">Due soon</span></div></div><p class="x8">contrastText: #fff</p></div><div class="x3"><p class="x4">contrastThreshold: 4.5</p><div class="x5"><span class="x1" role="button" style="text-align: center;">Postpone</span><div class="x9"><span class="x7">Due soon</span></div></div><p class="x8">contrastText: rgba(0, 0, 0, 0.87)</p></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:#fff;--variant-containedBg:#ed6c02;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{--variant-containedColor:rgba(0,0,0,0.87);--variant-containedBg:#ed6c02;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x5,.x3{display:flex}.x2,.x5{flex-direction:row}.x2{gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.x5{gap:8px;flex-wrap:wrap;align-items:center}.x3{flex-direction:column;width:240px;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.x4,.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x8{color:rgba(0,0,0,0.6)}.x6,.x9{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#ed6c02}.x6{color:#fff}.x9{color:rgba(0,0,0,0.87)}.x7{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-top:8px}</style>

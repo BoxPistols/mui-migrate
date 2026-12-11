@@ -499,7 +499,7 @@ export default function ChipSoft() {
 ```
 :::
 
-上の`COLORS`に`warning`を入れていないのは、`warning.dark`（ライトでは`#e65100`）を`warning.main`の12%の地に置くと、コントラスト比が約3.3で、通常の大きさの文字の基準の4.5に届かないためです（v9.6.0の既定の色で計算しました）。ほかの5つの色の`dark`は4.6〜6.8です。`warning`の`soft`を使うときは、文字の色に`warning.dark`より暗い色を書きます。
+上の`COLORS`に`warning`を入れていないのは、`warning.dark`（ライトでは`#e65100`）を`warning.main`の12%の地に置くと、コントラスト比が約3.3で、通常の大きさの文字の基準の4.5に届かないためです（v9.6.0の既定の色で計算しました）。ほかの5つの色の`dark`は4.7〜6.8です。`warning`の`soft`を使うときは、文字の色に`warning.dark`より暗い色を書きます。
 
 ### 2つの書き方：`components.MuiChip.variants`と`styleOverrides.root.variants`
 

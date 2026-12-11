@@ -158,7 +158,7 @@ export const TaskSummary = React.forwardRef<HTMLDivElement, TaskSummaryProps>(
 ## つまずきやすい点
 
 - `styleOverrides`と`defaultProps`は、書き換えた箇所以外も含めて、`ThemeProvider`の下のすべての同じ部品に当たります
-- sxは`styleOverrides`より詳細度が高いので、使う側にsxが残っていると、テーマを変えてもその箇所の見た目は変わりません
+- sxのスタイルは`styleOverrides`のスタイルと同じクラスの後ろに書き出されるので、使う側にsxが残っていると、テーマを変えてもその箇所の見た目は変わりません。`styleOverrides`の側で`&.Mui-disabled`のように詳細度を上げた指定には、sxの同じプロパティは勝ちません
 - `.Mui-disabled`のような状態のクラスを単独で対象にすると、その状態のすべての部品に影響します
 - `variants`で後ろに書いたものが優先されるので、優先したい指定を後ろに置きます
 - 自分の部品で`styled`に`name`と`slot`を渡していないか、`useThemeProps`を呼んでいないと、テーマの`components`に書いた値が当たりません

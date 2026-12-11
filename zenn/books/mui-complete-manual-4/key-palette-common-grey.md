@@ -95,12 +95,12 @@ CSSテーマ変数を使わないときは、同じところに、`palette.mode`
 | 部品のところ | ライト | ダーク |
 | --- | --- | --- |
 | `color="default"`のAppBarの地 | `grey.100` | `grey.900` |
-| `color="default"`のAvatarの地（画像も文字も無いとき） | `grey.400` | `grey.600` |
+| 画像を表示していないAvatarの地（文字やアイコンを入れたもの） | `grey.400` | `grey.600` |
 | `variant="contained"`で`color="inherit"`のButtonの地 | `grey.300` | `grey.800` |
 | 同じButtonにポインターを乗せたときの地 | `grey.A100` | `grey.700` |
 | `color="default"`のFabの地 | `grey.300` | `grey.300` |
 | 同じFabにポインターを乗せたときの地 | `grey.A100` | `grey.A100` |
-| `variant="contained"`のButtonGroupの区切りの線 | `grey.400` | `grey.400` |
+| `variant="contained"`で`color="inherit"`のButtonGroupの区切りの線 | `grey.400` | `grey.400` |
 | `variant="outlined"`のChipの枠 | `grey.400` | `grey.700` |
 | `icon`を付けたChipのアイコン（アイコンの色を指定しないとき） | `grey.700` | `grey.300` |
 | Breadcrumbsの省略の印（`maxItems`で畳んだところ）の地と文字 | `grey.100`と`grey.700` | `grey.700`と`grey.100` |
@@ -225,7 +225,7 @@ AppBarの文字の色は、CSSテーマ変数を使わないとき`palette.getCo
 
 ## `palette.grey.400`
 
-既定値は`#bdbdbd`です。ライトの`color="default"`のAvatarの地、ライトの`variant="outlined"`のChipの枠、`variant="contained"`のButtonGroupの区切りの線、`disabled`のSlider、ライトのStepConnectorとStepContentの線に使われます。
+既定値は`#bdbdbd`です。ライトの、画像を表示していないAvatarの地、ライトの`variant="outlined"`のChipの枠、`variant="contained"`で`color="inherit"`のButtonGroupの区切りの線（`primary`などの色を指定したときは、その色の`dark`）、`disabled`のSlider、ライトのStepConnectorとStepContentの線に使われます。
 
 ## `palette.grey.500`
 
@@ -233,7 +233,7 @@ AppBarの文字の色は、CSSテーマ変数を使わないとき`palette.getCo
 
 ## `palette.grey.600`
 
-既定値は`#757575`です。Sliderの値のラベルの地、ダークの`color="default"`のAvatarの地、ダークのStepConnectorとStepContentの線、ダークの`disabled`のSwitchのつまみ、ダークのBreadcrumbsの省略の印にポインターを乗せたときの地に使われます。
+既定値は`#757575`です。Sliderの値のラベルの地、ダークの、画像を表示していないAvatarの地、ダークのStepConnectorとStepContentの線、ダークの`disabled`のSwitchのつまみ、ダークのBreadcrumbsの省略の印にポインターを乗せたときの地に使われます。
 
 ## `palette.grey.700`
 

@@ -130,7 +130,7 @@ import { Notes } from './Notes';
 ライトの画面では、問題は見えません。`src/theme.ts`の最後の1行を次のように変えて、ダークにします。
 
 ```ts
-export const theme = createTheme({ palette: { mode: 'dark' } }, reset);
+export const theme = createTheme({ ...reset, palette: { mode: 'dark' } });
 ```
 
 この章から始めた人は、自分のテーマの`palette.mode`を`'dark'`にします。
@@ -266,7 +266,7 @@ const UrgencyChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'urgent
 ```
 
 - `variants`は、propsの値が`props`に書いた条件と合うときだけ、`style`を重ねる
-- `shouldForwardProp`は、見た目のためだけに足した`urgent`を、元のChipとHTMLに渡さないための指定。渡すと、HTMLに知らない属性が付き、Reactが警告を出す
+- `shouldForwardProp`は、見た目のためだけに足した`urgent`を、元のChipとHTMLに渡さないための指定。渡すと、真偽値でない属性に`true`が渡されたという警告をReactが出す
 - `#2e7d32`と`#d32f2f`は、既定のパレットの`success.main`と`error.main`のライトの値と同じ。テーマの値にすると、ダークでは`#66bb6a`と`#f44336`に切り替わる
 
 これで`sx`は無くなりました。Boxも使わなくなったので、`Box`のimportを消します。直したあとのファイルの全体は、次のとおりです。
@@ -342,6 +342,8 @@ npm run build
 - 枠線が、表やカードの輪郭と同じ薄さになっている
 - 行にポインターを乗せても、文字が読める
 - 「Normal」の文字が読める（コントラスト比は約2.3から約5.0になる）
+
+「Urgent」の文字も約2.4から約3.2に上がりますが、通常の大きさの文字の基準の4.5には届きません。Chipの灰色の地の上では、`error.main`の赤は明るさが足りないためです。基準を満たしたいときは、Chipを`variant="outlined"`にして灰色の地を外します（ダークの地`#121212`の上で約5.1）。このチュートリアルは、直書きの色をテーマの値に移すところまでを扱います。
 
 確かめたら、`src/theme.ts`の最後の1行を`createTheme(reset)`に戻します。ライトの画面が、直す前とほとんど同じ（一覧の高さが2px増えるだけ）であることも見ておきます。
 
