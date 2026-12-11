@@ -1,0 +1,3050 @@
+{
+ "book/key-breakpoints/Ranges": {
+  "width": 700,
+  "height": 448
+ },
+ "book/key-color-schemes/OpacityTokens": {
+  "width": 700,
+  "height": 164
+ },
+ "book/key-color-schemes/Overlays": {
+  "width": 700,
+  "height": 184
+ },
+ "book/key-color-schemes/SchemeValues": {
+  "width": 700,
+  "height": 193
+ },
+ "book/key-css-variables/FontVars": {
+  "width": 700,
+  "height": 248
+ },
+ "book/key-css-variables/PrefixTheme": {
+  "width": 700,
+  "height": 197
+ },
+ "book/key-css-variables/ReadVars": {
+  "width": 700,
+  "height": 368
+ },
+ "book/key-functions/ApplyStyles": {
+  "width": 700,
+  "height": 164
+ },
+ "book/key-functions/ColorFunctions": {
+  "width": 700,
+  "height": 421
+ },
+ "book/key-functions/FocusRing": {
+  "width": 700,
+  "height": 153
+ },
+ "book/key-mixins-direction/ComponentsKey": {
+  "width": 700,
+  "height": 148
+ },
+ "book/key-mixins-direction/ToolbarHeights": {
+  "width": 700,
+  "height": 176
+ },
+ "book/key-palette-action/CustomAction": {
+  "width": 700,
+  "height": 471
+ },
+ "book/key-palette-action/Opacities": {
+  "width": 700,
+  "height": 376
+ },
+ "book/key-palette-action/States": {
+  "width": 700,
+  "height": 410
+ },
+ "book/key-palette-background/CustomBackground": {
+  "width": 700,
+  "height": 359
+ },
+ "book/key-palette-background/WhereItShows": {
+  "width": 700,
+  "height": 452
+ },
+ "book/key-palette-common-grey/CustomGrey": {
+  "width": 700,
+  "height": 301
+ },
+ "book/key-palette-common-grey/WhereItShows": {
+  "width": 700,
+  "height": 414
+ },
+ "book/key-palette-error/CustomError": {
+  "width": 700,
+  "height": 300
+ },
+ "book/key-palette-error/ErrorColorProp": {
+  "width": 700,
+  "height": 279
+ },
+ "book/key-palette-error/ErrorFields": {
+  "width": 700,
+  "height": 289
+ },
+ "book/key-palette-info/LightInAlert": {
+  "width": 700,
+  "height": 286
+ },
+ "book/key-palette-info/WhereItShows": {
+  "width": 700,
+  "height": 279
+ },
+ "book/key-palette-options/ContrastThreshold": {
+  "width": 700,
+  "height": 363
+ },
+ "book/key-palette-options/TonalOffset": {
+  "width": 700,
+  "height": 425
+ },
+ "book/key-palette-primary/CustomPrimary": {
+  "width": 700,
+  "height": 178
+ },
+ "book/key-palette-primary/Shades": {
+  "width": 700,
+  "height": 104
+ },
+ "book/key-palette-primary/WhereItShows": {
+  "width": 700,
+  "height": 308
+ },
+ "book/key-palette-secondary/ColorObject": {
+  "width": 700,
+  "height": 194
+ },
+ "book/key-palette-secondary/WhereItShows": {
+  "width": 700,
+  "height": 282
+ },
+ "book/key-palette-success/CustomSuccess": {
+  "width": 700,
+  "height": 234
+ },
+ "book/key-palette-success/WhereItShows": {
+  "width": 700,
+  "height": 300
+ },
+ "book/key-palette-text/CustomText": {
+  "width": 700,
+  "height": 373
+ },
+ "book/key-palette-text/WhereItShows": {
+  "width": 700,
+  "height": 362
+ },
+ "book/key-palette-tokens-1/AlertTokens": {
+  "width": 700,
+  "height": 458
+ },
+ "book/key-palette-tokens-1/DefaultColors": {
+  "width": 700,
+  "height": 232
+ },
+ "book/key-palette-tokens-1/OverrideTokens": {
+  "width": 700,
+  "height": 208
+ },
+ "book/key-palette-tokens-2/OverrideTracks": {
+  "width": 700,
+  "height": 218
+ },
+ "book/key-palette-tokens-2/Surfaces": {
+  "width": 700,
+  "height": 319
+ },
+ "book/key-palette-tokens-2/TrackColors": {
+  "width": 700,
+  "height": 410
+ },
+ "book/key-palette-warning/ContrastThreshold": {
+  "width": 700,
+  "height": 173
+ },
+ "book/key-palette-warning/WhereItShows": {
+  "width": 700,
+  "height": 299
+ },
+ "book/key-shadows/AllShadows": {
+  "width": 700,
+  "height": 376
+ },
+ "book/key-shadows/ComponentShadows": {
+  "width": 700,
+  "height": 374
+ },
+ "book/key-shape/Corners": {
+  "width": 700,
+  "height": 444
+ },
+ "book/key-shape/SxMultiples": {
+  "width": 700,
+  "height": 152
+ },
+ "book/key-spacing/Arguments": {
+  "width": 700,
+  "height": 153
+ },
+ "book/key-spacing/CustomSpacing": {
+  "width": 700,
+  "height": 329
+ },
+ "book/key-spacing/Scale": {
+  "width": 700,
+  "height": 260
+ },
+ "book/key-sx-color-border/BorderEquals": {
+  "width": 700,
+  "height": 422
+ },
+ "book/key-sx-color-border/ColorEquals": {
+  "width": 700,
+  "height": 302
+ },
+ "book/key-sx-overview/CustomShorthand": {
+  "width": 700,
+  "height": 184
+ },
+ "book/key-sx-overview/InTableOrNot": {
+  "width": 700,
+  "height": 336
+ },
+ "book/key-sx-sizing-display/SizeEquals": {
+  "width": 700,
+  "height": 415
+ },
+ "book/key-sx-sizing-display/ZIndexOrder": {
+  "width": 700,
+  "height": 208
+ },
+ "book/key-sx-spacing/GapAndMargin": {
+  "width": 700,
+  "height": 298
+ },
+ "book/key-sx-spacing/SpacingEquals": {
+  "width": 700,
+  "height": 326
+ },
+ "book/key-sx-typography/TypographyEquals": {
+  "width": 700,
+  "height": 321
+ },
+ "book/key-sx-typography/WeightNames": {
+  "width": 700,
+  "height": 192
+ },
+ "book/key-transitions/Durations": {
+  "width": 700,
+  "height": 233
+ },
+ "book/key-transitions/EasingCurves": {
+  "width": 700,
+  "height": 264
+ },
+ "book/key-typography-base/FontFamily": {
+  "width": 700,
+  "height": 484
+ },
+ "book/key-typography-base/FontSize": {
+  "width": 700,
+  "height": 459
+ },
+ "book/key-typography-base/FontWeights": {
+  "width": 700,
+  "height": 336
+ },
+ "book/key-typography-body/ScopedBaseline": {
+  "width": 700,
+  "height": 360
+ },
+ "book/key-typography-body/Subtitles": {
+  "width": 700,
+  "height": 336
+ },
+ "book/key-typography-body/WhereBodyShows": {
+  "width": 700,
+  "height": 375
+ },
+ "book/key-typography-headings/HeadingFont": {
+  "width": 700,
+  "height": 444
+ },
+ "book/key-typography-headings/InComponents": {
+  "width": 700,
+  "height": 394
+ },
+ "book/key-typography-headings/Responsive": {
+  "width": 700,
+  "height": 300
+ },
+ "book/key-typography-labels/ButtonText": {
+  "width": 700,
+  "height": 497
+ },
+ "book/key-typography-labels/CaptionOverline": {
+  "width": 700,
+  "height": 475
+ },
+ "book/key-typography-labels/CustomVariant": {
+  "width": 700,
+  "height": 211
+ },
+ "book/key-z-index/Layers": {
+  "width": 700,
+  "height": 312
+ },
+ "book/md3-differences/ColorMapping": {
+  "width": 700,
+  "height": 365
+ },
+ "book/md3-differences/LargeCorners": {
+  "width": 700,
+  "height": 471
+ },
+ "book/md3-differences/StateLayers": {
+  "width": 700,
+  "height": 348
+ },
+ "book/md3-differences/SurfacesDark": {
+  "width": 700,
+  "height": 436
+ },
+ "book/md3-differences/TypeScale": {
+  "width": 700,
+  "height": 492
+ },
+ "book/md3-status/ButtonStyles": {
+  "width": 700,
+  "height": 442
+ },
+ "book/md3-status/NavigationBar": {
+  "width": 700,
+  "height": 192
+ },
+ "book/md3-status/Overview": {
+  "width": 700,
+  "height": 355
+ },
+ "book/practice-primitives/Blocks": {
+  "width": 700,
+  "height": 369
+ },
+ "book/practice-primitives/FlexGapWrap": {
+  "width": 700,
+  "height": 182
+ },
+ "book/practice-primitives/Primitives": {
+  "width": 700,
+  "height": 300
+ },
+ "book/practice-tailwind-mapping/Spacing4Components": {
+  "width": 700,
+  "height": 331
+ },
+ "book/practice-tailwind-mapping/Spacing4Restored": {
+  "width": 700,
+  "height": 331
+ },
+ "book/practice-tailwind-mapping/SpacingScale": {
+  "width": 700,
+  "height": 264
+ },
+ "book/practice-tailwind-mapping/TaskCard": {
+  "width": 700,
+  "height": 196
+ },
+ "book/practice-tokens/BrandColor": {
+  "width": 700,
+  "height": 298
+ },
+ "book/practice-tokens/BrandLightDark": {
+  "width": 700,
+  "height": 252
+ },
+ "book/practice-tokens/BrandShades": {
+  "width": 700,
+  "height": 186
+ },
+ "book/practice-tokens/NeutralColor": {
+  "width": 700,
+  "height": 192
+ },
+ "book/practice-variants/ButtonVariants": {
+  "width": 700,
+  "height": 342
+ },
+ "book/practice-variants/ChipSoft": {
+  "width": 700,
+  "height": 176
+ },
+ "book/practice-variants/DefaultProps": {
+  "width": 700,
+  "height": 312
+ },
+ "book/practice-variants/StyledVariants": {
+  "width": 700,
+  "height": 274
+ },
+ "book/reset-apply/Layering": {
+  "width": 700,
+  "height": 262
+ },
+ "book/reset-apply/LightDark": {
+  "width": 700,
+  "height": 436
+ },
+ "book/reset-apply/PropsWin": {
+  "width": 700,
+  "height": 395
+ },
+ "book/reset-compact/Sizes": {
+  "width": 700,
+  "height": 489
+ },
+ "book/reset-compact/TableList": {
+  "width": 700,
+  "height": 493
+ },
+ "book/reset-compact/ThreeWays": {
+  "width": 700,
+  "height": 346
+ },
+ "book/reset-flat/Corners": {
+  "width": 700,
+  "height": 403
+ },
+ "book/reset-flat/DarkOverlay": {
+  "width": 700,
+  "height": 332
+ },
+ "book/reset-flat/ShadowSets": {
+  "width": 700,
+  "height": 308
+ },
+ "book/reset-flat/ShadowToOutline": {
+  "width": 700,
+  "height": 467
+ },
+ "book/reset-inputs/ComposedLabel": {
+  "width": 700,
+  "height": 200
+ },
+ "book/reset-inputs/FloatingLabel": {
+  "width": 700,
+  "height": 326
+ },
+ "book/reset-inputs/LabelAboveForm": {
+  "width": 700,
+  "height": 363
+ },
+ "book/reset-inputs/ShrinkOptions": {
+  "width": 700,
+  "height": 273
+ },
+ "book/reset-inputs/Variants": {
+  "width": 700,
+  "height": 231
+ },
+ "book/reset-motion-text/ButtonText": {
+  "width": 700,
+  "height": 372
+ },
+ "book/reset-motion-text/FocusRing": {
+  "width": 700,
+  "height": 278
+ },
+ "book/reset-motion-text/FocusRingStyles": {
+  "width": 700,
+  "height": 268
+ },
+ "book/reset-overview/BeforeAfter": {
+  "width": 700,
+  "height": 499
+ },
+ "book/reset-overview/Steps": {
+  "width": 700,
+  "height": 420
+ },
+ "book/reset-overview/Traits": {
+  "width": 700,
+  "height": 434
+ },
+ "book/reset-tutorial/Finish": {
+  "width": 700,
+  "height": 405
+ },
+ "book/reset-tutorial/Start": {
+  "width": 700,
+  "height": 493
+ },
+ "book/rule-dynamic-sx-in-loop/ProgressChips": {
+  "width": 700,
+  "height": 278
+ },
+ "book/rule-loop-sx-to-styled/TaskRows": {
+  "width": 700,
+  "height": 305
+ },
+ "book/rule-one-off-sx/OneOff": {
+  "width": 700,
+  "height": 244
+ },
+ "book/rule-palette-mode-apply-styles/DarkPanel": {
+  "width": 700,
+  "height": 164
+ },
+ "book/rule-raw-color-token/HoverColor": {
+  "width": 700,
+  "height": 412
+ },
+ "book/rule-raw-length-spacing/SpacingMultiples": {
+  "width": 700,
+  "height": 135
+ },
+ "book/rule-start/ThreePlaces": {
+  "width": 700,
+  "height": 299
+ },
+ "book/rule-theme-variants/ChipTheme": {
+  "width": 700,
+  "height": 146
+ },
+ "book/rule-typography-variant/FollowTheme": {
+  "width": 700,
+  "height": 386
+ },
+ "book/sx-tutorial/Compare": {
+  "width": 700,
+  "height": 468
+ },
+ "book/tour-accessibility/FocusVisible": {
+  "width": 700,
+  "height": 204
+ },
+ "book/tour-components-overview/AlertInSnackbar": {
+  "width": 700,
+  "height": 232
+ },
+ "book/tour-dark-mode-css-variables/LightAndDark": {
+  "width": 700,
+  "height": 218
+ },
+ "book/tour-dark-mode-css-variables/PartDark": {
+  "width": 700,
+  "height": 186
+ },
+ "book/tour-forms/AddTaskForm": {
+  "width": 700,
+  "height": 355
+ },
+ "book/tour-forms/LabelAbove": {
+  "width": 700,
+  "height": 152
+ },
+ "book/tour-forms/LabelByHand": {
+  "width": 700,
+  "height": 215
+ },
+ "book/tour-forms/TaskPriorityField": {
+  "width": 700,
+  "height": 110
+ },
+ "book/tour-forms/TextFieldVariants": {
+  "width": 700,
+  "height": 367
+ },
+ "book/tour-getting-started/FirstScreen": {
+  "width": 700,
+  "height": 229
+ },
+ "book/tour-layout/GridSizes": {
+  "width": 700,
+  "height": 206
+ },
+ "book/tour-layout/TaskListScreen": {
+  "width": 700,
+  "height": 344
+ },
+ "book/tour-lists-tables/Loading": {
+  "width": 700,
+  "height": 204
+ },
+ "book/tour-lists-tables/SelectableList": {
+  "width": 700,
+  "height": 283
+ },
+ "book/tour-lists-tables/TaskTable": {
+  "width": 700,
+  "height": 270
+ },
+ "book/tour-localization-and-testing/JapaneseLocale": {
+  "width": 700,
+  "height": 236
+ },
+ "book/tour-overlays/ConfirmAndNotice": {
+  "width": 700,
+  "height": 376
+ },
+ "book/tour-responsive/ContainerQuery": {
+  "width": 700,
+  "height": 273
+ },
+ "book/tour-theme-basics/AugmentColor": {
+  "width": 700,
+  "height": 184
+ },
+ "book/tour-theme-basics/PrimaryColor": {
+  "width": 700,
+  "height": 148
+ },
+ "book/tour-theme-basics/TaskHeader": {
+  "width": 700,
+  "height": 198
+ },
+ "book/tour-theme-components/ChipAndCard": {
+  "width": 700,
+  "height": 224
+ },
+ "book/tour-theme-components/DefaultProps": {
+  "width": 700,
+  "height": 168
+ },
+ "components/accordion/AccordionExpandDefault": {
+  "width": 700,
+  "height": 248
+ },
+ "components/accordion/AccordionExpandIcon": {
+  "width": 700,
+  "height": 144
+ },
+ "components/accordion/AccordionTransition": {
+  "width": 700,
+  "height": 144
+ },
+ "components/accordion/AccordionUsage": {
+  "width": 700,
+  "height": 349
+ },
+ "components/accordion/ControlledAccordions": {
+  "width": 700,
+  "height": 264
+ },
+ "components/accordion/CustomizedAccordions": {
+  "width": 700,
+  "height": 301
+ },
+ "components/accordion/DisabledAccordion": {
+  "width": 700,
+  "height": 192
+ },
+ "components/alert/ActionAlerts": {
+  "width": 700,
+  "height": 160
+ },
+ "components/alert/BasicAlerts": {
+  "width": 700,
+  "height": 288
+ },
+ "components/alert/ColorAlerts": {
+  "width": 700,
+  "height": 96
+ },
+ "components/alert/DescriptionAlerts": {
+  "width": 700,
+  "height": 398
+ },
+ "components/alert/FilledAlerts": {
+  "width": 700,
+  "height": 288
+ },
+ "components/alert/IconAlerts": {
+  "width": 700,
+  "height": 224
+ },
+ "components/alert/OutlinedAlerts": {
+  "width": 700,
+  "height": 296
+ },
+ "components/alert/SimpleAlert": {
+  "width": 700,
+  "height": 96
+ },
+ "components/alert/TransitionAlerts": {
+  "width": 700,
+  "height": 149
+ },
+ "components/app-bar/BackToTop": {
+  "width": 700,
+  "height": 1040
+ },
+ "components/app-bar/BottomAppBar": {
+  "width": 700,
+  "height": 847
+ },
+ "components/app-bar/ButtonAppBar": {
+  "width": 700,
+  "height": 112
+ },
+ "components/app-bar/DenseAppBar": {
+  "width": 700,
+  "height": 96
+ },
+ "components/app-bar/DrawerAppBar": {
+  "width": 700,
+  "height": 856
+ },
+ "components/app-bar/ElevateAppBar": {
+  "width": 700,
+  "height": 1040
+ },
+ "components/app-bar/EnableColorOnDarkAppBar": {
+  "width": 700,
+  "height": 192
+ },
+ "components/app-bar/HideAppBar": {
+  "width": 700,
+  "height": 1040
+ },
+ "components/app-bar/MenuAppBar": {
+  "width": 700,
+  "height": 150
+ },
+ "components/app-bar/PrimarySearchAppBar": {
+  "width": 700,
+  "height": 112
+ },
+ "components/app-bar/ProminentAppBar": {
+  "width": 700,
+  "height": 176
+ },
+ "components/app-bar/ResponsiveAppBar": {
+  "width": 700,
+  "height": 112
+ },
+ "components/app-bar/SearchAppBar": {
+  "width": 700,
+  "height": 112
+ },
+ "components/autocomplete/Asynchronous": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/AutocompleteHint": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/CheckboxesTags": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/ComboBox": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/ControllableStates": {
+  "width": 700,
+  "height": 176
+ },
+ "components/autocomplete/CountrySelect": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/CustomInputAutocomplete": {
+  "width": 700,
+  "height": 72
+ },
+ "components/autocomplete/CustomSingleValueRendering": {
+  "width": 700,
+  "height": 184
+ },
+ "components/autocomplete/CustomizedHook": {
+  "width": 700,
+  "height": 107
+ },
+ "components/autocomplete/DisabledOptions": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/Filter": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/FixedTags": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/FreeSolo": {
+  "width": 700,
+  "height": 248
+ },
+ "components/autocomplete/FreeSoloCreateOption": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/FreeSoloCreateOptionDialog": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/GitHubLabel": {
+  "width": 700,
+  "height": 118
+ },
+ "components/autocomplete/GloballyCustomizedOptions": {
+  "width": 700,
+  "height": 192
+ },
+ "components/autocomplete/GoogleMaps": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/Grouped": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/Highlights": {
+  "width": 700,
+  "height": 128
+ },
+ "components/autocomplete/InfiniteLoading": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/LimitTags": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/OptionValueMapping": {
+  "width": 700,
+  "height": 152
+ },
+ "components/autocomplete/Playground": {
+  "width": 700,
+  "height": 992
+ },
+ "components/autocomplete/RenderGroup": {
+  "width": 700,
+  "height": 104
+ },
+ "components/autocomplete/Sizes": {
+  "width": 700,
+  "height": 394
+ },
+ "components/autocomplete/Tags": {
+  "width": 700,
+  "height": 344
+ },
+ "components/autocomplete/UseAutocomplete": {
+  "width": 700,
+  "height": 96
+ },
+ "components/autocomplete/Virtualize": {
+  "width": 700,
+  "height": 104
+ },
+ "components/avatars/BackgroundLetterAvatars": {
+  "width": 700,
+  "height": 88
+ },
+ "components/avatars/BadgeAvatars": {
+  "width": 700,
+  "height": 88
+ },
+ "components/avatars/CustomSurplusAvatars": {
+  "width": 700,
+  "height": 92
+ },
+ "components/avatars/FallbackAvatars": {
+  "width": 700,
+  "height": 88
+ },
+ "components/avatars/GroupAvatars": {
+  "width": 700,
+  "height": 92
+ },
+ "components/avatars/IconAvatars": {
+  "width": 700,
+  "height": 88
+ },
+ "components/avatars/ImageAvatars": {
+  "width": 700,
+  "height": 88
+ },
+ "components/avatars/LetterAvatars": {
+  "width": 700,
+  "height": 88
+ },
+ "components/avatars/SizeAvatars": {
+  "width": 700,
+  "height": 104
+ },
+ "components/avatars/Spacing": {
+  "width": 700,
+  "height": 244
+ },
+ "components/avatars/TotalAvatars": {
+  "width": 700,
+  "height": 92
+ },
+ "components/avatars/UploadAvatars": {
+  "width": 700,
+  "height": 88
+ },
+ "components/avatars/VariantAvatars": {
+  "width": 700,
+  "height": 88
+ },
+ "components/backdrop/SimpleBackdrop": {
+  "width": 700,
+  "height": 85
+ },
+ "components/badges/BadgeIntro": {
+  "width": 700,
+  "height": 88
+ },
+ "components/badges/BadgeListItem": {
+  "width": 700,
+  "height": 194
+ },
+ "components/badges/BadgeMax": {
+  "width": 700,
+  "height": 88
+ },
+ "components/badges/BadgeOverlap": {
+  "width": 700,
+  "height": 80
+ },
+ "components/badges/BadgeVisibility": {
+  "width": 700,
+  "height": 88
+ },
+ "components/badges/ColorBadge": {
+  "width": 700,
+  "height": 88
+ },
+ "components/badges/CustomizedBadges": {
+  "width": 700,
+  "height": 266
+ },
+ "components/badges/DotBadge": {
+  "width": 700,
+  "height": 88
+ },
+ "components/badges/ShowZeroBadge": {
+  "width": 700,
+  "height": 88
+ },
+ "components/badges/SimpleBadge": {
+  "width": 700,
+  "height": 88
+ },
+ "components/bottom-navigation/FixedBottomNavigation": {
+  "width": 700,
+  "height": 4121
+ },
+ "components/bottom-navigation/LabelBottomNavigation": {
+  "width": 700,
+  "height": 104
+ },
+ "components/bottom-navigation/SimpleBottomNavigation": {
+  "width": 700,
+  "height": 104
+ },
+ "components/box/BoxBasic": {
+  "width": 700,
+  "height": 106
+ },
+ "components/box/BoxSx": {
+  "width": 700,
+  "height": 148
+ },
+ "components/breadcrumbs/ActiveLastBreadcrumb": {
+  "width": 700,
+  "height": 72
+ },
+ "components/breadcrumbs/BasicBreadcrumbs": {
+  "width": 700,
+  "height": 72
+ },
+ "components/breadcrumbs/CollapsedBreadcrumbs": {
+  "width": 700,
+  "height": 72
+ },
+ "components/breadcrumbs/CondensedWithMenu": {
+  "width": 700,
+  "height": 82
+ },
+ "components/breadcrumbs/CustomSeparator": {
+  "width": 700,
+  "height": 152
+ },
+ "components/breadcrumbs/CustomizedBreadcrumbs": {
+  "width": 700,
+  "height": 73
+ },
+ "components/breadcrumbs/IconBreadcrumbs": {
+  "width": 700,
+  "height": 72
+ },
+ "components/breadcrumbs/RouterBreadcrumbs": {
+  "width": 700,
+  "height": 288
+ },
+ "components/button-group/BasicButtonGroup": {
+  "width": 700,
+  "height": 85
+ },
+ "components/button-group/DisableElevation": {
+  "width": 700,
+  "height": 85
+ },
+ "components/button-group/GroupOrientation": {
+  "width": 700,
+  "height": 176
+ },
+ "components/button-group/GroupSizesColors": {
+  "width": 700,
+  "height": 206
+ },
+ "components/button-group/LoadingButtonGroup": {
+  "width": 700,
+  "height": 85
+ },
+ "components/button-group/SplitButton": {
+  "width": 700,
+  "height": 85
+ },
+ "components/button-group/VariantButtonGroup": {
+  "width": 700,
+  "height": 153
+ },
+ "components/buttons/BasicButtons": {
+  "width": 700,
+  "height": 85
+ },
+ "components/buttons/ButtonBaseDemo": {
+  "width": 700,
+  "height": 248
+ },
+ "components/buttons/ButtonSizes": {
+  "width": 700,
+  "height": 223
+ },
+ "components/buttons/ColorButtons": {
+  "width": 700,
+  "height": 85
+ },
+ "components/buttons/ContainedButtons": {
+  "width": 700,
+  "height": 85
+ },
+ "components/buttons/CustomizedButtons": {
+  "width": 700,
+  "height": 86
+ },
+ "components/buttons/DisableElevation": {
+  "width": 700,
+  "height": 85
+ },
+ "components/buttons/IconButtonColors": {
+  "width": 700,
+  "height": 88
+ },
+ "components/buttons/IconButtonSizes": {
+  "width": 700,
+  "height": 100
+ },
+ "components/buttons/IconButtonWithBadge": {
+  "width": 700,
+  "height": 84
+ },
+ "components/buttons/IconButtons": {
+  "width": 700,
+  "height": 88
+ },
+ "components/buttons/IconLabelButtons": {
+  "width": 700,
+  "height": 85
+ },
+ "components/buttons/InputFileUpload": {
+  "width": 700,
+  "height": 85
+ },
+ "components/buttons/LoadingButtons": {
+  "width": 700,
+  "height": 242
+ },
+ "components/buttons/LoadingButtonsTransition": {
+  "width": 700,
+  "height": 185
+ },
+ "components/buttons/LoadingIconButton": {
+  "width": 700,
+  "height": 88
+ },
+ "components/buttons/OutlinedButtons": {
+  "width": 700,
+  "height": 85
+ },
+ "components/buttons/TextButtons": {
+  "width": 700,
+  "height": 85
+ },
+ "components/cards/ActionAreaCard": {
+  "width": 700,
+  "height": 320
+ },
+ "components/cards/BasicCard": {
+  "width": 700,
+  "height": 261
+ },
+ "components/cards/ImgMediaCard": {
+  "width": 700,
+  "height": 367
+ },
+ "components/cards/MediaCard": {
+  "width": 700,
+  "height": 367
+ },
+ "components/cards/MediaControlCard": {
+  "width": 700,
+  "height": 202
+ },
+ "components/cards/MultiActionAreaCard": {
+  "width": 700,
+  "height": 367
+ },
+ "components/cards/OutlinedCard": {
+  "width": 700,
+  "height": 263
+ },
+ "components/cards/RecipeReviewCard": {
+  "width": 700,
+  "height": 482
+ },
+ "components/cards/SelectActionCard": {
+  "width": 700,
+  "height": 152
+ },
+ "components/checkboxes/CheckboxLabels": {
+  "width": 700,
+  "height": 174
+ },
+ "components/checkboxes/Checkboxes": {
+  "width": 700,
+  "height": 90
+ },
+ "components/checkboxes/CheckboxesGroup": {
+  "width": 700,
+  "height": 268
+ },
+ "components/checkboxes/ColorCheckboxes": {
+  "width": 700,
+  "height": 90
+ },
+ "components/checkboxes/ControlledCheckbox": {
+  "width": 700,
+  "height": 90
+ },
+ "components/checkboxes/CustomizedCheckbox": {
+  "width": 700,
+  "height": 82
+ },
+ "components/checkboxes/FormControlLabelPosition": {
+  "width": 700,
+  "height": 137
+ },
+ "components/checkboxes/IconCheckboxes": {
+  "width": 700,
+  "height": 90
+ },
+ "components/checkboxes/IndeterminateCheckbox": {
+  "width": 700,
+  "height": 174
+ },
+ "components/checkboxes/SizeCheckboxes": {
+  "width": 700,
+  "height": 94
+ },
+ "components/chips/AvatarChips": {
+  "width": 700,
+  "height": 80
+ },
+ "components/chips/BasicChips": {
+  "width": 700,
+  "height": 80
+ },
+ "components/chips/ChipsArray": {
+  "width": 700,
+  "height": 96
+ },
+ "components/chips/ClickableAndDeletableChips": {
+  "width": 700,
+  "height": 80
+ },
+ "components/chips/ClickableChips": {
+  "width": 700,
+  "height": 80
+ },
+ "components/chips/ClickableLinkChips": {
+  "width": 700,
+  "height": 80
+ },
+ "components/chips/ColorChips": {
+  "width": 700,
+  "height": 120
+ },
+ "components/chips/CustomDeleteIconChips": {
+  "width": 700,
+  "height": 80
+ },
+ "components/chips/DeletableChips": {
+  "width": 700,
+  "height": 80
+ },
+ "components/chips/IconChips": {
+  "width": 700,
+  "height": 80
+ },
+ "components/chips/MultilineChips": {
+  "width": 700,
+  "height": 126
+ },
+ "components/chips/SizesChips": {
+  "width": 700,
+  "height": 72
+ },
+ "components/click-away-listener/ClickAway": {
+  "width": 700,
+  "height": 72
+ },
+ "components/click-away-listener/LeadingClickAway": {
+  "width": 700,
+  "height": 72
+ },
+ "components/click-away-listener/PortalClickAway": {
+  "width": 700,
+  "height": 72
+ },
+ "components/container/FixedContainer": {
+  "width": 700,
+  "height": 948
+ },
+ "components/container/SimpleContainer": {
+  "width": 700,
+  "height": 948
+ },
+ "components/dialogs/AlertDialog": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/AlertDialogSlide": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/ConfirmationDialog": {
+  "width": 700,
+  "height": 259
+ },
+ "components/dialogs/CookiesBanner": {
+  "width": 700,
+  "height": 312
+ },
+ "components/dialogs/CustomizedDialogs": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/DraggableDialog": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/FormDialog": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/FullScreenDialog": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/MaxWidthDialog": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/ResponsiveDialog": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/ScrollDialog": {
+  "width": 700,
+  "height": 85
+ },
+ "components/dialogs/SimpleDialogDemo": {
+  "width": 700,
+  "height": 137
+ },
+ "components/dividers/DividerText": {
+  "width": 700,
+  "height": 388
+ },
+ "components/dividers/DividerVariants": {
+  "width": 700,
+  "height": 245
+ },
+ "components/dividers/FlexDivider": {
+  "width": 700,
+  "height": 90
+ },
+ "components/dividers/IntroDivider": {
+  "width": 700,
+  "height": 244
+ },
+ "components/dividers/ListDividers": {
+  "width": 700,
+  "height": 245
+ },
+ "components/dividers/VerticalDividerMiddle": {
+  "width": 700,
+  "height": 90
+ },
+ "components/dividers/VerticalDividers": {
+  "width": 700,
+  "height": 90
+ },
+ "components/drawers/AnchorTemporaryDrawer": {
+  "width": 700,
+  "height": 85
+ },
+ "components/drawers/ClippedDrawer": {
+  "width": 700,
+  "height": 1032
+ },
+ "components/drawers/MiniDrawer": {
+  "width": 700,
+  "height": 768
+ },
+ "components/drawers/PermanentDrawerLeft": {
+  "width": 700,
+  "height": 1032
+ },
+ "components/drawers/PermanentDrawerRight": {
+  "width": 700,
+  "height": 1032
+ },
+ "components/drawers/PersistentDrawerLeft": {
+  "width": 700,
+  "height": 696
+ },
+ "components/drawers/PersistentDrawerRight": {
+  "width": 700,
+  "height": 696
+ },
+ "components/drawers/ResponsiveDrawer": {
+  "width": 700,
+  "height": 1032
+ },
+ "components/drawers/SwipeableEdgeDrawer": {
+  "width": 700,
+  "height": 93
+ },
+ "components/drawers/SwipeableTemporaryDrawer": {
+  "width": 700,
+  "height": 85
+ },
+ "components/drawers/TemporaryDrawer": {
+  "width": 700,
+  "height": 85
+ },
+ "components/floating-action-button/FloatingActionButtonExtendedSize": {
+  "width": 700,
+  "height": 112
+ },
+ "components/floating-action-button/FloatingActionButtonSize": {
+  "width": 700,
+  "height": 120
+ },
+ "components/floating-action-button/FloatingActionButtonZoom": {
+  "width": 700,
+  "height": 248
+ },
+ "components/floating-action-button/FloatingActionButtons": {
+  "width": 700,
+  "height": 120
+ },
+ "components/grid/AutoGrid": {
+  "width": 700,
+  "height": 84
+ },
+ "components/grid/BasicGrid": {
+  "width": 700,
+  "height": 136
+ },
+ "components/grid/CenteredElementGrid": {
+  "width": 700,
+  "height": 208
+ },
+ "components/grid/ColumnLayoutInsideGrid": {
+  "width": 700,
+  "height": 188
+ },
+ "components/grid/ColumnsGrid": {
+  "width": 700,
+  "height": 84
+ },
+ "components/grid/FullBorderedGrid": {
+  "width": 700,
+  "height": 561
+ },
+ "components/grid/FullWidthGrid": {
+  "width": 700,
+  "height": 136
+ },
+ "components/grid/HalfBorderedGrid": {
+  "width": 700,
+  "height": 561
+ },
+ "components/grid/NestedGrid": {
+  "width": 700,
+  "height": 426
+ },
+ "components/grid/NestedGridColumns": {
+  "width": 700,
+  "height": 136
+ },
+ "components/grid/OffsetGrid": {
+  "width": 700,
+  "height": 204
+ },
+ "components/grid/ResponsiveGrid": {
+  "width": 700,
+  "height": 236
+ },
+ "components/grid/RowAndColumnSpacing": {
+  "width": 700,
+  "height": 128
+ },
+ "components/grid/VariableWidthGrid": {
+  "width": 700,
+  "height": 84
+ },
+ "components/icons/CreateSvgIcon": {
+  "width": 700,
+  "height": 72
+ },
+ "components/icons/Icons": {
+  "width": 700,
+  "height": 78
+ },
+ "components/icons/SvgIconChildren": {
+  "width": 700,
+  "height": 72
+ },
+ "components/icons/SvgIconsColor": {
+  "width": 700,
+  "height": 72
+ },
+ "components/icons/SvgIconsSize": {
+  "width": 700,
+  "height": 88
+ },
+ "components/icons/SvgMaterialIcons": {
+  "width": 700,
+  "height": 234
+ },
+ "components/icons/TwoToneIcons": {
+  "width": 700,
+  "height": 72
+ },
+ "components/image-list/CustomImageList": {
+  "width": 700,
+  "height": 530
+ },
+ "components/image-list/MasonryImageList": {
+  "width": 700,
+  "height": 498
+ },
+ "components/image-list/QuiltedImageList": {
+  "width": 700,
+  "height": 530
+ },
+ "components/image-list/StandardImageList": {
+  "width": 700,
+  "height": 530
+ },
+ "components/image-list/TitlebarBelowImageList": {
+  "width": 700,
+  "height": 530
+ },
+ "components/image-list/TitlebarBelowMasonryImageList": {
+  "width": 700,
+  "height": 498
+ },
+ "components/image-list/TitlebarImageList": {
+  "width": 700,
+  "height": 530
+ },
+ "components/image-list/WovenImageList": {
+  "width": 700,
+  "height": 530
+ },
+ "components/links/ButtonLink": {
+  "width": 700,
+  "height": 68
+ },
+ "components/links/Links": {
+  "width": 700,
+  "height": 72
+ },
+ "components/links/UnderlineLink": {
+  "width": 700,
+  "height": 72
+ },
+ "components/lists/AlignItemsList": {
+  "width": 700,
+  "height": 342
+ },
+ "components/lists/BasicList": {
+  "width": 700,
+  "height": 273
+ },
+ "components/lists/CheckboxList": {
+  "width": 700,
+  "height": 264
+ },
+ "components/lists/CheckboxListSecondary": {
+  "width": 700,
+  "height": 256
+ },
+ "components/lists/CustomizedList": {
+  "width": 700,
+  "height": 354
+ },
+ "components/lists/FolderList": {
+  "width": 700,
+  "height": 280
+ },
+ "components/lists/GutterlessList": {
+  "width": 700,
+  "height": 208
+ },
+ "components/lists/InsetList": {
+  "width": 700,
+  "height": 160
+ },
+ "components/lists/InteractiveList": {
+  "width": 700,
+  "height": 1130
+ },
+ "components/lists/NestedList": {
+  "width": 700,
+  "height": 296
+ },
+ "components/lists/PinnedSubheaderList": {
+  "width": 700,
+  "height": 348
+ },
+ "components/lists/SelectedListItem": {
+  "width": 700,
+  "height": 273
+ },
+ "components/lists/SwitchListSecondary": {
+  "width": 700,
+  "height": 212
+ },
+ "components/lists/VirtualizedList": {
+  "width": 700,
+  "height": 448
+ },
+ "components/masonry/BasicMasonry": {
+  "width": 700,
+  "height": 488
+ },
+ "components/masonry/FixedColumns": {
+  "width": 700,
+  "height": 342
+ },
+ "components/masonry/FixedSpacing": {
+  "width": 700,
+  "height": 434
+ },
+ "components/masonry/ImageMasonry": {
+  "width": 700,
+  "height": 990
+ },
+ "components/masonry/MasonryWithVariableHeightItems": {
+  "width": 700,
+  "height": 425
+ },
+ "components/masonry/ResponsiveColumns": {
+  "width": 700,
+  "height": 342
+ },
+ "components/masonry/ResponsiveSpacing": {
+  "width": 700,
+  "height": 425
+ },
+ "components/masonry/SSRMasonry": {
+  "width": 700,
+  "height": 488
+ },
+ "components/masonry/Sequential": {
+  "width": 700,
+  "height": 512
+ },
+ "components/menubar/BasicMenubar": {
+  "width": 700,
+  "height": 81
+ },
+ "components/menubar/CheckboxItemsMenubar": {
+  "width": 700,
+  "height": 81
+ },
+ "components/menubar/GroupLabelMenubar": {
+  "width": 700,
+  "height": 81
+ },
+ "components/menubar/IconItemsMenubar": {
+  "width": 700,
+  "height": 81
+ },
+ "components/menubar/RadioGroupItemsMenubar": {
+  "width": 700,
+  "height": 81
+ },
+ "components/menubar/ShortcutHintsMenubar": {
+  "width": 700,
+  "height": 81
+ },
+ "components/menus/AccountMenu": {
+  "width": 700,
+  "height": 90
+ },
+ "components/menus/BasicMenu": {
+  "width": 700,
+  "height": 85
+ },
+ "components/menus/CheckboxMenu": {
+  "width": 700,
+  "height": 172
+ },
+ "components/menus/ContextMenu": {
+  "width": 700,
+  "height": 216
+ },
+ "components/menus/CustomizedMenus": {
+  "width": 700,
+  "height": 85
+ },
+ "components/menus/DenseMenu": {
+  "width": 700,
+  "height": 322
+ },
+ "components/menus/FadeMenu": {
+  "width": 700,
+  "height": 85
+ },
+ "components/menus/GroupedMenu": {
+  "width": 700,
+  "height": 85
+ },
+ "components/menus/IconMenu": {
+  "width": 700,
+  "height": 225
+ },
+ "components/menus/LongMenu": {
+  "width": 700,
+  "height": 88
+ },
+ "components/menus/MenuListComposition": {
+  "width": 700,
+  "height": 172
+ },
+ "components/menus/MenuPopupState": {
+  "width": 700,
+  "height": 85
+ },
+ "components/menus/PositionedMenu": {
+  "width": 700,
+  "height": 85
+ },
+ "components/menus/RadioMenu": {
+  "width": 700,
+  "height": 172
+ },
+ "components/menus/SimpleListMenu": {
+  "width": 700,
+  "height": 136
+ },
+ "components/menus/TypographyMenu": {
+  "width": 700,
+  "height": 172
+ },
+ "components/modal/BasicModal": {
+  "width": 700,
+  "height": 85
+ },
+ "components/modal/KeepMountedModal": {
+  "width": 700,
+  "height": 85
+ },
+ "components/modal/NestedModal": {
+  "width": 700,
+  "height": 85
+ },
+ "components/modal/ServerModal": {
+  "width": 700,
+  "height": 348
+ },
+ "components/modal/SpringModal": {
+  "width": 700,
+  "height": 85
+ },
+ "components/modal/TransitionsModal": {
+  "width": 700,
+  "height": 85
+ },
+ "components/no-ssr/FrameDeferring": {
+  "width": 700,
+  "height": 120
+ },
+ "components/no-ssr/SimpleNoSsr": {
+  "width": 700,
+  "height": 160
+ },
+ "components/number-field/FieldDemo": {
+  "width": 700,
+  "height": 319
+ },
+ "components/number-field/SpinnerDemo": {
+  "width": 700,
+  "height": 329
+ },
+ "components/pagination/BasicPagination": {
+  "width": 700,
+  "height": 224
+ },
+ "components/pagination/CustomIcons": {
+  "width": 700,
+  "height": 80
+ },
+ "components/pagination/PaginationButtons": {
+  "width": 700,
+  "height": 128
+ },
+ "components/pagination/PaginationControlled": {
+  "width": 700,
+  "height": 120
+ },
+ "components/pagination/PaginationLink": {
+  "width": 700,
+  "height": 80
+ },
+ "components/pagination/PaginationOutlined": {
+  "width": 700,
+  "height": 224
+ },
+ "components/pagination/PaginationRanges": {
+  "width": 700,
+  "height": 224
+ },
+ "components/pagination/PaginationRounded": {
+  "width": 700,
+  "height": 128
+ },
+ "components/pagination/PaginationSize": {
+  "width": 700,
+  "height": 178
+ },
+ "components/pagination/TablePaginationDemo": {
+  "width": 700,
+  "height": 100
+ },
+ "components/pagination/UsePagination": {
+  "width": 700,
+  "height": 72
+ },
+ "components/paper/Elevation": {
+  "width": 700,
+  "height": 824
+ },
+ "components/paper/SimplePaper": {
+  "width": 700,
+  "height": 192
+ },
+ "components/paper/SquareCorners": {
+  "width": 700,
+  "height": 168
+ },
+ "components/paper/Variants": {
+  "width": 700,
+  "height": 168
+ },
+ "components/popover/BasicPopover": {
+  "width": 700,
+  "height": 85
+ },
+ "components/popover/MouseHoverPopover": {
+  "width": 700,
+  "height": 72
+ },
+ "components/popover/PopoverPopupState": {
+  "width": 700,
+  "height": 85
+ },
+ "components/popover/VirtualElementPopover": {
+  "width": 700,
+  "height": 216
+ },
+ "components/popper/PopperPopupState": {
+  "width": 700,
+  "height": 85
+ },
+ "components/popper/PositionedPopper": {
+  "width": 700,
+  "height": 231
+ },
+ "components/popper/SimplePopper": {
+  "width": 700,
+  "height": 72
+ },
+ "components/popper/SpringPopper": {
+  "width": 700,
+  "height": 72
+ },
+ "components/popper/TransitionsPopper": {
+  "width": 700,
+  "height": 72
+ },
+ "components/popper/VirtualElementPopper": {
+  "width": 700,
+  "height": 216
+ },
+ "components/portal/SimplePortal": {
+  "width": 700,
+  "height": 156
+ },
+ "components/progress/CircularColor": {
+  "width": 700,
+  "height": 88
+ },
+ "components/progress/CircularCustomScale": {
+  "width": 700,
+  "height": 88
+ },
+ "components/progress/CircularDeterminate": {
+  "width": 700,
+  "height": 88
+ },
+ "components/progress/CircularEnableTrack": {
+  "width": 700,
+  "height": 96
+ },
+ "components/progress/CircularIndeterminate": {
+  "width": 700,
+  "height": 88
+ },
+ "components/progress/CircularIntegration": {
+  "width": 700,
+  "height": 120
+ },
+ "components/progress/CircularSize": {
+  "width": 700,
+  "height": 96
+ },
+ "components/progress/CircularUnderLoad": {
+  "width": 700,
+  "height": 88
+ },
+ "components/progress/CircularWithValueLabel": {
+  "width": 700,
+  "height": 88
+ },
+ "components/progress/CustomizedProgressBars": {
+  "width": 700,
+  "height": 210
+ },
+ "components/progress/DelayingAppearance": {
+  "width": 700,
+  "height": 265
+ },
+ "components/progress/LinearBuffer": {
+  "width": 700,
+  "height": 52
+ },
+ "components/progress/LinearColor": {
+  "width": 700,
+  "height": 92
+ },
+ "components/progress/LinearDeterminate": {
+  "width": 700,
+  "height": 52
+ },
+ "components/progress/LinearIndeterminate": {
+  "width": 700,
+  "height": 52
+ },
+ "components/progress/LinearQuery": {
+  "width": 700,
+  "height": 52
+ },
+ "components/progress/LinearWithAriaValueText": {
+  "width": 700,
+  "height": 88
+ },
+ "components/progress/LinearWithValueLabel": {
+  "width": 700,
+  "height": 88
+ },
+ "components/radio-buttons/ColorRadioButtons": {
+  "width": 700,
+  "height": 90
+ },
+ "components/radio-buttons/ControlledRadioButtonsGroup": {
+  "width": 700,
+  "height": 155
+ },
+ "components/radio-buttons/CustomizedRadios": {
+  "width": 700,
+  "height": 207
+ },
+ "components/radio-buttons/ErrorRadios": {
+  "width": 700,
+  "height": 270
+ },
+ "components/radio-buttons/FormControlLabelPlacement": {
+  "width": 700,
+  "height": 137
+ },
+ "components/radio-buttons/RadioButtons": {
+  "width": 700,
+  "height": 90
+ },
+ "components/radio-buttons/RadioButtonsGroup": {
+  "width": 700,
+  "height": 197
+ },
+ "components/radio-buttons/RowRadioButtonsGroup": {
+  "width": 700,
+  "height": 113
+ },
+ "components/radio-buttons/SizeRadioButtons": {
+  "width": 700,
+  "height": 94
+ },
+ "components/radio-buttons/UseRadioGroup": {
+  "width": 700,
+  "height": 132
+ },
+ "components/rating/BasicRating": {
+  "width": 700,
+  "height": 403
+ },
+ "components/rating/CustomizedRating": {
+  "width": 700,
+  "height": 190
+ },
+ "components/rating/HalfRating": {
+  "width": 700,
+  "height": 104
+ },
+ "components/rating/HoverRating": {
+  "width": 700,
+  "height": 72
+ },
+ "components/rating/RadioGroupRating": {
+  "width": 700,
+  "height": 72
+ },
+ "components/rating/RatingSize": {
+  "width": 700,
+  "height": 136
+ },
+ "components/rating/TextRating": {
+  "width": 700,
+  "height": 72
+ },
+ "components/selects/BasicSelect": {
+  "width": 700,
+  "height": 104
+ },
+ "components/selects/ControlledOpenSelect": {
+  "width": 700,
+  "height": 173
+ },
+ "components/selects/CustomizedSelects": {
+  "width": 700,
+  "height": 133
+ },
+ "components/selects/DialogSelect": {
+  "width": 700,
+  "height": 85
+ },
+ "components/selects/GroupedSelect": {
+  "width": 700,
+  "height": 120
+ },
+ "components/selects/MultipleSelect": {
+  "width": 700,
+  "height": 120
+ },
+ "components/selects/MultipleSelectCheckmarks": {
+  "width": 700,
+  "height": 120
+ },
+ "components/selects/MultipleSelectChip": {
+  "width": 700,
+  "height": 120
+ },
+ "components/selects/MultipleSelectNative": {
+  "width": 700,
+  "height": 178
+ },
+ "components/selects/MultipleSelectPlaceholder": {
+  "width": 700,
+  "height": 136
+ },
+ "components/selects/NativeSelectDemo": {
+  "width": 700,
+  "height": 96
+ },
+ "components/selects/SelectAutoWidth": {
+  "width": 700,
+  "height": 120
+ },
+ "components/selects/SelectLabels": {
+  "width": 700,
+  "height": 143
+ },
+ "components/selects/SelectOtherProps": {
+  "width": 700,
+  "height": 143
+ },
+ "components/selects/SelectSmall": {
+  "width": 700,
+  "height": 104
+ },
+ "components/selects/SelectVariants": {
+  "width": 700,
+  "height": 120
+ },
+ "components/skeleton/Animations": {
+  "width": 700,
+  "height": 120
+ },
+ "components/skeleton/Facebook": {
+  "width": 700,
+  "height": 736
+ },
+ "components/skeleton/SkeletonChildren": {
+  "width": 700,
+  "height": 246
+ },
+ "components/skeleton/SkeletonColor": {
+  "width": 700,
+  "height": 294
+ },
+ "components/skeleton/SkeletonTypography": {
+  "width": 700,
+  "height": 260
+ },
+ "components/skeleton/Variants": {
+  "width": 700,
+  "height": 256
+ },
+ "components/skeleton/YouTube": {
+  "width": 700,
+  "height": 592
+ },
+ "components/slider/ColorSlider": {
+  "width": 700,
+  "height": 85
+ },
+ "components/slider/ContinuousSlider": {
+  "width": 700,
+  "height": 123
+ },
+ "components/slider/CustomMarks": {
+  "width": 700,
+  "height": 105
+ },
+ "components/slider/CustomizedSlider": {
+  "width": 700,
+  "height": 394
+ },
+ "components/slider/DiscreteSlider": {
+  "width": 700,
+  "height": 122
+ },
+ "components/slider/DiscreteSliderLabel": {
+  "width": 700,
+  "height": 105
+ },
+ "components/slider/DiscreteSliderMarks": {
+  "width": 700,
+  "height": 105
+ },
+ "components/slider/DiscreteSliderSteps": {
+  "width": 700,
+  "height": 85
+ },
+ "components/slider/DiscreteSliderValues": {
+  "width": 700,
+  "height": 105
+ },
+ "components/slider/InputSlider": {
+  "width": 700,
+  "height": 115
+ },
+ "components/slider/MinimumDistanceSlider": {
+  "width": 700,
+  "height": 122
+ },
+ "components/slider/MusicPlayerSlider": {
+  "width": 700,
+  "height": 361
+ },
+ "components/slider/NonLinearSlider": {
+  "width": 700,
+  "height": 115
+ },
+ "components/slider/RangeSlider": {
+  "width": 700,
+  "height": 85
+ },
+ "components/slider/SliderSizes": {
+  "width": 700,
+  "height": 120
+ },
+ "components/slider/TrackFalseSlider": {
+  "width": 700,
+  "height": 245
+ },
+ "components/slider/TrackInvertedSlider": {
+  "width": 700,
+  "height": 245
+ },
+ "components/slider/VerticalSlider": {
+  "width": 700,
+  "height": 348
+ },
+ "components/snackbars/AutohideSnackbar": {
+  "width": 700,
+  "height": 85
+ },
+ "components/snackbars/ConsecutiveSnackbars": {
+  "width": 700,
+  "height": 85
+ },
+ "components/snackbars/CustomizedSnackbars": {
+  "width": 700,
+  "height": 85
+ },
+ "components/snackbars/DialogSnackbar": {
+  "width": 700,
+  "height": 85
+ },
+ "components/snackbars/FabIntegrationSnackbar": {
+  "width": 700,
+  "height": 112
+ },
+ "components/snackbars/IntegrationNotistack": {
+  "width": 700,
+  "height": 85
+ },
+ "components/snackbars/LongTextSnackbar": {
+  "width": 700,
+  "height": 319
+ },
+ "components/snackbars/PositionedSnackbar": {
+  "width": 700,
+  "height": 194
+ },
+ "components/snackbars/SimpleSnackbar": {
+  "width": 700,
+  "height": 85
+ },
+ "components/snackbars/TransitionsSnackbar": {
+  "width": 700,
+  "height": 85
+ },
+ "components/speed-dial/BasicSpeedDial": {
+  "width": 700,
+  "height": 368
+ },
+ "components/speed-dial/ControlledOpenSpeedDial": {
+  "width": 700,
+  "height": 368
+ },
+ "components/speed-dial/OpenIconSpeedDial": {
+  "width": 700,
+  "height": 368
+ },
+ "components/speed-dial/PlaygroundSpeedDial": {
+  "width": 700,
+  "height": 503
+ },
+ "components/speed-dial/SpeedDialTooltipOpen": {
+  "width": 700,
+  "height": 378
+ },
+ "components/stack/BasicStack": {
+  "width": 700,
+  "height": 188
+ },
+ "components/stack/DirectionStack": {
+  "width": 700,
+  "height": 84
+ },
+ "components/stack/DividerStack": {
+  "width": 700,
+  "height": 84
+ },
+ "components/stack/FlexboxGapStack": {
+  "width": 700,
+  "height": 136
+ },
+ "components/stack/ResponsiveStack": {
+  "width": 700,
+  "height": 84
+ },
+ "components/stack/ZeroWidthStack": {
+  "width": 700,
+  "height": 216
+ },
+ "components/steppers/CustomizedSteppers": {
+  "width": 700,
+  "height": 224
+ },
+ "components/steppers/DotsMobileStepper": {
+  "width": 700,
+  "height": 96
+ },
+ "components/steppers/HorizontalLinearAlternativeLabelStepper": {
+  "width": 700,
+  "height": 128
+ },
+ "components/steppers/HorizontalLinearStepper": {
+  "width": 700,
+  "height": 193
+ },
+ "components/steppers/HorizontalNonLinearStepper": {
+  "width": 700,
+  "height": 189
+ },
+ "components/steppers/HorizontalStepperWithError": {
+  "width": 700,
+  "height": 92
+ },
+ "components/steppers/ProgressMobileStepper": {
+  "width": 700,
+  "height": 96
+ },
+ "components/steppers/TextMobileStepper": {
+  "width": 700,
+  "height": 401
+ },
+ "components/steppers/VerticalLinearAlternativeLabelStepper": {
+  "width": 700,
+  "height": 417
+ },
+ "components/steppers/VerticalLinearStepper": {
+  "width": 700,
+  "height": 417
+ },
+ "components/switches/BasicSwitches": {
+  "width": 700,
+  "height": 86
+ },
+ "components/switches/ColorSwitches": {
+  "width": 700,
+  "height": 86
+ },
+ "components/switches/ControlledSwitches": {
+  "width": 700,
+  "height": 86
+ },
+ "components/switches/CustomizedSwitches": {
+  "width": 700,
+  "height": 202
+ },
+ "components/switches/FormControlLabelPosition": {
+  "width": 700,
+  "height": 133
+ },
+ "components/switches/SwitchLabels": {
+  "width": 700,
+  "height": 162
+ },
+ "components/switches/SwitchesGroup": {
+  "width": 700,
+  "height": 208
+ },
+ "components/switches/SwitchesSize": {
+  "width": 700,
+  "height": 86
+ },
+ "components/table/AccessibleTable": {
+  "width": 700,
+  "height": 316
+ },
+ "components/table/BasicTable": {
+  "width": 700,
+  "height": 369
+ },
+ "components/table/CollapsibleTable": {
+  "width": 700,
+  "height": 440
+ },
+ "components/table/ColumnGroupingTable": {
+  "width": 700,
+  "height": 540
+ },
+ "components/table/CustomPaginationActionsTable": {
+  "width": 700,
+  "height": 366
+ },
+ "components/table/CustomizedTables": {
+  "width": 700,
+  "height": 369
+ },
+ "components/table/DataTable": {
+  "width": 700,
+  "height": 448
+ },
+ "components/table/DenseTable": {
+  "width": 700,
+  "height": 249
+ },
+ "components/table/EnhancedTable": {
+  "width": 700,
+  "height": 541
+ },
+ "components/table/ReactVirtualizedTable": {
+  "width": 700,
+  "height": 448
+ },
+ "components/table/SpanningTable": {
+  "width": 700,
+  "height": 480
+ },
+ "components/table/StickyHeadTable": {
+  "width": 700,
+  "height": 540
+ },
+ "components/tabs/AccessibleTabs1": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/AccessibleTabs2": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/BasicTabs": {
+  "width": 700,
+  "height": 169
+ },
+ "components/tabs/CenteredTabs": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/ColorTabs": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/CustomizedTabs": {
+  "width": 700,
+  "height": 241
+ },
+ "components/tabs/DisabledTabs": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/FullWidthTabs": {
+  "width": 700,
+  "height": 168
+ },
+ "components/tabs/IconLabelTabs": {
+  "width": 700,
+  "height": 120
+ },
+ "components/tabs/IconPositionTabs": {
+  "width": 700,
+  "height": 120
+ },
+ "components/tabs/IconTabs": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/KeepMountedLabTabs": {
+  "width": 700,
+  "height": 201
+ },
+ "components/tabs/KeepMountedStandardTabs": {
+  "width": 700,
+  "height": 201
+ },
+ "components/tabs/LabTabs": {
+  "width": 700,
+  "height": 169
+ },
+ "components/tabs/NavTabs": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/ScrollableTabsButtonAuto": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/ScrollableTabsButtonForce": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/ScrollableTabsButtonPrevent": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/ScrollableTabsButtonVisible": {
+  "width": 700,
+  "height": 96
+ },
+ "components/tabs/TabsWrappedLabel": {
+  "width": 700,
+  "height": 117
+ },
+ "components/tabs/VerticalTabs": {
+  "width": 700,
+  "height": 272
+ },
+ "components/text-fields/BasicTextFields": {
+  "width": 700,
+  "height": 184
+ },
+ "components/text-fields/ColorTextFields": {
+  "width": 700,
+  "height": 184
+ },
+ "components/text-fields/ComposedTextField": {
+  "width": 700,
+  "height": 222
+ },
+ "components/text-fields/CustomizedInputBase": {
+  "width": 700,
+  "height": 96
+ },
+ "components/text-fields/CustomizedInputsStyleOverrides": {
+  "width": 700,
+  "height": 104
+ },
+ "components/text-fields/CustomizedInputsStyled": {
+  "width": 700,
+  "height": 189
+ },
+ "components/text-fields/FormPropsTextFields": {
+  "width": 700,
+  "height": 741
+ },
+ "components/text-fields/FormattedInputs": {
+  "width": 700,
+  "height": 96
+ },
+ "components/text-fields/FullWidthTextField": {
+  "width": 700,
+  "height": 104
+ },
+ "components/text-fields/HelperTextAligned": {
+  "width": 700,
+  "height": 143
+ },
+ "components/text-fields/HelperTextMisaligned": {
+  "width": 700,
+  "height": 143
+ },
+ "components/text-fields/InputAdornments": {
+  "width": 700,
+  "height": 949
+ },
+ "components/text-fields/InputSuffixShrink": {
+  "width": 700,
+  "height": 184
+ },
+ "components/text-fields/InputWithIcon": {
+  "width": 700,
+  "height": 176
+ },
+ "components/text-fields/Inputs": {
+  "width": 700,
+  "height": 144
+ },
+ "components/text-fields/LayoutTextFields": {
+  "width": 700,
+  "height": 332
+ },
+ "components/text-fields/MultilineTextFields": {
+  "width": 700,
+  "height": 671
+ },
+ "components/text-fields/SelectTextFields": {
+  "width": 700,
+  "height": 325
+ },
+ "components/text-fields/StateTextFields": {
+  "width": 700,
+  "height": 120
+ },
+ "components/text-fields/TextFieldHiddenLabel": {
+  "width": 700,
+  "height": 160
+ },
+ "components/text-fields/TextFieldSizes": {
+  "width": 700,
+  "height": 256
+ },
+ "components/text-fields/UseFormControl": {
+  "width": 700,
+  "height": 127
+ },
+ "components/text-fields/ValidationTextFields": {
+  "width": 700,
+  "height": 325
+ },
+ "components/textarea-autosize/EmptyTextarea": {
+  "width": 700,
+  "height": 68
+ },
+ "components/textarea-autosize/MaxHeightTextarea": {
+  "width": 700,
+  "height": 110
+ },
+ "components/textarea-autosize/MinHeightTextarea": {
+  "width": 700,
+  "height": 96
+ },
+ "components/timeline/AlternateReverseTimeline": {
+  "width": 700,
+  "height": 372
+ },
+ "components/timeline/AlternateTimeline": {
+  "width": 700,
+  "height": 372
+ },
+ "components/timeline/BasicTimeline": {
+  "width": 700,
+  "height": 302
+ },
+ "components/timeline/ColorsTimeline": {
+  "width": 700,
+  "height": 232
+ },
+ "components/timeline/CustomizedTimeline": {
+  "width": 700,
+  "height": 412
+ },
+ "components/timeline/LeftAlignedTimeline": {
+  "width": 700,
+  "height": 232
+ },
+ "components/timeline/LeftPositionedTimeline": {
+  "width": 700,
+  "height": 372
+ },
+ "components/timeline/NoOppositeContent": {
+  "width": 700,
+  "height": 232
+ },
+ "components/timeline/OppositeContentTimeline": {
+  "width": 700,
+  "height": 372
+ },
+ "components/timeline/OutlinedTimeline": {
+  "width": 700,
+  "height": 372
+ },
+ "components/timeline/RightAlignedTimeline": {
+  "width": 700,
+  "height": 232
+ },
+ "components/toggle-button/ColorToggleButton": {
+  "width": 700,
+  "height": 97
+ },
+ "components/toggle-button/CustomizedDividers": {
+  "width": 700,
+  "height": 96
+ },
+ "components/toggle-button/HorizontalSpacingToggleButton": {
+  "width": 700,
+  "height": 96
+ },
+ "components/toggle-button/StandaloneToggleButton": {
+  "width": 700,
+  "height": 96
+ },
+ "components/toggle-button/ToggleButtonNotEmpty": {
+  "width": 700,
+  "height": 96
+ },
+ "components/toggle-button/ToggleButtonSizes": {
+  "width": 700,
+  "height": 224
+ },
+ "components/toggle-button/ToggleButtons": {
+  "width": 700,
+  "height": 96
+ },
+ "components/toggle-button/ToggleButtonsMultiple": {
+  "width": 700,
+  "height": 96
+ },
+ "components/toggle-button/VerticalSpacingToggleButton": {
+  "width": 700,
+  "height": 333
+ },
+ "components/toggle-button/VerticalToggleButtons": {
+  "width": 700,
+  "height": 190
+ },
+ "components/tooltips/AccessibilityTooltips": {
+  "width": 700,
+  "height": 88
+ },
+ "components/tooltips/AnchorElTooltips": {
+  "width": 700,
+  "height": 104
+ },
+ "components/tooltips/ArrowTooltips": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/BasicTooltip": {
+  "width": 700,
+  "height": 88
+ },
+ "components/tooltips/ControlledTooltips": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/CustomizedTooltips": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/DelayTooltips": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/DisabledTooltips": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/FollowCursorTooltips": {
+  "width": 700,
+  "height": 104
+ },
+ "components/tooltips/NonInteractiveTooltips": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/PositionedTooltips": {
+  "width": 700,
+  "height": 231
+ },
+ "components/tooltips/TooltipMargin": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/TooltipOffset": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/TransitionsTooltips": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/TriggersTooltips": {
+  "width": 700,
+  "height": 85
+ },
+ "components/tooltips/VariableWidth": {
+  "width": 700,
+  "height": 101
+ },
+ "components/transfer-list/SelectAllTransferList": {
+  "width": 700,
+  "height": 327
+ },
+ "components/transfer-list/TransferList": {
+  "width": 700,
+  "height": 278
+ },
+ "components/transitions/SimpleCollapse": {
+  "width": 700,
+  "height": 348
+ },
+ "components/transitions/SimpleFade": {
+  "width": 700,
+  "height": 228
+ },
+ "components/transitions/SimpleGrow": {
+  "width": 700,
+  "height": 228
+ },
+ "components/transitions/SimpleSlide": {
+  "width": 700,
+  "height": 228
+ },
+ "components/transitions/SimpleZoom": {
+  "width": 700,
+  "height": 228
+ },
+ "components/transitions/SlideFromContainer": {
+  "width": 700,
+  "height": 250
+ },
+ "components/transitions/TransitionGroupExample": {
+  "width": 700,
+  "height": 253
+ },
+ "components/typography/Types": {
+  "width": 700,
+  "height": 991
+ },
+ "components/typography/TypographyTheme": {
+  "width": 700,
+  "height": 89
+ },
+ "components/use-media-query/JavaScriptMedia": {
+  "width": 700,
+  "height": 72
+ },
+ "components/use-media-query/ServerSide": {
+  "width": 700,
+  "height": 72
+ },
+ "components/use-media-query/SimpleMediaQuery": {
+  "width": 700,
+  "height": 72
+ },
+ "components/use-media-query/ThemeHelper": {
+  "width": 700,
+  "height": 72
+ },
+ "components/use-media-query/UseWidth": {
+  "width": 700,
+  "height": 72
+ },
+ "customization/breakpoints/MediaQuery": {
+  "width": 700,
+  "height": 136
+ },
+ "customization/container-queries/BasicContainerQueries": {
+  "width": 700,
+  "height": 202
+ },
+ "customization/container-queries/SxPropContainerQueries": {
+  "width": 700,
+  "height": 202
+ },
+ "customization/creating-themed-components/StatFullTemplate": {
+  "width": 700,
+  "height": 180
+ },
+ "customization/css-layers/CssLayersCaveat": {
+  "width": 700,
+  "height": 302
+ },
+ "customization/css-layers/CssLayersInput": {
+  "width": 700,
+  "height": 136
+ },
+ "customization/css-theme-variables/AliasColorVariables": {
+  "width": 700,
+  "height": 117
+ },
+ "customization/css-theme-variables/ContrastTextDemo": {
+  "width": 700,
+  "height": 398
+ },
+ "customization/css-theme-variables/DisableTransitionOnChange": {
+  "width": 700,
+  "height": 190
+ },
+ "customization/css-theme-variables/ModernColorSpaces": {
+  "width": 700,
+  "height": 281
+ },
+ "customization/css-theme-variables/NativeCssColors": {
+  "width": 700,
+  "height": 182
+ },
+ "customization/css-theme-variables/ThemeColorFunctions": {
+  "width": 700,
+  "height": 417
+ },
+ "customization/dark-mode/ToggleColorMode": {
+  "width": 700,
+  "height": 161
+ },
+ "customization/focus-visible/FocusVisibleBoxShadow": {
+  "width": 700,
+  "height": 229
+ },
+ "customization/focus-visible/FocusVisibleColoredSurface": {
+  "width": 700,
+  "height": 321
+ },
+ "customization/focus-visible/FocusVisibleCustomIcons": {
+  "width": 700,
+  "height": 210
+ },
+ "customization/focus-visible/FocusVisibleDefault": {
+  "width": 700,
+  "height": 125
+ },
+ "customization/focus-visible/FocusVisibleInner": {
+  "width": 700,
+  "height": 133
+ },
+ "customization/focus-visible/FocusVisibleInsetOverrides": {
+  "width": 700,
+  "height": 348
+ },
+ "customization/focus-visible/FocusVisibleOffset": {
+  "width": 700,
+  "height": 172
+ },
+ "customization/focus-visible/FocusVisibleRecolor": {
+  "width": 700,
+  "height": 85
+ },
+ "customization/focus-visible/FullFocusVisibleDemo": {
+  "width": 700,
+  "height": 2072
+ },
+ "customization/how-to-customize/DevTools": {
+  "width": 700,
+  "height": 78
+ },
+ "customization/how-to-customize/DynamicCSS": {
+  "width": 700,
+  "height": 86
+ },
+ "customization/how-to-customize/DynamicCSSVariables": {
+  "width": 700,
+  "height": 86
+ },
+ "customization/how-to-customize/GlobalCssOverride": {
+  "width": 700,
+  "height": 139
+ },
+ "customization/how-to-customize/GlobalCssOverrideTheme": {
+  "width": 700,
+  "height": 139
+ },
+ "customization/how-to-customize/OverrideCallbackCssBaseline": {
+  "width": 700,
+  "height": 139
+ },
+ "customization/how-to-customize/OverrideCssBaseline": {
+  "width": 700,
+  "height": 139
+ },
+ "customization/how-to-customize/StyledCustomization": {
+  "width": 700,
+  "height": 78
+ },
+ "customization/how-to-customize/SxProp": {
+  "width": 700,
+  "height": 78
+ },
+ "customization/overriding-component-structure/OverridingInternalSlot": {
+  "width": 700,
+  "height": 268
+ },
+ "customization/overriding-component-structure/OverridingRootSlot": {
+  "width": 700,
+  "height": 85
+ },
+ "customization/palette/AddingColorTokens": {
+  "width": 700,
+  "height": 88
+ },
+ "customization/palette/ContrastThreshold": {
+  "width": 700,
+  "height": 149
+ },
+ "customization/palette/ManuallyProvideCustomColor": {
+  "width": 700,
+  "height": 141
+ },
+ "customization/palette/ManuallyProvidePaletteColor": {
+  "width": 700,
+  "height": 141
+ },
+ "customization/palette/TonalOffset": {
+  "width": 700,
+  "height": 152
+ },
+ "customization/palette/UsingAugmentColor": {
+  "width": 700,
+  "height": 141
+ },
+ "customization/palette/UsingColorObject": {
+  "width": 700,
+  "height": 85
+ },
+ "customization/palette/UsingStylesUtils": {
+  "width": 700,
+  "height": 141
+ },
+ "customization/right-to-left/RtlDemo": {
+  "width": 700,
+  "height": 127
+ },
+ "customization/right-to-left/RtlOptOut": {
+  "width": 700,
+  "height": 96
+ },
+ "customization/theme-components/DefaultProps": {
+  "width": 700,
+  "height": 85
+ },
+ "customization/theme-components/GlobalThemeOverride": {
+  "width": 700,
+  "height": 88
+ },
+ "customization/theme-components/GlobalThemeOverrideSx": {
+  "width": 700,
+  "height": 80
+ },
+ "customization/theme-components/GlobalThemeVariants": {
+  "width": 700,
+  "height": 116
+ },
+ "customization/theme-components/ThemeVariables": {
+  "width": 700,
+  "height": 88
+ },
+ "customization/theming/CustomStyles": {
+  "width": 700,
+  "height": 90
+ },
+ "customization/theming/ThemeNesting": {
+  "width": 700,
+  "height": 90
+ },
+ "customization/theming/ThemeNestingExtend": {
+  "width": 700,
+  "height": 90
+ },
+ "customization/transitions/TransitionHover": {
+  "width": 700,
+  "height": 88
+ },
+ "customization/typography/CustomResponsiveFontSizes": {
+  "width": 700,
+  "height": 84
+ },
+ "customization/typography/FontSizeTheme": {
+  "width": 700,
+  "height": 86
+ },
+ "customization/typography/ResponsiveFontSizes": {
+  "width": 700,
+  "height": 160
+ },
+ "customization/typography/TypographyCustomVariant": {
+  "width": 700,
+  "height": 172
+ },
+ "customization/typography/TypographyVariants": {
+  "width": 700,
+  "height": 130
+ },
+ "experimental-api/enhance-density/AllComponentsDemo": {
+  "width": 700,
+  "height": 470
+ },
+ "experimental-api/enhance-density/DensityRecipesDemo": {
+  "width": 700,
+  "height": 873
+ },
+ "experimental-api/enhance-density/EnhanceDensityDemo": {
+  "width": 700,
+  "height": 379
+ },
+ "experimental-api/enhance-density/TouchTargetDemo": {
+  "width": 700,
+  "height": 320
+ },
+ "getting-started/usage/ButtonUsage": {
+  "width": 700,
+  "height": 85
+ },
+ "guides/building-extensible-themes/ExtensibleThemes": {
+  "width": 700,
+  "height": 200
+ },
+ "guides/composition/Composition": {
+  "width": 700,
+  "height": 88
+ },
+ "guides/localization/Locales": {
+  "width": 700,
+  "height": 156
+ },
+ "integrations/interoperability/EmotionCSS": {
+  "width": 700,
+  "height": 122
+ },
+ "integrations/interoperability/StyledComponents": {
+  "width": 700,
+  "height": 122
+ },
+ "integrations/interoperability/StyledComponentsDeep": {
+  "width": 700,
+  "height": 122
+ },
+ "integrations/interoperability/StyledComponentsPortal": {
+  "width": 700,
+  "height": 85
+ },
+ "integrations/interoperability/StyledComponentsTheme": {
+  "width": 700,
+  "height": 85
+ },
+ "integrations/routing/ButtonDemo": {
+  "width": 700,
+  "height": 85
+ },
+ "integrations/routing/ButtonRouter": {
+  "width": 700,
+  "height": 121
+ },
+ "integrations/routing/LinkDemo": {
+  "width": 700,
+  "height": 72
+ },
+ "integrations/routing/LinkRouter": {
+  "width": 700,
+  "height": 96
+ },
+ "integrations/routing/LinkRouterWithTheme": {
+  "width": 700,
+  "height": 117
+ },
+ "integrations/routing/ListRouter": {
+  "width": 700,
+  "height": 309
+ },
+ "integrations/routing/TabsRouter": {
+  "width": 700,
+  "height": 132
+ },
+ "integrations/tailwindcss/TextFieldTailwind": {
+  "width": 700,
+  "height": 119
+ }
+}
