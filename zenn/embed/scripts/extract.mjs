@@ -13,13 +13,14 @@ const OUT = path.join(ROOT, "src", "upstream");
 // 公式のサイトの中だけにあるパッケージを使うデモは描けないので外す
 const UNAVAILABLE = /from\s+['"](@mui\/internal-core-docs|docs)\//;
 
-// この本で書いたデモ（src/book/）の id。book/<章>/<名前> の形
+// この本で書いたデモ（src/book/）の id。book/<章>/<名前> の形。
+// 既定のexportの無いファイルは、デモが読み込む部品（チュートリアルの画面など）なので、見本にしない
 export function bookDemos() {
   const dir = path.join(ROOT, "src", "book");
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir, { recursive: true })
-    .filter((name) => name.endsWith(".tsx"))
+    .filter((name) => name.endsWith(".tsx") && /^export default /m.test(fs.readFileSync(path.join(dir, name), "utf8")))
     .map((name) => `book/${name.slice(0, -4).split(path.sep).join("/")}`)
     .sort();
 }

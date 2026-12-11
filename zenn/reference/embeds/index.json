@@ -832,6 +832,20 @@
   "bytes": 8693,
   "diff": 0
  },
+ "book/reset-tutorial/Finish": {
+  "status": "ok",
+  "height": 405,
+  "shrunk": true,
+  "bytes": 13211,
+  "diff": 0
+ },
+ "book/reset-tutorial/Start": {
+  "status": "ok",
+  "height": 493,
+  "shrunk": true,
+  "bytes": 12782,
+  "diff": 0
+ },
  "book/rule-dynamic-sx-in-loop/ProgressChips": {
   "status": "ok",
   "height": 278,
@@ -909,6 +923,13 @@
   "height": 386,
   "shrunk": true,
   "bytes": 3174,
+  "diff": 0
+ },
+ "book/sx-tutorial/Compare": {
+  "status": "ok",
+  "height": 468,
+  "shrunk": true,
+  "bytes": 4249,
   "diff": 0
  },
  "book/tour-accessibility/FocusVisible": {

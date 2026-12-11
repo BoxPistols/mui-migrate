@@ -1,0 +1,224 @@
+---
+title: "チュートリアル：sxに書いた値を、styledとテーマに移す"
+---
+
+この章は、手を動かして進めるチュートリアルです。`sx`に色や大きさを直接書いた部品を1つ用意し、3つの手順で、役目で名前を付けた`styled`の部品とテーマの値に移します。終えると、どの書き方をどこへ移すのかを、自分の手で1回通した状態になります。
+
+「MUIリセット：新しいプロジェクトで通してやってみる」の章で作ったプロジェクトの続きとして書いています。その章を飛ばしても、Material UIを入れたReactとTypeScriptのプロジェクトがあれば進められます。所要時間の目安は15分です。
+
+この章の手順は、2026年12月に、Vite 8.4、React 19.3、TypeScript 7.0、Material UI 9.6.0のプロジェクトで実行し、手順ごとに型の検査とビルドが通ることと、本文に書いた色と大きさを確かめています。
+
+## 直す前と直した後
+
+次の見本は、直す前（左）と直した後（右）を、ライト（上）とダーク（下）で並べたものです。ライトではほとんど同じに見えます。違いが出るのはダークです。直す前は、枠線が明るいまま残り、Chipの文字の色が暗い地の上で読みにくくなっています。
+
+{{demo sx-tutorial/Compare}}
+
+## 直す前のコードを足す
+
+`src/Notes.tsx`を、次の内容で作ります。メモの一覧です。既存のプロジェクトでよく見る書き方として、`sx`に色と大きさを直接書いています。
+
+{{code sx-tutorial/NotesBefore.tsx src/Notes.tsx（直す前）}}
+
+`src/TaskBoard.tsx`に2行足して、表の下に出します。
+
+```tsx
+// ほかのimportの下に足す
+import { Notes } from './Notes';
+```
+
+```tsx
+        </TableContainer>
+        <Notes />
+```
+
+## 何が起きるかを見る
+
+ライトの画面では、問題は見えません。`src/theme.ts`の最後の1行を次のように変えて、ダークにします。
+
+```ts
+export const theme = createTheme({ palette: { mode: 'dark' } }, reset);
+```
+
+この章から始めた人は、自分のテーマの`palette.mode`を`'dark'`にします。
+
+メモの一覧だけ、次のようになります。
+
+- 枠線が、明るい灰色（`#e0e0e0`）のまま残る。同じ画面の表やカードの輪郭より目立つ
+- 行にポインターを乗せると、地がほぼ白（`#f5f5f5`）になる。文字はダークの白のままなので、読めなくなる
+- Chipの「Normal」の文字（`#2e7d32`）が、暗いChipの地の上で読みにくい。コントラスト比は約2.3で、文字に求められる4.5に届かない
+
+原因は3つとも同じです。`sx`に書いた`#e0e0e0`や`#f5f5f5`は、ライトの画面に合わせて選んだ値で、テーマが変わっても同じ値のままです。テーマの値を読んでいる表やカードは、ダークの色に切り替わります。
+
+`sx`は5か所にあります。直すところと理由は、次のとおりです。
+
+| 行 | 要素 | 書いてあること | 直すこと |
+| --- | --- | --- | --- |
+| 14 | Box | 枠線の色と角の丸みを直接書いている | 色と角をテーマの値にする |
+| 15 | Typography | 文字の大きさと太さを直接書いている | Typographyの`variant`で指定する |
+| 17 | Box | `.map()`の中。指定が5つあり、色を直接書いている | 名前の付いた`styled`の部品にし、色をテーマの値にする |
+| 18 | Typography | `.map()`の中。文字の大きさを直接書いている | 名前の付いた`styled`の部品にし、`variant`で指定する |
+| 19 | Chip | `.map()`の中。行のデータで色を切り替えている | propsと`variants`で切り替える |
+
+## 手順1：ループの中のsxを、名前の付いた部品にする
+
+`.map()`の中の2つ（17行めと18行め）を、`styled`の部品にします。値はまだ変えません。置き場所を移すだけです。
+
+```tsx
+import { styled } from '@mui/material/styles';
+
+// メモの1行。ポインターを乗せると地の色が変わる
+const NoteRow = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  paddingBlock: theme.spacing(1),
+  '&:hover': {
+    backgroundColor: '#f5f5f5',
+  },
+}));
+
+// メモの文。残りの幅を取る
+const NoteText = styled(Typography)({
+  flex: 1,
+  fontSize: 14,
+});
+```
+
+```tsx
+      {NOTES.map((note) => (
+        <NoteRow key={note.id}>
+          <NoteText>{note.text}</NoteText>
+          <Chip label={note.urgent ? 'Urgent' : 'Normal'} sx={{ color: note.urgent ? '#d32f2f' : '#2e7d32' }} />
+        </NoteRow>
+      ))}
+```
+
+`sx`の短い書き方は、`styled`では次のように書き換えます。
+
+- `gap: 1`は`theme.spacing(1)`（8px）。`sx`の中の数は`theme.spacing()`に渡されるが、`styled`の中の数はそのままpxになる
+- `py: 1`は`paddingBlock: theme.spacing(1)`。`sx`の`py`は、上と下のpaddingの短い名前
+
+画面は変わりません。変わるのはコードの読みやすさです。`.map()`の中が、何の行で何が入っているのかを名前で読める形になり、見た目の指定は1か所に集まります。ループの中の`sx`を部品にする理由は、「ループの中のsxは、名前の付いたstyledの部品にする」の章にあります。
+
+## 手順2：直接書いた値を、テーマの値にする
+
+色、角、文字の大きさを、テーマの値に置き換えます。置き換え先は次のとおりです。
+
+| 書いてあった値 | テーマの値 | ライトの既定値 | ダークの既定値 |
+| --- | --- | --- | --- |
+| `#e0e0e0`（枠線） | `theme.palette.divider` | `rgba(0, 0, 0, 0.12)` | `rgba(255, 255, 255, 0.12)` |
+| `#f5f5f5`（ポインターを乗せた行） | `theme.palette.action.hover` | `rgba(0, 0, 0, 0.04)` | `rgba(255, 255, 255, 0.08)` |
+| `'4px'`（角） | `theme.shape.borderRadius` | 4 | 4 |
+| `p: 2`（余白） | `theme.spacing(2)` | 16px | 16px |
+| `fontSize: 20`と`fontWeight: 500` | `variant="h6"` | 1.25rem、太さ500 | 同じ |
+| `fontSize: 14` | `variant="body2"` | 0.875rem | 同じ |
+
+`divider`と`action.hover`は半透明の黒です。白い地の上では、それぞれ`#e0e0e0`と`#f5f5f5`と同じ色に見えるので、ライトの見た目は変わりません。
+
+外側の箱と見出しは、次のようになります。
+
+```tsx
+// メモの一覧を囲む面
+const NotesPanel = styled('section')(({ theme }) => ({
+  padding: theme.spacing(2),
+  border: `1px solid ${theme.palette.divider}`,
+  borderRadius: theme.shape.borderRadius,
+}));
+```
+
+```tsx
+    <NotesPanel>
+      <Typography variant="h6" component="h2">
+        Notes
+      </Typography>
+```
+
+手順1で作った`NoteRow`の色も置き換え、`NoteText`からは`fontSize`を外して、使う側で`variant="body2"`を渡します。
+
+```tsx
+  '&:hover': {
+    backgroundColor: theme.palette.action.hover,
+  },
+```
+
+```tsx
+const NoteText = styled(Typography)({
+  flex: 1,
+});
+```
+
+```tsx
+          <NoteText variant="body2">{note.text}</NoteText>
+```
+
+`variant`にすると、文字の大きさと一緒に、行の高さと字間もそのバリアントの値になります。見出しは`h6`の行の高さ（1.6）になるので、一覧の高さは2px増えます。`component="h2"`は、見た目を変えずにHTMLの要素を見出しにする指定です。直す前は、見出しが段落（`p`）として出ていました。
+
+この章のテーマは、色をCSS変数で出す設定（`cssVariables: true`）にしていないので、`theme.palette.…`と書いています。CSS変数のテーマにしているプロジェクトでの書き方は、「Q&A」の章の「theme.varsとtheme.paletteは、どちらを使いますか」にあります。
+
+## 手順3：行のデータで変わる見た目を、propsとvariantsで渡す
+
+残りは19行めのChipです。`note.urgent`の値で色が変わるので、`styled`にそのまま移せません。部品に`urgent`というpropsを足し、`variants`で見た目を切り替えます。
+
+```tsx
+// 急ぎのメモだけ、文字の色を変えるChip
+const UrgencyChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'urgent' })<{ urgent: boolean }>(({ theme }) => ({
+  color: theme.palette.success.main,
+  variants: [{ props: { urgent: true }, style: { color: theme.palette.error.main } }],
+}));
+```
+
+```tsx
+          <UrgencyChip label={note.urgent ? 'Urgent' : 'Normal'} urgent={note.urgent} />
+```
+
+- `variants`は、propsの値が`props`に書いた条件と合うときだけ、`style`を重ねる
+- `shouldForwardProp`は、見た目のためだけに足した`urgent`を、元のChipとHTMLに渡さないための指定。渡すと、HTMLに知らない属性が付き、Reactが警告を出す
+- `#2e7d32`と`#d32f2f`は、既定のパレットの`success.main`と`error.main`のライトの値と同じ。テーマの値にすると、ダークでは`#66bb6a`と`#f44336`に切り替わる
+
+これで`sx`は無くなりました。Boxも使わなくなったので、`Box`のimportを消します。直したあとのファイルの全体は、次のとおりです。
+
+{{code sx-tutorial/Notes.tsx src/Notes.tsx（直した後）}}
+
+## 確かめる
+
+型の検査とビルドを実行します。
+
+```bash
+npm run build
+```
+
+画面では、ダークのまま次の3つを見ます。
+
+- 枠線が、表やカードの輪郭と同じ薄さになっている
+- 行にポインターを乗せても、文字が読める
+- 「Normal」の文字が読める（コントラスト比は約2.3から約5.0になる）
+
+確かめたら、`src/theme.ts`の最後の1行を`createTheme(reset)`に戻します。ライトの画面が、直す前とほとんど同じ（一覧の高さが2px増えるだけ）であることも見ておきます。
+
+## 道具を使うとき
+
+道具`mui-migrate`は、この章で手でやったことの一部を代わりに行います。直す前の`src/Notes.tsx`に`audit`を実行すると、次の結果が出ます。「何が起きるかを見る」の表の5か所と同じ場所です。
+
+```
+sx: 5 か所（1 ファイル） HIGH 3 / MEDIUM 1 / LOW 1
+直書きの色 4 / 直書きの長さ 1
+```
+
+| 優先度 | 場所 | 要素 | ループ | キー数 | 直書き |
+|---|---|---|---|---|---|
+| HIGH | src/Notes.tsx:17 | Box | 1 | 5 | 1 |
+| HIGH | src/Notes.tsx:18 | Typography | 1 | 2 | 0 |
+| HIGH | src/Notes.tsx:19 | Chip | 1 | 1 | 2 |
+| MEDIUM | src/Notes.tsx:14 | Box | 0 | 3 | 2 |
+| LOW | src/Notes.tsx:15 | Typography | 0 | 2 | 0 |
+
+`convert`は、手順1に当たる書き換え（17行めと18行めを`styled`の部品にする）を行い、残りを次のように知らせます。
+
+```
+src/Notes.tsx: styledにした2か所（ドライラン。書き込むには --write）
+  注意14行目 <Box>: border: '1px solid #e0e0e0' は直書きの色です（どのトークンに当てるかは人が決める）
+  残した19行目 <Chip>: 変数 note を参照しています（props で受け取る形に直す必要があります）
+```
+
+道具がやるのは、機械的に決まる書き換えまでです。部品の名前は`NotesContainer`と`NotesTypography`のように機械的に付くので、役目の名前に変えます。どの色をテーマのどの値に当てるか（手順2）と、行のデータで変わる見た目をどんなpropsにするか（手順3）は、人が決めます。色の置き換え先をプロジェクトの設定に書いておくと、その色は道具が置き換えます。道具の入れ方と設定は、「mui-migrateで直す」の章にあります。

@@ -115,6 +115,7 @@ const GUIDES = [
   "reset-inputs",
   "reset-motion-text",
   "reset-apply",
+  "reset-tutorial",
   "practice-tailwind-mapping",
   "practice-tokens",
   "practice-primitives",
@@ -191,8 +192,8 @@ export const BOOKS = [
   {
     slug: "mui-complete-manual-4",
     label: "（4）テーマ：MUIリセット・全キー・見た目を書く場所",
-    contents: "既定の見た目をテーマで直す「MUIリセット」、独自の色や部品を足す「実践」、Material Design 3との関係、既定のテーマのキーを1つずつ説明する章、見た目を書く3つの場所（sx・styled・テーマ）の使い分けの章",
-    summary: `MUI（Material UI）v9.6のリファレンスの4冊めです。既定の見た目（濃い影、大文字のボタン、大きな部品、動くラベル）をテーマだけでフラットでコンパクトに直す「MUIリセット」の手順、独自の色・部品・バリアントを足す「実践」、Material Design 3との関係を、変える前と後を並べたデモで説明します。あわせて、既定のテーマのキーを1つずつ取り上げた章と、見た目を書く3つの場所（sx・styled・テーマ）の使い分けの章を収めています。この本の文章は訳ではなく、MUIのソースと公式ドキュメント（v9.6.0）で確かめて書いたものです。MUI公式の本ではありません。`,
+    contents: "既定の見た目をテーマで直す「MUIリセット」と、手を動かして確かめる2つのチュートリアル、独自の色や部品を足す「実践」、Material Design 3との関係、既定のテーマのキーを1つずつ説明する章、見た目を書く3つの場所（sx・styled・テーマ）の使い分けの章",
+    summary: `MUI（Material UI）v9.6のリファレンスの4冊めです。既定の見た目（濃い影、大文字のボタン、大きな部品、動くラベル）をテーマだけでフラットでコンパクトに直す「MUIリセット」の手順、独自の色・部品・バリアントを足す「実践」、Material Design 3との関係を、変える前と後を並べたデモで説明します。新しいプロジェクトで通して手を動かすチュートリアルも2つあります。あわせて、既定のテーマのキーを1つずつ取り上げた章と、見た目を書く3つの場所（sx・styled・テーマ）の使い分けの章を収めています。この本の文章は訳ではなく、MUIのソースと公式ドキュメント（v9.6.0）で確かめて書いたものです。MUI公式の本ではありません。`,
     chapters: [
       ...HEAD,
       ...GUIDES.map((slug) => ({ slug, from: "theme" })),
@@ -208,6 +209,8 @@ export const BOOKS = [
       { slug: "raw-color-token", from: "rule" },
       { slug: "raw-length-spacing", from: "rule" },
       { slug: "palette-mode-apply-styles", from: "rule" },
+      // 手で直すチュートリアル。道具の章の前に置き、道具が何を代わりにやるのかが分かるようにする
+      { slug: "sx-tutorial", from: "theme" },
       {
         slug: "tool",
         from: "sections",

@@ -20,6 +20,7 @@
 | `{{colors palette.primary.main palette.primary.light}}` | 色の見本。ライトとダークの値を、それぞれの地の上に出す |
 | `{{type h1 h2 h3}}` | 文字の見本（`typography`のバリアント） |
 | `{{demo key-palette-primary/Usage}}` | デモを描いた見本とコード |
+| `{{code reset-tutorial/theme.ts src/theme.ts}}` | `zenn/embed/src/book/`のファイルを、コードとしてそのまま出す。2つめは、コードの囲みに出すファイル名（省くとファイルの名前） |
 
 ## 章の書き方
 
@@ -35,6 +36,7 @@
 ## デモの書き方
 
 - 1ファイルに1つ、既定のexportで部品を返す。propsは取らない
+- 既定のexportの無い`.tsx`と`.ts`は、デモが読み込む部品として扱い、見本にしない（チュートリアルの画面とテーマ。章には`{{code …}}`で出す）
 - 使えるパッケージは`zenn/embed/package.json`にあるものだけ
 - 題材はタスクの一覧。画面に出る文字は英語にする
 - 見本は動かない（JavaScriptが無い）ので、最初に描いた状態だけで伝わる内容にする。Dialog・Menu・Popover・Tooltipのように別の場所へ描く部品は、開いた状態でも見本に出ない

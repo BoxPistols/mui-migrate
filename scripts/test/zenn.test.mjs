@@ -9,7 +9,7 @@ import { auditDir } from "../lib/audit.mjs";
 import { checkPage, loadPages } from "../mui-reference.mjs";
 import { CHAPTER_MAX_BYTES } from "../zenn-reference.mjs";
 import { CHAPTER_MAX_CHARS } from "../zenn-split.mjs";
-import { loadThemeKeys, missingKeys, themeChapterSlugs } from "../zenn-theme.mjs";
+import { expandTheme, loadThemeKeys, missingKeys, themeChapterSlugs } from "../zenn-theme.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CHAPTERS = BOOKS.flatMap((book) => book.chapters);
@@ -191,7 +191,27 @@ const BEFORE_EXAMPLES = {
   "rule-palette-mode-apply-styles/DarkPanel.tsx": 1,
   "rule-raw-length-spacing/SpacingMultiples.tsx": 1,
   "reset-apply/PropsWin.tsx": 1,
+  "sx-tutorial/NotesBefore.tsx": 4,
 };
+
+test("デモが読み込む部品のファイル（既定のexportの無いもの）は、どれも章にコードとして出ている", () => {
+  const dir = path.join(ROOT, "zenn", "embed", "src", "book");
+  const parts = fs
+    .readdirSync(dir, { recursive: true })
+    .filter((name) => /\.tsx?$/.test(name) && !/^export default /m.test(fs.readFileSync(path.join(dir, name), "utf8")))
+    .map((name) => name.split(path.sep).join("/"))
+    .sort();
+  const chapters = path.join(ROOT, "zenn", "theme", "chapters");
+  const shown = fs
+    .readdirSync(chapters)
+    .filter((name) => name.endsWith(".md"))
+    .flatMap((name) => [...fs.readFileSync(path.join(chapters, name), "utf8").matchAll(/^\{\{code (\S+)/gm)].map((m) => m[1]))
+    .sort();
+  // 章のコードは、型の検査にかけたファイルをそのまま出す。章に出ていない部品があれば、章と見本のコードが分かれている
+  assert.deepEqual(parts, shown);
+  const theme = fs.readFileSync(path.join(dir, "reset-tutorial", "theme.ts"), "utf8").trimEnd();
+  assert.equal(expandTheme("{{code reset-tutorial/theme.ts src/theme.ts}}"), `\`\`\`ts:src/theme.ts\n${theme}\n\`\`\``);
+});
 
 test("この本のデモは、道具の検査でループの中のsxと直書きの値が出ない（直す前を見せるデモを除く）", () => {
   const dir = path.join(ROOT, "zenn", "embed", "src", "book");
