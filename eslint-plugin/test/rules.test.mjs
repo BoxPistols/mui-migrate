@@ -52,6 +52,24 @@ test("no-loop-sx", () => {
       },
       // 繰り返しの変数を参照する sx は機械的には直せないので、検知だけ
       { code: "const A = () => items.map((i) => <Box key={i} sx={{ width: i.width }} />);", output: null, errors: [{ messageId: "loopSx" }] },
+      // dynamicProps: true は、条件で切り替わる値を props と variants に、文字列の値を CSS 変数に移す
+      {
+        code: "const A = () => items.map((i) => <Chip key={i.id} sx={{ opacity: i.done ? 0.5 : 1 }} />);",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AChip key={i.id} done={Boolean(i.done)} />);\n\nconst AChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })({\n  opacity: 1,\n  variants: [\n    {\n      props: { done: true },\n      style: {\n        opacity: 0.5,\n      },\n    },\n  ],\n});\n",
+        options: [{ dynamicProps: true }],
+        errors: [{ messageId: "loopSx" }],
+      },
+      {
+        code: "const A = () => items.map((i) => <Box key={i.id} sx={{ width: `${i.progress}%` }} />);",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AContainer key={i.id} style={{ '--AContainer-width': `${i.progress}%` } as React.CSSProperties} />);\n\nconst AContainer = styled('div')({\n  width: 'var(--AContainer-width)',\n});\n",
+        options: [{ dynamicProps: true }],
+        filename: "A.tsx",
+        errors: [{ messageId: "loopSx" }],
+      },
+      // dynamicProps: true でも、数値かもしれない値は直さない
+      { code: "const A = () => items.map((i) => <Box key={i} sx={{ width: i.width }} />);", output: null, options: [{ dynamicProps: true }], errors: [{ messageId: "loopSx" }] },
+      // 指定が無ければ、条件で切り替わる値も検知だけ
+      { code: "const A = () => items.map((i) => <Chip key={i.id} sx={{ opacity: i.done ? 0.5 : 1 }} />);", output: null, errors: [{ messageId: "loopSx" }] },
       // fix: "off" は検知だけ
       { code: LOOP_BEFORE, output: null, options: [{ fix: "off" }], errors: [{ messageId: "loopSx" }] },
       // fix: "suggest" は --fix では直さず、エディタの候補にだけ出す
@@ -201,4 +219,62 @@ test("tarball に engine.cjs を含める指定がある", () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "package.json"), "utf8"));
   assert.ok(pkg.files.includes("lib"));
   assert.match(pkg.scripts.prepack, /engine\.cjs/);
+});
+
+// dynamicProps も、ルールのオプションに無ければ .claude/mui-migrate/config.json から読む
+test("eslint --fix で、設定の dynamicProps が true なら、変数で変わる値も直る", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-eslint-"));
+  try {
+    fs.mkdirSync(path.join(dir, ".claude", "mui-migrate"), { recursive: true });
+    fs.writeFileSync(path.join(dir, ".claude", "mui-migrate", "config.json"), JSON.stringify({ dynamicProps: true }));
+    const file = path.join(dir, "TaskList.tsx");
+    fs.writeFileSync(file, [
+      "import { Box, Chip } from '@mui/material';",
+      "type Task = { id: string; done: boolean; progress: number };",
+      "export const TaskList = ({ tasks }: { tasks: Task[] }) => (",
+      "  <Box>",
+      "    {tasks.map((t) => (",
+      "      <Chip key={t.id} label={t.id} sx={{ opacity: t.done ? 0.5 : 1, width: `${t.progress}%` }} />",
+      "    ))}",
+      "  </Box>",
+      ");",
+      "",
+    ].join("\n"));
+    const eslint = new ESLint({
+      cwd: dir,
+      fix: true,
+      overrideConfigFile: true,
+      overrideConfig: [{ files: ["**/*.tsx"], languageOptions: { parser: tsParser, parserOptions: { ecmaFeatures: { jsx: true } } }, ...plugin.configs.recommended }],
+    });
+    const [result] = await eslint.lintFiles([file]);
+    assert.equal(result.messages.length, 0, JSON.stringify(result.messages));
+    assert.equal(result.output, [
+      "import { Box, Chip } from '@mui/material';",
+      "import { styled } from '@mui/material/styles';",
+      "type Task = { id: string; done: boolean; progress: number };",
+      "export const TaskList = ({ tasks }: { tasks: Task[] }) => (",
+      "  <Box>",
+      "    {tasks.map((t) => (",
+      "      <TaskListChip key={t.id} label={t.id} done={Boolean(t.done)} style={{ '--TaskListChip-width': `${t.progress}%` } as React.CSSProperties} />",
+      "    ))}",
+      "  </Box>",
+      ");",
+      "",
+      "const TaskListChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>({",
+      "  opacity: 1,",
+      "  width: 'var(--TaskListChip-width)',",
+      "  variants: [",
+      "    {",
+      "      props: { done: true },",
+      "      style: {",
+      "        opacity: 0.5,",
+      "      },",
+      "    },",
+      "  ],",
+      "});",
+      "",
+    ].join("\n"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

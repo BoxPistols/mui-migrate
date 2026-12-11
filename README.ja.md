@@ -223,6 +223,7 @@ lockfile に tarball の integrity が記録されるので、ファイルが改
   ...muiMigrate.configs.recommended,
   rules: {
     // fix: "auto"（既定。--fix で直す） / "suggest"（エディタの候補に出すだけ） / "off"（検知だけ）
+    // dynamicProps: trueで、繰り返しの変数で変わる値も直す（既定はfalse。CLIの--propsと同じ）
     "mui-migrate/no-loop-sx": ["error", { fix: "auto", useVars: "fallback", placement: "bottom" }],
     // fix: false で検知だけ
     "mui-migrate/no-raw-sx-values": ["warn", { tokens: { common: false, colors: { "#1976d2": "primary.main" }, spacingUnit: 8 } }],
@@ -292,6 +293,7 @@ Action は tag か commit SHA で固定してください。
 | `lintRules` | 違反として扱うルール ID（部分一致）。空配列ならすべてのルール |
 | `vrtCommand` | 見た目の差分テストのコマンド（例: `npx test-storybook`）。空なら移行は「変換済み・未確認」で止まる |
 | `useVars` | `styled`に移した色の書き方。`"fallback"`は`(theme.vars || theme).palette`（CSS変数のテーマでもそうでないテーマでも動く）、`true`は`theme.vars.palette`（CSS変数のテーマで、`themeCssVarsAugmentation`の型を入れている前提）、`false`は`theme.palette` |
+| `dynamicProps` | `true`にすると、ループの変数などで変わる値も`styled`に移す（条件で切り替わる値は真偽値のpropsと`variants`、文字列の値はCSS変数）。propsの名前は条件から機械的に決めるので、変換のあとに確かめる。既定は`false`で、`convert`の`--props`と同じ |
 | `tokens.colors` | 直書きの色と、paletteのパスの対応（例: `{ "#1976d2": "primary.main" }`）。書いた色だけを自動で置き換える。大文字と小文字、3桁と6桁の違いは同じ色として扱う |
 | `tokens.spacingUnit` | `theme.spacing(1)`のpx（MUIの既定は8）。書くと、余白の`'16px'`を`2`に置き換える。0.5刻みに収まらない値（`'13px'`）は置き換えない |
 | `tokens.common` | `true`にすると`#fff`と`#000`を`common.white`と`common.black`に置き換える。テーマが`palette.common`を変えていないときだけ`true`にする |
