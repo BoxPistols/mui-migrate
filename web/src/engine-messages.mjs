@@ -11,7 +11,6 @@ const ENGINE_MESSAGES_EN = [
   [/^スプレッド（\.\.\.(.+)）の中身は変換していません$/, (m) => `The contents of the spread (...${m[1]}) were not converted`],
   [/^省略記法 (.+) はそのまま移しました$/, (m) => `The shorthand property ${m[1]} was moved as is`],
   [/^メソッドなど、変換できない書き方が含まれています$/, () => "Contains syntax that cannot be converted, such as methods"],
-  [/^(.+) のオブジェクトはそのまま移しました$/, (m) => `The object in ${m[1]} was moved as is`],
   [/^(.+): palette\.mode の分岐は theme\.applyStyles\('dark', \{ \.\.\. \}\) に直してください$/, (m) => `${m[1]}: replace the palette.mode branch with theme.applyStyles('dark', { ... })`],
   [/^(.+) の値（([\s\S]*)）は、条件ごとの値を同じ見た目のまま styled に移せません$/, (m) => `${m[1]} (${m[2]}) cannot be moved to styled with the same look for each branch`],
   [/^(.+) の値（([\s\S]*)）がパレットの色名かどうかを決められないため、同じ見た目のまま styled に移せません$/, (m) => `Cannot tell whether ${m[1]} (${m[2]}) is a palette colour name, so it cannot be moved to styled with the same look`],

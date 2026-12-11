@@ -565,7 +565,8 @@
       const n = fmtNum(lit.value);
       return [[key, useTheme(`typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * ${n} : \`calc(\${theme.shape.borderRadius} * ${n})\``)]];
     }
-    if (BORDER_KEYS.has(key) && lit.kind === "num") return [[key, lit.value === 0 ? "0" : quote(`${fmtNum(lit.value)}px solid`)]];
+    // sx は数値をどれも「数値px solid」にする（0 も）。0 と書くと線の種類が none になり、後ろの borderBottomWidth などの線が出なくなる
+    if (BORDER_KEYS.has(key) && lit.kind === "num") return [[key, quote(`${fmtNum(lit.value)}px solid`)]];
     if (key === "boxShadow" && lit.kind === "num") return [[key, useTheme(`theme.shadows[${fmtNum(lit.value)}]`)]];
     if (key === "zIndex" && lit.kind === "str" && ZINDEX.has(lit.value)) return [[key, useTheme(`theme.zIndex.${lit.value}`)]];
     if (key === "fontWeight" && lit.kind === "str" && FONT_WEIGHTS[lit.value]) return [[key, useTheme(`theme.typography.${FONT_WEIGHTS[lit.value]}`)]];
