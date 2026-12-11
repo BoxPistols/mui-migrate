@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { ThemeProvider, createTheme, type ThemeOptions } from '@mui/material/styles';
 // @ts-expect-error 型の宣言の無い.mjs（道具`mui-migrate modernize`のレシピ）
-import { buildOptions } from '../../modern/recipes.mjs';
+import { buildOptions, themeArgs } from '../../modern/recipes.mjs';
 import { highlightTsx } from '../../web/src/highlight.mjs';
 import resetSources from './generated/reset-sources.json';
 import { ResetSample } from './ResetSample';
@@ -13,6 +13,8 @@ type Mode = 'light' | 'dark';
 type ResetStep = { title: string; concern: string; change: string; tryIt?: string };
 
 const optionsFor = buildOptions as (params: { recipes: RecipeId[] }) => ThemeOptions;
+// 動きの長さ（transitions）は1つめの引数に入れないとtransitions.create()の既定の長さに効かないので、道具と同じ並びで渡す
+const layered = themeArgs as (base: ThemeOptions, options: ThemeOptions) => [ThemeOptions, ThemeOptions];
 
 // 段ごとに足すレシピ。影と角は部品の大きさをほとんど変えないので先に、配置が変わる大きさとラベルはその後に、
 // 寸法に関わらない文字・余白・動きは最後に置く（本の「MUIリセット」の章の、直す順と同じ考え）
@@ -229,7 +231,7 @@ export function ResetView({ step, mode }: { step?: string; mode: Mode }) {
   // 高さを測る前は、CSSに書いた既定の値を使う
   const layoutVars = toolbarHeight ? ({ '--toolbar-height': `${toolbarHeight}px` } as CSSProperties) : undefined;
   // 見本は、アプリの今の配色の明るさに合わせた既定のテーマに、その段までのレシピを重ねて描く
-  const theme = useMemo(() => createTheme({ palette: { mode } }, optionsFor({ recipes: recipesUpTo(index) })), [mode, index]);
+  const theme = useMemo(() => createTheme(...layered({ palette: { mode } }, optionsFor({ recipes: recipesUpTo(index) }))), [mode, index]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

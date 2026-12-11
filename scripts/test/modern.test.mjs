@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { DEFAULTS, RECIPES, RECIPE_IDS, buildOptions, merge, resolve, toSource } from "../../modern/recipes.mjs";
+import { DEFAULTS, RECIPES, RECIPE_IDS, buildOptions, merge, resolve, themeArgs, toSource } from "../../modern/recipes.mjs";
 
 const ts = createRequire(import.meta.url)("typescript");
 
@@ -64,4 +64,20 @@ test("書き出すファイルは、TypeScriptとして構文の誤りが無い"
   }
   assert.match(toSource({ recipes: ["label"] }), /\/\/ {3}label: /);
   assert.doesNotMatch(toSource({ recipes: ["label"] }), /\/\/ {3}flat: /);
+});
+
+test("動きの長さは、createTheme()の1つめの引数に入る", () => {
+  const base = { palette: { primary: { main: "#00695c" } }, transitions: { easing: { sharp: "linear" } } };
+  const [first, rest] = themeArgs(base, buildOptions());
+  assert.equal(first.transitions.duration.standard, buildOptions().transitions.duration.standard);
+  assert.equal(first.transitions.easing.sharp, "linear");
+  assert.equal(first.palette, base.palette);
+  assert.equal(rest.transitions, undefined);
+  assert.ok(rest.components.MuiPaper);
+  // 動きのレシピを入れないときは、そのまま2つめに重ねる
+  const options = buildOptions({ recipes: ["flat"] });
+  assert.deepEqual(themeArgs(base, options), [base, options]);
+  assert.match(toSource(), /const \{ transitions, \.\.\.rest \} = modernThemeOptions;\n {2}return createTheme\(\{ \.\.\.base, transitions: \{ \.\.\.base\.transitions, \.\.\.transitions \} \}, rest\);/);
+  assert.match(toSource({ density: "enhance" }), /return enhanceDensity\(createTheme\(\{ \.\.\.base, transitions: /);
+  assert.match(toSource({ recipes: ["flat"] }), /return createTheme\(base, modernThemeOptions\);/);
 });
