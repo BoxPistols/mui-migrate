@@ -28,6 +28,9 @@ const DEFAULTS = {
   //   spacingUnit: 8（theme.spacing(1) のpx。0 なら長さは置き換えない）
   //   common: true（#fff / #000 を common.white / common.black にする。テーマで palette.common を変えていないときだけ有効にする）
   tokens: { common: false, colors: {}, spacingUnit: 0 },
+  // true にすると、ループの変数などで変わる値も styled に移す（条件で切り替わる値は真偽値の props と variants、
+  // 文字列の値は CSS 変数）。props の名前は条件から機械的に決めるので、既定では移さず、変換しない理由として知らせる
+  dynamicProps: false,
 };
 
 export function projectDir() {

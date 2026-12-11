@@ -29,6 +29,12 @@ const ENGINE_MESSAGES_EN = [
   [/^component に要素以外が指定されているため styled\(Box\) にしました$/, () => "Used styled(Box) because component is set to something other than an element"],
   [/^ファイル内の定数（(.+)）を参照しているため、定義はファイル末尾に置きました$/, (m) => `The definitions were placed at the end of the file because they reference constants in the file (${m[1]})`],
   [/^AI の提案を含むため、定義はファイル末尾に置きました$/, () => "The definitions were placed at the end of the file because they include AI proposals"],
+  [/^条件（([\s\S]*)）から props の名前を決められないため (.+) にしました。役目に合う名前に直してください$/, (m) => `Could not derive a prop name from the condition (${m[1]}), so it was named ${m[2]}. Rename it to match its role`],
+  [/^条件で変わる値を props（(.+)）と variants に移しました。props の名前を確かめてください$/, (m) => `Moved the values that change by condition to props (${m[1]}) and variants. Check the prop names`],
+  [/^変わる値を CSS 変数（(.+)）に移しました$/, (m) => `Moved the changing values to CSS variables (${m[1]})`],
+  [/^(.+) の後ろに、同じ指定を書き換える (.+) があるため、variants に移すと見た目が変わります$/, (m) => `${m[2]} after ${m[1]} overrides the same property, so moving ${m[1]} to variants would change the look`],
+  [/^style の指定が既にあるため、CSS 変数を自動では足せません$/, () => "The element already has a style attribute, so CSS variables cannot be added automatically"],
+  [/^component の指定がある要素には、props を自動では足せません$/, () => "Props cannot be added automatically to an element that sets component"],
   [/^(.+): palette\.mode の分岐 → theme\.applyStyles\('dark'\)$/, (m) => `${m[1]}: palette.mode branch → theme.applyStyles('dark')`],
 ];
 

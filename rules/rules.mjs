@@ -161,7 +161,7 @@ export function ruleForStep(step) {
 }
 
 export function ruleForSkipReason(text) {
-  if (/変数 .* を参照|配列の sx|三項演算子で切り替える|同じ見た目のまま styled に移せません/.test(text)) return "dynamic-sx-in-loop";
+  if (/変数 .* を参照|配列の sx|三項演算子で切り替える|同じ見た目のまま styled に移せません|CSS 変数を自動では足せません|props を自動では足せません|variants に移すと見た目が変わります/.test(text)) return "dynamic-sx-in-loop";
   if (/palette/.test(text)) return "palette-mode-apply-styles";
   return null;
 }
