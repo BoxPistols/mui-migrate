@@ -167,6 +167,7 @@ node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
 |---|---|
 | `init` | 設定（`.claude/mui-migrate/config.json`）を作り、ESLintとコミット前チェックに足す行を、そのまま貼れる形で表示する。すでにある設定は書き換えない |
 | `audit [dir] [--json]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える |
+| `similar [dir] [--json]` | 同じ要素への同じ指定（`sx`のオブジェクトと`styled(...)({...})`）が2つ以上のファイルにあるものを、共通の部品にまとめる候補として出す。書き換えない |
 | `convert <file...>` | 変換を差分で表示する。書き込まない |
 | `convert <file...> --write` | ファイルを書き換え、プロジェクトに Prettier があれば整形する |
 | `convert <file...> --lang en` | 要約・理由・解説の案内を英語で出す（環境変数`MUI_MIGRATE_LANG=en`でも同じ）。ほかのコマンドは日本語だけ |

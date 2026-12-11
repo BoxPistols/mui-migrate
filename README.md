@@ -165,6 +165,7 @@ node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
 |---|---|
 | `init` | Create the settings file (`.claude/mui-migrate/config.json`) and print the lines to add for ESLint and a pre-commit check, ready to paste. Existing settings are not overwritten |
 | `audit [dir] [--json]` | List every `sx` with a priority (HIGH = inside a loop) and count hard-coded values |
+| `similar [dir] [--json]` | List styles that the same element gets in two or more files (`sx` objects and `styled(...)({...})`), as candidates for a shared component. Nothing is written |
 | `convert <file...>` | Show the conversion as a diff. Nothing is written |
 | `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists |
 | `convert <file...> --lang en` | Print the summary, reasons and guide links in English (or set `MUI_MIGRATE_LANG=en`). The other commands print Japanese only |
