@@ -945,7 +945,8 @@
  },
  "components/bottom-navigation/FixedBottomNavigation": {
   "width": 700,
-  "height": 4121
+  "height": 900,
+  "clipped": true
  },
  "components/bottom-navigation/LabelBottomNavigation": {
   "width": 700,

@@ -133,6 +133,7 @@ export default function LabelBottomNavigation() {
 デモ「FixedBottomNavigation」（[公式サイトで動きを見る](https://mui.com/material-ui/react-bottom-navigation/#fixed-positioning)）
 
 ![デモ「FixedBottomNavigation」の画面](/images/mui-complete-manual/components/bottom-navigation/FixedBottomNavigation.png =700x)
+*縦に長いデモなので、上の900pxだけを載せています。*
 
 :::details FixedBottomNavigation.tsx（コード、110行）
 ```tsx:FixedBottomNavigation.tsx

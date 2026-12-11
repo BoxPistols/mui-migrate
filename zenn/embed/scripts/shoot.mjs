@@ -27,6 +27,9 @@ const WIDTH = 700;
 const SCALE = 2;
 // Zenn が受け取る画像は1つ3MBまで
 const MAX_BYTES = 3 * 1000 * 1000;
+// 画面の高さ。これの何倍もあるデモ（長い一覧を流して、下に固定したバーを見せるものなど）は、画面に見える範囲だけを撮る
+const HEIGHT = 900;
+const MAX_HEIGHT = 2400;
 const WORKERS = 6;
 
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".json": "application/json" };
@@ -40,7 +43,7 @@ async function main() {
   const index = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, "utf8")) : {};
 
   const browser = await chromium.launch();
-  const context = await browser.newContext({ viewport: { width: WIDTH, height: 900 }, deviceScaleFactor: SCALE, reducedMotion: "reduce" });
+  const context = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, deviceScaleFactor: SCALE, reducedMotion: "reduce" });
   await context.route("**/*", async (route) => {
     const url = new URL(route.request().url());
     const image = route.request().resourceType() === "image";
@@ -72,11 +75,14 @@ async function main() {
         await page.waitForTimeout(350);
         const root = page.locator("#root");
         const box = await root.boundingBox();
-        const shot = await root.screenshot({ animations: "disabled", caret: "hide" });
+        const clipped = box.height > MAX_HEIGHT;
+        const shot = clipped
+          ? await page.screenshot({ animations: "disabled", caret: "hide", clip: { x: box.x, y: 0, width: box.width, height: HEIGHT } })
+          : await root.screenshot({ animations: "disabled", caret: "hide" });
         if (shot.length > MAX_BYTES) throw new Error(`画像が3MBを超えます（${shot.length}バイト）`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, shot);
-        results[id] = { width: Math.round(box.width), height: Math.round(box.height), bytes: shot.length };
+        results[id] = { width: Math.round(box.width), height: clipped ? HEIGHT : Math.round(box.height), bytes: shot.length, ...(clipped ? { clipped: true } : {}) };
       } catch (error) {
         results[id] = { skip: String(error.message ?? error).split("\n")[0].slice(0, 200) };
         fs.rmSync(file, { force: true });
@@ -91,7 +97,7 @@ async function main() {
 
   Object.assign(index, results);
   // 画像を撮れなかったデモは、一覧に残さない（本は、一覧にあるデモだけに画像を載せる）
-  const sorted = Object.fromEntries(Object.keys(index).sort().filter((id) => !index[id].skip).map((id) => [id, { width: index[id].width, height: index[id].height }]));
+  const sorted = Object.fromEntries(Object.keys(index).sort().filter((id) => !index[id].skip).map((id) => [id, { width: index[id].width, height: index[id].height, ...(index[id].clipped ? { clipped: true } : {}) }]));
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(indexFile, `${JSON.stringify(sorted, null, 1)}\n`);
 

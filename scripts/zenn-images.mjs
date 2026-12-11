@@ -20,7 +20,9 @@ export function demoImage(id, alt) {
   const size = index[id];
   if (!size) return "";
   if (/[\[\]\n]/.test(alt)) throw new Error(`画像の説明に使えない文字があります: ${alt}`);
-  return `![${alt}](${IMAGE_BASE}/${id}.png =${size.width}x)`;
+  const image = `![${alt}](${IMAGE_BASE}/${id}.png =${size.width}x)`;
+  // 縦に長すぎるデモは、画面に見える範囲だけを撮ってある
+  return size.clipped ? `${image}\n*縦に長いデモなので、上の${size.height}pxだけを載せています。*` : image;
 }
 
 // 章の本文が参照している画像（IMAGES からの相対の場所）
