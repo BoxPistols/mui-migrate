@@ -320,3 +320,9 @@ test("テーマに足した色の名前（salmon.light）も、palette から読
   // 点の無い名前は CSS の色の名前として、そのまま残す
   assert.match(r.code, /color: 'tomato',/);
 });
+
+test("数値の border は、0 も sx と同じ「0px solid」にする", () => {
+  // border: 0 と書くと線の種類が none になり、後ろの borderBottomWidth の線が出なくなる
+  const r = all(`${HEAD}export function TaskList() {\n  return <Box sx={{ border: 0, borderBottomWidth: 2, borderLeft: 1 }} />;\n}\n`);
+  assert.match(r.code, /border: '0px solid',\n  borderBottomWidth: 2,\n  borderLeft: '1px solid',/);
+});
