@@ -1,5 +1,5 @@
 import FormControl from '@mui/material/FormControl';
-import FormHelperText from '@mui/material/FormHelperText';
+import FormHelperText, { formHelperTextClasses } from '@mui/material/FormHelperText';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import Stack from '@mui/material/Stack';
 import Step from '@mui/material/Step';
@@ -33,10 +33,15 @@ const Surface = styled(Stack)(({ theme }) => ({
 
 const FIELD_MAX_WIDTH = 280;
 
-// 入力欄と、その下の補足の文字。箱の幅に合わせて縮み、広い箱では伸びすぎない
+// 入力欄と、その下の補足の文字。箱の幅に合わせて縮み、広い箱では伸びすぎない。
+// 枠のある入力欄の補足は、既定では左右に14pxの余白が付いて枠より内側に入るので、枠の左右にそろえる
 const NameField = styled(FormControl)({
   width: '100%',
   maxWidth: FIELD_MAX_WIDTH,
+  [`& .${formHelperTextClasses.contained}`]: {
+    marginLeft: 0,
+    marginRight: 0,
+  },
 });
 
 export default function CaptionOverline() {
