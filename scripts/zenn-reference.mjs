@@ -232,8 +232,9 @@ export function renderPage(id, { shift = 0 } = {}) {
   const pageUrl = urls[id];
   if (!pageUrl) throw new Error(`公式サイトのURLが分かりません: ${id}`);
 
-  // 公式サイトは、ページの題（h1）にidを付けず、同じ名前の数にも入れない。h4より深い見出しにもidを付けない。
-  // h4より深い見出しのデモは、すぐ上のh2かh3の位置へつなぐ（liveが公式サイトの位置、keyが本の中で見出しを見分ける名前）
+  // 公式サイトがidを付けるのはh2とh3だけ。ページの題（h1）にはidを付けず、同じ名前の数にも入れない。h4・h5・h6にも付けない
+  // （Alertのページのh4「Filled」にidが無いことを、公式サイトのHTMLで確かめた）。
+  // h4から下の見出しのデモは、すぐ上のh2かh3の位置へつなぐ（liveが公式サイトの位置、keyが本の中で見出しを見分ける名前）
   const usedHashes = new Set();
   const deepHashes = new Set();
   let near = "";
