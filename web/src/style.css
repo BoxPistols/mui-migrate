@@ -5,7 +5,8 @@
   --add-bg: #16311f; --add-ink: #8fd6a4; --del-bg: #3a1a16; --del-ink: #f0a79d;
   --ok-bg: #173229; --ok-ink: #8fd3bf; --warn-bg: #352a10; --warn-ink: #f0c66e; --skip-bg: #252b30; --skip-ink: #b4bcc3;
   --ai: #b9a4f2; --ai-bg: #262038; --info-bg: #1a2a36; --err-bg: #3a1a16;
-  --sel: rgba(125, 181, 221, 0.32);
+  /* 選択範囲の色は、下に敷いたコードの色にも重なる。0.26までなら、どの色もコントラスト比4.5を保つ（0.32では4.1まで下がった） */
+  --sel: rgba(125, 181, 221, 0.26);
   /* 押した箇所の色付け。該当は濃く、関連（閉じタグ・styledの定義・置き換え後のタグ）は薄く */
   --hit-bg: rgba(125, 181, 221, 0.14); --hit-rel-bg: rgba(125, 181, 221, 0.07); --hit-mark: #7db5dd;
   --tk-kw: #c9a7ff; --tk-str: #a8dba0; --tk-num: #f5b97f; --tk-com: #b2b8bf; --tk-tag: #82b6ff;
@@ -79,16 +80,18 @@ header.top { background: var(--surface); padding: 0 clamp(12px, 2vw, 20px); }
 /* 配色の選択肢が4つあるので、狭い画面では折り返す（折り返さないと、ボタンの文字が1文字ずつ縦に並ぶ） */
 .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
 .tool-title { margin: 0 4px 0 0; font: 700 15px/1 var(--code); white-space: nowrap; }
-.opts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
 .chip, .field { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
 .chip { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-family: var(--code); }
 .chip input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 .field-label { color: var(--muted); white-space: nowrap; }
+/* 選択肢の文が長い言語でも、狭い画面の幅に収まるように、選択欄を縮められるようにする */
+.field { min-width: 0; }
 /* ブラウザ既定の矢印は右端に寄りすぎるので、矢印を自前で描いて余白を取る */
-.select { position: relative; display: inline-flex; }
+.select { position: relative; display: inline-flex; min-width: 0; }
 .select select {
   appearance: none; -webkit-appearance: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
-  padding: 4px 30px 4px 10px; cursor: pointer; max-width: 100%;
+  padding: 4px 30px 4px 10px; cursor: pointer; max-width: 100%; text-overflow: ellipsis;
 }
 .select::after {
   content: ""; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; pointer-events: none;
