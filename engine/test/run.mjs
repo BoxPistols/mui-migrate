@@ -13,11 +13,13 @@ const update = process.argv.includes("--update");
 let failed = 0;
 for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".input.tsx"))) {
   const src = fs.readFileSync(path.join(dir, f), "utf8");
-  // *.expected.tsx は --all（すべての sx を styled にする）、*.default.expected.tsx は既定の移行の結果
+  // *.expected.tsx は --all（すべての sx を styled にする）、*.default.expected.tsx は既定の移行の結果、
+  // *.props.expected.tsx は、変わる値を props と CSS 変数に移す指定（dynamicProps）を付けた移行の結果
   const a = engine.analyze(src, { useVars: true });
   const outputs = {
     ".expected.tsx": engine.apply(src, a.sites.filter((s) => s.status !== "skip").map((s) => ({ site: s, name: s.defaultName })), { placement: "bottom" }).code,
     ".default.expected.tsx": engine.migrate(src, { useVars: true, placement: "bottom" }).code,
+    ".props.expected.tsx": engine.migrate(src, { useVars: true, placement: "bottom", dynamicProps: true }).code,
   };
   for (const [suffix, out] of Object.entries(outputs)) {
     const expPath = path.join(dir, f.replace(".input.tsx", suffix));

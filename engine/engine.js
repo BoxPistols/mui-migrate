@@ -134,7 +134,269 @@
       // "fallback" は CSS 変数のテーマでもそうでないテーマでも動き、型の追加の設定も要らない（MUI の部品自身が使う書き方）
       pal: opts.useVars === "fallback" ? "(theme.vars || theme).palette" : opts.useVars ? "theme.vars.palette" : "theme.palette",
       errors: [], warnings: [], raw: [], replaced: [], usesTheme: false,
+      // opts.dynamicProps: ループの変数などで変わる値を、props と variants、CSS 変数に移す（既定では移さず、変換しない理由として知らせる）
+      dyn: opts.dynamicProps ? { props: [], vars: [], variants: [], moved: [], attrNames: new Set() } : null,
+      selectorKeys: [],
     };
+  }
+
+  // ---- 変わる値を props と CSS 変数に移す ------------------------------------
+  // styled の定義はファイルの一番外側に置くので、部品の中の変数（ループの変数、state、props）は見えない。
+  // 条件で切り替わる値は真偽値の props と variants に、連続した値は style で渡す CSS 変数に移す。
+  // どちらも、値を sx と同じ解釈で直してから移すので、見た目は変わらない
+
+  // 定義の名前が決まるまでの仮の文字。CSS 変数の名前（--名前-width）に入れておき、定義を書き出すときに置き換える
+  const NAME_MARK = "\u0001";
+  // 元の部品や HTML が同じ名前の props を持っていることが多い名前。そのまま使うと、型が合わなくなったり、
+  // 元の部品の props と取り違えたりするので、is を付ける
+  const RESERVED_PROPS = new Set([
+    "key", "ref", "children", "className", "style", "sx", "as", "theme", "ownerState", "component", "classes",
+    "color", "size", "variant", "id", "name", "title", "type", "value", "label", "align", "edge", "orientation", "position", "direction", "spacing", "anchor",
+    "width", "height", "src", "href", "alt", "role", "hidden", "open", "selected", "disabled", "dense", "checked", "required", "error", "fullWidth",
+    "focused", "expanded", "loading", "divider", "readOnly", "multiple", "active", "completed",
+  ]);
+  // 数値をそのまま書ける指定。ほかの指定は、数値だと px が付く（CSS 変数には付かない）ので、文字列と分かる値だけを移す
+  const UNITLESS_KEYS = new Set(["opacity", "flex", "flexGrow", "flexShrink", "order"]);
+  const COMPARE_WORDS = { "<": "Below", "<=": "AtMost", ">": "Above", ">=": "AtLeast" };
+  const STATE_WORDS = /^(selected|active|current|hovered|focused|expanded|open|checked|disabled)/i;
+  const LIST_METHODS = new Set(["includes", "has", "some", "every", "startsWith", "endsWith"]);
+
+  const isLocalName = (name, ctx) => name !== ctx.renameFrom && name !== "theme" && !GLOBALS.has(name) && !ctx.allowed.has(name);
+  const refersLocal = (node, ctx) => referencedIdents(node).some((i) => isLocalName(i.text, ctx));
+  const refersTheme = (node, ctx) => referencedIdents(node).some((i) => i.text === "theme" || (ctx.renameFrom && i.text === ctx.renameFrom));
+  const lowerFirst = (t) => t.replace(/^./, (c) => c.toLowerCase());
+  const upperFirst = (t) => t.replace(/^./, (c) => c.toUpperCase());
+  // 'in-progress' → inProgress、'IN_PROGRESS' → inProgress
+  const camel = (t) => lowerFirst(String(t).split(/[^A-Za-z0-9]+/).filter(Boolean).map((w) => upperFirst(/^[A-Z0-9]+$/.test(w) ? w.toLowerCase() : w)).join(""));
+
+  // 2つの指定が、同じ CSS のプロパティを書き換えるか（同じキー、まとめ書きと個別の指定、border の仲間どうし）。
+  // こういう指定は後ろに書いたほうが勝つので、variants に移して順番が変わると見た目が変わる
+  function overlaps(a, b) {
+    if (a === b) return true;
+    const covers = (short, long) => long.length > short.length && long.startsWith(short) && /[A-Z]/.test(long[short.length]);
+    if (covers(a, b) || covers(b, a)) return true;
+    const border = (k) => k.startsWith("border") && !/Radius|Collapse|Spacing|Image/.test(k);
+    return border(a) && border(b);
+  }
+
+  // 式の末尾の名前（task.done → done、done → done）
+  function tailName(node) {
+    while (ts.isParenthesizedExpression(node) || ts.isNonNullExpression(node)) node = node.expression;
+    if (ts.isIdentifier(node)) return node.text;
+    if (ts.isPropertyAccessExpression(node)) return node.name.text;
+    return "";
+  }
+
+  // 条件から、props の名前と JSX で渡す式を決める。戻り値は { name, expr, negated, bool }。
+  // negated は「この props が false のときに条件が成り立つ」、bool は「式の値が必ず真偽値になる」
+  function conditionParts(cond, ctx) {
+    while (ts.isParenthesizedExpression(cond)) cond = cond.expression;
+    const sf = ctx.sf;
+    if (ts.isPrefixUnaryExpression(cond) && cond.operator === ts.SyntaxKind.ExclamationToken) {
+      const inner = conditionParts(cond.operand, ctx);
+      return { ...inner, negated: !inner.negated };
+    }
+    const whole = { name: "", expr: cond.getText(sf), negated: false, bool: false };
+    if (ts.isIdentifier(cond) || ts.isPropertyAccessExpression(cond)) return { ...whole, name: tailName(cond) };
+    if (ts.isCallExpression(cond)) {
+      const callee = cond.expression;
+      const viaList = ts.isPropertyAccessExpression(callee) && LIST_METHODS.has(callee.name.text);
+      return { ...whole, name: tailName(viaList ? callee.expression : callee) };
+    }
+    if (!ts.isBinaryExpression(cond)) return whole;
+    const K = ts.SyntaxKind;
+    const op = cond.operatorToken.kind;
+    const opText = cond.operatorToken.getText(sf);
+    const equal = op === K.EqualsEqualsEqualsToken || op === K.EqualsEqualsToken;
+    const notEqual = op === K.ExclamationEqualsEqualsToken || op === K.ExclamationEqualsToken;
+    if (equal || notEqual) {
+      // != は == に直した式を渡し、条件の向きを逆にする（props の名前を「〜である」の形にそろえる）
+      const base = cond.getStart(sf);
+      const at = cond.operatorToken.getStart(sf) - base;
+      const text = cond.getText(sf);
+      const expr = notEqual ? text.slice(0, at) + opText.replace("!", "=") + text.slice(at + opText.length) : text;
+      const [lit, other] = literal(cond.left) ? [literal(cond.left), cond.right] : [literal(cond.right), cond.left];
+      let name = "";
+      if (lit && lit.kind === "str") name = /^[A-Za-z]/.test(camel(lit.value)) ? camel(lit.value) : tailName(other) + upperFirst(camel(lit.value));
+      // 「index === 0」は、並びの先頭かどうか
+      else if (lit && lit.kind === "num" && lit.value === 0 && /^(i|idx|index)$/.test(tailName(other))) name = "first";
+      else if (lit && lit.kind === "num") name = tailName(other) + fmtNum(lit.value).replace("-", "Minus").replace(".", "_");
+      else if (lit) name = tailName(other) + "Null";
+      else {
+        const state = [tailName(cond.left), tailName(cond.right)].map((t) => STATE_WORDS.exec(t)).find(Boolean);
+        if (state) name = state[1].toLowerCase();
+      }
+      return { name, expr, negated: notEqual, bool: true };
+    }
+    if (COMPARE_WORDS[opText]) {
+      const flipped = { "<": ">", "<=": ">=", ">": "<", ">=": "<=" };
+      const [lit, other, word] = literal(cond.right) ? [literal(cond.right), cond.left, COMPARE_WORDS[opText]] : [literal(cond.left), cond.right, COMPARE_WORDS[flipped[opText]]];
+      const name = lit && lit.kind === "num" && tailName(other) ? tailName(other) + word + fmtNum(lit.value).replace("-", "Minus").replace(".", "_") : "";
+      return { ...whole, name, bool: true };
+    }
+    return whole;
+  }
+
+  // 条件に対応する props を返す（同じ条件には同じ props を使う）。戻り値は { name, negated }
+  function dynamicProp(cond, ctx) {
+    const d = ctx.dyn;
+    const parts = conditionParts(cond, ctx);
+    const expr = parts.expr.replace(/\s+/g, " ");
+    const known = d.props.find((p) => p.expr === expr);
+    if (known) return { name: known.name, negated: parts.negated };
+    let name = lowerFirst(parts.name);
+    const generic = !isIdent(name);
+    if (generic) name = "state";
+    if (RESERVED_PROPS.has(name) || d.attrNames.has(name)) name = `is${upperFirst(name)}`;
+    let unique = name, i = 2;
+    while (d.props.some((p) => p.name === unique) || d.attrNames.has(unique)) unique = name + i++;
+    if (generic) ctx.warnings.push(`条件（${expr.slice(0, 40)}）から props の名前を決められないため ${unique} にしました。役目に合う名前に直してください`);
+    d.props.push({ name: unique, expr, text: parts.expr, bool: parts.bool });
+    return { name: unique, negated: parts.negated };
+  }
+
+  // variants に、props の値ごとのスタイルを足す。entries は [[key, value]]、入れ子のセレクタの中なら path にそのキーが入る
+  function addVariant(ctx, name, when, entries, path = ctx.selectorKeys) {
+    const d = ctx.dyn;
+    const key = path.join("\u0000");
+    const ids = entries.map((e) => ({ path: key, key: e[0] }));
+    // 入れ子のセレクタや画面の幅の条件を含むスタイルは、中身どうしの重なりを調べないので、まとめない
+    const complex = entries.some((e) => typeof e[1] !== "string");
+    // 同じ props の variants が先にあれば、そこへまとめる。ただし、間にある variants が同じプロパティを書き換えるときは、
+    // 後ろに書いたものが勝つ順番が変わるので、まとめずに後ろへ足す
+    let index = -1;
+    for (let i = d.variants.length - 1; i >= 0; i--) {
+      if (d.variants[i].name === name && d.variants[i].when === when) { index = i; break; }
+    }
+    const clash = (v) => v.complex || v.ids.some((a) => ids.some((b) => a.path === b.path && overlaps(a.key, b.key)));
+    const blocked = index >= 0 && (complex || d.variants[index].complex || d.variants.slice(index + 1).some(clash));
+    if (index < 0 || blocked) { d.variants.push({ name, when, ids: [], groups: [], complex }); index = d.variants.length - 1; }
+    const variant = d.variants[index];
+    variant.ids.push(...ids);
+    d.moved.push(...ids);
+    let group = variant.groups.find((g) => g.key === key);
+    if (!group) variant.groups.push((group = { key, path: [...path], entries: [] }));
+    group.entries.push(...entries);
+  }
+
+  // 値を渡す CSS 変数を足し、その名前（--名前-width の形。名前は仮の文字）を返す
+  function addCssVar(ctx, key, node) {
+    const d = ctx.dyn;
+    const expr = node.getText(ctx.sf);
+    const base = key.replace(/[^A-Za-z0-9]/g, "") || "value";
+    const same = d.vars.find((v) => v.base === base && v.expr === expr);
+    if (same) return same.name;
+    let label = base, i = 2;
+    while (d.vars.some((v) => v.label === label)) label = base + i++;
+    const name = `--${NAME_MARK}-${label}`;
+    d.vars.push({ name, label, base, expr });
+    return name;
+  }
+
+  // 三項演算子の値を、props と variants に移す。成り立たないほうの値を地の値にし、成り立つほうを variants に書く
+  function dynamicTernary(key, node, ctx, shown) {
+    const d = ctx.dyn;
+    const cannot = () => { ctx.errors.push(`${key} の値（${shown}）は、条件ごとの値を同じ見た目のまま styled に移せません`); return []; };
+    if (refersTheme(node.condition, ctx)) return cannot();
+    // undefined は「何も付けない」。sx も同じ扱いをする
+    const isUndefined = (n) => { while (ts.isParenthesizedExpression(n)) n = n.expression; return ts.isIdentifier(n) && n.text === "undefined"; };
+    // 成り立つほうの値は variants の中に書くので、その中でさらに変わる値は扱わない（変数の参照として知らせる）
+    const saved = ctx.noDyn;
+    ctx.noDyn = true;
+    const whenTrue = isUndefined(node.whenTrue) ? [] : mapValue(key, node.whenTrue, ctx);
+    ctx.noDyn = saved;
+    // variants は既にあるものへまとめることがあるので、数ではなく、移した指定の数で見る
+    const before = d.moved.length + d.vars.length;
+    const whenFalse = isUndefined(node.whenFalse) ? [] : mapValue(key, node.whenFalse, ctx);
+    const falseIsDynamic = d.moved.length + d.vars.length !== before;
+    const plain = (entries) => entries.every((e) => typeof e[1] === "string" && e[0] !== "..." && !e[0].startsWith("@"));
+    if (!plain(whenTrue) || !plain(whenFalse)) return cannot();
+    if (!whenTrue.length && !whenFalse.length) return [];
+    const prop = dynamicProp(node.condition, ctx);
+    if (!whenTrue.length) {
+      // 条件が成り立つときは何も付かない。成り立たないときの値を、props が逆の値のときの variants に書く
+      if (falseIsDynamic) return cannot();
+      addVariant(ctx, prop.name, prop.negated, whenFalse);
+      return [];
+    }
+    if (prop.negated && !falseIsDynamic && whenFalse.length) {
+      addVariant(ctx, prop.name, true, whenFalse);
+      return whenTrue;
+    }
+    addVariant(ctx, prop.name, !prop.negated, whenTrue);
+    return whenFalse;
+  }
+
+  // 式の値が文字列だと分かるか（テンプレート文字列、文字列の連結）。テーマの関数の呼び出しは、JSX に移せないので含めない
+  function isStringExpr(node) {
+    while (ts.isParenthesizedExpression(node)) node = node.expression;
+    if (ts.isTemplateExpression(node)) return true;
+    return ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken && [node.left, node.right].some((n) => ts.isStringLiteralLike(n) || isStringExpr(n));
+  }
+
+  // 変わる値を CSS 変数で渡せるか。sx がテーマで解釈する値（余白の数値、パレットの色名など）は、解釈の結果を CSS 変数にできないので移さない
+  function canBeCssVar(key, node, ctx) {
+    if (refersTheme(node, ctx) || key === "typography" || key === "displayPrint") return false;
+    if (PALETTE_KEYS.has(key)) return ts.isTemplateExpression(node) && isCssColor(node, ctx);
+    return isStringExpr(node) || UNITLESS_KEYS.has(key);
+  }
+
+  // 配列の sx と、三項演算子で切り替える sx を、地のオブジェクトと条件つきのオブジェクトに分ける。扱えない形なら null。
+  // 配列は後ろの要素が勝つ。variants はいつも地の値に勝つので、条件つきの要素の後ろに地のオブジェクトがある配列は扱わない
+  function conditionalParts(elements) {
+    const bases = [];
+    const conds = [];
+    const strip = (n) => { while (ts.isParenthesizedExpression(n)) n = n.expression; return n; };
+    const isNothing = (n) => n.kind === ts.SyntaxKind.NullKeyword || n.kind === ts.SyntaxKind.FalseKeyword || (ts.isIdentifier(n) && n.text === "undefined") || (ts.isObjectLiteralExpression(n) && !n.properties.length);
+    const objectOrNothing = (n) => (ts.isObjectLiteralExpression(n) && n.properties.length ? n : isNothing(n) ? null : undefined);
+    for (let el of elements) {
+      el = strip(el);
+      if (isNothing(el)) continue;
+      if (ts.isObjectLiteralExpression(el)) {
+        if (conds.length) return null;
+        bases.push(el);
+        continue;
+      }
+      let cond, whenTrue, whenFalse = null;
+      if (ts.isBinaryExpression(el) && el.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+        cond = el.left;
+        whenTrue = objectOrNothing(strip(el.right));
+      } else if (ts.isConditionalExpression(el)) {
+        cond = el.condition;
+        whenTrue = objectOrNothing(strip(el.whenTrue));
+        whenFalse = objectOrNothing(strip(el.whenFalse));
+      } else return null;
+      if (whenTrue === undefined || whenFalse === undefined || (!whenTrue && !whenFalse)) return null;
+      // テーマを見る条件は JSX に移せない
+      if (referencedIdents(cond).some((i) => i.text === "theme")) return null;
+      conds.push({ cond, whenTrue, whenFalse });
+    }
+    return bases.length || conds.length ? { bases, conds } : null;
+  }
+
+  // 同じキーを後ろで書き直しているとき、前のものを外す（オブジェクトに同じ名前を2つ書くと、型の誤りになる）
+  function lastWins(entries) {
+    return entries.filter((e, i) => e[0] === "..." || !entries.slice(i + 1).some((later) => later[0] === e[0]));
+  }
+
+  // 変わる値を渡す JSX の属性（props と、CSS 変数を入れた style）
+  function dynamicAttrs(site, name) {
+    const out = site.dynamic.props.map((p) => `${p.name}={${p.bool ? p.text : `Boolean(${p.text})`}}`);
+    if (site.dynamic.vars.length) {
+      const items = site.dynamic.vars.map((v) => `${quote(v.name.split(NAME_MARK).join(name))}: ${v.expr}`).join(", ");
+      out.push(`style={{ ${items} }${site.typed ? " as React.CSSProperties" : ""}}`);
+    }
+    return out;
+  }
+
+  // variants の配列を、定義の本体に足す形の文字列にする
+  function renderVariants(variants) {
+    const nest = (group) => group.path.reduceRight((inner, key) => [[key, { nested: inner }]], group.entries);
+    const items = variants.map((v) => {
+      const style = v.groups.flatMap(nest);
+      return `    {\n      props: { ${v.name}: ${v.when} },\n      style: {\n${render(style, 4)}\n      },\n    },`;
+    });
+    return `  variants: [\n${items.join("\n")}\n  ],`;
   }
 
   // 式を元のテキストのまま出す。sx の引数名（t など）は theme に置き換える
@@ -296,7 +558,16 @@
       return entries.map((e, i) => [e[0], e[1], { lead: i === 0 ? c.lead : [], trail: i === entries.length - 1 ? c.trail : "" }]);
     };
     const selectorPath = ctx.selectorPath || null;
+    // variants に移した指定と、その時点で地に書いてあった指定の数。後ろに同じプロパティの指定が続かないかを、最後に調べる
+    const level = ctx.selectorKeys.join("\u0000");
+    const hoisted = [];
     for (const prop of obj.properties) {
+      const movedBefore = ctx.dyn ? ctx.dyn.moved.length : 0;
+      const noteHoisted = () => {
+        if (!ctx.dyn) return;
+        const keys = ctx.dyn.moved.slice(movedBefore).filter((m) => m.path === level).map((m) => m.key);
+        if (keys.length) hoisted.push({ keys, from: base.length, label: prop.name ? prop.name.getText(ctx.sf) : "" });
+      };
       const rawBefore = ctx.raw.length;
       const tagRaw = () => {
         for (let i = rawBefore; i < ctx.raw.length; i++) {
@@ -326,7 +597,9 @@
       if (isSelectorKey(key) && ts.isObjectLiteralExpression(init)) {
         const saved = ctx.selectorPath;
         ctx.selectorPath = selectorPath ? `${selectorPath} > ${key}` : key;
+        ctx.selectorKeys = [...ctx.selectorKeys, key];
         const inner = convObject(init, ctx);
+        ctx.selectorKeys = ctx.selectorKeys.slice(0, -1);
         ctx.selectorPath = saved;
         base.push(...withComments([[key, { nested: flatten(inner) }]], prop));
         continue;
@@ -335,12 +608,16 @@
       if (ts.isObjectLiteralExpression(init)) {
         const keys = init.properties.map((p) => (p.name ? propKey(p, ctx.sf) : ""));
         if (keys.length && keys.every((k) => BPS.includes(k))) {
+          // 画面の幅ごとの値の中では、変わる値を props に移さない（variants の側にも同じ幅の条件が要るため）
+          const savedNoDyn = ctx.noDyn;
+          ctx.noDyn = true;
           for (const p of init.properties) {
             const bp = propKey(p, ctx.sf);
             const entries = mapValue(key, p.initializer, ctx);
             if (bp === "xs") base.push(...withComments(entries, prop));
             else addMedia(bp, entries);
           }
+          ctx.noDyn = savedNoDyn;
           continue;
         }
         ctx.warnings.push(`${key} のオブジェクトはそのまま移しました`);
@@ -349,16 +626,26 @@
       }
       // レスポンシブ（配列）
       if (ts.isArrayLiteralExpression(init)) {
+        const savedNoDyn = ctx.noDyn;
+        ctx.noDyn = true;
         init.elements.forEach((el, i) => {
           if (i >= BPS.length) return;
           const entries = mapValue(key, el, ctx);
           if (i === 0) base.push(...withComments(entries, prop));
           else addMedia(BPS[i], entries);
         });
+        ctx.noDyn = savedNoDyn;
         continue;
       }
       base.push(...withComments(mapValue(key, init, ctx), prop));
+      noteHoisted();
       tagRaw();
+    }
+    // sx では後ろに書いた指定が勝つ。variants はいつも地の指定に勝つので、variants に移した指定の後ろに
+    // 同じプロパティを書き換える指定があると、移したあとで勝ち負けが変わる
+    for (const h of hoisted) {
+      const later = [...base.slice(h.from), ...Object.values(media).flat()].find((e) => h.keys.some((k) => overlaps(k, e[0])));
+      if (later) ctx.errors.push(`${h.label} の後ろに、同じ指定を書き換える ${later[0]} があるため、variants に移すと見た目が変わります`);
     }
     // continue で抜けた分岐の raw にも行番号を付ける
     for (const r of ctx.raw) if (!r.line) { r.line = lineOf(ctx.sf, obj); r.selector = r.selector ?? selectorPath; }
@@ -440,6 +727,7 @@
 
     // 三項演算子は、両方の値をそれぞれ sx と同じ解釈で直してから組み直す
     // （そのまま移すと、'primary.main' や余白の数値が sx の解釈を受けずに出てしまう）
+    if (ts.isConditionalExpression(node) && ctx.dyn && !ctx.noDyn && refersLocal(node.condition, ctx)) return dynamicTernary(key, node, ctx, shown);
     if (ts.isConditionalExpression(node)) {
       const whenTrue = mapValue(key, node.whenTrue, ctx);
       const whenFalse = mapValue(key, node.whenFalse, ctx);
@@ -461,6 +749,10 @@
       return whenTrue.map((e, i) => [e[0], `${cond} ? ${e[1]} : ${whenFalse[i][1]}`]);
     }
 
+    if (ctx.dyn && !ctx.noDyn && refersLocal(node, ctx) && canBeCssVar(key, node, ctx)) {
+      const name = addCssVar(ctx, key, node);
+      return targets.map((t) => [t, quote(`var(${name})`)]);
+    }
     const text = exprText(node, ctx);
     if (/\.palette\.mode\b/.test(text)) ctx.warnings.push(`${key}: palette.mode の分岐は theme.applyStyles('dark', { ... }) に直してください`);
     // 余白は、数値なら theme.spacing() を掛け、文字列ならそのまま通す。theme.spacing(式) がその両方を行う
@@ -588,7 +880,10 @@
 
     let obj = null;
     let renameFrom = null;
-    if (ts.isObjectLiteralExpression(expr)) obj = expr;
+    // 配列の sx と三項演算子の sx を、地のオブジェクトと条件つきのオブジェクトに分けたもの（opts.dynamicProps のときだけ）
+    const parts = opts.dynamicProps && (ts.isArrayLiteralExpression(expr) || ts.isConditionalExpression(expr)) ? conditionalParts(ts.isArrayLiteralExpression(expr) ? expr.elements : [expr]) : null;
+    if (parts) obj = null;
+    else if (ts.isObjectLiteralExpression(expr)) obj = expr;
     else if (ts.isArrowFunction(expr)) {
       const param = expr.parameters[0];
       let body = expr.body;
@@ -610,22 +905,58 @@
     } else {
       site.reasons.push("この書き方の sx は自動では変換しません");
     }
-    if (!obj) {
+    if (!obj && !parts) {
       site.status = "skip";
       return site;
     }
 
-    site.keyCount = obj.properties.length;
+    const attrs = opening.attributes.properties;
     const ctx = makeCtx(sf, opts, allowed, renameFrom);
-    const converted = convObject(obj, ctx);
+    if (ctx.dyn) for (const a of attrs) if (ts.isJsxAttribute(a)) ctx.dyn.attrNames.add(a.name.getText(sf));
+    const bases = parts ? parts.bases : [obj];
+    site.keyCount = bases.reduce((n, o) => n + o.properties.length, 0);
+    const converted = { base: [], media: {} };
+    for (const o of bases) {
+      // 配列の前のオブジェクトで variants に移した指定を、後ろのオブジェクトが書き換えるなら、移すと勝ち負けが変わる
+      const movedEarlier = ctx.dyn ? ctx.dyn.moved.filter((m) => m.path === "").map((m) => m.key) : [];
+      const c = convObject(o, ctx);
+      const later = [...c.base, ...Object.values(c.media).flat()].find((e) => movedEarlier.some((k) => overlaps(k, e[0])));
+      if (later) ctx.errors.push(`${movedEarlier.find((k) => overlaps(k, later[0]))} の後ろに、同じ指定を書き換える ${later[0]} があるため、variants に移すと見た目が変わります`);
+      converted.base.push(...c.base);
+      for (const [bp, entries] of Object.entries(c.media)) (converted.media[bp] = converted.media[bp] || []).push(...entries);
+    }
+    if (bases.length > 1) {
+      converted.base = lastWins(converted.base);
+      for (const bp of Object.keys(converted.media)) converted.media[bp] = lastWins(converted.media[bp]);
+    }
+    for (const c of parts ? parts.conds : []) {
+      // 条件つきのオブジェクトの中身は variants に書くので、その中でさらに変わる値は扱わない
+      ctx.noDyn = true;
+      const whenTrue = c.whenTrue ? flatten(convObject(c.whenTrue, ctx)) : [];
+      const whenFalse = c.whenFalse ? flatten(convObject(c.whenFalse, ctx)) : [];
+      ctx.noDyn = false;
+      site.keyCount += (c.whenTrue ? c.whenTrue.properties.length : 0) + (c.whenFalse ? c.whenFalse.properties.length : 0);
+      const prop = dynamicProp(c.cond, ctx);
+      if (whenTrue.length) addVariant(ctx, prop.name, !prop.negated, whenTrue, []);
+      if (whenFalse.length) addVariant(ctx, prop.name, prop.negated, whenFalse, []);
+    }
     site.usesTheme = ctx.usesTheme;
     site.outerTheme = Boolean(ctx.outerTheme);
     site.raw = ctx.raw;
     site.localRefs = [...ctx.localRefs];
     site.body = render(flatten(converted), 1);
+    if (ctx.dyn && (ctx.dyn.props.length || ctx.dyn.vars.length)) {
+      const d = ctx.dyn;
+      if (d.vars.length && d.attrNames.has("style")) ctx.errors.push("style の指定が既にあるため、CSS 変数を自動では足せません");
+      site.dynamic = { props: d.props, vars: d.vars };
+      site.typed = opts.typescript !== false;
+      site.attrLead = sf.text.slice(attr.getFullStart(), attr.getStart(sf));
+      if (d.variants.length) site.body = [site.body, renderVariants(d.variants)].filter((t) => t.trim()).join("\n");
+      if (d.props.length) ctx.warnings.push(`条件で変わる値を props（${d.props.map((p) => p.name).join(", ")}）と variants に移しました。props の名前を確かめてください`);
+      if (d.vars.length) ctx.warnings.push(`変わる値を CSS 変数（${d.vars.map((v) => v.label).join(", ")}）に移しました`);
+    }
 
     // 対象の決定（Box は component の指定で素の要素にする）
-    const attrs = opening.attributes.properties;
     if (tag === "Box") {
       const comp = attrs.find((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "component");
       const sysProps = attrs.filter((a) => ts.isJsxAttribute(a) && BOX_SYSTEM_PROPS.has(a.name.getText(sf)));
@@ -647,7 +978,9 @@
     // styled(Typography) などは component の型を引き継がない。MUI の案内どおり、元の部品の型を付ける
     // https://mui.com/material-ui/guides/typescript/#complications-with-the-component-prop
     const keepsComponent = site.target === tag && attrs.some((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "component");
-    if (keepsComponent && opts.typescript !== false) site.castTo = tag;
+    // 型を付け直すと、足した props の型が消える。両方が要る要素は自動では変換しない
+    if (keepsComponent && opts.typescript !== false && site.dynamic && site.dynamic.props.length) ctx.errors.push("component の指定がある要素には、props を自動では足せません");
+    else if (keepsComponent && opts.typescript !== false) site.castTo = tag;
 
     site.errors = ctx.errors;
     site.replaced = ctx.replaced;
@@ -663,10 +996,16 @@
   }
 
   function definitionText(site, name) {
-    const head = `const ${name} = styled(${site.target})`;
+    // 足した props は、元の部品や HTML に渡さない。shouldForwardProp を自分で書くと既定の判定が使われなくなるので、
+    // 既定で渡さない sx と as も一緒に外す
+    const props = site.dynamic ? site.dynamic.props.map((p) => p.name) : [];
+    const options = props.length ? `, { shouldForwardProp: (prop) => ${[...props, "sx", "as"].map((p) => `prop !== '${p}'`).join(" && ")} }` : "";
+    const generic = props.length && site.typed ? `<{ ${props.map((p) => `${p}: boolean`).join("; ")} }>` : "";
+    const head = `const ${name} = styled(${site.target}${options})${generic}`;
     const tail = site.castTo ? ` as typeof ${site.castTo};` : ";";
-    if (!site.body.trim()) return `${head}({})${tail}`;
-    return site.usesTheme ? `${head}(({ theme }) => ({\n${site.body}\n}))${tail}` : `${head}({\n${site.body}\n})${tail}`;
+    const body = site.body.split(NAME_MARK).join(name);
+    if (!body.trim()) return `${head}({})${tail}`;
+    return site.usesTheme ? `${head}(({ theme }) => ({\n${body}\n}))${tail}` : `${head}({\n${body}\n})${tail}`;
   }
 
   // ---- 変換の適用 ----------------------------------------------------------
@@ -695,7 +1034,7 @@
         const body = definitionText(site, "");
         const use = opts.dedupe && sameDefs.has(body) ? sameDefs.get(body) : name;
         for (const r of site.tagRanges) edits.push({ ...r, text: use });
-        edits.push({ ...site.attrRange, text: "" });
+        edits.push({ ...site.attrRange, text: site.dynamic ? dynamicAttrs(site, use).map((a) => site.attrLead + a).join("") : "" });
         if (site.dropComponentAttr) edits.push({ ...site.dropComponentAttr, text: "" });
         if (use === name) defs.push(definitionText(site, name));
         if (!sameDefs.has(body)) sameDefs.set(body, name);

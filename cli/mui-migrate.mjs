@@ -11,6 +11,8 @@
 //               --no-format（--write のあと、プロジェクトの prettier があっても掛けない）
 //               --all（繰り返し描画されないsxもstyledにする。既定は繰り返し描画のsxだけをstyledにし、
 //                      ほかはsxのまま値を直す） --json（auditをJSONで出す）
+//               --props（ループの変数などで変わる値も styled に移す。条件で切り替わる値は props と variants、
+//                        文字列の値は CSS 変数にする。設定の dynamicProps: true でも同じ）
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -49,7 +51,12 @@ const opts = {
   scope: flags.has("--all") ? "all" : "loop",
   tokens: config.tokens,
   dedupe: true,
+  dynamicProps: flags.has("--props") || config.dynamicProps === true,
 };
+
+// engine の文言のうち、--props で移した値の知らせと、--props で移せるかもしれない「残した理由」
+const DYNAMIC_NOTE = /props（.*）と variants に移しました|CSS 変数（.*）に移しました|props の名前を決められない/;
+const DYNAMIC_REASON = /変数 .* を参照しています|配列の sx|三項演算子で切り替える sx/;
 
 function printDiff(file, before, after) {
   const ops = engineOf().lineDiff(before.split("\n"), after.split("\n"));
@@ -117,6 +124,10 @@ function convert(files) {
         // styledに移すときにテーマの値へ置き換えた直書き（設定のtokens）も、何を何にしたかを出す
         if (s.changes.length) console.log(`  styledにした${s.line}行目 <${s.tag}>: ${s.changes.join(" / ")}`);
         s.changes.forEach((c) => ruleIds.add(ruleForChange(c)));
+        // props と CSS 変数に移した値は、名前を機械的に決めている。確かめられるように、何を足したかを出す
+        const moved = s.warnings.filter((w) => DYNAMIC_NOTE.test(w));
+        if (moved.length) console.log(`  styledにした${s.line}行目 <${s.tag}>: ${moved.join(" / ")}`);
+        if (moved.length) ruleIds.add("dynamic-sx-in-loop");
       }
     }
     for (const n of r.notes) {
@@ -126,6 +137,9 @@ function convert(files) {
     for (const s of r.skipped) {
       console.log(`  残した${s.line}行目 <${s.tag}>: ${s.reasons.join(" / ") || "対象外"}`);
       s.reasons.forEach((reason) => ruleIds.add(ruleForSkipReason(reason)));
+    }
+    if (!opts.dynamicProps && r.skipped.some((s) => s.reasons.some((reason) => DYNAMIC_REASON.test(reason)))) {
+      console.log("  変数で変わる値は、--props を付けると styled に移せます（条件で切り替わる値は props と variants、文字列の値は CSS 変数）");
     }
     for (const id of ruleIds) if (id) console.log(`  ${ruleLine(rules, id)}`);
     console.log("");
@@ -203,6 +217,6 @@ else if (cmd === "check") delegate("check-changes.mjs");
 else if (cmd === "init") init();
 else if (cmd === "modernize") delegate("modernize.mjs");
 else {
-  console.log("使い方: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | convert <file...> [--write] [--all] [--vars | --no-vars] [--after-imports] | check [--staged | --range <ref>]");
+  console.log("使い方: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | convert <file...> [--write] [--all] [--props] [--vars | --no-vars] [--after-imports] | check [--staged | --range <ref>]");
   process.exit(cmd ? 1 : 0);
 }
