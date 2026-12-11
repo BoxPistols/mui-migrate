@@ -56,7 +56,28 @@
     return n.getText(sf);
   }
 
+  // 要素名だけのセレクタとして使われる名前。sx の省略記法や CSS のプロパティと同じ名前（p、content、filter、mask など）は入れない
+  const HTML_TAGS = new Set([
+    "a", "span", "div", "img", "svg", "path", "ul", "ol", "li", "table", "thead", "tbody", "tr", "th", "td",
+    "h1", "h2", "h3", "h4", "h5", "h6", "input", "textarea", "button", "label", "fieldset", "legend", "code", "pre",
+    "strong", "em", "small", "hr", "iframe", "video", "canvas", "section", "article", "header", "footer", "nav", "main",
+  ]);
   const isSelectorKey = (k) => /[&@:.\s>[~+*]/.test(k) || k.startsWith("[");
+
+  // styled() に通すと型の引数が失われる MUI の部品
+  // （Select は typeof Select への型の付け直しが通らないので、入れていない）
+  const GENERIC_MUI = new Set(["Autocomplete", "Slider"]);
+
+  // name を import している元の名前（'@mui/material/Autocomplete' など）。import でなければ null
+  function importSource(sf, name) {
+    for (const st of sf.statements) {
+      if (!ts.isImportDeclaration(st) || !st.importClause || !ts.isStringLiteral(st.moduleSpecifier)) continue;
+      const c = st.importClause;
+      const named = c.namedBindings && ts.isNamedImports(c.namedBindings) ? c.namedBindings.elements : [];
+      if ((c.name && c.name.text === name) || named.some((e) => e.name.text === name)) return st.moduleSpecifier.text;
+    }
+    return null;
+  }
 
   function importNames(sf) {
     const names = new Set();
@@ -379,6 +400,18 @@
     return entries.filter((e, i) => e[0] === "..." || !entries.slice(i + 1).some((later) => later[0] === e[0]));
   }
 
+  // オブジェクトのスプレッドと同じ並びにする: 同じ名前は、最初に出た位置に、最後の値で残る
+  function firstPlaceLastValue(entries) {
+    const out = [];
+    const at = new Map();
+    for (const e of entries) {
+      if (e[0] !== "..." && at.has(e[0])) { out[at.get(e[0])] = e; continue; }
+      if (e[0] !== "...") at.set(e[0], out.length);
+      out.push(e);
+    }
+    return out;
+  }
+
   // 変わる値を渡す JSX の属性（props と、CSS 変数を入れた style）
   function dynamicAttrs(site, name) {
     const out = site.dynamic.props.map((p) => `${p.name}={${p.bool ? p.text : `Boolean(${p.text})`}}`);
@@ -440,7 +473,9 @@
     const m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(s);
     return m ? `#${m[1]}${m[1]}${m[2]}${m[2]}${m[3]}${m[3]}` : s;
   };
-  const isPalettePath = (p) => typeof p === "string" && (p === "divider" || (p.split(".").length >= 2 && PALETTE_ROOTS.has(p.split(".")[0])));
+  // 'salmon.light' のように、テーマに足した色も sx は palette から読む。名前を点でつないだ形は CSS の色の値には無いので、palette の場所として扱う
+  const DOTTED_NAME = /^[A-Za-z_$][\w$]*(\.[\w$]+)+$/;
+  const isPalettePath = (p) => typeof p === "string" && (p === "divider" || DOTTED_NAME.test(p));
   function tokenFor(key, value, tokens) {
     if (typeof value !== "string") return null;
     tokens = tokens || {};
@@ -474,7 +509,7 @@
   function palettePath(value, ctx) {
     const segs = value.split(".");
     if (value === "divider") return `${ctx.pal}.divider`;
-    if (segs.length >= 2 && PALETTE_ROOTS.has(segs[0])) {
+    if (DOTTED_NAME.test(value)) {
       return ctx.pal + segs.map((s) => (/^\d+$/.test(s) ? `[${s}]` : `.${s}`)).join("");
     }
     return null;
@@ -542,7 +577,9 @@
   function convObject(obj, ctx) {
     const base = [];
     const media = {};
-    const addMedia = (bp, entries) => { (media[bp] = media[bp] || []).push(...entries); };
+    let inlined = false;
+    // flatten が [theme.breakpoints.up(…)] のキーにするので、値がテーマを使わなくても定義は theme を受け取る
+    const addMedia = (bp, entries) => { ctx.usesTheme = true; (media[bp] = media[bp] || []).push(...entries); };
 
     const text = ctx.sf.text;
     const commentsOf = (prop) => {
@@ -577,6 +614,19 @@
         }
       };
       if (ts.isSpreadAssignment(prop)) {
+        // styled はスプレッドの中身を CSS として読む。sx の書き方（bgcolor、pt、boxShadow: 24 など）のままでは効かないので、
+        // 中身が分かる定数は、sx と同じ解釈で定義の中に書き写す
+        const spread = (ctx.spreadDepth || 0) < 4 ? constObject(prop.expression, ctx.sf) : null;
+        if (spread) {
+          ctx.spreadDepth = (ctx.spreadDepth || 0) + 1;
+          const inner = convObject(spread, ctx);
+          ctx.spreadDepth -= 1;
+          inlined = true;
+          base.push(...inner.base);
+          for (const bp of BPS) if (inner.media[bp]) addMedia(bp, inner.media[bp]);
+          ctx.warnings.push(`スプレッド（...${prop.expression.getText(ctx.sf)}）の中身を、styled の定義に書き写しました。元の定数を使わなくなったら消してください`);
+          continue;
+        }
         base.push(["...", exprText(prop.expression, ctx)]);
         ctx.warnings.push(`スプレッド（...${prop.expression.getText(ctx.sf)}）の中身は変換していません`);
         continue;
@@ -593,8 +643,8 @@
       const key = propKey(prop, ctx.sf, ctx);
       const init = prop.initializer;
 
-      // 入れ子のセレクタ（'&:hover' など）
-      if (isSelectorKey(key) && ts.isObjectLiteralExpression(init)) {
+      // 入れ子のセレクタ（'&:hover' など。span のような要素名だけのキーも、sx は入れ子のセレクタとして読む）
+      if ((isSelectorKey(key) || HTML_TAGS.has(key)) && ts.isObjectLiteralExpression(init)) {
         const saved = ctx.selectorPath;
         ctx.selectorPath = selectorPath ? `${selectorPath} > ${key}` : key;
         ctx.selectorKeys = [...ctx.selectorKeys, key];
@@ -620,8 +670,8 @@
           ctx.noDyn = savedNoDyn;
           continue;
         }
-        ctx.warnings.push(`${key} のオブジェクトはそのまま移しました`);
-        base.push(...withComments([[key, exprText(init, ctx)]], prop));
+        // 独自の名前の幅（mobile など）やコンテナクエリ（'@'、'@350'）の値。styled に同じ書き方は無い
+        ctx.errors.push(`${key} の値が、xs〜xl 以外をキーにしたオブジェクトです（独自の幅の名前やコンテナクエリは、自動では移せません）`);
         continue;
       }
       // レスポンシブ（配列）
@@ -649,6 +699,11 @@
     }
     // continue で抜けた分岐の raw にも行番号を付ける
     for (const r of ctx.raw) if (!r.line) { r.line = lineOf(ctx.sf, obj); r.selector = r.selector ?? selectorPath; }
+    // スプレッドを書き写すと、後ろで上書きしていた指定（{ ...style, width: 200 }）が同じ名前で2つ並ぶ
+    if (inlined) {
+      base.splice(0, base.length, ...firstPlaceLastValue(base));
+      for (const bp of Object.keys(media)) media[bp] = firstPlaceLastValue(media[bp]);
+    }
     return { base, media };
   }
 
@@ -832,6 +887,79 @@
     return { sites, parseErrors: sf.parseDiagnostics ? sf.parseDiagnostics.length : 0, usedNames: [...usedNames] };
   }
 
+  // 式が、同じファイルの直下の const に入れたオブジェクトのリテラルを指していれば、それを返す（style、styles.card の形）
+  function constObject(expr, sf) {
+    const unwrap = (n) => {
+      while (n && (ts.isParenthesizedExpression(n) || ts.isAsExpression(n) || (ts.isSatisfiesExpression && ts.isSatisfiesExpression(n)))) n = n.expression;
+      return n && ts.isObjectLiteralExpression(n) ? n : null;
+    };
+    if (ts.isIdentifier(expr)) {
+      if (declaredLocally(expr, expr.text)) return null;
+      for (const st of sf.statements) {
+        if (!ts.isVariableStatement(st) || !(st.declarationList.flags & ts.NodeFlags.Const)) continue;
+        const d = st.declarationList.declarations.find((x) => ts.isIdentifier(x.name) && x.name.text === expr.text);
+        if (d) return unwrap(d.initializer);
+      }
+      return null;
+    }
+    if (ts.isPropertyAccessExpression(expr)) {
+      const owner = constObject(expr.expression, sf);
+      const member = owner && owner.properties.find((x) => ts.isPropertyAssignment(x) && propKey(x, sf) === expr.name.text);
+      // 同じ名前を後ろで書き直している、スプレッドで上書きしているなどの形は読まない
+      if (!member || owner.properties.some((x) => x !== member && (!ts.isPropertyAssignment(x) || propKey(x, sf) === expr.name.text))) return null;
+      return unwrap(member.initializer);
+    }
+    return null;
+  }
+
+  // 要素が、ファイルを読み込んだ時点で作られるか（関数の中に無い。直下の配列の map などの中も含む）
+  function runsAtLoad(node) {
+    const EAGER = new Set(["map", "flatMap", "forEach", "filter", "reduce", "find", "some", "every"]);
+    for (let p = node.parent; p && !ts.isSourceFile(p); p = p.parent) {
+      if (ts.isPropertyDeclaration(p) && !(ts.getCombinedModifierFlags(p) & ts.ModifierFlags.Static)) return false;
+      if (!ts.isFunctionLike(p)) continue;
+      // その場で呼ばれる関数（配列のメソッドに渡した関数、すぐ呼ぶ関数）は、外側と同じ時点で動く
+      let outer = p.parent;
+      while (outer && ts.isParenthesizedExpression(outer)) outer = outer.parent;
+      const call = outer && ts.isCallExpression(outer) ? outer : null;
+      const iife = call && call.arguments.indexOf(p) < 0;
+      const eager = call && call.arguments[0] === p && ts.isPropertyAccessExpression(call.expression) && EAGER.has(call.expression.name.text);
+      if (!iife && !eager) return false;
+    }
+    return true;
+  }
+
+  // 要素を含む、ファイルの直下の文の始まり（前に付いたコメントを含む）
+  function hostStatementStart(node, sf) {
+    let st = node;
+    while (st.parent && !ts.isSourceFile(st.parent)) st = st.parent;
+    const comments = ts.getLeadingCommentRanges(sf.text, st.getFullStart()) || [];
+    return comments.length ? comments[0].pos : st.getStart(sf);
+  }
+
+  // node を囲む関数やブロックの中で、name が変数・引数・関数として宣言されているか（ファイルの直下の宣言は含めない）
+  function declaredLocally(node, name) {
+    const binds = (n) => {
+      if (!n) return false;
+      if (ts.isIdentifier(n)) return n.text === name;
+      if (ts.isObjectBindingPattern(n) || ts.isArrayBindingPattern(n)) return n.elements.some((e) => ts.isBindingElement(e) && binds(e.name));
+      return false;
+    };
+    const declares = (list) => ts.isVariableDeclarationList(list) && list.declarations.some((d) => binds(d.name));
+    for (let scope = node.parent; scope && !ts.isSourceFile(scope); scope = scope.parent) {
+      if (ts.isFunctionLike(scope) && scope.parameters.some((p) => binds(p.name))) return true;
+      if (ts.isBlock(scope) || ts.isCaseClause(scope) || ts.isDefaultClause(scope)) {
+        for (const st of scope.statements) {
+          if (ts.isVariableStatement(st) && declares(st.declarationList)) return true;
+          if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name && st.name.text === name) return true;
+        }
+      }
+      if ((ts.isForStatement(scope) || ts.isForOfStatement(scope) || ts.isForInStatement(scope)) && scope.initializer && declares(scope.initializer)) return true;
+      if (ts.isCatchClause(scope) && scope.variableDeclaration && binds(scope.variableDeclaration.name)) return true;
+    }
+    return false;
+  }
+
   function analyzeSite(attr, sf, opts, allowed) {
     const opening = attr.parent.parent; // JsxOpeningElement | JsxSelfClosingElement
     if (!opening || !opening.tagName) return null;
@@ -974,6 +1102,12 @@
       }
     } else {
       site.target = tag;
+      // styled の定義はファイルの直下に置く。部品の中で作った変数（const Icon = on ? A : B など）を要素に使っていると、
+      // 定義からその変数を参照できず、読み込みの時点で止まる
+      const root = tag.split(".")[0];
+      if (declaredLocally(opening, root)) ctx.errors.push(`<${tag}> は関数の中で作った変数なので、ファイルの直下に置く styled の定義から参照できません`);
+      // ファイルの中で定義した部品は、その定義より後ろに置かないと参照できない
+      else if (allowed.has(root) && !ctx.imports.has(root) && !site.localRefs.includes(root)) site.localRefs.push(root);
     }
     // styled(Typography) などは component の型を引き継がない。MUI の案内どおり、元の部品の型を付ける
     // https://mui.com/material-ui/guides/typescript/#complications-with-the-component-prop
@@ -981,6 +1115,13 @@
     // 型を付け直すと、足した props の型が消える。両方が要る要素は自動では変換しない
     if (keepsComponent && opts.typescript !== false && site.dynamic && site.dynamic.props.length) ctx.errors.push("component の指定がある要素には、props を自動では足せません");
     else if (keepsComponent && opts.typescript !== false) site.castTo = tag;
+    // 型の引数を持つ部品（Autocomplete<Value> など）は、styled() に通すと引数が unknown に固定される。
+    // 元の部品の型を付け直して、options から値の型を推論できる形を保つ
+    const generic = site.target === tag && opts.typescript !== false && GENERIC_MUI.has(tag) && /^@mui\/material(\/|$)/.test(importSource(sf, tag) || "");
+    if (generic && site.dynamic && site.dynamic.props.length) ctx.errors.push(`<${tag}> は型の引数を持つ部品なので、props を自動では足せません`);
+    else if (generic) site.castTo = tag;
+    // ファイルを読み込んだ時点で作られる要素は、定義がその文より前に要る
+    if (runsAtLoad(attr)) site.hostStart = hostStatementStart(attr, sf);
 
     site.errors = ctx.errors;
     site.replaced = ctx.replaced;
@@ -1014,6 +1155,7 @@
   function apply(source, selections, opts = {}, aiEdits = []) {
     opts = { placement: "bottom", ...opts };
     const edits = [];
+    // { name, text, at }。at は、定義をその位置の前に置く必要があるときの位置（ファイルの読み込みの時点で使われる要素）
     const defs = [];
     const sameDefs = new Map();
     const overlapsAi = (s) => aiEdits.some((e) => e.site !== s && s.id > e.site.openingRange.start && s.id < e.site.openingRange.end);
@@ -1028,7 +1170,7 @@
       if (sel.ai) {
         edits.push({ start: site.openingRange.start, end: site.openingRange.end, text: sel.opening });
         if (site.tagRanges[1]) edits.push({ ...site.tagRanges[1], text: name });
-        defs.push(sel.definition.trim());
+        defs.push({ name, text: sel.definition.trim(), at: null });
       } else {
         // opts.dedupe: 中身がまったく同じ定義は1つにまとめ、最初の名前を使い回す
         const body = definitionText(site, "");
@@ -1036,22 +1178,15 @@
         for (const r of site.tagRanges) edits.push({ ...r, text: use });
         edits.push({ ...site.attrRange, text: site.dynamic ? dynamicAttrs(site, use).map((a) => site.attrLead + a).join("") : "" });
         if (site.dropComponentAttr) edits.push({ ...site.dropComponentAttr, text: "" });
-        if (use === name) defs.push(definitionText(site, name));
+        if (use === name) defs.push({ name, text: definitionText(site, name), at: null });
         if (!sameDefs.has(body)) sameDefs.set(body, name);
+        if (site.hostStart != null) {
+          const def = defs.find((d) => d.name === use);
+          def.at = def.at == null ? site.hostStart : Math.min(def.at, site.hostStart);
+        }
       }
     }
     if (!defs.length) return { code: source, changed: false, skipped };
-
-    edits.sort((a, b) => b.start - a.start);
-    let code = source;
-    for (const e of edits) code = code.slice(0, e.start) + e.text + code.slice(e.end);
-
-    // import の調整
-    let sf = parse(code);
-    const block = defs.join("\n\n");
-    const lastImport = [...sf.statements].filter(ts.isImportDeclaration).pop();
-    const hasStyled = topLevelNames(sf).has("styled");
-    const importLine = hasStyled ? "" : "import { styled } from '@mui/material/styles';\n";
 
     const localRefs = [...new Set(all.flatMap((s) => (s.ai ? [] : s.site.localRefs || [])))];
     let placement = opts.placement;
@@ -1062,6 +1197,23 @@
         ? `ファイル内の定数（${localRefs.join(", ")}）を参照しているため、定義はファイル末尾に置きました`
         : "AI の提案を含むため、定義はファイル末尾に置きました";
     }
+    // 末尾に置くと、ファイルの読み込みの時点で使われる要素（const icon = <Paper sx={…} /> など）が定義より先に動いて止まる。
+    // その定義だけは、使う文の直前に置く（参照する定数は、元の sx と同じく、その文より前で定義されている）
+    // （import の直後に置く指定で import があるときは、どの定義も使う文より前に入るので、動かさない）
+    const allOnTop = placement === "afterImports" && parse(source).statements.some(ts.isImportDeclaration);
+    const early = allOnTop ? [] : defs.filter((d) => d.at != null);
+    for (const d of early) edits.push({ start: d.at, end: d.at, text: `${d.text}\n\n` });
+
+    edits.sort((a, b) => b.start - a.start);
+    let code = source;
+    for (const e of edits) code = code.slice(0, e.start) + e.text + code.slice(e.end);
+
+    // import の調整
+    let sf = parse(code);
+    const block = defs.filter((d) => !early.includes(d)).map((d) => d.text).join("\n\n");
+    const lastImport = [...sf.statements].filter(ts.isImportDeclaration).pop();
+    const hasStyled = topLevelNames(sf).has("styled");
+    const importLine = hasStyled ? "" : "import { styled } from '@mui/material/styles';\n";
     if (placement === "afterImports" && lastImport) {
       const pos = lastImport.getEnd();
       code = code.slice(0, pos) + "\n" + importLine + "\n" + block + "\n" + code.slice(pos);
@@ -1070,7 +1222,7 @@
         const pos = lastImport.getEnd();
         code = code.slice(0, pos) + (importLine ? "\n" + importLine.trimEnd() : "") + code.slice(pos);
       } else code = importLine + code;
-      code = code.replace(/\s*$/, "") + "\n\n" + block + "\n";
+      if (block) code = code.replace(/\s*$/, "") + "\n\n" + block + "\n";
     }
 
     // sx の中でだけ使っていた `const theme = useTheme()` は、変換のあと使われなくなるので外す
