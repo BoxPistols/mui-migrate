@@ -185,7 +185,7 @@ v9の告知の記事は、次のメジャーバージョンでスタイルの層
 
 ここからは、上の事実をもとにしたこの本の解釈です。公式の見通しではありません。
 
-- 2023年から2024年に公表した時期（v7、2024年末、2025年前半）は、どれも守られず、2025年以降の告知の記事ではMD3に触れなくなっています。issueがマイルストーンから外れ、`on hold`のラベルが付いていることからも、近いメジャーバージョンでMD3の部品が出ることを前提に計画を立てるのは避けたほうがよいと考えます
+- 2023年に公表した時期（v7、2024年の第4四半期）は守られず、2024年12月には2025年前半にも出ないと書かれました。その後は時期が示されず、2025年以降の告知の記事ではMD3に触れなくなっています。issueがマイルストーンから外れ、`on hold`のラベルが付いていることからも、近いメジャーバージョンでMD3の部品が出ることを前提に計画を立てるのは避けたほうがよいと考えます
 - v9の記事の「Material Designを使うことも、自社のテーマを持ち込むこともできるようにする」という目標は、見た目をテーマとして切り替えられる形にする方向に読めます。そうなれば、MD3はその上の1つのテーマとして扱われる可能性がありますが、MUIはそう書いていません
 
 ## Google側の実装の状況
@@ -224,7 +224,7 @@ MD3にあってMaterial UIに無い形は、部品のスタイルを上書きし
 
 ### 2. ほかのライブラリを使う
 
-Google自身のWeb向けのMD3の実装はMaterial Web（`@material/web`、https://material-web.dev/ ）です。Web Componentsで作られていて、Reactを含む多くのフレームワークで動くと書かれています（https://material-web.dev/about/intro/ ）。npmの最新は2.5.0です（2026年12月10日に`npm view`で確認）。ただし、上のとおり保守のみの状態で、Material 3 Expressiveは実装されていません。
+Google自身のWeb向けのMD3の実装はMaterial Web（`@material/web`、https://material-web.dev/ ）です。Web Componentsで作られていて、Reactを含む多くのフレームワークで動くと書かれています（https://material-web.dev/about/intro/ ）。npmの最新は2.5.0です（2026年7月15日の公開。2026年12月10日に`npm view`で確認）。ただし、上のとおり保守のみの状態で、Material 3 Expressiveは実装されていません。
 
 MD3の配色（トーンのパレットと色の役割）を作る計算は、Googleの`@material/material-color-utilities`（https://github.com/material-foundation/material-color-utilities ）で行えます。部品のライブラリではありませんが、Material UIのテーマにMD3の色を入れるときに使えます。
 
