@@ -138,7 +138,7 @@ TaskList.tsx: 2 moved to styled, 1 fixed within sx (dry run; add --write to writ
 
 - "moved to styled": the number of `sx` inside loops moved into `styled` components created at the end of the file. Component names (such as `TaskListListItem`) are generated mechanically, so rename them to describe their role
 - "fixed within sx": places where the `sx` stays and only the values were rewritten to theme values
-- "left as is": places that cannot be fixed automatically and need a person to decide. A one-line reason is attached
+- "left as is": places that cannot be fixed automatically and need a person to decide. A one-line reason is attached. Where the reason is "refers to the variable …", adding `--props` to `convert` can move some of them (values switched by a condition become props and `variants`; string values become CSS variables). [Pass styles that depend on loop variables through props or CSS variables](dynamic-sx-in-loop.md) lists what can and cannot be moved
 - "Guide": the location of the page for that fix, and the official MUI page it is based on
 
 ## Check that the appearance has not changed
