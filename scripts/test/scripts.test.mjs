@@ -194,3 +194,23 @@ test("convert は --lang en で、要約・理由・解説を英語で出し、�
   // --lang の値をファイルとして読まない
   assert.doesNotMatch(en.stderr, /ENOENT/);
 });
+
+test("similar は、同じ要素に同じ指定をしているものが2つ以上のファイルにあるときだけ候補に出す", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-similar-"));
+  fs.mkdirSync(path.join(dir, "src"));
+  const a = `import Box from '@mui/material/Box';\nimport { styled } from '@mui/material/styles';\nconst Row = styled('li')({ display: 'flex', gap: 8 });\nexport const A = () => <Box sx={{ p: 2, borderRadius: 1 }} />;\n`;
+  // キーの順が違っても同じ指定として数える。変数を含む指定と、キーが1つの指定は数えない
+  const b = `import Box from '@mui/material/Box';\nimport { styled } from '@mui/material/styles';\nconst Item = styled('li')({ gap: 8, display: 'flex' });\nexport const B = ({ n }) => <><Box sx={{ borderRadius: 1, p: 2 }} /><Box sx={{ p: n, m: 1 }} /><Box sx={{ m: 1 }} /></>;\n`;
+  const c = `import Box from '@mui/material/Box';\nexport const C = ({ n }) => <Box sx={{ p: n, m: 1 }} />;\n`;
+  fs.writeFileSync(path.join(dir, "src/A.tsx"), a);
+  fs.writeFileSync(path.join(dir, "src/B.tsx"), b);
+  fs.writeFileSync(path.join(dir, "src/C.tsx"), c);
+  const r = cli(dir, "similar", "src", "--json");
+  assert.equal(r.status, 0, r.stderr);
+  const groups = JSON.parse(r.stdout);
+  assert.deepEqual(groups.map((g) => [g.element, g.style, g.places.length]).sort(), [
+    ["Box", "{ borderRadius: 1, p: 2 }", 2],
+    ["li", '{ display: "flex", gap: 8 }', 2],
+  ]);
+  assert.match(cli(dir, "similar", "src").stdout, /同じ指定がある要素: 2組/);
+});

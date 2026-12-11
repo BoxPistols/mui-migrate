@@ -228,11 +228,12 @@ const delegate = (script) => {
 };
 
 if (cmd === "audit") delegate("audit.mjs");
+else if (cmd === "similar") delegate("similar.mjs");
 else if (cmd === "convert") convert(positional);
 else if (cmd === "check") delegate("check-changes.mjs");
 else if (cmd === "init") init();
 else if (cmd === "modernize") delegate("modernize.mjs");
 else {
-  console.log(`${t("使い方", "Usage")}: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | convert <file...> [--write] [--all] [--props] [--vars | --no-vars] [--after-imports] [--lang en] | check [--staged | --range <ref>]`);
+  console.log(`${t("使い方", "Usage")}: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | similar [dir] | convert <file...> [--write] [--all] [--props] [--vars | --no-vars] [--after-imports] [--lang en] | check [--staged | --range <ref>]`);
   process.exit(cmd ? 1 : 0);
 }
