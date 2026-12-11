@@ -12,6 +12,8 @@ test("解説はすべて決まった見出しと、MUI公式のページを持�
     assert.ok(r.refs.length > 0, `${r.id}: refs が無い`);
     for (const ref of r.refs) assert.match(ref.url, /^https:\/\/mui\.com\//, `${r.id}: ${ref.url}`);
     assert.ok(r.title && r.summary, `${r.id}: title か summary が無い`);
+    // 題と要約は、検証アプリの画面に文字のまま出る。Markdownの記法を書くと記号が見える
+    assert.doesNotMatch(r.title + r.summary, /[`*]/, `${r.id}: titleかsummaryにMarkdownの記法がある`);
   }
 });
 
@@ -75,6 +77,7 @@ test("英語の解説は、日本語と同じidと節の数を持ち、決まっ
   for (const r of Object.values(en)) {
     assert.equal(r.sections.length, rules[r.id].sections.length, r.id);
     assert.ok(r.title && r.summary, `${r.id}: titleかsummaryが無い`);
+    assert.doesNotMatch(r.title + r.summary, /[`*]/, `${r.id}: titleかsummaryにMarkdownの記法がある`);
     assert.doesNotMatch(r.title + r.summary + r.sections.map((s) => s.markdown).join(""), /[぀-ヿ一-鿿]/, `${r.id}: 日本語が残っている`);
     if (!["qa", "start"].includes(r.id)) assert.deepEqual(r.sections.map((s) => s.heading), REQUIRED_EN, r.id);
   }

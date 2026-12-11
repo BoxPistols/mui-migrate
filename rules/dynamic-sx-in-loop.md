@@ -1,7 +1,7 @@
 ---
 id: dynamic-sx-in-loop
 title: ループの変数で変わる見た目は、propsかCSS変数で渡す
-summary: sxがループの変数（行のデータ）を参照しているときは、既定では変換せず、props・variants・CSS変数のどれで渡すかを人が決めます。`--props`を付けると、形の決まったものを自動で移します。
+summary: sxがループの変数（行のデータ）を参照しているときは、既定では変換せず、props・variants・CSS変数のどれで渡すかを人が決めます。変換のオプションを付けると、形の決まったものを自動で移します。
 refs:
   - The sx prop: Dynamic values | https://mui.com/system/getting-started/the-sx-prop/#dynamic-values
   - How to customize: Dynamic overrides | https://mui.com/material-ui/customization/how-to-customize/#dynamic-overrides
