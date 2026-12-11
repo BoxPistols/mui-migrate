@@ -33,6 +33,9 @@
     "変換の設定": "Conversion settings",
     "paletteなどをtheme.vars経由で参照します。CSS変数のテーマ（cssVariables: true）を使っているときに選びます":
       "References palette and other values through theme.vars. Choose it when your theme uses CSS variables (cssVariables: true)",
+    "変わる値も移す": "Move dynamic values",
+    "ループの変数などで変わる値も、styledに移します。条件で切り替わる値はpropsとvariantsに、文字列の値はCSS変数にします":
+      "Also moves values that depend on loop variables and other local variables into styled. Values switched by a condition become props and variants; string values become CSS variables",
     "styledの定義を置く場所。ファイル内の定数を参照しているときは、常に末尾に置きます":
       "Where the styled definitions go. When they reference constants in the file, they always go at the end",
     "定義": "Definitions",
