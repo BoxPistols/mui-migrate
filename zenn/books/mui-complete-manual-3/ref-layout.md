@@ -1,14 +1,14 @@
 ---
-title: "部品：Box・Container・Grid・Stack（1/4）"
+title: "部品：Box・Container・Grid・Stack（1/2）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので4章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Box](https://mui.com/material-ui/react-box/)
 - [Container](https://mui.com/material-ui/react-container/)
 - [Grid](https://mui.com/material-ui/react-grid/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # ボックス（Box）
@@ -40,9 +40,7 @@ Boxコンポーネントは既定では`<div>`としてレンダーされます�
 
 デモ「BoxBasic」（[公式サイトで動きを見る](https://mui.com/material-ui/react-box/#basics)）
 
-```html-embed
-<div class="mui-demo"><section class="x0">This Box renders as an HTML section element.</section></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{padding:calc(2 * var(--mui-spacing));border:1px dashed grey}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「BoxBasic」の画面](/images/mui-complete-manual/components/box/BoxBasic.png =700x)
 
 ```tsx
 
@@ -69,9 +67,7 @@ export default function BoxBasic() {
 
 デモ「BoxSx」（[公式サイトで動きを見る](https://mui.com/material-ui/react-box/#customization)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100px;height:100px;border-radius:4px;background-color:#007FFF}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「BoxSx」の画面](/images/mui-complete-manual/components/box/BoxSx.png =700x)
 
 ```tsx:BoxSx.tsx
 import Box from '@mui/material/Box';
@@ -134,9 +130,7 @@ Boxコンポーネントは、ルートの`<div>`要素1つでできています
 
 デモ「SimpleContainer」（[公式サイトで動きを見る](https://mui.com/material-ui/react-container/#fluid)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;margin-left:auto;box-sizing:border-box;margin-right:auto;padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing))}.x1{background-color:#cfe8fc;height:100vh}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:600px){.x0{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (min-width:600px){.x0{max-width:600px}}</style>
-```
+![デモ「SimpleContainer」の画面](/images/mui-complete-manual/components/container/SimpleContainer.png =700x)
 
 ```tsx
 <React.Fragment>
@@ -181,9 +175,7 @@ export default function SimpleContainer() {
 
 デモ「FixedContainer」（[公式サイトで動きを見る](https://mui.com/material-ui/react-container/#fixed)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;margin-left:auto;box-sizing:border-box;margin-right:auto;padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing))}.x1{background-color:#cfe8fc;height:100vh}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:600px){.x0{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (min-width:600px){.x0{max-width:600px}}@media (min-width:900px){.x0{max-width:900px}}@media (min-width:1200px){.x0{max-width:1200px}}@media (min-width:1536px){.x0{max-width:1536px}}@media (min-width:1200px){.x0{max-width:1200px}}</style>
-```
+![デモ「FixedContainer」の画面](/images/mui-complete-manual/components/container/FixedContainer.png =700x)
 
 ```tsx
 <React.Fragment>
@@ -240,7 +232,7 @@ export default function FixedContainer() {
 - 柔軟性を高めるため、CSS Gridではなく[CSS Flexbox](https://www.w3.org/TR/css-flexbox-1/)を使います。
 - グリッドは常にflexアイテムです。flexコンテナーにするには`container` propを付けます。
 - アイテムの幅はパーセントで設定されます。そのため幅は常に伸び縮みし、親要素に対する割合で決まります。
-- 既定のグリッドのブレークポイントは、xs、sm、md、lg、xlの5つです。独自のブレークポイントが必要なら、[独自のブレークポイントのグリッド](https://mui.com/material-ui/react-grid/#custom-breakpoints)を参照してください。
+- 既定のグリッドのブレークポイントは、xs、sm、md、lg、xlの5つです。独自のブレークポイントが必要なら、[独自のブレークポイントのグリッド](#%E7%8B%AC%E8%87%AA%E3%81%AE%E3%83%96%E3%83%AC%E3%83%BC%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%EF%BC%88custom-breakpoints%EF%BC%89)を参照してください。
 - ブレークポイントごとに整数の値を渡せます。この値は、ビューポートの幅が[ブレークポイントの条件](https://mui.com/material-ui/customization/breakpoints/#default-breakpoints)を満たすときに、使える12列のうち何列をコンポーネントが占めるかを表します。
 - アイテムの間隔には[CSSの`gap`プロパティ](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap)を使います。
 - 行をまたぐ指定には対応していません。子要素は複数の行にまたがれません。この機能が必要なら、[CSS Grid](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout)を使うことをおすすめします。
@@ -262,9 +254,7 @@ export default function FixedContainer() {
 
 デモ「BasicGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#basic-grid)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=8</div></div><div class="x4"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=4</div></div><div class="x4"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=4</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=8</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{flex-grow:1}.x2,.x4{flex-grow:0;flex-basis:auto}.x2{width:calc(100% * 8 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 8) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x4{width:calc(100% * 4 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 4) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x3{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:where([data-theme="dark"]) .x3{background-color:#1A2027}</style>
-```
+![デモ「BasicGrid」の画面](/images/mui-complete-manual/components/grid/BasicGrid.png =700x)
 
 ```tsx
 <Grid container spacing={2}>
@@ -332,9 +322,7 @@ export default function BasicGrid() {
 
 デモ「FullWidthGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#multiple-breakpoints)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">xs=6 md=8</div></div><div class="x4"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">xs=6 md=4</div></div><div class="x4"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">xs=6 md=4</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">xs=6 md=8</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{flex-grow:1}.x2,.x4{flex-grow:0;flex-basis:auto;width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x3{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:900px){.x2{flex-grow:0;flex-basis:auto;width:calc(100% * 8 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 8) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}*:where([data-theme="dark"]) .x3{background-color:#1A2027}@media (min-width:900px){.x4{flex-grow:0;flex-basis:auto;width:calc(100% * 4 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 4) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}</style>
-```
+![デモ「FullWidthGrid」の画面](/images/mui-complete-manual/components/grid/FullWidthGrid.png =700x)
 
 ```tsx
 <Grid container spacing={2}>
@@ -487,9 +475,7 @@ export default function SpacingGrid() {
 
 デモ「RowAndColumnSpacing」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#row-and-column-spacing)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">1</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">2</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">3</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">4</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:var(--mui-spacing);--Grid-rowSpacing:var(--mui-spacing);flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{width:100%}.x2{flex-grow:0;flex-basis:auto;width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x3{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:var(--mui-spacing)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:600px){.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing))}.x0 >*{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}}@media (min-width:900px){.x0{--Grid-columnSpacing:calc(3 * var(--mui-spacing))}.x0 >*{--Grid-parent-columnSpacing:calc(3 * var(--mui-spacing))}}*:where([data-theme="dark"]) .x3{background-color:#1A2027}</style>
-```
+![デモ「RowAndColumnSpacing」の画面](/images/mui-complete-manual/components/grid/RowAndColumnSpacing.png =700x)
 
 ```tsx
 <Grid container rowSpacing={1} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
@@ -555,9 +541,7 @@ propの値を、有効なブレークポイントに応じて変わるように�
 
 デモ「ResponsiveGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#responsive-values)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">1</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">2</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">3</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">4</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">5</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">6</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{flex-grow:1}.x2{flex-grow:0;flex-basis:auto;width:calc(100% * 2 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 2) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x3{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:calc(2 * var(--mui-spacing));text-align:center;color:var(--mui-palette-text-secondary)}.x0 > *{--Grid-parent-columns:4}.x0 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:600px){.x0 >*{--Grid-parent-columns:8}}@media (min-width:900px){.x0 >*{--Grid-parent-columns:12}}@media (min-width:900px){.x0{--Grid-columnSpacing:calc(3 * var(--mui-spacing))}.x0 >*{--Grid-parent-columnSpacing:calc(3 * var(--mui-spacing))}}@media (min-width:900px){.x0{--Grid-rowSpacing:calc(3 * var(--mui-spacing))}}@media (min-width:600px){.x2{flex-grow:0;flex-basis:auto;width:calc(100% * 4 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 4) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:900px){.x2{flex-grow:0;flex-basis:auto;width:calc(100% * 4 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 4) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}*:where([data-theme="dark"]) .x3{background-color:#1A2027}</style>
-```
+![デモ「ResponsiveGrid」の画面](/images/mui-complete-manual/components/grid/ResponsiveGrid.png =700x)
 
 ```tsx
 <Grid container spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
@@ -812,6 +796,711 @@ export default function InteractiveGrid() {
         <HighlightedCode code={jsx} language="jsx" />
       </Grid>
     </Grid>
+  );
+}
+```
+:::
+
+## 自動のレイアウト（Auto-layout）
+
+自動のレイアウトの機能は、すべてのアイテムに同じ幅を割り当てます。1つのアイテムの幅を設定すると、ほかのアイテムはそれに合わせて自動で大きさを変えます。
+
+デモ「AutoGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#auto-layout)）
+
+![デモ「AutoGrid」の画面](/images/mui-complete-manual/components/grid/AutoGrid.png =700x)
+
+```tsx
+<Grid container spacing={3}>
+  <Grid size="grow">
+    <Item>size=grow</Item>
+  </Grid>
+  <Grid size={6}>
+    <Item>size=6</Item>
+  </Grid>
+  <Grid size="grow">
+    <Item>size=grow</Item>
+  </Grid>
+</Grid>
+```
+
+:::details AutoGrid.tsx（コードの全体、33行）
+```tsx:AutoGrid.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function AutoGrid() {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <Grid container spacing={3}>
+        <Grid size="grow">
+          <Item>size=grow</Item>
+        </Grid>
+        <Grid size={6}>
+          <Item>size=6</Item>
+        </Grid>
+        <Grid size="grow">
+          <Item>size=grow</Item>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
+```
+:::
+
+### 内容に合わせた幅（Variable width content）
+
+ブレークポイントの値に`"auto"`を渡すと、列の大きさは内容の幅に合わせて自動で変わります。次のデモはその動きを示しています。
+
+デモ「VariableWidthGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#variable-width-content)）
+
+![デモ「VariableWidthGrid」の画面](/images/mui-complete-manual/components/grid/VariableWidthGrid.png =700x)
+
+```tsx
+<Grid container spacing={3}>
+  <Grid size="auto">
+    <Item>size=auto</Item>
+  </Grid>
+  <Grid size={6}>
+    <Item>size=6</Item>
+  </Grid>
+  <Grid size="grow">
+    <Item>size=grow</Item>
+  </Grid>
+</Grid>
+```
+
+:::details VariableWidthGrid.tsx（コードの全体、33行）
+```tsx:VariableWidthGrid.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function VariableWidthGrid() {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <Grid container spacing={3}>
+        <Grid size="auto">
+          <Item>size=auto</Item>
+        </Grid>
+        <Grid size={6}>
+          <Item>size=6</Item>
+        </Grid>
+        <Grid size="grow">
+          <Item>size=grow</Item>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
+```
+:::
+
+## 入れ子のグリッド（Nested grid）
+
+別のグリッドのコンテナーの中に、直接の子としてレンダーされるグリッドのコンテナーは、入れ子のグリッドです。入れ子のグリッドは、一番上の階層から[`columns`](#%E5%88%97%E3%81%AE%E6%95%B0%EF%BC%88columns%EF%BC%89)と[`spacing`](#%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B7%E3%83%B3%E3%82%B0%EF%BC%88spacing%EF%BC%89)を引き継ぎます。また、一番上の階層のグリッドが受け取ったpropsも引き継ぎます。
+
+:::message
+
+入れ子のグリッドのコンテナーは、別のグリッドのコンテナーの直接の子にする必要があります。間にグリッドではない要素があると、そのグリッドのコンテナーは新しいルートのコンテナーとして始まります。
+
+```js
+<Grid container>
+  <Grid container> // A nested grid container that inherits columns and spacing from above.
+    <div>
+      <Grid container> // A new root grid container with its own variables scope.
+```
+
+:::
+
+### スペーシングの引き継ぎ（Inheriting spacing）
+
+入れ子のグリッドのコンテナーは、そのインスタンスに`spacing` propを指定しない限り、親から行と列の間隔を引き継ぎます。
+
+デモ「NestedGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#inheriting-spacing)）
+
+![デモ「NestedGrid」の画面](/images/mui-complete-manual/components/grid/NestedGrid.png =700x)
+
+:::details NestedGrid.tsx（コード、114行）
+```tsx:NestedGrid.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function NestedGrid() {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <Grid container spacing={2}>
+        <Grid size={{ xs: 12, md: 5, lg: 4 }}>
+          <Item>Email subscribe section</Item>
+        </Grid>
+        <Grid container spacing={4} size={{ xs: 12, md: 7, lg: 8 }}>
+          <Grid size={{ xs: 6, lg: 3 }}>
+            <Item>
+              <Box
+                id="category-a"
+                sx={{ fontSize: '12px', textTransform: 'uppercase' }}
+              >
+                Category A
+              </Box>
+              <Box component="ul" aria-labelledby="category-a" sx={{ pl: 2 }}>
+                <li>Link 1.1</li>
+                <li>Link 1.2</li>
+                <li>Link 1.3</li>
+              </Box>
+            </Item>
+          </Grid>
+          <Grid size={{ xs: 6, lg: 3 }}>
+            <Item>
+              <Box
+                id="category-b"
+                sx={{ fontSize: '12px', textTransform: 'uppercase' }}
+              >
+                Category B
+              </Box>
+              <Box component="ul" aria-labelledby="category-b" sx={{ pl: 2 }}>
+                <li>Link 2.1</li>
+                <li>Link 2.2</li>
+                <li>Link 2.3</li>
+              </Box>
+            </Item>
+          </Grid>
+          <Grid size={{ xs: 6, lg: 3 }}>
+            <Item>
+              <Box
+                id="category-c"
+                sx={{ fontSize: '12px', textTransform: 'uppercase' }}
+              >
+                Category C
+              </Box>
+              <Box component="ul" aria-labelledby="category-c" sx={{ pl: 2 }}>
+                <li>Link 3.1</li>
+                <li>Link 3.2</li>
+                <li>Link 3.3</li>
+              </Box>
+            </Item>
+          </Grid>
+          <Grid size={{ xs: 6, lg: 3 }}>
+            <Item>
+              <Box
+                id="category-d"
+                sx={{ fontSize: '12px', textTransform: 'uppercase' }}
+              >
+                Category D
+              </Box>
+              <Box component="ul" aria-labelledby="category-d" sx={{ pl: 2 }}>
+                <li>Link 4.1</li>
+                <li>Link 4.2</li>
+                <li>Link 4.3</li>
+              </Box>
+            </Item>
+          </Grid>
+        </Grid>
+        <Grid
+          container
+          sx={{
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexDirection: { xs: 'column', sm: 'row' },
+            fontSize: '12px',
+          }}
+          size={12}
+        >
+          <Grid sx={{ order: { xs: 2, sm: 1 } }}>
+            <Item>© Copyright</Item>
+          </Grid>
+          <Grid container columnSpacing={1} sx={{ order: { xs: 1, sm: 2 } }}>
+            <Grid>
+              <Item>Link A</Item>
+            </Grid>
+            <Grid>
+              <Item>Link B</Item>
+            </Grid>
+            <Grid>
+              <Item>Link C</Item>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
+```
+:::
+
+### 列の数の引き継ぎ（Inheriting columns）
+
+入れ子のグリッドのコンテナーは、そのインスタンスに`columns` propを指定しない限り、親から列の数を引き継ぎます。
+
+デモ「NestedGridColumns」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#inheriting-columns)）
+
+![デモ「NestedGridColumns」の画面](/images/mui-complete-manual/components/grid/NestedGridColumns.png =700x)
+
+```tsx:NestedGridColumns.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function NestedGridColumns() {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <Grid container spacing={2} columns={24}>
+        <Grid size={8}>
+          <Item>size=8/24</Item>
+        </Grid>
+        <Grid container size={16}>
+          <Grid size={12}>
+            <Item>nested size=12/24</Item>
+          </Grid>
+          <Grid size={12}>
+            <Item>nested size=12/24</Item>
+          </Grid>
+        </Grid>
+        <Grid size={8}>
+          <Item>size=8/24</Item>
+        </Grid>
+        <Grid container columns={12} size={16}>
+          <Grid size={6}>
+            <Item>nested size=6/12</Item>
+          </Grid>
+          <Grid size={6}>
+            <Item>nested size=6/12</Item>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
+```
+
+## 列の数（Columns）
+
+次のように`columns` propを使うと、グリッドの既定の列の数（12）を変えられます。
+
+デモ「ColumnsGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#columns)）
+
+![デモ「ColumnsGrid」の画面](/images/mui-complete-manual/components/grid/ColumnsGrid.png =700x)
+
+```tsx
+<Grid container spacing={2} columns={16}>
+  <Grid size={8}>
+    <Item>size=8</Item>
+  </Grid>
+  <Grid size={8}>
+    <Item>size=8</Item>
+  </Grid>
+</Grid>
+```
+
+:::details ColumnsGrid.tsx（コードの全体、30行）
+```tsx:ColumnsGrid.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function ColumnsGrid() {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <Grid container spacing={2} columns={16}>
+        <Grid size={8}>
+          <Item>size=8</Item>
+        </Grid>
+        <Grid size={8}>
+          <Item>size=8</Item>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
+```
+:::
+
+## オフセット（Offset）
+
+`offset` propは、アイテムをグリッドの右側へ押し出します。このpropには次の値を渡せます。
+
+- 数値。たとえば`offset={{ md: 2 }}`は、ビューポートの大きさが`md`のブレークポイント以上のときに、アイテムを2列ぶん右へ押し出します。
+- `"auto"`。アイテムをグリッドのコンテナーの右端まで押し出します。
+
+次のデモはoffsetのpropsの使い方を示しています。
+
+デモ「OffsetGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#offset)）
+
+![デモ「OffsetGrid」の画面](/images/mui-complete-manual/components/grid/OffsetGrid.png =700x)
+
+```tsx
+<Grid container spacing={3} sx={{ flexGrow: 1 }}>
+  <Grid size={{ xs: 6, md: 2 }} offset={{ xs: 3, md: 0 }}>
+    <Item>1</Item>
+  </Grid>
+  <Grid size={{ xs: 4, md: 2 }} offset={{ md: 'auto' }}>
+    <Item>2</Item>
+  </Grid>
+  <Grid size={{ xs: 4, md: 2 }} offset={{ xs: 4, md: 0 }}>
+    <Item>3</Item>
+  </Grid>
+  <Grid size={{ xs: 'grow', md: 6 }} offset={{ md: 2 }}>
+    <Item>4</Item>
+  </Grid>
+</Grid>
+```
+
+:::details OffsetGrid.tsx（コードの全体、33行）
+```tsx:OffsetGrid.tsx
+import { styled } from '@mui/material/styles';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function OffsetGrid() {
+  return (
+    <Grid container spacing={3} sx={{ flexGrow: 1 }}>
+      <Grid size={{ xs: 6, md: 2 }} offset={{ xs: 3, md: 0 }}>
+        <Item>1</Item>
+      </Grid>
+      <Grid size={{ xs: 4, md: 2 }} offset={{ md: 'auto' }}>
+        <Item>2</Item>
+      </Grid>
+      <Grid size={{ xs: 4, md: 2 }} offset={{ xs: 4, md: 0 }}>
+        <Item>3</Item>
+      </Grid>
+      <Grid size={{ xs: 'grow', md: 6 }} offset={{ md: 2 }}>
+        <Item>4</Item>
+      </Grid>
+    </Grid>
+  );
+}
+```
+:::
+
+## 独自のブレークポイント（Custom breakpoints）
+
+テーマに独自のブレークポイントを指定すると、その名前をレスポンシブな値の中で、グリッドのアイテムのpropsとして使えます。
+
+```js
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+
+function Demo() {
+  return (
+    <ThemeProvider
+      theme={createTheme({
+        breakpoints: {
+          values: {
+            laptop: 1024,
+            tablet: 640,
+            mobile: 0,
+            desktop: 1280,
+          },
+        },
+      })}
+    >
+      <Grid container spacing={{ mobile: 1, tablet: 2, laptop: 3 }}>
+        {Array.from(Array(4)).map((_, index) => (
+          <Grid key={index} size={{ mobile: 6, tablet: 4, laptop: 3 }}>
+            <div>{index + 1}</div>
+          </Grid>
+        ))}
+      </Grid>
+    </ThemeProvider>
+  );
+}
+```
+
+:::message
+独自のブレークポイントは、すべての[レスポンシブな値](#%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96%E3%81%AA%E5%80%A4%EF%BC%88responsive-values%EF%BC%89)に影響します。
+:::
+
+### TypeScript
+
+テーマのブレークポイントのインターフェースに、モジュールの拡張を設定する必要があります。
+
+```ts
+declare module '@mui/system' {
+  interface BreakpointOverrides {
+    // Your custom breakpoints
+    laptop: true;
+    tablet: true;
+    mobile: true;
+    desktop: true;
+    // Remove default breakpoints
+    xs: false;
+    sm: false;
+    md: false;
+    lg: false;
+    xl: false;
+  }
+}
+```
+
+## カスタマイズ（Customization）
+
+### 中央に置いた要素（Centered elements）
+
+グリッドのアイテムの内容を中央に置くには、そのアイテムに直接`display="flex"`を指定します。次に、下のように`justifyContent`と`alignItems`の片方または両方で、内容の位置を調整します。
+
+デモ「CenteredElementGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#centered-elements)）
+
+![デモ「CenteredElementGrid」の画面](/images/mui-complete-manual/components/grid/CenteredElementGrid.png =700x)
+
+```tsx:CenteredElementGrid.tsx
+import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
+
+export default function CenteredElementGrid() {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <Grid container spacing={2} sx={{ minHeight: 160 }}>
+        <Grid
+          sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+          size="grow"
+        >
+          <Avatar src="/static/images/avatar/1.jpg" />
+        </Grid>
+        <Grid
+          sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+        >
+          <Avatar src="/static/images/avatar/2.jpg" />
+        </Grid>
+        <Grid
+          sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+          size="grow"
+        >
+          <Avatar src="/static/images/avatar/3.jpg" />
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
+```
+
+:::message alert
+この場合、`container` propを使ってもうまくいきません。グリッドのコンテナーは、グリッドのアイテムを包むためだけに作られているからです。ほかの要素は包めません。
+:::
+
+### すべての辺の枠線（Full border）
+
+デモ「FullBorderedGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#full-border)）
+
+![デモ「FullBorderedGrid」の画面](/images/mui-complete-manual/components/grid/FullBorderedGrid.png =700x)
+
+```tsx:FullBorderedGrid.tsx
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
+
+export default function FullBorderedGrid() {
+  return (
+    <Box sx={{ flexGrow: 1, p: 2 }}>
+      <Grid
+        container
+        sx={{
+          '--Grid-borderWidth': '1px',
+          borderTop: 'var(--Grid-borderWidth) solid',
+          borderLeft: 'var(--Grid-borderWidth) solid',
+          borderColor: 'divider',
+          '& > div': {
+            borderRight: 'var(--Grid-borderWidth) solid',
+            borderBottom: 'var(--Grid-borderWidth) solid',
+            borderColor: 'divider',
+          },
+        }}
+      >
+        {[...Array(6)].map((_, index) => (
+          <Grid
+            key={index}
+            size={{
+              xs: 12,
+              sm: 6,
+              md: 4,
+              lg: 3,
+            }}
+            sx={{ minHeight: 160 }}
+          />
+        ))}
+      </Grid>
+    </Box>
+  );
+}
+```
+
+### 半分の枠線（Half border）
+
+デモ「HalfBorderedGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#half-border)）
+
+![デモ「HalfBorderedGrid」の画面](/images/mui-complete-manual/components/grid/HalfBorderedGrid.png =700x)
+
+```tsx:HalfBorderedGrid.tsx
+import Box from '@mui/material/Box';
+import Grid from '@mui/material/Grid';
+
+export default function HalfBorderedGrid() {
+  const colWidth = { xs: 12, sm: 6, md: 4, lg: 3 } as const;
+  return (
+    <Box sx={{ flexGrow: 1, p: 2 }}>
+      <Grid
+        container
+        sx={(theme) => ({
+          '--Grid-borderWidth': '1px',
+          borderTop: 'var(--Grid-borderWidth) solid',
+          borderColor: 'divider',
+          '& > div': {
+            borderRight: 'var(--Grid-borderWidth) solid',
+            borderBottom: 'var(--Grid-borderWidth) solid',
+            borderColor: 'divider',
+            ...(Object.keys(colWidth) as Array<keyof typeof colWidth>).reduce(
+              (result, key) => ({
+                ...result,
+                [`&:nth-of-type(${12 / colWidth[key]}n)`]: {
+                  [theme.breakpoints.only(key)]: {
+                    borderRight: 'none',
+                  },
+                },
+              }),
+              {},
+            ),
+          },
+        })}
+      >
+        {[...Array(6)].map((_, index) => (
+          <Grid key={index} size={colWidth} sx={{ minHeight: 160 }} />
+        ))}
+      </Grid>
+    </Box>
+  );
+}
+```
+
+## 制限（Limitations）
+
+### 列の方向（Column direction）
+
+`direction="column"`や`direction="column-reverse"`の使用には対応していません。Gridコンポーネントは、レイアウトを行ではなく列に分けるために作られています。レイアウトの要素を縦に積むために、Gridコンポーネントを単独で使わないでください。代わりに、下のようにGridの中で[Stackコンポーネント](https://mui.com/material-ui/react-stack/)を使って縦のレイアウトを作ります。
+
+デモ「ColumnLayoutInsideGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#column-direction)）
+
+![デモ「ColumnLayoutInsideGrid」の画面](/images/mui-complete-manual/components/grid/ColumnLayoutInsideGrid.png =700x)
+
+```tsx
+<Grid container spacing={2}>
+  <Grid size={4}>
+    <Stack spacing={2}>
+      <Item>Column 1 - Row 1</Item>
+      <Item>Column 1 - Row 2</Item>
+      <Item>Column 1 - Row 3</Item>
+    </Stack>
+  </Grid>
+  <Grid size={8}>
+    <Item sx={{ height: '100%', boxSizing: 'border-box' }}>Column 2</Item>
+  </Grid>
+</Grid>
+```
+
+:::details ColumnLayoutInsideGrid.tsx（コードの全体、35行）
+```tsx:ColumnLayoutInsideGrid.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+import Stack from '@mui/material/Stack';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function ColumnLayoutInsideGrid() {
+  return (
+    <Box sx={{ flexGrow: 1 }}>
+      <Grid container spacing={2}>
+        <Grid size={4}>
+          <Stack spacing={2}>
+            <Item>Column 1 - Row 1</Item>
+            <Item>Column 1 - Row 2</Item>
+            <Item>Column 1 - Row 3</Item>
+          </Stack>
+        </Grid>
+        <Grid size={8}>
+          <Item sx={{ height: '100%', boxSizing: 'border-box' }}>Column 2</Item>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }
 ```

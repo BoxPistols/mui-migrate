@@ -7,7 +7,7 @@ title: "カスタマイズ：テーマでのコンポーネントの設定と、
 - [Themed components](https://mui.com/material-ui/customization/theme-components/)
 - [Creating themed components](https://mui.com/material-ui/customization/creating-themed-components/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # テーマでのコンポーネントの設定（Themed components）
@@ -45,9 +45,7 @@ const theme = createTheme({
 
 デモ「DefaultProps」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#theme-default-props)）
 
-```html-embed
-<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">This button has disabled ripples.</span></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「DefaultProps」の画面](/images/mui-complete-manual/customization/theme-components/DefaultProps.png =700x)
 
 ```tsx
 <ThemeProvider theme={theme}>
@@ -109,9 +107,7 @@ const theme = createTheme({
 
 デモ「GlobalThemeOverride」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)）
 
-```html-embed
-<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">font-size: 1rem</span></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg);font-size:1rem}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「GlobalThemeOverride」の画面](/images/mui-complete-manual/customization/theme-components/GlobalThemeOverride.png =700x)
 
 ```tsx
 <ThemeProvider theme={theme}>
@@ -247,9 +243,7 @@ declare module '@mui/material/Button' {
 
 デモ「GlobalThemeVariants」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#variants)）
 
-```html-embed
-<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">Dashed</span><span class="x1" role="button" style="text-align: center;">Secondary</span><span class="x2" role="button" style="text-align: center;">Large</span><span class="x3" role="button" style="text-align: center;">Secondary large</span></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1,.x2,.x3{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500}.x0,.x1,.x2{font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;min-width:64px;padding:6px 16px;border-radius:4px;text-transform:none}.x0{border:2px dashed rgb(25,118,210);color:rgb(25,118,210);margin:8px}.x1{border:2px dashed rgb(156,39,176);color:rgb(156,39,176);margin:8px}.x2{border:4px dashed rgb(25,118,210);color:rgb(25,118,210);margin:8px}.x3{line-height:1.75;letter-spacing:0.02857em;min-width:64px;padding:6px 16px;border-radius:4px;text-transform:none;border:4px dashed rgb(156,39,176);color:rgb(156,39,176);font-size:18px;margin:8px}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「GlobalThemeVariants」の画面](/images/mui-complete-manual/customization/theme-components/GlobalThemeVariants.png =700x)
 
 ```tsx
 <ThemeProvider theme={customTheme}>
@@ -396,9 +390,7 @@ const theme = createTheme({
 
 デモ「GlobalThemeOverrideSx」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#the-sx-syntax-experimental)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><svg class="MuiChip-icon x1" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg><span class="x2"><span><b>Status:</b> Completed</span></span></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#2e7d32;color:#fff;padding-left:8px;padding-right:8px;padding-top:2px;padding-bottom:2px;border-radius:4px}.x1{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.25rem}.x2{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding:initial}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0 .MuiChip-icon{margin-left:5px;margin-right:-6px}.x0 .MuiChip-icon{color:#616161}.x0 .MuiChip-icon{color:inherit}.x0 .MuiChip-icon{margin-right:4px;margin-left:-2px}</style>
-```
+![デモ「GlobalThemeOverrideSx」の画面](/images/mui-complete-manual/customization/theme-components/GlobalThemeOverrideSx.png =700x)
 
 ```tsx
 <ThemeProvider theme={finalTheme}>
@@ -512,9 +504,7 @@ const theme = createTheme({
 
 デモ「ThemeVariables」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/theme-components/#theme-variables)）
 
-```html-embed
-<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">font-size: 1rem</span></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-size:1rem;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「ThemeVariables」の画面](/images/mui-complete-manual/customization/theme-components/ThemeVariables.png =700x)
 
 ```tsx
 <ThemeProvider theme={theme}>
@@ -985,9 +975,7 @@ declare module '@mui/material/styles' {
 
 デモ「StatFullTemplate」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/creating-themed-components/#template)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2">1.9M</div><div class="x3">Favorites</div></div><div class="x4"><div class="x2">5.1M</div><div class="x3">Views</div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1,.x4{display:flex}.x0{flex-direction:row}.x1,.x4{flex-direction:column;gap:calc(0.5 * var(--mui-spacing));padding:calc(3 * var(--mui-spacing)) calc(4 * var(--mui-spacing));background-color:#fff;border-radius:4px;box-shadow:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);letter-spacing:-0.025em;font-weight:600}.x4{border:2px solid rgba(0,0,0,0.12);box-shadow:none}.x2,.x3{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:3rem;line-height:1.167;letter-spacing:0em}.x3{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:rgba(0,0,0,0.6)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}*:where([data-theme="dark"]) .x1{background-color:inherit}*:where([data-theme="dark"]) .x3{color:inherit}*:where([data-theme="dark"]) .x4{background-color:inherit}</style>
-```
+![デモ「StatFullTemplate」の画面](/images/mui-complete-manual/customization/creating-themed-components/StatFullTemplate.png =700x)
 
 ```tsx
 <Stat value="1.9M" unit="Favorites" />

@@ -1,97 +1,697 @@
 ---
-title: "部品：Table（2/7）"
+title: "部品：Table（2/2）アクセシビリティ（Accessibility）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので7章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Table](https://mui.com/material-ui/react-table/)
+- [Table API](https://mui.com/material-ui/api/table/)
+- [TableBody API](https://mui.com/material-ui/api/table-body/)
+- [TableCell API](https://mui.com/material-ui/api/table-cell/)
+- [TableContainer API](https://mui.com/material-ui/api/table-container/)
+- [TableFooter API](https://mui.com/material-ui/api/table-footer/)
+- [TableHead API](https://mui.com/material-ui/api/table-head/)
+- [TablePagination API](https://mui.com/material-ui/api/table-pagination/)
+- [TablePaginationActions API](https://mui.com/material-ui/api/table-pagination-actions/)
+- [TableRow API](https://mui.com/material-ui/api/table-row/)
+- [TableSortLabel API](https://mui.com/material-ui/api/table-sort-label/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
-デモ「DataTable」（[公式サイトで動きを見る](https://mui.com/material-ui/react-table/#data-table)）
+## アクセシビリティ（Accessibility）
 
-```html-embed
-<div class="mui-demo"><div class="x5" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><div class="MuiDataGrid-withBorderColor MuiDataGridVariables-2677367168 x2" style="--DataGrid-hasScrollX: 0; --DataGrid-hasScrollY: 0; --DataGrid-scrollbarSize: 0px; --DataGrid-rowWidth: 652px; --DataGrid-columnsTotalWidth: 630px; --DataGrid-leftPinnedWidth: 0px; --DataGrid-rightPinnedWidth: 0px; --DataGrid-headerHeight: 56px; --DataGrid-headersTotalHeight: 56px; --DataGrid-topContainerHeight: 56px; --DataGrid-bottomContainerHeight: 0px; --DataGrid-horizontalFiller: 22px; --height: 52px;"><div class="MuiDataGrid-mainContent" role="none"><div class="MuiDataGrid-main x6" tabindex="-1" role="grid" aria-colcount="6" aria-rowcount="10" aria-multiselectable="true"><div role="none" data-id="gridPanelAnchor" class="x7"></div><div class="MuiDataGrid-virtualScroller x8" role="presentation" style="overflow-x: hidden;"><div role="presentation" class="x9"><div role="presentation" class="xa" style="width: 652px; height: 348px;"><div class="xb" role="none"><div class="MuiDataGrid-columnHeaders xc" role="rowgroup"><div role="row" aria-rowindex="1" class="MuiDataGrid-row--borderBottom xd" style="height: 56px; --height: 56px;"><div role="none" style="width: 0px;"></div><div class="MuiDataGrid-columnHeader MuiDataGrid-columnHeader--alignCenter MuiDataGrid-withBorderColor MuiDataGrid-columnHeaderCheckbox" role="columnheader" tabindex="0" aria-colindex="1" aria-sort="none" data-field="__check__" style="width: 50px;"><div class="MuiDataGrid-columnHeaderDraggableContainer" draggable="false" role="none"><div class="MuiDataGrid-columnHeaderTitleContainer" role="none"><div class="MuiDataGrid-columnHeaderTitleContainerContent"><span class="xo"><input tabindex="-1" data-indeterminate="false" aria-label="Select all rows" class="xp" type="checkbox" style=""><svg class="xn" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span></div></div></div><div class="MuiDataGrid-columnSeparator MuiDataGrid-columnSeparator--sideRight" style="min-height: 56px;"><svg class="MuiDataGrid-iconSeparator xn" aria-hidden="true" viewBox="0 0 24 24"><rect width="1" height="24" x="11.5" rx="0.5"></rect></svg></div></div><div class="MuiDataGrid-columnHeader MuiDataGrid-withBorderColor" role="columnheader" tabindex="-1" aria-colindex="2" aria-sort="none" data-field="id" style="width: 70px;"><div class="MuiDataGrid-columnHeaderDraggableContainer" draggable="false" role="none"><div class="MuiDataGrid-columnHeaderTitleContainer" role="none"><div class="MuiDataGrid-columnHeaderTitleContainerContent"><div class="xq">ID</div></div><div class="xr"><span aria-label="Sort"><span class="MuiDataGrid-sortButton x3" aria-label="Sort ID in ascending order" field="id" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="MuiDataGrid-sortIcon xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path></svg></span></span></div></div><div class="MuiDataGrid-menuIcon"><span class="x4" id="_r_c_" aria-label="ID column menu" aria-haspopup="menu" aria-expanded="false" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xt" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></span></div></div><div class="MuiDataGrid-columnSeparator MuiDataGrid-columnSeparator--sideRight" style="min-height: 56px;"><svg class="MuiDataGrid-iconSeparator xn" aria-hidden="true" viewBox="0 0 24 24"><rect width="1" height="24" x="11.5" rx="0.5"></rect></svg></div></div><div class="MuiDataGrid-columnHeader MuiDataGrid-withBorderColor" role="columnheader" tabindex="-1" aria-colindex="3" aria-sort="none" data-field="firstName" style="width: 130px;"><div class="MuiDataGrid-columnHeaderDraggableContainer" draggable="false" role="none"><div class="MuiDataGrid-columnHeaderTitleContainer" role="none"><div class="MuiDataGrid-columnHeaderTitleContainerContent"><div class="xq">First name</div></div><div class="xr"><span aria-label="Sort"><span class="MuiDataGrid-sortButton x3" aria-label="Sort First name in ascending order" field="firstName" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="MuiDataGrid-sortIcon xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path></svg></span></span></div></div><div class="MuiDataGrid-menuIcon"><span class="x4" id="_r_j_" aria-label="First name column menu" aria-haspopup="menu" aria-expanded="false" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xt" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></span></div></div><div class="MuiDataGrid-columnSeparator MuiDataGrid-columnSeparator--sideRight" style="min-height: 56px;"><svg class="MuiDataGrid-iconSeparator xn" aria-hidden="true" viewBox="0 0 24 24"><rect width="1" height="24" x="11.5" rx="0.5"></rect></svg></div></div><div class="MuiDataGrid-columnHeader MuiDataGrid-withBorderColor" role="columnheader" tabindex="-1" aria-colindex="4" aria-sort="none" data-field="lastName" style="width: 130px;"><div class="MuiDataGrid-columnHeaderDraggableContainer" draggable="false" role="none"><div class="MuiDataGrid-columnHeaderTitleContainer" role="none"><div class="MuiDataGrid-columnHeaderTitleContainerContent"><div class="xq">Last name</div></div><div class="xr"><span aria-label="Sort"><span class="MuiDataGrid-sortButton x3" aria-label="Sort Last name in ascending order" field="lastName" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="MuiDataGrid-sortIcon xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path></svg></span></span></div></div><div class="MuiDataGrid-menuIcon"><span class="x4" id="_r_q_" aria-label="Last name column menu" aria-haspopup="menu" aria-expanded="false" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xt" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></span></div></div><div class="MuiDataGrid-columnSeparator MuiDataGrid-columnSeparator--sideRight" style="min-height: 56px;"><svg class="MuiDataGrid-iconSeparator xn" aria-hidden="true" viewBox="0 0 24 24"><rect width="1" height="24" x="11.5" rx="0.5"></rect></svg></div></div><div class="MuiDataGrid-columnHeader MuiDataGrid-columnHeader--alignRight MuiDataGrid-withBorderColor" role="columnheader" tabindex="-1" aria-colindex="5" aria-sort="none" data-field="age" style="width: 90px;"><div class="MuiDataGrid-columnHeaderDraggableContainer" draggable="false" role="none"><div class="MuiDataGrid-columnHeaderTitleContainer" role="none"><div class="MuiDataGrid-columnHeaderTitleContainerContent"><div class="xq">Age</div></div><div class="xr"><span aria-label="Sort"><span class="MuiDataGrid-sortButton x3" aria-label="Sort Age in ascending order" field="age" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="MuiDataGrid-sortIcon xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path></svg></span></span></div></div><div class="MuiDataGrid-menuIcon"><span class="x4" id="_r_11_" aria-label="Age column menu" aria-haspopup="menu" aria-expanded="false" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xt" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></span></div></div><div class="MuiDataGrid-columnSeparator MuiDataGrid-columnSeparator--sideRight" style="min-height: 56px;"><svg class="MuiDataGrid-iconSeparator xn" aria-hidden="true" viewBox="0 0 24 24"><rect width="1" height="24" x="11.5" rx="0.5"></rect></svg></div></div><div class="MuiDataGrid-columnHeader MuiDataGrid-withBorderColor" role="columnheader" tabindex="-1" aria-colindex="6" aria-sort="none" data-field="fullName" style="width: 160px;"><div class="MuiDataGrid-columnHeaderDraggableContainer" draggable="false" role="none"><div class="MuiDataGrid-columnHeaderTitleContainer" role="none"><div class="MuiDataGrid-columnHeaderTitleContainerContent"><div class="xq">Full name</div></div></div><div class="MuiDataGrid-menuIcon"><span class="x4" id="_r_18_" aria-label="Full name column menu" aria-haspopup="menu" aria-expanded="false" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xt" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"></path></svg></span></div></div><div class="MuiDataGrid-columnSeparator MuiDataGrid-columnSeparator--sideRight" style="min-height: 56px;"><svg class="MuiDataGrid-iconSeparator xn" aria-hidden="true" viewBox="0 0 24 24"><rect width="1" height="24" x="11.5" rx="0.5"></rect></svg></div></div><div role="none" class="MuiDataGrid-filler MuiDataGrid-filler--horizontal"></div><div role="none" class="MuiDataGrid-scrollbarFiller" style="right: 0px;"></div></div></div></div><div role="rowgroup" class="xe" style="transform: translate3d(0px, 56px, 0px);"><div data-id="1" data-rowindex="0" role="row" class="MuiDataGrid-row MuiDataGrid-row--firstVisible" aria-rowindex="2" aria-selected="false" style="max-height: 52px; min-height: 52px; --height: 52px;"><div role="none" class="MuiDataGrid-cellOffsetLeft" style="width: 0px;"></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textCenter MuiDataGrid-cellCheckbox MuiDataGrid-cell--flex" role="gridcell" data-field="__check__" data-colindex="0" aria-colindex="1" aria-colspan="1" aria-rowspan="1" tabindex="-1" style="--width: 50px;"><span class="xo"><input tabindex="-1" data-indeterminate="false" aria-label="Select row" class="xp" type="checkbox" style=""><svg class="xn" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="id" data-colindex="1" aria-colindex="2" aria-colspan="1" aria-rowspan="1" title="1" tabindex="-1" style="--width: 70px;">1</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="firstName" data-colindex="2" aria-colindex="3" aria-colspan="1" aria-rowspan="1" title="Jon" tabindex="-1" style="--width: 130px;">Jon</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="lastName" data-colindex="3" aria-colindex="4" aria-colspan="1" aria-rowspan="1" title="Snow" tabindex="-1" style="--width: 130px;">Snow</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textRight" role="gridcell" data-field="age" data-colindex="4" aria-colindex="5" aria-colspan="1" aria-rowspan="1" title="35" tabindex="-1" style="--width: 90px;">35</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="rowheader" data-field="fullName" data-colindex="5" aria-colindex="6" aria-colspan="1" aria-rowspan="1" title="Jon Snow" tabindex="-1" style="--width: 160px;">Jon Snow</div><div role="none" class="MuiDataGrid-cell MuiDataGrid-cellEmpty"></div></div><div data-id="2" data-rowindex="1" role="row" class="MuiDataGrid-row" aria-rowindex="3" aria-selected="false" style="max-height: 52px; min-height: 52px; --height: 52px;"><div role="none" class="MuiDataGrid-cellOffsetLeft" style="width: 0px;"></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textCenter MuiDataGrid-cellCheckbox MuiDataGrid-cell--flex" role="gridcell" data-field="__check__" data-colindex="0" aria-colindex="1" aria-colspan="1" aria-rowspan="1" tabindex="-1" style="--width: 50px;"><span class="xo"><input tabindex="-1" data-indeterminate="false" aria-label="Select row" class="xp" type="checkbox" style=""><svg class="xn" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="id" data-colindex="1" aria-colindex="2" aria-colspan="1" aria-rowspan="1" title="2" tabindex="-1" style="--width: 70px;">2</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="firstName" data-colindex="2" aria-colindex="3" aria-colspan="1" aria-rowspan="1" title="Cersei" tabindex="-1" style="--width: 130px;">Cersei</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="lastName" data-colindex="3" aria-colindex="4" aria-colspan="1" aria-rowspan="1" title="Lannister" tabindex="-1" style="--width: 130px;">Lannister</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textRight" role="gridcell" data-field="age" data-colindex="4" aria-colindex="5" aria-colspan="1" aria-rowspan="1" title="42" tabindex="-1" style="--width: 90px;">42</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="rowheader" data-field="fullName" data-colindex="5" aria-colindex="6" aria-colspan="1" aria-rowspan="1" title="Cersei Lannister" tabindex="-1" style="--width: 160px;">Cersei Lannister</div><div role="none" class="MuiDataGrid-cell MuiDataGrid-cellEmpty"></div></div><div data-id="3" data-rowindex="2" role="row" class="MuiDataGrid-row" aria-rowindex="4" aria-selected="false" style="max-height: 52px; min-height: 52px; --height: 52px;"><div role="none" class="MuiDataGrid-cellOffsetLeft" style="width: 0px;"></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textCenter MuiDataGrid-cellCheckbox MuiDataGrid-cell--flex" role="gridcell" data-field="__check__" data-colindex="0" aria-colindex="1" aria-colspan="1" aria-rowspan="1" tabindex="-1" style="--width: 50px;"><span class="xo"><input tabindex="-1" data-indeterminate="false" aria-label="Select row" class="xp" type="checkbox" style=""><svg class="xn" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="id" data-colindex="1" aria-colindex="2" aria-colspan="1" aria-rowspan="1" title="3" tabindex="-1" style="--width: 70px;">3</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="firstName" data-colindex="2" aria-colindex="3" aria-colspan="1" aria-rowspan="1" title="Jaime" tabindex="-1" style="--width: 130px;">Jaime</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="lastName" data-colindex="3" aria-colindex="4" aria-colspan="1" aria-rowspan="1" title="Lannister" tabindex="-1" style="--width: 130px;">Lannister</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textRight" role="gridcell" data-field="age" data-colindex="4" aria-colindex="5" aria-colspan="1" aria-rowspan="1" title="45" tabindex="-1" style="--width: 90px;">45</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="rowheader" data-field="fullName" data-colindex="5" aria-colindex="6" aria-colspan="1" aria-rowspan="1" title="Jaime Lannister" tabindex="-1" style="--width: 160px;">Jaime Lannister</div><div role="none" class="MuiDataGrid-cell MuiDataGrid-cellEmpty"></div></div><div data-id="4" data-rowindex="3" role="row" class="MuiDataGrid-row" aria-rowindex="5" aria-selected="false" style="max-height: 52px; min-height: 52px; --height: 52px;"><div role="none" class="MuiDataGrid-cellOffsetLeft" style="width: 0px;"></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textCenter MuiDataGrid-cellCheckbox MuiDataGrid-cell--flex" role="gridcell" data-field="__check__" data-colindex="0" aria-colindex="1" aria-colspan="1" aria-rowspan="1" tabindex="-1" style="--width: 50px;"><span class="xo"><input tabindex="-1" data-indeterminate="false" aria-label="Select row" class="xp" type="checkbox" style=""><svg class="xn" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="id" data-colindex="1" aria-colindex="2" aria-colspan="1" aria-rowspan="1" title="4" tabindex="-1" style="--width: 70px;">4</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="firstName" data-colindex="2" aria-colindex="3" aria-colspan="1" aria-rowspan="1" title="Arya" tabindex="-1" style="--width: 130px;">Arya</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="lastName" data-colindex="3" aria-colindex="4" aria-colspan="1" aria-rowspan="1" title="Stark" tabindex="-1" style="--width: 130px;">Stark</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textRight" role="gridcell" data-field="age" data-colindex="4" aria-colindex="5" aria-colspan="1" aria-rowspan="1" title="16" tabindex="-1" style="--width: 90px;">16</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="rowheader" data-field="fullName" data-colindex="5" aria-colindex="6" aria-colspan="1" aria-rowspan="1" title="Arya Stark" tabindex="-1" style="--width: 160px;">Arya Stark</div><div role="none" class="MuiDataGrid-cell MuiDataGrid-cellEmpty"></div></div><div data-id="5" data-rowindex="4" role="row" class="MuiDataGrid-row" aria-rowindex="6" aria-selected="false" style="max-height: 52px; min-height: 52px; --height: 52px;"><div role="none" class="MuiDataGrid-cellOffsetLeft" style="width: 0px;"></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textCenter MuiDataGrid-cellCheckbox MuiDataGrid-cell--flex" role="gridcell" data-field="__check__" data-colindex="0" aria-colindex="1" aria-colspan="1" aria-rowspan="1" tabindex="-1" style="--width: 50px;"><span class="xo"><input tabindex="-1" data-indeterminate="false" aria-label="Select row" class="xp" type="checkbox" style=""><svg class="xn" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="id" data-colindex="1" aria-colindex="2" aria-colspan="1" aria-rowspan="1" title="5" tabindex="-1" style="--width: 70px;">5</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="firstName" data-colindex="2" aria-colindex="3" aria-colspan="1" aria-rowspan="1" title="Daenerys" tabindex="-1" style="--width: 130px;">Daenerys</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="gridcell" data-field="lastName" data-colindex="3" aria-colindex="4" aria-colspan="1" aria-rowspan="1" title="Targaryen" tabindex="-1" style="--width: 130px;">Targaryen</div><div class="MuiDataGrid-cell MuiDataGrid-cell--textRight" role="gridcell" data-field="age" data-colindex="4" aria-colindex="5" aria-colspan="1" aria-rowspan="1" title="" tabindex="-1" style="--width: 90px;"></div><div class="MuiDataGrid-cell MuiDataGrid-cell--textLeft" role="rowheader" data-field="fullName" data-colindex="5" aria-colindex="6" aria-colspan="1" aria-rowspan="1" title="Daenerys Targaryen" tabindex="-1" style="--width: 160px;">Daenerys Targaryen</div><div role="none" class="MuiDataGrid-cell MuiDataGrid-cellEmpty"></div></div></div><div role="presentation" style="width: auto; height: 260px; flex: 0 0 auto;"></div><div class="MuiDataGrid-filler xu" role="none" style="height: 0px; --rowBorderColor: var(--DataGrid-rowBorderColor);"><div class="xv"></div></div><div class="xf" role="none"></div></div></div></div></div><div class="MuiDataGrid-withBorderColor xg"><div></div><div class="xh"><div class="MuiToolbar-root xi"><div class="xj"></div><p id="_r_2_" class="MuiTablePagination-selectLabel xk">Rows per page:</p><div class="MuiInputBase-root MuiTablePagination-select MuiTablePagination-input xl"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_2_" id="_r_1_" class="MuiSelect-select MuiTablePagination-select x0">5</div><svg class="xm" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="xk">1–5 of 9</p><div class="MuiTablePagination-actions"><span class="Mui-disabled Mui-disabled x1" aria-label="Go to previous page" data-mui-pagination-action="previous" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xn" aria-hidden="true" viewBox="0 0 24 24"><path d="M15.41 16.09l-4.58-4.59 4.58-4.59L14 5.5l-6 6 6 6z"></path></svg></span><span class="x1" aria-label="Go to next page" data-mui-pagination-action="next" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xn" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.59 16.34l4.58-4.59-4.58-4.59L10 5.75l6 6-6 6z"></path></svg></span></div></div></div></div></div><style href="/MuiDataGridVariables-2677367168">.MuiDataGridVariables-2677367168{--DataGrid-t-spacing-unit:var(--mui-spacing);--DataGrid-t-color-border-base:var(--mui-palette-TableCell-border);--DataGrid-t-color-background-base:var(--mui-palette-background-paper);--DataGrid-t-color-background-overlay:var(--mui-palette-background-paper);--DataGrid-t-color-background-backdrop:rgba(var(--mui-palette-background-defaultChannel) / calc(var(--mui-palette-action-disabledOpacity)));--DataGrid-t-color-foreground-base:var(--mui-palette-text-primary);--DataGrid-t-color-foreground-muted:var(--mui-palette-text-secondary);--DataGrid-t-color-foreground-accent:var(--mui-palette-primary-dark);--DataGrid-t-color-foreground-disabled:var(--mui-palette-text-disabled);--DataGrid-t-color-foreground-error:var(--mui-palette-error-dark);--DataGrid-t-color-interactive-hover:var(--mui-palette-action-hover);--DataGrid-t-color-interactive-hover-opacity:var(--mui-palette-action-hoverOpacity);--DataGrid-t-color-interactive-focus:rgba(from var(--mui-palette-primary-main) r g b / 1);--DataGrid-t-color-interactive-focus-opacity:var(--mui-palette-action-focusOpacity);--DataGrid-t-color-interactive-disabled:rgba(from var(--mui-palette-action-disabled) r g b / 1);--DataGrid-t-color-interactive-disabled-opacity:var(--mui-palette-action-disabledOpacity);--DataGrid-t-color-interactive-selected:var(--mui-palette-primary-main);--DataGrid-t-color-interactive-selected-opacity:var(--mui-palette-action-selectedOpacity);--DataGrid-t-header-background-base:var(--mui-palette-background-paper);--DataGrid-t-cell-background-pinned:var(--mui-palette-background-paper);--DataGrid-t-radius-base:var(--mui-shape-borderRadius);--DataGrid-t-typography-font-family-base:"Roboto", "Helvetica", "Arial", sans-serif;--DataGrid-t-typography-font-weight-light:300;--DataGrid-t-typography-font-weight-regular:400;--DataGrid-t-typography-font-weight-medium:500;--DataGrid-t-typography-font-weight-bold:700;--DataGrid-t-typography-font-body:var(--mui-font-body2);--DataGrid-t-typography-font-small:var(--mui-font-caption);--DataGrid-t-typography-font-large:var(--mui-font-body1);--DataGrid-t-transition-easing-ease-in:cubic-bezier(0.4, 0, 1, 1);--DataGrid-t-transition-easing-ease-out:cubic-bezier(0.0, 0, 0.2, 1);--DataGrid-t-transition-easing-ease-in-out:cubic-bezier(0.4, 0, 0.2, 1);--DataGrid-t-transition-duration-short:200ms;--DataGrid-t-transition-duration-base:250ms;--DataGrid-t-transition-duration-long:300ms;--DataGrid-t-shadow-base:var(--mui-shadows-2);--DataGrid-t-shadow-overlay:var(--mui-shadows-8);--DataGrid-t-z-index-panel:var(--mui-zIndex-modal);--DataGrid-t-z-index-menu:var(--mui-zIndex-modal);--DataGrid-t-z-index-modal:var(--mui-zIndex-modal);}</style></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--mui-shadows-8:0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12);--mui-zIndex-modal:1300;--mui-font-body1:400 1rem/1.5 "Roboto","Helvetica","Arial",sans-serif;--mui-font-body2:400 0.875rem/1.43 "Roboto","Helvetica","Arial",sans-serif;--mui-font-caption:400 0.75rem/1.66 "Roboto","Helvetica","Arial",sans-serif}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-dark:#1565c0;--mui-palette-error-dark:#c62828;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-background-defaultChannel:255 255 255;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-action-hover:rgba(0,0,0,0.04);--mui-palette-action-hoverOpacity:0.04;--mui-palette-action-selectedOpacity:0.08;--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledOpacity:0.38;--mui-palette-action-focusOpacity:0.12;--mui-palette-TableCell-border:rgba(224,224,224,1);--mui-opacity-inputPlaceholder:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-dark:#42a5f5;--mui-palette-error-dark:#d32f2f;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-background-defaultChannel:18 18 18;--mui-palette-action-active:#fff;--mui-palette-action-hover:rgba(255,255,255,0.08);--mui-palette-action-hoverOpacity:0.08;--mui-palette-action-selectedOpacity:0.16;--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledOpacity:0.38;--mui-palette-action-focusOpacity:0.12;--mui-palette-TableCell-border:rgba(81,81,81,1);--mui-opacity-inputPlaceholder:0.5;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.MuiInputBase-root:has(> .x0){--_endAdornment:0px}.MuiInputBase-root:has(> .x0){--_caret:24px}.MuiInputBase-root:has(> .x0 ~ .MuiInputAdornment-root){--_endAdornment:28px}.x1,.x3,.x4,.xo{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent}.x1,.x3,.x4{border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto}.x1{font-size:1.5rem;padding:8px;border-radius:50%;color:inherit}.x3,.x4{border-radius:50%;color:var(--mui-palette-action-active);padding:5px;font-size:1.125rem}.xo{border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x2{--unstable_DataGrid-radius:var(--DataGrid-t-radius-base);--unstable_DataGrid-headWeight:var(--DataGrid-t-typography-font-weight-medium);--DataGrid-rowBorderColor:var(--DataGrid-t-color-border-base);--DataGrid-hasScrollX:0;--DataGrid-hasScrollY:0;--DataGrid-scrollbarSize:10px;--DataGrid-rowWidth:0px;--DataGrid-headersTotalHeight:0px;--DataGrid-horizontalFiller:0px;flex:1 1 0%;box-sizing:border-box;position:relative;border-radius:var(--unstable_DataGrid-radius);background-color:var(--DataGrid-t-color-background-base);color:var(--DataGrid-t-color-foreground-base);font:var(--DataGrid-t-typography-font-body);height:100%;min-height:0px;display:flex;min-width:0px;flex-direction:column;overflow:hidden;transform:translate(0px,0px);border:0px solid}.MuiDataGridVariables-2677367168{--DataGrid-t-spacing-unit:var(--mui-spacing);--DataGrid-t-color-border-base:var(--mui-palette-TableCell-border);--DataGrid-t-color-background-base:var(--mui-palette-background-paper);--DataGrid-t-color-foreground-base:var(--mui-palette-text-primary);--DataGrid-t-color-interactive-focus:rgba(from var(--mui-palette-primary-main) r g b / 1);--DataGrid-t-header-background-base:var(--mui-palette-background-paper);--DataGrid-t-radius-base:var(--mui-shape-borderRadius);--DataGrid-t-typography-font-weight-medium:500;--DataGrid-t-typography-font-body:var(--mui-font-body2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x5{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);height:400px;width:100%}.x6,.xv{flex-grow:1}.x6{position:relative;overflow:hidden;display:flex;flex-direction:column}.xv{border-top:1px solid var(--rowBorderColor)}.x7,.xe,.xp{position:absolute}.x7{top:var(--DataGrid-headersTotalHeight);left:0;width:calc(100% - (var(--DataGrid-hasScrollY) * var(--DataGrid-scrollbarSize)))}.xe{display:flex;flex-direction:column}.xp{opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x8,.xi{position:relative}.x8{height:100%;flex-grow:1;overflow:scroll;display:flex;flex-direction:column;scrollbar-width:none;z-index:0}.xi{display:flex;align-items:center;padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing));min-height:56px;min-height:52px;padding-right:2px}.x9{flex:1 0 auto;display:flex;flex-direction:column}.xa{display:contents}.xb,.xf{position:sticky;z-index:40}.xb{top:0}.xf{bottom:calc(var(--DataGrid-hasScrollX) * var(--DataGrid-scrollbarSize))}.xd,.xc,.xg,.xr,.xu{display:flex}.xc{flex-direction:column;border-top-left-radius:var(--unstable_DataGrid-radius);border-top-right-radius:var(--unstable_DataGrid-radius)}.xg{justify-content:space-between;align-items:center;min-height:52px;border-top:1px solid}.xr{visibility:hidden;width:0}.xu{flex-direction:row;width:var(--DataGrid-rowWidth);box-sizing:border-box}.xh{overflow:auto;color:var(--mui-palette-text-primary);font-size:0.875rem;max-height:calc(100% + 1px);flex-grow:1}.xj{flex:1 1 100%}.xk,.xl{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xk{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;flex-shrink:0}.xl{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;color:inherit;font-size:inherit;flex-shrink:0;margin-right:32px;margin-left:8px}.x0{-moz-appearance:none;-webkit-appearance:none;border-radius:0;font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.xn,.xm,.xs,.xt{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor}.xn,.xm{font-size:1.5rem}.xm{position:absolute;right:0;top:calc(50% - .5em);color:var(--mui-palette-action-active)}.xs{font-size:1.25rem}.xt{font-size:inherit}.xq{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:var(--unstable_DataGrid-headWeight);line-height:normal}.x2 .MuiDataGrid-row{--rowBorderColor:var(--DataGrid-rowBorderColor);display:flex;position:relative;width:var(--DataGrid-rowWidth);break-inside:avoid}.x2 .MuiDataGrid-row.MuiDataGrid-row--firstVisible{--rowBorderColor:transparent}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x8::-webkit-scrollbar{display:none}@supports (-webkit-touch-callout: none){.x8{scrollbar-width:auto}.x8::-webkit-scrollbar{display:block}}.xh:last-child{padding:0}.xh .MuiTablePagination-selectLabel{display:none}@media (min-width:600px){.xh .MuiTablePagination-selectLabel{display:block}}.xh .MuiTablePagination-input{display:none}@media (min-width:600px){.xh .MuiTablePagination-input{display:inline-flex}}.xh .MuiToolbar-root{min-height:51px}@media (min-width:600px){.xi{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (min-width:0px){@media (orientation: landscape){.xi{min-height:48px}}}@media (min-width:600px){.xi{min-height:64px}}@media (min-width:0px) and (orientation: landscape){.xi{min-height:52px}}@media (min-width:600px){.xi{min-height:52px;padding-right:2px}}.xi .MuiTablePagination-actions{flex-shrink:0;margin-left:20px}.xl.Mui-disabled{color:var(--mui-palette-text-disabled)}.xl .MuiTablePagination-select{padding-left:8px;padding-right:24px;text-align:right;text-align-last:right}.x0[multiple]{height:auto}.x0:not([multiple]) option,.x0:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x0.x0.x0{padding-right:calc(var(--_caret,24px) + var(--_endAdornment,0px));min-width:16px}.x0.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x0::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x0:invalid{box-shadow:none}.x0::-webkit-search-decoration{-webkit-appearance:none}.x0.Mui-disabled{opacity:1;-webkit-text-fill-color:var(--mui-palette-text-disabled)}.x0:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xm.Mui-disabled{color:var(--mui-palette-action-disabled)}.x1.Mui-disabled{background-color:transparent;color:var(--mui-palette-action-disabled)}.x2 .MuiDataGrid-virtualScroller{overflow-anchor:none}.x2 .MuiDataGrid-main>*:first-child{border-top-left-radius:var(--unstable_DataGrid-radius);border-top-right-radius:var(--unstable_DataGrid-radius)}.x2 .MuiDataGrid-mainContent{display:flex;flex-direction:column;overflow:hidden;flex:1}.x2 .MuiDataGrid-columnHeader,.x2 .MuiDataGrid-cell{padding:0 10px;box-sizing:border-box}.x2 .MuiDataGrid-cell:has(> :where([data-cell-editor="preMounted"]):focus-within){outline:solid var(--DataGrid-t-color-interactive-focus) 1px;outline-offset:-1px}.x2 .MuiDataGrid-cell>[data-cell-editor="preMounted"]{position:absolute;width:0;height:0;overflow:hidden;opacity:0}.x2 .MuiDataGrid-cell>[data-cell-editor="editing"]{display:contents}.x2 .MuiDataGrid-columnHeaderCheckbox,.x2 .MuiDataGrid-cellCheckbox{padding:0;justify-content:center;align-items:center}.x2 .MuiDataGrid-columnHeader{position:relative;display:flex;align-items:center;background-color:var(--DataGrid-t-header-background-base);flex:0 0 auto}.x2 .MuiDataGrid-columnHeader .MuiDataGrid-sortButton{background-color:var(--DataGrid-t-header-background-base)}.x2 .MuiDataGrid-columnHeader:not(.MuiDataGrid-columnHeader--sorted) .MuiDataGrid-sortButton{opacity:0}.x2 .MuiDataGrid-columnHeaderTitleContainer{display:flex;align-items:center;gap:calc(var(--DataGrid-t-spacing-unit) * 0.25);min-width:0;flex:1;white-space:nowrap;overflow:hidden}.x2 .MuiDataGrid-columnHeaderTitleContainerContent{overflow:hidden;display:flex;align-items:center}.x2 .MuiDataGrid-sortIcon{font-size:inherit}.x2 .MuiDataGrid-columnHeader--alignCenter .MuiDataGrid-columnHeaderTitleContainer{justify-content:center}.x2 .MuiDataGrid-columnHeader--alignRight .MuiDataGrid-columnHeaderDraggableContainer,.x2 .MuiDataGrid-columnHeader--alignRight .MuiDataGrid-columnHeaderTitleContainer{flex-direction:row-reverse}.x2 .MuiDataGrid-columnHeader--alignCenter .MuiDataGrid-menuIcon{margin-left:auto}.x2 .MuiDataGrid-columnHeader--alignRight .MuiDataGrid-menuIcon{margin-right:auto;margin-left:-5px}.x2 .MuiDataGrid-columnSeparator{position:absolute;overflow:hidden;z-index:30;display:flex;flex-direction:column;justify-content:center;align-items:center;max-width:10px;color:var(--DataGrid-t-color-border-base)}.x2 .MuiDataGrid-columnHeaders{width:var(--DataGrid-rowWidth);background-color:var(--DataGrid-t-header-background-base)}.x2 .MuiDataGrid-columnSeparator--sideRight{right:-5px}.x2 .MuiDataGrid-iconSeparator{color:inherit}.x2 .MuiDataGrid-menuIcon{width:0;visibility:hidden;font-size:20px;margin-right:-5px;display:flex;align-items:center}.x2 .MuiDataGrid-row--borderBottom .MuiDataGrid-columnHeader,.x2 .MuiDataGrid-row--borderBottom .MuiDataGrid-filler,.x2 .MuiDataGrid-row--borderBottom .MuiDataGrid-scrollbarFiller{border-bottom:1px solid var(--DataGrid-rowBorderColor)}.x2 .MuiDataGrid-row--borderBottom .MuiDataGrid-cell{border-bottom:1px solid var(--rowBorderColor)}.x2 .MuiDataGrid-cell{flex:0 0 auto;height:var(--height);width:var(--width);line-height:calc(var(--height) - 1px);box-sizing:border-box;border-top:1px solid var(--rowBorderColor);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.x2 .MuiDataGrid-cellEmpty{flex:1;padding:0;height:unset}.x2 .MuiDataGrid-withBorderColor{border-color:var(--DataGrid-t-color-border-base)}.x2 .MuiDataGrid-cell--flex{display:flex;align-items:center;line-height:inherit}.x2 .MuiDataGrid-cell--textLeft{text-align:left;justify-content:flex-start}.x2 .MuiDataGrid-cell--textRight{text-align:right;justify-content:flex-end}.x2 .MuiDataGrid-cell--textCenter{text-align:center;justify-content:center}.x2 .MuiDataGrid-cellOffsetLeft{flex:0 0 auto;display:inline-block}.x2 .MuiDataGrid-columnHeaderDraggableContainer{display:flex;width:100%;height:100%}@media (any-pointer: coarse){.x2 .MuiDataGrid-columnHeaderDraggableContainer[draggable="true"]{-webkit-touch-callout:none}}.x2 .MuiDataGrid-columnHeaders .MuiDataGrid-scrollbarFiller{background-color:var(--DataGrid-t-header-background-base)}.x2 .MuiDataGrid-scrollbarFiller{min-width:calc(var(--DataGrid-hasScrollY) * var(--DataGrid-scrollbarSize));align-self:stretch;background-color:var(--DataGrid-t-header-background-base)}.x2 .MuiDataGrid-filler{flex:1 0 auto}.x2 .MuiDataGrid-filler--horizontal{width:var(--DataGrid-horizontalFiller)}.x2 .MuiDataGrid-columnHeaders .MuiDataGrid-filler{background-color:var(--DataGrid-t-header-background-base)}.xo.Mui-disabled{color:var(--mui-palette-action-disabled)}.x3.Mui-disabled{background-color:transparent;color:var(--mui-palette-action-disabled)}.x4.Mui-disabled{background-color:transparent;color:var(--mui-palette-action-disabled)}</style>
+（WAIのチュートリアル：<https://www.w3.org/WAI/tutorials/tables/>）
+
+### 行と列の見出し（Row and column headers）
+
+見出しのセルは、各行や各列のデータが何かを示します。スクリーンリーダーは、この対応を使い、利用者がテーブルの中を移動するときに文脈を伝えます。
+
+`TableCell`は、`TableHead`の中に置くと自動で`<th>`としてレンダーされますが、`TableBody`の中では`<td>`としてレンダーされます。本体のセルが、その行を特定するラベルを持つ場合は、`component="th"`と`scope="row"`で行見出しとしてレンダーします。
+
+```jsx
+<TableRow>
+  <TableCell component="th" scope="row">
+    {row.name}
+  </TableCell>
+  <TableCell>{row.calories}</TableCell>
+</TableRow>
 ```
 
-```tsx
-<Paper sx={{ height: 400, width: '100%' }}>
-  <DataGrid
-    rows={rows}
-    columns={columns}
-    initialState={{ pagination: { paginationModel } }}
-    pageSizeOptions={[5, 10]}
-    checkboxSelection
-    slots={{ cell: renderRowHeaderCell }}
-    sx={{ border: 0 }}
-  />
-</Paper>
-```
+行見出しには、適当な番号ではなく、人の名前や製品の名前のような意味のある値を選んでください。複数のセルを行見出しにすることもできます。たとえば、テーブルに名の列と姓の列の両方がある場合です。
 
-:::details DataTable.tsx（コードの全体、62行）
-```tsx:DataTable.tsx
-import { DataGrid, GridCell } from '@mui/x-data-grid';
-import type { GridCellProps, GridColDef } from '@mui/x-data-grid';
+Data Gridは、ネイティブのテーブルの要素ではなく、ARIAのロールを使います。行見出しの列の示し方は、[Data Gridの行見出しのガイド](https://mui.com/x/react-data-grid/accessibility/#row-headers)を参照してください。
+
+### キャプション（Caption）
+
+キャプションは、テーブルの見出しのように働きます。ほとんどのスクリーンリーダーは、キャプションの内容を読み上げます。キャプションは、利用者がテーブルを見つけ、何についてのテーブルかを理解し、読むかどうかを決めるのに役立ちます。
+
+デモ「AccessibleTable」（[公式サイトで動きを見る](https://mui.com/material-ui/react-table/#caption)）
+
+![デモ「AccessibleTable」の画面](/images/mui-complete-manual/components/table/AccessibleTable.png =700x)
+
+:::details AccessibleTable.tsx（コード、55行）
+```tsx:AccessibleTable.tsx
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 
-const columns: GridColDef[] = [
-  { field: 'id', headerName: 'ID', width: 70 },
-  { field: 'firstName', headerName: 'First name', width: 130 },
-  { field: 'lastName', headerName: 'Last name', width: 130 },
-  {
-    field: 'age',
-    headerName: 'Age',
-    type: 'number',
-    width: 90,
-  },
-  {
-    field: 'fullName',
-    headerName: 'Full name',
-    description: 'This column has a value getter and is not sortable.',
-    sortable: false,
-    width: 160,
-    valueGetter: (value, row) => `${row.firstName || ''} ${row.lastName || ''}`,
-  },
-];
-
-const rows = [
-  { id: 1, lastName: 'Snow', firstName: 'Jon', age: 35 },
-  { id: 2, lastName: 'Lannister', firstName: 'Cersei', age: 42 },
-  { id: 3, lastName: 'Lannister', firstName: 'Jaime', age: 45 },
-  { id: 4, lastName: 'Stark', firstName: 'Arya', age: 16 },
-  { id: 5, lastName: 'Targaryen', firstName: 'Daenerys', age: null },
-  { id: 6, lastName: 'Melisandre', firstName: null, age: 150 },
-  { id: 7, lastName: 'Clifford', firstName: 'Ferrara', age: 44 },
-  { id: 8, lastName: 'Frances', firstName: 'Rossini', age: 36 },
-  { id: 9, lastName: 'Roxie', firstName: 'Harvey', age: 65 },
-];
-
-const paginationModel = { page: 0, pageSize: 5 };
-
-function renderRowHeaderCell(props: GridCellProps) {
-  return (
-    <GridCell
-      {...props}
-      role={props.column.field === 'fullName' ? 'rowheader' : 'gridcell'}
-    />
-  );
+function createData(
+  name: string,
+  calories: number,
+  fat: number,
+  carbs: number,
+  protein: number,
+) {
+  return { name, calories, fat, carbs, protein };
 }
 
-export default function DataTable() {
+const rows = [
+  createData('Frozen yoghurt', 159, 6.0, 24, 4.0),
+  createData('Ice cream sandwich', 237, 9.0, 37, 4.3),
+  createData('Eclair', 262, 16.0, 24, 6.0),
+];
+
+export default function AccessibleTable() {
   return (
-    <Paper sx={{ height: 400, width: '100%' }}>
-      <DataGrid
-        rows={rows}
-        columns={columns}
-        initialState={{ pagination: { paginationModel } }}
-        pageSizeOptions={[5, 10]}
-        checkboxSelection
-        slots={{ cell: renderRowHeaderCell }}
-        sx={{ border: 0 }}
-      />
-    </Paper>
+    <TableContainer component={Paper}>
+      <Table sx={{ minWidth: 650 }} aria-label="caption table">
+        <caption>A basic table example with a caption</caption>
+        <TableHead>
+          <TableRow>
+            <TableCell>Dessert (100g serving)</TableCell>
+            <TableCell align="right">Calories</TableCell>
+            <TableCell align="right">Fat&nbsp;(g)</TableCell>
+            <TableCell align="right">Carbs&nbsp;(g)</TableCell>
+            <TableCell align="right">Protein&nbsp;(g)</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {rows.map((row) => (
+            <TableRow key={row.name}>
+              <TableCell component="th" scope="row">
+                {row.name}
+              </TableCell>
+              <TableCell align="right">{row.calories}</TableCell>
+              <TableCell align="right">{row.fat}</TableCell>
+              <TableCell align="right">{row.carbs}</TableCell>
+              <TableCell align="right">{row.protein}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
   );
 }
 ```
 :::
+
+# APIリファレンス
+
+## Table API
+
+ReactのTableコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import Table from '@mui/material/Table';
+// or
+import { Table } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | 表の内容です。ふつうはTableHeadとTableBodyです。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| padding | 'checkbox'\| 'none'\| 'normal' | 'normal' | TableCellがTableのpaddingを引き継げるようにします。 |
+| size | 'medium'\| 'small'\| string | 'medium' | TableCellがTableのsizeを引き継げるようにします。 |
+| stickyHeader | bool | false | ヘッダーを貼り付けた状態（sticky）にします。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTable`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiTable-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiTable-stickyHeader | stickyHeader | stickyHeader={true}の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Table/Table.js)を見ることを検討してください。
+
+## TableBody API
+
+ReactのTableBodyコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import TableBody from '@mui/material/TableBody';
+// or
+import { TableBody } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | コンポーネントの中身です。通常はTableRowです。 |
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-1)を参照してください。 |
+| component | elementType | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTableBody`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiTableBody-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TableBody/TableBody.js)を見ることを検討してください。
+
+## TableCell API
+
+ReactのTableCellコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import TableCell from '@mui/material/TableCell';
+// or
+import { TableCell } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+このコンポーネントは、親のcontextがヘッダーの場合は`<th>`要素を、それ以外の場合は`<td>`要素を描画します。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| align | 'center'\| 'inherit'\| 'justify'\| 'left'\| 'right' | 'inherit' | 表のセルの内容のtext-alignを設定します。金額や一般に数値の欄は「右寄せにするべきです」。そうすると、小数点の位置を気にせずに頭の中で手早く足し合わせられます。 |
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-2)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| padding | 'checkbox'\| 'none'\| 'normal' | \- | セルに当てるpaddingを設定します。このpropの既定値は、親のTableコンポーネントから引き継いだ値（'default'）です。 |
+| scope | string | \- | scope属性を設定します。 |
+| size | 'medium'\| 'small'\| string | \- | セルの大きさを指定します。このpropの既定値は、親のTableコンポーネントから引き継いだ値（'medium'）です。 |
+| sortDirection | 'asc'\| 'desc'\| false | \- | aria-sortの方向を設定します。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'body'\| 'footer'\| 'head'\| string | \- | セルの種類を指定します。このpropの既定値は、親のTableHead、TableBody、TableFooterのコンポーネントから引き継いだ値です。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTableCell`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiTableCell-alignCenter | alignCenter | align="center"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-alignJustify | alignJustify | align="justify"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-alignLeft | alignLeft | align="left"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-alignRight | alignRight | align="right"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-body | body | variant="body"またはcontext.table.bodyの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-footer | footer | variant="footer"またはcontext.table.footerの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-head | head | variant="head"またはcontext.table.headの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-paddingCheckbox | paddingCheckbox | padding="checkbox"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-paddingNone | paddingNone | padding="none"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-sizeMedium | sizeMedium | size="medium"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-sizeSmall | sizeSmall | size="small"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableCell-stickyHeader | stickyHeader | context.table.stickyHeader={true}の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TableCell/TableCell.js)を見ることを検討してください。
+
+## TableContainer API
+
+ReactのTableContainerコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import TableContainer from '@mui/material/TableContainer';
+// or
+import { TableContainer } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | コンポーネントの内容です。ふつうはTableです。 |
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-3)を参照してください。 |
+| component | elementType | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTableContainer`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiTableContainer-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TableContainer/TableContainer.js)を見ることを検討してください。
+
+## TableFooter API
+
+ReactのTableFooterコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import TableFooter from '@mui/material/TableFooter';
+// or
+import { TableFooter } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | コンポーネントの中身です。通常はTableRowです。 |
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-4)を参照してください。 |
+| component | elementType | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTableFooter`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiTableFooter-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TableFooter/TableFooter.js)を見ることを検討してください。
+
+## TableHead API
+
+ReactのTableHeadコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import TableHead from '@mui/material/TableHead';
+// or
+import { TableHead } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | コンポーネントの中身です。通常はTableRowです。 |
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-5)を参照してください。 |
+| component | elementType | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTableHead`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiTableHead-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TableHead/TableHead.js)を見ることを検討してください。
+
+## TablePagination API
+
+ReactのTablePaginationコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Pagination](https://mui.com/material-ui/react-pagination/)
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import TablePagination from '@mui/material/TablePagination';
+// or
+import { TablePagination } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+`TableFooter`の中にページ送りのために置く、`TableCell`を元にしたコンポーネントです。
+
+### Props
+[TableCell](#tablecell-api)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| count\* | integer | \- | 行の総数です。項目の数が分からないサーバーサイドのページネーションを有効にするには、-1を渡します。 |
+| onPageChange\* | func | \- | ページが変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.MouseEvent<HTMLButtonElement> \| null, page: number) => void。event：コールバックのイベントの発生元です。page：選ばれたページです。 |
+| page\* | integer | \- | 現在のページの、0から数えるインデックスです。 |
+| rowsPerPage\* | integer | \- | 1ページの行数です。-1にすると、すべての行を表示します。 |
+| ActionsComponent | elementType | TablePaginationActions | アクションの表示に使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-6)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| disabled | bool | false | trueの場合、コンポーネントは無効になります。 |
+| getItemAriaLabel | func | function defaultGetAriaLabel(type) { return \`Go to ${type} page\`; } | 現在のページを分かりやすく表す文字列を返す関数を受け取ります。スクリーンリーダーの利用者にとって重要です。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。シグネチャ:function(type: string) => string。type：書式を整えるリンクまたはボタンの種類（'first' \| 'last' \| 'next' \| 'previous'）です。 |
+| labelDisplayedRows | func | function defaultLabelDisplayedRows({ from, to, count }) { return \`${formatNumber(from)}–${formatNumber(to)} of ${count !== -1 ? formatNumber(count) : \`more than ${formatNumber(to)}\`}\`; } | 表示している行のラベルをカスタマイズします。{ from, to, count, page }のオブジェクトを引数に呼ばれます。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。 |
+| labelRowsPerPage | node | 'Rows per page:' | 1ページの行数のラベルをカスタマイズします。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。 |
+| onRowsPerPageChange | func | \- | 1ページの行数が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.ChangeEvent<HTMLTextAreaElement \| HTMLInputElement>) => void。event：コールバックのイベントの発生元です。 |
+| rowsPerPageOptions | Array<number\| { label: string, value: number }> | \[10, 25, 50, 100\] | 1ページの行数を選ぶセレクトの選択肢をカスタマイズします。選択肢が2つより少ない場合、セレクトは表示されません。すべての行を表示する選択肢には、値に-1を使い、独自のラベルを付けます。 |
+| showFirstButton | bool | false | trueの場合、最初のページへのボタンを表示します。 |
+| showLastButton | bool | false | trueの場合、最後のページへのボタンを表示します。 |
+| slotProps | { actions?: { firstButton?: object, firstButtonIcon?: object, lastButton?: object, lastButtonIcon?: object, nextButton?: object, nextButtonIcon?: object, previousButton?: object, previousButtonIcon?: object }, displayedRows?: func\| object, menuItem?: func\| object, root?: func\| object, select?: object, selectLabel?: func\| object, spacer?: func\| object, toolbar?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { actions?: { firstButton?: elementType, firstButtonIcon?: elementType, lastButton?: elementType, lastButtonIcon?: elementType, nextButton?: elementType, nextButtonIcon?: elementType, previousButton?: elementType, previousButtonIcon?: elementType }, displayedRows?: elementType, menuItem?: elementType, root?: elementType, select?: elementType, selectLabel?: elementType, spacer?: elementType, toolbar?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、TablePaginationでも[TableCell](#tablecell-api)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTablePagination`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiTablePagination-root | TableCell | rootスロットを描画するコンポーネントです。このコンポーネントに求められる条件は[このガイド](https://mui.com/material-ui/api/table-cell/#props)を参照してください。 |
+| toolbar | .MuiTablePagination-toolbar | Toolbar | toolbarスロットを描画するコンポーネントです。このコンポーネントに求められる条件は[このガイド](https://mui.com/material-ui/api/toolbar/#props)を参照してください。 |
+| spacer | .MuiTablePagination-spacer | 'div' | spacerスロットを描画するタグです。 |
+| selectLabel | .MuiTablePagination-selectLabel | 'p' | selectLabelスロットを描画するタグです。 |
+| select | .MuiTablePagination-select | Select | selectスロットをレンダーするコンポーネントです。[このガイドに沿って](https://mui.com/material-ui/api/select/#props)、このコンポーネントの要件を確かめてください。 |
+| menuItem | .MuiTablePagination-menuItem | MenuItem | selectスロットをレンダーするコンポーネントです。[このガイドに沿って](https://mui.com/material-ui/api/menu-item/#props)、このコンポーネントの要件を確かめてください。 |
+| displayedRows | .MuiTablePagination-displayedRows | 'p' | displayedRowsスロットを描画するタグです。 |
+| actions | .MuiTablePagination-actions |  | actionsスロットに渡すスロットです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiTablePagination-input | input | Selectコンポーネントのルート要素に適用されるスタイルです。 |
+| .MuiTablePagination-selectIcon | selectIcon | Selectコンポーネントのiconのクラスに適用されるスタイルです。 |
+| .MuiTablePagination-selectRoot | selectRoot | Selectコンポーネントのルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TablePagination/TablePagination.js)を見ることを検討してください。
+
+## TablePaginationActions API
+
+ReactのTablePaginationActionsコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Pagination](https://mui.com/material-ui/react-pagination/)
+
+### インポート（Import）
+```jsx
+import TablePaginationActions from '@mui/material/TablePaginationActions';
+// or
+import { TablePaginationActions } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| count\* | number | \- | 行の総数です。\-1は総数が分からないこと（サーバーサイドのページネーション）を表します。このとき、次のページへのボタンは有効のままで、最後のページへのボタンは無効になります。 |
+| getItemAriaLabel\* | func | \- | 現在のページを分かりやすく表す文字列を返す関数を受け取ります。スクリーンリーダーの利用者にとって重要です。多言語対応には、用意されている[翻訳](https://mui.com/material-ui/guides/localization/)を使えます。シグネチャ:function(type: string) => string。type：書式を整えるリンクまたはボタンの種類（'first' \| 'last' \| 'next' \| 'previous'）です。 |
+| onPageChange\* | func | \- | ページが変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.MouseEvent<HTMLButtonElement> \| null, page: number) => void。event：コールバックのイベントの発生元です。page：選ばれたページです。 |
+| page\* | number | \- | 現在のページの、0から数えるインデックスです。 |
+| rowsPerPage\* | number | \- | 1ページの行数です。\-1は、すべての行を1ページに表示することを表します。 |
+| showFirstButton\* | bool | \- | trueの場合、最初のページへのボタンを表示します。 |
+| showLastButton\* | bool | \- | trueの場合、最後のページへのボタンを表示します。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-7)を参照してください。 |
+| disabled | bool | false | trueの場合、コンポーネントは無効になります。 |
+| slotProps | { firstButton?: object, firstButtonIcon?: object, lastButton?: object, lastButtonIcon?: object, nextButton?: object, nextButtonIcon?: object, previousButton?: object, previousButtonIcon?: object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { firstButton?: elementType, firstButtonIcon?: elementType, lastButton?: elementType, lastButtonIcon?: elementType, nextButton?: elementType, nextButtonIcon?: elementType, previousButton?: elementType, previousButtonIcon?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTablePaginationActions`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| firstButton |  | IconButton | 最初のページへのボタンを描画するコンポーネントです。 |
+| lastButton |  | IconButton | 最後のページへのボタンを描画するコンポーネントです。 |
+| nextButton |  | IconButton | 次へのボタンを描画するコンポーネントです。 |
+| previousButton |  | IconButton | 前へのボタンを描画するコンポーネントです。 |
+| firstButtonIcon |  | FirstPageIcon | 最初のページへのボタンのアイコンを描画するコンポーネントです。 |
+| lastButtonIcon |  | LastPageIcon | 最後のページへのボタンのアイコンを描画するコンポーネントです。 |
+| nextButtonIcon |  | KeyboardArrowRight | 次へのボタンのアイコンを描画するコンポーネントです。 |
+| previousButtonIcon |  | KeyboardArrowLeft | 前へのボタンのアイコンを描画するコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiTablePaginationActions-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TablePaginationActions/TablePaginationActions.js)を見ることを検討してください。
+
+## TableRow API
+
+ReactのTableRowコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import TableRow from '@mui/material/TableRow';
+// or
+import { TableRow } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+親のmaterialの表の要素（head、bodyなど）に応じて、行の高さを自動で動的に設定します。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | TableCellのような、<tr>の子要素として正しいものにしてください。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-8)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| hover | bool | false | trueの場合、ホバーしたときに表の行に陰影を付けます。 |
+| selected | bool | false | trueの場合、表の行に選ばれた状態の陰影を付けます。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTableRow`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-selected |  | selected={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiTableRow-footer | footer | テーブルがvariant="footer"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableRow-head | head | テーブルがvariant="head"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableRow-hover | hover | hover={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiTableRow-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TableRow/TableRow.js)を見ることを検討してください。
+
+## TableSortLabel API
+
+ReactのTableSortLabelコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Table](https://mui.com/material-ui/react-table/)
+
+### インポート（Import）
+```jsx
+import TableSortLabel from '@mui/material/TableSortLabel';
+// or
+import { TableSortLabel } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+列の並べ替えのために`TableCell`の中に置く、ボタンを元にしたラベルです。
+
+### Props
+[ButtonBase](https://mui.com/material-ui/api/button-base/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| active | bool | false | trueの場合、ラベルにアクティブのスタイルを当てます（並べ替えている列ではtrueにします）。 |
+| children | node | \- | ラベルの内容です。矢印は自動で後ろに付きます。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-9)を参照してください。 |
+| direction | 'asc'\| 'desc' | 'asc' | 現在の並べ替えの向きです。 |
+| hideSortIcon | bool | false | activeがfalseのときに並べ替えのアイコンを隠します。 |
+| IconComponent | elementType | ArrowDownwardIcon | 使う並べ替えのアイコンです。 |
+| slotProps | { icon?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { icon?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、TableSortLabelでも[ButtonBase](https://mui.com/material-ui/api/button-base/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTableSortLabel`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiTableSortLabel-root | span | ルートのスロットをレンダーするコンポーネントです。 |
+| icon | .MuiTableSortLabel-icon | ArrowDownwardIcon | iconスロットをレンダーするコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-active |  | active={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiTableSortLabel-directionAsc | directionAsc | direction="asc"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiTableSortLabel-directionDesc | directionDesc | direction="desc"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TableSortLabel/TableSortLabel.js)を見ることを検討してください。

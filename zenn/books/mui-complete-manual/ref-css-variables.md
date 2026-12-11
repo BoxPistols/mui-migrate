@@ -1,15 +1,15 @@
 ---
-title: "カスタマイズ：CSSテーマ変数（1/2）"
+title: "カスタマイズ：CSSテーマ変数"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [CSS theme variables](https://mui.com/material-ui/customization/css-theme-variables/overview/)
 - [CSS theme variables - Usage](https://mui.com/material-ui/customization/css-theme-variables/usage/)
 - [CSS theme variables - Configuration](https://mui.com/material-ui/customization/css-theme-variables/configuration/)
 - [CSS theme variables - Native color](https://mui.com/material-ui/customization/css-theme-variables/native-color/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # CSSのテーマ変数（CSS theme variables）
@@ -641,9 +641,7 @@ createTheme({
 
 デモ「DisableTransitionOnChange」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/configuration/#instant-transition-between-color-schemes)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="MuiInputBase-root x9"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" class="MuiSelect-select x0">System</div><svg class="xa" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><fieldset aria-hidden="true" class="xb"><legend class="xc"><span aria-hidden="true">​</span></legend></fieldset></div><label class="x2"><span class="x3"><span class="x4"><input role="switch" class="MuiSwitch-input x5" type="checkbox" style=""><span class="x6"></span></span><span class="x7"></span></span><span class="x8">Disable transition</span></label></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#000;--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-palette-Switch-defaultColor:var(--mui-palette-common-white,#fff);--mui-opacity-inputPlaceholder:0.42;--mui-opacity-switchTrack:0.38;color-scheme:light}:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#000;--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-palette-Switch-defaultColor:var(--mui-palette-common-white,#fff);--mui-opacity-inputPlaceholder:0.42;--mui-opacity-switchTrack:0.38;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#fff;--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:#fff;--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-palette-Switch-defaultColor:var(--mui-palette-grey-300,#e0e0e0);--mui-opacity-inputPlaceholder:0.5;--mui-opacity-switchTrack:0.3;color-scheme:dark}.MuiInputBase-root:has(> .x0){--_endAdornment:0px}.MuiInputBase-root:has(> .x0){--_caret:32px}.MuiInputBase-root:has(> .x0 ~ .MuiInputAdornment-root){--_endAdornment:28px}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:flex;flex-direction:column;width:100%;border-radius:4px;padding:calc(2 * var(--mui-spacing));gap:calc(2 * var(--mui-spacing));display:flex;justify-content:center;align-items:center;background-color:var(--mui-palette-background-default);color:var(--mui-palette-text-primary)}.x2,.x4,.x3{display:inline-flex}.x2,.x4{align-items:center}.x2{vertical-align:middle;margin-left:-11px;margin-right:16px}.x4{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;position:absolute;top:0;left:0;z-index:1;color:var(--mui-palette-Switch-defaultColor)}.x3{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.x5{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x6{box-shadow:var(--mui-shadows-1);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.x7{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:var(--mui-palette-common-onBackground);opacity:var(--mui-opacity-switchTrack)}.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x9{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:var(--mui-shape-borderRadius);min-width:120px}.x0{-moz-appearance:none;-webkit-appearance:none;border-radius:0;border-radius:var(--mui-shape-borderRadius);font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px}.xa{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem;position:absolute;right:0;top:calc(50% - .5em);color:var(--mui-palette-action-active);right:7px}.xb{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.xc{float:unset;width:auto;overflow:hidden;padding:0;line-height:11px;max-width:0}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4 .MuiSwitch-input{left:-100%;width:300%}@media (forced-colors: active){.x7{box-sizing:border-box;border:1px solid ButtonBorder}}.x0[multiple]{height:auto}.x0:not([multiple]) option,.x0:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x0.x0.x0{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x0.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x0::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x0:invalid{box-shadow:none}.x0::-webkit-search-decoration{-webkit-appearance:none}.x0:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x0:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where(.demo-disable-transition-dark) .x0:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}</style>
-```
+![デモ「DisableTransitionOnChange」の画面](/images/mui-complete-manual/customization/css-theme-variables/DisableTransitionOnChange.png =700x)
 
 :::details DisableTransitionOnChange.tsx（コード、71行）
 ```tsx:DisableTransitionOnChange.tsx
@@ -772,9 +770,7 @@ const theme = createTheme({
 
 デモ「NativeCssColors」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/native-color/#usage)）
 
-```html-embed
-<div class="mui-demo"><div class="x2" style="--Paper-shadow: var(--nativeColor-shadows-1); --Paper-overlay: var(--nativeColor-overlays-1);"><div class="x3"><div class="x4" role="alert" style="--Paper-shadow: var(--nativeColor-shadows-0); --Paper-overlay: var(--nativeColor-overlays-0);"><div class="MuiAlert-icon x5"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x7">This theme uses the <code>oklch</code> color space.</div></div></div><div class="x8"><span class="x0" role="button" style="text-align: center;">Submit</span><span class="x1" role="button" style="text-align: center;">Cancel</span></div></div></div><style>:root{--nativeColor-shape-borderRadius:4px;--nativeColor-shadows-0:none;--nativeColor-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);--nativeColor-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-mui-color-scheme="light"]{--nativeColor-palette-primary-main:#1976d2;--nativeColor-palette-primary-contrastText:oklch(from #1976d2 var(--__l) 0 h / var(--__a));--nativeColor-palette-info-main:#0288d1;--nativeColor-palette-info-light:#03a9f4;--nativeColor-palette-text-primary:rgba(0,0,0,0.87);--nativeColor-palette-background-paper:#fff;--nativeColor-palette-Alert-infoColor:color-mix(in oklch,var(--nativeColor-palette-info-light),#000 60%);--nativeColor-palette-Alert-infoStandardBg:color-mix(in oklch,var(--nativeColor-palette-info-light),#fff 90%);--nativeColor-palette-Alert-infoIconColor:var(--nativeColor-palette-info-main,#0288d1);color-scheme:light}[data-mui-color-scheme="dark"]{--nativeColor-palette-primary-main:#90caf9;--nativeColor-palette-primary-contrastText:oklch(from #90caf9 var(--__l) 0 h / var(--__a));--nativeColor-palette-info-main:#29b6f6;--nativeColor-palette-info-light:#4fc3f7;--nativeColor-palette-text-primary:#fff;--nativeColor-palette-background-paper:#121212;--nativeColor-palette-Alert-infoColor:color-mix(in oklch,var(--nativeColor-palette-info-light),#fff 60%);--nativeColor-palette-Alert-infoStandardBg:color-mix(in oklch,var(--nativeColor-palette-info-light),#000 90%);--nativeColor-palette-Alert-infoIconColor:var(--nativeColor-palette-info-main,#29b6f6);--nativeColor-overlays-0:none;--nativeColor-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}:root{--__l-threshold:0.7;--__l:clamp(0,(l / var(--__l-threshold) - 1) * -infinity,1);--__a:clamp(0.87,(l / var(--__l-threshold) - 1) * -infinity,1)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-outlinedColor:var(--nativeColor-palette-primary-main);--variant-outlinedBorder:oklch(from var(--nativeColor-palette-primary-main) l c h / 0.5);--variant-containedColor:var(--nativeColor-palette-primary-contrastText);--variant-containedBg:var(--nativeColor-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{padding:6px 16px;border:0px;border-radius:var(--nativeColor-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--nativeColor-shadows-2)}.x1{border-radius:var(--nativeColor-shape-borderRadius);padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.x4{background-color:var(--nativeColor-palette-background-paper);color:var(--nativeColor-palette-text-primary);border-radius:var(--nativeColor-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay)}.x2{overflow:hidden}.x4{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px;color:var(--nativeColor-palette-Alert-infoColor);background-color:var(--nativeColor-palette-Alert-infoStandardBg)}.x3{padding:16px}.x5{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.x6{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.x7{padding:8px 0;min-width:0;overflow:auto}.x8{display:flex;align-items:center;padding:8px;justify-content:flex-end}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3:last-child{padding-bottom:24px}.x4 .MuiAlert-icon{color:var(--nativeColor-palette-Alert-infoIconColor)}.x8>:not(style)~:not(style){margin-left:8px}</style>
-```
+![デモ「NativeCssColors」の画面](/images/mui-complete-manual/customization/css-theme-variables/NativeCssColors.png =700x)
 
 ```tsx:NativeCssColors.tsx
 import { ThemeProvider, createTheme } from '@mui/material/styles';
@@ -833,3 +829,461 @@ const theme = createTheme({
   },
 });
 ```
+
+デモ「ModernColorSpaces」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/native-color/#modern-color-spaces)）
+
+![デモ「ModernColorSpaces」の画面](/images/mui-complete-manual/customization/css-theme-variables/ModernColorSpaces.png =700x)
+
+:::details ModernColorSpaces.tsx（コード、64行）
+```tsx:ModernColorSpaces.tsx
+import * as React from 'react';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormLabel from '@mui/material/FormLabel';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+
+export default function ModernColorSpaces() {
+  const colorSpaces = [
+    'color(display-p3 0.7 0.5 0)', // Mud
+    'oklch(0.62 0.25 29)', // Orange
+    'oklab(0.59 0.1 -0.14)', // Purple
+    'hsl(141, 70%, 48%)', // Green
+    'rgb(25, 118, 210)', // Blue
+  ];
+
+  const [selectedColor, setSelectedColor] = React.useState(colorSpaces[0]);
+
+  const theme = React.useMemo(
+    () =>
+      createTheme({
+        cssVariables: {
+          nativeColor: true,
+          cssVarPrefix: 'modern-color-spaces',
+        },
+        palette: {
+          primary: {
+            main: selectedColor,
+          },
+        },
+      }),
+    [selectedColor],
+  );
+
+  return (
+    <Box sx={{ display: 'flex', gap: 3, alignItems: 'center', flexWrap: 'wrap' }}>
+      <FormControl>
+        <FormLabel>Main color</FormLabel>
+        <RadioGroup
+          value={selectedColor}
+          onChange={(event) => setSelectedColor(event.target.value)}
+        >
+          {colorSpaces.map((value) => (
+            <FormControlLabel
+              key={value}
+              value={value}
+              control={<Radio />}
+              label={value}
+            />
+          ))}
+        </RadioGroup>
+      </FormControl>
+
+      <ThemeProvider theme={theme}>
+        <Button variant="contained" size="large">
+          Button
+        </Button>
+      </ThemeProvider>
+    </Box>
+  );
+}
+```
+:::
+
+## 色の変数に別名を付ける（Aliasing color variables）
+
+CSS変数で色を定義している場合は、その値をテーマのパレットのオプションに渡せます。
+
+```js
+const theme = createTheme({
+  cssVariables: {
+    nativeColor: true,
+  },
+  palette: {
+    primary: {
+      main: 'var(--colors-brand-primary)',
+    },
+  },
+});
+```
+
+デモ「AliasColorVariables」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/native-color/#aliasing-color-variables)）
+
+![デモ「AliasColorVariables」の画面](/images/mui-complete-manual/customization/css-theme-variables/AliasColorVariables.png =700x)
+
+```tsx
+{/* This is just a demo to replicate the global CSS file */}
+<GlobalStyles
+  styles={{
+    ':root': {
+      '--colors-brand-primary': 'oklch(0.85 0.2 83.89)',
+    },
+  }}
+/>
+
+{/* Your App */}
+<ThemeProvider theme={theme}>
+  <Box sx={{ p: 2 }}>
+    <Button variant="contained">Branded Button</Button>
+  </Box>
+</ThemeProvider>
+```
+
+:::details AliasColorVariables.tsx（コードの全体、38行）
+```tsx:AliasColorVariables.tsx
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import GlobalStyles from '@mui/material/GlobalStyles';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+
+const theme = createTheme({
+  cssVariables: {
+    nativeColor: true,
+    cssVarPrefix: 'alias', // This is for the demo only, you don't need to set this to use the feature
+  },
+  palette: {
+    primary: {
+      main: 'var(--colors-brand-primary)',
+    },
+  },
+});
+
+export default function AliasColorVariables() {
+  return (
+    <div>
+      {/* This is just a demo to replicate the global CSS file */}
+      <GlobalStyles
+        styles={{
+          ':root': {
+            '--colors-brand-primary': 'oklch(0.85 0.2 83.89)',
+          },
+        }}
+      />
+
+      {/* Your App */}
+      <ThemeProvider theme={theme}>
+        <Box sx={{ p: 2 }}>
+          <Button variant="contained">Branded Button</Button>
+        </Box>
+      </ThemeProvider>
+    </div>
+  );
+}
+```
+:::
+
+## テーマの色の関数（Theme color functions）
+
+テーマのオブジェクトには、`alpha()`、`lighten()`、`darken()`という色のユーティリティがあります。
+
+ネイティブの色を有効にすると、これらの関数は、JavaScriptで色を操作する代わりに、CSSの`color-mix()`と相対カラー構文を使います。
+
+デモ「ThemeColorFunctions」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/native-color/#theme-color-functions)）
+
+![デモ「ThemeColorFunctions」の画面](/images/mui-complete-manual/customization/css-theme-variables/ThemeColorFunctions.png =700x)
+
+:::details ThemeColorFunctions.tsx（コード、137行）
+```tsx:ThemeColorFunctions.tsx
+import * as React from 'react';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { blue, purple, red, green, orange, brown } from '@mui/material/colors';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+
+const theme = createTheme({
+  cssVariables: {
+    nativeColor: true,
+    // This is for the demo only, you don't need to set this to use the feature
+    cssVarPrefix: 'demo',
+    colorSchemeSelector: 'data',
+  },
+  colorSchemes: {
+    light: true,
+    dark: true,
+  },
+});
+
+const colorSwatches = [
+  { color: blue[500] },
+  { color: purple[500] },
+  { color: red[500] },
+  { color: brown[600] },
+  { color: green[600] },
+  { color: orange[500] },
+];
+
+function ColorDisplay({ color }: { color: string }) {
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+      <Box
+        sx={{
+          width: 48,
+          height: 48,
+          bgcolor: color,
+          borderRadius: 1,
+          border: '1px solid',
+          borderColor: 'divider',
+        }}
+      />
+      <Typography
+        variant="caption"
+        sx={{
+          color: 'text.secondary',
+          fontFamily: 'monospace',
+          wordBreak: 'break-all',
+        }}
+      >
+        {color}
+      </Typography>
+    </Box>
+  );
+}
+
+export default function ThemeColorFunctions() {
+  const [selectedColor, setSelectedColor] = React.useState(colorSwatches[0]);
+
+  const colorValues = {
+    alpha: theme.alpha(selectedColor.color, 0.5),
+    lighten: theme.lighten(selectedColor.color, 0.5),
+    darken: theme.darken(selectedColor.color, 0.5),
+  };
+
+  return (
+    <ThemeProvider theme={theme}>
+      <Box sx={{ p: 2 }}>
+        <Box sx={{ display: 'flex', gap: 1, mb: 3, flexWrap: 'wrap' }}>
+          {colorSwatches.map((swatch) => {
+            const isSelected = selectedColor.color === swatch.color;
+            return (
+              <Button
+                key={swatch.color}
+                variant={isSelected ? 'contained' : 'outlined'}
+                onClick={() => setSelectedColor(swatch)}
+                sx={(t) => ({
+                  width: 56,
+                  height: 56,
+                  minWidth: 56,
+                  p: 0,
+                  fontSize: '0.625rem',
+                  fontFamily: 'monospace',
+                  borderColor: isSelected ? 'transparent' : swatch.color,
+                  bgcolor: isSelected ? swatch.color : 'transparent',
+                  color: isSelected
+                    ? t.palette.getContrastText(swatch.color)
+                    : swatch.color,
+                })}
+              >
+                {swatch.color}
+              </Button>
+            );
+          })}
+        </Box>
+        <Box
+          sx={{
+            display: 'grid',
+            gap: 2,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          }}
+        >
+          <div>
+            <Typography
+              variant="subtitle2"
+              gutterBottom
+              sx={{ fontWeight: 'medium' }}
+            >
+              theme.alpha(color, 0.5)
+            </Typography>
+            <ColorDisplay color={colorValues.alpha} />
+          </div>
+          <div>
+            <Typography
+              variant="subtitle2"
+              gutterBottom
+              sx={{ fontWeight: 'medium' }}
+            >
+              theme.lighten(color, 0.5)
+            </Typography>
+            <ColorDisplay color={colorValues.lighten} />
+          </div>
+          <div>
+            <Typography
+              variant="subtitle2"
+              gutterBottom
+              sx={{ fontWeight: 'medium' }}
+            >
+              theme.darken(color, 0.5)
+            </Typography>
+            <ColorDisplay color={colorValues.darken} />
+          </div>
+        </Box>
+      </Box>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+:::message
+テーマの色の関数には後方互換性があります。ネイティブの色を有効にしていない場合は、JavaScriptで色を操作する方法に戻ります。
+:::
+
+## コントラストの色の関数（Contrast color function）
+
+`theme.palette.getContrastText()`関数は、コントラストのとれた色を返します。下のデモは、`theme.palette.getContrastText()`関数の結果を示しています。この関数は、選んだ背景をもとに文字の色を返します。
+
+デモ「ContrastTextDemo」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-theme-variables/native-color/#contrast-color-function)）
+
+![デモ「ContrastTextDemo」の画面](/images/mui-complete-manual/customization/css-theme-variables/ContrastTextDemo.png =700x)
+
+:::details ContrastTextDemo.tsx（コード、122行）
+```tsx:ContrastTextDemo.tsx
+import * as React from 'react';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Slider from '@mui/material/Slider';
+
+const theme = createTheme({
+  cssVariables: {
+    nativeColor: true,
+    cssVarPrefix: 'contrast', // This is for the demo only, you don't need to set this to use the feature
+  },
+});
+
+export default function ContrastTextDemo() {
+  const [lightness, setLightness] = React.useState(0.65);
+  const [chroma, setChroma] = React.useState(0.3);
+  const [hue, setHue] = React.useState(29);
+
+  // Create OKLCH color from slider values
+  const backgroundColor = `oklch(${lightness} ${chroma} ${hue})`;
+
+  // Get contrast text using theme function
+  const contrastText = theme.palette.getContrastText(backgroundColor);
+
+  return (
+    <ThemeProvider theme={theme}>
+      <Box
+        sx={{
+          p: 2,
+          display: 'flex',
+          gap: 5,
+          alignItems: 'flex-start',
+          justifyContent: 'center',
+          width: '100%',
+          flexWrap: 'wrap',
+        }}
+      >
+        {/* Live Preview Square */}
+        <Box
+          sx={{
+            mt: 2,
+            width: 200,
+            height: 200,
+            bgcolor: backgroundColor,
+            color: contrastText,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            textAlign: 'center',
+            borderRadius: 1,
+            border: '1px solid',
+            borderColor: 'divider',
+            flexShrink: 0,
+          }}
+        >
+          <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
+            {backgroundColor}
+          </Typography>
+        </Box>
+        {/* Sliders */}
+        <Box sx={{ flex: '1 1 300px', maxWidth: 400 }}>
+          <Typography variant="h6" gutterBottom>
+            OKLCH
+          </Typography>
+          <div>
+            <Typography variant="body2" gutterBottom>
+              Lightness: {lightness}
+            </Typography>
+            <Slider
+              value={lightness}
+              onChange={(_, value) => setLightness(value)}
+              min={0}
+              max={1}
+              step={0.01}
+              valueLabelDisplay="auto"
+            />
+          </div>
+
+          <div>
+            <Typography variant="body2" gutterBottom>
+              Chroma: {chroma}
+            </Typography>
+            <Slider
+              value={chroma}
+              onChange={(_, value) => setChroma(value)}
+              min={0}
+              max={0.4}
+              step={0.01}
+              valueLabelDisplay="auto"
+            />
+          </div>
+
+          <div>
+            <Typography variant="body2" gutterBottom>
+              Hue: {hue}°
+            </Typography>
+            <Slider
+              value={hue}
+              onChange={(_, value) => setHue(value)}
+              min={0}
+              max={360}
+              step={1}
+              valueLabelDisplay="auto"
+            />
+          </div>
+        </Box>
+        <Box
+          sx={{
+            p: 2,
+            display: 'flex',
+            gap: 3,
+          }}
+        >
+          <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
+            <b>Text color:</b> {contrastText}
+          </Typography>
+        </Box>
+      </Box>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+:::message
+CSS変数の`--__l`と`--__a`は、Material UIがグローバルに設定する内部の変数です。
+
+使っている計算式について詳しくは、[Lea Verouによる色のコントラストについての記事](https://lea.verou.me/blog/2024/contrast-color/)を見てください。
+:::
+
+## 注意点（Caveats）
+
+- CSSとJavaScriptではコントラストの計算方法が違うため、CSSで得られる色が、置き換え前のJavaScriptで得られる色と完全には一致しないことがあります。
+- 将来、ブラウザの対応が進んだら、相対カラー構文によるコントラストの計算は、ネイティブの[CSSの`contrast-color()`関数](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color)に置き換わる予定です。
+- 相対カラー構文によるコントラストの計算では、内部で色空間が自動的に`oklch`に設定されます。いまはこれを変えられませんが、変える必要がある用途があれば[issueを作成](https://github.com/mui/material-ui/issues/new/)してください。

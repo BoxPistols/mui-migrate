@@ -25,7 +25,8 @@ Zennの本には次の上限があり、1つでも超えるとその回の取り
 
 - `zenn/chapters/`：この本のために書いた章（「この本について」「ライセンス」、早わかりの章）。ここは直接直す
 - `zenn/reference/ja/`：公式ドキュメントの訳と注釈。決まりは`zenn/reference/README.md`
-- `zenn/reference/embeds/`：デモの見本（Zennの`html-embed`に入れるHTMLとCSS）。`zenn/embed/`が作る
+- `zenn/reference/images/`：デモの画面の画像。`zenn/embed/scripts/shoot.mjs`が撮る。Zenn用に書き出すときに、書き出し先の`images/mui-complete-manual/`へ写す。見本を`html-embed`で章に埋め込むと、1章50,000字の上限で同じ部品の章がいくつにも分かれるので、画像で載せる（同じ章は3つまで。`npm test`が検査する）
+- `zenn/reference/embeds/`：以前の見本（Zennの`html-embed`に入れるHTMLとCSS）。いまの本には使っていない
 - `zenn/theme/chapters/`：テーマのキーの章（`key-*`）と、テーマで見た目を直す手順の章（`reset-*`、`practice-*`、`md3-*`）、手を動かすチュートリアルの章（`reset-tutorial`、`sx-tutorial`）。決まりは`zenn/theme/README.md`
 - `zenn/cover/cover.html`：表紙。`?v=1`〜`?v=4`で冊ごとに描き分け、幅1000px・高さ1400pxで撮った画像を`cover-1.png`〜`cover-4.png`に置く
 - `zenn/books/<本のslug>/`：書き出した本。直接直さず、もとを直してから作り直す

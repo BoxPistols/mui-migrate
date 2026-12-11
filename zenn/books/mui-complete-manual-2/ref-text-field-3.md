@@ -1,133 +1,406 @@
 ---
-title: "部品：Text Field・Textarea Autosize（3/8）入力欄の装飾（Input Adornments）"
+title: "部品：Text Field・Textarea Autosize（3/3）InputBase API"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので8章に分けています（これは3章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは3章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+- [InputBase API](https://mui.com/material-ui/api/input-base/)
+- [InputLabel API](https://mui.com/material-ui/api/input-label/)
+- [OutlinedInput API](https://mui.com/material-ui/api/outlined-input/)
+- [TextField API](https://mui.com/material-ui/api/text-field/)
+- [TextareaAutosize API](https://mui.com/material-ui/api/textarea-autosize/)
+:::
+
+## InputBase API
+
+ReactのInputBaseコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
 - [Text Field](https://mui.com/material-ui/react-text-field/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
-:::
-
-### 入力欄の装飾（Input Adornments）
-
-主な方法は`InputAdornment`を使うことです。入力欄に、前に付ける文字、後ろに付ける文字、操作を加えられます。たとえば、アイコンボタンでパスワードを隠したり表示したりできます。
-
-デモ「InputAdornments」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#input-adornments)）
-
-```html-embed
-<div class="mui-demo"><div class="xa"><div><div class="xb"><label class="MuiInputLabel-root MuiInputLabel-root xc" data-shrink="true" for="_r_1_-input" id="_r_1_-input-label">With normal TextField</label><div class="MuiInputBase-root MuiInputBase-formControl xd"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xe"><p class="xf">kg</p></div><span aria-invalid="false" id="_r_1_-input" class="xg" style="overflow: hidden; white-space: nowrap;"></span><fieldset aria-hidden="true" class="xh"><legend class="xi"><span>With normal TextField</span></legend></fieldset></div></div><div class="xj"><div class="MuiInputBase-root MuiInputBase-formControl x0"><span aria-invalid="false" aria-describedby="_r_2_-helper-text" aria-label="weight" id="_r_2_-input" class="xk" style="overflow: hidden; white-space: nowrap;"></span><div class="MuiInputAdornment-root xl"><p class="xf">kg</p></div><fieldset aria-hidden="true" class="xh"><legend class="xm"><span aria-hidden="true">​</span></legend></fieldset></div><p class="xn" id="_r_2_-helper-text">Weight</p></div><div class="xj"><label class="MuiInputLabel-root MuiInputLabel-root xo" data-shrink="false" for="_r_3_-input">Password</label><div class="MuiInputBase-root MuiInputBase-formControl x0"><span aria-invalid="false" id="_r_3_-input" class="xk" style="overflow: hidden; white-space: nowrap;"></span><div class="MuiInputAdornment-root xl"><span class="x1" aria-label="display the password" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5M12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5m0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span></div><fieldset aria-hidden="true" class="xh"><legend class="xq"><span>Password</span></legend></fieldset></div></div><div><div class="xj"><label class="MuiInputLabel-root MuiInputLabel-root xc" data-shrink="true" for="_r_4_-input">Amount</label><div class="MuiInputBase-root MuiInputBase-formControl xd"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xe"><p class="xf">$</p></div><span aria-invalid="false" id="_r_4_-input" class="xg" style="overflow: hidden; white-space: nowrap;"></span><fieldset aria-hidden="true" class="xh"><legend class="xi"><span>Amount</span></legend></fieldset></div></div><div class="xb"><div class="MuiInputLabel-root MuiInputLabel-root xc" data-shrink="true" id="_r_f_-label">Select</div><div class="MuiInputBase-root MuiInputBase-formControl MuiSelect-root x0"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_f_-label" id="_r_f_" class="MuiSelect-select x2">Twenty</div><svg class="xr" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><div class="MuiInputAdornment-root xl"><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"></path></svg></div><fieldset aria-hidden="true" class="xh"><legend class="xi"><span>Select</span></legend></fieldset></div></div><div class="xb"><label class="MuiInputLabel-root MuiInputLabel-root xc" data-shrink="true" for="_r_i_" id="_r_i_-label">Native</label><div class="MuiInputBase-root MuiInputBase-formControl MuiSelect-root xd"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xe"><span aria-hidden="true">​</span><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"></path></svg></div><span class="x3" aria-invalid="false" id="_r_i_" style="white-space: nowrap; align-items: center; overflow: hidden;">Twenty</span><svg class="xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><fieldset aria-hidden="true" class="xh"><legend class="xi"><span>Native</span></legend></fieldset></div></div></div></div><div><div class="xb"><label class="MuiInputLabel-root MuiInputLabel-root xt" data-shrink="true" for="_r_5_-input" id="_r_5_-input-label">With normal TextField</label><div class="MuiInputBase-root MuiInputBase-formControl xu"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xv"><p class="xf">kg</p></div><span aria-invalid="false" id="_r_5_-input" class="xw" style="overflow: hidden; white-space: nowrap;"></span></div></div><div class="xj"><div class="MuiInputBase-root MuiInputBase-formControl x4"><span aria-invalid="false" aria-describedby="_r_6_-helper-text" aria-label="weight" id="_r_6_-input" class="xx" style="overflow: hidden; white-space: nowrap;"></span><div class="MuiInputAdornment-root xy"><p class="xf">kg</p></div></div><p class="xn" id="_r_6_-helper-text">Weight</p></div><div class="xj"><label class="MuiInputLabel-root MuiInputLabel-root xz" data-shrink="false" for="_r_7_-input">Password</label><div class="MuiInputBase-root MuiInputBase-formControl x4"><span aria-invalid="false" id="_r_7_-input" class="xx" style="overflow: hidden; white-space: nowrap;"></span><div class="MuiInputAdornment-root xy"><span class="x1" aria-label="display the password" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5M12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5m0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span></div></div></div><div><div class="xj"><label class="MuiInputLabel-root MuiInputLabel-root xt" data-shrink="true" for="_r_8_-input">Amount</label><div class="MuiInputBase-root MuiInputBase-formControl xu"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xv"><p class="xf">$</p></div><span aria-invalid="false" id="_r_8_-input" class="xw" style="overflow: hidden; white-space: nowrap;"></span></div></div><div class="xb"><div class="MuiInputLabel-root MuiInputLabel-root xt" data-shrink="true" id="_r_l_-label">Select</div><div class="MuiInputBase-root MuiInputBase-formControl MuiSelect-root x4"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_l_-label" id="_r_l_" class="MuiSelect-select x5">Twenty</div><svg class="xr" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><div class="MuiInputAdornment-root xy"><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"></path></svg></div></div></div><div class="xb"><label class="MuiInputLabel-root MuiInputLabel-root xt" data-shrink="true" for="_r_o_" id="_r_o_-label">Native</label><div class="MuiInputBase-root MuiInputBase-formControl MuiSelect-root xu"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xv"><span aria-hidden="true">​</span><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"></path></svg></div><span class="x6" aria-invalid="false" id="_r_o_" style="white-space: nowrap; align-items: center; overflow: hidden;">Twenty</span><svg class="xs" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div></div></div></div><div><div class="xb"><label class="MuiInputLabel-root MuiInputLabel-root x10" data-shrink="true" for="_r_9_-input" id="_r_9_-input-label">With normal TextField</label><div class="MuiInputBase-root MuiInputBase-formControl x11"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xe"><p class="xf">kg</p></div><span aria-invalid="false" id="_r_9_-input" class="x12" style="overflow: hidden; white-space: nowrap;"></span></div></div><div class="x13"><div class="MuiInputBase-root MuiInputBase-formControl x11"><span aria-invalid="false" aria-describedby="_r_a_-helper-text" aria-label="weight" id="_r_a_-input" class="x12" style="overflow: hidden; white-space: nowrap;"></span><div class="MuiInputAdornment-root xl"><p class="xf">kg</p></div></div><p class="x14" id="_r_a_-helper-text">Weight</p></div><div class="xj"><label class="MuiInputLabel-root MuiInputLabel-root x15" data-shrink="false" for="_r_b_-input">Password</label><div class="MuiInputBase-root MuiInputBase-formControl x11"><span aria-invalid="false" id="_r_b_-input" class="x12" style="overflow: hidden; white-space: nowrap;"></span><div class="MuiInputAdornment-root xl"><span class="x7" aria-label="display the password" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5M12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5m0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg></span></div></div></div><div><div class="xj"><label class="MuiInputLabel-root MuiInputLabel-root x10" data-shrink="true" for="_r_c_-input">Amount</label><div class="MuiInputBase-root MuiInputBase-formControl x11"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xe"><p class="xf">$</p></div><span aria-invalid="false" id="_r_c_-input" class="x12" style="overflow: hidden; white-space: nowrap;"></span></div></div><div class="xb"><div class="MuiInputLabel-root MuiInputLabel-root x10" data-shrink="true" id="_r_r_-label">Select</div><div class="MuiInputBase-root MuiInputBase-formControl MuiSelect-root x11"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_r_-label" id="_r_r_" class="MuiSelect-select x8">Twenty</div><svg class="x16" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><div class="MuiInputAdornment-root xl"><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"></path></svg></div></div></div><div class="xb"><label class="MuiInputLabel-root MuiInputLabel-root x10" data-shrink="true" for="_r_u_" id="_r_u_-label">Native</label><div class="MuiInputBase-root MuiInputBase-formControl MuiSelect-root x11"><div class="MuiInputAdornment-root MuiInputAdornment-positionStart xe"><span aria-hidden="true">​</span><svg class="xp" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"></path></svg></div><span class="x9" aria-invalid="false" id="_r_u_" style="white-space: nowrap; align-items: center; overflow: hidden;">Twenty</span><svg class="x17" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-FilledInput-bg:rgba(0,0,0,0.06);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;--mui-opacity-inputUnderline:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-FilledInput-bg:rgba(255,255,255,0.09);--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;--mui-opacity-inputUnderline:0.7;color-scheme:dark}.x0{--_trailingPad:14px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;display:inline-flex;align-items:center;position:relative;border-radius:var(--mui-shape-borderRadius);padding-right:var(--_trailingPad)}.x1,.x7,.xb,.xj,.x13{display:inline-flex}.x1,.x7{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px}.x1{margin:0px -12px 0px 0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:var(--mui-palette-action-active)}.x7{margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:var(--mui-palette-action-active)}.xb,.xj,.x13{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top;margin:var(--mui-spacing)}.xb,.xj{width:25ch}.x13{margin-top:calc(3 * var(--mui-spacing));width:25ch}.x4{--_trailingPad:12px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;display:inline-flex;align-items:center;position:relative;background-color:var(--mui-palette-FilledInput-bg);border-top-left-radius:var(--mui-shape-borderRadius);border-top-right-radius:var(--mui-shape-borderRadius);padding-right:var(--_trailingPad)}.mui-demo{justify-content:center;padding:24px;display:flex}.xa,.xe,.xv,.xl,.xy{display:flex}.xa{flex-wrap:wrap}.xe,.xv,.xl,.xy{max-height:2em;align-items:center;white-space:nowrap;color:var(--mui-palette-action-active)}.xe,.xv{margin-right:8px}.xl,.xy{margin-left:8px}.x15,.x10,.xc,.xt,.xo,.xz,.x14,.xn{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x15,.x10,.xc,.xt,.xo,.xz{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1)}.x10,.xc,.xt{transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%}.xc{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.xt{z-index:1;transform:translate(12px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(12px,7px) scale(0.75);max-width:calc(133% - 24px)}.xo{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}.xz{z-index:1;transform:translate(12px,16px) scale(1);max-width:calc(100% - 24px)}.x14,.xn{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;text-align:left;margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0}.xn{margin-left:14px;margin-right:14px}.x11,.xd,.xu{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative}.xd{border-radius:var(--mui-shape-borderRadius);padding-left:14px}.xu{background-color:var(--mui-palette-FilledInput-bg);border-top-left-radius:var(--mui-shape-borderRadius);border-top-right-radius:var(--mui-shape-borderRadius);padding-left:12px}.xf{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;color:var(--mui-palette-text-secondary)}.x12,.xg,.xk,.xw,.xx{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.xg,.xk{padding:16.5px 14px}.xg{padding-left:0}.xk{padding-right:0}.xw,.xx{padding-top:25px;padding-right:12px;padding-bottom:8px;padding-left:12px}.xw{padding-left:0}.xx{padding-right:0}.xh{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.xq,.xi,.xm{float:unset;width:auto;overflow:hidden}.xq,.xi{display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}.xi{max-width:100%}.xm{padding:0;line-height:11px;max-width:0}.xp,.x16,.x17,.xr,.xs{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x16,.x17,.xr,.xs{position:absolute;right:0;top:calc(50% - .5em);color:var(--mui-palette-action-active)}.xr,.xs{right:7px}.x2,.x3,.x8,.x9,.x5,.x6{-moz-appearance:none;-webkit-appearance:none;border-radius:0}.x2,.x3{border-radius:var(--mui-shape-borderRadius);font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px}.x2{padding-right:0}.x3{padding-left:0}.x8,.x9,.x5,.x6{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.x5,.x6{padding-top:25px;padding-right:12px;padding-bottom:8px;padding-left:12px}.x5{padding-right:0}.x6{padding-left:0}.x0.MuiSelect-root{--_trailingPad:0px}.MuiInputBase-root:has(> .x2){--_endAdornment:0px}.MuiInputBase-root:has(> .x2){--_caret:32px}.MuiInputBase-root:has(> .x2 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x3){--_endAdornment:0px}.MuiInputBase-root:has(> .x3){--_caret:32px}.MuiInputBase-root:has(> .x3 ~ .MuiInputAdornment-root){--_endAdornment:28px}.x4.MuiSelect-root{--_trailingPad:0px}.MuiInputBase-root:has(> .x5){--_endAdornment:0px}.MuiInputBase-root:has(> .x5){--_caret:32px}.MuiInputBase-root:has(> .x5 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x6){--_endAdornment:0px}.MuiInputBase-root:has(> .x6){--_caret:32px}.MuiInputBase-root:has(> .x6 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x8){--_endAdornment:0px}.MuiInputBase-root:has(> .x8){--_caret:24px}.MuiInputBase-root:has(> .x8 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x9){--_endAdornment:0px}.MuiInputBase-root:has(> .x9){--_caret:24px}.MuiInputBase-root:has(> .x9 ~ .MuiInputAdornment-root){--_endAdornment:28px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.xg::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xg:invalid{box-shadow:none}.xg::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xg::-webkit-input-placeholder{opacity:0!important}.xg:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xg:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xg:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xi>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.xk::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xk:invalid{box-shadow:none}.xk::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xk::-webkit-input-placeholder{opacity:0!important}.xk:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xk:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xk:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xq>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.x2[multiple]{height:auto}.x2:not([multiple]) option,.x2:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x2~.MuiInputAdornment-root{position:absolute;top:50%;transform:translateY(-50%);right:calc(var(--_caret,24px) + (var(--_endAdornment,28px) - 1.5rem)/2)}.x2.x2.x2{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x2.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x2::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x2:invalid{box-shadow:none}.x2::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x2::-webkit-input-placeholder{opacity:0!important}.x2:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x2:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x2:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x3[multiple]{height:auto}.x3:not([multiple]) option,.x3:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x3~.MuiInputAdornment-root{position:absolute;top:50%;transform:translateY(-50%);right:calc(var(--_caret,24px) + (var(--_endAdornment,28px) - 1.5rem)/2)}.x3.x3.x3{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x3::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x3:invalid{box-shadow:none}.x3::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x3::-webkit-input-placeholder{opacity:0!important}.x3:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x3:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x3:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xu::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.xu::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.xu::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xv.MuiInputAdornment-positionStart.xv:not(.MuiInputAdornment-hiddenLabel){margin-top:16px}.xw::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xw:invalid{box-shadow:none}.xw::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xw::-webkit-input-placeholder{opacity:0!important}.xw:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xw:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xw:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x4::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.x4::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.x4::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xx::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xx:invalid{box-shadow:none}.xx::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xx::-webkit-input-placeholder{opacity:0!important}.xx:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xx:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xx:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xy.MuiInputAdornment-positionStart.xy:not(.MuiInputAdornment-hiddenLabel){margin-top:16px}.x5[multiple]{height:auto}.x5:not([multiple]) option,.x5:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x5~.MuiInputAdornment-root{position:absolute;top:50%;transform:translateY(-50%);right:calc(var(--_caret,24px) + (var(--_endAdornment,28px) - 1.5rem)/2)}.x5.x5.x5{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x5.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x5::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x5:invalid{box-shadow:none}.x5::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x5::-webkit-input-placeholder{opacity:0!important}.x5:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x5:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x5:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x6[multiple]{height:auto}.x6:not([multiple]) option,.x6:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x6~.MuiInputAdornment-root{position:absolute;top:50%;transform:translateY(-50%);right:calc(var(--_caret,24px) + (var(--_endAdornment,28px) - 1.5rem)/2)}.x6.x6.x6{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x6::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x6:invalid{box-shadow:none}.x6::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x6::-webkit-input-placeholder{opacity:0!important}.x6:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x6:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x6:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}label+.x11,.MuiInputLabel-root+.x11{margin-top:16px}.x11::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.x11::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.x11::after{border-bottom:2px solid var(--mui-palette-primary-main)}.x12::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x12:invalid{box-shadow:none}.x12::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x12::-webkit-input-placeholder{opacity:0!important}.x12:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x8[multiple]{height:auto}.x8:not([multiple]) option,.x8:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x8~.MuiInputAdornment-root{position:absolute;top:50%;transform:translateY(-50%);right:calc(var(--_caret,24px) + (var(--_endAdornment,28px) - 1.5rem)/2)}.x8.x8.x8{padding-right:calc(var(--_caret,24px) + var(--_endAdornment,0px));min-width:16px}.x8.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x8::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x8:invalid{box-shadow:none}.x8::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x8::-webkit-input-placeholder{opacity:0!important}.x8:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x9[multiple]{height:auto}.x9:not([multiple]) option,.x9:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x9~.MuiInputAdornment-root{position:absolute;top:50%;transform:translateY(-50%);right:calc(var(--_caret,24px) + (var(--_endAdornment,28px) - 1.5rem)/2)}.x9.x9.x9{padding-right:calc(var(--_caret,24px) + var(--_endAdornment,0px));min-width:16px}.x9::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x9:invalid{box-shadow:none}.x9::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x9::-webkit-input-placeholder{opacity:0!important}.x9:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}</style>
+### インポート（Import）
+```jsx
+import InputBase from '@mui/material/InputBase';
+// or
+import { InputBase } from '@mui/material';
 ```
 
-コードは305行あるので載せていません。[InputAdornments.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/text-fields/InputAdornments.tsx)
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
 
-#### 装飾をカスタマイズする（Customizing adornments）
+`InputBase`に含まれるスタイルはできるだけ少なくしてあります。入力欄を作るための単純な部品として使うことを目的にしています。多くのスタイルのリセットと、状態の処理を含みます。
 
-装飾には独自のスタイルを当てられます。また、ある要素の属性をもとに、別の装飾を変えることもできます。たとえば次のデモでは、ラベルが縮んだ状態のときに付く`[data-shrink=true]`属性を使い、後ろに付ける文字を（不透明度で）見えるようにしています。
+### Props
+ネイティブのコンポーネントのpropsも使えます。
 
-デモ「InputSuffixShrink」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#input-adornments)）
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| autoComplete | string | \- | このpropは、特にモバイル端末で、利用者がフォームを速く入力できるようにします。名前は紛らわしいかもしれませんが、実際は自動入力（autofill）に近いものです。詳しくは[仕様](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)を参照してください。 |
+| autoFocus | bool | \- | trueの場合、最初のマウントのときにinput要素にフォーカスします。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| color | 'primary'\| 'secondary'\| 'error'\| 'info'\| 'success'\| 'warning'\| string | \- | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'primary'）です。 |
+| defaultValue | any | \- | 既定値です。コンポーネントが制御されていないときに使います。 |
+| disabled | bool | \- | trueの場合、コンポーネントは無効になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| disableInjectingGlobalStyles | bool | false | trueの場合、自動入力用のキーフレームを入力欄のスタイルと一緒に挿入しません。アプリの最上位で挿入するようにしてください。非推奨: キーフレームは入力欄のスタイルと一緒に挿入されるので、入力欄ごとのスタイルシートを避ける必要はもうありません。このpropは今後のメジャーリリースで取り除かれます。詳しくは[非推奨のAPIからの移行](https://mui.com/material-ui/migration/migrating-from-deprecated-apis/)を見てください。 |
+| endAdornment | node | \- | このコンポーネントの末尾に置くInputAdornmentです。 |
+| error | bool | \- | trueの場合、inputはエラーを示します。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| fullWidth | bool | false | trueの場合、inputはコンテナの幅いっぱいに広がります。 |
+| id | string | \- | input要素のidです。 |
+| inputComponent | element type | 'input' | input要素に使うコンポーネントです。HTML要素を使う場合は文字列を、そうでなければコンポーネントを渡します。このコンポーネントは[refを保持できる必要があります](https://mui.com/material-ui/guides/composition/#caveat-with-refs)。 |
+| inputProps | object | {} | input要素に適用される[属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#attributes)です。 |
+| inputRef | ref | \- | input要素にrefを渡します。 |
+| margin | 'dense'\| 'none' | \- | denseの場合、縦のスペーシングを調整します。通常はFormControlからコンテキストで受け取ります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'none'）です。 |
+| maxRows | number\| string | \- | multilineオプションがtrueのときに表示する最大の行数です。 |
+| minRows | number\| string | \- | multilineオプションがtrueのときに表示する最小の行数です。 |
+| multiline | bool | false | trueの場合、[TextareaAutosize](https://mui.com/material-ui/react-textarea-autosize/)要素をレンダーします。 |
+| name | string | \- | input要素のname属性です。 |
+| onBlur | func | \- | 入力欄からフォーカスが外れたときに呼ばれるコールバックです。最初の引数（event）がundefinedのことがある点に注意してください。 |
+| onChange | func | \- | 値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.ChangeEvent<HTMLTextAreaElement \| HTMLInputElement>) => void。event：コールバックのイベントの発生元です。event.target.value（string）にアクセスすると、新しい値を取り出せます。 |
+| onInvalid | func | \- | 入力が制約を満たさないときに呼ばれるコールバックです。 |
+| placeholder | string | \- | 利用者が値を入力する前に、inputの中に表示される短いヒントです。 |
+| readOnly | bool | \- | 利用者がフィールドの値を変えられないようにします（フィールドの操作自体は妨げません）。 |
+| required | bool | \- | trueの場合、input要素は必須になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| rows | number\| string | \- | multilineオプションがtrueのときに表示する行数です。 |
+| size | 'medium'\| 'small'\| string | \- | コンポーネントのサイズです。 |
+| slotProps | { input?: object, root?: object } | {} | スロットのコンポーネントに渡す追加のpropsです。既存のpropsを上書きすることも、新しいpropsを足すこともできます。 |
+| slots | { input?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| startAdornment | node | \- | このコンポーネントの先頭に置くInputAdornmentです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| type | string | 'text' | input要素の種類です。[有効なHTML5のinputの種類](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#input%5Ftypes)にしてください。 |
+| value | any | \- | input要素の値です。制御されたコンポーネントでは必須です。 |
 
-```html-embed
-<div class="mui-demo"><div class="x2" novalidate=""><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="outlined-suffix-shrink" id="outlined-suffix-shrink-label">Outlined</label><div class="MuiInputBase-root MuiInputBase-formControl x0"><span aria-invalid="false" id="outlined-suffix-shrink" class="x5" style="overflow: hidden; white-space: nowrap;"></span><div class="x6"><p class="x7">lbs</p></div><fieldset aria-hidden="true" class="x8"><legend class="x9"><span>Outlined</span></legend></fieldset></div></div><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root xa" data-shrink="false" for="filled-suffix-shrink" id="filled-suffix-shrink-label">Filled</label><div class="MuiInputBase-root MuiFilledInput-root MuiInputBase-formControl x1"><span aria-invalid="false" id="filled-suffix-shrink" class="xb" style="overflow: hidden; white-space: nowrap;"></span><div class="xc"><p class="x7">days</p></div></div></div><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root xd" data-shrink="false" for="standard-suffix-shrink" id="standard-suffix-shrink-label">Standard</label><div class="MuiInputBase-root MuiInputBase-formControl xe"><span aria-invalid="false" id="standard-suffix-shrink" class="xf" style="overflow: hidden; white-space: nowrap;"></span><div class="xg"><p class="x7">@gmail.com</p></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-FilledInput-bg:rgba(0,0,0,0.06);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;--mui-opacity-inputUnderline:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-FilledInput-bg:rgba(255,255,255,0.09);--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;--mui-opacity-inputUnderline:0.7;color-scheme:dark}.x0{--_trailingPad:14px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;display:inline-flex;align-items:center;position:relative;border-radius:var(--mui-shape-borderRadius);padding-right:var(--_trailingPad)}.x1{--_trailingPad:12px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;display:inline-flex;align-items:center;position:relative;background-color:var(--mui-palette-FilledInput-bg);border-top-left-radius:var(--mui-shape-borderRadius);border-top-right-radius:var(--mui-shape-borderRadius);padding-right:var(--_trailingPad)}.mui-demo{justify-content:center;padding:24px;display:flex}.x3{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xd,.x4,.xa{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1)}.x4{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}.xa{z-index:1;transform:translate(12px,16px) scale(1);max-width:calc(100% - 24px)}.x5,.xb,.xf{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.x5{padding:16.5px 14px;padding-right:0}.xb{padding-top:25px;padding-right:12px;padding-bottom:8px;padding-left:12px;padding-right:0}.xf{text-align:right}.x6,.xc,.xg{display:flex;max-height:2em;align-items:center;white-space:nowrap;color:var(--mui-palette-action-active);margin-left:8px}.x6{opacity:0}.xc,.xg{align-self:flex-end}.xc{opacity:0}.xg{margin:0;margin-bottom:5px;opacity:0}.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;color:var(--mui-palette-text-secondary)}.x8{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.x9{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}.xe{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style){margin:var(--mui-spacing);width:25ch}.x5::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x5:invalid{box-shadow:none}.x5::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x5::-webkit-input-placeholder{opacity:0!important}.x5:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x5:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x5:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}[data-shrink=true]~.MuiInputBase-root>.x6{opacity:1}.x9>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.x1::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.x1::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.x1::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xb::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xb:invalid{box-shadow:none}.xb::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xb::-webkit-input-placeholder{opacity:0!important}.xb:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xb:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xb:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.MuiFilledInput-root .xc{margin-bottom:7.5px}[data-shrink=true]~.MuiInputBase-root>.xc{opacity:1}label+.xe,.MuiInputLabel-root+.xe{margin-top:16px}.xe::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.xe::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.xe::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xf::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xf:invalid{box-shadow:none}.xf::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xf::-webkit-input-placeholder{opacity:0!important}.xf:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}[data-shrink=true]~.MuiInputBase-root>.xg{opacity:1}</style>
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiInputBase`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .Mui-error |  | error={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-focused |  | コンポーネントがフォーカスされている場合に、ルート要素に適用されるスタイルです。 |
+| .Mui-readOnly |  | readOnly={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiInputBase-adornedEnd | adornedEnd | endAdornmentを指定した場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputBase-adornedStart | adornedStart | startAdornmentを指定した場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputBase-colorSecondary | colorSecondary | colorがsecondaryの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputBase-formControl | formControl | コンポーネントがFormControlの子孫の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputBase-fullWidth | fullWidth | fullWidth={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputBase-hiddenLabel | hiddenLabel | hiddenLabel={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputBase-input | input | input要素に適用されるスタイルです。 |
+| .MuiInputBase-inputTypeSearch | inputTypeSearch | type="search"の場合に、input要素に適用されるスタイルです。 |
+| .MuiInputBase-multiline | multiline | multiline={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputBase-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiInputBase-sizeSmall | sizeSmall | size="small"の場合に、input要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/InputBase/InputBase.js)を見ることを検討してください。
+
+## InputLabel API
+
+ReactのInputLabelコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Number Field](https://mui.com/material-ui/react-number-field/)
+- [Text Field](https://mui.com/material-ui/react-text-field/)
+
+### インポート（Import）
+```jsx
+import InputLabel from '@mui/material/InputLabel';
+// or
+import { InputLabel } from '@mui/material';
 ```
 
-:::details InputSuffixShrink.tsx（コード、96行）
-```tsx:InputSuffixShrink.tsx
-import Box from '@mui/material/Box';
-import { filledInputClasses } from '@mui/material/FilledInput';
-import { inputBaseClasses } from '@mui/material/InputBase';
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[FormLabel](https://mui.com/material-ui/api/form-label/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-1)を参照してください。 |
+| color | 'error'\| 'info'\| 'primary'\| 'secondary'\| 'success'\| 'warning'\| string | \- | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。 |
+| disableAnimation | bool | false | trueの場合、トランジションのアニメーションを無効にします。 |
+| disabled | bool | \- | trueの場合、コンポーネントは無効になります。 |
+| error | bool | \- | trueの場合、ラベルをエラーの状態で表示します。 |
+| focused | bool | \- | trueの場合、このラベルの入力欄がフォーカスされています。 |
+| margin | 'dense' | \- | denseの場合、縦のスペーシングを調整します。通常はFormControlからコンテキストで受け取ります。 |
+| required | bool | \- | trueの場合、ラベルは入力が必須であることを示します。 |
+| shrink | bool | \- | trueの場合、ラベルを縮んだ状態にします。 |
+| size | 'medium'\| 'small'\| string | 'medium' | コンポーネントのサイズです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'filled'\| 'outlined'\| 'standard' | \- | 使用するバリアントです。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、InputLabelでも[FormLabel](https://mui.com/material-ui/api/form-label/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiInputLabel`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-error |  | error={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-focused |  | focused={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-required |  | required={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiInputLabel-animated | animated | disableAnimation={true}でない場合に、input要素に適用されるスタイルです。 |
+| .MuiInputLabel-asterisk | asterisk | アスタリスクの要素に適用される状態のクラスです。 |
+| .MuiInputLabel-filled | filled | variant="filled"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputLabel-formControl | formControl | コンポーネントがFormControlの子孫の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputLabel-outlined | outlined | variant="outlined"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputLabel-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiInputLabel-shrink | shrink | shrink={true}の場合に、input要素に適用されるスタイルです。 |
+| .MuiInputLabel-sizeSmall | sizeSmall | size="small"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputLabel-standard | standard | variant="standard"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/InputLabel/InputLabel.js)を見ることを検討してください。
+
+## OutlinedInput API
+
+ReactのOutlinedInputコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Number Field](https://mui.com/material-ui/react-number-field/)
+- [Text Field](https://mui.com/material-ui/react-text-field/)
+
+### インポート（Import）
+```jsx
+import OutlinedInput from '@mui/material/OutlinedInput';
+// or
+import { OutlinedInput } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[InputBase](#inputbase-api)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| autoComplete | string | \- | このpropは、特にモバイル端末で、利用者がフォームを速く入力できるようにします。名前は紛らわしいかもしれませんが、実際は自動入力（autofill）に近いものです。詳しくは[仕様](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)を参照してください。 |
+| autoFocus | bool | \- | trueの場合、最初のマウントのときにinput要素にフォーカスします。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-2)を参照してください。 |
+| color | 'primary'\| 'secondary'\| string | \- | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'primary'）です。 |
+| defaultValue | any | \- | 既定値です。コンポーネントが制御されていないときに使います。 |
+| disabled | bool | \- | trueの場合、コンポーネントは無効になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| endAdornment | node | \- | このコンポーネントの末尾に置くInputAdornmentです。 |
+| error | bool | \- | trueの場合、inputはエラーを示します。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| fullWidth | bool | false | trueの場合、inputはコンテナの幅いっぱいに広がります。 |
+| id | string | \- | input要素のidです。 |
+| inputComponent | elementType | 'input' | input要素に使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| inputProps | object | {} | input要素に適用される[属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#attributes)です。 |
+| inputRef | ref | \- | input要素にrefを渡します。 |
+| label | node | \- | 入力欄のラベルです。レイアウトにだけ使われます。実際のラベル付けはInputLabelが行います。 |
+| margin | 'dense'\| 'none' | \- | denseの場合、縦のスペーシングを調整します。通常はFormControlからコンテキストで受け取ります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'none'）です。 |
+| maxRows | number\| string | \- | multilineオプションがtrueのときに表示する最大の行数です。 |
+| minRows | number\| string | \- | multilineオプションがtrueのときに表示する最小の行数です。 |
+| multiline | bool | false | trueの場合、[TextareaAutosize](https://mui.com/material-ui/react-textarea-autosize/)要素をレンダーします。 |
+| name | string | \- | input要素のname属性です。 |
+| notched | bool | \- | trueの場合、ラベルが入るように枠線に切れ込みを入れます。 |
+| onChange | func | \- | 値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.ChangeEvent<HTMLTextAreaElement \| HTMLInputElement>) => void。event：コールバックのイベントの発生元です。event.target.value（string）にアクセスすると、新しい値を取り出せます。 |
+| placeholder | string | \- | 利用者が値を入力する前に、inputの中に表示される短いヒントです。 |
+| readOnly | bool | \- | 利用者がフィールドの値を変えられないようにします（フィールドの操作自体は妨げません）。 |
+| required | bool | \- | trueの場合、input要素は必須になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| rows | number\| string | \- | multilineオプションがtrueのときに表示する行数です。 |
+| slotProps | { input?: object, notchedOutline?: func\| object, root?: object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { input?: elementType, notchedOutline?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| startAdornment | node | \- | このコンポーネントの先頭に置くInputAdornmentです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| type | string | 'text' | input要素の種類です。[有効なHTML5のinputの種類](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#input%5Ftypes)にしてください。 |
+| value | any | \- | input要素の値です。制御されたコンポーネントでは必須です。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、OutlinedInputでも[InputBase](#inputbase-api)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiOutlinedInput`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .Mui-error |  | error={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-focused |  | コンポーネントがフォーカスされている場合に、ルート要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-adornedEnd | adornedEnd | endAdornmentを指定した場合に、ルート要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-adornedStart | adornedStart | startAdornmentを指定した場合に、ルート要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-colorSecondary | colorSecondary | colorがsecondaryの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-input | input | input要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-inputTypeSearch | inputTypeSearch | type="search"の場合に、input要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-multiline | multiline | multiline={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-notchedOutline | notchedOutline | NotchedOutline要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiOutlinedInput-sizeSmall | sizeSmall | size="small"の場合に、input要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/OutlinedInput/OutlinedInput.js)を見ることを検討してください。
+
+## TextField API
+
+ReactのTextFieldコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Autocomplete](https://mui.com/material-ui/react-autocomplete/)
+- [Text Field](https://mui.com/material-ui/react-text-field/)
+
+### インポート（Import）
+```jsx
 import TextField from '@mui/material/TextField';
-import InputAdornment from '@mui/material/InputAdornment';
-
-export default function InputSuffixShrink() {
-  return (
-    <Box
-      component="form"
-      sx={{ '& > :not(style)': { m: 1, width: '25ch' } }}
-      noValidate
-      autoComplete="off"
-    >
-      <TextField
-        id="outlined-suffix-shrink"
-        label="Outlined"
-        variant="outlined"
-        slotProps={{
-          input: {
-            endAdornment: (
-              <InputAdornment
-                position="end"
-                sx={{
-                  opacity: 0,
-                  pointerEvents: 'none',
-                  [`[data-shrink=true] ~ .${inputBaseClasses.root} > &`]: {
-                    opacity: 1,
-                  },
-                }}
-              >
-                lbs
-              </InputAdornment>
-            ),
-          },
-        }}
-      />
-      <TextField
-        id="filled-suffix-shrink"
-        label="Filled"
-        variant="filled"
-        slotProps={{
-          input: {
-            endAdornment: (
-              <InputAdornment
-                position="end"
-                sx={{
-                  alignSelf: 'flex-end',
-                  opacity: 0,
-                  pointerEvents: 'none',
-                  [`.${filledInputClasses.root} &`]: {
-                    marginBottom: '7.5px',
-                  },
-                  [`[data-shrink=true] ~ .${inputBaseClasses.root} > &`]: {
-                    opacity: 1,
-                  },
-                }}
-              >
-                days
-              </InputAdornment>
-            ),
-          },
-        }}
-      />
-      <TextField
-        id="standard-suffix-shrink"
-        label="Standard"
-        variant="standard"
-        slotProps={{
-          htmlInput: {
-            sx: { textAlign: 'right' },
-          },
-          input: {
-            endAdornment: (
-              <InputAdornment
-                position="end"
-                sx={{
-                  alignSelf: 'flex-end',
-                  margin: 0,
-                  marginBottom: '5px',
-                  opacity: 0,
-                  pointerEvents: 'none',
-                  [`[data-shrink=true] ~ .${inputBaseClasses.root} > &`]: {
-                    opacity: 1,
-                  },
-                }}
-              >
-                @gmail.com
-              </InputAdornment>
-            ),
-          },
-        }}
-      />
-    </Box>
-  );
-}
+// or
+import { TextField } from '@mui/material';
 ```
-:::
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+`TextField`は、最もよくある使い方（80%）のための便利なラッパーです。すべての人のすべての用途には対応できません。そうしようとするとAPIが際限なく大きくなるためです。
+
+### 高度な設定（Advanced Configuration）
+テキストフィールドは、次のコンポーネントの上に作られた単純な抽象であることを理解しておくことが大切です。
+
+- [FormControl](https://mui.com/material-ui/api/form-control/)
+- [InputLabel](#inputlabel-api)
+- [FilledInput](https://mui.com/material-ui/api/filled-input/)
+- [OutlinedInput](#outlinedinput-api)
+- [Input](https://mui.com/material-ui/api/input/)
+- [FormHelperText](https://mui.com/material-ui/api/form-helper-text/)
+
+`input`要素に適用されるpropsを変えたいときは、次のようにします。
+
+```jsx
+const slotProps = {
+  htmlInput: {
+     step: 300
+  }
+};
+
+return <TextField id="time" type="time" slotProps={slotProps} />;
+
+```
+
+コピーコピーしました（またはC）
+
+より高度な使い方は、上の「Edit this page」ボタンをクリックしてTextFieldのソースを見てください。次のどちらかを検討してください。
+
+- `slotProps`propを使って、値をコンポーネントに直接渡す
+- デモに示すように、下にあるコンポーネントを直接使う
+
+### Props
+[FormControl](https://mui.com/material-ui/api/form-control/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| autoComplete | string | \- | このpropは、特にモバイル端末で、利用者がフォームを速く入力できるようにします。名前は紛らわしいかもしれませんが、実際は自動入力（autofill）に近いものです。詳しくは[仕様](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)を参照してください。 |
+| autoFocus | bool | false | trueの場合、最初のマウントのときにinput要素にフォーカスします。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#textfield-api)を参照してください。 |
+| color | 'primary'\| 'secondary'\| 'error'\| 'info'\| 'success'\| 'warning'\| string | 'primary' | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。 |
+| defaultValue | any | \- | 既定値です。コンポーネントが制御されていないときに使います。 |
+| disabled | bool | false | trueの場合、コンポーネントは無効になります。 |
+| error | bool | false | trueの場合、ラベルをエラーの状態で表示します。 |
+| fullWidth | bool | false | trueの場合、inputはコンテナの幅いっぱいに広がります。 |
+| helperText | node | \- | ヘルパーテキストの内容です。 |
+| id | string | \- | input要素のidです。このpropを使うと、labelとhelperTextがスクリーンリーダーで読み上げられるようになります。 |
+| inputRef | ref | \- | input要素にrefを渡します。 |
+| label | node | \- | ラベルの内容です。 |
+| margin | 'dense'\| 'none'\| 'normal' | 'none' | denseまたはnormalの場合、このコンポーネントと中に含まれるコンポーネントの縦のスペーシングを調整します。 |
+| maxRows | number\| string | \- | multilineオプションがtrueのときに表示する最大の行数です。 |
+| minRows | number\| string | \- | multilineオプションがtrueのときに表示する最小の行数です。 |
+| multiline | bool | false | trueの場合、input要素ではなくtextarea要素をレンダーします。 |
+| name | string | \- | input要素のname属性です。 |
+| onChange | func | \- | 値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: object) => voidevent: コールバックの元になったイベントです。新しい値はevent.target.value（string）で取り出せます。 |
+| placeholder | string | \- | 利用者が値を入力する前に、inputの中に表示される短いヒントです。 |
+| required | bool | false | trueの場合、ラベルを必須として表示し、input要素も必須にします。 |
+| rows | number\| string | \- | multilineオプションがtrueのときに表示する行数です。 |
+| select | bool | false | Input要素をinputの引数としてSelectに渡しながら、[Select](https://mui.com/material-ui/api/select/)要素をレンダーします。このオプションを指定する場合は、セレクトの選択肢を子要素として渡す必要があります。 |
+| size | 'medium'\| 'small'\| string | 'medium' | コンポーネントのサイズです。 |
+| slotProps | { formHelperText?: func\| object, htmlInput?: func\| object, input?: func\| object, inputLabel?: func\| object, select?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { formHelperText?: elementType, htmlInput?: elementType, input?: elementType, inputLabel?: elementType, root?: elementType, select?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| type | string | \- | input要素の種類です。[有効なHTML5のinputの種類](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#input%5Ftypes)にしてください。 |
+| value | any | \- | input要素の値です。制御されたコンポーネントでは必須です。 |
+| variant | 'filled'\| 'outlined'\| 'standard' | 'outlined' | 使用するバリアントです。 |
+
+このコンポーネントはrefを保持できません。
+
+#### 継承（Inheritance）
+上には明記していませんが、TextFieldでも[FormControl](https://mui.com/material-ui/api/form-control/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiTextField`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiTextField-root | FormControl | ルートをレンダーするコンポーネントです。 |
+| input |  | OutlinedInput | inputをレンダーするコンポーネントです。 |
+| inputLabel |  | InputLabel | 入力欄のラベルを描画するコンポーネントです。 |
+| htmlInput |  | 'input' | HTMLのinput要素です。 |
+| formHelperText |  | FormHelperText | ヘルパーテキストを描画するコンポーネントです。 |
+| select |  | Select | selectを描画するコンポーネントです。 |
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TextField/TextField.js)を見ることを検討してください。
+
+## TextareaAutosize API
+
+ReactのTextareaAutosizeコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Textarea Autosize](https://mui.com/material-ui/react-textarea-autosize/)
+
+### インポート（Import）
+```jsx
+import TextareaAutosize from '@mui/material/TextareaAutosize';
+// or
+import { TextareaAutosize } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| maxRows | number\| string | \- | 表示する行の最大数です。 |
+| minRows | number\| string | 1 | 表示する行の最小数です。 |
+
+このコンポーネントはrefを保持できません。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/TextareaAutosize/TextareaAutosize.tsx)を見ることを検討してください。

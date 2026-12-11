@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { build, BOOKS, keepPublished, publishTargets, REFERENCE } from "../build-zenn.mjs";
 import { auditDir } from "../lib/audit.mjs";
 import { checkPage, loadPages } from "../mui-reference.mjs";
+import { IMAGES, IMAGE_MAX_BYTES, imagesIn } from "../zenn-images.mjs";
 import { CHAPTER_MAX_BYTES } from "../zenn-reference.mjs";
 import { CHAPTER_MAX_CHARS } from "../zenn-split.mjs";
 import { expandTheme, loadThemeKeys, missingKeys, themeChapterSlugs } from "../zenn-theme.mjs";
@@ -77,6 +78,26 @@ test("どの章も、Zennの上限（本文50,000字、1ファイル200KB）に�
       assert.ok(text.length <= CHAPTER_MAX_CHARS, `${slug}/${name} が ${text.length} 字あります`);
       assert.ok(Buffer.byteLength(text) <= CHAPTER_MAX_BYTES, `${slug}/${name} が ${Buffer.byteLength(text)} バイトあります`);
     }
+  }
+});
+
+test("同じ章は、多くても3つまでにしか分かれない", () => {
+  // 分けた章の題には「（2/3）」が付く。同じ部品の章が4つ以上に分かれると、目次から探しにくい（2026-12-11、利用者の指示）
+  for (const [slug, files] of Object.entries(buildOnce("example-user-name"))) {
+    for (const [name, text] of Object.entries(files)) {
+      const parts = text.match(/^title: ".*（\d+\/(\d+)）/m);
+      if (parts) assert.ok(Number(parts[1]) <= 3, `${slug}/${name} は${parts[1]}つに分かれています`);
+    }
+  }
+});
+
+test("章が参照するデモの画像は、すべて zenn/reference/images にあり、Zennの上限（3MB）に収まる", () => {
+  const used = new Set(Object.values(buildOnce()).flatMap((files) => Object.values(files).flatMap((text) => imagesIn(text))));
+  assert.ok(used.size > 600, `参照している画像は${used.size}枚`);
+  for (const name of used) {
+    const file = path.join(IMAGES, name);
+    assert.ok(fs.existsSync(file), `zenn/reference/images/${name} がありません。zenn/embed で node scripts/shoot.mjs を実行してください`);
+    assert.ok(fs.statSync(file).size <= IMAGE_MAX_BYTES, `zenn/reference/images/${name} が3MBを超えています`);
   }
 });
 
@@ -152,7 +173,8 @@ test("訳の章に、MUIのドキュメントの記法と変換の印が残っ�
     assert.doesNotMatch(prose, /[\uE000\uE001]/, `${c.slug}.md に変換の印が残っていない`);
     assert.doesNotMatch(prose, /^\s*\{\{"/m, `${c.slug}.md にデモの印が残っていない`);
     assert.doesNotMatch(prose, /^\s*:::(info|success|warning|error|annot)\s*$/m, `${c.slug}.md にMUIの囲みが残っていない`);
-    assert.doesNotMatch(prose, /\]\(\/[a-z]/, `${c.slug}.md に公式サイトの相対リンクが残っていない`);
+    // デモの画像（/images/mui-complete-manual/…）は、Zennのリポジトリの中の場所なので除く
+    assert.doesNotMatch(prose, /\]\(\/(?!images\/mui-complete-manual\/)[a-z]/, `${c.slug}.md に公式サイトの相対リンクが残っていない`);
   }
   // APIのページは、どれもどこかの章の「APIリファレンス」に載る
   for (const title of apiTitles) assert.ok(whole.includes(`\n## ${title}\n`), `${title} がどの章にも無い`);

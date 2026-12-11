@@ -1,12 +1,13 @@
 ---
-title: "部品：Progress・Skeleton（1/3）"
+title: "部品：Progress・Skeleton（1/2）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Progress](https://mui.com/material-ui/react-progress/)
+- [Skeleton](https://mui.com/material-ui/react-skeleton/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # 進行状況の表示（Progress）
@@ -37,9 +38,7 @@ CircularProgressの既定の形は、不確定のスピナーをレンダーし�
 
 デモ「CircularIndeterminate」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#circular-indeterminate)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><span class="x1" role="progressbar" aria-label="Loading…" style="width: 40px; height: 40px;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex}.x1{display:inline-block;animation:animation-61bdi0 1.4s linear infinite;color:var(--mui-palette-primary-main)}.x2{display:block}.x3{stroke:currentColor;stroke-dasharray:80px,200px;stroke-dashoffset:0;animation:animation-1o38n3e 1.4s ease-in-out infinite}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@keyframes animation-61bdi0{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes animation-1o38n3e{0%{stroke-dasharray:1px,200px;stroke-dashoffset:0}50%{stroke-dasharray:100px,200px;stroke-dashoffset:-15px}100%{stroke-dasharray:1px,200px;stroke-dashoffset:-126px}}</style>
-```
+![デモ「CircularIndeterminate」の画面](/images/mui-complete-manual/components/progress/CircularIndeterminate.png =700x)
 
 ```tsx
 <CircularProgress aria-label="Loading…" />
@@ -64,9 +63,7 @@ export default function CircularIndeterminate() {
 
 デモ「CircularColor」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#circular-color)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><span class="x1" role="progressbar" aria-label="Loading…" style="width: 40px; height: 40px;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span><span class="x4" role="progressbar" aria-label="Loading…" style="width: 40px; height: 40px;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span><span class="x5" role="progressbar" aria-label="Loading…" style="width: 40px; height: 40px;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-secondary-main:#9c27b0;--mui-palette-success-main:#2e7d32;--mui-palette-grey-500:#9e9e9e;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-secondary-main:#ce93d8;--mui-palette-success-main:#66bb6a;--mui-palette-grey-500:#9e9e9e;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:row;color:var(--mui-palette-grey-500)}.x5,.x1,.x4{display:inline-block;animation:animation-61bdi0 1.4s linear infinite}.x1{color:var(--mui-palette-secondary-main)}.x4{color:var(--mui-palette-success-main)}.x2{display:block}.x3{stroke:currentColor;stroke-dasharray:80px,200px;stroke-dashoffset:0;animation:animation-1o38n3e 1.4s ease-in-out infinite}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}@keyframes animation-61bdi0{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes animation-1o38n3e{0%{stroke-dasharray:1px,200px;stroke-dashoffset:0}50%{stroke-dasharray:100px,200px;stroke-dashoffset:-15px}100%{stroke-dasharray:1px,200px;stroke-dashoffset:-126px}}</style>
-```
+![デモ「CircularColor」の画面](/images/mui-complete-manual/components/progress/CircularColor.png =700x)
 
 ```tsx
 <CircularProgress color="secondary" aria-label="Loading…" />
@@ -95,9 +92,7 @@ export default function CircularColor() {
 
 デモ「CircularSize」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#circular-size)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><span class="x1" role="progressbar" aria-label="Loading…" style="width: 30px; height: 30px;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span><span class="x1" role="progressbar" aria-label="Loading…" style="width: 40px; height: 40px;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span><span class="x1" role="progressbar" aria-label="Loading…" style="width: 3rem; height: 3rem;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:row;align-items:center}.x1{display:inline-block;animation:animation-61bdi0 1.4s linear infinite;color:var(--mui-palette-primary-main)}.x2{display:block}.x3{stroke:currentColor;stroke-dasharray:80px,200px;stroke-dashoffset:0;animation:animation-1o38n3e 1.4s ease-in-out infinite}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}@keyframes animation-61bdi0{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes animation-1o38n3e{0%{stroke-dasharray:1px,200px;stroke-dashoffset:0}50%{stroke-dasharray:100px,200px;stroke-dashoffset:-15px}100%{stroke-dasharray:1px,200px;stroke-dashoffset:-126px}}</style>
-```
+![デモ「CircularSize」の画面](/images/mui-complete-manual/components/progress/CircularSize.png =700x)
 
 ```tsx
 <CircularProgress size="30px" aria-label="Loading…" />
@@ -128,9 +123,7 @@ export default function CircularSize() {
 
 デモ「CircularDeterminate」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#circular-determinate)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><span class="x1" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="Export data" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 95.19px;"></circle></svg></span><span class="x1" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Export data" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 63.46px;"></circle></svg></span><span class="x1" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Export data" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 31.73px;"></circle></svg></span><span class="x1" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Export data" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 0px;"></circle></svg></span><span class="x1" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Export data" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 126.92px;"></circle></svg></span></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:row}.x1{display:inline-block;color:var(--mui-palette-primary-main)}.x2{display:block}.x3{stroke:currentColor}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}</style>
-```
+![デモ「CircularDeterminate」の画面](/images/mui-complete-manual/components/progress/CircularDeterminate.png =700x)
 
 ```tsx
 <CircularProgress variant="determinate" value={25} aria-label="Export data" />
@@ -186,9 +179,7 @@ export default function CircularDeterminate() {
 
 デモ「CircularCustomScale」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#circular-custom-scale)）
 
-```html-embed
-<div class="mui-demo"><span class="x0" role="progressbar" aria-valuenow="10" aria-valuemin="10" aria-valuemax="20" aria-label="Loading" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x1" viewBox="22 22 44 44"><circle class="x2" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 126.92px;"></circle></svg></span></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:inline-block;color:var(--mui-palette-primary-main)}.x1{display:block}.x2{stroke:currentColor}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「CircularCustomScale」の画面](/images/mui-complete-manual/components/progress/CircularCustomScale.png =700x)
 
 ```tsx
 <CircularProgress
@@ -237,9 +228,7 @@ export default function CircularCustomScale() {
 
 デモ「CircularEnableTrack」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#circular-track)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><span class="x1" role="progressbar" aria-label="Loading…" style="width: 30px; height: 30px;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" aria-hidden="true"></circle><circle class="x4" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span><span class="x1" role="progressbar" aria-label="Loading…" style="width: 40px; height: 40px;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" aria-hidden="true"></circle><circle class="x4" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span><span class="x1" role="progressbar" aria-label="Loading…" style="width: 3rem; height: 3rem;"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" aria-hidden="true"></circle><circle class="x4" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span><span class="x5" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Export data" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" aria-hidden="true"></circle><circle class="x6" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 38.076px;"></circle></svg></span><span class="x7" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Upload photos" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" aria-hidden="true"></circle><circle class="x6" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 126.92px;"></circle></svg></span></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-secondary-main:#9c27b0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-activatedOpacity:0.12;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-secondary-main:#ce93d8;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-activatedOpacity:0.24;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:row}.x1,.x5,.x7{display:inline-block}.x1{animation:animation-61bdi0 1.4s linear infinite;color:var(--mui-palette-primary-main)}.x5{color:var(--mui-palette-primary-main)}.x7{color:var(--mui-palette-secondary-main)}.x2{display:block}.x6,.x3,.x4{stroke:currentColor}.x3{opacity:var(--mui-palette-action-activatedOpacity)}.x4{stroke-dasharray:80px,200px;stroke-dashoffset:0;animation:animation-1o38n3e 1.4s ease-in-out infinite}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}@keyframes animation-61bdi0{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes animation-1o38n3e{0%{stroke-dasharray:1px,200px;stroke-dashoffset:0}50%{stroke-dasharray:100px,200px;stroke-dashoffset:-15px}100%{stroke-dasharray:1px,200px;stroke-dashoffset:-126px}}</style>
-```
+![デモ「CircularEnableTrack」の画面](/images/mui-complete-manual/components/progress/CircularEnableTrack.png =700x)
 
 ```tsx
 <CircularProgress enableTrackSlot size="30px" aria-label="Loading…" />
@@ -309,9 +298,7 @@ export default function CircularEnableTrack() {
 
 デモ「CircularIntegration」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#interactive-integration)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x2"><span class="x3" aria-label="save" role="button" style="text-align: center;"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10z"></path></svg></span></div><div class="x2"><span class="x0" role="button" style="text-align: center;">Accept terms</span></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--mui-shadows-6:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12);--mui-zIndex-fab:1050}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-900:#212121;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-900:#212121;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:flex;align-items:center}.x2{margin:var(--mui-spacing);position:relative}.x3{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-height:36px;border-radius:50%;padding:0;min-width:0;width:56px;height:56px;z-index:var(--mui-zIndex-fab);box-shadow:var(--mui-shadows-6);color:var(--mui-palette-grey-900);background-color:var(--mui-palette-grey-300);color:var(--mui-palette-primary-contrastText);background-color:var(--mui-palette-primary-main)}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「CircularIntegration」の画面](/images/mui-complete-manual/components/progress/CircularIntegration.png =700x)
 
 :::details CircularIntegration.tsx（コード、92行）
 ```tsx:CircularIntegration.tsx
@@ -416,9 +403,7 @@ export default function CircularIntegration() {
 
 デモ「CircularWithValueLabel」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#circular-with-label)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><span class="x1" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100" aria-label="Upload photos" style="width: 40px; height: 40px; transform: rotate(-90deg);"><svg class="x2" viewBox="22 22 44 44"><circle class="x3" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6" style="stroke-dasharray: 126.92; stroke-dashoffset: 114.228px;"></circle></svg></span><div class="x4"><div class="x5">10%</div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{position:relative;display:inline-flex}.x1{display:inline-block;color:var(--mui-palette-primary-main)}.x2{display:block}.x3{stroke:currentColor}.x4{top:0;left:0;bottom:0;right:0;position:absolute;display:flex;align-items:center;justify-content:center}.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;color:var(--mui-palette-text-secondary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「CircularWithValueLabel」の画面](/images/mui-complete-manual/components/progress/CircularWithValueLabel.png =700x)
 
 ```tsx
 <CircularProgressWithLabel value={progress} />
@@ -489,9 +474,7 @@ LinearProgressは、既定で不確定の進行状況のバーを表示します
 
 デモ「LinearIndeterminate」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#linear-indeterminate)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><span class="x2" role="progressbar" aria-label="Loading…"><span class="x3"></span><span class="x0"></span></span></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-LinearProgress-primaryBg:rgb(167,202,237);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-LinearProgress-primaryBg:rgb(72,101,124);color-scheme:dark}.x0{--LinearProgressBar2-barColor:var(--mui-palette-primary-main);position:absolute;left:0px;bottom:0px;top:0px;transform-origin:left center;background-color:var(--LinearProgressBar2-barColor,currentColor);width:auto;animation:2.1s cubic-bezier(0.165,0.84,0.44,1) 1.15s infinite normal none running animation-19gglwu}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x3{width:100%}.x3{position:absolute;left:0;bottom:0;top:0;transform-origin:left;background-color:var(--mui-palette-primary-main);width:auto;animation:animation-ozg7p2 2.1s cubic-bezier(0.65,0.815,0.735,0.395) infinite}.x2{position:relative;overflow:hidden;display:block;height:4px;z-index:0;background-color:var(--mui-palette-LinearProgress-primaryBg)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@keyframes animation-ozg7p2{0%{left:-35%;right:100%}60%{left:100%;right:-90%}100%{left:100%;right:-90%}}@keyframes animation-19gglwu{0%{left:-200%;right:100%}60%{left:107%;right:-8%}100%{left:107%;right:-8%}}</style>
-```
+![デモ「LinearIndeterminate」の画面](/images/mui-complete-manual/components/progress/LinearIndeterminate.png =700x)
 
 ```tsx
 <LinearProgress aria-label="Loading…" />
@@ -518,9 +501,7 @@ export default function LinearIndeterminate() {
 
 デモ「LinearQuery」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#linear-query)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><span class="x2" role="progressbar" aria-label="Loading…"><span class="x3"></span><span class="x0"></span></span></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-LinearProgress-primaryBg:rgb(167,202,237);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-LinearProgress-primaryBg:rgb(72,101,124);color-scheme:dark}.x0{--LinearProgressBar2-barColor:var(--mui-palette-primary-main);position:absolute;left:0px;bottom:0px;top:0px;transform-origin:left center;background-color:var(--LinearProgressBar2-barColor,currentColor);width:auto;animation:2.1s cubic-bezier(0.165,0.84,0.44,1) 1.15s infinite normal none running animation-19gglwu}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x3{width:100%}.x3{position:absolute;left:0;bottom:0;top:0;transform-origin:left;background-color:var(--mui-palette-primary-main);width:auto;animation:animation-ozg7p2 2.1s cubic-bezier(0.65,0.815,0.735,0.395) infinite}.x2{position:relative;overflow:hidden;display:block;height:4px;z-index:0;background-color:var(--mui-palette-LinearProgress-primaryBg);transform:rotate(180deg)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@keyframes animation-ozg7p2{0%{left:-35%;right:100%}60%{left:100%;right:-90%}100%{left:100%;right:-90%}}@keyframes animation-19gglwu{0%{left:-200%;right:100%}60%{left:107%;right:-8%}100%{left:107%;right:-8%}}</style>
-```
+![デモ「LinearQuery」の画面](/images/mui-complete-manual/components/progress/LinearQuery.png =700x)
 
 ```tsx
 <LinearProgress aria-label="Loading…" variant="query" />
@@ -545,9 +526,7 @@ export default function LinearQuery() {
 
 デモ「LinearColor」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#linear-color)）
 
-```html-embed
-<div class="mui-demo"><div class="x2"><span class="x3" role="progressbar" aria-label="Loading…"><span class="x4"></span><span class="x0"></span></span><span class="x5" role="progressbar" aria-label="Loading…"><span class="x6"></span><span class="x1"></span></span><span class="x7" role="progressbar" aria-label="Loading…"><span class="x8"></span><span class="x9"></span></span></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-secondary-main:#9c27b0;--mui-palette-success-main:#2e7d32;--mui-palette-grey-500:#9e9e9e;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-LinearProgress-secondaryBg:rgb(217,172,224);--mui-palette-LinearProgress-successBg:rgb(175,205,177);color-scheme:light}[data-theme="dark"]{--mui-palette-secondary-main:#ce93d8;--mui-palette-success-main:#66bb6a;--mui-palette-grey-500:#9e9e9e;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-LinearProgress-secondaryBg:rgb(103,73,108);--mui-palette-LinearProgress-successBg:rgb(51,93,53);color-scheme:dark}.x0{--LinearProgressBar2-barColor:var(--mui-palette-secondary-main);position:absolute;left:0px;bottom:0px;top:0px;transform-origin:left center;background-color:var(--LinearProgressBar2-barColor,currentColor);width:auto;animation:2.1s cubic-bezier(0.165,0.84,0.44,1) 1.15s infinite normal none running animation-19gglwu}.x1{--LinearProgressBar2-barColor:var(--mui-palette-success-main);position:absolute;left:0px;bottom:0px;top:0px;transform-origin:left center;background-color:var(--LinearProgressBar2-barColor,currentColor);width:auto;animation:2.1s cubic-bezier(0.165,0.84,0.44,1) 1.15s infinite normal none running animation-19gglwu}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{display:flex;flex-direction:column;width:100%;color:var(--mui-palette-grey-500)}.x7,.x3,.x5{position:relative;overflow:hidden;display:block;height:4px;z-index:0}.x3{background-color:var(--mui-palette-LinearProgress-secondaryBg)}.x5{background-color:var(--mui-palette-LinearProgress-successBg)}.x4,.x6,.x8,.x9{width:100%;position:absolute;left:0;bottom:0;top:0;transform-origin:left}.x4{background-color:var(--mui-palette-secondary-main);width:auto;animation:animation-ozg7p2 2.1s cubic-bezier(0.65,0.815,0.735,0.395) infinite}.x6{background-color:var(--mui-palette-success-main);width:auto;animation:animation-ozg7p2 2.1s cubic-bezier(0.65,0.815,0.735,0.395) infinite}.x8,.x9{background-color:currentColor}.x8{width:auto;animation:animation-ozg7p2 2.1s cubic-bezier(0.65,0.815,0.735,0.395) infinite}.x9{opacity:0.3;width:auto;animation:animation-19gglwu 2.1s cubic-bezier(0.165,0.84,0.44,1) 1.15s infinite}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2 * var(--mui-spacing))}.x7::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background-color:currentColor;opacity:0.3}@keyframes animation-ozg7p2{0%{left:-35%;right:100%}60%{left:100%;right:-90%}100%{left:100%;right:-90%}}@keyframes animation-19gglwu{0%{left:-200%;right:100%}60%{left:107%;right:-8%}100%{left:107%;right:-8%}}</style>
-```
+![デモ「LinearColor」の画面](/images/mui-complete-manual/components/progress/LinearColor.png =700x)
 
 ```tsx
 <LinearProgress color="secondary" aria-label="Loading…" />
@@ -567,6 +546,1013 @@ export default function LinearColor() {
       <LinearProgress color="success" aria-label="Loading…" />
       <LinearProgress color="inherit" aria-label="Loading…" />
     </Stack>
+  );
+}
+```
+:::
+
+### 棒状の確定（Linear determinate）
+
+読み込みのバーに進み具合を示すには、`variant` propに`determinate`の値を使い、`value` propと組み合わせます。
+
+デモ「LinearDeterminate」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#linear-determinate)）
+
+![デモ「LinearDeterminate」の画面](/images/mui-complete-manual/components/progress/LinearDeterminate.png =700x)
+
+```tsx
+<LinearProgress
+  variant="determinate"
+  value={progress}
+  aria-label="Export data"
+/>
+```
+
+:::details LinearDeterminate.tsx（コードの全体、33行）
+```tsx:LinearDeterminate.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import LinearProgress from '@mui/material/LinearProgress';
+
+export default function LinearDeterminate() {
+  const [progress, setProgress] = React.useState(0);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setProgress((oldProgress) => {
+        if (oldProgress === 100) {
+          return 0;
+        }
+        const diff = Math.random() * 10;
+        return Math.min(oldProgress + diff, 100);
+      });
+    }, 500);
+
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <LinearProgress
+        variant="determinate"
+        value={progress}
+        aria-label="Export data"
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### 棒状のバッファー（Linear buffer）
+
+実際の進み具合の値と並べてバッファーの進み具合を示すには、`variant` propに`buffer`の値を使います。`valueBuffer` propは、`value` propより大きくする必要があります。
+
+デモ「LinearBuffer」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#linear-buffer)）
+
+![デモ「LinearBuffer」の画面](/images/mui-complete-manual/components/progress/LinearBuffer.png =700x)
+
+```tsx
+<LinearProgress
+  variant="buffer"
+  value={progress}
+  valueBuffer={buffer}
+  aria-label="Loading…"
+/>
+```
+
+:::details LinearBuffer.tsx（コードの全体、45行）
+```tsx:LinearBuffer.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import LinearProgress from '@mui/material/LinearProgress';
+
+export default function LinearBuffer() {
+  const [progress, setProgress] = React.useState(0);
+  const [buffer, setBuffer] = React.useState(10);
+
+  const progressRef = React.useRef(() => {});
+  React.useEffect(() => {
+    progressRef.current = () => {
+      if (progress === 100) {
+        setProgress(0);
+        setBuffer(10);
+      } else {
+        setProgress(progress + 1);
+        if (buffer < 100 && progress % 5 === 0) {
+          const newBuffer = buffer + 1 + Math.random() * 10;
+          setBuffer(newBuffer > 100 ? 100 : newBuffer);
+        }
+      }
+    };
+  });
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      progressRef.current();
+    }, 100);
+
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <LinearProgress
+        variant="buffer"
+        value={progress}
+        valueBuffer={buffer}
+        aria-label="Loading…"
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### ラベル付きの棒状（Linear with label）
+
+進み具合の`value`は、進行状況のバーと並べて表示することもできます。
+
+デモ「LinearWithValueLabel」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#linear-with-label)）
+
+![デモ「LinearWithValueLabel」の画面](/images/mui-complete-manual/components/progress/LinearWithValueLabel.png =700x)
+
+```tsx
+<LinearProgressWithLabelAndValue value={progress} />
+```
+
+:::details LinearWithValueLabel.tsx（コードの全体、51行）
+```tsx:LinearWithValueLabel.tsx
+import * as React from 'react';
+import type { LinearProgressProps } from '@mui/material/LinearProgress';
+import LinearProgress from '@mui/material/LinearProgress';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+
+function LinearProgressWithLabelAndValue(
+  props: LinearProgressProps & { value: number },
+) {
+  const progressId = React.useId();
+  return (
+    <div>
+      <Typography id={progressId} variant="body2" color="text.secondary">
+        Uploading photos…
+      </Typography>
+      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+        <Box sx={{ width: '100%', mr: 1 }}>
+          <LinearProgress
+            variant="determinate"
+            aria-labelledby={progressId}
+            {...props}
+          />
+        </Box>
+        <Box sx={{ minWidth: 35 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {`${Math.round(props.value)}%`}
+          </Typography>
+        </Box>
+      </Box>
+    </div>
+  );
+}
+
+export default function LinearWithValueLabel() {
+  const [progress, setProgress] = React.useState(10);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setProgress((prevProgress) => (prevProgress >= 100 ? 10 : prevProgress + 10));
+    }, 800);
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <LinearProgressWithLabelAndValue value={progress} />
+    </Box>
+  );
+}
+```
+:::
+
+### 値の読み上げの文をカスタマイズした棒状（Linear with custom value text）
+
+既定では、進み具合の値は支援技術にパーセントとして読み上げられます。進み具合の値がパーセントでないときは、`aria-valuetext`を使います。
+
+デモ「LinearWithAriaValueText」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#linear-with-custom-value-text)）
+
+![デモ「LinearWithAriaValueText」の画面](/images/mui-complete-manual/components/progress/LinearWithAriaValueText.png =700x)
+
+```tsx
+<LinearProgressWithLabelAndValue value={progress} min={1} max={10} />
+```
+
+:::details LinearWithAriaValueText.tsx（コードの全体、70行）
+```tsx:LinearWithAriaValueText.tsx
+import * as React from 'react';
+import type { LinearProgressProps } from '@mui/material/LinearProgress';
+import LinearProgress from '@mui/material/LinearProgress';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+
+type LinearProgressWithLabelAndValueProps = LinearProgressProps & {
+  min: number;
+  max: number;
+  value: number;
+};
+
+function LinearProgressWithLabelAndValue({
+  max,
+  min,
+  value,
+  ...rest
+}: LinearProgressWithLabelAndValueProps) {
+  const progressText = `Elevator at floor ${value} out of ${max}.`;
+  const progressId = React.useId();
+  return (
+    <div>
+      <Typography
+        id={progressId}
+        variant="body2"
+        color="text.secondary"
+        sx={{ mr: 1 }}
+      >
+        Elevator status
+      </Typography>
+      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+        <Box sx={{ width: '100%', mr: 1 }}>
+          <LinearProgress
+            variant="determinate"
+            aria-labelledby={progressId}
+            aria-valuetext={progressText}
+            min={min}
+            max={max}
+            value={value}
+            {...rest}
+          />
+        </Box>
+        <Box sx={{ whiteSpace: 'nowrap' }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            {progressText}
+          </Typography>
+        </Box>
+      </Box>
+    </div>
+  );
+}
+
+export default function LinearWithAriaValueText() {
+  const [progress, setProgress] = React.useState(1);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setProgress((prevProgress) => (prevProgress >= 10 ? 1 : prevProgress + 1));
+    }, 800);
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <LinearProgressWithLabelAndValue value={progress} min={1} max={10} />
+    </Box>
+  );
+}
+```
+:::
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例をいくつか示します。詳しくは、[上書きのドキュメントのページ](https://mui.com/material-ui/customization/how-to-customize/)を見てください。
+
+デモ「CustomizedProgressBars」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#customization)）
+
+![デモ「CustomizedProgressBars」の画面](/images/mui-complete-manual/components/progress/CustomizedProgressBars.png =700x)
+
+```tsx
+<FacebookCircularProgress />
+<GradientCircularProgress />
+<br />
+<BorderLinearProgress
+  variant="determinate"
+  value={50}
+  aria-label="Export data"
+/>
+```
+
+:::details CustomizedProgressBars.tsx（コードの全体、92行）
+```tsx:CustomizedProgressBars.tsx
+import * as React from 'react';
+import { styled } from '@mui/material/styles';
+import Stack from '@mui/material/Stack';
+import type { CircularProgressProps } from '@mui/material/CircularProgress';
+import CircularProgress, {
+  circularProgressClasses,
+} from '@mui/material/CircularProgress';
+import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
+
+const BorderLinearProgress = styled(LinearProgress)(({ theme }) => ({
+  height: 10,
+  borderRadius: 5,
+  [`&.${linearProgressClasses.colorPrimary}`]: {
+    backgroundColor: theme.palette.grey[200],
+    ...theme.applyStyles('dark', {
+      backgroundColor: theme.palette.grey[800],
+    }),
+  },
+  [`& .${linearProgressClasses.bar}`]: {
+    borderRadius: 5,
+    backgroundColor: '#1a90ff',
+    ...theme.applyStyles('dark', {
+      backgroundColor: '#308fe8',
+    }),
+  },
+}));
+
+// Inspired by the former Facebook spinners.
+function FacebookCircularProgress(props: CircularProgressProps) {
+  return (
+    <CircularProgress
+      variant="indeterminate"
+      disableShrink
+      enableTrackSlot
+      sx={(theme) => ({
+        color: '#1a90ff',
+        animationDuration: '550ms',
+        [`& .${circularProgressClasses.circle}`]: {
+          strokeLinecap: 'round',
+        },
+        [`& .${circularProgressClasses.track}`]: {
+          opacity: 1,
+          stroke: (theme.vars || theme).palette.grey[200],
+          ...theme.applyStyles('dark', {
+            stroke: (theme.vars || theme).palette.grey[800],
+          }),
+        },
+        ...theme.applyStyles('dark', {
+          color: '#308fe8',
+        }),
+      })}
+      size={40}
+      thickness={4}
+      aria-label="Loading…"
+      {...props}
+    />
+  );
+}
+
+// From https://github.com/mui/material-ui/issues/9496#issuecomment-959408221
+function GradientCircularProgress() {
+  return (
+    <React.Fragment>
+      <svg width={0} height={0}>
+        <defs>
+          <linearGradient id="my_gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#e01cd5" />
+            <stop offset="100%" stopColor="#1CB5E0" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <CircularProgress
+        aria-label="Loading…"
+        sx={{ 'svg circle': { stroke: 'url(#my_gradient)' } }}
+      />
+    </React.Fragment>
+  );
+}
+export default function CustomizedProgressBars() {
+  return (
+    <Stack spacing={2} sx={{ flexGrow: 1 }}>
+      <FacebookCircularProgress />
+      <GradientCircularProgress />
+      <br />
+      <BorderLinearProgress
+        variant="determinate"
+        value={50}
+        aria-label="Export data"
+      />
+    </Stack>
+  );
+}
+```
+:::
+
+## 表示を遅らせる（Delaying appearance）
+
+応答時間については、知っておくべき[3つの重要な限界](https://www.nngroup.com/articles/response-times-3-important-limits/)があります。`ButtonBase`コンポーネントのリップルの効果によって、利用者はUIがすぐに反応していると感じられます。通常、0.1秒より長く1.0秒より短い遅れの間は、特別なフィードバックは要りません。1.0秒を過ぎたら、ローダーを表示して、利用者の考えの流れが途切れないようにできます。
+
+デモ「DelayingAppearance」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#delaying-appearance)）
+
+![デモ「DelayingAppearance」の画面](/images/mui-complete-manual/components/progress/DelayingAppearance.png =700x)
+
+:::details DelayingAppearance.tsx（コード、76行）
+```tsx:DelayingAppearance.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Fade from '@mui/material/Fade';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
+import Typography from '@mui/material/Typography';
+
+export default function DelayingAppearance() {
+  const [loading, setLoading] = React.useState(false);
+  const [query, setQuery] = React.useState('idle');
+  const timerRef = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  React.useEffect(
+    () => () => {
+      clearTimeout(timerRef.current);
+    },
+    [],
+  );
+
+  const handleClickLoading = () => {
+    setLoading((prevLoading) => !prevLoading);
+  };
+
+  const handleClickQuery = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+
+    if (query !== 'idle') {
+      setQuery('idle');
+      return;
+    }
+
+    setQuery('progress');
+    timerRef.current = setTimeout(() => {
+      setQuery('success');
+    }, 2000);
+  };
+
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <Box sx={{ height: 40 }}>
+        <Fade
+          in={loading}
+          style={{
+            transitionDelay: loading ? '800ms' : '0ms',
+          }}
+          unmountOnExit
+        >
+          <CircularProgress aria-label="Loading…" />
+        </Fade>
+      </Box>
+      <Button onClick={handleClickLoading} sx={{ m: 2 }}>
+        {loading ? 'Stop loading' : 'Loading'}
+      </Button>
+      <Box sx={{ height: 40 }}>
+        {query === 'success' ? (
+          <Typography>Success!</Typography>
+        ) : (
+          <Fade
+            in={query === 'progress'}
+            style={{
+              transitionDelay: query === 'progress' ? '800ms' : '0ms',
+            }}
+            unmountOnExit
+          >
+            <CircularProgress aria-label="Loading…" />
+          </Fade>
+        )}
+      </Box>
+      <Button onClick={handleClickQuery} sx={{ m: 2 }}>
+        {query !== 'idle' ? 'Reset' : 'Simulate a load'}
+      </Button>
+    </Box>
+  );
+}
+```
+:::
+
+## アクセシビリティ（Accessibility）
+
+進行状況のバーには、アクセシブルな名前を必ず付けてください。目に見えるテキストのラベルの`id`を指す`aria-labelledby`を設定するか、`aria-label`属性を使います。
+
+## 制約（Limitations）
+
+### CPUの高い負荷（High CPU load）
+
+負荷が重いと、線の破線のアニメーションが止まったり、`CircularProgress`の輪の太さがばらばらに見えたりすることがあります。レンダーのメインスレッドを止めないように、処理の重い操作はWeb Workerの中で行うか、まとめて行ってください。
+
+[動画を公式サイトで見る](https://mui.com/static/material-ui/react-components/progress-heavy-load.mp4)
+
+それができないときは、`disableShrink` propを使って問題を和らげられます。[このissue](https://github.com/mui/material-ui/issues/10327)を見てください。
+
+デモ「CircularUnderLoad」（[公式サイトで動きを見る](https://mui.com/material-ui/react-progress/#high-cpu-load)）
+
+![デモ「CircularUnderLoad」の画面](/images/mui-complete-manual/components/progress/CircularUnderLoad.png =700x)
+
+```tsx
+<CircularProgress disableShrink aria-label="Loading…" />
+```
+
+:::details CircularUnderLoad.tsx（コードの全体、5行）
+```tsx:CircularUnderLoad.tsx
+import CircularProgress from '@mui/material/CircularProgress';
+
+export default function CircularUnderLoad() {
+  return <CircularProgress disableShrink aria-label="Loading…" />;
+}
+```
+:::
+
+### 頻繁な更新（High frequency updates）
+
+`LinearProgress`は、異なる値の間をなめらかに更新するために、CSSのtransformのプロパティにトランジションを使います。トランジションの既定の長さは200msです。親のコンポーネントが`value` propを速く更新しすぎると、再レンダーから進行状況のバーが更新し終わるまで、少なくとも200msの遅れが生じます。
+
+1秒に30回以上の再レンダーが必要なら、トランジションを無効にすることを勧めます。
+
+```css
+.MuiLinearProgress-bar {
+  transition: none;
+}
+```
+
+# スケルトン（Skeleton）
+
+データが読み込まれる前に内容の仮のプレビューを表示して、読み込みの待ち時間のいらだちを減らします。
+
+コンポーネントのデータは、すぐには手に入らないことがあります。スケルトンを使うと、ページの応答の速さの感じ方を良くできます。すぐに何かが起きているように感じられ、そのあと情報が少しずつ画面に表示されます（参考：[Avoid The Spinner](https://www.lukew.com/ff/entry.asp?1797)）。
+
+:::message
+【この本の注釈】このページの要点
+- Skeletonは、読み込み中に内容の代わりに置く仮の表示で、コンポーネントの中で条件に応じて出し分けます
+- 形のバリアントは`text`（既定）・`circular`・`rectangular`・`rounded`の4つです
+- アニメーションは既定で明滅し、波に変えることも止めることもできます
+- `width`と`height`を渡さなくても、タイポグラフィや`children`から大きさを推し量れます
+:::
+
+## 使い方（Usage）
+
+このコンポーネントは、「コンポーネントの中で直接」使うように設計されています。たとえば次のようにします。
+
+```jsx
+{
+  item ? (
+    <img
+      style={{
+        width: 210,
+        height: 118,
+      }}
+      alt={item.title}
+      src={item.src}
+    />
+  ) : (
+    <Skeleton variant="rectangular" width={210} height={118} />
+  );
+}
+```
+
+## バリアント（Variants）
+
+このコンポーネントは、形のバリアントを4つ持ちます。
+
+- `text`（既定）：1行のテキストを表します（高さはフォントの大きさで調整できます）。
+- `circular`、`rectangular`、`rounded`：角の丸みがそれぞれ異なり、大きさは自分で決められます。
+
+デモ「Variants」（[公式サイトで動きを見る](https://mui.com/material-ui/react-skeleton/#variants)）
+
+![デモ「Variants」の画面](/images/mui-complete-manual/components/skeleton/Variants.png =700x)
+
+```tsx
+{/* For variant="text", adjust the height via font-size */}
+<Skeleton variant="text" sx={{ fontSize: '1rem' }} />
+
+{/* For other variants, adjust the size with `width` and `height` */}
+<Skeleton variant="circular" width={40} height={40} />
+<Skeleton variant="rectangular" width={210} height={60} />
+<Skeleton variant="rounded" width={210} height={60} />
+```
+
+:::details Variants.tsx（コードの全体、16行）
+```tsx:Variants.tsx
+import Skeleton from '@mui/material/Skeleton';
+import Stack from '@mui/material/Stack';
+
+export default function Variants() {
+  return (
+    <Stack spacing={1}>
+      {/* For variant="text", adjust the height via font-size */}
+      <Skeleton variant="text" sx={{ fontSize: '1rem' }} />
+
+      {/* For other variants, adjust the size with `width` and `height` */}
+      <Skeleton variant="circular" width={40} height={40} />
+      <Skeleton variant="rectangular" width={210} height={60} />
+      <Skeleton variant="rounded" width={210} height={60} />
+    </Stack>
+  );
+}
+```
+:::
+
+## アニメーション（Animations）
+
+既定ではスケルトンは明滅します。アニメーションを波に変えたり、まったく無くしたりもできます。
+
+デモ「Animations」（[公式サイトで動きを見る](https://mui.com/material-ui/react-skeleton/#animations)）
+
+![デモ「Animations」の画面](/images/mui-complete-manual/components/skeleton/Animations.png =700x)
+
+```tsx
+<Skeleton />
+<Skeleton animation="wave" />
+<Skeleton animation={false} />
+```
+
+:::details Animations.tsx（コードの全体、12行）
+```tsx:Animations.tsx
+import Box from '@mui/material/Box';
+import Skeleton from '@mui/material/Skeleton';
+
+export default function Animations() {
+  return (
+    <Box sx={{ width: 300 }}>
+      <Skeleton />
+      <Skeleton animation="wave" />
+      <Skeleton animation={false} />
+    </Box>
+  );
+}
+```
+:::
+
+### 明滅の例（Pulsate example）
+
+デモ「YouTube」（[公式サイトで動きを見る](https://mui.com/material-ui/react-skeleton/#pulsate-example)）
+
+![デモ「YouTube」の画面](/images/mui-complete-manual/components/skeleton/YouTube.png =700x)
+
+```tsx
+<Media loading />
+<Media />
+```
+
+:::details YouTube.tsx（コードの全体、84行）
+```tsx:YouTube.tsx
+import Grid from '@mui/material/Grid';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Skeleton from '@mui/material/Skeleton';
+
+const data = [
+  {
+    src: 'https://i.ytimg.com/vi/pLqipJNItIo/hqdefault.jpg?sqp=-oaymwEYCNIBEHZIVfKriqkDCwgBFQAAiEIYAXAB&rs=AOn4CLBkklsyaw9FxDmMKapyBYCn9tbPNQ',
+    title: 'Don Diablo @ Tomorrowland Main Stage 2019 | Official…',
+    channel: 'Don Diablo',
+    views: '396k views',
+    createdAt: 'a week ago',
+  },
+  {
+    src: 'https://i.ytimg.com/vi/_Uu12zY01ts/hqdefault.jpg?sqp=-oaymwEZCPYBEIoBSFXyq4qpAwsIARUAAIhCGAFwAQ==&rs=AOn4CLCpX6Jan2rxrCAZxJYDXppTP4MoQA',
+    title: 'Queen - Greatest Hits',
+    channel: 'Queen Official',
+    views: '40M views',
+    createdAt: '3 years ago',
+  },
+  {
+    src: 'https://i.ytimg.com/vi/kkLk2XWMBf8/hqdefault.jpg?sqp=-oaymwEYCNIBEHZIVfKriqkDCwgBFQAAiEIYAXAB&rs=AOn4CLB4GZTFu1Ju2EPPPXnhMZtFVvYBaw',
+    title: 'Calvin Harris, Sam Smith - Promises (Official Video)',
+    channel: 'Calvin Harris',
+    views: '130M views',
+    createdAt: '10 months ago',
+  },
+];
+
+interface MediaProps {
+  loading?: boolean;
+}
+
+function Media(props: MediaProps) {
+  const { loading = false } = props;
+
+  return (
+    <Grid container wrap="nowrap">
+      {(loading ? Array.from(new Array(3)) : data).map((item, index) => (
+        <Box key={index} sx={{ width: 210, marginRight: 0.5, my: 5 }}>
+          {item ? (
+            <img
+              style={{ width: 210, height: 118 }}
+              alt={item.title}
+              src={item.src}
+            />
+          ) : (
+            <Skeleton variant="rectangular" width={210} height={118} />
+          )}
+          {item ? (
+            <Box sx={{ pr: 2 }}>
+              <Typography gutterBottom variant="body2">
+                {item.title}
+              </Typography>
+              <Typography
+                variant="caption"
+                sx={{ display: 'block', color: 'text.secondary' }}
+              >
+                {item.channel}
+              </Typography>
+              <Typography variant="caption" sx={{ color: 'text.secondary' }}>
+                {`${item.views} • ${item.createdAt}`}
+              </Typography>
+            </Box>
+          ) : (
+            <Box sx={{ pt: 0.5 }}>
+              <Skeleton />
+              <Skeleton width="60%" />
+            </Box>
+          )}
+        </Box>
+      ))}
+    </Grid>
+  );
+}
+
+export default function YouTube() {
+  return (
+    <Box sx={{ overflow: 'hidden' }}>
+      <Media loading />
+      <Media />
+    </Box>
+  );
+}
+```
+:::
+
+### 波の例（Wave example）
+
+デモ「Facebook」（[公式サイトで動きを見る](https://mui.com/material-ui/react-skeleton/#wave-example)）
+
+![デモ「Facebook」の画面](/images/mui-complete-manual/components/skeleton/Facebook.png =700x)
+
+```tsx
+<Media loading />
+<Media />
+```
+
+:::details Facebook.tsx（コードの全体、94行）
+```tsx:Facebook.tsx
+import * as React from 'react';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import CardContent from '@mui/material/CardContent';
+import CardMedia from '@mui/material/CardMedia';
+import Avatar from '@mui/material/Avatar';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import Skeleton from '@mui/material/Skeleton';
+
+interface MediaProps {
+  loading?: boolean;
+}
+
+function Media(props: MediaProps) {
+  const { loading = false } = props;
+
+  return (
+    <Card sx={{ maxWidth: 345, m: 2 }}>
+      <CardHeader
+        avatar={
+          loading ? (
+            <Skeleton animation="wave" variant="circular" width={40} height={40} />
+          ) : (
+            <Avatar
+              alt="Ted talk"
+              src="https://pbs.twimg.com/profile_images/877631054525472768/Xp5FAPD5_reasonably_small.jpg"
+            />
+          )
+        }
+        action={
+          loading ? null : (
+            <IconButton aria-label="settings">
+              <MoreVertIcon />
+            </IconButton>
+          )
+        }
+        title={
+          loading ? (
+            <Skeleton
+              animation="wave"
+              height={10}
+              width="80%"
+              style={{ marginBottom: 6 }}
+            />
+          ) : (
+            'Ted'
+          )
+        }
+        subheader={
+          loading ? (
+            <Skeleton animation="wave" height={10} width="40%" />
+          ) : (
+            '5 hours ago'
+          )
+        }
+      />
+      {loading ? (
+        <Skeleton sx={{ height: 190 }} animation="wave" variant="rectangular" />
+      ) : (
+        <CardMedia
+          component="img"
+          height="140"
+          image="https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/72bda89f-9bbf-4685-910a-2f151c4f3a8a/NicolaSturgeon_2019T-embed.jpg?w=512"
+          alt="Nicola Sturgeon on a TED talk stage"
+        />
+      )}
+      <CardContent>
+        {loading ? (
+          <React.Fragment>
+            <Skeleton animation="wave" height={10} style={{ marginBottom: 6 }} />
+            <Skeleton animation="wave" height={10} width="80%" />
+          </React.Fragment>
+        ) : (
+          <Typography variant="body2" component="p" sx={{ color: 'text.secondary' }}>
+            {
+              "Why First Minister of Scotland Nicola Sturgeon thinks GDP is the wrong measure of a country's success:"
+            }
+          </Typography>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+export default function Facebook() {
+  return (
+    <div>
+      <Media loading />
+      <Media />
+    </div>
+  );
+}
+```
+:::
+
+## 大きさを推し量る（Inferring dimensions）
+
+このコンポーネントは、`width`と`height`のpropsを受け取るほかに、大きさを推し量ることもできます。
+
+タイポグラフィでは、高さが`em`の単位で設定されるため、うまく働きます。
+
+```jsx
+<Typography variant="h1">{loading ? <Skeleton /> : 'h1'}</Typography>
+```
+
+デモ「SkeletonTypography」（[公式サイトで動きを見る](https://mui.com/material-ui/react-skeleton/#inferring-dimensions)）
+
+![デモ「SkeletonTypography」の画面](/images/mui-complete-manual/components/skeleton/SkeletonTypography.png =700x)
+
+```tsx
+<Grid container spacing={8}>
+  <Grid size="grow">
+    <TypographyDemo loading />
+  </Grid>
+  <Grid size="grow">
+    <TypographyDemo />
+  </Grid>
+</Grid>
+```
+
+:::details SkeletonTypography.tsx（コードの全体、38行）
+```tsx:SkeletonTypography.tsx
+import type { TypographyProps } from '@mui/material/Typography';
+import Typography from '@mui/material/Typography';
+import Skeleton from '@mui/material/Skeleton';
+import Grid from '@mui/material/Grid';
+
+const variants = [
+  'h1',
+  'h3',
+  'body1',
+  'caption',
+] as readonly TypographyProps['variant'][];
+
+function TypographyDemo(props: { loading?: boolean }) {
+  const { loading = false } = props;
+
+  return (
+    <div>
+      {variants.map((variant) => (
+        <Typography component="div" key={variant} variant={variant}>
+          {loading ? <Skeleton /> : variant}
+        </Typography>
+      ))}
+    </div>
+  );
+}
+
+export default function SkeletonTypography() {
+  return (
+    <Grid container spacing={8}>
+      <Grid size="grow">
+        <TypographyDemo loading />
+      </Grid>
+      <Grid size="grow">
+        <TypographyDemo />
+      </Grid>
+    </Grid>
+  );
+}
+```
+:::
+
+タイポグラフィから大きさを推し量るときは`variant="text"`を使います。タイポグラフィに基づく大きさを保ったまま別の形にしたいときは、`sx` propで角の丸みをカスタマイズします。
+
+一方、ほかのコンポーネントでは、幅と高さを繰り返し書きたくないかもしれません。その場合は`children`を渡すと、そこから幅と高さを推し量ります。
+
+```jsx
+loading ? (
+  <Skeleton variant="circular">
+    <Avatar />
+  </Skeleton>
+) : (
+  <Avatar src={data.avatar} />
+);
+```
+
+デモ「SkeletonChildren」（[公式サイトで動きを見る](https://mui.com/material-ui/react-skeleton/#inferring-dimensions)）
+
+![デモ「SkeletonChildren」の画面](/images/mui-complete-manual/components/skeleton/SkeletonChildren.png =700x)
+
+```tsx
+<Grid container spacing={8}>
+  <Grid size="grow">
+    <SkeletonChildrenDemo loading />
+  </Grid>
+  <Grid size="grow">
+    <SkeletonChildrenDemo />
+  </Grid>
+</Grid>
+```
+
+:::details SkeletonChildren.tsx（コードの全体、62行）
+```tsx:SkeletonChildren.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Avatar from '@mui/material/Avatar';
+import Grid from '@mui/material/Grid';
+import Skeleton from '@mui/material/Skeleton';
+
+const Image = styled('img')({
+  width: '100%',
+});
+
+function SkeletonChildrenDemo(props: { loading?: boolean }) {
+  const { loading = false } = props;
+
+  return (
+    <div>
+      <Box sx={{ display: 'flex', alignItems: 'center' }}>
+        <Box sx={{ margin: 1 }}>
+          {loading ? (
+            <Skeleton variant="circular">
+              <Avatar />
+            </Skeleton>
+          ) : (
+            <Avatar src="https://pbs.twimg.com/profile_images/877631054525472768/Xp5FAPD5_reasonably_small.jpg" />
+          )}
+        </Box>
+        <Box sx={{ width: '100%' }}>
+          {loading ? (
+            <Skeleton width="100%">
+              <Typography>.</Typography>
+            </Skeleton>
+          ) : (
+            <Typography>Ted</Typography>
+          )}
+        </Box>
+      </Box>
+      {loading ? (
+        <Skeleton variant="rectangular" width="100%">
+          <div style={{ paddingTop: '57%' }} />
+        </Skeleton>
+      ) : (
+        <Image
+          src="https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/72bda89f-9bbf-4685-910a-2f151c4f3a8a/NicolaSturgeon_2019T-embed.jpg?w=512"
+          alt=""
+        />
+      )}
+    </div>
+  );
+}
+
+export default function SkeletonChildren() {
+  return (
+    <Grid container spacing={8}>
+      <Grid size="grow">
+        <SkeletonChildrenDemo loading />
+      </Grid>
+      <Grid size="grow">
+        <SkeletonChildrenDemo />
+      </Grid>
+    </Grid>
   );
 }
 ```

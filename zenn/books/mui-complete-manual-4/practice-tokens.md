@@ -1,5 +1,5 @@
 ---
-title: "実践：独自の色と値をテーマに足す（1/2）"
+title: "実践：独自の色と値をテーマに足す"
 ---
 
 Tailwind CSSでは、`@theme`に`--color-brand-500`のような変数を書くと、`bg-brand-500`や`text-brand-500`のクラスが使えるようになります。MUIで同じことをするには、テーマの`palette`に色を足し、TypeScriptの型に色の名前を足し、`color`のpropで使う部品ごとに名前を足します。この章を読むと、`palette.brand`のような独自の色と、角・重なりの順・独自のキーのような独自の値を、型が通る形でテーマに足せるようになります。
@@ -74,9 +74,7 @@ export function SaveButton() {
 
 次の見本は、左が`color="primary"`、右が`color="brand"`です。同じ部品が、足した色で描かれます。
 
-```html-embed
-<div class="mui-demo"><div class="x6"><div class="x7"><code class="x8">color="primary"</code><div class="x9"><span class="x0" role="button" style="text-align: center;">Save</span><span class="x1" role="button" style="text-align: center;">Cancel</span><span class="x2" role="button" style="text-align: center;">Details</span></div><div class="xa"><div class="xb"><span class="xc">In progress</span></div><div class="xd"><span class="xe">Todo</span></div><span class="xf"><svg class="xg" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5z"></path></svg><span aria-hidden="true" class="xh" style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;">4</span></span></div><div class="x9"><span class="Mui-checked xi"><input data-indeterminate="false" aria-label="Done" class="xj" type="checkbox" checked="" style=""><svg class="xk" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="xl"><span class="Mui-checked xm"><input role="switch" aria-label="Notify me" class="MuiSwitch-input xj" type="checkbox" checked="" style=""><span class="xn"></span></span><span class="MuiSwitch-track xo"></span></span></div><span class="xp" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Completed tasks"><span class="xq" style="transform: translateX(-40%);"></span></span><p class="xr">3 tasks due today</p></div><div class="x7"><code class="x8">color="brand"</code><div class="x9"><span class="x3" role="button" style="text-align: center;">Save</span><span class="x4" role="button" style="text-align: center;">Cancel</span><span class="x5" role="button" style="text-align: center;">Details</span></div><div class="xa"><div class="xs"><span class="xc">In progress</span></div><div class="xt"><span class="xe">Todo</span></div><span class="xf"><svg class="xg" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5z"></path></svg><span aria-hidden="true" class="xu" style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;">4</span></span></div><div class="x9"><span class="Mui-checked xv"><input data-indeterminate="false" aria-label="Done" class="xj" type="checkbox" checked="" style=""><svg class="xk" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="xl"><span class="Mui-checked xw"><input role="switch" aria-label="Notify me" class="MuiSwitch-input xj" type="checkbox" checked="" style=""><span class="xn"></span></span><span class="MuiSwitch-track xo"></span></span></div><span class="xx" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Completed tasks"><span class="xy" style="transform: translateX(-40%);"></span></span><p class="xz">3 tasks due today</p></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1,.x2{--variant-textColor:#1976d2;--variant-outlinedColor:#1976d2;--variant-outlinedBorder:rgba(25,118,210,0.5);--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.x2{border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x3,.x4,.x5{--variant-textColor:#5b3cc4;--variant-outlinedColor:#5b3cc4;--variant-outlinedBorder:rgba(91,60,196,0.5);--variant-containedColor:#fff;--variant-containedBg:#5b3cc4;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x3{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x4{border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.x5{border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}.x6,.xq,.xy{width:100%}.x6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px;border-radius:4px;background-color:#fff;color:rgba(0,0,0,0.87)}.xq,.xy{position:absolute;left:0;bottom:0;top:0;transform-origin:left}.xq{background-color:#1976d2}.xy{background-color:#5b3cc4}.x7,.x9,.xa,.xh,.xu{display:flex}.x7{flex-direction:column}.x9,.xa,.xh,.xu{flex-direction:row}.x9{gap:8px;flex-wrap:wrap;align-items:center}.xa{gap:12px;flex-wrap:wrap;align-items:center}.xh,.xu{flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;position:absolute;box-sizing:border-box;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.75rem;min-width:20px;line-height:1;padding:0 6px;height:20px;border-radius:10px;z-index:1}.xh{background-color:#1976d2;color:#fff;inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}.xu{background-color:#5b3cc4;color:#fff;inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}.x8{font-family:monospace;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.xb,.xd,.xs,.xt{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xb,.xd{background-color:#1976d2;color:#fff}.xd{background-color:transparent;border:1px solid #bdbdbd;color:#1976d2;border:1px solid rgba(25,118,210,0.7)}.xs,.xt{background-color:#5b3cc4;color:#fff}.xt{background-color:transparent;border:1px solid #bdbdbd;color:#5b3cc4;border:1px solid rgba(91,60,196,0.7)}.xc,.xe{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xe{padding-left:11px;padding-right:11px}.xf,.xp,.xx{position:relative}.xf{display:inline-flex;vertical-align:middle;flex-shrink:0}.xp,.xx{overflow:hidden;display:block;height:4px;z-index:0}.xp{background-color:rgb(167,202,237)}.xx{background-color:rgb(192,180,232)}.xk,.xg{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xg{color:rgba(0,0,0,0.54)}.xi,.xv,.xm,.xw,.xl{display:inline-flex}.xi,.xv,.xm,.xw{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%}.xi,.xv{color:rgba(0,0,0,0.6)}.xm,.xw{position:absolute;top:0;left:0;z-index:1;color:#fff}.xl{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.xj{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.xn{box-shadow:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.xo{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:#000;opacity:0.38}.xr,.xz{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.xr{color:#1976d2}.xz{color:#5b3cc4}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x7>:not(style):not(style){margin:0}.x7>:not(style)~:not(style){margin-top:12px}@media (forced-colors: active){.xh{border:1px solid ButtonBorder}}.xi.Mui-checked{color:#1976d2}.xm.Mui-checked{transform:translateX(20px)}.xm.Mui-checked+.MuiSwitch-track{opacity:0.5}.xm .MuiSwitch-input{left:-100%;width:300%}.xm.Mui-checked{color:#1976d2}.xm.Mui-checked+.MuiSwitch-track{background-color:#1976d2}@media (forced-colors: active){.xo{box-sizing:border-box;border:1px solid ButtonBorder}}@media (forced-colors: active){.xu{border:1px solid ButtonBorder}}.xv.Mui-checked{color:#5b3cc4}.xw.Mui-checked{transform:translateX(20px)}.xw.Mui-checked+.MuiSwitch-track{opacity:0.5}.xw .MuiSwitch-input{left:-100%;width:300%}.xw.Mui-checked{color:#5b3cc4}.xw.Mui-checked+.MuiSwitch-track{background-color:#5b3cc4}</style>
-```
+![見本「BrandColor」の画面](/images/mui-complete-manual/book/practice-tokens/BrandColor.png =700x)
 
 :::details BrandColor.tsx（コード、121行）
 ```tsx:BrandColor.tsx
@@ -262,9 +260,7 @@ export const theme = createTheme({
 
 次の見本は、同じ部品を、左はライトのテーマ、右はダークのテーマで描いたものです。下の表は、それぞれのテーマの`brand`の4つの値です。
 
-```html-embed
-<div class="mui-demo"><div class="x4"><div class="x5"><code class="x6">mode: light</code><div class="x7"><span class="x0" role="button" style="text-align: center;">Save</span><span class="x1" role="button" style="text-align: center;">Cancel</span><div class="x8"><span class="x9">In progress</span></div></div><dl class="xa"><dt class="x6">brand.light</dt><dd class="xb"><div class="xc"></div>rgb(123, 99, 207)</dd><dt class="x6">brand.main</dt><dd class="xb"><div class="xd"></div>#5b3cc4</dd><dt class="x6">brand.dark</dt><dd class="xb"><div class="xe"></div>rgb(63, 42, 137)</dd><dt class="x6">brand.contrastText</dt><dd class="xb"><div class="xf"></div>#fff</dd></dl></div><div class="xg"><code class="x6">mode: dark</code><div class="x7"><span class="x2" role="button" style="text-align: center;">Save</span><span class="x3" role="button" style="text-align: center;">Cancel</span><div class="xh"><span class="x9">In progress</span></div></div><dl class="xa"><dt class="x6">brand.light</dt><dd class="xb"><div class="xi"></div>rgb(194, 176, 226)</dd><dt class="x6">brand.main</dt><dd class="xb"><div class="xj"></div>#b39ddb</dd><dt class="x6">brand.dark</dt><dd class="xb"><div class="xk"></div>rgb(125, 109, 153)</dd><dt class="x6">brand.contrastText</dt><dd class="xb"><div class="xl"></div>rgba(0, 0, 0, 0.87)</dd></dl></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-outlinedColor:#5b3cc4;--variant-outlinedBorder:rgba(91,60,196,0.5);--variant-containedColor:#fff;--variant-containedBg:#5b3cc4;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.x2,.x3{--variant-outlinedColor:#b39ddb;--variant-outlinedBorder:rgba(179,157,219,0.5);--variant-containedColor:rgba(0,0,0,0.87);--variant-containedBg:#b39ddb;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x2{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x3{border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}.x4{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x5,.xg,.x7{display:flex}.x5,.xg{flex-direction:column;padding:16px;border-radius:4px}.x5{background-color:#fff;color:rgba(0,0,0,0.87)}.xg{background-color:#121212;color:#fff}.x7{flex-direction:row;gap:8px;flex-wrap:wrap;align-items:center}.x6,.xb{font-family:monospace;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.xb{margin:0;display:flex;align-items:center;gap:8px}.x8,.xh{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5}.x8{color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#5b3cc4;color:#fff}.xh{color:#fff;background-color:rgba(255,255,255,0.16);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:#b39ddb;color:rgba(0,0,0,0.87)}.x9{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xa{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px}.xc,.xd,.xe,.xf,.xi,.xj,.xk,.xl{width:16px;height:16px;border-radius:2px;border:1px solid}.xc,.xd,.xe,.xf{border-color:rgba(0,0,0,0.12)}.xc{background-color:rgb(123,99,207)}.xd{background-color:#5b3cc4}.xe{background-color:rgb(63,42,137)}.xf{background-color:#fff}.xi,.xj,.xk,.xl{border-color:rgba(255,255,255,0.12)}.xi{background-color:rgb(194,176,226)}.xj{background-color:#b39ddb}.xk{background-color:rgb(125,109,153)}.xl{background-color:rgba(0,0,0,0.87)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x5>:not(style):not(style){margin:0}.x5>:not(style)~:not(style){margin-top:12px}.xg>:not(style):not(style){margin:0}.xg>:not(style)~:not(style){margin-top:12px}</style>
-```
+![見本「BrandLightDark」の画面](/images/mui-complete-manual/book/practice-tokens/BrandLightDark.png =700x)
 
 :::details BrandLightDark.tsx（コード、140行）
 ```tsx:BrandLightDark.tsx
@@ -736,3 +732,383 @@ theme.palette.brand[100]; // '#e2dbf8'
 ```
 
 `styled()`の中では、`theme.palette.brand[100]`のように段を読みます。CSSテーマ変数を有効にしたテーマでは、段ごとに`--mui-palette-brand-100`のような変数も作られ、`theme.vars.palette.brand[100]`は`'var(--mui-palette-brand-100, #e2dbf8)'`という文字になります。段には`Channel`の変数は作られません。1か所だけの調整なら、`sx`に`'brand.100'`のように段の名前をそのまま書けます。
+
+次の見本は、段の色の四角と、段を組み合わせた状態のラベルです。どちらも`styled()`の部品で、段ごと・状態ごとの色を`variants`に並べています。
+
+![見本「BrandShades」の画面](/images/mui-complete-manual/book/practice-tokens/BrandShades.png =700x)
+
+:::details BrandShades.tsx（コード、123行）
+```tsx:BrandShades.tsx
+import Stack from '@mui/material/Stack';
+import { ThemeProvider, createTheme, styled, type Palette, type Theme } from '@mui/material/styles';
+
+// テーマの型にbrandを足す（同じ宣言は、ほかのデモにもある）
+declare module '@mui/material/styles' {
+  interface Palette {
+    brand: Palette['primary'];
+  }
+  interface PaletteOptions {
+    brand?: PaletteOptions['primary'];
+  }
+}
+
+// Tailwind CSSのbrand-50〜brand-900のような段を、palette.brandの50〜900に置く
+const BRAND = {
+  50: '#f3f0fc',
+  100: '#e2dbf8',
+  200: '#c6b7f1',
+  300: '#a68fe8',
+  400: '#8565dc',
+  500: '#6a45d0',
+  600: '#5b3cc4',
+  700: '#4a30a3',
+  800: '#3a2680',
+  900: '#2b1c5e',
+};
+
+// mainが無いときは500がmainに、300がlightに、700がdarkになる。ここではmainを600にする
+const { augmentColor } = createTheme().palette;
+const theme = createTheme({
+  palette: {
+    brand: augmentColor({ color: { ...BRAND, main: BRAND[600] }, name: 'brand' }),
+  },
+});
+
+type Step = keyof typeof BRAND;
+// Object.keysは文字を返すので、数に戻してBRANDのキーの型に合わせる
+const STEPS = Object.keys(BRAND).map(Number) as Step[];
+
+// ほかのデモと共通の型の宣言（Palette['primary']）には段のキーが無いので、段を読むところで型を足す。
+// 入れ子のテーマにはtheme.varsが無いので、(theme.vars ?? theme)で読む
+type BrandWithSteps = Palette['brand'] & Record<Step, string>;
+const brandOf = (theme: Theme) => (theme.vars ?? theme).palette.brand as BrandWithSteps;
+
+type Status = 'todo' | 'doing' | 'done' | 'blocked';
+
+// 段の色の四角の高さ
+const SWATCH_HEIGHT = 40;
+
+// 入れ子のテーマの地と文字の色で囲む箱
+const Surface = styled(Stack)(({ theme }) => ({
+  width: '100%',
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 10個の段を横に並べる
+const ShadeScale = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(10, minmax(0, 1fr))',
+  gap: theme.spacing(0.5),
+}));
+
+// 段の色の四角。地の色は、段ごとにテーマのpalette.brandから読む。
+// stepは見た目のためだけのpropsなので、divには渡さない
+const Swatch = styled('div', { shouldForwardProp: (prop) => prop !== 'step' })<{ step: Step }>(({ theme }) => ({
+  height: SWATCH_HEIGHT,
+  // shape.borderRadiusは数か文字。sxのborderRadius: 0.5と同じ計算にする
+  borderRadius: typeof theme.shape.borderRadius === 'number' ? theme.shape.borderRadius * 0.5 : `calc(${theme.shape.borderRadius} * 0.5)`,
+  variants: STEPS.map((step) => ({
+    props: { step },
+    style: { backgroundColor: brandOf(theme)[step] },
+  })),
+}));
+
+const StepLabel = styled('div')(({ theme }) => ({
+  ...theme.typography.caption,
+  marginTop: theme.spacing(0.5),
+  fontFamily: 'monospace',
+  textAlign: 'center',
+}));
+
+// 状態のラベル。地と文字に使う段の組み合わせを、状態ごとにvariantsで決める
+const StatusLabel = styled('div', { shouldForwardProp: (prop) => prop !== 'status' })<{ status: Status }>(({ theme }) => {
+  const brand = brandOf(theme);
+  return {
+    ...theme.typography.body2,
+    paddingInline: theme.spacing(1),
+    paddingBlock: theme.spacing(0.25),
+    borderRadius: theme.shape.borderRadius,
+    variants: [
+      { props: { status: 'todo' }, style: { backgroundColor: brand[50], color: brand[800] } },
+      { props: { status: 'doing' }, style: { backgroundColor: brand[100], color: brand[900] } },
+      { props: { status: 'done' }, style: { backgroundColor: brand.main, color: brand.contrastText } },
+      { props: { status: 'blocked' }, style: { border: '1px solid', borderColor: brand[300], color: brand[700] } },
+    ],
+  };
+});
+
+export default function BrandShades() {
+  return (
+    <ThemeProvider theme={theme}>
+      <Surface spacing={2}>
+        <ShadeScale>
+          {STEPS.map((step) => (
+            <div key={step}>
+              <Swatch step={step} />
+              <StepLabel>{step}</StepLabel>
+            </div>
+          ))}
+        </ShadeScale>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <StatusLabel status="todo">Todo</StatusLabel>
+          <StatusLabel status="doing">In progress</StatusLabel>
+          <StatusLabel status="done">Done</StatusLabel>
+          <StatusLabel status="blocked">Blocked</StatusLabel>
+        </Stack>
+      </Surface>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+見本のコードは、段を読むところで型を足しています（`BrandWithSteps`）。この本の見本は型の宣言を共有していて、ほかの見本の宣言（`Palette['primary']`）に段のキーが無いためです。自分のプロジェクトでは、上の例のように宣言のほうに`Partial<Color>`を足せば、この型は要りません。
+
+`Partial<Color>`の`Color`は`A100`〜`A700`も持つ型です。段を自分で決めた名前だけにしたいときは、`{ 50: string; 100: string; … }`のように型を書きます。
+
+## 無彩色を足す
+
+ボタンやラベルを、色を付けずに灰色で描きたいことがあります。既定のテーマでは、Buttonは`color="inherit"`、Chipは`color="default"`で灰色になりますが、`inherit`のButtonの文字は親の文字の色を、`contained`の地は`palette.grey`の値を使います（ライトは`grey[300]`、ダークは`grey[800]`）。ほかの色と同じ形で使える灰色が欲しいときは、`neutral`のような名前で色を足します。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+declare module '@mui/material/styles' {
+  interface Palette {
+    neutral: Palette['primary'];
+  }
+  interface PaletteOptions {
+    neutral?: PaletteOptions['primary'];
+  }
+}
+
+declare module '@mui/material/Button' {
+  interface ButtonPropsColorOverrides {
+    neutral: true;
+  }
+}
+
+declare module '@mui/material/Chip' {
+  interface ChipPropsColorOverrides {
+    neutral: true;
+  }
+}
+
+const { augmentColor } = createTheme().palette;
+
+export const theme = createTheme({
+  palette: {
+    neutral: augmentColor({ color: { main: '#475569' }, name: 'neutral' }),
+  },
+});
+```
+
+次の見本は、左が既定の灰色（Buttonは`color="inherit"`、Chipは`color="default"`）、右が`color="neutral"`です。
+
+![見本「NeutralColor」の画面](/images/mui-complete-manual/book/practice-tokens/NeutralColor.png =700x)
+
+:::details NeutralColor.tsx（コード、88行）
+```tsx:NeutralColor.tsx
+import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+
+// テーマの型にneutralを足し、ButtonとChipのcolorでも選べるようにする
+declare module '@mui/material/styles' {
+  interface Palette {
+    neutral: Palette['primary'];
+  }
+  interface PaletteOptions {
+    neutral?: PaletteOptions['primary'];
+  }
+}
+declare module '@mui/material/Button' {
+  interface ButtonPropsColorOverrides {
+    neutral: true;
+  }
+}
+declare module '@mui/material/Chip' {
+  interface ChipPropsColorOverrides {
+    neutral: true;
+  }
+}
+
+// 無彩色に近い灰色をmainにする。light・dark・contrastTextはaugmentColorが作る
+const { augmentColor } = createTheme().palette;
+const theme = createTheme({
+  palette: {
+    neutral: augmentColor({ color: { main: '#475569' }, name: 'neutral' }),
+  },
+});
+
+const ROWS = [
+  { label: 'color="inherit" / default', color: undefined },
+  { label: 'color="neutral"', color: 'neutral' as const },
+];
+
+// 入れ子のテーマの地と文字の色で囲み、2つの色を左右に並べる箱。
+// 入れ子のテーマにはtheme.varsが無いので、(theme.vars ?? theme)で読む
+const Surface = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+  padding: theme.spacing(2),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 等幅のコードのラベル
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+}));
+
+// 部品を横に並べる行。折り返しと縦の位置はStackのpropsに無いので、ここに書く
+const ControlRow = styled(Stack)({
+  flexWrap: 'wrap',
+  alignItems: 'center',
+});
+
+export default function NeutralColor() {
+  return (
+    <ThemeProvider theme={theme}>
+      <Surface>
+        {ROWS.map(({ label, color }) => (
+          <Stack key={label} spacing={1.5}>
+            <CodeLabel>{label}</CodeLabel>
+            <ControlRow direction="row" spacing={1} useFlexGap>
+              <Button variant="contained" color={color ?? 'inherit'}>
+                Archive
+              </Button>
+              <Button variant="outlined" color={color ?? 'inherit'}>
+                Snooze
+              </Button>
+            </ControlRow>
+            <ControlRow direction="row" spacing={1} useFlexGap>
+              <Chip label="Backlog" color={color ?? 'default'} />
+              <Chip label="Someday" color={color ?? 'default'} variant="outlined" />
+            </ControlRow>
+          </Stack>
+        ))}
+      </Surface>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+## 色のほかの値を足す
+
+色のほかにも、テーマに独自の値を足せます。どれも、値を`createTheme()`に書く手続きと、型を広げる手続きの2つです。
+
+### 角の丸み
+
+`shape`には、`borderRadius`のほかのキーを足せます。型は`Shape`と`ShapeOptions`の両方を広げます（「テーマのキー：shape」）。
+
+```tsx
+import Box from '@mui/material/Box';
+import { createTheme, styled } from '@mui/material/styles';
+
+declare module '@mui/material/styles' {
+  interface Shape {
+    borderRadiusLg: number;
+  }
+  interface ShapeOptions {
+    borderRadiusLg?: number;
+  }
+}
+
+export const theme = createTheme({
+  shape: { borderRadiusLg: 12 },
+});
+
+// 繰り返し使う見た目は、styledの部品でテーマから読む。数はそのままpxになる
+export const TaskCard = styled('div')(({ theme }) => ({
+  borderRadius: theme.shape.borderRadiusLg,
+}));
+
+export function Notice() {
+  // 1か所だけの調整はsxで書く。sxのborderRadiusは名前を読み替えず、数は倍にするので、
+  // 関数でテーマから読んで単位を付ける
+  return <Box sx={(theme) => ({ borderRadius: `${theme.shape.borderRadiusLg}px` })} />;
+}
+```
+
+`styled()`の中では、`theme.shape.borderRadiusLg`の数がそのままpxの値になります。`sx`の`borderRadius`は、数を`shape.borderRadius`の倍にするだけで、名前を`shape`の中から探しません。v9.6.0で`borderRadius: 'borderRadiusLg'`を出力すると、そのまま`borderRadius: 'borderRadiusLg'`という無効なCSSになります。CSSテーマ変数を有効にしたテーマでは、`--mui-shape-borderRadiusLg`（値は`12px`）が作られ、`theme.vars.shape.borderRadiusLg`は`'var(--mui-shape-borderRadiusLg, 12px)'`です。
+
+### 重なりの順
+
+`zIndex`にキーを足すと、`styled()`の中で`theme.zIndex.taskPanel`と読めます。
+
+```tsx
+import { createTheme, styled } from '@mui/material/styles';
+
+declare module '@mui/material/styles' {
+  interface ZIndex {
+    taskPanel: number;
+  }
+}
+
+export const theme = createTheme({
+  // drawer（1200）より上、modal（1300）より下に置く
+  zIndex: { taskPanel: 1250 },
+});
+
+export const TaskPanel = styled('aside')(({ theme }) => ({
+  position: 'fixed',
+  zIndex: theme.zIndex.taskPanel,
+}));
+```
+
+1か所だけの調整なら、`sx={{ zIndex: 'taskPanel' }}`のように、`sx`の`zIndex`に名前で書けます。`sx`の`zIndex`は`themeKey: 'zIndex'`を持つので、名前が`zIndex`の中から探されます。
+
+`createTheme()`に渡す型の`ZIndexOptions`は`Partial<ZIndex>`なので、`ZIndex`だけを広げれば両方に効きます。既定の値の並びは「テーマのキー：zIndex」にあります。
+
+### 文字のバリアント
+
+`typography`に独自のバリアントを足す手続き（`TypographyVariants`・`TypographyVariantsOptions`・`TypographyPropsVariantOverrides`の3つの型を広げる）は、「テーマのキー：typographyのbutton・caption・overline・inherit」で説明しています。足したバリアントは、`<Typography variant="バリアントの名前">`で使います。Typographyでない要素に当てるときは、`styled()`の中で`...theme.typography.バリアントの名前`と広げます（1か所だけなら、`sx`の`typography: 'バリアントの名前'`でも書けます）。
+
+### 余白の単位
+
+`spacing`は関数で、`palette`のように名前の付いたキーを足して`sx`から使う形ではありません。余白の段を選びたいときは、数の配列を渡して添字で選ぶか、「実践：Tailwindの書き方との対応」の方法で単位を決めます（「テーマのキー：spacing」）。
+
+`spacing`に文字も受け取る関数を渡すと、`theme.spacing('sm')`のように名前で呼べます。v9.6.0の`@mui/system`には、この名前を型に登録するための`SpacingKeyOverrides`があります。ただし型だけの仕組みで、名前を値に直す関数は自分で書きます。`sx`の`p: 'sm'`は`theme.spacing()`を通らず、`padding: sm`のまま出るので、名前で書けるのは`styled()`の中などで`theme.spacing()`を呼ぶところだけです。
+
+### 独自のキー
+
+`palette`や`shape`の外に、`status`のような独自のキーを足すこともできます。型は`Theme`と`ThemeOptions`の両方を広げます。公式のドキュメント（https://mui.com/material-ui/customization/theming/#custom-variables ）の例と同じ形です。
+
+```tsx
+import { createTheme, styled } from '@mui/material/styles';
+
+declare module '@mui/material/styles' {
+  interface Theme {
+    status: {
+      overdue: string;
+    };
+  }
+  interface ThemeOptions {
+    status?: {
+      overdue?: string;
+    };
+  }
+}
+
+export const theme = createTheme({
+  status: { overdue: '#c62828' },
+});
+
+export const DueDate = styled('span')(({ theme }) => ({
+  color: theme.status.overdue,
+}));
+```
+
+CSSテーマ変数を有効にしたテーマでは、独自のキーにもCSS変数が作られます。v9.6.0で`status: { overdue: '#c62828' }`を渡すと、`--mui-status-overdue`が`:root`に書かれ、`theme.vars.status.overdue`は`'var(--mui-status-overdue, #c62828)'`になります。ただし`theme.vars`の型（`ThemeVars`）には`status`が無いので、TypeScriptでは`theme.status.overdue`を使います。
+
+独自のキーは、上の例のように`styled()`の中で`theme.status.overdue`と読みます。`sx`の名前では読めないので、1か所だけ`sx`で使うときは、`sx={(theme) => ({ color: theme.status.overdue })}`のように関数で書きます。色であれば、`palette`に足すほうが`sx`の名前と部品の`color`の両方で使えます。

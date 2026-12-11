@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadRules } from "../rules/rules.mjs";
 import { assignApi, referenceNote, renderReferenceUnits, resolveLinks, withoutMarks, zennId } from "./zenn-reference.mjs";
+import { IMAGES, imagesIn } from "./zenn-images.mjs";
 import { CHAPTER_MAX_CHARS, leadingHeading, pack } from "./zenn-split.mjs";
 import { expandTheme, readThemeChapter, resolveKeyLinks, themeIndex } from "./zenn-theme.mjs";
 
@@ -295,7 +296,7 @@ function divide(draft, limit) {
     const numbered = parts.length > 1 ? `${draft.title}（${i + 1}/${parts.length}）` : draft.title;
     // 2つめからは、最初の見出しを題に足す（目次で中身が分かるように）。70字を超えるときは足さない
     const title = i > 0 && lead && `${numbered}${lead}`.length <= TITLE_MAX ? `${numbered}${lead}` : numbered;
-    const note = reference ? `${referenceNote([...new Set(units.map((u) => u.page))], { part: i + 1, parts: parts.length, embed: text.includes("```html-embed") })}\n\n` : "";
+    const note = reference ? `${referenceNote([...new Set(units.map((u) => u.page))], { part: i + 1, parts: parts.length, embed: imagesIn(text).length > 0 })}\n\n` : "";
     return { book: draft.book, of: draft.slug, from: draft.from, slug: i === 0 ? draft.slug : `${draft.slug}-${i + 1}`, title, body: note + text };
   });
 }
@@ -370,7 +371,9 @@ export function build({ user = "", publish = false } = {}) {
     if (round >= 8) throw new Error(`章が上限に収まりません: ${over.map((c) => `${c.book}/${c.slug}（${c.text.length}字）`).join("、")}`);
     for (const c of over) {
       const key = `${c.book}/${c.of}`;
-      limits[key] = Math.min(limits[key] ?? SOFT_LIMIT, (limits[key] ?? SOFT_LIMIT) - (c.text.length - HARD_LIMIT) - 500);
+      // リンクを解くと長くなる章（全キーの索引など）は、長くなった割合で目安を下げる。超えた字数をそのまま引くと、下げすぎて細かく分かれる
+      const limit = limits[key] ?? SOFT_LIMIT;
+      limits[key] = Math.min(limit - 500, Math.floor((limit * HARD_LIMIT * 0.97) / c.text.length));
     }
   }
 
@@ -428,6 +431,20 @@ function main() {
     // 章を外したりまとめたりしたときに、前の章のファイルが残らないようにする
     for (const name of fs.readdirSync(dir)) if (name.endsWith(".md") && !files[name]) fs.rmSync(path.join(dir, name));
     console.log(`${Object.keys(files).length - 1} 章を書き出しました: ${dir}`);
+  }
+  // Zenn に連携したリポジトリへ書き出すときは、章が参照している画像を /images へ写す（Zenn は、リポジトリの直下の /images の画像だけを出す）。
+  // このリポジトリの中（zenn/books）へ書き出すときは写さない。画像のもとは zenn/reference/images にある
+  if (value("--out")) {
+    const used = new Set(Object.values(books).flatMap((files) => Object.values(files).flatMap((text) => imagesIn(text))));
+    const dir = path.join(outRoot, "images", "mui-complete-manual");
+    for (const name of used) {
+      fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+      fs.copyFileSync(path.join(IMAGES, name), path.join(dir, name));
+    }
+    // 使わなくなった画像を残さない
+    const walk = (folder) => (fs.existsSync(folder) ? fs.readdirSync(folder, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(folder, e.name)) : [path.join(folder, e.name)])) : []);
+    for (const file of walk(dir)) if (!used.has(path.relative(dir, file).split(path.sep).join("/"))) fs.rmSync(file);
+    console.log(`画像 ${used.size} 枚を写しました: ${dir}`);
   }
 }
 

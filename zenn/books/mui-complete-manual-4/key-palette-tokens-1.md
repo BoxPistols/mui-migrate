@@ -1,5 +1,5 @@
 ---
-title: "テーマのキー：部品ごとの色（AlertからInputまで）（1/2）"
+title: "テーマのキー：部品ごとの色（AlertからInputまで）"
 ---
 
 CSSテーマ変数を有効にしたテーマ（`cssVariables: true`）では、`palette`の下に、部品の名前のキー（`palette.Alert`、`palette.Chip`など）が作られます。中身はその部品だけが使う色です。部品はこの色をCSS変数（`--mui-palette-Alert-errorColor`など）として読むので、ライトとダークの切り替えはCSSだけで済みます。この章では、Alert、AppBar、Avatar、Button、Chip、FilledInput、Inputの色を1つずつ説明します。値はMaterial UI v9.6.0の既定のテーマのものです。
@@ -66,9 +66,7 @@ AlertのCSSは、`severity`（`success`、`info`、`warning`、`error`。既定�
 | `outlined` | `<色>Color` | なし（透明） | `<色>IconColor` | `palette.<色>.light`（部品ごとの色ではない） |
 | `filled` | `<色>FilledColor` | `<色>FilledBg` | 文字と同じ | なし |
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1" role="alert" style="--Paper-shadow: var(--mui-shadows-0); --Paper-overlay: var(--mui-overlays-0);"><div class="MuiAlert-icon x2"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4C12.76,4 13.5,4.11 14.2, 4.31L15.77,2.74C14.61,2.26 13.34,2 12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0, 0 22,12M7.91,10.08L6.5,11.5L11,16L21,6L19.59,4.58L11,13.17L7.91,10.08Z"></path></svg></div><div class="x4">All tasks for today are done.</div></div><div class="x5" role="alert" style="--Paper-shadow: var(--mui-shadows-0); --Paper-overlay: var(--mui-overlays-0);"><div class="MuiAlert-icon x2"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x4">Two tasks were moved to next week.</div></div><div class="x6" role="alert" style="--Paper-shadow: var(--mui-shadows-0); --Paper-overlay: var(--mui-overlays-0);"><div class="MuiAlert-icon x2"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"></path></svg></div><div class="x4">Three tasks are due tomorrow.</div></div><div class="x7" role="alert" style="--Paper-shadow: var(--mui-shadows-0); --Paper-overlay: var(--mui-overlays-0);"><div class="MuiAlert-icon x2"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 15h2v2h-2zm0-8h2v6h-2zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"></path></svg></div><div class="x4">The task could not be saved.</div></div><div class="x8" role="alert" style="--Paper-shadow: var(--mui-shadows-0); --Paper-overlay: var(--mui-overlays-0);"><div class="MuiAlert-icon x2"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"></path></svg></div><div class="x4">Three tasks are due tomorrow (outlined).</div></div><div class="x9" role="alert" style="--Paper-shadow: var(--mui-shadows-0); --Paper-overlay: var(--mui-overlays-0);"><div class="MuiAlert-icon x2"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20, 12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10, 10 0 0,0 12,2M11,17H13V11H11V17Z"></path></svg></div><div class="x4">Two tasks were moved to next week (filled).</div></div><div class="xa" role="alert" style="--Paper-shadow: var(--mui-shadows-0); --Paper-overlay: var(--mui-overlays-0);"><div class="MuiAlert-icon x2"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"></path></svg></div><div class="x4">Three tasks are due tomorrow (filled).</div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-0:none}:root,[data-theme="light"]{--mui-palette-error-main:#d32f2f;--mui-palette-warning-main:#ed6c02;--mui-palette-warning-light:#ff9800;--mui-palette-warning-dark:#e65100;--mui-palette-info-main:#0288d1;--mui-palette-info-dark:#01579b;--mui-palette-success-main:#2e7d32;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-Alert-errorColor:rgb(95,33,32);--mui-palette-Alert-infoColor:rgb(1,67,97);--mui-palette-Alert-successColor:rgb(30,70,32);--mui-palette-Alert-warningColor:rgb(102,60,0);--mui-palette-Alert-infoFilledBg:var(--mui-palette-info-main,#0288d1);--mui-palette-Alert-warningFilledBg:var(--mui-palette-warning-main,#ed6c02);--mui-palette-Alert-infoFilledColor:#fff;--mui-palette-Alert-warningFilledColor:#fff;--mui-palette-Alert-errorStandardBg:rgb(253,237,237);--mui-palette-Alert-infoStandardBg:rgb(229,246,253);--mui-palette-Alert-successStandardBg:rgb(237,247,237);--mui-palette-Alert-warningStandardBg:rgb(255,244,229);--mui-palette-Alert-errorIconColor:var(--mui-palette-error-main,#d32f2f);--mui-palette-Alert-infoIconColor:var(--mui-palette-info-main,#0288d1);--mui-palette-Alert-successIconColor:var(--mui-palette-success-main,#2e7d32);--mui-palette-Alert-warningIconColor:var(--mui-palette-warning-main,#ed6c02);color-scheme:light}[data-theme="dark"]{--mui-palette-error-main:#f44336;--mui-palette-warning-main:#ffa726;--mui-palette-warning-light:#ffb74d;--mui-palette-warning-dark:#f57c00;--mui-palette-info-main:#29b6f6;--mui-palette-info-dark:#0288d1;--mui-palette-success-main:#66bb6a;--mui-palette-text-primary:#fff;--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-Alert-errorColor:rgb(244,199,199);--mui-palette-Alert-infoColor:rgb(184,231,251);--mui-palette-Alert-successColor:rgb(204,232,205);--mui-palette-Alert-warningColor:rgb(255,226,183);--mui-palette-Alert-infoFilledBg:var(--mui-palette-info-dark,#0288d1);--mui-palette-Alert-warningFilledBg:var(--mui-palette-warning-dark,#f57c00);--mui-palette-Alert-infoFilledColor:#fff;--mui-palette-Alert-warningFilledColor:rgba(0,0,0,0.87);--mui-palette-Alert-errorStandardBg:rgb(22,11,11);--mui-palette-Alert-infoStandardBg:rgb(7,19,24);--mui-palette-Alert-successStandardBg:rgb(12,19,13);--mui-palette-Alert-warningStandardBg:rgb(25,18,7);--mui-palette-Alert-errorIconColor:var(--mui-palette-error-main,#f44336);--mui-palette-Alert-infoIconColor:var(--mui-palette-info-main,#29b6f6);--mui-palette-Alert-successIconColor:var(--mui-palette-success-main,#66bb6a);--mui-palette-Alert-warningIconColor:var(--mui-palette-warning-main,#ffa726);--mui-overlays-0:none;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:column;width:100%;max-width:520px}.x1,.x5,.x6,.x8,.x7,.x9,.xa{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;background-color:transparent;display:flex;padding:6px 16px}.x1{color:var(--mui-palette-Alert-successColor);background-color:var(--mui-palette-Alert-successStandardBg)}.x5{color:var(--mui-palette-Alert-infoColor);background-color:var(--mui-palette-Alert-infoStandardBg)}.x6,.x8{color:var(--mui-palette-Alert-warningColor)}.x6{background-color:var(--mui-palette-Alert-warningStandardBg)}.x8{border:1px solid var(--mui-palette-warning-light)}.x7{color:var(--mui-palette-Alert-errorColor);background-color:var(--mui-palette-Alert-errorStandardBg)}.x9,.xa{font-weight:500}.x9{color:var(--mui-palette-Alert-infoFilledColor);background-color:var(--mui-palette-Alert-infoFilledBg)}.xa{color:var(--mui-palette-Alert-warningFilledColor);background-color:var(--mui-palette-Alert-warningFilledBg)}.x2{margin-right:12px;padding:7px 0;display:flex;font-size:22px;opacity:0.9}.x3{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:inherit}.x4{padding:8px 0;min-width:0;overflow:auto}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(1.5 * var(--mui-spacing))}.x1 .MuiAlert-icon{color:var(--mui-palette-Alert-successIconColor)}.x5 .MuiAlert-icon{color:var(--mui-palette-Alert-infoIconColor)}.x6 .MuiAlert-icon{color:var(--mui-palette-Alert-warningIconColor)}.x7 .MuiAlert-icon{color:var(--mui-palette-Alert-errorIconColor)}.x8 .MuiAlert-icon{color:var(--mui-palette-Alert-warningIconColor)}</style>
-```
+![見本「AlertTokens」の画面](/images/mui-complete-manual/book/key-palette-tokens-1/AlertTokens.png =700x)
 
 ```tsx:AlertTokens.tsx
 import Alert from '@mui/material/Alert';
@@ -206,9 +204,7 @@ Alertは`palette`の中の、`light`を持つ色すべてについてスタイ�
 
 `palette.FilledInput`の色を読むのは`variant="filled"`の入力欄だけなので、この章の見本では入力欄を`filled`で、ラベルを付けずに描いています（`hiddenLabel`で、ラベルのぶんの上の余白を詰めています）。`filled`と`standard`は、この本の勧める形（ラベルを枠の外の上に置いた`outlined`。「MUIリセット：入力欄のラベルを枠の外に置く」）ではなく、キーの説明のために描いたものです。
 
-```html-embed
-<div class="mui-demo"><div class="x2"><header class="x0" style="--Paper-shadow: var(--mui-shadows-4); --Paper-overlay: var(--mui-overlays-4);"><div class="x3"><div class="x4">Tasks</div></div></header><div class="x5"><div class="x6">AK</div><div class="x6">MT</div><span class="x1" role="button" style="text-align: center;">Archive</span><div class="x7"><svg class="MuiChip-icon x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"></path></svg><span class="x9">Priority</span></div><div class="x7"><div class="MuiChip-avatar x6">R</div><span class="x9">Review</span></div></div><div class="xa"><div class="xb"><div class="MuiInputBase-formControl xc"><span aria-invalid="false" aria-label="Task name" id="_r_2_" class="xd" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;">Write release notes</span></div></div><div class="xb"><div class="Mui-disabled MuiInputBase-formControl xc"><span aria-invalid="false" aria-label="Owner" id="_r_3_" class="Mui-disabled xd" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;">Unassigned</span></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-0:none;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--mui-shadows-4:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-common-black:#000;--mui-palette-common-white:#fff;--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-grey-100:#f5f5f5;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-grey-700:#616161;--mui-palette-grey-800:#424242;--mui-palette-grey-900:#212121;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledBackground:rgba(0,0,0,0.12);--mui-palette-action-disabledOpacity:0.38;--mui-palette-AppBar-defaultBg:var(--mui-palette-grey-100,#f5f5f5);--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-Button-inheritContainedBg:var(--mui-palette-grey-300,#e0e0e0);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-Chip-defaultAvatarColor:var(--mui-palette-common-black,#000);--mui-palette-Chip-defaultIconColor:var(--mui-palette-grey-700,#616161);--mui-palette-FilledInput-bg:rgba(0,0,0,0.06);--mui-palette-FilledInput-disabledBg:rgba(0,0,0,0.12);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;--mui-opacity-inputUnderline:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-black:#000;--mui-palette-common-white:#fff;--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-grey-100:#f5f5f5;--mui-palette-grey-300:#e0e0e0;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-grey-700:#616161;--mui-palette-grey-800:#424242;--mui-palette-grey-900:#212121;--mui-palette-text-primary:#fff;--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledBackground:rgba(255,255,255,0.12);--mui-palette-action-disabledOpacity:0.38;--mui-palette-AppBar-defaultBg:var(--mui-palette-grey-900,#212121);--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-600,#757575);--mui-palette-Button-inheritContainedBg:var(--mui-palette-grey-800,#424242);--mui-palette-Chip-defaultBorder:var(--mui-palette-grey-700,#616161);--mui-palette-Chip-defaultAvatarColor:var(--mui-palette-common-white,#fff);--mui-palette-Chip-defaultIconColor:var(--mui-palette-grey-300,#e0e0e0);--mui-palette-FilledInput-bg:rgba(255,255,255,0.09);--mui-palette-FilledInput-disabledBg:rgba(255,255,255,0.12);--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;--mui-opacity-inputUnderline:0.7;--mui-overlays-4:linear-gradient(rgba(255 255 255 / 0.092),rgba(255 255 255 / 0.092));color-scheme:dark}.x0{--AppBar-background:var(--mui-palette-AppBar-defaultBg);--AppBar-color:var(--mui-palette-text-primary);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);display:flex;flex-direction:column;width:100%;box-sizing:border-box;flex-shrink:0;position:static;background-color:var(--AppBar-background);color:var(--AppBar-color)}.x1{--variant-containedBg:var(--mui-palette-Button-inheritContainedBg);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2);color:inherit}.mui-demo{justify-content:center;padding:24px;display:flex}.x2,.xa,.x5{display:flex}.x2{flex-direction:column;width:100%;max-width:560px}.xa,.x5{flex-direction:row;gap:calc(2 * var(--mui-spacing));flex-wrap:wrap}.x5{align-items:center}.x3,.x6{position:relative;display:flex;align-items:center}.x3{padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing));min-height:48px}.x6{justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:var(--mui-palette-background-default);background-color:var(--mui-palette-Avatar-defaultBg)}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.75;letter-spacing:0.00938em}.x7{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;background-color:transparent;border:1px solid var(--mui-palette-Chip-defaultBorder)}.x8{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x9{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:11px;padding-right:11px}.xb{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xc{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;background-color:var(--mui-palette-FilledInput-bg);border-top-left-radius:var(--mui-shape-borderRadius);border-top-right-radius:var(--mui-shape-borderRadius)}.xd{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:25px;padding-right:12px;padding-bottom:8px;padding-left:12px;padding-top:16px;padding-bottom:17px}:where([data-theme="dark"]) .x0{--AppBar-background:var(--mui-palette-AppBar-defaultBg);--AppBar-color:var(--mui-palette-text-primary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-top:calc(2.5 * var(--mui-spacing))}@media (min-width:600px){.x3{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (forced-colors: active){.x6{box-sizing:border-box;border:1px solid ButtonBorder}}.x1.Mui-disabled{color:var(--mui-palette-action-disabled)}.x1.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}.x7.Mui-disabled{opacity:var(--mui-palette-action-disabledOpacity)}.x7 .MuiChip-avatar{margin-left:5px;margin-right:-6px;width:24px;height:24px;color:var(--mui-palette-Chip-defaultAvatarColor);font-size:0.75rem}.x7 .MuiChip-icon{margin-left:5px;margin-right:-6px}.x7 .MuiChip-icon{color:var(--mui-palette-Chip-defaultIconColor)}.x7 .MuiChip-avatar{margin-left:4px}.x7 .MuiChip-icon{margin-left:4px}.xc.Mui-disabled{color:var(--mui-palette-text-disabled)}.xc.Mui-disabled{background-color:var(--mui-palette-FilledInput-disabledBg)}.xc::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.xc::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.xc.Mui-disabled:before{border-bottom-style:dotted}.xc::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xd::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xd:invalid{box-shadow:none}.xd::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xd::-webkit-input-placeholder{opacity:0!important}.xd.Mui-disabled{opacity:1;-webkit-text-fill-color:var(--mui-palette-text-disabled)}.xd:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xd:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xd:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}</style>
-```
+![見本「DefaultColors」の画面](/images/mui-complete-manual/book/key-palette-tokens-1/DefaultColors.png =700x)
 
 :::details DefaultColors.tsx（コード、53行）
 ```tsx:DefaultColors.tsx
@@ -345,3 +341,149 @@ const theme = createTheme({
 ```
 
 `createTheme({ cssVariables: true, palette: { Alert: { … } } })`のように`palette`の直下に書いても、実行時は同じ結果になります。ただしv9.6.0の型では、`palette`に渡す値（`PaletteOptions`）に`Alert`などのキーが無く、型の検査で止まります。型を通すには`colorSchemes`の下に書きます。
+
+画面の一部だけ色を変えたいときは、テーマを作り直さずに、CSS変数を上書きできます。部品のスタイルは`var(--mui-palette-Alert-infoStandardBg)`のように変数を参照しているので、囲んだ要素で変数に値を入れると、その中の部品だけが変わります。
+
+![見本「OverrideTokens」の画面](/images/mui-complete-manual/book/key-palette-tokens-1/OverrideTokens.png =700x)
+
+:::details OverrideTokens.tsx（コード、63行）
+```tsx:OverrideTokens.tsx
+import Alert from '@mui/material/Alert';
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import { styled } from '@mui/material/styles';
+
+// 列がこの幅を下回ると、次の列は下の段に回る
+const COLUMN_MIN_WIDTH = 240;
+
+// 既定の側と上書きした側を、同じ幅で左右に並べる
+const Column = styled(Stack)({
+  flex: `1 1 ${COLUMN_MIN_WIDTH}px`,
+});
+
+// 部品ごとの色はCSS変数なので、囲んだ要素で変数を上書きすると中の部品だけが変わる。
+// 上書きする値そのものを見せるので、色はテーマの値にせずここに書く
+const OverriddenTokens = styled(Column)(({ theme }) => ({
+  '--mui-palette-Alert-infoStandardBg': '#ede7f6',
+  '--mui-palette-Alert-infoColor': '#311b92',
+  '--mui-palette-Alert-infoIconColor': '#5e35b1',
+  '--mui-palette-Chip-defaultBorder': '#5e35b1',
+  '--mui-palette-FilledInput-bg': 'rgba(94, 53, 177, 0.08)',
+  ...theme.applyStyles('dark', {
+    '--mui-palette-Alert-infoStandardBg': '#1f1633',
+    '--mui-palette-Alert-infoColor': '#d1c4e9',
+    '--mui-palette-Alert-infoIconColor': '#b39ddb',
+    '--mui-palette-Chip-defaultBorder': '#b39ddb',
+    '--mui-palette-FilledInput-bg': 'rgba(179, 157, 219, 0.12)',
+  }),
+}));
+
+// 縦に並べると幅いっぱいに伸びるので、Chipだけ中身の幅に戻す
+const SampleChip = styled(Chip)({
+  alignSelf: 'flex-start',
+});
+
+export default function OverrideTokens() {
+  return (
+    <Stack direction="row" spacing={3} useFlexGap sx={{ flexWrap: 'wrap', width: '100%' }}>
+      <Column spacing={1.5}>
+        <Alert severity="info">Default info alert.</Alert>
+        <SampleChip variant="outlined" label="Default chip" />
+        {/* FilledInput.bgを読むのはfilledだけなので、この欄だけfilledで描く。ラベルは付けない */}
+        <TextField
+          variant="filled"
+          hiddenLabel
+          defaultValue="Default field"
+          slotProps={{ htmlInput: { 'aria-label': 'Task name' } }}
+        />
+      </Column>
+      <OverriddenTokens spacing={1.5}>
+        <Alert severity="info">Overridden info alert.</Alert>
+        <SampleChip variant="outlined" label="Overridden chip" />
+        <TextField
+          variant="filled"
+          hiddenLabel
+          defaultValue="Overridden field"
+          slotProps={{ htmlInput: { 'aria-label': 'Task name' } }}
+        />
+      </OverriddenTokens>
+    </Stack>
+  );
+}
+```
+:::
+
+:::message
+入れ子の`ThemeProvider`に、外と同じ接頭辞（`cssVarPrefix`）のCSSテーマ変数のテーマを渡すと、中の`ThemeProvider`はCSS変数を書き出しません（`@mui/system/cssVars/createCssVarsProvider.js`）。そのため、中のテーマで部品ごとの色を変えても画面に出ません。画面の一部だけ変えるときは、上のようにCSS変数を上書きするか、接頭辞を変えたテーマを使います。
+:::
+
+## 型
+
+部品ごとの色の型は、部品ごとに`PaletteAlert`、`PaletteAppBar`のように分かれています。`createTheme()`の`colorSchemes`に渡すときは、どのキーも省けます（`Partial<PaletteAlert>`）。
+
+```ts
+interface PaletteAlert {
+  errorColor: string;
+  infoColor: string;
+  successColor: string;
+  warningColor: string;
+  errorFilledBg: string;
+  infoFilledBg: string;
+  successFilledBg: string;
+  warningFilledBg: string;
+  errorFilledColor: string;
+  infoFilledColor: string;
+  successFilledColor: string;
+  warningFilledColor: string;
+  errorStandardBg: string;
+  infoStandardBg: string;
+  successStandardBg: string;
+  warningStandardBg: string;
+  errorIconColor: string;
+  infoIconColor: string;
+  successIconColor: string;
+  warningIconColor: string;
+}
+
+interface PaletteAppBar {
+  defaultBg: string;
+  darkBg: string;
+  darkColor: string;
+}
+
+interface PaletteAvatar {
+  defaultBg: string;
+}
+
+interface PaletteButton {
+  inheritContainedBg: string;
+  inheritContainedHoverBg: string;
+}
+
+interface PaletteChip {
+  defaultBorder: string;
+  defaultAvatarColor: string;
+  defaultIconColor: string;
+}
+
+interface PaletteFilledInput {
+  bg: string;
+  hoverBg: string;
+  disabledBg: string;
+}
+
+interface PaletteInput {
+  autofillWebkitBoxShadow: string;
+}
+```
+
+`theme.palette.Alert`を型のうえで読むには、`CssThemeVariables`を広げて、CSSテーマ変数を使うことを宣言します。
+
+```ts
+declare module '@mui/material/styles' {
+  interface CssThemeVariables {
+    enabled: true;
+  }
+}
+```

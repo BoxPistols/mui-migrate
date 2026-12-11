@@ -1,370 +1,172 @@
 ---
-title: "部品：Box・Container・Grid・Stack（2/4）自動のレイアウト（Auto-layout）"
+title: "部品：Box・Container・Grid・Stack（2/2）スタック（Stack）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので4章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
-- [Grid](https://mui.com/material-ui/react-grid/)
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+- [Stack](https://mui.com/material-ui/react-stack/)
+- [Box API](https://mui.com/material-ui/api/box/)
+- [Container API](https://mui.com/material-ui/api/container/)
+- [Grid API](https://mui.com/material-ui/api/grid/)
+- [PigmentContainer API](https://mui.com/material-ui/api/pigment-container/)
+- [PigmentGrid API](https://mui.com/material-ui/api/pigment-grid/)
+- [PigmentStack API](https://mui.com/material-ui/api/pigment-stack/)
+- [Stack API](https://mui.com/material-ui/api/stack/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
-## 自動のレイアウト（Auto-layout）
+# スタック（Stack）
 
-自動のレイアウトの機能は、すべてのアイテムに同じ幅を割り当てます。1つのアイテムの幅を設定すると、ほかのアイテムはそれに合わせて自動で大きさを変えます。
+Stackは、要素を縦または横に並べるためのコンテナーのコンポーネントです。
 
-デモ「AutoGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#auto-layout)）
+## はじめに（Introduction）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=grow</div></div><div class="x4"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=6</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=grow</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(3 * var(--mui-spacing));--Grid-rowSpacing:calc(3 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{flex-grow:1}.x2{flex-basis:0;flex-grow:1;max-width:100%;min-width:0;box-sizing:border-box}.x3{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x4{flex-grow:0;flex-basis:auto;width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:calc(3 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:where([data-theme="dark"]) .x3{background-color:#1A2027}</style>
-```
-
-```tsx
-<Grid container spacing={3}>
-  <Grid size="grow">
-    <Item>size=grow</Item>
-  </Grid>
-  <Grid size={6}>
-    <Item>size=6</Item>
-  </Grid>
-  <Grid size="grow">
-    <Item>size=grow</Item>
-  </Grid>
-</Grid>
-```
-
-:::details AutoGrid.tsx（コードの全体、33行）
-```tsx:AutoGrid.tsx
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: (theme.vars ?? theme).palette.text.secondary,
-  ...theme.applyStyles('dark', {
-    backgroundColor: '#1A2027',
-  }),
-}));
-
-export default function AutoGrid() {
-  return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={3}>
-        <Grid size="grow">
-          <Item>size=grow</Item>
-        </Grid>
-        <Grid size={6}>
-          <Item>size=6</Item>
-        </Grid>
-        <Grid size="grow">
-          <Item>size=grow</Item>
-        </Grid>
-      </Grid>
-    </Box>
-  );
-}
-```
-:::
-
-### 内容に合わせた幅（Variable width content）
-
-ブレークポイントの値に`"auto"`を渡すと、列の大きさは内容の幅に合わせて自動で変わります。次のデモはその動きを示しています。
-
-デモ「VariableWidthGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#variable-width-content)）
-
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=auto</div></div><div class="x4"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=6</div></div><div class="x5"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=grow</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(3 * var(--mui-spacing));--Grid-rowSpacing:calc(3 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{flex-grow:1}.x2{flex-basis:auto;flex-grow:0;flex-shrink:0;max-width:none;width:auto;min-width:0;box-sizing:border-box}.x3{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x4{flex-grow:0;flex-basis:auto;width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x5{flex-basis:0;flex-grow:1;max-width:100%;min-width:0;box-sizing:border-box}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:calc(3 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:where([data-theme="dark"]) .x3{background-color:#1A2027}</style>
-```
-
-```tsx
-<Grid container spacing={3}>
-  <Grid size="auto">
-    <Item>size=auto</Item>
-  </Grid>
-  <Grid size={6}>
-    <Item>size=6</Item>
-  </Grid>
-  <Grid size="grow">
-    <Item>size=grow</Item>
-  </Grid>
-</Grid>
-```
-
-:::details VariableWidthGrid.tsx（コードの全体、33行）
-```tsx:VariableWidthGrid.tsx
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: (theme.vars ?? theme).palette.text.secondary,
-  ...theme.applyStyles('dark', {
-    backgroundColor: '#1A2027',
-  }),
-}));
-
-export default function VariableWidthGrid() {
-  return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={3}>
-        <Grid size="auto">
-          <Item>size=auto</Item>
-        </Grid>
-        <Grid size={6}>
-          <Item>size=6</Item>
-        </Grid>
-        <Grid size="grow">
-          <Item>size=grow</Item>
-        </Grid>
-      </Grid>
-    </Box>
-  );
-}
-```
-:::
-
-## 入れ子のグリッド（Nested grid）
-
-別のグリッドのコンテナーの中に、直接の子としてレンダーされるグリッドのコンテナーは、入れ子のグリッドです。入れ子のグリッドは、一番上の階層から[`columns`](#%E5%88%97%E3%81%AE%E6%95%B0%EF%BC%88columns%EF%BC%89)と[`spacing`](https://mui.com/material-ui/react-grid/#spacing)を引き継ぎます。また、一番上の階層のグリッドが受け取ったpropsも引き継ぎます。
+Stackコンポーネントは、直接の子要素を縦または横の軸に沿って並べ、子要素の間には任意で間隔や区切り線を入れられます。
 
 :::message
+Stackは1次元のレイアウトに向いています。縦と横の両方に並べたいときは、Gridのほうが適しています。
+:::
 
-入れ子のグリッドのコンテナーは、別のグリッドのコンテナーの直接の子にする必要があります。間にグリッドではない要素があると、そのグリッドのコンテナーは新しいルートのコンテナーとして始まります。
+:::message
+【この本の注釈】このページの要点
+- Stackは子要素を1つの軸に沿って並べ、2次元のレイアウトにはGridを使います
+- 間隔は`spacing`、並べる向きは`direction`、区切りは`divider`で決めます
+- `direction`と`spacing`は、ブレークポイントごとに値を変えられます
+- `useFlexGap`を有効にすると、間隔の実装がflexboxの`gap`になり、子要素のマージンの制約が無くなります
+:::
 
-```js
-<Grid container>
-  <Grid container> // A nested grid container that inherits columns and spacing from above.
+## 基本（Basics）
+
+```jsx
+import Stack from '@mui/material/Stack';
+```
+
+Stackコンポーネントは汎用のコンテナーとして働き、並べたい要素を包みます。
+
+子要素の間の間隔は、`spacing`のpropで決めます。間隔の値には、小数を含む任意の数か、文字列を使えます。（このpropは、[`theme.spacing()`](https://mui.com/material-ui/customization/spacing/)のヘルパーでCSSのプロパティに変換されます。）
+
+デモ「BasicStack」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stack/#basics)）
+
+![デモ「BasicStack」の画面](/images/mui-complete-manual/components/stack/BasicStack.png =700x)
+
+```tsx
+<Stack spacing={2}>
+  <Item>Item 1</Item>
+  <Item>Item 2</Item>
+  <Item>Item 3</Item>
+</Stack>
+```
+
+:::details BasicStack.tsx（コードの全体、27行）
+```tsx:BasicStack.tsx
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function BasicStack() {
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Stack spacing={2}>
+        <Item>Item 1</Item>
+        <Item>Item 2</Item>
+        <Item>Item 3</Item>
+      </Stack>
+    </Box>
+  );
+}
+```
+:::
+
+### StackとGrid（Stack vs. Grid）
+
+`Stack`は1次元のレイアウトを扱い、[Grid](https://mui.com/material-ui/react-grid/)は2次元のレイアウトを扱います。既定の向きは`column`で、子要素を縦に積み重ねます。
+
+## 向き（Direction）
+
+既定では、Stackは項目を縦の列に並べます。項目を横の行に並べるには、`direction`のpropを使います。
+
+デモ「DirectionStack」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stack/#direction)）
+
+![デモ「DirectionStack」の画面](/images/mui-complete-manual/components/stack/DirectionStack.png =700x)
+
+```tsx
+<Stack direction="row" spacing={2}>
+  <Item>Item 1</Item>
+  <Item>Item 2</Item>
+  <Item>Item 3</Item>
+</Stack>
+```
+
+:::details DirectionStack.tsx（コードの全体、26行）
+```tsx:DirectionStack.tsx
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function DirectionStack() {
+  return (
     <div>
-      <Grid container> // A new root grid container with its own variables scope.
-```
-
-:::
-
-### スペーシングの引き継ぎ（Inheriting spacing）
-
-入れ子のグリッドのコンテナーは、そのインスタンスに`spacing` propを指定しない限り、親から行と列の間隔を引き継ぎます。
-
-デモ「NestedGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#inheriting-spacing)）
-
-```html-embed
-<div class="mui-demo"><div class="x4"><div class="x0"><div class="x5"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">Email subscribe section</div></div><div class="x1"><div class="x7"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><div class="x8" id="category-a">Category A</div><ul class="x9" aria-labelledby="category-a"><li>Link 1.1</li><li>Link 1.2</li><li>Link 1.3</li></ul></div></div><div class="x7"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><div class="x8" id="category-b">Category B</div><ul class="x9" aria-labelledby="category-b"><li>Link 2.1</li><li>Link 2.2</li><li>Link 2.3</li></ul></div></div><div class="x7"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><div class="x8" id="category-c">Category C</div><ul class="x9" aria-labelledby="category-c"><li>Link 3.1</li><li>Link 3.2</li><li>Link 3.3</li></ul></div></div><div class="x7"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><div class="x8" id="category-d">Category D</div><ul class="x9" aria-labelledby="category-d"><li>Link 4.1</li><li>Link 4.2</li><li>Link 4.3</li></ul></div></div></div><div class="x2"><div class="xa"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">© Copyright</div></div><div class="x3"><div class="xb"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">Link A</div></div><div class="xb"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">Link B</div></div><div class="xb"><div class="x6" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">Link C</div></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.x1{--Grid-columnSpacing:calc(4 * var(--mui-spacing));--Grid-rowSpacing:calc(4 * var(--mui-spacing));flex-grow:0;flex-basis:auto;width:calc(100% * 12 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 12) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.x2,.x5,.x7{flex-grow:0;flex-basis:auto}.x2,.x5{width:calc(100% * 12 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 12) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}.x2{flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing);justify-content:space-between;align-items:center;font-size:12px}.x5{min-width:0;box-sizing:border-box}.x7{width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x3{--Grid-columnSpacing:var(--mui-spacing);flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x4{flex-grow:1}.x6{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x8{font-size:12px;text-transform:uppercase}.x9{padding-left:calc(2 * var(--mui-spacing))}.xa,.xb{min-width:0;box-sizing:border-box}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}.x1 > *{--Grid-parent-columnSpacing:calc(4 * var(--mui-spacing))}.x3 > *{--Grid-parent-columnSpacing:var(--mui-spacing)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:900px){.x5{flex-grow:0;flex-basis:auto;width:calc(100% * 5 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 5) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:1200px){.x5{flex-grow:0;flex-basis:auto;width:calc(100% * 4 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 4) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}*:where([data-theme="dark"]) .x6{background-color:#1A2027}@media (min-width:900px){.x1{flex-grow:0;flex-basis:auto;width:calc(100% * 7 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 7) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:1200px){.x1{flex-grow:0;flex-basis:auto;width:calc(100% * 8 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 8) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:1200px){.x7{flex-grow:0;flex-basis:auto;width:calc(100% * 3 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 3) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:0px){.x2{flex-direction:column}}@media (min-width:600px){.x2{flex-direction:row}}@media (min-width:0px){.xa{order:2}}@media (min-width:600px){.xa{order:1}}@media (min-width:0px){.x3{order:1}}@media (min-width:600px){.x3{order:2}}</style>
-```
-
-:::details NestedGrid.tsx（コード、114行）
-```tsx:NestedGrid.tsx
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: (theme.vars ?? theme).palette.text.secondary,
-  ...theme.applyStyles('dark', {
-    backgroundColor: '#1A2027',
-  }),
-}));
-
-export default function NestedGrid() {
-  return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={2}>
-        <Grid size={{ xs: 12, md: 5, lg: 4 }}>
-          <Item>Email subscribe section</Item>
-        </Grid>
-        <Grid container spacing={4} size={{ xs: 12, md: 7, lg: 8 }}>
-          <Grid size={{ xs: 6, lg: 3 }}>
-            <Item>
-              <Box
-                id="category-a"
-                sx={{ fontSize: '12px', textTransform: 'uppercase' }}
-              >
-                Category A
-              </Box>
-              <Box component="ul" aria-labelledby="category-a" sx={{ pl: 2 }}>
-                <li>Link 1.1</li>
-                <li>Link 1.2</li>
-                <li>Link 1.3</li>
-              </Box>
-            </Item>
-          </Grid>
-          <Grid size={{ xs: 6, lg: 3 }}>
-            <Item>
-              <Box
-                id="category-b"
-                sx={{ fontSize: '12px', textTransform: 'uppercase' }}
-              >
-                Category B
-              </Box>
-              <Box component="ul" aria-labelledby="category-b" sx={{ pl: 2 }}>
-                <li>Link 2.1</li>
-                <li>Link 2.2</li>
-                <li>Link 2.3</li>
-              </Box>
-            </Item>
-          </Grid>
-          <Grid size={{ xs: 6, lg: 3 }}>
-            <Item>
-              <Box
-                id="category-c"
-                sx={{ fontSize: '12px', textTransform: 'uppercase' }}
-              >
-                Category C
-              </Box>
-              <Box component="ul" aria-labelledby="category-c" sx={{ pl: 2 }}>
-                <li>Link 3.1</li>
-                <li>Link 3.2</li>
-                <li>Link 3.3</li>
-              </Box>
-            </Item>
-          </Grid>
-          <Grid size={{ xs: 6, lg: 3 }}>
-            <Item>
-              <Box
-                id="category-d"
-                sx={{ fontSize: '12px', textTransform: 'uppercase' }}
-              >
-                Category D
-              </Box>
-              <Box component="ul" aria-labelledby="category-d" sx={{ pl: 2 }}>
-                <li>Link 4.1</li>
-                <li>Link 4.2</li>
-                <li>Link 4.3</li>
-              </Box>
-            </Item>
-          </Grid>
-        </Grid>
-        <Grid
-          container
-          sx={{
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexDirection: { xs: 'column', sm: 'row' },
-            fontSize: '12px',
-          }}
-          size={12}
-        >
-          <Grid sx={{ order: { xs: 2, sm: 1 } }}>
-            <Item>© Copyright</Item>
-          </Grid>
-          <Grid container columnSpacing={1} sx={{ order: { xs: 1, sm: 2 } }}>
-            <Grid>
-              <Item>Link A</Item>
-            </Grid>
-            <Grid>
-              <Item>Link B</Item>
-            </Grid>
-            <Grid>
-              <Item>Link C</Item>
-            </Grid>
-          </Grid>
-        </Grid>
-      </Grid>
-    </Box>
+      <Stack direction="row" spacing={2}>
+        <Item>Item 1</Item>
+        <Item>Item 2</Item>
+        <Item>Item 3</Item>
+      </Stack>
+    </div>
   );
 }
 ```
 :::
 
-### 列の数の引き継ぎ（Inheriting columns）
+## 区切り線（Dividers）
 
-入れ子のグリッドのコンテナーは、そのインスタンスに`columns` propを指定しない限り、親から列の数を引き継ぎます。
+各子要素の間に要素を入れるには、`divider`のpropを使います。次のように、[Divider](https://mui.com/material-ui/react-divider/)コンポーネントと組み合わせると特によく合います。
 
-デモ「NestedGridColumns」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#inheriting-columns)）
+デモ「DividerStack」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stack/#dividers)）
 
-```html-embed
-<div class="mui-demo"><div class="x3"><div class="x0"><div class="x4"><div class="x5" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=8/24</div></div><div class="x1"><div class="x6"><div class="x5" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">nested size=12/24</div></div><div class="x6"><div class="x5" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">nested size=12/24</div></div></div><div class="x4"><div class="x5" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=8/24</div></div><div class="x2"><div class="x7"><div class="x5" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">nested size=6/12</div></div><div class="x7"><div class="x5" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">nested size=6/12</div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.x1,.x2,.x4,.x6,.x7{flex-grow:0;flex-basis:auto}.x1,.x2{width:calc(100% * 16 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 16) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.x4{width:calc(100% * 8 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 8) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x6{width:calc(100% * 12 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 12) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x7{width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.mui-demo{justify-content:center;padding:24px;display:flex}.x3{flex-grow:1}.x5{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x0 > *{--Grid-parent-columns:24}.x0 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}.x2 > *{--Grid-parent-columns:12}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:where([data-theme="dark"]) .x5{background-color:#1A2027}</style>
-```
-
-```tsx:NestedGridColumns.tsx
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: (theme.vars ?? theme).palette.text.secondary,
-  ...theme.applyStyles('dark', {
-    backgroundColor: '#1A2027',
-  }),
-}));
-
-export default function NestedGridColumns() {
-  return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={2} columns={24}>
-        <Grid size={8}>
-          <Item>size=8/24</Item>
-        </Grid>
-        <Grid container size={16}>
-          <Grid size={12}>
-            <Item>nested size=12/24</Item>
-          </Grid>
-          <Grid size={12}>
-            <Item>nested size=12/24</Item>
-          </Grid>
-        </Grid>
-        <Grid size={8}>
-          <Item>size=8/24</Item>
-        </Grid>
-        <Grid container columns={12} size={16}>
-          <Grid size={6}>
-            <Item>nested size=6/12</Item>
-          </Grid>
-          <Grid size={6}>
-            <Item>nested size=6/12</Item>
-          </Grid>
-        </Grid>
-      </Grid>
-    </Box>
-  );
-}
-```
-
-## 列の数（Columns）
-
-次のように`columns` propを使うと、グリッドの既定の列の数（12）を変えられます。
-
-デモ「ColumnsGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#columns)）
-
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=8</div></div><div class="x2"><div class="x3" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">size=8</div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{flex-grow:1}.x2{flex-grow:0;flex-basis:auto;width:calc(100% * 8 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 8) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x3{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x0 > *{--Grid-parent-columns:16}.x0 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:where([data-theme="dark"]) .x3{background-color:#1A2027}</style>
-```
+![デモ「DividerStack」の画面](/images/mui-complete-manual/components/stack/DividerStack.png =700x)
 
 ```tsx
-<Grid container spacing={2} columns={16}>
-  <Grid size={8}>
-    <Item>size=8</Item>
-  </Grid>
-  <Grid size={8}>
-    <Item>size=8</Item>
-  </Grid>
-</Grid>
+<Stack
+  direction="row"
+  divider={<Divider orientation="vertical" flexItem />}
+  spacing={2}
+>
+  <Item>Item 1</Item>
+  <Item>Item 2</Item>
+  <Item>Item 3</Item>
+</Stack>
 ```
 
-:::details ColumnsGrid.tsx（コードの全体、30行）
-```tsx:ColumnsGrid.tsx
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
+:::details DividerStack.tsx（コードの全体、31行）
+```tsx:DividerStack.tsx
+import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
+import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
 
 const Item = styled(Paper)(({ theme }) => ({
   backgroundColor: '#fff',
@@ -377,239 +179,598 @@ const Item = styled(Paper)(({ theme }) => ({
   }),
 }));
 
-export default function ColumnsGrid() {
+export default function DividerStack() {
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={2} columns={16}>
-        <Grid size={8}>
-          <Item>size=8</Item>
-        </Grid>
-        <Grid size={8}>
-          <Item>size=8</Item>
-        </Grid>
-      </Grid>
+    <div>
+      <Stack
+        direction="row"
+        divider={<Divider orientation="vertical" flexItem />}
+        spacing={2}
+      >
+        <Item>Item 1</Item>
+        <Item>Item 2</Item>
+        <Item>Item 3</Item>
+      </Stack>
+    </div>
+  );
+}
+```
+:::
+
+## レスポンシブな値（Responsive values）
+
+`direction`や`spacing`の値を、いまのブレークポイントに応じて切り替えられます。
+
+デモ「ResponsiveStack」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stack/#responsive-values)）
+
+![デモ「ResponsiveStack」の画面](/images/mui-complete-manual/components/stack/ResponsiveStack.png =700x)
+
+```tsx
+<Stack
+  direction={{ xs: 'column', sm: 'row' }}
+  spacing={{ xs: 1, sm: 2, md: 4 }}
+>
+  <Item>Item 1</Item>
+  <Item>Item 2</Item>
+  <Item>Item 3</Item>
+</Stack>
+```
+
+:::details ResponsiveStack.tsx（コードの全体、29行）
+```tsx:ResponsiveStack.tsx
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function ResponsiveStack() {
+  return (
+    <div>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={{ xs: 1, sm: 2, md: 4 }}
+      >
+        <Item>Item 1</Item>
+        <Item>Item 2</Item>
+        <Item>Item 3</Item>
+      </Stack>
+    </div>
+  );
+}
+```
+:::
+
+## flexboxのgap（Flexbox gap）
+
+間隔の実装に[flexboxの`gap`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/gap)を使うには、`useFlexGap`のpropをtrueにします。
+
+これにより、CSSの入れ子のセレクターを使う既定の実装にある[既知の制約](#%E5%88%B6%E7%B4%84%EF%BC%88limitations%EF%BC%89)が無くなります。ただし、CSSのflexboxのgapは、一部のブラウザーでは十分に対応されていません。
+
+使う前に、[対応している割合](https://caniuse.com/?search=flex%20gap)を確かめることを勧めます。
+
+デモ「FlexboxGapStack」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stack/#flexbox-gap)）
+
+![デモ「FlexboxGapStack」の画面](/images/mui-complete-manual/components/stack/FlexboxGapStack.png =700x)
+
+```tsx
+<Stack
+  spacing={{ xs: 1, sm: 2 }}
+  direction="row"
+  useFlexGap
+  sx={{ flexWrap: 'wrap' }}
+>
+  <Item>Item 1</Item>
+  <Item>Item 2</Item>
+  <Item>Long content</Item>
+</Stack>
+```
+
+:::details FlexboxGapStack.tsx（コードの全体、33行）
+```tsx:FlexboxGapStack.tsx
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import Box from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  flexGrow: 1,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+export default function FlexboxGapStack() {
+  return (
+    <Box sx={{ width: 200 }}>
+      <Stack
+        spacing={{ xs: 1, sm: 2 }}
+        direction="row"
+        useFlexGap
+        sx={{ flexWrap: 'wrap' }}
+      >
+        <Item>Item 1</Item>
+        <Item>Item 2</Item>
+        <Item>Long content</Item>
+      </Stack>
     </Box>
   );
 }
 ```
 :::
 
-## オフセット（Offset）
-
-`offset` propは、アイテムをグリッドの右側へ押し出します。このpropには次の値を渡せます。
-
-- 数値。たとえば`offset={{ md: 2 }}`は、ビューポートの大きさが`md`のブレークポイント以上のときに、アイテムを2列ぶん右へ押し出します。
-- `"auto"`。アイテムをグリッドのコンテナーの右端まで押し出します。
-
-次のデモはoffsetのpropsの使い方を示しています。
-
-デモ「OffsetGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#offset)）
-
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">1</div></div><div class="x3"><div class="x2" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">2</div></div><div class="x4"><div class="x2" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">3</div></div><div class="x5"><div class="x2" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);">4</div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.x0{--Grid-columnSpacing:calc(3 * var(--mui-spacing));--Grid-rowSpacing:calc(3 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing);flex-grow:1}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x3,.x4{flex-grow:0;flex-basis:auto}.x1{width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box;margin-left:calc(100% * 3 / var(--Grid-parent-columns) + var(--Grid-parent-columnSpacing) * 3 / var(--Grid-parent-columns))}.x3,.x4{width:calc(100% * 4 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 4) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.x4{margin-left:calc(100% * 4 / var(--Grid-parent-columns) + var(--Grid-parent-columnSpacing) * 4 / var(--Grid-parent-columns))}.x2{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-color:#fff;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;padding:var(--mui-spacing);text-align:center;color:var(--mui-palette-text-secondary)}.x5{flex-basis:0;flex-grow:1;max-width:100%;min-width:0;box-sizing:border-box}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:calc(3 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:900px){.x1{flex-grow:0;flex-basis:auto;width:calc(100% * 2 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 2) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:900px){.x1{margin-left:0px}}*:where([data-theme="dark"]) .x2{background-color:#1A2027}@media (min-width:900px){.x3{flex-grow:0;flex-basis:auto;width:calc(100% * 2 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 2) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:900px){.x3{margin-left:auto}}@media (min-width:900px){.x4{flex-grow:0;flex-basis:auto;width:calc(100% * 2 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 2) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:900px){.x4{margin-left:0px}}@media (min-width:900px){.x5{flex-grow:0;flex-basis:auto;width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}@media (min-width:900px){.x5{margin-left:calc(100% * 2 / var(--Grid-parent-columns) + var(--Grid-parent-columnSpacing) * 2 / var(--Grid-parent-columns))}}</style>
-```
-
-```tsx
-<Grid container spacing={3} sx={{ flexGrow: 1 }}>
-  <Grid size={{ xs: 6, md: 2 }} offset={{ xs: 3, md: 0 }}>
-    <Item>1</Item>
-  </Grid>
-  <Grid size={{ xs: 4, md: 2 }} offset={{ md: 'auto' }}>
-    <Item>2</Item>
-  </Grid>
-  <Grid size={{ xs: 4, md: 2 }} offset={{ xs: 4, md: 0 }}>
-    <Item>3</Item>
-  </Grid>
-  <Grid size={{ xs: 'grow', md: 6 }} offset={{ md: 2 }}>
-    <Item>4</Item>
-  </Grid>
-</Grid>
-```
-
-:::details OffsetGrid.tsx（コードの全体、33行）
-```tsx:OffsetGrid.tsx
-import { styled } from '@mui/material/styles';
-import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
-
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: '#fff',
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: 'center',
-  color: (theme.vars ?? theme).palette.text.secondary,
-  ...theme.applyStyles('dark', {
-    backgroundColor: '#1A2027',
-  }),
-}));
-
-export default function OffsetGrid() {
-  return (
-    <Grid container spacing={3} sx={{ flexGrow: 1 }}>
-      <Grid size={{ xs: 6, md: 2 }} offset={{ xs: 3, md: 0 }}>
-        <Item>1</Item>
-      </Grid>
-      <Grid size={{ xs: 4, md: 2 }} offset={{ md: 'auto' }}>
-        <Item>2</Item>
-      </Grid>
-      <Grid size={{ xs: 4, md: 2 }} offset={{ xs: 4, md: 0 }}>
-        <Item>3</Item>
-      </Grid>
-      <Grid size={{ xs: 'grow', md: 6 }} offset={{ md: 2 }}>
-        <Item>4</Item>
-      </Grid>
-    </Grid>
-  );
-}
-```
-:::
-
-## 独自のブレークポイント（Custom breakpoints）
-
-テーマに独自のブレークポイントを指定すると、その名前をレスポンシブな値の中で、グリッドのアイテムのpropsとして使えます。
+すべてのStackにこのpropを設定するには、既定のpropsを持つテーマを作ります。
 
 ```js
 import { ThemeProvider, createTheme } from '@mui/material/styles';
+import Stack from '@mui/material/Stack';
 
-function Demo() {
+const theme = createTheme({
+  components: {
+    MuiStack: {
+      defaultProps: {
+        useFlexGap: true,
+      },
+    },
+  },
+});
+
+function App() {
   return (
-    <ThemeProvider
-      theme={createTheme({
-        breakpoints: {
-          values: {
-            laptop: 1024,
-            tablet: 640,
-            mobile: 0,
-            desktop: 1280,
-          },
-        },
-      })}
-    >
-      <Grid container spacing={{ mobile: 1, tablet: 2, laptop: 3 }}>
-        {Array.from(Array(4)).map((_, index) => (
-          <Grid key={index} size={{ mobile: 6, tablet: 4, laptop: 3 }}>
-            <div>{index + 1}</div>
-          </Grid>
-        ))}
-      </Grid>
+    <ThemeProvider theme={theme}>
+      <Stack>…</Stack> {/* uses flexbox gap by default */}
     </ThemeProvider>
   );
 }
 ```
 
-:::message
-独自のブレークポイントは、すべての[レスポンシブな値](https://mui.com/material-ui/react-grid/#responsive-values)に影響します。
-:::
+## 操作できるデモ（Interactive demo）
 
-### TypeScript
+次のデモでは、設定を変えたときの見た目の違いを確かめられます。
 
-テーマのブレークポイントのインターフェースに、モジュールの拡張を設定する必要があります。
+デモ「InteractiveStack」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stack/#interactive-demo)）
 
-```ts
-declare module '@mui/system' {
-  interface BreakpointOverrides {
-    // Your custom breakpoints
-    laptop: true;
-    tablet: true;
-    mobile: true;
-    desktop: true;
-    // Remove default breakpoints
-    xs: false;
-    sm: false;
-    md: false;
-    lg: false;
-    xl: false;
-  }
-}
-```
+コードは202行あるので載せていません。[InteractiveStack.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/stack/InteractiveStack.tsx)
 
 ## カスタマイズ（Customization）
 
-### 中央に置いた要素（Centered elements）
+[`sx`のprop](https://mui.com/system/getting-started/the-sx-prop/)を使うと、どのStackでもすばやくカスタマイズできます。`sx`はCSSを拡張したもので、MUI Systemのパッケージが公開するすべてのスタイルの関数と、テーマを参照するプロパティを使えます。このpropで項目を中央に揃える例を次に示します。
 
-グリッドのアイテムの内容を中央に置くには、そのアイテムに直接`display="flex"`を指定します。次に、下のように`justifyContent`と`alignItems`の片方または両方で、内容の位置を調整します。
-
-デモ「CenteredElementGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#centered-elements)）
-
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="x0"><div class="x2"><div class="x3"><img class="x4" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div></div><div class="x5"><div class="x3"><img class="x4" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div></div><div class="x2"><div class="x3"><img class="x4" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing);min-height:160px}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{flex-grow:1}.x2{flex-basis:0;flex-grow:1;max-width:100%;min-width:0;box-sizing:border-box;display:flex;justify-content:center;align-items:center}.x3{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden}.x4{width:100%;height:100%;text-align:center;object-fit:cover;color:transparent;text-indent:10000px}.x5{min-width:0;box-sizing:border-box;display:flex;justify-content:center;align-items:center}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
+```jsx
+<Stack sx={{ alignItems: 'center' }} />
 ```
 
-```tsx:CenteredElementGrid.tsx
-import Avatar from '@mui/material/Avatar';
-import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
+## 制約（Limitations）
 
-export default function CenteredElementGrid() {
-  return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Grid container spacing={2} sx={{ minHeight: 160 }}>
-        <Grid
-          sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-          size="grow"
-        >
-          <Avatar src="/static/images/avatar/1.jpg" />
-        </Grid>
-        <Grid
-          sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-        >
-          <Avatar src="/static/images/avatar/2.jpg" />
-        </Grid>
-        <Grid
-          sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-          size="grow"
-        >
-          <Avatar src="/static/images/avatar/3.jpg" />
-        </Grid>
-      </Grid>
-    </Box>
-  );
-}
+### 子要素のマージン（Margin on the children）
+
+既定では、子要素のマージンを変えることには対応していません。
+
+たとえば、次の`Button`コンポーネントの上のマージンは無視されます。
+
+```jsx
+<Stack>
+  <Button sx={{ marginTop: '30px' }}>...</Button>
+</Stack>
 ```
 
-:::message alert
-この場合、`container` propを使ってもうまくいきません。グリッドのコンテナーは、グリッドのアイテムを包むためだけに作られているからです。ほかの要素は包めません。
+:::message
+この制約を避けるには、[`useFlexGap`](#flexbox%E3%81%AEgap%EF%BC%88flexbox-gap%EF%BC%89)のpropをtrueにして、CSSのflexboxのgapを使う実装に切り替えます。
+
+この制約について詳しくは、この[RFC](https://github.com/mui/material-ui/issues/33754)を参照してください。
 :::
 
-### すべての辺の枠線（Full border）
+### white-space: nowrap
 
-デモ「FullBorderedGrid」（[公式サイトで動きを見る](https://mui.com/material-ui/react-grid/#full-border)）
+flexの項目の初期値は`min-width: auto`です。このため、子要素が`white-space: nowrap;`を使うと、位置が食い違います。次のコードで問題を再現できます。
 
-```tsx:FullBorderedGrid.tsx
+```jsx
+<Stack direction="row">
+  <Typography noWrap>
+```
+
+項目をコンテナーの中に収めるには、`min-width: 0`を設定します。
+
+```jsx
+<Stack direction="row" sx={{ minWidth: 0 }}>
+  <Typography noWrap>
+```
+
+デモ「ZeroWidthStack」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stack/#white-space-nowrap)）
+
+![デモ「ZeroWidthStack」の画面](/images/mui-complete-manual/components/stack/ZeroWidthStack.png =700x)
+
+```tsx
+<Item sx={{ my: 1, mx: 'auto', p: 2 }}>
+  <Stack spacing={2} direction="row" sx={{ alignItems: 'center' }}>
+    <Avatar>W</Avatar>
+    <Typography noWrap>{message}</Typography>
+  </Stack>
+</Item>
+<Item sx={{ my: 1, mx: 'auto', p: 2 }}>
+  <Stack spacing={2} direction="row" sx={{ alignItems: 'center' }}>
+    <Stack>
+      <Avatar>W</Avatar>
+    </Stack>
+    <Stack sx={{ minWidth: 0 }}>
+      <Typography noWrap>{message}</Typography>
+    </Stack>
+  </Stack>
+</Item>
+```
+
+:::details ZeroWidthStack.tsx（コードの全体、44行）
+```tsx:ZeroWidthStack.tsx
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
 
-export default function FullBorderedGrid() {
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: '#fff',
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: 'center',
+  color: (theme.vars ?? theme).palette.text.secondary,
+  maxWidth: 400,
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#1A2027',
+  }),
+}));
+
+const message = `Truncation should be conditionally applicable on this long line of text
+ as this is a much longer line than what the container can support.`;
+
+export default function ZeroWidthStack() {
   return (
-    <Box sx={{ flexGrow: 1, p: 2 }}>
-      <Grid
-        container
-        sx={{
-          '--Grid-borderWidth': '1px',
-          borderTop: 'var(--Grid-borderWidth) solid',
-          borderLeft: 'var(--Grid-borderWidth) solid',
-          borderColor: 'divider',
-          '& > div': {
-            borderRight: 'var(--Grid-borderWidth) solid',
-            borderBottom: 'var(--Grid-borderWidth) solid',
-            borderColor: 'divider',
-          },
-        }}
-      >
-        {[...Array(6)].map((_, index) => (
-          <Grid
-            key={index}
-            size={{
-              xs: 12,
-              sm: 6,
-              md: 4,
-              lg: 3,
-            }}
-            sx={{ minHeight: 160 }}
-          />
-        ))}
-      </Grid>
+    <Box sx={{ flexGrow: 1, overflow: 'hidden', px: 3 }}>
+      <Item sx={{ my: 1, mx: 'auto', p: 2 }}>
+        <Stack spacing={2} direction="row" sx={{ alignItems: 'center' }}>
+          <Avatar>W</Avatar>
+          <Typography noWrap>{message}</Typography>
+        </Stack>
+      </Item>
+      <Item sx={{ my: 1, mx: 'auto', p: 2 }}>
+        <Stack spacing={2} direction="row" sx={{ alignItems: 'center' }}>
+          <Stack>
+            <Avatar>W</Avatar>
+          </Stack>
+          <Stack sx={{ minWidth: 0 }}>
+            <Typography noWrap>{message}</Typography>
+          </Stack>
+        </Stack>
+      </Item>
     </Box>
   );
 }
 ```
+:::
+
+## 構造（Anatomy）
+
+Stackコンポーネントは、ルートの`<div>`要素1つでできています。
+
+```html
+<div class="MuiStack-root">
+  <!-- Stack contents -->
+</div>
+```
+
+# APIリファレンス
+
+## Box API
+
+ReactのBoxコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Box](https://mui.com/material-ui/react-box/)
+- [Menubar](https://mui.com/material-ui/react-menubar/)
+
+### インポート（Import）
+```jsx
+import Box from '@mui/material/Box';
+// or
+import { Box } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | コンポーネントの中身です。 |
+| component | elementType | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiBox-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Box/Box.js)を見ることを検討してください。
+
+## Container API
+
+ReactのContainerコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Container](https://mui.com/material-ui/react-container/)
+
+### インポート（Import）
+```jsx
+import Container from '@mui/material/Container';
+// or
+import { Container } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-1)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| disableGutters | bool | false | trueの場合、左右のパディングが取り除かれます。 |
+| fixed | bool | false | 最大幅を、現在のブレークポイントの最小幅に合わせます。完全に流動的なビューポートに合わせるのではなく、決まったサイズの組み合わせに向けてデザインしたい場合に役立ちます。既定では流動的です。 |
+| maxWidth | 'xs'\| 'sm'\| 'md'\| 'lg'\| 'xl'\| false\| string | 'lg' | コンテナの最大幅（max-width）を決めます。コンテナの幅は画面のサイズに応じて広がります。maxWidthを無効にするにはfalseにします。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiContainer`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiContainer-disableGutters | disableGutters | disableGutters={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiContainer-fixed | fixed | fixed={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiContainer-maxWidthLg | maxWidthLg | maxWidth="lg"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiContainer-maxWidthMd | maxWidthMd | maxWidth="md"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiContainer-maxWidthSm | maxWidthSm | maxWidth="sm"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiContainer-maxWidthXl | maxWidthXl | maxWidth="xl"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiContainer-maxWidthXs | maxWidthXs | maxWidth="xs"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiContainer-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Container/Container.js)を見ることを検討してください。
+
+## Grid API
+
+ReactのGridコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Grid](https://mui.com/material-ui/react-grid/)
+
+### インポート（Import）
+```jsx
+import Grid from '@mui/material/Grid';
+// or
+import { Grid } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| columns | Array<number>\| number\| object | 12 | 列の数です。 |
+| columnSpacing | Array<number\| string>\| number\| object\| string | \- | itemタイプのコンポーネントの間の水平方向の間隔を定めます。spacing propの値を上書きします。 |
+| container | bool | false | trueの場合、コンポーネントはflexの「container」として振る舞います。「item」は「container」で囲んでください。 |
+| direction | 'row-reverse'\| 'row'\| Array<'row-reverse'\| 'row'>\| object | 'row' | コンテナのflex-directionのスタイルのプロパティを定めます。⚠️ 使えるのはrowとrow-reverseだけです。columnとcolumn-reverseは使えません。Gridコンポーネントは、レイアウトを行ではなく「列」に分割するためのものだからです。縦のレイアウトにはStackを使ってください。 |
+| offset | string\| number\| Array<string\| number>\| object | \- | itemタイプのコンポーネントのオフセットの値を定めます。 |
+| rowSpacing | Array<number\| string>\| number\| object\| string | \- | itemタイプのコンポーネントの間の垂直方向の間隔を定めます。spacing propの値を上書きします。 |
+| size | string\| bool\| number\| Array<string\| bool\| number>\| object | \- | itemタイプのコンポーネントの大きさを定めます。 |
+| spacing | Array<number\| string>\| number\| object\| string | 0 | itemタイプのコンポーネントの間の間隔を定めます。containerタイプのコンポーネントでのみ使えます。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| wrap | 'nowrap'\| 'wrap-reverse'\| 'wrap' | 'wrap' | flex-wrapのスタイルのプロパティを定めます。すべての画面サイズに適用されます。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiGrid`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiGrid-container | container | container={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiGrid-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Grid/Grid.tsx)を見ることを検討してください。
+
+## PigmentContainer API
+
+ReactのPigmentContainerコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Container](https://mui.com/material-ui/react-container/)
+
+### インポート（Import）
+```jsx
+import PigmentContainer from '@mui/material/PigmentContainer';
+// or
+import { PigmentContainer } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#pigmentcontainer-api)を参照してください。 |
+| disableGutters | bool | false | trueの場合、左右のパディングが取り除かれます。 |
+| fixed | bool | false | 最大幅を、現在のブレークポイントの最小幅に合わせます。完全に流動的なビューポートに合わせるのではなく、決まったサイズの組み合わせに向けてデザインしたい場合に役立ちます。既定では流動的です。 |
+| maxWidth | 'lg'\| 'md'\| 'sm'\| 'xl'\| 'xs'\| false | 'lg' | コンテナの最大幅（max-width）を決めます。コンテナの幅は画面のサイズに応じて広がります。maxWidthを無効にするにはfalseにします。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+このコンポーネントはrefを保持できません。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/PigmentContainer/PigmentContainer.tsx)を見ることを検討してください。
+
+## PigmentGrid API
+
+ReactのPigmentGridコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Grid](https://mui.com/material-ui/react-grid/)
+
+### インポート（Import）
+```jsx
+import PigmentGrid from '@mui/material/PigmentGrid';
+// or
+import { PigmentGrid } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| columns | Array<number>\| number\| object | 12 | 列の数です。 |
+| columnSpacing | Array<number\| string>\| number\| object\| string | \- | itemタイプのコンポーネントの間の水平方向の間隔を定めます。spacing propの値を上書きします。 |
+| container | bool | false | trueの場合、コンポーネントはflexの「container」として振る舞います。「item」は「container」で囲んでください。 |
+| direction | 'row'\| 'row-reverse'\| Array<'row'\| 'row-reverse'>\| object | 'row' | flex-directionのスタイルのプロパティを定めます。すべての画面サイズに適用されます。 |
+| offset | Array<number>\| number\| object | \- | グリッドのオフセットを定めます。 |
+| rowSpacing | Array<number\| string>\| number\| object\| string | \- | itemタイプのコンポーネントの間の垂直方向の間隔を定めます。spacing propの値を上書きします。 |
+| size | Array<number>\| number\| object | \- | グリッドの列の数を定めます。 |
+| spacing | Array<number\| string>\| number\| object\| string | 0 | itemタイプのコンポーネントの間の間隔を定めます。containerタイプのコンポーネントでのみ使えます。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| wrap | 'nowrap'\| 'wrap-reverse'\| 'wrap' | 'wrap' | flex-wrapのスタイルのプロパティを定めます。すべての画面サイズに適用されます。 |
+
+このコンポーネントはrefを保持できません。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/PigmentGrid/PigmentGrid.tsx)を見ることを検討してください。
+
+## PigmentStack API
+
+ReactのPigmentStackコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stack](#%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF%EF%BC%88stack%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import PigmentStack from '@mui/material/PigmentStack';
+// or
+import { PigmentStack } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| direction | 'column-reverse'\| 'column'\| 'row-reverse'\| 'row'\| Array<'column-reverse'\| 'column'\| 'row-reverse'\| 'row'>\| { lg?: 'column-reverse'\| 'column'\| 'row-reverse'\| 'row', md?: 'column-reverse'\| 'column'\| 'row-reverse'\| 'row', sm?: 'column-reverse'\| 'column'\| 'row-reverse'\| 'row', xl?: 'column-reverse'\| 'column'\| 'row-reverse'\| 'row', xs?: 'column-reverse'\| 'column'\| 'row-reverse'\| 'row' } | 'column' | flex-directionのスタイルのプロパティを定めます。すべての画面サイズに適用されます。 |
+| divider | node | \- | 各子の間に要素を挟みます。 |
+| spacing | Array<number\| string>\| number\| { lg?: number\| string, md?: number\| string, sm?: number\| string, xl?: number\| string, xs?: number\| string }\| string | 0 | 直下の子の間の間隔を定めます。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+このコンポーネントはrefを保持できません。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/PigmentStack/PigmentStack.tsx)を見ることを検討してください。
+
+## Stack API
+
+ReactのStackコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stack](#%E3%82%B9%E3%82%BF%E3%83%83%E3%82%AF%EF%BC%88stack%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import Stack from '@mui/material/Stack';
+// or
+import { Stack } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| direction | 'column-reverse'\| 'column'\| 'row-reverse'\| 'row'\| Array<'column-reverse'\| 'column'\| 'row-reverse'\| 'row'>\| object | 'column' | flex-directionのスタイルのプロパティを定めます。すべての画面サイズに適用されます。 |
+| divider | node | \- | 各子の間に要素を挟みます。 |
+| spacing | Array<number\| string>\| number\| object\| string | 0 | 直下の子の間の間隔を定めます。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| useFlexGap | bool | false | trueの場合、子要素にmarginを当てる代わりに、CSSのflexboxのgapを使います。CSSのgapを使うと既知の制限は無くなりますが、一部のブラウザでは完全には対応していません。このフラグを使う前に<https://caniuse.com/?search=flex%20gap>を確かめることをおすすめします。このフラグをアプリ全体で有効にするには、テーマの既定のpropsの設定に従ってください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiStack`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Stack/Stack.js)を見ることを検討してください。

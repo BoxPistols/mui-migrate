@@ -1,17 +1,18 @@
 ---
-title: "カスタマイズ：余白・ブレークポイント・コンテナクエリ・形・z-index・密度・トランジション（1/2）"
+title: "カスタマイズ：余白・ブレークポイント・コンテナクエリ・形・z-index・密度・トランジション"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Spacing](https://mui.com/material-ui/customization/spacing/)
 - [Breakpoints](https://mui.com/material-ui/customization/breakpoints/)
 - [Container queries](https://mui.com/material-ui/customization/container-queries/)
 - [Shape](https://mui.com/material-ui/customization/shape/)
 - [z-index](https://mui.com/material-ui/customization/z-index/)
 - [Density](https://mui.com/material-ui/customization/density/)
+- [Transitions](https://mui.com/material-ui/customization/transitions/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # スペーシング（Spacing）
@@ -179,9 +180,7 @@ const styles = (theme) => ({
 
 デモ「MediaQuery」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/breakpoints/#css-media-queries)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><p class="x1">down(md): red</p><p class="x1">up(md): blue</p><p class="x1">up(lg): green</p></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{padding:var(--mui-spacing)}.x1{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (max-width:899.95px){.x0{background-color:#f44336}}@media (min-width:900px){.x0{background-color:#2196f3}}@media (min-width:1200px){.x0{background-color:#4caf50}}</style>
-```
+![デモ「MediaQuery」の画面](/images/mui-complete-manual/customization/breakpoints/MediaQuery.png =700x)
 
 ```tsx
 <Root>
@@ -447,9 +446,7 @@ theme.containerQueries.up('sm'); // => '@container (min-width: 600px)'
 
 デモ「BasicContainerQueries」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/container-queries/#usage)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><span>0px</span></div><div class="x2"><span>350px</span></div><div class="x3"><span>500px</span></div><div class="x4"><div class="x5"><img alt="The house from the offer." class="x6" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"><div class="x7"><div><div class="x8">123 Main St, Phoenix AZ</div><div class="x9">$280,000 — $310,000</div></div><div class="xa"><span class="xb">Confidence score: 85%</span></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{position:relative;padding-block:calc(2 * var(--mui-spacing));margin-left:calc(2 * var(--mui-spacing));margin-right:auto}.x1,.x2,.x3{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace}.x2{left:350px}.x3{left:500px}.x4{overflow:auto;resize:horizontal;width:400px;max-width:min(80vw,600px);container-type:inline-size}.x5{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);overflow:hidden;display:flex;flex-direction:column}.x6{align-self:stretch;aspect-ratio:16/9;object-fit:cover;width:100%;max-height:160px}.x7{padding:16px;display:flex;flex-direction:column;gap:var(--mui-spacing);padding:calc(2 * var(--mui-spacing));flex:auto}.x8,.x9{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x8{color:var(--mui-palette-text-secondary);font-size:0.875rem}.x9{color:var(--mui-palette-primary-main);font-size:1.125rem;font-weight:700}.xa{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;height:24px;padding:0;width:fit-content}.xb{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:8px;padding-right:8px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:has(> .x0){overflow:hidden}.x1 span{position:absolute;top:calc(400px - 1em);left:4px}.x2 span{position:absolute;top:calc(400px - 1em);left:4px}.x3 span{position:absolute;top:calc(400px - 1em);left:4px}@container (min-width:350px){.x5{flex-direction:row}}@container (min-width:350px){.x6{max-width:36%;max-height:initial}}@container (min-width:500px){.x6{max-width:240px}}.x7:last-child{padding-bottom:24px}@container (min-width:500px){.x7{padding:calc(3 * var(--mui-spacing))}}</style>
-```
+![デモ「BasicContainerQueries」の画面](/images/mui-complete-manual/customization/container-queries/BasicContainerQueries.png =700x)
 
 :::details BasicContainerQueries.tsx（コード、91行）
 ```tsx:BasicContainerQueries.tsx
@@ -568,9 +565,7 @@ theme.containerQueries('sidebar').up('500px'); // => '@container sidebar (min-wi
 
 デモ「SxPropContainerQueries」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/container-queries/#shorthand-syntax)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><span>0px</span></div><div class="x2"><span>350px</span></div><div class="x3"><span>500px</span></div><div class="x4"><div class="x5"><img class="x6" alt="The house from the offer." src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"><div class="x7"><div><div class="x8">123 Main St, Phoenix AZ</div><div class="x9">$280,000 — $310,000</div></div><div class="xa"><span class="xb">Confidence score: 85%</span></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-selected:rgba(0,0,0,0.08);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-selected:rgba(255,255,255,0.16);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{position:relative;padding-block:calc(2 * var(--mui-spacing));margin-left:calc(2 * var(--mui-spacing));margin-right:auto}.x1,.x2,.x3{position:absolute;height:100vh;top:0;transform:translateY(-400px);left:0;border-left:1px dashed;border-color:var(--mui-palette-divider);color:var(--mui-palette-text-secondary);font-size:0.75rem;font-family:Menlo,monospace}.x2{left:350px}.x3{left:500px}.x4{overflow:auto;resize:horizontal;width:400px;max-width:min(80vw,600px);container-type:inline-size}.x5{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);overflow:hidden;display:flex}.x6{align-self:stretch;aspect-ratio:16/9;object-fit:cover;width:100%}.x7{padding:16px;display:flex;flex-direction:column;gap:var(--mui-spacing);flex:auto}.x8,.x9{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x8{color:var(--mui-palette-text-secondary);font-size:0.875rem}.x9{color:var(--mui-palette-primary-main);font-size:1.125rem;font-weight:700}.xa{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5;color:var(--mui-palette-text-primary);background-color:var(--mui-palette-action-selected);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box;height:24px;padding:0;width:fit-content}.xb{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap;padding-left:8px;padding-right:8px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:has(> .x0){overflow:hidden}.x1 span{position:absolute;top:calc(400px - 1em);left:4px}.x2 span{position:absolute;top:calc(400px - 1em);left:4px}.x3 span{position:absolute;top:calc(400px - 1em);left:4px}@container (min-width:0px){.x5{flex-direction:column}}@container (min-width:350px){.x5{flex-direction:row}}@container (min-width:0px){.x6{max-height:160px}}@container (min-width:350px){.x6{max-height:initial;max-width:36%}}@container (min-width:500px){.x6{max-width:240px}}.x7:last-child{padding-bottom:24px}@container (min-width:0px){.x7{padding:calc(2 * var(--mui-spacing))}}@container (min-width:500px){.x7{padding:calc(3 * var(--mui-spacing))}}</style>
-```
+![デモ「SxPropContainerQueries」の画面](/images/mui-complete-manual/customization/container-queries/SxPropContainerQueries.png =700x)
 
 :::details SxPropContainerQueries.tsx（コード、91行）
 ```tsx:SxPropContainerQueries.tsx
@@ -1041,3 +1036,206 @@ export default function DensityTool() {
 }
 ```
 :::
+
+# トランジション（Transitions）
+
+これらのテーマのヘルパーを使うと、独自のCSSのトランジションを作れます。長さやイージングなども変えられます。
+
+:::message
+【この本の注釈】このページの要点
+- `theme.transitions.create()`は、CSSのプロパティと長さ・イージング・遅れから`transition`の値の文字列を作ります
+- `theme.motion.reducedMotion`（v9.1.0から）で、動きを減らす挙動を`never`・`system`・`always`から選べます
+- 独自のCSSのトランジションでは、動きを減らす上書きを自分で足します。個々のトランジションのコンポーネントは`disablePrefersReducedMotion`で対象から外せます
+- テーマの`transitions.duration`と`transitions.easing`で、既定の長さとイージングを変えたり、足したりできます
+:::
+
+## API
+
+### `theme.transitions.create(props, options) => transition`
+
+#### 引数（Arguments）
+
+1. `props`（_string_ | _string[]_）：既定は`['all']`です。トランジションさせるCSSのプロパティを1つ、またはその一覧を渡します。
+2. `options`（_object_ [省略可]）：
+
+- `options.duration`（_string_ | _number_ [省略可]）：既定は`theme.transitions.duration.standard`です。トランジションの長さを渡します。
+- `options.easing`（_string_ [省略可]）：既定は`theme.transitions.easing.easeInOut`です。トランジションのイージングを渡します。
+- `options.delay`（_string_ | _number_ [省略可]）：既定は`0`です。トランジションの遅れを渡します。
+
+#### 戻り値（Returns）
+
+`transition`：CSSのtransitionの値です。トランジションさせるすべてのCSSのプロパティを、指定した長さ・イージング・遅れと組み合わせたものです。
+
+たとえば`theme.transitions.create(['background-color', 'transform'])`を呼ぶと、次のような文字列が返ります。
+
+```js
+'background-color 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,transform 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms';
+```
+
+UIの要素のトランジションをそろえるには、`theme.transitions.create()`ヘルパーを使います。
+
+```js
+theme.transitions.create(['background-color', 'transform']);
+```
+
+#### 例（Example）
+
+デモ「TransitionHover」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/transitions/#theme-transitions-create-props-options-transition)）
+
+![デモ「TransitionHover」の画面](/images/mui-complete-manual/customization/transitions/TransitionHover.png =700x)
+
+```tsx
+<ThemeProvider theme={customTheme}>
+  <StyledAvatar>OP</StyledAvatar>
+</ThemeProvider>
+```
+
+:::details TransitionHover.tsx（コードの全体、33行）
+```tsx:TransitionHover.tsx
+import { styled, createTheme, ThemeProvider } from '@mui/material/styles';
+import { deepPurple } from '@mui/material/colors';
+import Avatar from '@mui/material/Avatar';
+
+const customTheme = createTheme({
+  palette: {
+    primary: {
+      main: deepPurple[500],
+    },
+  },
+});
+
+const StyledAvatar = styled(Avatar)`
+  ${({ theme }) => `
+  cursor: pointer;
+  background-color: ${theme.palette.primary.main};
+  transition: ${theme.transitions.create(['background-color', 'transform'], {
+    duration: theme.transitions.duration.standard,
+  })};
+  &:hover {
+    background-color: ${theme.palette.secondary.main};
+    transform: scale(1.3);
+  }
+  `}
+`;
+
+export default function TransitionHover() {
+  return (
+    <ThemeProvider theme={customTheme}>
+      <StyledAvatar>OP</StyledAvatar>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+### `theme.transitions.getAutoHeightDuration(height) => duration`
+
+#### 引数（Arguments）
+
+1. `height`（_number_）：コンポーネントの高さです。
+
+#### 戻り値（Returns）
+
+`duration`：高さをもとに計算した長さです。
+
+## 動きを減らす（Reduced motion）
+
+v9.1.0から、動きを減らす挙動を`theme.motion.reducedMotion`で設定できます。
+
+```js
+const theme = createTheme({
+  motion: {
+    reducedMotion: 'system',
+  },
+});
+```
+
+使える値は次のとおりです。
+
+- `never`（既定）：通常のトランジションの挙動を保ちます。
+- `system`：利用者のOSが`prefers-reduced-motion: reduce`で求めているときだけ、動きを減らします。
+- `always`：OSの設定にかかわらず、すべての利用者に対して動きを減らします。
+
+この設定は、Collapse、Fade、Grow、Slide、ZoomなどのMaterial UIのトランジションのコンポーネントと、Accordion、Menu、Tabsなどのアニメーションを持つコンポーネントに効きます。
+
+アプリの独自のCSSのトランジションでは、`theme.transitions.create()`を使い、動きを減らす上書きを直接足してください。
+
+```js
+const styles = {
+  transition: theme.transitions.create(['background-color', 'transform']),
+  ...(theme.motion.reducedMotion === 'always' && {
+    transition: 'none',
+  }),
+  ...(theme.motion.reducedMotion === 'system' && {
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
+  }),
+};
+```
+
+テーマが`system`か`always`を使っているときに、特定のトランジションのコンポーネントだけ通常の動きを保ちたい場合は、そのコンポーネントに`disablePrefersReducedMotion`を付けます。
+
+```jsx
+<Fade in disablePrefersReducedMotion>
+  <div />
+</Fade>
+```
+
+## 長さ（Durations）
+
+長さの値の一部またはすべてを変えたり、（`create()`ヘルパーで使うための）独自の値を足したりできます。この例は既定の値（ミリ秒）をすべて示していますが、渡すのは変えたいキーや足したいキーだけで構いません。
+
+```js
+const theme = createTheme({
+  transitions: {
+    duration: {
+      shortest: 150,
+      shorter: 200,
+      short: 250,
+      // most basic recommended timing
+      standard: 300,
+      // this is to be used in complex animations
+      complex: 375,
+      // recommended when something is entering screen
+      enteringScreen: 225,
+      // recommended when something is leaving screen
+      leavingScreen: 195,
+    },
+  },
+});
+```
+
+:::message
+【この本の注釈】補足：コードのコメントの意味は次のとおりです。`standard`はもっとも基本の推奨の長さ、`complex`は複雑なアニメーション用、`enteringScreen`は要素が画面に入るとき、`leavingScreen`は画面から出るときに推奨される長さです（根拠：公式のTransitionsのページ）。
+:::
+
+## イージング（Easings）
+
+独自のCSSの`transition-timing-function`の値を渡して、イージングの値の一部またはすべてを変えたり、独自の値を足したりできます。
+
+```js
+const theme = createTheme({
+  transitions: {
+    easing: {
+      // This is the most common easing curve.
+      easeInOut: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      // Objects enter the screen at full velocity from off-screen and
+      // slowly decelerate to a resting point.
+      easeOut: 'cubic-bezier(0.0, 0, 0.2, 1)',
+      // Objects leave the screen at full velocity. They do not decelerate when off-screen.
+      easeIn: 'cubic-bezier(0.4, 0, 1, 1)',
+      // The sharp curve is used by objects that may return to the screen at any time.
+      sharp: 'cubic-bezier(0.4, 0, 0.6, 1)',
+    },
+  },
+});
+```
+
+:::message
+【この本の注釈】補足：コードのコメントの意味は次のとおりです。`easeInOut`はもっともよく使う曲線です。`easeOut`は、画面の外から最大の速さで入り、止まる位置へ向けてゆっくり減速する動きに使います。`easeIn`は、最大の速さで画面から出ていき、画面の外でも減速しない動きに使います。`sharp`は、いつでも画面に戻りうる要素に使います（根拠：公式のTransitionsのページ）。
+:::
+
+## 参考（References）
+
+Material UIに含まれるトランジションのコンポーネントは、[Transitions](https://mui.com/material-ui/transitions/)のページで確かめられます。

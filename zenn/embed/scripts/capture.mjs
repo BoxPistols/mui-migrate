@@ -43,7 +43,7 @@ const EMBED_BASE_CSS =
 const EMBED_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:";
 
 // 写真の代わりに置く絵。公式のデモの写真は MIT ライセンスの対象と確かめられないので、本には載せない
-const PLACEHOLDER_SVG =
+export const PLACEHOLDER_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#c5d3e0"/><circle cx="118" cy="34" r="13" fill="#eef3f8"/><path d="M0 120 48 62l30 34 22-24 60 48z" fill="#8fa5ba"/></svg>';
 const PLACEHOLDER = `data:image/svg+xml,${encodeURIComponent(PLACEHOLDER_SVG)}`;
 
