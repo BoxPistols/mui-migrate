@@ -6,7 +6,7 @@
 | --- | --- |
 | `keys.json` | 既定のテーマの全キー。既定値（ライトとダーク）、CSS変数の名前、そのキーを参照している部品。`node zenn/embed/scripts/theme-keys.mjs`で作り直す |
 | `chapters/<章>.md` | 章の原稿。先頭に`title`を書く |
-| `../embed/src/book/<章>/<名前>.tsx` | 章で見せるデモ。`zenn/embed/scripts/capture.mjs`が描いて、見本（`zenn/reference/embeds/book/`）にする |
+| `../embed/src/book/<章>/<名前>.tsx` | 章で見せるデモ。`zenn/embed/scripts/shoot.mjs`が描いて、画像（`zenn/reference/images/book/`）にする |
 
 本への組み込みは`scripts/zenn-theme.mjs`が行います。
 
@@ -64,7 +64,7 @@
 ```bash
 cd zenn/embed
 npm run build                   # 公式のデモと、この本のデモをまとめてビルドする
-node scripts/capture.mjs book/  # この本のデモだけを描き直す（引数なしで全部）
+node scripts/shoot.mjs book/    # この本のデモだけを撮り直す（引数なしで全部）
 ```
 
-描いた画面は、Zennの埋め込みと同じ変換と同じ土台で描き直し、元の画面と画素ごとに比べます。合わないデモは見本にしません（`zenn/reference/embeds/index.json`に理由が残ります）。
+撮った画像は`zenn/reference/images/`に置き、撮れたデモの一覧と幅を`zenn/reference/images/index.json`に書きます。画像は幅700px・2倍の密度で撮り、章には幅を書いて元の大きさで出します。撮り直すと画像のファイルが書き換わるので、直したデモの章だけを引数で指定します。

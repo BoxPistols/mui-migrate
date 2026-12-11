@@ -5,18 +5,18 @@
 //   {{keys palette.primary}}            キーの表（既定値のライトとダーク、CSS変数、使っている部品）
 //   {{colors palette.primary}}          色の見本（ライトとダークの値を、それぞれの地の上に出す）
 //   {{type h1 h2 h3}}                   文字の見本（typography のバリアント）
-//   {{demo palette-primary/Usage}}      この本で書いたデモ（zenn/embed/src/book/）を描いた見本とコード
+//   {{demo palette-primary/Usage}}      この本で書いたデモ（zenn/embed/src/book/）を描いた画面の画像とコード
 //   {{code reset-tutorial/theme.ts src/theme.ts}}  同じフォルダのファイルを、コードとしてそのまま出す（2つめは表示するファイル名）
 //
 //   node scripts/zenn-theme.mjs coverage   どの章にも見出しが無いキーを出す
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { demoImage } from "./zenn-images.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const THEME = path.join(ROOT, "zenn", "theme");
 const BOOK_DEMOS = path.join(ROOT, "zenn", "embed", "src", "book");
-const EMBEDS = path.join(ROOT, "zenn", "reference", "embeds", "book");
 
 let cache;
 export function loadThemeKeys() {
@@ -135,14 +135,14 @@ function embed(html) {
 // これより長いデモのコードは、折りたたんで出す
 const FOLD_LINES = 40;
 
-// この本で書いたデモ。描いた見本（あれば）とコードを出す
+// この本で書いたデモ。描いた画面の画像（あれば）とコードを出す
 function demoBlock(name) {
   const file = path.join(BOOK_DEMOS, `${name}.tsx`);
   if (!fs.existsSync(file)) throw new Error(`デモがありません: zenn/embed/src/book/${name}.tsx`);
   const source = fs.readFileSync(file, "utf8").replace(/\n+$/, "");
-  const view = path.join(EMBEDS, `${name}.html`);
-  const parts = [];
-  if (fs.existsSync(view)) parts.push(`\`\`\`html-embed\n${fs.readFileSync(view, "utf8").trim()}\n\`\`\``);
+  // デモを描いた画面の画像（あれば）
+  const view = demoImage(`book/${name}`, `見本「${path.posix.basename(name)}」の画面`);
+  const parts = view ? [view] : [];
   const fileName = `${path.posix.basename(name)}.tsx`;
   const code = `\`\`\`tsx:${fileName}\n${source}\n\`\`\``;
   const lines = source.split("\n").length;

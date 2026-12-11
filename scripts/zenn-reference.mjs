@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { demoImage } from "./zenn-images.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REF = path.join(ROOT, "zenn", "reference");
@@ -176,18 +177,9 @@ export function elideData(code) {
 
 const SOURCE = "https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material";
 
-// デモを描いた見本（zenn/embed/scripts/capture.mjs が取り出した HTML と CSS）。Zenn の html-embed で画面として出る。
-// 描けなかったデモと、元の画面と合わなかったデモには見本が無い
 // Zenn は、章のファイルが200KBを超えるとデプロイを止める（200KBが200,000バイトか204,800バイトかは分からないので、小さいほうで数える）
 export const CHAPTER_MAX_BYTES = 200 * 1000;
 
-function embedBlock(key) {
-  const file = path.join(REF, "embeds", `${key}.html`);
-  if (!fs.existsSync(file)) return "";
-  const html = fs.readFileSync(file, "utf8").trim();
-  if (/^\s*```/m.test(html)) throw new Error(`見本の中に、コードの囲みの印で始まる行があります: ${key}`);
-  return `\`\`\`html-embed\n${html}\n\`\`\``;
-}
 // これより長いデモ（設定を切り替えて試す画面など）は、コードを載せずに公式のソースへのリンクにする
 const LONGEST_DEMO = 200;
 
@@ -197,7 +189,8 @@ function demoBlock(marker, { id, demos, pageUrl, hash }) {
   const key = `${path.posix.dirname(id)}/${name}`;
   const demo = demos[key];
   const live = `${SITE}${pageUrl}${hash ? `#${hash}` : ""}`;
-  const view = embedBlock(key);
+  // デモを描いた画面の画像。描けなかったデモには画像が無い
+  const view = demoImage(key, `デモ「${path.posix.basename(name)}」の画面`);
   const label = `デモ「${path.posix.basename(name)}」（[公式サイトで動きを見る](${live})）${view ? `\n\n${view}` : ""}`;
   if (!demo) return label;
   // JavaScriptのデモは、公式のリポジトリでは拡張子が.js（コードの色分けはjsxのまま）
@@ -402,7 +395,7 @@ export function assignApi(chapters, overrides = {}) {
 }
 
 const EMBED_NOTE =
-  "デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。";
+  "デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。";
 
 // 訳の章の中身を、ページごとに返す（[{ page, text }]）。章に分けるのは build-zenn.mjs。APIのページは章の終わりに置く
 export function renderReferenceUnits(chapter, apis) {
