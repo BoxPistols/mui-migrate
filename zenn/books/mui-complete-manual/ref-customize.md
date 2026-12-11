@@ -1,13 +1,14 @@
 ---
-title: "カスタマイズ：カスタマイズの方法とコンポーネントの構造の上書き（1/2）"
+title: "カスタマイズ：カスタマイズの方法とコンポーネントの構造の上書き"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [How to customize](https://mui.com/material-ui/customization/how-to-customize/)
 - [Overriding component structure](https://mui.com/material-ui/customization/overriding-component-structure/)
+- [GlobalStyles API](https://mui.com/material-ui/api/global-styles/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # カスタマイズの方法（How to customize）
@@ -43,9 +44,7 @@ Material UIには、コンポーネントのスタイルをカスタマイズす
 
 デモ「SxProp」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#the-sx-prop)）
 
-```html-embed
-<div class="mui-demo"><span class="x0"><span class="x1"></span><span class="x2" style="left: 0%; width: 30%;"></span><span data-index="0" class="x3" style="left: 30%;"></span></span></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-success-main:#2e7d32;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-success-main:#66bb6a;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0;width:300px;color:var(--mui-palette-success-main)}.x1,.x2{display:block;position:absolute;border-radius:inherit}.x1{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x2{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}.x3{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (pointer: coarse){.x0{padding:20px 0}}@media (forced-colors: active){.x1{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.x3{border:1px solid ButtonBorder}}.x3::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.x3::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
-```
+![デモ「SxProp」の画面](/images/mui-complete-manual/customization/how-to-customize/SxProp.png =700x)
 
 ```tsx
 <Slider defaultValue={30} sx={{ width: 300, color: 'success.main' }} />
@@ -75,9 +74,7 @@ Material UIがDOMに挿入するスタイルは、すべて[決まった形に�
 
 デモ「DevTools」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#overriding-nested-component-styles)）
 
-```html-embed
-<div class="mui-demo"><span class="x0"><span class="x1"></span><span class="x2" style="left: 0%; width: 30%;"></span><span data-index="0" class="MuiSlider-thumb MuiSlider-thumb x3" style="left: 30%;"></span></span></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-success-main:#2e7d32;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-success-main:#66bb6a;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0;width:300px;color:var(--mui-palette-success-main)}.x1,.x2{display:block;position:absolute;border-radius:inherit}.x1{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x2{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}.x3{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (pointer: coarse){.x0{padding:20px 0}}.x0 .MuiSlider-thumb{border-radius:1px}@media (forced-colors: active){.x1{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.x3{border:1px solid ButtonBorder}}.x3::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.x3::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
-```
+![デモ「DevTools」の画面](/images/mui-complete-manual/customization/how-to-customize/DevTools.png =700x)
 
 ```tsx
 <Slider
@@ -211,9 +208,7 @@ Material UIが生成する、次の[グローバルなクラス名](https://v6.m
 
 デモ「StyledCustomization」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#2-reusable-component)）
 
-```html-embed
-<div class="mui-demo"><span class="x0"><span class="x1"></span><span class="x2" style="left: 0%; width: 30%;"></span><span data-index="0" class="x3" style="left: 30%;"></span></span></div><style>:root{--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0;width:300px;color:#2e7d32}.x1,.x2{display:block;position:absolute;border-radius:inherit}.x1{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x2{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}.x3{position:absolute;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (pointer: coarse){.x0{padding:20px 0}}@media (forced-colors: active){.x1{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.x3{border:1px solid ButtonBorder}}.x3::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.x3::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
-```
+![デモ「StyledCustomization」の画面](/images/mui-complete-manual/customization/how-to-customize/StyledCustomization.png =700x)
 
 ```tsx
 <SuccessSlider defaultValue={30} />
@@ -256,9 +251,7 @@ TypeScriptを使っている場合は、新しいコンポーネントのpropの
 
 デモ「DynamicCSS」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#dynamic-overrides)）
 
-```html-embed
-<div class="mui-demo"><label class="x0"><span class="x1"><span class="x2"><input role="switch" class="MuiSwitch-input x3" type="checkbox" style=""><span class="x4"></span></span><span class="x5"></span></span><span class="x6">Success</span></label><span class="x7"><span class="x8"></span><span class="x9" style="left: 0%; width: 30%;"></span><span data-index="0" class="xa" style="left: 30%;"></span></span></div><style>:root{--mui-spacing:8px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#000;--mui-palette-primary-main:#1976d2;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-Switch-defaultColor:var(--mui-palette-common-white,#fff);--mui-opacity-switchTrack:0.38;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-Switch-defaultColor:var(--mui-palette-grey-300,#e0e0e0);--mui-opacity-switchTrack:0.3;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x1{display:inline-flex}.x0,.x2{align-items:center}.x0{vertical-align:middle;margin-left:-11px;margin-right:16px}.x2{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;position:absolute;top:0;left:0;z-index:1;color:var(--mui-palette-Switch-defaultColor)}.x1{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.x3,.xa{position:absolute}.x3{opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.xa{width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}.x4{box-shadow:var(--mui-shadows-1);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.x5{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:var(--mui-palette-common-onBackground);opacity:var(--mui-opacity-switchTrack)}.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0;margin-top:var(--mui-spacing);width:300px;margin-top:var(--mui-spacing)}.x8,.x9{display:block;position:absolute;border-radius:inherit}.x8{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x9{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2 .MuiSwitch-input{left:-100%;width:300%}@media (forced-colors: active){.x5{box-sizing:border-box;border:1px solid ButtonBorder}}@media (pointer: coarse){.x7{padding:20px 0}}@media (forced-colors: active){.x8{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.xa{border:1px solid ButtonBorder}}.xa::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.xa::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
-```
+![デモ「DynamicCSS」の画面](/images/mui-complete-manual/customization/how-to-customize/DynamicCSS.png =700x)
 
 ```tsx
 <React.Fragment>
@@ -362,9 +355,7 @@ const StyledSlider = styled(Slider, {
 
 デモ「DynamicCSSVariables」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#dynamic-overrides)）
 
-```html-embed
-<div class="mui-demo"><label class="x0"><span class="x1"><span class="x2"><input role="switch" class="MuiSwitch-input x3" type="checkbox" style=""><span class="x4"></span></span><span class="x5"></span></span><span class="x6">Success</span></label><span class="x7" style="--color: #1976d2; --box-shadow: rgb(25, 118, 210, .16);"><span class="x8"></span><span class="x9" style="left: 0%; width: 30%;"></span><span data-index="0" class="xa" style="left: 30%;"></span></span></div><style>:root{--mui-spacing:8px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#000;--mui-palette-primary-main:#1976d2;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-Switch-defaultColor:var(--mui-palette-common-white,#fff);--mui-opacity-switchTrack:0.38;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#fff;--mui-palette-primary-main:#90caf9;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-Switch-defaultColor:var(--mui-palette-grey-300,#e0e0e0);--mui-opacity-switchTrack:0.3;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x2,.x1{display:inline-flex}.x0,.x2{align-items:center}.x0{vertical-align:middle;margin-left:-11px;margin-right:16px}.x2{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;position:absolute;top:0;left:0;z-index:1;color:var(--mui-palette-Switch-defaultColor)}.x1{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.x3,.xa{position:absolute}.x3{opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.xa{width:20px;height:20px;box-sizing:border-box;border-radius:50%;background-color:currentColor;display:flex;align-items:center;justify-content:center;top:50%;transform:translate(-50%,-50%)}.x4{box-shadow:var(--mui-shadows-1);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.x5{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:var(--mui-palette-common-onBackground);opacity:var(--mui-opacity-switchTrack)}.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{border-radius:12px;box-sizing:content-box;display:inline-block;position:relative;color:var(--mui-palette-primary-main);height:4px;width:100%;padding:13px 0;width:300px;color:var(--color);margin-top:var(--mui-spacing)}.x8,.x9{display:block;position:absolute;border-radius:inherit}.x8{background-color:currentColor;opacity:0.38;width:100%;height:inherit;top:50%;transform:translateY(-50%)}.x9{border:1px solid currentColor;background-color:currentColor;height:inherit;top:50%;transform:translateY(-50%)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2 .MuiSwitch-input{left:-100%;width:300%}@media (forced-colors: active){.x5{box-sizing:border-box;border:1px solid ButtonBorder}}@media (pointer: coarse){.x7{padding:20px 0}}@media (forced-colors: active){.x8{border:1px solid transparent;box-sizing:border-box}}@media (forced-colors: active){.xa{border:1px solid ButtonBorder}}.xa::before{position:absolute;content:"";border-radius:inherit;width:100%;height:100%;box-shadow:var(--mui-shadows-2)}.xa::after{position:absolute;content:"";border-radius:50%;width:42px;height:42px;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
-```
+![デモ「DynamicCSSVariables」の画面](/images/mui-complete-manual/customization/how-to-customize/DynamicCSSVariables.png =700x)
 
 ```tsx
 <React.Fragment>
@@ -451,9 +442,7 @@ Material UIには、ユーザーインターフェースのすべてのコンポ
 
 デモ「GlobalCssOverride」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#4-global-css-override)）
 
-```html-embed
-<div class="mui-demo"><h1>Grey h1 element</h1></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}h1{color:grey}</style>
-```
+![デモ「GlobalCssOverride」の画面](/images/mui-complete-manual/customization/how-to-customize/GlobalCssOverride.png =700x)
 
 ```tsx
 <React.Fragment>
@@ -482,9 +471,7 @@ export default function GlobalCssOverride() {
 
 デモ「GlobalCssOverrideTheme」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#4-global-css-override)）
 
-```html-embed
-<div class="mui-demo"><h1>Grey h1 element</h1></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}h1{color:#1976d2}</style>
-```
+![デモ「GlobalCssOverrideTheme」の画面](/images/mui-complete-manual/customization/how-to-customize/GlobalCssOverrideTheme.png =700x)
 
 ```tsx
 <React.Fragment>
@@ -525,9 +512,7 @@ export default function GlobalCssOverrideTheme() {
 
 デモ「OverrideCssBaseline」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#4-global-css-override)）
 
-```html-embed
-<div class="mui-demo"><h1>Grey h1 element</h1></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:rgba(0,0,0,0.87);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:#fff}body::backdrop{background-color:#fff}h1{color:grey}</style>
-```
+![デモ「OverrideCssBaseline」の画面](/images/mui-complete-manual/customization/how-to-customize/OverrideCssBaseline.png =700x)
 
 ```tsx
 <ThemeProvider theme={theme}>
@@ -568,9 +553,7 @@ export default function OverrideCssBaseline() {
 
 デモ「OverrideCallbackCssBaseline」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/how-to-customize/#4-global-css-override)）
 
-```html-embed
-<div class="mui-demo"><h1>h1 element</h1></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:rgba(0,0,0,0.87);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:#fff}body::backdrop{background-color:#fff}h1{color:#ff0000}</style>
-```
+![デモ「OverrideCallbackCssBaseline」の画面](/images/mui-complete-manual/customization/how-to-customize/OverrideCallbackCssBaseline.png =700x)
 
 ```tsx
 <ThemeProvider theme={theme}>
@@ -676,7 +659,7 @@ v6では、これらのpropsは非推奨になり、`slots`と`slotProps`のprop
 
 ルートのスロットは、コンポーネントのいちばん外側の要素を表します。ここには、適切なHTML要素を持つスタイル付きのコンポーネントが入ります。
 
-たとえば、[Button](https://mui.com/material-ui/react-button/)のルートのスロットは`<button>`要素です。このコンポーネントにはルートのスロットしかありません。より複雑なコンポーネントには、ほかに[内側のスロット](https://mui.com/material-ui/customization/overriding-component-structure/#interior-slots)があることもあります。
+たとえば、[Button](https://mui.com/material-ui/react-button/)のルートのスロットは`<button>`要素です。このコンポーネントにはルートのスロットしかありません。より複雑なコンポーネントには、ほかに[内側のスロット](#%E5%86%85%E5%81%B4%E3%81%AE%E3%82%B9%E3%83%AD%E3%83%83%E3%83%88%EF%BC%88interior-slots%EF%BC%89)があることもあります。
 
 ### componentのprop（The component prop）
 
@@ -684,9 +667,7 @@ v6では、これらのpropsは非推奨になり、`slots`と`slotProps`のprop
 
 デモ「OverridingRootSlot」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/overriding-component-structure/#the-component-prop)）
 
-```html-embed
-<div class="mui-demo"><a class="x0" tabindex="0" target="_blank">About us</a></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「OverridingRootSlot」の画面](/images/mui-complete-manual/customization/overriding-component-structure/OverridingRootSlot.png =700x)
 
 ```tsx
 <Button component="a" href="https://mui.com/about/" target="_blank">
@@ -711,3 +692,175 @@ export default function OverridingRootSlot() {
 :::message
 `href`・`target`・`rel`のpropsは、`<a>`タグに固有のものです。`component`のpropを使うときは、差し込む要素に合った属性を必ず足してください。
 :::
+
+## 内側のスロット（Interior slots）
+
+複雑なコンポーネントは、ルートのほかに1つ以上の内側のスロットで構成されます。これらのスロットは、ルートの中に入れ子になっていることが多いですが、必ずそうとは限りません。
+
+たとえば、[Autocomplete](https://mui.com/material-ui/react-autocomplete/)は、ルートの`<div>`と、その中のいくつもの内側のスロットで構成されます。内側のスロットには、input、startDecorator、endDecorator、clearIndicator、popupIndicatorなど、それぞれが表す要素にちなんだ名前が付いています。
+
+:::message
+【この本の注釈】補足：v9.6.0のAutocompleteのスロットは、型では`root`・`chip`・`clearIndicator`・`popupIndicator`・`listbox`・`status`・`paper`・`popper`の8つで、`input`・`startDecorator`・`endDecorator`はありません（根拠：MUI v9.6.0の型の`AutocompleteSlots`）。
+:::
+
+### slotsのprop（The slots prop）
+
+コンポーネントの内側のスロットを置き換えるには、`slots`のpropを使います。次の例は、[Autocomplete](https://mui.com/material-ui/react-autocomplete/)コンポーネントのpopperのスロットを置き換え、ポップアップの機能を取り除くものです。
+
+デモ「OverridingInternalSlot」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/overriding-component-structure/#the-slots-prop)）
+
+![デモ「OverridingInternalSlot」の画面](/images/mui-complete-manual/customization/overriding-component-structure/OverridingInternalSlot.png =700x)
+
+```tsx
+<Autocomplete
+  open
+  options={['🆘 Need help', '✨ Improvement', '🚀 New feature', '🐛 Bug fix']}
+  renderInput={(params) => <TextField {...params} />}
+  slots={{
+    popper: PopperComponent,
+  }}
+/>
+```
+
+:::details OverridingInternalSlot.tsx（コードの全体、31行）
+```tsx:OverridingInternalSlot.tsx
+import Box from '@mui/material/Box';
+import Autocomplete from '@mui/material/Autocomplete';
+import TextField from '@mui/material/TextField';
+
+interface PopperComponentProps {
+  anchorEl?: any;
+  disablePortal?: boolean;
+  open: boolean;
+}
+
+function PopperComponent(props: PopperComponentProps) {
+  const { disablePortal, anchorEl, open, ...other } = props;
+  return <div {...other} />;
+}
+
+export default function OverridingInternalSlot() {
+  return (
+    <Box
+      sx={{ display: 'flex', flexDirection: 'column', width: 320, minHeight: 220 }}
+    >
+      <Autocomplete
+        open
+        options={['🆘 Need help', '✨ Improvement', '🚀 New feature', '🐛 Bug fix']}
+        renderInput={(params) => <TextField {...params} />}
+        slots={{
+          popper: PopperComponent,
+        }}
+      />
+    </Box>
+  );
+}
+```
+:::
+
+### slotPropsのprop（The slotProps prop）
+
+`slotProps`のpropは、コンポーネントの中のすべてのスロットのpropsを持つオブジェクトです。これを使うと、コンポーネントの内側のスロットへ渡す独自のpropsを決められます。
+
+たとえば、次のコードは、[Autocomplete](https://mui.com/material-ui/react-autocomplete/)コンポーネントのpopperのスロットに独自の`data-testid`を足す例です。
+
+```jsx
+<Autocomplete slotProps={{ popper: { 'data-testid': 'my-popper' } }} />
+```
+
+スロットごとのpropsには、コンポーネントの`ownerState`を受け取ってそのスロットのpropsを返すコールバックも渡せます。スロットのpropsをコンポーネントのpropsや内部の状態に合わせて変えたいときに使います。
+
+```jsx
+<Popover
+  open={open}
+  slotProps={{
+    paper: (ownerState) => ({
+      elevation: ownerState.open ? 8 : 0,
+    }),
+  }}
+/>
+```
+
+主のコンポーネントに付けたそのほかのpropsも、すべてルートのスロットへ渡されます（`slotProps.root`に付けた場合と同じです）。次の2つの例は同じ結果になります。
+
+```jsx
+<Badge id="badge1">
+```
+
+```jsx
+<Badge slotProps={{ root: { id: 'badge1' } }}>
+```
+
+:::message alert
+`slotProps.root`とそのほかのpropsに同じキーがあり、値が違うときは、`slotProps.root`のpropsが優先されます。classesと`style`のpropはこの限りではなく、両方が合わせられます。
+:::
+
+### 型の安全性（Type safety）
+
+`slotProps`のpropの型は、独自に渡した`slots`のpropに合わせて動的に変わりません。そのため、独自のスロットの型が既定のスロットと違うときは、TypeScriptのエラーを避けるために型を変換し、独自のスロットの型が正しいことを`satisfies`（TypeScript 4.9から使えます）で確かめる必要があります。
+
+次の例は、[Avatar](https://mui.com/material-ui/react-avatar/)コンポーネントの`img`のスロットを、[Next.jsのImage](https://nextjs.org/docs/app/api-reference/components/image)コンポーネントに替える例です。
+
+```tsx
+import Image, { ImageProps } from 'next/image';
+import Avatar, { AvatarProps } from '@mui/material/Avatar';
+
+<Avatar
+  slots={{
+    img: Image,
+  }}
+  slotProps={
+    {
+      img: {
+        src: 'https://example.com/image.jpg',
+        alt: 'Image',
+        width: 40,
+        height: 40,
+        blurDataURL: 'data:image/png;base64',
+      } satisfies ImageProps,
+    } as AvatarProps['slotProps']
+  }
+/>;
+```
+
+## 推奨される使い方（Best practices）
+
+スロットのスタイルを保ったまま要素だけを替えたいときは、`component`または`slotProps.{slot}.component`のpropを使います。
+
+スロットのスタイルと機能を独自のコンポーネントに置き換えたいときは、`slots`のpropを使います。
+
+`component`で上書きすると、その要素の属性をルートに直接付けられます。たとえば、Buttonのルートを`<li>`タグに替えた場合、`<li>`の属性である`value`をコンポーネントに直接付けられます。同じことを`slots.root`で行った場合は、TypeScriptのエラーを避けるために、この属性を`slotProps.root`のオブジェクトに書く必要があります。
+
+複雑なコンポーネントのスロットを上書きするときは、レンダーされるDOM構造に気を付けてください。既定の構造から大きく離れると、意味のあるアクセシブルなHTMLの決まりを簡単に破ってしまいます。たとえば、インライン要素の中にブロックレベルの要素をうっかり入れ子にしてしまう場合です。
+
+# APIリファレンス
+
+## GlobalStyles API
+
+ReactのGlobalStylesコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [カスタマイズの方法](#%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA%E3%81%AE%E6%96%B9%E6%B3%95%EF%BC%88how-to-customize%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import GlobalStyles from '@mui/material/GlobalStyles';
+// or
+import { GlobalStyles } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| styles | array\| func\| number\| object\| string\| bool | グローバルに適用したいスタイルです。 |
+
+このコンポーネントはrefを保持できません。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/GlobalStyles/GlobalStyles.js)を見ることを検討してください。

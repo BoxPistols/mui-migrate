@@ -1,564 +1,20 @@
 ---
-title: "部品：Dialog・Backdrop・Modal（2/3）"
+title: "部品：Dialog・Backdrop・Modal（2/2）モーダル（Modal）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
-- [Dialog](https://mui.com/material-ui/react-dialog/)
-- [Backdrop](https://mui.com/material-ui/react-backdrop/)
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Modal](https://mui.com/material-ui/react-modal/)
+- [Backdrop API](https://mui.com/material-ui/api/backdrop/)
+- [Dialog API](https://mui.com/material-ui/api/dialog/)
+- [DialogActions API](https://mui.com/material-ui/api/dialog-actions/)
+- [DialogContent API](https://mui.com/material-ui/api/dialog-content/)
+- [DialogContentText API](https://mui.com/material-ui/api/dialog-content-text/)
+- [DialogTitle API](https://mui.com/material-ui/api/dialog-title/)
+- [Modal API](https://mui.com/material-ui/api/modal/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
-
-デモ「ConfirmationDialog」（[公式サイトで動きを見る](https://mui.com/material-ui/react-dialog/#confirmation-dialogs)）
-
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1" role="group"><div class="Mui-disabled Mui-disabled x2" tabindex="-1" role="button" aria-disabled="true"><div class="x3"><span class="MuiTypography-root MuiListItemText-primary x4">Interruptions</span></div></div><div class="x2" tabindex="0" role="button" aria-haspopup="true" aria-controls="ringtone-menu" aria-label="phone ringtone"><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x4">Phone ringtone</span><p class="MuiTypography-root MuiListItemText-secondary x6">Dione</p></div></div><div class="Mui-disabled Mui-disabled x2" tabindex="-1" role="button" aria-disabled="true"><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x4">Default notification ringtone</span><p class="MuiTypography-root MuiListItemText-secondary x6">Tethys</p></div></div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-disabledOpacity:0.38;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-disabledOpacity:0.38;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;max-width:360px;background-color:var(--mui-palette-background-paper)}.x1{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px}.x2{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;display:flex;flex-grow:1;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-width:0;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--mui-palette-divider);background-clip:padding-box;padding-left:16px;padding-right:16px}.x3,.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x5{margin-top:6px;margin-bottom:6px}.x4,.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x4{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x6{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2.Mui-disabled{opacity:var(--mui-palette-action-disabledOpacity)}.MuiTypography-root:where(.x3 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x3 .MuiListItemText-secondary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}</style>
-```
-
-:::details ConfirmationDialog.tsx（コード、154行）
-```tsx:ConfirmationDialog.tsx
-import * as React from 'react';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import List from '@mui/material/List';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
-import DialogActions from '@mui/material/DialogActions';
-import Dialog from '@mui/material/Dialog';
-import RadioGroup from '@mui/material/RadioGroup';
-import Radio from '@mui/material/Radio';
-import FormControlLabel from '@mui/material/FormControlLabel';
-
-const options = [
-  'None',
-  'Atria',
-  'Callisto',
-  'Dione',
-  'Ganymede',
-  'Hangouts Call',
-  'Luna',
-  'Oberon',
-  'Phobos',
-  'Pyxis',
-  'Sedna',
-  'Titania',
-  'Triton',
-  'Umbriel',
-];
-
-export interface ConfirmationDialogRawProps {
-  id: string;
-  keepMounted: boolean;
-  value: string;
-  open: boolean;
-  onClose: (value?: string) => void;
-}
-
-function ConfirmationDialogRaw(props: ConfirmationDialogRawProps) {
-  const { onClose, value: valueProp, open, ...other } = props;
-  const [value, setValue] = React.useState(valueProp);
-  const radioGroupRef = React.useRef<HTMLElement>(null);
-
-  React.useEffect(() => {
-    if (!open) {
-      setValue(valueProp);
-    }
-  }, [valueProp, open]);
-
-  const handleEntering = () => {
-    if (radioGroupRef.current != null) {
-      radioGroupRef.current.focus();
-    }
-  };
-
-  const handleCancel = () => {
-    onClose();
-  };
-
-  const handleOk = () => {
-    onClose(value);
-  };
-
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setValue((event.target as HTMLInputElement).value);
-  };
-
-  return (
-    <Dialog
-      sx={{ '& .MuiDialog-paper': { width: '80%', maxHeight: 435 } }}
-      maxWidth="xs"
-      slotProps={{
-        transition: {
-          onEntering: handleEntering,
-        },
-      }}
-      open={open}
-      {...other}
-    >
-      <DialogTitle>Phone Ringtone</DialogTitle>
-      <DialogContent dividers>
-        <RadioGroup
-          ref={radioGroupRef}
-          aria-label="ringtone"
-          name="ringtone"
-          value={value}
-          onChange={handleChange}
-        >
-          {options.map((option) => (
-            <FormControlLabel
-              value={option}
-              key={option}
-              control={<Radio />}
-              label={option}
-            />
-          ))}
-        </RadioGroup>
-      </DialogContent>
-      <DialogActions>
-        <Button autoFocus onClick={handleCancel}>
-          Cancel
-        </Button>
-        <Button onClick={handleOk}>Ok</Button>
-      </DialogActions>
-    </Dialog>
-  );
-}
-
-export default function ConfirmationDialog() {
-  const [open, setOpen] = React.useState(false);
-  const [value, setValue] = React.useState('Dione');
-
-  const handleClickListItem = () => {
-    setOpen(true);
-  };
-
-  const handleClose = (newValue?: string) => {
-    setOpen(false);
-
-    if (newValue) {
-      setValue(newValue);
-    }
-  };
-
-  return (
-    <Box sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-      <List component="div" role="group">
-        <ListItemButton divider disabled>
-          <ListItemText primary="Interruptions" />
-        </ListItemButton>
-        <ListItemButton
-          divider
-          aria-haspopup="true"
-          aria-controls="ringtone-menu"
-          aria-label="phone ringtone"
-          onClick={handleClickListItem}
-        >
-          <ListItemText primary="Phone ringtone" secondary={value} />
-        </ListItemButton>
-        <ListItemButton divider disabled>
-          <ListItemText primary="Default notification ringtone" secondary="Tethys" />
-        </ListItemButton>
-        <ConfirmationDialogRaw
-          id="ringtone-menu"
-          keepMounted
-          open={open}
-          onClose={handleClose}
-          value={value}
-        />
-      </List>
-    </Box>
-  );
-}
-```
-:::
-
-## モーダルでないダイアログ（Non-modal dialog）
-
-ダイアログはモーダルでなくてもかまいません。つまり、背後の画面の操作を妨げないダイアログにもできます。モーダルとモーダルでないダイアログの使い分けについて、より詳しい指針は[Nielsen Norman Groupの記事](https://www.nngroup.com/articles/modal-nonmodal-dialog/)を見てください。
-
-次のデモは、表示されたままになるCookieのバナーを示します。これはモーダルでないダイアログのよくある使い方です。
-
-デモ「CookiesBanner」（[公式サイトで動きを見る](https://mui.com/material-ui/react-dialog/#non-modal-dialog)）
-
-```html-embed
-<div class="mui-demo"><nav class="x0" style="--Paper-shadow: var(--mui-shadows-4); --Paper-overlay: var(--mui-overlays-4);"><div class="x4"><span class="x1" aria-label="menu" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"></path></svg></span></div></nav><main class="x6"><div class="x4"></div><p class="x7">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Rhoncus dolor purus non enim praesent elementum facilisis leo vel. Risus at ultrices mi tempus imperdiet.</p><p class="x7">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Rhoncus dolor purus non enim praesent elementum facilisis leo vel. Risus at ultrices mi tempus imperdiet.</p></main><div tabindex="0"></div><div class="x8" role="dialog" aria-modal="false" aria-label="Cookie banner" tabindex="-1" style="opacity: 1;"><div class="x9"><div class="xa"><p class="xb">This website uses cookies</p><p class="xc">example.com relies on cookies to improve your experience.</p></div><div class="xd"><span class="x2" role="button" style="text-align: center;">Allow all</span><span class="x3" role="button" style="text-align: center;">Reject all</span></div></div></div><div tabindex="0"></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12);--mui-shadows-4:0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);--mui-zIndex-appBar:1100}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-AppBar-darkBg:var(--mui-palette-background-paper,#121212);--mui-palette-AppBar-darkColor:var(--mui-palette-text-primary,#fff);--mui-overlays-4:linear-gradient(rgba(255 255 255 / 0.092),rgba(255 255 255 / 0.092));color-scheme:dark}.x0{--AppBar-background:var(--mui-palette-primary-main);--AppBar-color:var(--mui-palette-primary-contrastText);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);display:flex;flex-direction:column;width:100%;box-sizing:border-box;flex-shrink:0;position:fixed;z-index:var(--mui-zIndex-appBar);top:0px;left:auto;right:0px;background-color:var(--AppBar-background);color:var(--AppBar-color)}.x1{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px 0px 0px -12px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;border-radius:50%;color:inherit;padding:12px;font-size:1.75rem}.x2,.x3{--variant-textColor:var(--mui-palette-primary-main);--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius)}.x2{color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2);padding:4px 10px;font-size:0.8125rem}.x3{color:var(--variant-textColor);background-color:var(--variant-textBg);padding:4px 5px;font-size:0.8125rem}.mui-demo{justify-content:center;padding:24px;display:flex}.x4{position:relative;display:flex;align-items:center;padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing));min-height:56px}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x6{width:100%;margin-left:auto;box-sizing:border-box;margin-right:auto;padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing));padding-top:calc(3 * var(--mui-spacing))}.x7,.xb,.xc{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x7,.xb{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{margin-bottom:calc(2 * var(--mui-spacing))}.xb{font-weight:700}.xc{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x8{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border:1px solid var(--mui-palette-divider);position:fixed;bottom:0;left:0;right:0;margin:0;padding:calc(2 * var(--mui-spacing));border-width:0;border-top-width:1px}.x9,.xd{display:flex;flex-direction:column}.x9{justify-content:space-between;gap:calc(2 * var(--mui-spacing))}.xd{gap:calc(2 * var(--mui-spacing));flex-shrink:0}.xa{flex-shrink:1}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}*:where([data-theme="dark"]) .x0{background-color:var(--mui-palette-AppBar-darkBg,var(--AppBar-background));color:var(--mui-palette-AppBar-darkColor,var(--AppBar-color))}@media (min-width:600px){.x4{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (min-width:0px){@media (orientation: landscape){.x4{min-height:48px}}}@media (min-width:600px){.x4{min-height:64px}}@media (min-width:600px){.x6{padding-left:calc(3 * var(--mui-spacing));padding-right:calc(3 * var(--mui-spacing))}}@media (min-width:1200px){.x6{max-width:1200px}}@media (min-width:0px){.x9{flex-direction:column}}@media (min-width:600px){.x9{flex-direction:row}}@media (min-width:0px){.xa{align-self:flex-start}}@media (min-width:600px){.xa{align-self:center}}@media (min-width:0px){.xd{flex-direction:row-reverse}}@media (min-width:600px){.xd{flex-direction:row}}@media (min-width:0px){.xd{align-self:flex-end}}@media (min-width:600px){.xd{align-self:center}}</style>
-```
-
-:::details CookiesBanner.tsx（コード、106行）
-```tsx:CookiesBanner.tsx
-import * as React from 'react';
-import Stack from '@mui/material/Stack';
-import TrapFocus from '@mui/material/Unstable_TrapFocus';
-import CssBaseline from '@mui/material/CssBaseline';
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import Container from '@mui/material/Container';
-import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
-import Paper from '@mui/material/Paper';
-import Fade from '@mui/material/Fade';
-import Button from '@mui/material/Button';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-
-export default function CookiesBanner() {
-  const [bannerOpen, setBannerOpen] = React.useState(true);
-
-  const closeBanner = () => {
-    setBannerOpen(false);
-  };
-
-  return (
-    <React.Fragment>
-      <CssBaseline />
-      <AppBar position="fixed" component="nav">
-        <Toolbar>
-          <IconButton size="large" edge="start" color="inherit" aria-label="menu">
-            <MenuIcon />
-          </IconButton>
-        </Toolbar>
-      </AppBar>
-      <Container component="main" sx={{ pt: 3 }}>
-        <Toolbar />
-        <Typography sx={{ marginBottom: 2 }}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Rhoncus dolor purus non
-          enim praesent elementum facilisis leo vel. Risus at ultrices mi tempus
-          imperdiet.
-        </Typography>
-        <Typography sx={{ marginBottom: 2 }}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-          tempor incididunt ut labore et dolore magna aliqua. Rhoncus dolor purus non
-          enim praesent elementum facilisis leo vel. Risus at ultrices mi tempus
-          imperdiet.
-        </Typography>
-      </Container>
-      <TrapFocus open disableAutoFocus disableEnforceFocus>
-        <Fade appear={false} in={bannerOpen}>
-          <Paper
-            role="dialog"
-            aria-modal="false"
-            aria-label="Cookie banner"
-            square
-            variant="outlined"
-            tabIndex={-1}
-            sx={{
-              position: 'fixed',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              m: 0,
-              p: 2,
-              borderWidth: 0,
-              borderTopWidth: 1,
-            }}
-          >
-            <Stack
-              direction={{ xs: 'column', sm: 'row' }}
-              sx={{ justifyContent: 'space-between', gap: 2 }}
-            >
-              <Box
-                sx={{ flexShrink: 1, alignSelf: { xs: 'flex-start', sm: 'center' } }}
-              >
-                <Typography sx={{ fontWeight: 'bold' }}>
-                  This website uses cookies
-                </Typography>
-                <Typography variant="body2">
-                  example.com relies on cookies to improve your experience.
-                </Typography>
-              </Box>
-              <Stack
-                direction={{
-                  xs: 'row-reverse',
-                  sm: 'row',
-                }}
-                sx={{
-                  gap: 2,
-                  flexShrink: 0,
-                  alignSelf: { xs: 'flex-end', sm: 'center' },
-                }}
-              >
-                <Button size="small" onClick={closeBanner} variant="contained">
-                  Allow all
-                </Button>
-                <Button size="small" onClick={closeBanner}>
-                  Reject all
-                </Button>
-              </Stack>
-            </Stack>
-          </Paper>
-        </Fade>
-      </TrapFocus>
-    </React.Fragment>
-  );
-}
-```
-:::
-
-## ドラッグできるダイアログ（Draggable dialog）
-
-[react-draggable](https://github.com/react-grid-layout/react-draggable)を使うと、ドラッグできるダイアログを作れます。そのためには、インポートした`Draggable`コンポーネントを、`Dialog`コンポーネントの`PaperComponent`として渡します。これにより、ダイアログ全体をドラッグできるようになります。
-
-デモ「DraggableDialog」（[公式サイトで動きを見る](https://mui.com/material-ui/react-dialog/#draggable-dialog)）
-
-```html-embed
-<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">Open draggable dialog</span></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-outlinedColor:var(--mui-palette-primary-main);--variant-outlinedBorder:rgba(var(--mui-palette-primary-mainChannel) / 0.5);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border-radius:var(--mui-shape-borderRadius);padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
-
-:::details DraggableDialog.tsx（コード、65行）
-```tsx:DraggableDialog.tsx
-import * as React from 'react';
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import type { PaperProps } from '@mui/material/Paper';
-import Paper from '@mui/material/Paper';
-import Draggable from 'react-draggable';
-
-function PaperComponent(props: PaperProps) {
-  const nodeRef = React.useRef<HTMLDivElement>(null);
-  return (
-    <Draggable
-      nodeRef={nodeRef as React.RefObject<HTMLDivElement>}
-      handle="#draggable-dialog-title"
-      cancel={'[class*="MuiDialogContent-root"]'}
-    >
-      <Paper {...props} ref={nodeRef} />
-    </Draggable>
-  );
-}
-
-export default function DraggableDialog() {
-  const [open, setOpen] = React.useState(false);
-
-  const handleClickOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  return (
-    <React.Fragment>
-      <Button variant="outlined" onClick={handleClickOpen}>
-        Open draggable dialog
-      </Button>
-      <Dialog
-        open={open}
-        onClose={handleClose}
-        PaperComponent={PaperComponent}
-        aria-labelledby="draggable-dialog-title"
-      >
-        <DialogTitle style={{ cursor: 'move' }} id="draggable-dialog-title">
-          Subscribe
-        </DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            To subscribe to this website, please enter your email address here. We
-            will send updates occasionally.
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button autoFocus onClick={handleClose}>
-            Cancel
-          </Button>
-          <Button onClick={handleClose}>Subscribe</Button>
-        </DialogActions>
-      </Dialog>
-    </React.Fragment>
-  );
-}
-```
-:::
-
-## 長い内容のスクロール（Scrolling long content）
-
-ダイアログが利用者の画面や機器に対して長くなりすぎると、スクロールします。
-
-- `scroll=paper`：ダイアログの内容は、paper要素の中でスクロールします。
-- `scroll=body`：ダイアログの内容は、body要素の中でスクロールします。
-
-次のデモで違いを確かめてください。
-
-デモ「ScrollDialog」（[公式サイトで動きを見る](https://mui.com/material-ui/react-dialog/#scrolling-long-content)）
-
-```html-embed
-<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">scroll=paper</span><span class="x0" role="button" style="text-align: center;">scroll=body</span></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
-
-:::details ScrollDialog.tsx（コード、68行）
-```tsx:ScrollDialog.tsx
-import * as React from 'react';
-import Button from '@mui/material/Button';
-import type { DialogProps } from '@mui/material/Dialog';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-
-export default function ScrollDialog() {
-  const [open, setOpen] = React.useState(false);
-  const [scroll, setScroll] = React.useState<DialogProps['scroll']>('paper');
-
-  const handleClickOpen = (scrollType: DialogProps['scroll']) => () => {
-    setOpen(true);
-    setScroll(scrollType);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  const descriptionElementRef = React.useRef<HTMLElement>(null);
-  React.useEffect(() => {
-    if (open) {
-      const { current: descriptionElement } = descriptionElementRef;
-      if (descriptionElement !== null) {
-        descriptionElement.focus();
-      }
-    }
-  }, [open]);
-
-  return (
-    <React.Fragment>
-      <Button onClick={handleClickOpen('paper')}>scroll=paper</Button>
-      <Button onClick={handleClickOpen('body')}>scroll=body</Button>
-      <Dialog
-        open={open}
-        onClose={handleClose}
-        scroll={scroll}
-        aria-labelledby="scroll-dialog-title"
-        aria-describedby="scroll-dialog-description"
-      >
-        <DialogTitle id="scroll-dialog-title">Subscribe</DialogTitle>
-        <DialogContent dividers={scroll === 'paper'}>
-          <DialogContentText
-            id="scroll-dialog-description"
-            ref={descriptionElementRef}
-            tabIndex={-1}
-          >
-            {[...new Array(50)]
-              .map(
-                () => `Cras mattis consectetur purus sit amet fermentum.
-Cras justo odio, dapibus ac facilisis in, egestas eget quam.
-Morbi leo risus, porta ac consectetur ac, vestibulum at eros.
-Praesent commodo cursus magna, vel scelerisque nisl consectetur et.`,
-              )
-              .join('\n')}
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
-          <Button onClick={handleClose}>Subscribe</Button>
-        </DialogActions>
-      </Dialog>
-    </React.Fragment>
-  );
-}
-```
-:::
-
-## 性能（Performance）
-
-[Modalの性能の節](https://mui.com/material-ui/react-modal/#performance)に従ってください。
-
-## 制約（Limitations）
-
-[Modalの制約の節](https://mui.com/material-ui/react-modal/#limitations)に従ってください。
-
-## 補助のプロジェクト（Supplementary projects）
-
-より高度な使い方には、次のものが役立つかもしれません。
-
-### material-ui-confirm
-
-![stars](https://img.shields.io/github/stars/jonatanklosko/material-ui-confirm?style=social&label=Star)
-![npm downloads](https://img.shields.io/npm/dm/material-ui-confirm.svg)
-
-[`material-ui-confirm`](https://github.com/jonatanklosko/material-ui-confirm/)パッケージは、定型のコードを書かずに、利用者の操作を確認するダイアログを用意します。
-
-## アクセシビリティ（Accessibility）
-
-[Modalのアクセシビリティの節](https://mui.com/material-ui/react-modal/#accessibility)に従ってください。
-
-# バックドロップ（Backdrop）
-
-Backdropコンポーネントは、利用者の注意を画面の特定の要素に絞ります。
-
-Backdropは、アプリの中で状態が変わったことを知らせ、読み込み中の表示やダイアログなどを作るのに使えます。最も簡単な形では、Backdropコンポーネントはアプリの上に暗くした層を重ねます。
-
-:::message
-【この本の注釈】このページの要点
-- Backdropは、アプリの上に暗くした層を重ね、読み込み中の表示などに使います
-- 表示するかどうかは`open` propで決めます
-- 既定のトランジションはFadeで、`slots.transition`と`slotProps.transition`で替えたり設定したりできます
-:::
-
-## 例（Example）
-
-次のデモは、読み込み中の状態を示すために、手前にCircular Progressコンポーネントを置いた基本のBackdropです。「Show Backdrop」を押したあとは、ページのどこを押しても閉じられます。
-
-デモ「SimpleBackdrop」（[公式サイトで動きを見る](https://mui.com/material-ui/react-backdrop/#example)）
-
-```html-embed
-<div class="mui-demo"><div><span class="x0" role="button" style="text-align: center;">Show backdrop</span><div class="x1" style="opacity: 0; visibility: hidden;"><span class="x2" role="progressbar" style="width: 40px; height: 40px;"><svg class="x3" viewBox="22 22 44 44"><circle class="x4" cx="44" cy="44" r="20.2" fill="none" stroke-width="3.6"></circle></svg></span></div></div></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{position:fixed;display:flex;align-items:center;justify-content:center;right:0;bottom:0;top:0;left:0;background-color:rgba(0,0,0,0.5);color:#fff;z-index:1201}.x2{display:inline-block;animation:animation-61bdi0 1.4s linear infinite}.x3{display:block}.x4{stroke:currentColor;stroke-dasharray:80px,200px;stroke-dashoffset:0;animation:animation-1o38n3e 1.4s ease-in-out infinite}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@keyframes animation-61bdi0{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes animation-1o38n3e{0%{stroke-dasharray:1px,200px;stroke-dashoffset:0}50%{stroke-dasharray:100px,200px;stroke-dashoffset:-15px}100%{stroke-dasharray:1px,200px;stroke-dashoffset:-126px}}</style>
-```
-
-```tsx
-<Button onClick={handleOpen}>Show backdrop</Button>
-<Backdrop
-  sx={(theme) => ({ color: '#fff', zIndex: theme.zIndex.drawer + 1 })}
-  open={open}
-  onClick={handleClose}
->
-  <CircularProgress color="inherit" />
-</Backdrop>
-```
-
-:::details SimpleBackdrop.tsx（コードの全体、27行）
-```tsx:SimpleBackdrop.tsx
-import * as React from 'react';
-import Backdrop from '@mui/material/Backdrop';
-import CircularProgress from '@mui/material/CircularProgress';
-import Button from '@mui/material/Button';
-
-export default function SimpleBackdrop() {
-  const [open, setOpen] = React.useState(false);
-  const handleClose = () => {
-    setOpen(false);
-  };
-  const handleOpen = () => {
-    setOpen(true);
-  };
-
-  return (
-    <div>
-      <Button onClick={handleOpen}>Show backdrop</Button>
-      <Backdrop
-        sx={(theme) => ({ color: '#fff', zIndex: theme.zIndex.drawer + 1 })}
-        open={open}
-        onClick={handleClose}
-      >
-        <CircularProgress color="inherit" />
-      </Backdrop>
-    </div>
-  );
-}
-```
-:::
-
-## トランジション（Transitions）
-
-Backdropは既定で[Fade](https://mui.com/material-ui/transitions/#fade)を使います。ほかのトランジションに替えたり、トランジションにpropsを渡したりするには、`slots.transition`と`slotProps.transition`を使います。
 
 # モーダル（Modal）
 
@@ -596,9 +52,7 @@ Modalコンポーネントは、ダイアログ、ポップオーバー、ライ
 
 デモ「BasicModal」（[公式サイトで動きを見る](https://mui.com/material-ui/react-modal/#basic-modal)）
 
-```html-embed
-<div class="mui-demo"><div><span class="x0" role="button" style="text-align: center;">Open modal</span></div></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「BasicModal」の画面](/images/mui-complete-manual/components/modal/BasicModal.png =700x)
 
 ```tsx
 <Button onClick={handleOpen}>Open modal</Button>
@@ -678,9 +132,7 @@ CSSのプロパティ`outline: 0`で、輪郭線（多くは青か金色）を�
 
 デモ「NestedModal」（[公式サイトで動きを見る](https://mui.com/material-ui/react-modal/#nested-modal)）
 
-```html-embed
-<div class="mui-demo"><div><span class="x0" role="button" style="text-align: center;">Open modal</span></div></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「NestedModal」の画面](/images/mui-complete-manual/components/modal/NestedModal.png =700x)
 
 ```tsx
 <Button onClick={handleOpen}>Open modal</Button>
@@ -782,3 +234,763 @@ export default function NestedModal() {
 }
 ```
 :::
+
+## トランジション（Transitions）
+
+モーダルの開いた状態と閉じた状態の切り替えは、トランジションのコンポーネントでアニメーションにできます。このコンポーネントは、次の条件を満たす必要があります。
+
+- モーダルの直接の子であること。
+- `in` propを持つこと。これは開いた状態と閉じた状態に対応します。
+- 入るトランジションが始まったときに、コールバックのprop `onEnter`を呼ぶこと。
+- 出るトランジションが終わったときに、コールバックのprop `onExited`を呼ぶこと。この2つのコールバックによって、モーダルは閉じてトランジションが終わったときに、子の内容をアンマウントできます。
+
+Modalは[react-transition-group](https://github.com/reactjs/react-transition-group)に組み込みで対応しています。
+
+デモ「TransitionsModal」（[公式サイトで動きを見る](https://mui.com/material-ui/react-modal/#transitions)）
+
+![デモ「TransitionsModal」の画面](/images/mui-complete-manual/components/modal/TransitionsModal.png =700x)
+
+:::details TransitionsModal.tsx（コード、55行）
+```tsx:TransitionsModal.tsx
+import * as React from 'react';
+import Backdrop from '@mui/material/Backdrop';
+import Box from '@mui/material/Box';
+import Modal from '@mui/material/Modal';
+import Fade from '@mui/material/Fade';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  border: '2px solid #000',
+  boxShadow: 24,
+  p: 4,
+};
+
+export default function TransitionsModal() {
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+  return (
+    <div>
+      <Button onClick={handleOpen}>Open modal</Button>
+      <Modal
+        aria-labelledby="transition-modal-title"
+        aria-describedby="transition-modal-description"
+        open={open}
+        onClose={handleClose}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{
+          backdrop: {
+            timeout: 500,
+          },
+        }}
+      >
+        <Fade in={open}>
+          <Box sx={style}>
+            <Typography id="transition-modal-title" variant="h6" component="h2">
+              Text in a modal
+            </Typography>
+            <Typography id="transition-modal-description" sx={{ mt: 2 }}>
+              Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
+            </Typography>
+          </Box>
+        </Fade>
+      </Modal>
+    </div>
+  );
+}
+```
+:::
+
+代わりに、[react-spring](https://github.com/pmndrs/react-spring)も使えます。
+
+デモ「SpringModal」（[公式サイトで動きを見る](https://mui.com/material-ui/react-modal/#transitions)）
+
+![デモ「SpringModal」の画面](/images/mui-complete-manual/components/modal/SpringModal.png =700x)
+
+:::details SpringModal.tsx（コード、94行）
+```tsx:SpringModal.tsx
+import * as React from 'react';
+import Backdrop from '@mui/material/Backdrop';
+import Box from '@mui/material/Box';
+import Modal from '@mui/material/Modal';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import { useSpring, animated } from '@react-spring/web';
+
+interface FadeProps {
+  children: React.ReactElement<any>;
+  in?: boolean;
+  onClick?: any;
+  onEnter?: (node: HTMLElement, isAppearing: boolean) => void;
+  onExited?: (node: HTMLElement, isAppearing: boolean) => void;
+  ownerState?: any;
+}
+
+const Fade = React.forwardRef<HTMLDivElement, FadeProps>(function Fade(props, ref) {
+  const {
+    children,
+    in: open,
+    onClick,
+    onEnter,
+    onExited,
+    ownerState,
+    ...other
+  } = props;
+  const style = useSpring({
+    from: { opacity: 0 },
+    to: { opacity: open ? 1 : 0 },
+    onStart: () => {
+      if (open && onEnter) {
+        onEnter(null as any, true);
+      }
+    },
+    onRest: () => {
+      if (!open && onExited) {
+        onExited(null as any, true);
+      }
+    },
+  });
+
+  return (
+    <animated.div ref={ref} style={style} {...other}>
+      {React.cloneElement(children, { onClick })}
+    </animated.div>
+  );
+});
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  border: '2px solid #000',
+  boxShadow: 24,
+  p: 4,
+};
+
+export default function SpringModal() {
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+  return (
+    <div>
+      <Button onClick={handleOpen}>Open modal</Button>
+      <Modal
+        aria-labelledby="spring-modal-title"
+        aria-describedby="spring-modal-description"
+        open={open}
+        onClose={handleClose}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{
+          backdrop: { slots: { transition: Fade } },
+        }}
+      >
+        <Fade in={open}>
+          <Box sx={style}>
+            <Typography id="spring-modal-title" variant="h6" component="h2">
+              Text in a modal
+            </Typography>
+            <Typography id="spring-modal-description" sx={{ mt: 2 }}>
+              Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
+            </Typography>
+          </Box>
+        </Fade>
+      </Modal>
+    </div>
+  );
+}
+```
+:::
+
+## 性能（Performance）
+
+モーダルの内容は、閉じるとアンマウントされます。内容を検索エンジンに見せる必要があるときや、操作への応答の速さを保ちながら重いコンポーネントの木をモーダルの中にレンダーしたいときは、`keepMounted` propを有効にして、この既定の動作を変えるとよいでしょう。
+
+```jsx
+<Modal keepMounted />
+```
+
+デモ「KeepMountedModal」（[公式サイトで動きを見る](https://mui.com/material-ui/react-modal/#performance)）
+
+![デモ「KeepMountedModal」の画面](/images/mui-complete-manual/components/modal/KeepMountedModal.png =700x)
+
+```tsx:KeepMountedModal.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Modal from '@mui/material/Modal';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  border: '2px solid #000',
+  boxShadow: 24,
+  p: 4,
+};
+
+export default function KeepMountedModal() {
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+  return (
+    <div>
+      <Button onClick={handleOpen}>Open modal</Button>
+      <Modal
+        keepMounted
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="keep-mounted-modal-title"
+        aria-describedby="keep-mounted-modal-description"
+      >
+        <Box sx={style}>
+          <Typography id="keep-mounted-modal-title" variant="h6" component="h2">
+            Text in a modal
+          </Typography>
+          <Typography id="keep-mounted-modal-description" sx={{ mt: 2 }}>
+            Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
+          </Typography>
+        </Box>
+      </Modal>
+    </div>
+  );
+}
+```
+
+ほかの性能の最適化と同じく、これで何でも解決するわけではありません。まずボトルネックを特定してから、これらの最適化の方法を試してください。
+
+## サーバー側のモーダル（Server-side modal）
+
+Reactはサーバーでの[`createPortal()`](https://react.dev/reference/react-dom/createPortal) APIに[対応していません](https://github.com/react/react/issues/13097)。モーダルを表示するには、`disablePortal` propでポータルの機能を無効にする必要があります。
+
+デモ「ServerModal」（[公式サイトで動きを見る](https://mui.com/material-ui/react-modal/#server-side-modal)）
+
+![デモ「ServerModal」の画面](/images/mui-complete-manual/components/modal/ServerModal.png =700x)
+
+:::details ServerModal.tsx（コード、54行）
+```tsx:ServerModal.tsx
+import * as React from 'react';
+import Modal from '@mui/material/Modal';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+
+export default function ServerModal() {
+  const rootRef = React.useRef<HTMLDivElement>(null);
+
+  return (
+    <Box
+      sx={{
+        height: 300,
+        flexGrow: 1,
+        minWidth: 300,
+        transform: 'translateZ(0)',
+      }}
+      ref={rootRef}
+    >
+      <Modal
+        disablePortal
+        disableEnforceFocus
+        disableAutoFocus
+        open
+        aria-labelledby="server-modal-title"
+        aria-describedby="server-modal-description"
+        sx={{
+          display: 'flex',
+          p: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+        container={() => rootRef.current!}
+      >
+        <Box
+          sx={(theme) => ({
+            position: 'relative',
+            width: 400,
+            bgcolor: 'background.paper',
+            border: '2px solid #000',
+            boxShadow: theme.shadows[5],
+            p: 4,
+          })}
+        >
+          <Typography id="server-modal-title" variant="h6" component="h2">
+            Server-side modal
+          </Typography>
+          <Typography id="server-modal-description" sx={{ pt: 2 }}>
+            If you disable JavaScript, you will still see me.
+          </Typography>
+        </Box>
+      </Modal>
+    </Box>
+  );
+}
+```
+:::
+
+## 制約（Limitations）
+
+### フォーカスの閉じ込め（Focus trap）
+
+フォーカスがモーダルの外へ出ようとすると、モーダルはフォーカスをコンポーネントの本体に戻します。
+
+これはアクセシビリティのための動作です。ただし、問題を起こすことがあります。利用者がページのほかの部分（たとえばチャットボットのウィンドウ）を操作する必要がある場合は、この動作を無効にできます。
+
+```jsx
+<Modal disableEnforceFocus />
+```
+
+## アクセシビリティ（Accessibility）
+
+（WAI-ARIA: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/）
+
+- `Modal`に、モーダルの題を参照する`aria-labelledby="id..."`を必ず足してください。さらに、`Modal`の`aria-describedby="id..."` propで、モーダルの説明を与えることもできます。
+
+  ```jsx
+  <Modal aria-labelledby="modal-title" aria-describedby="modal-description">
+    <h2 id="modal-title">My Title</h2>
+    <p id="modal-description">My Description</p>
+  </Modal>
+  ```
+
+- [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/)は、モーダルの内容に応じて、最初のフォーカスを最も適切な要素に置くのに役立ちます。
+- 「モーダルウィンドウ」は、主のウィンドウか別のモーダルウィンドウの上に重なることを覚えておいてください。モーダルの下にあるウィンドウは「不活性（inert）」です。つまり、利用者は操作中のモーダルウィンドウの外にある内容を操作できません。これは[動作のぶつかり合い](#%E3%83%95%E3%82%A9%E3%83%BC%E3%82%AB%E3%82%B9%E3%81%AE%E9%96%89%E3%81%98%E8%BE%BC%E3%82%81%EF%BC%88focus-trap%EF%BC%89)を起こすことがあります。
+
+# APIリファレンス
+
+## Backdrop API
+
+ReactのBackdropコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Backdrop](https://mui.com/material-ui/react-backdrop/)
+
+### インポート（Import）
+```jsx
+import Backdrop from '@mui/material/Backdrop';
+// or
+import { Backdrop } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[Fade](https://mui.com/material-ui/api/fade/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| open\* | bool | \- | trueの場合、コンポーネントが表示されます。 |
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| invisible | bool | false | trueの場合、背景（backdrop）を見えなくします。ポップオーバーや独自のセレクトのコンポーネントをレンダーするときに使えます。 |
+| slotProps | { root?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { root?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| transitionDuration | number\| { appear?: number, enter?: number, exit?: number } | \- | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、Backdropでも[Fade](https://mui.com/material-ui/api/fade/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiBackdrop`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiBackdrop-root | 'div' | ルートをレンダーするコンポーネントです。 |
+| transition |  | Fade | トランジションをレンダーするコンポーネントです。[このガイドに沿って](https://mui.com/material-ui/transitions/#transition-slots)、このコンポーネントの要件を確かめてください。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiBackdrop-invisible | invisible | invisible={true}の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Backdrop/Backdrop.js)を見ることを検討してください。
+
+## Dialog API
+
+ReactのDialogコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Dialog](https://mui.com/material-ui/react-dialog/)
+
+### インポート（Import）
+```jsx
+import Dialog from '@mui/material/Dialog';
+// or
+import { Dialog } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+Dialogは、背景（backdrop）の上に重ねて表示する、Paperを元にしたモーダルのコンポーネントです。
+
+### Props
+[Modal](#modal-api)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| open\* | bool | \- | trueの場合、コンポーネントが表示されます。 |
+| aria-describedby | string | \- | ダイアログを説明する要素のidです（複数可）。 |
+| aria-labelledby | string | \- | ダイアログのラベルになる要素のidです（複数可）。 |
+| aria-modal | 'false'\| 'true'\| bool | true | 要素がモーダルであることを支援技術に伝えます。role="dialog"を持つ要素に付けます。 |
+| children | node | \- | Dialogの子要素です。ふつうは付属のサブコンポーネントを入れます。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-1)を参照してください。 |
+| fullScreen | bool | false | trueの場合、ダイアログを全画面で表示します。 |
+| fullWidth | bool | false | trueの場合、ダイアログをmaxWidthまで広げます。ダイアログの幅の広がりは、既定のmarginで制限される点に注意してください。 |
+| maxWidth | 'xs'\| 'sm'\| 'md'\| 'lg'\| 'xl'\| false\| string | 'sm' | ダイアログのmax-widthを決めます。ダイアログの幅は画面の大きさに合わせて広がります。falseにするとmaxWidthが無効になります。 |
+| onClose | func | \- | コンポーネントが閉じるよう求めたときに呼ばれるコールバックです。シグネチャ:function(event: object, reason: string) => voidevent: コールバックの元になったイベントです。reason: 値は"escapeKeyDown"、"backdropClick"のいずれかです。 |
+| PaperComponent | elementType | Paper | ダイアログの本体を描画するのに使うコンポーネントです。 |
+| role | 'alertdialog'\| 'dialog' | 'dialog' | ダイアログ要素のARIAのroleです。ダイアログの主なroleはdialogですが、ダイアログの内容がすぐに注意を向ける必要があるものならalertdialogを使えます。詳しくは<https://www.w3.org/TR/wai-aria-1.2/#dialog>と<https://www.w3.org/TR/wai-aria-1.2/#alertdialog>を参照してください。 |
+| scroll | 'body'\| 'paper' | 'paper' | ダイアログをスクロールさせるコンテナを決めます。 |
+| slotProps | { backdrop?: func\| object, container?: func\| object, paper?: func\| object, root?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { backdrop?: elementType, container?: elementType, paper?: elementType, root?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| transitionDuration | number\| { appear?: number, enter?: number, exit?: number } | { enter: theme.transitions.duration.enteringScreen, exit: theme.transitions.duration.leavingScreen, } | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、Dialogでも[Modal](#modal-api)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiDialog`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| transition |  | Collapse | トランジションをレンダーするコンポーネントです。[このガイドに沿って](https://mui.com/material-ui/transitions/#transition-slots)、このコンポーネントの要件を確かめてください。 |
+| paper | .MuiDialog-paper | Paper | paperを描画するコンポーネントです。 |
+| container | .MuiDialog-container |  | コンテナーを描画するコンポーネントです。 |
+| backdrop | .MuiDialog-backdrop |  | 背景（backdrop）をレンダーするコンポーネントです。 |
+| root | .MuiDialog-root |  | ルートをレンダーするコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiDialog-paperFullScreen | paperFullScreen | fullScreen={true}の場合に、Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDialog-paperFullWidth | paperFullWidth | fullWidth={true}の場合に、Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDialog-paperWidthFalse | paperWidthFalse | maxWidth=falseの場合に、Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDialog-paperWidthLg | paperWidthLg | maxWidth="lg"の場合に、Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDialog-paperWidthMd | paperWidthMd | maxWidth="md"の場合に、Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDialog-paperWidthSm | paperWidthSm | maxWidth="sm"の場合に、Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDialog-paperWidthXl | paperWidthXl | maxWidth="xl"の場合に、Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDialog-paperWidthXs | paperWidthXs | maxWidth="xs"の場合に、Paperコンポーネントに適用されるスタイルです。 |
+| .MuiDialog-scrollBody | scrollBody | scroll="body"の場合に、コンテナの要素に適用されるスタイルです。 |
+| .MuiDialog-scrollPaper | scrollPaper | scroll="paper"の場合に、コンテナの要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Dialog/Dialog.js)を見ることを検討してください。
+
+## DialogActions API
+
+ReactのDialogActionsコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Dialog](https://mui.com/material-ui/react-dialog/)
+
+### インポート（Import）
+```jsx
+import DialogActions from '@mui/material/DialogActions';
+// or
+import { DialogActions } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-2)を参照してください。 |
+| disableSpacing | bool | false | trueの場合、アクションに追加のマージンが付きません。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiDialogActions`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiDialogActions-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiDialogActions-spacing | spacing | disableSpacing={true}でない場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogActions/DialogActions.js)を見ることを検討してください。
+
+## DialogContent API
+
+ReactのDialogContentコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Dialog](https://mui.com/material-ui/react-dialog/)
+
+### インポート（Import）
+```jsx
+import DialogContent from '@mui/material/DialogContent';
+// or
+import { DialogContent } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-3)を参照してください。 |
+| dividers | bool | false | 上と下の区切り線を表示します。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiDialogContent`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiDialogContent-dividers | dividers | dividers={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiDialogContent-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogContent/DialogContent.js)を見ることを検討してください。
+
+## DialogContentText API
+
+ReactのDialogContentTextコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Dialog](https://mui.com/material-ui/react-dialog/)
+
+### インポート（Import）
+```jsx
+import DialogContentText from '@mui/material/DialogContentText';
+// or
+import { DialogContentText } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[Typography](https://mui.com/material-ui/api/typography/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | コンポーネントの中身です。 |
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-4)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、DialogContentTextでも[Typography](https://mui.com/material-ui/api/typography/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiDialogContentText`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiDialogContentText-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogContentText/DialogContentText.js)を見ることを検討してください。
+
+## DialogTitle API
+
+ReactのDialogTitleコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Dialog](https://mui.com/material-ui/react-dialog/)
+
+### インポート（Import）
+```jsx
+import DialogTitle from '@mui/material/DialogTitle';
+// or
+import { DialogTitle } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[Typography](https://mui.com/material-ui/api/typography/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | コンポーネントの中身です。 |
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-5)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、DialogTitleでも[Typography](https://mui.com/material-ui/api/typography/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiDialogTitle`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiDialogTitle-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/DialogTitle/DialogTitle.js)を見ることを検討してください。
+
+## Modal API
+
+ReactのModalコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Modal](#%E3%83%A2%E3%83%BC%E3%83%80%E3%83%AB%EF%BC%88modal%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import Modal from '@mui/material/Modal';
+// or
+import { Modal } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+Modalは、次のコンポーネントが使っている低いレベルの仕組みです。
+
+- [Dialog](#dialog-api)
+- [Drawer](https://mui.com/material-ui/api/drawer/)
+- [Menu](https://mui.com/material-ui/api/menu/)
+- [Popover](https://mui.com/material-ui/api/popover/)
+
+モーダルのダイアログを作るなら、Modalを直接使うより[Dialog](#dialog-api)コンポーネントを使うほうがよいでしょう。
+
+このコンポーネントは、多くの考え方を[react-overlays](https://react-bootstrap.github.io/react-overlays/#modals)と共有しています。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children\* | element | \- | 子の中身となる単一の要素です。この要素は[refを保持できる必要があります](https://mui.com/material-ui/guides/composition/#caveat-with-refs)。 |
+| open\* | bool | \- | trueの場合、コンポーネントが表示されます。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-6)を参照してください。 |
+| closeAfterTransition | bool | false | trueにすると、Modalは入れ子のTransitionが終わるのを待ってから閉じます。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| container | HTML element\| func | \- | HTML要素、またはHTML要素を返す関数です。ポータルの子は、このコンテナに追加されます。コールバックを渡すこともでき、その場合はReactのレイアウトエフェクトの中で呼ばれます。これにより、refからコンテナを設定でき、サーバーサイドレンダリングも可能になります。既定ではトップレベルのdocumentオブジェクトのbodyを使うので、ほとんどの場合はdocument.bodyです。 |
+| disableAutoFocus | bool | false | trueの場合、モーダルは開いたときに自動で自身にフォーカスを移さず、閉じたときに最後にフォーカスされていた要素へフォーカスを戻しません。disableAutoFocus propを持つモーダルの子とも正しく動きます。スクリーンリーダーなどの支援技術にとってモーダルが使いにくくなるため、通常はtrueにするべきではありません。 |
+| disableEnforceFocus | bool | false | trueの場合、モーダルが開いている間も、フォーカスがモーダルの外へ出るのを防ぎません。スクリーンリーダーのような支援技術からモーダルを使いにくくするので、ふつうはtrueにしないでください。 |
+| disablePortal | bool | false | 子は、親のコンポーネントのDOMの階層の下に置かれます。 |
+| disableRestoreFocus | bool | false | trueの場合、モーダルが隠れたりアンマウントされたりしたときに、前にフォーカスしていた要素へフォーカスを戻しません。 |
+| disableScrollLock | bool | false | スクロールのロックの動作を無効にします。 |
+| hideBackdrop | bool | false | trueの場合、背景（backdrop）をレンダーしません。 |
+| keepMounted | bool | false | 子要素を常にDOMに残します。このpropは、SEOが求められる場面や、Modalの応答性を最大にしたいときに役立ちます。 |
+| onClose | func | \- | コンポーネントが閉じることを要求したときに呼ばれるコールバックです。reason引数を使って、onCloseへの対応を制御できます。シグネチャ:function(event: object, reason: string) => void。event：コールバックのイベントの発生元です。reason："escapeKeyDown"、"backdropClick"のいずれかです。 |
+| onTransitionEnter | func | \- | トランジションのenterのときに呼ばれる関数です。 |
+| onTransitionExited | func | \- | トランジションのexitが終わったときに呼ばれる関数です。 |
+| slotProps | { backdrop?: func\| object, root?: func\| object } | {} | Modalの中の各スロットに使うpropsです。 |
+| slots | { backdrop?: elementType, root?: elementType } | {} | Modalの中の各スロットに使うコンポーネントです。HTML要素を使う場合は文字列を、そうでなければコンポーネントを渡します。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiModal-root | 'div' | ルートをレンダーするコンポーネントです。 |
+| backdrop | .MuiModal-backdrop |  | 背景（backdrop）をレンダーするコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiModal-hidden | hidden | Modalが閉じ終わったときに、ルート要素に適用されるクラス名です。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Modal/Modal.js)を見ることを検討してください。

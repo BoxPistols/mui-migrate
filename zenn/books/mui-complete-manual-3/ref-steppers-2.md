@@ -1,504 +1,1007 @@
 ---
-title: "部品：Stepper・Speed Dial（2/5）"
+title: "部品：Stepper・Speed Dial（2/3）スピードダイヤル（Speed Dial）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので5章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
-- [Stepper](https://mui.com/material-ui/react-stepper/)
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+- [Speed Dial](https://mui.com/material-ui/react-speed-dial/)
+- [MobileStepper API](https://mui.com/material-ui/api/mobile-stepper/)
+- [SpeedDial API](https://mui.com/material-ui/api/speed-dial/)
+- [SpeedDialAction API](https://mui.com/material-ui/api/speed-dial-action/)
+- [SpeedDialIcon API](https://mui.com/material-ui/api/speed-dial-icon/)
+- [Step API](https://mui.com/material-ui/api/step/)
+- [StepButton API](https://mui.com/material-ui/api/step-button/)
+- [StepConnector API](https://mui.com/material-ui/api/step-connector/)
+- [StepContent API](https://mui.com/material-ui/api/step-content/)
+- [StepIcon API](https://mui.com/material-ui/api/step-icon/)
+- [StepLabel API](https://mui.com/material-ui/api/step-label/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
-デモ「CustomizedSteppers」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stepper/#customized-horizontal-stepper)）
+# スピードダイヤル（Speed Dial）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><ol class="x1"><li class="Mui-completed x2"><span class="MuiStepLabel-alternativeLabel x3"><span class="Mui-completed MuiStepLabel-alternativeLabel x4"><div class="x5"><svg class="QontoStepIcon-completedIcon x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="Mui-completed MuiStepLabel-alternativeLabel x8">Select campaign settings</span></span></span></li><li class="x2"><div class="MuiStepConnector-alternativeLabel Mui-active x9"><span class="MuiStepConnector-line xa"></span></div><span class="MuiStepLabel-alternativeLabel x3"><span class="Mui-active MuiStepLabel-alternativeLabel x4"><div class="xb"><div class="QontoStepIcon-circle"></div></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="Mui-active MuiStepLabel-alternativeLabel x8">Create an ad group</span></span></span></li><li class="x2"><div class="MuiStepConnector-alternativeLabel x9"><span class="MuiStepConnector-line xa"></span></div><span class="MuiStepLabel-alternativeLabel x3"><span class="MuiStepLabel-alternativeLabel x4"><div class="x5"><div class="QontoStepIcon-circle"></div></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="MuiStepLabel-alternativeLabel x8">Create an ad</span></span></span></li></ol><ol class="x1"><li class="Mui-completed x2"><span class="MuiStepLabel-alternativeLabel x3"><span class="Mui-completed MuiStepLabel-alternativeLabel x4"><div class="xc"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"></path></svg></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="Mui-completed MuiStepLabel-alternativeLabel x8">Select campaign settings</span></span></span></li><li class="x2"><div class="MuiStepConnector-alternativeLabel Mui-active xd"><span class="MuiStepConnector-line xa"></span></div><span class="MuiStepLabel-alternativeLabel x3"><span class="Mui-active MuiStepLabel-alternativeLabel x4"><div class="xe"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 9V7h-2v2h-2v2h2v2h2v-2h2V9zM8 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 1c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4m4.51-8.95C13.43 5.11 14 6.49 14 8s-.57 2.89-1.49 3.95C14.47 11.7 16 10.04 16 8s-1.53-3.7-3.49-3.95m4.02 9.78C17.42 14.66 18 15.7 18 17v3h2v-3c0-1.45-1.59-2.51-3.47-3.17"></path></svg></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="Mui-active MuiStepLabel-alternativeLabel x8">Create an ad group</span></span></span></li><li class="x2"><div class="MuiStepConnector-alternativeLabel xd"><span class="MuiStepConnector-line xa"></span></div><span class="MuiStepLabel-alternativeLabel x3"><span class="MuiStepLabel-alternativeLabel x4"><div class="xf"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 13H3V5h18z"></path></svg></div></span><span class="MuiStepLabel-alternativeLabel x7"><span class="MuiStepLabel-alternativeLabel x8">Create an ad</span></span></span></li></ol></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-StepConnector-border:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-StepConnector-border:var(--mui-palette-grey-600,#757575);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1,.x3{display:flex}.x0{flex-direction:column;width:100%}.x1{list-style:none;margin:0;padding:0;flex-direction:row;align-items:center;align-items:flex-start}.x3{align-items:center;flex-direction:column}.x2{flex:1;position:relative}.x4{flex-shrink:0;display:flex;padding-right:8px}.x5,.xb{color:#eaeaf0;display:flex;height:22px;align-items:center}.xb{color:#784af4}.x6{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x7{width:100%;color:var(--mui-palette-text-secondary)}.x8{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block}.x9,.xd{flex:1 1 auto;position:absolute;top:12px;left:calc(-50% + 20px);right:calc(50% + 20px)}.xa{display:block;border-color:var(--mui-palette-StepConnector-border);border-top-style:solid;border-top-width:1px}.xf,.xc,.xe{background-color:#ccc;z-index:1;color:#fff;width:50px;height:50px;display:flex;border-radius:50%;justify-content:center;align-items:center}.xc,.xe{background-image:linear-gradient( 136deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)}.xe{box-shadow:0 4px 10px 0 rgba(0,0,0,.25)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(4 * var(--mui-spacing))}.x4.MuiStepLabel-alternativeLabel{padding-right:0}.x5 .QontoStepIcon-completedIcon{color:#784af4;z-index:1;font-size:18px}.x5 .QontoStepIcon-circle{width:8px;height:8px;border-radius:50%;background-color:currentColor}*:where([data-theme="dark"]) .x5{color:#616161}.x7.MuiStepLabel-alternativeLabel{text-align:center}.x8.Mui-active,.x8.Mui-completed{color:var(--mui-palette-text-primary);font-weight:500}.x8.MuiStepLabel-alternativeLabel{margin-top:16px}.x9.MuiStepConnector-alternativeLabel{top:10px;left:calc(-50% + 16px);right:calc(50% + 16px)}.x9.Mui-active .MuiStepConnector-line{border-color:#784af4}.x9.Mui-completed .MuiStepConnector-line{border-color:#784af4}.x9 .MuiStepConnector-line{border-color:#eaeaf0;border-top-width:3px;border-radius:1px}*:where([data-theme="dark"]) .x9 .MuiStepConnector-line{border-color:#424242}.xb .QontoStepIcon-completedIcon{color:#784af4;z-index:1;font-size:18px}.xb .QontoStepIcon-circle{width:8px;height:8px;border-radius:50%;background-color:currentColor}*:where([data-theme="dark"]) .xb{color:#616161}*:where([data-theme="dark"]) .xc{background-color:#616161}.xd.MuiStepConnector-alternativeLabel{top:22px}.xd.Mui-active .MuiStepConnector-line{background-image:linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)}.xd.Mui-completed .MuiStepConnector-line{background-image:linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)}.xd .MuiStepConnector-line{height:3px;border:0;background-color:#eaeaf0;border-radius:1px}*:where([data-theme="dark"]) .xd .MuiStepConnector-line{background-color:#424242}*:where([data-theme="dark"]) .xe{background-color:#616161}*:where([data-theme="dark"]) .xf{background-color:#616161}</style>
+フローティングアクションボタンは、押されたときに、関連する3〜6個のアクションをスピードダイヤルの形で表示できます。
+
+7個以上のアクションが要る場合は、FAB以外のもので示してください。
+
+:::message
+【この本の注釈】このページの要点
+- SpeedDialは`SpeedDial`・`SpeedDialAction`・`SpeedDialIcon`を組み合わせて作ります
+- 開いた状態は`open`・`onOpen`・`onClose`で制御できます
+- アクションのツールチップは`slotProps.tooltip.open`で常に表示でき、位置は`slotProps.tooltip.placement`で変えます
+- SpeedDialには`ariaLabel`、各アクションには`slotProps.tooltip.title`を渡します
+:::
+
+## 基本のスピードダイヤル（Basic speed dial）
+
+フローティングアクションボタンは、関連するアクションを表示できます。
+
+デモ「BasicSpeedDial」（[公式サイトで動きを見る](https://mui.com/material-ui/react-speed-dial/#basic-speed-dial)）
+
+![デモ「BasicSpeedDial」の画面](/images/mui-complete-manual/components/speed-dial/BasicSpeedDial.png =700x)
+
+```tsx:BasicSpeedDial.tsx
+import Box from '@mui/material/Box';
+import SpeedDial from '@mui/material/SpeedDial';
+import SpeedDialIcon from '@mui/material/SpeedDialIcon';
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+import FileCopyIcon from '@mui/icons-material/FileCopyOutlined';
+import SaveIcon from '@mui/icons-material/Save';
+import PrintIcon from '@mui/icons-material/Print';
+import ShareIcon from '@mui/icons-material/Share';
+
+const actions = [
+  { icon: <FileCopyIcon />, name: 'Copy' },
+  { icon: <SaveIcon />, name: 'Save' },
+  { icon: <PrintIcon />, name: 'Print' },
+  { icon: <ShareIcon />, name: 'Share' },
+];
+
+export default function BasicSpeedDial() {
+  return (
+    <Box sx={{ height: 320, transform: 'translateZ(0px)', flexGrow: 1 }}>
+      <SpeedDial
+        ariaLabel="SpeedDial basic example"
+        sx={{ position: 'absolute', bottom: 16, right: 16 }}
+        icon={<SpeedDialIcon />}
+      >
+        {actions.map((action) => (
+          <SpeedDialAction
+            key={action.name}
+            icon={action.icon}
+            slotProps={{
+              tooltip: {
+                title: action.name,
+              },
+            }}
+          />
+        ))}
+      </SpeedDial>
+    </Box>
+  );
+}
 ```
 
-```tsx
-<Stepper alternativeLabel activeStep={1} connector={<QontoConnector />}>
-  {steps.map((label) => (
-    <Step key={label}>
-      <StepLabel slots={{ stepIcon: QontoStepIcon }}>{label}</StepLabel>
-    </Step>
-  ))}
-</Stepper>
-<Stepper alternativeLabel activeStep={1} connector={<ColorlibConnector />}>
-  {steps.map((label) => (
-    <Step key={label}>
-      <StepLabel slots={{ stepIcon: ColorlibStepIcon }}>{label}</StepLabel>
-    </Step>
-  ))}
-</Stepper>
-```
+## 試す（Playground）
 
-:::details CustomizedSteppers.tsx（コードの全体、183行）
-```tsx:CustomizedSteppers.tsx
+デモ「PlaygroundSpeedDial」（[公式サイトで動きを見る](https://mui.com/material-ui/react-speed-dial/#playground)）
+
+![デモ「PlaygroundSpeedDial」の画面](/images/mui-complete-manual/components/speed-dial/PlaygroundSpeedDial.png =700x)
+
+:::details PlaygroundSpeedDial.tsx（コード、98行）
+```tsx:PlaygroundSpeedDial.tsx
 import * as React from 'react';
 import { styled } from '@mui/material/styles';
-import Stack from '@mui/material/Stack';
-import Stepper from '@mui/material/Stepper';
-import Step from '@mui/material/Step';
-import StepLabel from '@mui/material/StepLabel';
-import Check from '@mui/icons-material/Check';
-import SettingsIcon from '@mui/icons-material/Settings';
-import GroupAddIcon from '@mui/icons-material/GroupAdd';
-import VideoLabelIcon from '@mui/icons-material/VideoLabel';
-import StepConnector, { stepConnectorClasses } from '@mui/material/StepConnector';
-import type { StepIconProps } from '@mui/material/StepIcon';
-
-const QontoConnector = styled(StepConnector)(({ theme }) => ({
-  [`&.${stepConnectorClasses.alternativeLabel}`]: {
-    top: 10,
-    left: 'calc(-50% + 16px)',
-    right: 'calc(50% + 16px)',
-  },
-  [`&.${stepConnectorClasses.active}`]: {
-    [`& .${stepConnectorClasses.line}`]: {
-      borderColor: '#784af4',
-    },
-  },
-  [`&.${stepConnectorClasses.completed}`]: {
-    [`& .${stepConnectorClasses.line}`]: {
-      borderColor: '#784af4',
-    },
-  },
-  [`& .${stepConnectorClasses.line}`]: {
-    borderColor: '#eaeaf0',
-    borderTopWidth: 3,
-    borderRadius: 1,
-    ...theme.applyStyles('dark', {
-      borderColor: theme.palette.grey[800],
-    }),
-  },
-}));
-
-const QontoStepIconRoot = styled('div')<{ ownerState: { active?: boolean } }>(
-  ({ theme }) => ({
-    color: '#eaeaf0',
-    display: 'flex',
-    height: 22,
-    alignItems: 'center',
-    '& .QontoStepIcon-completedIcon': {
-      color: '#784af4',
-      zIndex: 1,
-      fontSize: 18,
-    },
-    '& .QontoStepIcon-circle': {
-      width: 8,
-      height: 8,
-      borderRadius: '50%',
-      backgroundColor: 'currentColor',
-    },
-    ...theme.applyStyles('dark', {
-      color: theme.palette.grey[700],
-    }),
-    variants: [
-      {
-        props: ({ ownerState }) => ownerState.active,
-        style: {
-          color: '#784af4',
-        },
-      },
-    ],
-  }),
-);
-
-function QontoStepIcon(props: StepIconProps) {
-  const { active, completed, className } = props;
-
-  return (
-    <QontoStepIconRoot ownerState={{ active }} className={className}>
-      {completed ? (
-        <Check className="QontoStepIcon-completedIcon" />
-      ) : (
-        <div className="QontoStepIcon-circle" />
-      )}
-    </QontoStepIconRoot>
-  );
-}
-
-const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
-  [`&.${stepConnectorClasses.alternativeLabel}`]: {
-    top: 22,
-  },
-  [`&.${stepConnectorClasses.active}`]: {
-    [`& .${stepConnectorClasses.line}`]: {
-      backgroundImage:
-        'linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)',
-    },
-  },
-  [`&.${stepConnectorClasses.completed}`]: {
-    [`& .${stepConnectorClasses.line}`]: {
-      backgroundImage:
-        'linear-gradient( 95deg,rgb(242,113,33) 0%,rgb(233,64,87) 50%,rgb(138,35,135) 100%)',
-    },
-  },
-  [`& .${stepConnectorClasses.line}`]: {
-    height: 3,
-    border: 0,
-    backgroundColor: '#eaeaf0',
-    borderRadius: 1,
-    ...theme.applyStyles('dark', {
-      backgroundColor: theme.palette.grey[800],
-    }),
-  },
-}));
-
-const ColorlibStepIconRoot = styled('div')<{
-  ownerState: { completed?: boolean; active?: boolean };
-}>(({ theme }) => ({
-  backgroundColor: '#ccc',
-  zIndex: 1,
-  color: '#fff',
-  width: 50,
-  height: 50,
-  display: 'flex',
-  borderRadius: '50%',
-  justifyContent: 'center',
-  alignItems: 'center',
-  ...theme.applyStyles('dark', {
-    backgroundColor: theme.palette.grey[700],
-  }),
-  variants: [
-    {
-      props: ({ ownerState }) => ownerState.active,
-      style: {
-        backgroundImage:
-          'linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)',
-        boxShadow: '0 4px 10px 0 rgba(0,0,0,.25)',
-      },
-    },
-    {
-      props: ({ ownerState }) => ownerState.completed,
-      style: {
-        backgroundImage:
-          'linear-gradient( 136deg, rgb(242,113,33) 0%, rgb(233,64,87) 50%, rgb(138,35,135) 100%)',
-      },
-    },
-  ],
-}));
-
-function ColorlibStepIcon(props: StepIconProps) {
-  const { active, completed, className } = props;
-
-  const icons: { [index: string]: React.ReactElement<unknown> } = {
-    1: <SettingsIcon />,
-    2: <GroupAddIcon />,
-    3: <VideoLabelIcon />,
-  };
-
-  return (
-    <ColorlibStepIconRoot ownerState={{ completed, active }} className={className}>
-      {icons[String(props.icon)]}
-    </ColorlibStepIconRoot>
-  );
-}
-
-const steps = ['Select campaign settings', 'Create an ad group', 'Create an ad'];
-
-export default function CustomizedSteppers() {
-  return (
-    <Stack sx={{ width: '100%' }} spacing={4}>
-      <Stepper alternativeLabel activeStep={1} connector={<QontoConnector />}>
-        {steps.map((label) => (
-          <Step key={label}>
-            <StepLabel slots={{ stepIcon: QontoStepIcon }}>{label}</StepLabel>
-          </Step>
-        ))}
-      </Stepper>
-      <Stepper alternativeLabel activeStep={1} connector={<ColorlibConnector />}>
-        {steps.map((label) => (
-          <Step key={label}>
-            <StepLabel slots={{ stepIcon: ColorlibStepIcon }}>{label}</StepLabel>
-          </Step>
-        ))}
-      </Stepper>
-    </Stack>
-  );
-}
-```
-:::
-
-## 縦のステッパー（Vertical stepper）
-
-縦のステッパーは、幅の狭い画面に向けて作られていて、モバイルに向いています。横のステッパーの機能はすべて実装できます。
-
-デモ「VerticalLinearStepper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stepper/#vertical-stepper)）
-
-```html-embed
-<div class="mui-demo"><div class="x1"><ol class="x2"><li><span class="x3"><span class="Mui-active x4"><svg class="Mui-active x5" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x6" x="12" y="12" text-anchor="middle" dominant-baseline="central">1</text></svg></span><span class="x7"><span class="Mui-active x8">Select campaign settings</span></span></span><div class="x9"><div class="xa" style="min-height: 0px;"><div class="xb"><div class="xc"><p class="xd">For each ad campaign that you create, you can control how much
-              you're willing to spend on clicks and conversions, which networks
-              and geographical locations you want your ads to show on, and more.</p><div class="xe"><span class="x0" role="button" style="text-align: center;">Continue</span></div></div></div></div></div></li><li><div class="Mui-disabled xf"><span class="xg"></span></div><span class="Mui-disabled x3"><span class="Mui-disabled x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x6" x="12" y="12" text-anchor="middle" dominant-baseline="central">2</text></svg></span><span class="x7"><span class="Mui-disabled x8">Create an ad group</span></span></span><div class="x9"></div></li><li><div class="Mui-disabled xf"><span class="xg"></span></div><span class="Mui-disabled x3"><span class="Mui-disabled x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x6" x="12" y="12" text-anchor="middle" dominant-baseline="central">3</text></svg></span><span class="x7"><span class="Mui-disabled x8">Create an ad</span><span class="xh">Last step</span></span></span><div class="xi"></div></li></ol></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-0:none;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledBackground:rgba(0,0,0,0.12);--mui-palette-StepConnector-border:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-StepContent-border:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledBackground:rgba(255,255,255,0.12);--mui-palette-StepConnector-border:var(--mui-palette-grey-600,#757575);--mui-palette-StepContent-border:var(--mui-palette-grey-600,#757575);color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin-bottom:0px;margin-left:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2);margin-top:var(--mui-spacing);margin-right:var(--mui-spacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{max-width:400px}.x2,.x3,.xb{display:flex}.x2{list-style:none;margin:0;padding:0;flex-direction:column}.x3{align-items:center;text-align:left;padding:8px 0}.xb{width:100%}.x4{flex-shrink:0;display:flex;padding-right:8px}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem;display:block;color:var(--mui-palette-text-disabled)}.x6{fill:var(--mui-palette-primary-contrastText);font-size:0.75rem;font-family:"Roboto","Helvetica","Arial",sans-serif}.xc,.x7{width:100%}.x7{color:var(--mui-palette-text-secondary)}.x8{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block}.x9,.xi{margin-left:12px;padding-left:20px;padding-right:8px;border-left:1px solid var(--mui-palette-StepContent-border)}.xi{border-left:none}.xa{height:0;overflow:hidden;height:auto;overflow:visible}.xd,.xh{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xd{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.xh{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.xe{margin-bottom:calc(2 * var(--mui-spacing))}.xf{flex:1 1 auto;margin-left:12px}.xg{display:block;border-color:var(--mui-palette-StepConnector-border);border-left-style:solid;border-left-width:1px;min-height:24px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x5.Mui-active{color:var(--mui-palette-primary-main)}.x8.Mui-active{color:var(--mui-palette-text-primary);font-weight:500}.x0.Mui-disabled{color:var(--mui-palette-action-disabled)}.x0.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}</style>
-```
-
-:::details VerticalLinearStepper.tsx（コード、134行）
-```tsx:VerticalLinearStepper.tsx
-import * as React from 'react';
 import Box from '@mui/material/Box';
-import Stepper from '@mui/material/Stepper';
-import Step from '@mui/material/Step';
-import StepLabel from '@mui/material/StepLabel';
-import StepContent from '@mui/material/StepContent';
-import Button from '@mui/material/Button';
-import Paper from '@mui/material/Paper';
-import Typography from '@mui/material/Typography';
+import FormControl from '@mui/material/FormControl';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormLabel from '@mui/material/FormLabel';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import Switch from '@mui/material/Switch';
+import type { SpeedDialProps } from '@mui/material/SpeedDial';
+import SpeedDial from '@mui/material/SpeedDial';
+import SpeedDialIcon from '@mui/material/SpeedDialIcon';
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+import FileCopyIcon from '@mui/icons-material/FileCopyOutlined';
+import SaveIcon from '@mui/icons-material/Save';
+import PrintIcon from '@mui/icons-material/Print';
+import ShareIcon from '@mui/icons-material/Share';
 
-const steps = [
-  {
-    label: 'Select campaign settings',
-    description: `For each ad campaign that you create, you can control how much
-              you're willing to spend on clicks and conversions, which networks
-              and geographical locations you want your ads to show on, and more.`,
+const StyledSpeedDial = styled(SpeedDial)(({ theme }) => ({
+  position: 'absolute',
+  '&.MuiSpeedDial-directionUp, &.MuiSpeedDial-directionLeft': {
+    bottom: theme.spacing(2),
+    right: theme.spacing(2),
   },
-  {
-    label: 'Create an ad group',
-    description:
-      'An ad group contains one or more ads which target a shared set of keywords.',
+  '&.MuiSpeedDial-directionDown, &.MuiSpeedDial-directionRight': {
+    top: theme.spacing(2),
+    left: theme.spacing(2),
   },
-  {
-    label: 'Create an ad',
-    description: `Try out different ad text to see what brings in the most customers,
-              and learn how to enhance your ads using features like ad extensions.
-              If you run into any problems with your ads, find out how to tell if
-              they're running and how to resolve approval issues.`,
-  },
+}));
+
+const actions = [
+  { icon: <FileCopyIcon />, name: 'Copy' },
+  { icon: <SaveIcon />, name: 'Save' },
+  { icon: <PrintIcon />, name: 'Print' },
+  { icon: <ShareIcon />, name: 'Share' },
 ];
 
-export default function VerticalLinearStepper() {
-  const [activeStep, setActiveStep] = React.useState(0);
+export default function PlaygroundSpeedDial() {
+  const [direction, setDirection] =
+    React.useState<SpeedDialProps['direction']>('up');
+  const [hidden, setHidden] = React.useState(false);
 
-  const handleNext = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+  const handleDirectionChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setDirection(
+      (event.target as HTMLInputElement).value as SpeedDialProps['direction'],
+    );
   };
 
-  const handleBack = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  const handleHiddenChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setHidden(event.target.checked);
   };
-
-  const handleReset = () => {
-    setActiveStep(0);
-  };
-
-  const previousActiveStepRef = React.useRef(activeStep);
-  const continueButtonRef = React.useRef<HTMLButtonElement>(null);
-  const backButtonRef = React.useRef<HTMLButtonElement>(null);
-  const resetButtonRef = React.useRef<HTMLButtonElement>(null);
-
-  // Manage focus when the active step changes.
-  React.useEffect(() => {
-    const previousActiveStep = previousActiveStepRef.current;
-    previousActiveStepRef.current = activeStep;
-
-    // The step didn't change, for example on mount. Leave the focus where it is.
-    if (previousActiveStep === activeStep) {
-      return;
-    }
-
-    // If the user is going forward.
-    if (previousActiveStep < activeStep) {
-      if (activeStep === steps.length) {
-        // If the user has completed all steps and hits "Finish", focus the "Reset" button.
-        resetButtonRef.current!.focus();
-      } else {
-        // Focus the "Continue" button otherwise.
-        continueButtonRef.current!.focus();
-      }
-      return;
-    }
-    // Otherwise, the user is going back.
-
-    if (activeStep === 0) {
-      // If the user hit "Back" on the second step, or hit "Reset", focus the "Continue" button.
-      continueButtonRef.current!.focus();
-      return;
-    }
-
-    // Focus the "Back" button otherwise.
-    backButtonRef.current!.focus();
-  }, [activeStep]);
 
   return (
-    <Box sx={{ maxWidth: 400 }}>
-      <Stepper activeStep={activeStep} orientation="vertical">
-        {steps.map((step, index) => (
-          <Step key={step.label}>
-            <StepLabel
-              optional={
-                index === steps.length - 1 ? (
-                  <Typography variant="caption">Last step</Typography>
-                ) : null
-              }
-            >
-              {step.label}
-            </StepLabel>
-            <StepContent>
-              <Typography>{step.description}</Typography>
-              <Box sx={{ mb: 2 }}>
-                <Button
-                  variant="contained"
-                  onClick={handleNext}
-                  sx={{ mt: 1, mr: 1 }}
-                  ref={continueButtonRef}
-                >
-                  {index === steps.length - 1 ? 'Finish' : 'Continue'}
-                </Button>
-                {index !== 0 && (
-                  <Button
-                    onClick={handleBack}
-                    sx={{ mt: 1, mr: 1 }}
-                    ref={backButtonRef}
-                  >
-                    Back
-                  </Button>
-                )}
-              </Box>
-            </StepContent>
-          </Step>
-        ))}
-      </Stepper>
-      {activeStep === steps.length && (
-        <Paper square elevation={0} sx={{ p: 3 }}>
-          <Typography>All steps completed - you&apos;re finished</Typography>
-          <Button onClick={handleReset} sx={{ mt: 1, mr: 1 }} ref={resetButtonRef}>
-            Reset
-          </Button>
-        </Paper>
-      )}
+    <Box sx={{ transform: 'translateZ(0px)', flexGrow: 1 }}>
+      <FormControlLabel
+        control={
+          <Switch checked={hidden} onChange={handleHiddenChange} color="primary" />
+        }
+        label="Hidden"
+      />
+      <FormControl component="fieldset" sx={{ mt: 1, display: 'flex' }}>
+        <FormLabel component="legend">Direction</FormLabel>
+        <RadioGroup
+          aria-label="direction"
+          name="direction"
+          value={direction}
+          onChange={handleDirectionChange}
+          row
+        >
+          <FormControlLabel value="up" control={<Radio />} label="Up" />
+          <FormControlLabel value="right" control={<Radio />} label="Right" />
+          <FormControlLabel value="down" control={<Radio />} label="Down" />
+          <FormControlLabel value="left" control={<Radio />} label="Left" />
+        </RadioGroup>
+      </FormControl>
+      <Box sx={{ position: 'relative', mt: 3, height: 320 }}>
+        <StyledSpeedDial
+          ariaLabel="SpeedDial playground example"
+          hidden={hidden}
+          icon={<SpeedDialIcon />}
+          direction={direction}
+        >
+          {actions.map((action) => (
+            <SpeedDialAction
+              key={action.name}
+              icon={action.icon}
+              slotProps={{
+                tooltip: {
+                  title: action.name,
+                },
+              }}
+            />
+          ))}
+        </StyledSpeedDial>
+      </Box>
     </Box>
   );
 }
 ```
 :::
 
-### ラベルを下に置く（Alternative label）
+## 制御されたスピードダイヤル（Controlled speed dial）
 
-縦の`Stepper`コンポーネントで`alternativeLabel`のpropを使うと、ラベルと内容の配置を逆にできます。
+コンポーネントの開いた状態は、`open`/`onOpen`/`onClose`のpropsで制御できます。
 
-デモ「VerticalLinearAlternativeLabelStepper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-stepper/#alternative-label-2)）
+デモ「ControlledOpenSpeedDial」（[公式サイトで動きを見る](https://mui.com/material-ui/react-speed-dial/#controlled-speed-dial)）
 
-```html-embed
-<div class="mui-demo"><div class="x2"><ol class="x3"><li class="x4"><span class="MuiStepLabel-alternativeLabel x5"><span class="Mui-active MuiStepLabel-alternativeLabel x6"><svg class="Mui-active x7" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x8" x="12" y="12" text-anchor="middle" dominant-baseline="central">1</text></svg></span><span class="MuiStepLabel-alternativeLabel x9"><span class="Mui-active MuiStepLabel-alternativeLabel xa">Select campaign settings</span></span></span><div class="xb"><div class="xc" style="min-height: 0px;"><div class="xd"><div class="xe"><p class="xf">For each ad campaign that you create, you can control how much
-              you're willing to spend on clicks and conversions, which networks
-              and geographical locations you want your ads to show on, and more.</p><div class="xg"><span class="x0" role="button" style="text-align: center;">Continue</span><span class="Mui-disabled x1" role="button" style="text-align: center;">Back</span></div></div></div></div></div></li><li class="x4"><div class="Mui-disabled xh"><span class="xi"></span></div><span class="Mui-disabled MuiStepLabel-alternativeLabel x5"><span class="Mui-disabled MuiStepLabel-alternativeLabel x6"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x8" x="12" y="12" text-anchor="middle" dominant-baseline="central">2</text></svg></span><span class="MuiStepLabel-alternativeLabel x9"><span class="Mui-disabled MuiStepLabel-alternativeLabel xa">Create an ad group</span></span></span><div class="xb"></div></li><li class="x4"><div class="Mui-disabled xh"><span class="xi"></span></div><span class="Mui-disabled MuiStepLabel-alternativeLabel x5"><span class="Mui-disabled MuiStepLabel-alternativeLabel x6"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"></circle><text class="x8" x="12" y="12" text-anchor="middle" dominant-baseline="central">3</text></svg></span><span class="MuiStepLabel-alternativeLabel x9"><span class="Mui-disabled MuiStepLabel-alternativeLabel xa">Create an ad</span><span class="xj">Last step</span></span></span><div class="xk"></div></li></ol></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-0:none;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledBackground:rgba(0,0,0,0.12);--mui-palette-StepConnector-border:var(--mui-palette-grey-400,#bdbdbd);--mui-palette-StepContent-border:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledBackground:rgba(255,255,255,0.12);--mui-palette-StepConnector-border:var(--mui-palette-grey-600,#757575);--mui-palette-StepContent-border:var(--mui-palette-grey-600,#757575);color-scheme:dark}.x0,.x1{--variant-textColor:var(--mui-palette-primary-main);--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin-bottom:0px;margin-left:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2);margin-top:var(--mui-spacing);margin-right:var(--mui-spacing)}.x1{border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg);margin-top:var(--mui-spacing);margin-right:var(--mui-spacing)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{max-width:400px}.x3,.x4,.x5,.xd{display:flex}.x3{list-style:none;margin:0;padding:0;flex-direction:column;align-items:flex-start;align-items:flex-end}.x4{flex-direction:column}.x5{align-items:center;text-align:left;padding:8px 0;flex-direction:column;flex-direction:row-reverse}.xd{width:100%}.x6{flex-shrink:0;display:flex;padding-right:8px;padding-right:0;padding-left:8px}.x7{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem;display:block;color:var(--mui-palette-text-disabled)}.x8{fill:var(--mui-palette-primary-contrastText);font-size:0.75rem;font-family:"Roboto","Helvetica","Arial",sans-serif}.xe,.x9{width:100%}.x9{color:var(--mui-palette-text-secondary)}.xa{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;display:block}.xb,.xk{margin-left:12px;padding-left:20px;padding-right:8px;border-left:1px solid var(--mui-palette-StepContent-border)}.xb{margin-left:0;margin-right:12px;padding-left:8px;padding-right:20px;border-left:none;border-right:1px solid var(--mui-palette-StepContent-border);text-align:right}.xk{border-left:none;margin-left:0;margin-right:12px;padding-left:8px;padding-right:20px;border-left:none;border-right:1px solid var(--mui-palette-StepContent-border);border-right:none;text-align:right}.xc{height:0;overflow:hidden;height:auto;overflow:visible}.xf,.xj{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xf{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.xj{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.xg{margin-bottom:calc(2 * var(--mui-spacing))}.xh{flex:1 1 auto;margin-left:12px;margin-left:auto;margin-right:12px}.xi{display:block;border-color:var(--mui-palette-StepConnector-border);border-left-style:solid;border-left-width:1px;min-height:24px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x6.MuiStepLabel-alternativeLabel{padding-right:0}.x7.Mui-active{color:var(--mui-palette-primary-main)}.x9.MuiStepLabel-alternativeLabel{text-align:center}.x9.MuiStepLabel-alternativeLabel{text-align:right}.xa.Mui-active{color:var(--mui-palette-text-primary);font-weight:500}.xa.MuiStepLabel-alternativeLabel{margin-top:16px}.xa.MuiStepLabel-alternativeLabel{margin-top:0}.x0.Mui-disabled{color:var(--mui-palette-action-disabled)}.x0.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}.x1.Mui-disabled{color:var(--mui-palette-action-disabled)}</style>
-```
+![デモ「ControlledOpenSpeedDial」の画面](/images/mui-complete-manual/components/speed-dial/ControlledOpenSpeedDial.png =700x)
 
-:::details VerticalLinearAlternativeLabelStepper.tsx（コード、93行）
-```tsx:VerticalLinearAlternativeLabelStepper.tsx
+```tsx:ControlledOpenSpeedDial.tsx
 import * as React from 'react';
 import Box from '@mui/material/Box';
-import Stepper from '@mui/material/Stepper';
-import Step from '@mui/material/Step';
-import StepLabel from '@mui/material/StepLabel';
-import StepContent from '@mui/material/StepContent';
-import Button from '@mui/material/Button';
-import Paper from '@mui/material/Paper';
-import Typography from '@mui/material/Typography';
+import SpeedDial from '@mui/material/SpeedDial';
+import SpeedDialIcon from '@mui/material/SpeedDialIcon';
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+import FileCopyIcon from '@mui/icons-material/FileCopyOutlined';
+import SaveIcon from '@mui/icons-material/Save';
+import PrintIcon from '@mui/icons-material/Print';
+import ShareIcon from '@mui/icons-material/Share';
 
-const steps = [
-  {
-    label: 'Select campaign settings',
-    description: `For each ad campaign that you create, you can control how much
-              you're willing to spend on clicks and conversions, which networks
-              and geographical locations you want your ads to show on, and more.`,
-  },
-  {
-    label: 'Create an ad group',
-    description:
-      'An ad group contains one or more ads which target a shared set of keywords.',
-  },
-  {
-    label: 'Create an ad',
-    description: `Try out different ad text to see what brings in the most customers,
-              and learn how to enhance your ads using features like ad extensions.
-              If you run into any problems with your ads, find out how to tell if
-              they're running and how to resolve approval issues.`,
-  },
+const actions = [
+  { icon: <FileCopyIcon />, name: 'Copy' },
+  { icon: <SaveIcon />, name: 'Save' },
+  { icon: <PrintIcon />, name: 'Print' },
+  { icon: <ShareIcon />, name: 'Share' },
 ];
 
-export default function VerticalLinearAlternativeLabelStepper() {
-  const [activeStep, setActiveStep] = React.useState(0);
-
-  const handleNext = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep + 1);
-  };
-
-  const handleBack = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep - 1);
-  };
-
-  const handleReset = () => {
-    setActiveStep(0);
-  };
+export default function ControlledOpenSpeedDial() {
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
 
   return (
-    <Box sx={{ maxWidth: 400 }}>
-      <Stepper activeStep={activeStep} orientation="vertical" alternativeLabel>
-        {steps.map((step, index) => (
-          <Step key={step.label}>
-            <StepLabel
-              optional={
-                index === steps.length - 1 ? (
-                  <Typography variant="caption">Last step</Typography>
-                ) : null
-              }
-            >
-              {step.label}
-            </StepLabel>
-            <StepContent sx={{ textAlign: 'right' }}>
-              <Typography>{step.description}</Typography>
-              <Box sx={{ mb: 2 }}>
-                <Button
-                  variant="contained"
-                  onClick={handleNext}
-                  sx={{ mt: 1, mr: 1 }}
-                >
-                  {index === steps.length - 1 ? 'Finish' : 'Continue'}
-                </Button>
-                <Button
-                  disabled={index === 0}
-                  onClick={handleBack}
-                  sx={{ mt: 1, mr: 1 }}
-                >
-                  Back
-                </Button>
-              </Box>
-            </StepContent>
-          </Step>
+    <Box sx={{ height: 320, transform: 'translateZ(0px)', flexGrow: 1 }}>
+      <SpeedDial
+        ariaLabel="SpeedDial controlled open example"
+        sx={{ position: 'absolute', bottom: 16, right: 16 }}
+        icon={<SpeedDialIcon />}
+        onClose={handleClose}
+        onOpen={handleOpen}
+        open={open}
+      >
+        {actions.map((action) => (
+          <SpeedDialAction
+            key={action.name}
+            icon={action.icon}
+            slotProps={{
+              tooltip: {
+                title: action.name,
+              },
+            }}
+            onClick={handleClose}
+          />
         ))}
-      </Stepper>
-      {activeStep === steps.length && (
-        <Paper square elevation={0} sx={{ p: 3 }}>
-          <Typography>All steps completed - you&apos;re finished</Typography>
-          <Button onClick={handleReset} sx={{ mt: 1, mr: 1 }}>
-            Reset
-          </Button>
-        </Paper>
-      )}
+      </SpeedDial>
+    </Box>
+  );
+}
+```
+
+## 閉じるアイコンを変える（Custom close icon）
+
+`SpeedDialIcon`コンポーネントの`icon`と`openIcon`のpropsを使うと、閉じた状態と開いた状態に別のアイコンを指定できます。
+
+デモ「OpenIconSpeedDial」（[公式サイトで動きを見る](https://mui.com/material-ui/react-speed-dial/#custom-close-icon)）
+
+![デモ「OpenIconSpeedDial」の画面](/images/mui-complete-manual/components/speed-dial/OpenIconSpeedDial.png =700x)
+
+```tsx:OpenIconSpeedDial.tsx
+import Box from '@mui/material/Box';
+import SpeedDial from '@mui/material/SpeedDial';
+import SpeedDialIcon from '@mui/material/SpeedDialIcon';
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+import FileCopyIcon from '@mui/icons-material/FileCopyOutlined';
+import SaveIcon from '@mui/icons-material/Save';
+import PrintIcon from '@mui/icons-material/Print';
+import ShareIcon from '@mui/icons-material/Share';
+import EditIcon from '@mui/icons-material/Edit';
+
+const actions = [
+  { icon: <FileCopyIcon />, name: 'Copy' },
+  { icon: <SaveIcon />, name: 'Save' },
+  { icon: <PrintIcon />, name: 'Print' },
+  { icon: <ShareIcon />, name: 'Share' },
+];
+
+export default function OpenIconSpeedDial() {
+  return (
+    <Box sx={{ height: 320, transform: 'translateZ(0px)', flexGrow: 1 }}>
+      <SpeedDial
+        ariaLabel="SpeedDial openIcon example"
+        sx={{ position: 'absolute', bottom: 16, right: 16 }}
+        icon={<SpeedDialIcon openIcon={<EditIcon />} />}
+      >
+        {actions.map((action) => (
+          <SpeedDialAction
+            key={action.name}
+            icon={action.icon}
+            slotProps={{
+              tooltip: {
+                title: action.name,
+              },
+            }}
+          />
+        ))}
+      </SpeedDial>
+    </Box>
+  );
+}
+```
+
+## アクションのツールチップを常に表示する（Persistent action tooltips）
+
+`slotProps.tooltip.open`を使うと、SpeedDialActionのツールチップを常に表示できます。こうすると、タッチ操作の端末で、利用者が長押ししなくてもツールチップを見られます。
+
+ここではデモのためにすべての端末で有効にしていますが、実際の製品では`isTouch`の判定を使って、条件に応じて設定できます。
+
+ラベルは、`up`と`down`の向きではアクションの左に、`left`と`right`ではアクションの上に置かれます。反対の側へ動かすには、`slotProps.tooltip.placement`を使います。縦のスピードダイヤルなら`right`、横のスピードダイヤルなら`bottom`です。`top-start`のような組み合わせの配置は、`top`と同じく中央に置かれます。
+
+横のスピードダイヤルでは、ラベルが重ならないように、各アクションの幅をラベルと同じにします。スピードダイヤルが閉じている間も、アクションはその幅を保ちます。
+
+デモ「SpeedDialTooltipOpen」（[公式サイトで動きを見る](https://mui.com/material-ui/react-speed-dial/#persistent-action-tooltips)）
+
+![デモ「SpeedDialTooltipOpen」の画面](/images/mui-complete-manual/components/speed-dial/SpeedDialTooltipOpen.png =700x)
+
+:::details SpeedDialTooltipOpen.tsx（コード、51行）
+```tsx:SpeedDialTooltipOpen.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Backdrop from '@mui/material/Backdrop';
+import SpeedDial from '@mui/material/SpeedDial';
+import SpeedDialIcon from '@mui/material/SpeedDialIcon';
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+import FileCopyIcon from '@mui/icons-material/FileCopyOutlined';
+import SaveIcon from '@mui/icons-material/Save';
+import PrintIcon from '@mui/icons-material/Print';
+import ShareIcon from '@mui/icons-material/Share';
+
+const actions = [
+  { icon: <FileCopyIcon />, name: 'Copy' },
+  { icon: <SaveIcon />, name: 'Save' },
+  { icon: <PrintIcon />, name: 'Print' },
+  { icon: <ShareIcon />, name: 'Share' },
+];
+
+export default function SpeedDialTooltipOpen() {
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+  return (
+    <Box sx={{ height: 330, transform: 'translateZ(0px)', flexGrow: 1 }}>
+      <Backdrop open={open} />
+      <SpeedDial
+        ariaLabel="SpeedDial tooltip example"
+        sx={{ position: 'absolute', bottom: 16, right: 16 }}
+        icon={<SpeedDialIcon />}
+        onClose={handleClose}
+        onOpen={handleOpen}
+        open={open}
+      >
+        {actions.map((action) => (
+          <SpeedDialAction
+            key={action.name}
+            icon={action.icon}
+            slotProps={{
+              tooltip: {
+                open: true,
+                title: action.name,
+              },
+            }}
+            onClick={handleClose}
+          />
+        ))}
+      </SpeedDial>
     </Box>
   );
 }
 ```
 :::
 
-## トランジション（Transition）
+## トランジション（Transitions）
 
-`StepContent`は、既定で[Collapse](https://mui.com/material-ui/transitions/#collapse)を使います。ほかのトランジションに替えたり、トランジションにpropsを渡したりするには、`slots.transition`と`slotProps.transition`を使います。
+Speed Dialは、既定で[Zoom](https://mui.com/material-ui/transitions/#zoom)を使います。ほかのトランジションに替えたり、トランジションにpropsを渡したりするには、`slots.transition`と`slotProps.transition`を使います。時間の長さは`transitionDuration`で決めます。
 
-## 性能（Performance）
+## アクセシビリティ（Accessibility）
 
-ステップの内容は、閉じるとアンマウントされます。内容を検索エンジンに読ませたい場合や、操作への応答の速さを保ちつつ重いコンポーネントのツリーをモーダルの中でレンダーしたい場合は、次のようにしてステップをマウントしたままにするとよいでしょう。
+### ARIA
 
+#### 必須のもの（Required）
+
+- スピードダイヤルのコンポーネントには、`ariaLabel`を渡します。
+- スピードダイヤルの各アクションには、`slotProps.tooltip.title`でツールチップの題を渡します。
+
+#### 用意されているもの（Provided）
+
+- Fabには`aria-haspopup`、`aria-expanded`、`aria-controls`の属性が付きます。
+- スピードダイヤルのアクションを入れるコンテナーには、`role="menu"`と、向きに応じた`aria-orientation`が付きます。
+- スピードダイヤルのアクションには`role="menuitem"`が付き、ツールチップの題がラベルになります。
+
+### キーボード（Keyboard）
+
+- スピードダイヤルは、フォーカスを受けると開きます。
+- SpaceキーとEnterキーは、選ばれたスピードダイヤルのアクションを実行し、スピードダイヤルの開いた状態を切り替えます。
+- 矢印キーは、フォーカスを次または前のスピードダイヤルのアクションへ動かします。（最初にスピードダイヤルを開くときは、どの向きの矢印キーでも使えます。これにより、スピードダイヤルの実際の向きや、利用者が受け取る向きに合った動きになります。たとえば、スピードダイヤルをドロップダウンメニューとして受け取るスクリーンリーダーの利用者に合います。）
+- Escapeキーはスピードダイヤルを閉じます。スピードダイヤルのアクションにフォーカスがあった場合は、フォーカスをFabに戻します。
+
+# APIリファレンス
+
+## MobileStepper API
+
+ReactのMobileStepperコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stepper](https://mui.com/material-ui/react-stepper/)
+
+### インポート（Import）
 ```jsx
-<StepContent slotProps={{ transition: { unmountOnExit: false } }} />
+import MobileStepper from '@mui/material/MobileStepper';
+// or
+import { MobileStepper } from '@mui/material';
 ```
 
-## モバイルのステッパー（Mobile stepper）
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
 
-このコンポーネントは、モバイルの端末に合った小さなステッパーを実装します。機能は縦のステッパーより限られています。元になった考え方は、[モバイルのステップ](https://m1.material.io/components/steppers.html#steppers-types-of-steps)を参照してください。
+### Props
+[Paper](https://mui.com/material-ui/api/paper/)コンポーネントのpropsも使えます。
 
-モバイルのステッパーは、ステップの進み具合を表示する3つのバリアントに対応しています。文、点、進捗バーです。
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| steps\* | integer | \- | ステップの総数です。 |
+| activeStep | integer | 0 | アクティブなステップ（0から始まるインデックス）を設定します。variantが'dots'のときに、どの点を強調するかを決めます。 |
+| backButton | node | \- | 戻るボタンの要素です。たとえばButtonやIconButtonです。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| nextButton | node | \- | 次へボタンの要素です。たとえばButtonやIconButtonです。 |
+| position | 'bottom'\| 'static'\| 'top' | 'bottom' | 位置の決め方の種類を設定します。 |
+| slotProps | { dot?: func\| object, dots?: func\| object, progress?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { dot?: elementType, dots?: elementType, progress?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'dots'\| 'progress'\| 'text' | 'dots' | 使用するバリアントです。 |
 
-### 文（Text）
+このコンポーネントはrefを保持できません。
 
-いまのステップとステップの総数を文で表示します。
+#### 継承（Inheritance）
+上には明記していませんが、MobileStepperでも[Paper](https://mui.com/material-ui/api/paper/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiMobileStepper`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiMobileStepper-root | Paper | ルートのスロットをレンダーするコンポーネントです。 |
+| progress | .MuiMobileStepper-progress | LinearProgress | progressスロットを描画するコンポーネントです。 |
+| dots | .MuiMobileStepper-dots | 'div' | dotsスロットを描画するコンポーネントです。 |
+| dot | .MuiMobileStepper-dot | 'div' | dotスロットを描画するコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiMobileStepper-dotActive | dotActive | variant="dots"で、かつアクティブなステップの場合に、点に適用されるスタイルです。 |
+| .MuiMobileStepper-positionBottom | positionBottom | position="bottom"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiMobileStepper-positionStatic | positionStatic | position="static"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiMobileStepper-positionTop | positionTop | position="top"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/MobileStepper/MobileStepper.js)を見ることを検討してください。
+
+## SpeedDial API
+
+ReactのSpeedDialコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Speed Dial](#%E3%82%B9%E3%83%94%E3%83%BC%E3%83%89%E3%83%80%E3%82%A4%E3%83%A4%E3%83%AB%EF%BC%88speed-dial%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import SpeedDial from '@mui/material/SpeedDial';
+// or
+import { SpeedDial } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| ariaLabel\* | string | \- | button要素のaria-labelです。SpeedDial要素とその子のidを与えるのにも使われます。 |
+| children | node | \- | SpeedDialが開いているときに表示するSpeedDialActionです。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-1)を参照してください。 |
+| direction | 'down'\| 'left'\| 'right'\| 'up' | 'up' | フローティングアクションボタンを基準にして、アクションが開く向きです。 |
+| FabProps | object | {} | [Fab](https://mui.com/material-ui/api/fab/)要素に適用されるpropsです。 |
+| hidden | bool | false | trueの場合、SpeedDialを隠します。 |
+| icon | node | \- | SpeedDialのFabに表示するアイコンです。SpeedDialIconコンポーネントは、アニメーションつきの既定のアイコンを用意しています。 |
+| onClose | func | \- | コンポーネントが閉じるよう求めたときに呼ばれるコールバックです。シグネチャ:function(event: object, reason: string) => voidevent: コールバックの元になったイベントです。reason: 値は"toggle"、"blur"、"mouseLeave"、"escapeKeyDown"のいずれかです。 |
+| onOpen | func | \- | コンポーネントが開くよう求めたときに呼ばれるコールバックです。シグネチャ:function(event: object, reason: string) => voidevent: コールバックの元になったイベントです。reason: 値は"toggle"、"focus"、"mouseEnter"のいずれかです。 |
+| open | bool | \- | trueの場合、コンポーネントが表示されます。 |
+| openIcon | node | \- | SpeedDialが開いているときに、SpeedDialのFabに表示するアイコンです。 |
+| slotProps | { root?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { root?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| transitionDuration | number\| { appear?: number, enter?: number, exit?: number } | { enter: theme.transitions.duration.enteringScreen, exit: theme.transitions.duration.leavingScreen, } | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiSpeedDial`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiSpeedDial-root | 'div' | ルートのスロットをレンダーするコンポーネントです。 |
+| transition |  | Zoom | トランジションをレンダーするコンポーネントです。[このガイドに沿って](https://mui.com/material-ui/transitions/#transition-slots)、このコンポーネントの要件を確かめてください。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiSpeedDial-actions | actions | actions（子要素のラッパー）要素に適用されるスタイルです。 |
+| .MuiSpeedDial-actionsClosed | actionsClosed | open={false}の場合に、actions（子要素のラッパー）要素に適用されるスタイルです。 |
+| .MuiSpeedDial-directionDown | directionDown | direction="down"の場合に、ルート要素に適用されるスタイルです |
+| .MuiSpeedDial-directionLeft | directionLeft | direction="left"の場合に、ルート要素に適用されるスタイルです |
+| .MuiSpeedDial-directionRight | directionRight | direction="right"の場合に、ルート要素に適用されるスタイルです |
+| .MuiSpeedDial-directionUp | directionUp | direction="up"の場合に、ルート要素に適用されるスタイルです |
+| .MuiSpeedDial-fab | fab | Fabコンポーネントに適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/SpeedDial/SpeedDial.js)を見ることを検討してください。
+
+## SpeedDialAction API
+
+ReactのSpeedDialActionコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Speed Dial](#%E3%82%B9%E3%83%94%E3%83%BC%E3%83%89%E3%83%80%E3%82%A4%E3%83%A4%E3%83%AB%EF%BC%88speed-dial%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+// or
+import { SpeedDialAction } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[Tooltip](https://mui.com/material-ui/api/tooltip/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-2)を参照してください。 |
+| delay | number | 0 | トランジションの遅延を加え、一連のSpeedDialActionsを順にアニメーションさせられるようにします。 |
+| icon | node | \- | SpeedDialのFabに表示するアイコンです。 |
+| id | string | \- | このpropはアクセシビリティのロジックの実装に使います。このpropを指定しない場合は、ランダムに生成したidを使います。 |
+| open | bool | \- | trueの場合、コンポーネントが表示されます。 |
+| slotProps | { fab?: func\| object, staticTooltip?: func\| object, staticTooltipLabel?: func\| object, tooltip?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { fab?: elementType, staticTooltip?: elementType, staticTooltipLabel?: elementType, tooltip?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、SpeedDialActionでも[Tooltip](https://mui.com/material-ui/api/tooltip/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiSpeedDialAction`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| fab | .MuiSpeedDialAction-fab | Fab | fabを描画するコンポーネントです。 |
+| tooltip |  | Tooltip | ツールチップを描画するコンポーネントです。 |
+| staticTooltip | .MuiSpeedDialAction-staticTooltip | 'span' | 常に表示するツールチップを描画するコンポーネントです。 |
+| staticTooltipLabel | .MuiSpeedDialAction-staticTooltipLabel | 'span' | 常に表示するツールチップのラベルを描画するコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiSpeedDialAction-fabClosed | fabClosed | open={false}の場合に、Fabコンポーネントに適用されるスタイルです。 |
+| .MuiSpeedDialAction-staticTooltipClosed | staticTooltipClosed | slotProps.tooltip.openがtrueで、openがfalseの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSpeedDialAction-tooltipPlacementBottom | tooltipPlacementBottom | slotProps.tooltip.openがtrueで、slotProps.tooltip.placementが"bottom"を含む場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSpeedDialAction-tooltipPlacementLeft | tooltipPlacementLeft | slotProps.tooltip.openがtrueで、slotProps.tooltip.placementが"left"を含む場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSpeedDialAction-tooltipPlacementRight | tooltipPlacementRight | slotProps.tooltip.openがtrueで、slotProps.tooltip.placementが"right"を含む場合に、ルート要素に適用されるスタイルです。 |
+| .MuiSpeedDialAction-tooltipPlacementTop | tooltipPlacementTop | slotProps.tooltip.openがtrueで、slotProps.tooltip.placementが"top"を含む場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/SpeedDialAction/SpeedDialAction.js)を見ることを検討してください。
+
+## SpeedDialIcon API
+
+ReactのSpeedDialIconコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Speed Dial](#%E3%82%B9%E3%83%94%E3%83%BC%E3%83%89%E3%83%80%E3%82%A4%E3%83%A4%E3%83%AB%EF%BC%88speed-dial%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import SpeedDialIcon from '@mui/material/SpeedDialIcon';
+// or
+import { SpeedDialIcon } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-3)を参照してください。 |
+| icon | node | 表示するアイコンです。 |
+| openIcon | node | SpeedDialが開いているときに、SpeedDialのフローティングアクションボタンに表示するアイコンです。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiSpeedDialIcon`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiSpeedDialIcon-icon | icon | アイコンのコンポーネントに適用されるスタイルです。 |
+| .MuiSpeedDialIcon-iconOpen | iconOpen | open={true}の場合に、アイコンのコンポーネントに適用されるスタイルです。 |
+| .MuiSpeedDialIcon-iconWithOpenIconOpen | iconWithOpenIconOpen | openIconが渡され、かつopen={true}の場合に、アイコンに適用されるスタイルです。 |
+| .MuiSpeedDialIcon-openIcon | openIcon | openIconが渡された場合に、openIconに適用されるスタイルです。 |
+| .MuiSpeedDialIcon-openIconOpen | openIconOpen | openIconが渡され、かつopen={true}の場合に、openIconに適用されるスタイルです。 |
+| .MuiSpeedDialIcon-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/SpeedDialIcon/SpeedDialIcon.js)を見ることを検討してください。
+
+## Step API
+
+ReactのStepコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stepper](https://mui.com/material-ui/react-stepper/)
+
+### インポート（Import）
+```jsx
+import Step from '@mui/material/Step';
+// or
+import { Step } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| active | bool | \- | ステップをアクティブにします。子のコンポーネントに渡されます。 |
+| children | node | \- | StepLabel、StepContentのような、Stepのサブコンポーネントにしてください。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-4)を参照してください。 |
+| completed | bool | \- | ステップを完了として示します。子のコンポーネントに渡されます。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| disabled | bool | \- | trueの場合、ステップを無効にします。StepButtonがStepの子要素なら、そのボタンも無効になります。子のコンポーネントに渡されます。 |
+| expanded | bool | false | ステップを展開します。 |
+| index | integer | \- | ステップの位置です。既定では、親のStepperコンポーネントから受け継いだ値になります。 |
+| last | bool | \- | trueの場合、Stepを最後のステップとして表示します。このpropの既定値は、親のStepperコンポーネントから引き継いだ値です。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiStep`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-completed |  | completed={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiStep-alternativeLabel | alternativeLabel | alternativeLabel={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiStep-horizontal | horizontal | orientation="horizontal"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiStep-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiStep-vertical | vertical | orientation="vertical"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Step/Step.js)を見ることを検討してください。
+
+## StepButton API
+
+ReactのStepButtonコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stepper](https://mui.com/material-ui/react-stepper/)
+
+### インポート（Import）
+```jsx
+import StepButton from '@mui/material/StepButton';
+// or
+import { StepButton } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[ButtonBase](https://mui.com/material-ui/api/button-base/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | StepLabel、またはStepLabelの子要素として中に置くノードを指定できます。 |
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-5)を参照してください。 |
+| icon | node | ステップのラベルが表示するアイコンです。 |
+| optional | node | 表示する任意のノードです。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、StepButtonでも[ButtonBase](https://mui.com/material-ui/api/button-base/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiStepButton`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiStepButton-horizontal | horizontal | orientation="horizontal"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiStepButton-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiStepButton-touchRipple | touchRipple | ButtonBaseのtouch-rippleに適用されるスタイルです。 |
+| .MuiStepButton-vertical | vertical | orientation="vertical"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/StepButton/StepButton.js)を見ることを検討してください。
+
+## StepConnector API
+
+ReactのStepConnectorコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stepper](https://mui.com/material-ui/react-stepper/)
+
+### インポート（Import）
+```jsx
+import StepConnector from '@mui/material/StepConnector';
+// or
+import { StepConnector } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-6)を参照してください。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiStepConnector`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-active |  | active={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-completed |  | completed={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiStepConnector-alternativeLabel | alternativeLabel | alternativeLabel={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiStepConnector-horizontal | horizontal | orientation="horizontal"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiStepConnector-line | line | line要素に適用されるスタイルです。 |
+| .MuiStepConnector-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiStepConnector-vertical | vertical | orientation="vertical"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/StepConnector/StepConnector.js)を見ることを検討してください。
+
+## StepContent API
+
+ReactのStepContentコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stepper](https://mui.com/material-ui/react-stepper/)
+
+### インポート（Import）
+```jsx
+import StepContent from '@mui/material/StepContent';
+// or
+import { StepContent } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-7)を参照してください。 |
+| slotProps | { transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| transitionDuration | 'auto'\| number\| { appear?: number, enter?: number, exit?: number } | 'auto' | 内容が展開するトランジションの長さを調整します。トランジションのコンポーネントにpropとして渡されます。'auto'にすると、高さに応じてトランジションの時間を自動で計算します。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiStepContent`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| transition | .MuiStepContent-transition | Collapse | transitionスロットを描画するコンポーネントです。このコンポーネントに求められる条件は[このガイド](https://mui.com/material-ui/transitions/#transition-slots)を参照してください。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiStepContent-last | last | last={true}の場合（Stepが制御します）に、ルート要素に適用されるスタイルです。 |
+| .MuiStepContent-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/StepContent/StepContent.js)を見ることを検討してください。
+
+## StepIcon API
+
+ReactのStepIconコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stepper](https://mui.com/material-ui/react-stepper/)
+
+### インポート（Import）
+```jsx
+import StepIcon from '@mui/material/StepIcon';
+// or
+import { StepIcon } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[SvgIcon](https://mui.com/material-ui/api/svg-icon/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| active | bool | false | このステップがアクティブかどうかです。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-8)を参照してください。 |
+| completed | bool | false | ステップを完了として示します。子のコンポーネントに渡されます。 |
+| error | bool | false | trueの場合、ステップを失敗として示します。 |
+| icon | node | \- | ステップのアイコンに表示するラベルです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、StepIconでも[SvgIcon](https://mui.com/material-ui/api/svg-icon/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiStepIcon`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-active |  | active={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-completed |  | completed={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-error |  | error={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiStepIcon-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiStepIcon-text | text | SVGのtext要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/StepIcon/StepIcon.js)を見ることを検討してください。
+
+## StepLabel API
+
+ReactのStepLabelコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Stepper](https://mui.com/material-ui/react-stepper/)
+
+### インポート（Import）
+```jsx
+import StepLabel from '@mui/material/StepLabel';
+// or
+import { StepLabel } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | ほとんどの場合は、ラベルの題を入れた文字列になります。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-9)を参照してください。 |
+| error | bool | false | trueの場合、ステップを失敗として示します。 |
+| icon | node | \- | ステップのアイコンの既定のラベルを上書きします。 |
+| optional | node | \- | 表示する任意のノードです。 |
+| slotProps | { label?: func\| object, root?: func\| object, stepIcon?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { label?: elementType, root?: elementType, stepIcon?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiStepLabel`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiStepLabel-root | span | ルートをレンダーするコンポーネントです。 |
+| label | .MuiStepLabel-label | span | ラベルをレンダーするコンポーネントです。 |
+| stepIcon |  |  | [StepIcon](https://mui.com/material-ui/api/step-icon/)の代わりに描画するコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-active |  | active={true}の場合に、label要素に適用される状態のクラスです。 |
+| .Mui-completed |  | completed={true}の場合に、label要素に適用される状態のクラスです。 |
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素とlabel要素に適用される状態のクラスです。 |
+| .Mui-error |  | error={true}の場合に、ルート要素とlabel要素に適用される状態のクラスです。 |
+| .MuiStepLabel-alternativeLabel | alternativeLabel | alternativeLabel={true}の場合に、ルートとアイコンのコンテナとラベルに適用される状態のクラスです。 |
+| .MuiStepLabel-horizontal | horizontal | orientation="horizontal"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiStepLabel-iconContainer | iconContainer | アイコンのコンテナの要素に適用されるスタイルです。 |
+| .MuiStepLabel-labelContainer | labelContainer | ラベルと任意の表示（optional）を包むコンテナの要素に適用されるスタイルです。 |
+| .MuiStepLabel-vertical | vertical | orientation="vertical"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/StepLabel/StepLabel.js)を見ることを検討してください。

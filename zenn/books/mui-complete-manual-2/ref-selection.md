@@ -1,12 +1,13 @@
 ---
-title: "部品：Checkbox・Radio Group・Switch（1/5）"
+title: "部品：Checkbox・Radio Group・Switch（1/2）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので5章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Checkbox](https://mui.com/material-ui/react-checkbox/)
+- [Radio Group](https://mui.com/material-ui/react-radio-button/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # チェックボックス（Checkbox）
@@ -29,9 +30,7 @@ title: "部品：Checkbox・Radio Group・Switch（1/5）"
 
 デモ「Checkboxes」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#basic-checkboxes)）
 
-```html-embed
-<div class="mui-demo"><div><span class="Mui-checked x0"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="x0"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="Mui-disabled x0"><input disabled="" data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="Mui-checked Mui-disabled x0"><input disabled="" data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x1{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x2{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0.Mui-checked{color:var(--mui-palette-primary-main)}.x0.Mui-disabled{color:var(--mui-palette-action-disabled)}</style>
-```
+![デモ「Checkboxes」の画面](/images/mui-complete-manual/components/checkboxes/Checkboxes.png =700x)
 
 ```tsx
 <Checkbox {...label} defaultChecked />
@@ -65,9 +64,7 @@ export default function Checkboxes() {
 
 デモ「CheckboxLabels」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#label)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><label class="x1"><span class="Mui-checked x2"><input data-indeterminate="false" class="x3" type="checkbox" checked="" style=""><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="MuiFormControlLabel-label x5">Label</span></label><label class="x1"><span class="x2"><input required="" data-indeterminate="false" class="x3" type="checkbox" style=""><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><div><span class="MuiFormControlLabel-label x5">Required</span><span aria-hidden="true"> *</span></div></label><label class="Mui-disabled x1"><span class="Mui-disabled x2"><input disabled="" data-indeterminate="false" class="x3" type="checkbox" style=""><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="MuiFormControlLabel-label Mui-disabled x5">Disabled</span></label></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:flex;flex-direction:column;flex-wrap:wrap}.x1,.x2{display:inline-flex;align-items:center}.x1{vertical-align:middle;margin-left:-11px;margin-right:16px}.x2{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x3{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x5{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1 .MuiFormControlLabel-label.Mui-disabled{color:var(--mui-palette-text-disabled)}.x2.Mui-checked{color:var(--mui-palette-primary-main)}.x2.Mui-disabled{color:var(--mui-palette-action-disabled)}</style>
-```
+![デモ「CheckboxLabels」の画面](/images/mui-complete-manual/components/checkboxes/CheckboxLabels.png =700x)
 
 ```tsx
 <FormGroup>
@@ -101,9 +98,7 @@ export default function CheckboxLabels() {
 
 デモ「SizeCheckboxes」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#size)）
 
-```html-embed
-<div class="mui-demo"><div><span class="Mui-checked x0"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="MuiSvgIcon-root x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="Mui-checked x0"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="MuiSvgIcon-root x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="Mui-checked x4"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="MuiSvgIcon-root x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x4{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x1{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x2,.x3{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor}.x2{font-size:1.25rem}.x3{font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0.Mui-checked{color:var(--mui-palette-primary-main)}.x4.Mui-checked{color:var(--mui-palette-primary-main)}.x4 .MuiSvgIcon-root{font-size:28px}</style>
-```
+![デモ「SizeCheckboxes」の画面](/images/mui-complete-manual/components/checkboxes/SizeCheckboxes.png =700x)
 
 ```tsx
 <Checkbox {...label} defaultChecked size="small" />
@@ -141,9 +136,7 @@ export default function SizeCheckboxes() {
 
 デモ「ColorCheckboxes」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#color)）
 
-```html-embed
-<div class="mui-demo"><div><span class="Mui-checked x0"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="Mui-checked x3"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="Mui-checked x4"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="Mui-checked x5"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="Mui-checked x6"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" checked="" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-secondary-main:#9c27b0;--mui-palette-success-main:#2e7d32;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-secondary-main:#ce93d8;--mui-palette-success-main:#66bb6a;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x3,.x4,.x5,.x6{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x6{color:#ad1457}.x1{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x2{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0.Mui-checked{color:var(--mui-palette-primary-main)}.x3.Mui-checked{color:var(--mui-palette-secondary-main)}.x4.Mui-checked{color:var(--mui-palette-success-main)}.x6.Mui-checked{color:var(--mui-palette-primary-main)}.x6.Mui-checked{color:#d81b60}</style>
-```
+![デモ「ColorCheckboxes」の画面](/images/mui-complete-manual/components/checkboxes/ColorCheckboxes.png =700x)
 
 ```tsx
 <Checkbox {...label} defaultChecked />
@@ -196,9 +189,7 @@ export default function ColorCheckboxes() {
 
 デモ「IconCheckboxes」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#icon)）
 
-```html-embed
-<div class="mui-demo"><div><span class="x0"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3m-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05"></path></svg></span><span class="x0"><input data-indeterminate="false" aria-label="Checkbox demo" class="x1" type="checkbox" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2m0 15-5-2.18L7 18V5h10z"></path></svg></span></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x1{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x2{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「IconCheckboxes」の画面](/images/mui-complete-manual/components/checkboxes/IconCheckboxes.png =700x)
 
 ```tsx
 <Checkbox {...label} icon={<FavoriteBorder />} checkedIcon={<Favorite />} />
@@ -240,9 +231,7 @@ export default function IconCheckboxes() {
 
 デモ「ControlledCheckbox」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#controlled)）
 
-```html-embed
-<div class="mui-demo"><span class="Mui-checked x0"><input data-indeterminate="false" aria-label="controlled" class="x1" type="checkbox" checked="" style=""><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x1{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x2{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0.Mui-checked{color:var(--mui-palette-primary-main)}</style>
-```
+![デモ「ControlledCheckbox」の画面](/images/mui-complete-manual/components/checkboxes/ControlledCheckbox.png =700x)
 
 ```tsx
 <Checkbox
@@ -287,9 +276,7 @@ export default function ControlledCheckbox() {
 
 デモ「IndeterminateCheckbox」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#indeterminate)）
 
-```html-embed
-<div class="mui-demo"><div><label class="x0"><span class="MuiCheckbox-indeterminate MuiCheckbox-indeterminate MuiCheckbox-indeterminate x1"><input data-indeterminate="true" class="x2" type="checkbox" style=""><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"></path></svg></span><span class="x4">Parent</span></label><div class="x5"><label class="x0"><span class="Mui-checked x1"><input data-indeterminate="false" class="x2" type="checkbox" checked="" style=""><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="x4">Child 1</span></label><label class="x0"><span class="x1"><input data-indeterminate="false" class="x2" type="checkbox" style=""><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="x4">Child 2</span></label></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:inline-flex;align-items:center}.x0{vertical-align:middle;margin-left:-11px;margin-right:16px}.x1{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x2{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x3{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x5{display:flex;flex-direction:column;margin-left:calc(3 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1.Mui-checked,.x1.MuiCheckbox-indeterminate{color:var(--mui-palette-primary-main)}</style>
-```
+![デモ「IndeterminateCheckbox」の画面](/images/mui-complete-manual/components/checkboxes/IndeterminateCheckbox.png =700x)
 
 ```tsx
 <FormControlLabel
@@ -373,9 +360,7 @@ export default function IndeterminateCheckbox() {
 
 デモ「CheckboxesGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#formgroup)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><fieldset class="x1"><legend class="x2">Assign responsibility</legend><div class="x3"><label class="x4"><span class="Mui-checked x5"><input data-indeterminate="false" class="x6" type="checkbox" checked="" style=""><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="x8">Gilad Gray</span></label><label class="x4"><span class="x5"><input data-indeterminate="false" class="x6" type="checkbox" style=""><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="x8">Jason Killian</span></label><label class="x4"><span class="x5"><input data-indeterminate="false" class="x6" type="checkbox" style=""><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="x8">Antoine Llorca</span></label></div><p class="x9">Be careful</p></fieldset><fieldset class="x1"><legend class="Mui-error x2">Pick two<span aria-hidden="true" class="Mui-error xa"> *</span></legend><div class="Mui-error x3"><label class="Mui-error x4"><span class="Mui-checked x5"><input data-indeterminate="false" class="x6" type="checkbox" checked="" style=""><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span><span class="x8">Gilad Gray</span></label><label class="Mui-error x4"><span class="x5"><input data-indeterminate="false" class="x6" type="checkbox" style=""><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="x8">Jason Killian</span></label><label class="Mui-error x4"><span class="x5"><input data-indeterminate="false" class="x6" type="checkbox" style=""><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="x8">Antoine Llorca</span></label></div><p class="Mui-error x9">You can display an error</p></fieldset></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-error-main:#d32f2f;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-error-main:#f44336;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x3{display:flex}.x3{flex-direction:column;flex-wrap:wrap}.x1,.x4,.x5{display:inline-flex}.x1{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top;margin:calc(3 * var(--mui-spacing))}.x4,.x5{align-items:center}.x4{vertical-align:middle;margin-left:-11px;margin-right:16px}.x5{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x2,.x9{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x2{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative}.x9{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;text-align:left;margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0}.x6{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x7{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2.Mui-error{color:var(--mui-palette-error-main)}.x5.Mui-checked{color:var(--mui-palette-primary-main)}.x9.Mui-error{color:var(--mui-palette-error-main)}.xa.Mui-error{color:var(--mui-palette-error-main)}</style>
-```
+![デモ「CheckboxesGroup」の画面](/images/mui-complete-manual/components/checkboxes/CheckboxesGroup.png =700x)
 
 :::details CheckboxesGroup.tsx（コード、85行）
 ```tsx:CheckboxesGroup.tsx
@@ -473,9 +458,7 @@ export default function CheckboxesGroup() {
 
 デモ「FormControlLabelPosition」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#label-placement)）
 
-```html-embed
-<div class="mui-demo"><fieldset class="x0"><legend class="x1">Label placement</legend><div class="x2" aria-label="position"><label class="x3"><span class="x4"><input data-indeterminate="false" class="x5" type="checkbox" style=""><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="x7">Bottom</span></label><label class="x8"><span class="x4"><input data-indeterminate="false" class="x5" type="checkbox" style=""><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="x7">End</span></label></div></fieldset></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x8,.x3,.x4{display:inline-flex}.x0{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.x8,.x3,.x4{align-items:center}.x8,.x3{vertical-align:middle;margin-left:-11px;margin-right:16px}.x3{flex-direction:column;margin-left:16px}.x4{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x1{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative}.x2{display:flex;flex-direction:column;flex-wrap:wrap;flex-direction:row}.x5{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x6{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「FormControlLabelPosition」の画面](/images/mui-complete-manual/components/checkboxes/FormControlLabelPosition.png =700x)
 
 ```tsx:FormControlLabelPosition.tsx
 import Checkbox from '@mui/material/Checkbox';
@@ -505,4 +488,843 @@ export default function FormControlLabelPosition() {
     </FormControl>
   );
 }
+```
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例を示します。詳しくは[上書きのドキュメントのページ](https://mui.com/material-ui/customization/how-to-customize/)を見てください。
+
+デモ「CustomizedCheckbox」（[公式サイトで動きを見る](https://mui.com/material-ui/react-checkbox/#customization)）
+
+![デモ「CustomizedCheckbox」の画面](/images/mui-complete-manual/components/checkboxes/CustomizedCheckbox.png =700x)
+
+```tsx
+<BpCheckbox />
+<BpCheckbox defaultChecked />
+<BpCheckbox disabled />
+```
+
+:::details CustomizedCheckbox.tsx（コードの全体、77行）
+```tsx:CustomizedCheckbox.tsx
+import { styled } from '@mui/material/styles';
+import type { CheckboxProps } from '@mui/material/Checkbox';
+import Checkbox from '@mui/material/Checkbox';
+
+const BpIcon = styled('span')(({ theme }) => ({
+  borderRadius: 3,
+  width: 16,
+  height: 16,
+  boxShadow: 'inset 0 0 0 1px rgba(16,22,26,.2), inset 0 -1px 0 rgba(16,22,26,.1)',
+  backgroundColor: '#f5f8fa',
+  backgroundImage: 'linear-gradient(180deg,hsla(0,0%,100%,.8),hsla(0,0%,100%,0))',
+  '.Mui-focusVisible &': {
+    outline: '2px auto rgba(19,124,189,.6)',
+    outlineOffset: 2,
+  },
+  'input:hover ~ &': {
+    backgroundColor: '#ebf1f5',
+    ...theme.applyStyles('dark', {
+      backgroundColor: '#30404d',
+    }),
+  },
+  'input:disabled ~ &': {
+    boxShadow: 'none',
+    background: 'rgba(206,217,224,.5)',
+    ...theme.applyStyles('dark', {
+      background: 'rgba(57,75,89,.5)',
+    }),
+  },
+  ...theme.applyStyles('dark', {
+    boxShadow: '0 0 0 1px rgb(16 22 26 / 40%)',
+    backgroundColor: '#394b59',
+    backgroundImage: 'linear-gradient(180deg,hsla(0,0%,100%,.05),hsla(0,0%,100%,0))',
+  }),
+}));
+
+const BpCheckedIcon = styled(BpIcon)({
+  backgroundColor: '#137cbd',
+  backgroundImage: 'linear-gradient(180deg,hsla(0,0%,100%,.1),hsla(0,0%,100%,0))',
+  '&::before': {
+    display: 'block',
+    width: 16,
+    height: 16,
+    backgroundImage:
+      "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath" +
+      " fill-rule='evenodd' clip-rule='evenodd' d='M12 5c-.28 0-.53.11-.71.29L7 9.59l-2.29-2.3a1.003 " +
+      "1.003 0 00-1.42 1.42l3 3c.18.18.43.29.71.29s.53-.11.71-.29l5-5A1.003 1.003 0 0012 5z' fill='%23fff'/%3E%3C/svg%3E\")",
+    content: '""',
+  },
+  'input:hover ~ &': {
+    backgroundColor: '#106ba3',
+  },
+});
+
+// Inspired by blueprintjs
+function BpCheckbox(props: CheckboxProps) {
+  return (
+    <Checkbox
+      sx={{ '&:hover': { bgcolor: 'transparent' } }}
+      disableRipple
+      color="default"
+      checkedIcon={<BpCheckedIcon />}
+      icon={<BpIcon />}
+      slotProps={{ input: { 'aria-label': 'Checkbox demo' } }}
+      {...props}
+    />
+  );
+}
+
+export default function CustomizedCheckbox() {
+  return (
+    <div>
+      <BpCheckbox />
+      <BpCheckbox defaultChecked />
+      <BpCheckbox disabled />
+    </div>
+  );
+}
+```
+:::
+
+着想を得たい場合は、[MUI Treasuryのカスタマイズの例](https://mui-treasury.com/primitive/checkbox)を見てください。
+
+## 使いどころ（When to use）
+
+- [チェックボックスとラジオボタンの比較](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/)
+- [チェックボックスとスイッチの比較](https://uxplanet.org/checkbox-vs-toggle-switch-7fc6e83f10b8)
+
+## アクセシビリティ（Accessibility）
+
+（WAI-ARIA: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/）
+
+- すべてのフォームのコントロールにはラベルが必要です。ラジオボタン、チェックボックス、スイッチも同じです。ほとんどの場合、`<label>`要素（[FormControlLabel](https://mui.com/material-ui/api/form-control-label/)）を使ってラベルを付けます。
+- ラベルを使えない場合は、inputのコンポーネントに直接属性を付ける必要があります。この場合は、追加の属性（たとえば`aria-label`、`aria-labelledby`、`title`）を`slotProps.input` propで設定できます。
+
+```jsx
+<Checkbox
+  value="checkedA"
+  slotProps={{
+    input: { 'aria-label': 'Checkbox A' },
+  }}
+/>
+```
+
+# ラジオグループ（Radio Group）
+
+Radio Groupを使うと、利用者は選択肢の集まりから1つを選べます。
+
+利用者がすべての選択肢を見る必要があるときは、ラジオボタンを使います。選択肢をたたんでおけるなら、場所を取らない[Selectコンポーネント](https://mui.com/material-ui/react-select/)を使うことを検討してください。
+
+ラジオボタンでは、最もよく使われる選択肢を既定で選んでおくべきです。
+
+:::message
+【この本の注釈】このページの要点
+- `RadioGroup`は`Radio`をまとめるラッパーで、扱いやすいAPIとグループのキーボード操作を備えます
+- 横に並べるには`row`、制御するには`value`と`onChange`を使います
+- ラベルの位置は`FormControlLabel`の`labelPlacement`で変えます
+- `useRadioGroup()`フックで、親のラジオグループのコンテキストの値を読めます
+- ラベルを置けないときは、`slotProps.input`で`aria-label`などを入力要素に付けます
+:::
+
+## ラジオグループ（Radio group）
+
+`RadioGroup`は、`Radio`コンポーネントをまとめるのに役立つラッパーです。扱いやすいAPIと、グループの適切なキーボードのアクセシビリティを備えます。
+
+デモ「RadioButtonsGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#radio-group)）
+
+![デモ「RadioButtonsGroup」の画面](/images/mui-complete-manual/components/radio-buttons/RadioButtonsGroup.png =700x)
+
+```tsx
+<FormControl component="fieldset">
+  <FormLabel component="legend" id={`${id}-label`}>
+    Gender
+  </FormLabel>
+  <RadioGroup
+    aria-labelledby={`${id}-label`}
+    defaultValue="female"
+    name="radio-buttons-group"
+  >
+    <FormControlLabel value="female" control={<Radio />} label="Female" />
+    <FormControlLabel value="male" control={<Radio />} label="Male" />
+    <FormControlLabel value="other" control={<Radio />} label="Other" />
+  </RadioGroup>
+</FormControl>
+```
+
+:::details RadioButtonsGroup.tsx（コードの全体、26行）
+```tsx:RadioButtonsGroup.tsx
+import * as React from 'react';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+
+export default function RadioButtonsGroup() {
+  const id = React.useId();
+  return (
+    <FormControl component="fieldset">
+      <FormLabel component="legend" id={`${id}-label`}>
+        Gender
+      </FormLabel>
+      <RadioGroup
+        aria-labelledby={`${id}-label`}
+        defaultValue="female"
+        name="radio-buttons-group"
+      >
+        <FormControlLabel value="female" control={<Radio />} label="Female" />
+        <FormControlLabel value="male" control={<Radio />} label="Male" />
+        <FormControlLabel value="other" control={<Radio />} label="Other" />
+      </RadioGroup>
+    </FormControl>
+  );
+}
+```
+:::
+
+### 向き（Direction）
+
+ボタンを横に並べるには、`row` propを設定します。
+
+デモ「RowRadioButtonsGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#direction)）
+
+![デモ「RowRadioButtonsGroup」の画面](/images/mui-complete-manual/components/radio-buttons/RowRadioButtonsGroup.png =700x)
+
+```tsx
+<FormControl component="fieldset">
+  <FormLabel component="legend" id={`${id}-label`}>
+    Gender
+  </FormLabel>
+  <RadioGroup row aria-labelledby={`${id}-label`} name="row-radio-buttons-group">
+    <FormControlLabel value="female" control={<Radio />} label="Female" />
+    <FormControlLabel value="male" control={<Radio />} label="Male" />
+    <FormControlLabel value="other" control={<Radio />} label="Other" />
+    <FormControlLabel
+      value="disabled"
+      disabled
+      control={<Radio />}
+      label="other"
+    />
+  </RadioGroup>
+</FormControl>
+```
+
+:::details RowRadioButtonsGroup.tsx（コードの全体、28行）
+```tsx:RowRadioButtonsGroup.tsx
+import * as React from 'react';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+
+export default function RowRadioButtonsGroup() {
+  const id = React.useId();
+  return (
+    <FormControl component="fieldset">
+      <FormLabel component="legend" id={`${id}-label`}>
+        Gender
+      </FormLabel>
+      <RadioGroup row aria-labelledby={`${id}-label`} name="row-radio-buttons-group">
+        <FormControlLabel value="female" control={<Radio />} label="Female" />
+        <FormControlLabel value="male" control={<Radio />} label="Male" />
+        <FormControlLabel value="other" control={<Radio />} label="Other" />
+        <FormControlLabel
+          value="disabled"
+          disabled
+          control={<Radio />}
+          label="other"
+        />
+      </RadioGroup>
+    </FormControl>
+  );
+}
+```
+:::
+
+### 制御する（Controlled）
+
+`value`と`onChange`のpropsで、ラジオを制御できます。
+
+デモ「ControlledRadioButtonsGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#controlled)）
+
+![デモ「ControlledRadioButtonsGroup」の画面](/images/mui-complete-manual/components/radio-buttons/ControlledRadioButtonsGroup.png =700x)
+
+```tsx
+<FormControl component="fieldset">
+  <FormLabel component="legend" id={`${id}-label`}>
+    Gender
+  </FormLabel>
+  <RadioGroup
+    aria-labelledby={`${id}-label`}
+    name="controlled-radio-buttons-group"
+    value={value}
+    onChange={handleChange}
+  >
+    <FormControlLabel value="female" control={<Radio />} label="Female" />
+    <FormControlLabel value="male" control={<Radio />} label="Male" />
+  </RadioGroup>
+</FormControl>
+```
+
+:::details ControlledRadioButtonsGroup.tsx（コードの全体、32行）
+```tsx:ControlledRadioButtonsGroup.tsx
+import * as React from 'react';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+
+export default function ControlledRadioButtonsGroup() {
+  const id = React.useId();
+  const [value, setValue] = React.useState('female');
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setValue((event.target as HTMLInputElement).value);
+  };
+
+  return (
+    <FormControl component="fieldset">
+      <FormLabel component="legend" id={`${id}-label`}>
+        Gender
+      </FormLabel>
+      <RadioGroup
+        aria-labelledby={`${id}-label`}
+        name="controlled-radio-buttons-group"
+        value={value}
+        onChange={handleChange}
+      >
+        <FormControlLabel value="female" control={<Radio />} label="Female" />
+        <FormControlLabel value="male" control={<Radio />} label="Male" />
+      </RadioGroup>
+    </FormControl>
+  );
+}
+```
+:::
+
+## 単独のラジオボタン（Standalone radio buttons）
+
+`Radio`は、RadioGroupのラッパーを使わずに単独でも使えます。
+
+デモ「RadioButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#standalone-radio-buttons)）
+
+![デモ「RadioButtons」の画面](/images/mui-complete-manual/components/radio-buttons/RadioButtons.png =700x)
+
+```tsx
+<Radio
+  checked={selectedValue === 'a'}
+  onChange={handleChange}
+  value="a"
+  name="radio-buttons"
+  slotProps={{ input: { 'aria-label': 'A' } }}
+/>
+<Radio
+  checked={selectedValue === 'b'}
+  onChange={handleChange}
+  value="b"
+  name="radio-buttons"
+  slotProps={{ input: { 'aria-label': 'B' } }}
+/>
+```
+
+:::details RadioButtons.tsx（コードの全体、29行）
+```tsx:RadioButtons.tsx
+import * as React from 'react';
+import Radio from '@mui/material/Radio';
+
+export default function RadioButtons() {
+  const [selectedValue, setSelectedValue] = React.useState('a');
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSelectedValue(event.target.value);
+  };
+
+  return (
+    <div>
+      <Radio
+        checked={selectedValue === 'a'}
+        onChange={handleChange}
+        value="a"
+        name="radio-buttons"
+        slotProps={{ input: { 'aria-label': 'A' } }}
+      />
+      <Radio
+        checked={selectedValue === 'b'}
+        onChange={handleChange}
+        value="b"
+        name="radio-buttons"
+        slotProps={{ input: { 'aria-label': 'B' } }}
+      />
+    </div>
+  );
+}
+```
+:::
+
+## 大きさ（Size）
+
+ラジオの大きさを変えるには、`size` propを使うか、SVGのアイコンのフォントの大きさをカスタマイズします。
+
+デモ「SizeRadioButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#size)）
+
+![デモ「SizeRadioButtons」の画面](/images/mui-complete-manual/components/radio-buttons/SizeRadioButtons.png =700x)
+
+```tsx
+<Radio {...controlProps('a')} size="small" />
+<Radio {...controlProps('b')} />
+<Radio
+  {...controlProps('c')}
+  sx={{
+    '& .MuiSvgIcon-root': {
+      fontSize: 28,
+    },
+  }}
+/>
+```
+
+:::details SizeRadioButtons.tsx（コードの全体、32行）
+```tsx:SizeRadioButtons.tsx
+import * as React from 'react';
+import Radio from '@mui/material/Radio';
+
+export default function SizeRadioButtons() {
+  const [selectedValue, setSelectedValue] = React.useState('a');
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSelectedValue(event.target.value);
+  };
+
+  const controlProps = (item: string) => ({
+    checked: selectedValue === item,
+    onChange: handleChange,
+    value: item,
+    name: 'size-radio-button-demo',
+    slotProps: { input: { 'aria-label': item } },
+  });
+
+  return (
+    <div>
+      <Radio {...controlProps('a')} size="small" />
+      <Radio {...controlProps('b')} />
+      <Radio
+        {...controlProps('c')}
+        sx={{
+          '& .MuiSvgIcon-root': {
+            fontSize: 28,
+          },
+        }}
+      />
+    </div>
+  );
+}
+```
+:::
+
+## 色（Color）
+
+デモ「ColorRadioButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#color)）
+
+![デモ「ColorRadioButtons」の画面](/images/mui-complete-manual/components/radio-buttons/ColorRadioButtons.png =700x)
+
+```tsx
+<Radio {...controlProps('a')} />
+<Radio {...controlProps('b')} color="secondary" />
+<Radio {...controlProps('c')} color="success" />
+<Radio {...controlProps('d')} color="default" />
+<Radio
+  {...controlProps('e')}
+  sx={{
+    color: pink[800],
+    '&.Mui-checked': {
+      color: pink[600],
+    },
+  }}
+/>
+```
+
+:::details ColorRadioButtons.tsx（コードの全体、37行）
+```tsx:ColorRadioButtons.tsx
+import * as React from 'react';
+import { pink } from '@mui/material/colors';
+import Radio from '@mui/material/Radio';
+
+export default function ColorRadioButtons() {
+  const [selectedValue, setSelectedValue] = React.useState('a');
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSelectedValue(event.target.value);
+  };
+
+  const controlProps = (item: string) => ({
+    checked: selectedValue === item,
+    onChange: handleChange,
+    value: item,
+    name: 'color-radio-button-demo',
+    slotProps: { input: { 'aria-label': item } },
+  });
+
+  return (
+    <div>
+      <Radio {...controlProps('a')} />
+      <Radio {...controlProps('b')} color="secondary" />
+      <Radio {...controlProps('c')} color="success" />
+      <Radio {...controlProps('d')} color="default" />
+      <Radio
+        {...controlProps('e')}
+        sx={{
+          color: pink[800],
+          '&.Mui-checked': {
+            color: pink[600],
+          },
+        }}
+      />
+    </div>
+  );
+}
+```
+:::
+
+## ラベルの位置（Label placement）
+
+ラベルの位置は、`FormControlLabel`コンポーネントの`labelPlacement` propで変えられます。
+
+デモ「FormControlLabelPlacement」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#label-placement)）
+
+![デモ「FormControlLabelPlacement」の画面](/images/mui-complete-manual/components/radio-buttons/FormControlLabelPlacement.png =700x)
+
+```tsx:FormControlLabelPlacement.tsx
+import * as React from 'react';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+
+export default function FormControlLabelPlacement() {
+  const id = React.useId();
+  return (
+    <FormControl component="fieldset">
+      <FormLabel component="legend" id={`${id}-label`}>
+        Label placement
+      </FormLabel>
+      <RadioGroup
+        row
+        aria-labelledby={`${id}-label`}
+        name="position"
+        defaultValue="top"
+      >
+        <FormControlLabel
+          value="bottom"
+          control={<Radio />}
+          label="Bottom"
+          labelPlacement="bottom"
+        />
+        <FormControlLabel value="end" control={<Radio />} label="End" />
+      </RadioGroup>
+    </FormControl>
+  );
+}
+```
+
+## エラーを表示する（Show error）
+
+一般に、ラジオボタンでは既定で値を選んでおくべきです。そうでない場合は、フォームを送信したときに値が選ばれていなければ、エラーを表示できます。
+
+デモ「ErrorRadios」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#show-error)）
+
+![デモ「ErrorRadios」の画面](/images/mui-complete-manual/components/radio-buttons/ErrorRadios.png =700x)
+
+:::details ErrorRadios.tsx（コード、64行）
+```tsx:ErrorRadios.tsx
+import * as React from 'react';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormHelperText from '@mui/material/FormHelperText';
+import FormLabel from '@mui/material/FormLabel';
+import Button from '@mui/material/Button';
+
+export default function ErrorRadios() {
+  const id = React.useId();
+  const [value, setValue] = React.useState('');
+  const [error, setError] = React.useState(false);
+  const [helperText, setHelperText] = React.useState('Choose wisely');
+
+  const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setValue(event.target.value);
+    setError(false);
+    setHelperText('Choose wisely');
+  };
+
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    if (value === 'best') {
+      setHelperText('You got it!');
+      setError(false);
+    } else if (value === 'worst') {
+      setHelperText('Sorry, wrong answer!');
+      setError(true);
+    } else {
+      setHelperText('Please select an option.');
+      setError(true);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <FormControl
+        component="fieldset"
+        sx={{ m: 3 }}
+        error={error}
+        variant="standard"
+      >
+        <FormLabel component="legend" id={`${id}-label`}>
+          Pop quiz: MUI is…
+        </FormLabel>
+        <RadioGroup
+          aria-labelledby={`${id}-label`}
+          name="quiz"
+          value={value}
+          onChange={handleRadioChange}
+        >
+          <FormControlLabel value="best" control={<Radio />} label="The best!" />
+          <FormControlLabel value="worst" control={<Radio />} label="The worst." />
+        </RadioGroup>
+        <FormHelperText>{helperText}</FormHelperText>
+        <Button sx={{ mt: 1, mr: 1 }} type="submit" variant="outlined">
+          Check Answer
+        </Button>
+      </FormControl>
+    </form>
+  );
+}
+```
+:::
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例を示します。詳しくは、[上書きのドキュメントのページ](https://mui.com/material-ui/customization/how-to-customize/)を見てください。
+
+デモ「CustomizedRadios」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#customization)）
+
+![デモ「CustomizedRadios」の画面](/images/mui-complete-manual/components/radio-buttons/CustomizedRadios.png =700x)
+
+:::details CustomizedRadios.tsx（コード、110行）
+```tsx:CustomizedRadios.tsx
+import * as React from 'react';
+import { styled } from '@mui/material/styles';
+import type { RadioProps } from '@mui/material/Radio';
+import Radio from '@mui/material/Radio';
+import RadioGroup from '@mui/material/RadioGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import FormControl from '@mui/material/FormControl';
+import FormLabel from '@mui/material/FormLabel';
+
+const BpIcon = styled('span')(({ theme }) => ({
+  borderRadius: '50%',
+  width: 16,
+  height: 16,
+  boxShadow: 'inset 0 0 0 1px rgba(16,22,26,.2), inset 0 -1px 0 rgba(16,22,26,.1)',
+  backgroundColor: '#f5f8fa',
+  backgroundImage: 'linear-gradient(180deg,hsla(0,0%,100%,.8),hsla(0,0%,100%,0))',
+  '.Mui-focusVisible &': {
+    outline: '2px auto rgba(19,124,189,.6)',
+    outlineOffset: 2,
+  },
+  'input:hover ~ &': {
+    backgroundColor: '#ebf1f5',
+    ...theme.applyStyles('dark', {
+      backgroundColor: '#30404d',
+    }),
+  },
+  'input:disabled ~ &': {
+    boxShadow: 'none',
+    background: 'rgba(206,217,224,.5)',
+    ...theme.applyStyles('dark', {
+      background: 'rgba(57,75,89,.5)',
+    }),
+    '@media (forced-colors: active)': {
+      outline: '1px solid GrayText',
+    },
+  },
+  '@media (forced-colors: active)': {
+    outline: '1px solid ButtonText',
+  },
+  ...theme.applyStyles('dark', {
+    boxShadow: '0 0 0 1px rgb(16 22 26 / 40%)',
+    backgroundColor: '#394b59',
+    backgroundImage: 'linear-gradient(180deg,hsla(0,0%,100%,.05),hsla(0,0%,100%,0))',
+  }),
+}));
+
+const BpCheckedIcon = styled(BpIcon)({
+  backgroundColor: '#137cbd',
+  backgroundImage: 'linear-gradient(180deg,hsla(0,0%,100%,.1),hsla(0,0%,100%,0))',
+  '&::before': {
+    display: 'block',
+    width: 16,
+    height: 16,
+    backgroundImage: 'radial-gradient(#fff,#fff 28%,transparent 32%)',
+    content: '""',
+    '@media (forced-colors: active)': {
+      backgroundImage: 'none',
+      backgroundColor: 'ButtonText',
+      borderRadius: '50%',
+      width: 8,
+      height: 8,
+      margin: 4,
+    },
+  },
+  'input:hover ~ &': {
+    backgroundColor: '#106ba3',
+  },
+  '@media (forced-colors: active)': {
+    outline: '2px solid ButtonText',
+  },
+});
+
+// Inspired by blueprintjs
+function BpRadio(props: RadioProps) {
+  return (
+    <Radio
+      disableRipple
+      color="default"
+      checkedIcon={<BpCheckedIcon />}
+      icon={<BpIcon />}
+      {...props}
+    />
+  );
+}
+
+export default function CustomizedRadios() {
+  const id = React.useId();
+  return (
+    <FormControl component="fieldset">
+      <FormLabel component="legend" id={`${id}-label`}>
+        Gender
+      </FormLabel>
+      <RadioGroup
+        defaultValue="female"
+        aria-labelledby={`${id}-label`}
+        name="customized-radios"
+      >
+        <FormControlLabel value="female" control={<BpRadio />} label="Female" />
+        <FormControlLabel value="male" control={<BpRadio />} label="Male" />
+        <FormControlLabel value="other" control={<BpRadio />} label="Other" />
+        <FormControlLabel
+          value="disabled"
+          disabled
+          control={<BpRadio />}
+          label="(Disabled option)"
+        />
+      </RadioGroup>
+    </FormControl>
+  );
+}
+```
+:::
+
+## `useRadioGroup`
+
+高度なカスタマイズのために、`useRadioGroup()`フックが公開されています。このフックは、親のラジオグループのコンテキストの値を返します。Radioコンポーネントは、内部でこのフックを使っています。
+
+### API
+
+```jsx
+import { useRadioGroup } from '@mui/material/RadioGroup';
+```
+
+#### 返り値（Returns）
+
+`value`（_object_）：
+
+- `value.name`（_string_ [省略可]）：コントロールの値を参照するのに使う名前です。
+- `value.onChange`（_func_ [省略可]）：ラジオボタンが選ばれたときに呼ばれるコールバックです。
+- `value.value`（_any_ [省略可]）：選ばれたラジオボタンの値です。
+
+#### 例（Example）
+
+デモ「UseRadioGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-radio-button/#api)）
+
+![デモ「UseRadioGroup」の画面](/images/mui-complete-manual/components/radio-buttons/UseRadioGroup.png =700x)
+
+```tsx
+<RadioGroup name="use-radio-group" defaultValue="first">
+  <MyFormControlLabel value="first" label="First" control={<Radio />} />
+  <MyFormControlLabel value="second" label="Second" control={<Radio />} />
+</RadioGroup>
+```
+
+:::details UseRadioGroup.tsx（コードの全体、45行）
+```tsx:UseRadioGroup.tsx
+import { styled } from '@mui/material/styles';
+import RadioGroup, { useRadioGroup } from '@mui/material/RadioGroup';
+import type { FormControlLabelProps } from '@mui/material/FormControlLabel';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Radio from '@mui/material/Radio';
+
+interface StyledFormControlLabelProps extends FormControlLabelProps {
+  checked: boolean;
+}
+
+const StyledFormControlLabel = styled((props: StyledFormControlLabelProps) => (
+  <FormControlLabel {...props} />
+))(({ theme }) => ({
+  variants: [
+    {
+      props: { checked: true },
+      style: {
+        '.MuiFormControlLabel-label': {
+          color: theme.palette.primary.main,
+        },
+      },
+    },
+  ],
+}));
+
+function MyFormControlLabel(props: FormControlLabelProps) {
+  const radioGroup = useRadioGroup();
+
+  let checked = false;
+
+  if (radioGroup) {
+    checked = radioGroup.value === props.value;
+  }
+
+  return <StyledFormControlLabel checked={checked} {...props} />;
+}
+
+export default function UseRadioGroup() {
+  return (
+    <RadioGroup name="use-radio-group" defaultValue="first">
+      <MyFormControlLabel value="first" label="First" control={<Radio />} />
+      <MyFormControlLabel value="second" label="Second" control={<Radio />} />
+    </RadioGroup>
+  );
+}
+```
+:::
+
+## 使う場面（When to use）
+
+- [チェックボックスとラジオボタンの違い（Checkboxes vs. Radio Buttons）](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/)
+
+## アクセシビリティ（Accessibility）
+
+（WAI-ARIA: https://www.w3.org/WAI/ARIA/apg/patterns/radio/）
+
+- ラジオボタン、チェックボックス、スイッチを含め、フォームのコントロールにはすべてラベルを付けるべきです。ほとんどの場合、これは`<label>`要素（[FormControlLabel](https://mui.com/material-ui/api/form-control-label/)）を使って行います。
+
+- ラベルを使えないときは、入力のコンポーネントに直接属性を足す必要があります。この場合、追加の属性（たとえば`aria-label`、`aria-labelledby`、`title`）を`slotProps.input`のプロパティで当てられます。
+
+```jsx
+<Radio
+  value="radioA"
+  slotProps={{
+    input: { 'aria-label': 'Radio A' },
+  }}
+/>
 ```

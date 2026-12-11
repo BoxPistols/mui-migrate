@@ -7,7 +7,7 @@ title: "ガイド：APIの設計方針とコンポジション"
 - [API design approach](https://mui.com/material-ui/guides/api/)
 - [Composition](https://mui.com/material-ui/guides/composition/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # APIの設計方針（API design approach）
@@ -198,9 +198,7 @@ WrappedIcon.muiName = Icon.muiName;
 
 デモ「Composition」（[公式サイトで動きを見る](https://mui.com/material-ui/guides/composition/#wrapping-components)）
 
-```html-embed
-<div class="mui-demo"><div><span class="x0" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><span class="x1" aria-hidden="true">alarm</span></span><span class="x0" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><span class="x1" aria-hidden="true">alarm</span></span></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;color-scheme:dark}.x0{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:var(--mui-palette-action-active)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{width:1em;height:1em;overflow:hidden;display:inline-block;text-align:center;flex-shrink:0;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「Composition」の画面](/images/mui-complete-manual/guides/composition/Composition.png =700x)
 
 ```tsx
 <IconButton>

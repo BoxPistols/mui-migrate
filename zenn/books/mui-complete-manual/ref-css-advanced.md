@@ -1,14 +1,15 @@
 ---
-title: "カスタマイズ：CSSレイヤー・Shadow DOM・右から左への表示・フォーカスの表示（1/4）"
+title: "カスタマイズ：CSSレイヤー・Shadow DOM・右から左への表示・フォーカスの表示（1/2）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので4章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [CSS Layers](https://mui.com/material-ui/customization/css-layers/)
 - [Shadow DOM](https://mui.com/material-ui/customization/shadow-dom/)
 - [Right-to-left support](https://mui.com/material-ui/customization/right-to-left/)
+- [Focus visible](https://mui.com/material-ui/customization/focus-visible/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # CSSのレイヤー（CSS Layers）
@@ -151,9 +152,7 @@ export default function AppTheme({ children }: { children: ReactNode }) {
 
 デモ「CssLayersInput」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-layers/#implementing-multiple-cascade-layers)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><label class="x1" data-shrink="true" for="css-layers-input">Label</label><div class="MuiInputBase-formControl x2"><span aria-invalid="false" id="css-layers-input" class="x3" style="overflow: hidden; white-space: nowrap; width: 194px; max-width: 100%;"><span style="opacity: 0.42;">Type something</span></span><fieldset aria-hidden="true" class="x4"><legend class="x5"><span aria-hidden="true">​</span></legend></fieldset></div><p class="x6">Helper text goes here</p></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@layer components{.x0{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}}@layer components{.x1{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative}}@layer components{.x1{display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}@layer components{.x1{position:absolute;left:0;top:0;transform:translate(0,20px) scale(1)}}@layer components{.x1{transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%}}@layer components{.x1{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}}@layer components{.x1{max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}}@layer sx{.x1{width:fit-content;transform:none;position:relative;margin-bottom:calc(0.25 * var(--mui-spacing));font-weight:500}}@layer components{.x2{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center}}@layer components{.x2{position:relative;border-radius:var(--mui-shape-borderRadius)}}@layer components{.x3{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%}.x3::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x3:invalid{box-shadow:none}.x3::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x3::-webkit-input-placeholder{opacity:0!important}}@layer components{.x3{animation-name:mui-auto-fill-cancel;animation-duration:10ms}@keyframes mui-auto-fill{from{animation-name:mui-auto-fill}}@keyframes mui-auto-fill-cancel{from{animation-name:mui-auto-fill-cancel}}.x3:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}}@layer components{.x3{padding:16.5px 14px}.x3:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}}@layer sx{.x3{padding-top:calc(1.5 * var(--mui-spacing));padding-bottom:calc(1.5 * var(--mui-spacing));height:2.5rem;box-sizing:border-box}}@layer components{.x4{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%}}@layer components{.x4{border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}}@layer components{.x5{float:unset;width:auto;overflow:hidden}}@layer components{.x5{padding:0;line-height:11px;max-width:0}}@layer components{.x6{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;text-align:left;margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0}}@layer components{.x6{margin-left:14px;margin-right:14px}}@layer sx{.x6{margin-left:0}}</style>
-```
+![デモ「CssLayersInput」の画面](/images/mui-complete-manual/customization/css-layers/CssLayersInput.png =700x)
 
 ```tsx:CssLayersInput.tsx
 import { createTheme, ThemeProvider } from '@mui/material/styles';
@@ -362,9 +361,7 @@ const theme = createTheme({
 
 デモ「CssLayersCaveat」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/css-layers/#caveats)）
 
-```html-embed
-<div class="mui-demo"><div><div class="x0"><span class="x1">No CSS Layers</span><span class="x2"><span class="x3"><input role="switch" class="MuiSwitch-input x4" type="checkbox" style=""><span class="x5"></span></span><span class="x6"></span></span><span class="x7">With CSS Layers</span></div><div><div class="Mui-expanded x8" style="--Paper-shadow: var(--mui-shadows-1);"><h3 class="x9"><span class="Mui-expanded xa" aria-expanded="true" aria-controls="panel1-content" id="panel1-header" role="button" style="letter-spacing: normal; text-align: center;"><span class="Mui-expanded xb"><span class="xc">Accordion 1</span></span><span class="Mui-expanded xd"><svg class="xe" aria-hidden="true" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"></path></svg></span></span></h3><div class="xf" style="min-height: 0px;"><div class="xg"><div class="xh"><div aria-labelledby="panel1-header" id="panel1-content" role="region"><div class="xi">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus ex, sit amet blandit leo lobortis eget.</div></div></div></div></div></div><div class="x8" style="--Paper-shadow: var(--mui-shadows-1);"><h3 class="x9"><span class="xa" aria-expanded="false" aria-controls="panel2-content" id="panel2-header" role="button" style="letter-spacing: normal; text-align: center;"><span class="xb"><span class="xc">Accordion 2</span></span><span class="xd"><svg class="xe" aria-hidden="true" viewBox="0 0 24 24"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"></path></svg></span></span></h3><div class="xj" style="min-height: 0px;"><div class="xg"><div class="xh"><div aria-labelledby="panel2-header" id="panel2-content" role="region"><div class="xi">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse malesuada lacus ex, sit amet blandit leo lobortis eget.</div></div></div></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#000;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-Switch-defaultColor:var(--mui-palette-common-white,#fff);--mui-opacity-switchTrack:0.38;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#fff;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-Switch-defaultColor:var(--mui-palette-grey-300,#e0e0e0);--mui-opacity-switchTrack:0.3;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.xb,.xd,.xg{display:flex}.x0{align-items:center;justify-content:center;margin-bottom:16px}.xb{text-align:start;flex-grow:1;margin:12px 0}.xd{color:var(--mui-palette-action-active);transform:rotate(0deg)}.xg{width:100%}.xc,.x1,.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x1{margin-right:8px;font-size:14px;color:var(--mui-palette-text-secondary)}.x7{margin-left:8px;font-size:14px;color:var(--mui-palette-text-secondary)}.x2,.x3,.xa{display:inline-flex}.x2{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.x3,.xa{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit}.x3{padding:9px;border-radius:50%;position:absolute;top:0;left:0;z-index:1;color:var(--mui-palette-Switch-defaultColor)}.xa{display:flex;width:100%;min-height:48px;padding:0px calc(2 * var(--mui-spacing));font:inherit}.x4{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x5{box-shadow:var(--mui-shadows-1);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.x6{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:var(--mui-palette-common-onBackground);opacity:var(--mui-opacity-switchTrack)}.x8{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);position:relative;overflow-anchor:none;border-radius:0;margin:0}.x9{all:unset}.xe{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xf,.xj{height:0;overflow:hidden}.xf{height:auto;overflow:visible}.xj{visibility:hidden}.xh{width:100%}.xi{padding:var(--mui-spacing) calc(2 * var(--mui-spacing)) calc(2 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3 .MuiSwitch-input{left:-100%;width:300%}@media (forced-colors: active){.x6{box-sizing:border-box;border:1px solid ButtonBorder}}.x8::before{position:absolute;left:0;top:-1px;right:0;height:1px;content:"";opacity:1;background-color:var(--mui-palette-divider)}.x8:first-of-type::before{display:none}.x8.Mui-expanded::before{opacity:0}.x8.Mui-expanded:first-of-type{margin-top:0}.x8.Mui-expanded:last-of-type{margin-bottom:0}.x8.Mui-expanded+.x8.Mui-expanded::before{display:none}.x8:first-of-type{border-top-left-radius:var(--mui-shape-borderRadius);border-top-right-radius:var(--mui-shape-borderRadius)}.x8:last-of-type{border-bottom-left-radius:var(--mui-shape-borderRadius);border-bottom-right-radius:var(--mui-shape-borderRadius)}@supports (-ms-ime-align: auto){.x8:last-of-type{border-bottom-left-radius:0;border-bottom-right-radius:0}}.x8.Mui-expanded{margin:16px 0}.xa.Mui-expanded{min-height:64px}.xb.Mui-expanded{margin:20px 0}.xd.Mui-expanded{transform:rotate(180deg)}</style>
-```
+![デモ「CssLayersCaveat」の画面](/images/mui-complete-manual/customization/css-layers/CssLayersCaveat.png =700x)
 
 :::details CssLayersCaveat.tsx（コード、84行）
 ```tsx:CssLayersCaveat.tsx
@@ -596,9 +593,7 @@ export default function ShadowDOMDemoNoSnap() {
 
 デモ「RtlDemo」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/right-to-left/#setup)）
 
-```html-embed
-<div class="mui-demo"><div dir="rtl"><div class="muirtl-1pv2xcc"><label class="muirtl-160rfsr" data-shrink="false" for="_r_2_" id="_r_2_-label">ملصق</label><div class="MuiInputBase-formControl muirtl-iz33ar"><span aria-invalid="false" aria-describedby="_r_2_-helper-text" id="_r_2_" class="muirtl-11jpb82" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span><fieldset aria-hidden="true" class="muirtl-5v2ak0"><legend class="muirtl-81qg8w"><span>ملصق</span></legend></fieldset></div><p class="muirtl-1kinjm4" id="_r_2_-helper-text">هذا نص مساعد</p></div></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}.mui-demo{justify-content:center;padding:24px;display:flex}.muirtl-1pv2xcc{display:inline-flex;flex-direction:column;position:relative;min-width:0px;padding:0px;margin:0px;border:0px;vertical-align:top}.muirtl-160rfsr,.muirtl-1kinjm4{color:rgba(0,0,0,0.6);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400}.muirtl-160rfsr{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0px;display:block;transform-origin:right top;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:absolute;right:0px;top:0px;z-index:1;transform:translate(-14px,16px) scale(1);max-width:calc(100% - 24px)}.muirtl-1kinjm4{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;text-align:right;margin:3px 14px 0px}.muirtl-iz33ar{font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:rgba(0,0,0,0.87);box-sizing:border-box;display:inline-flex;-webkit-box-align:center;align-items:center;position:relative;border-radius:4px}.muirtl-11jpb82{font:inherit;letter-spacing:inherit;color:currentcolor;border:0px;box-sizing:content-box;background:none;height:1.4375em;margin:0px;display:block;min-width:0px;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px}.muirtl-5v2ak0{text-align:right;position:absolute;inset:-5px 0px 0px;margin:0px;padding:0px 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(0,0,0,0.23)}.muirtl-81qg8w{float:unset;width:auto;overflow:hidden;display:block;padding:0px;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.muirtl-11jpb82::-webkit-input-placeholder{color:currentcolor;opacity:0.42}.muirtl-11jpb82:invalid{box-shadow:none}.muirtl-11jpb82::-webkit-search-decoration{appearance:none}label[data-shrink="false"] + .MuiInputBase-formControl .muirtl-11jpb82::-webkit-input-placeholder{opacity:0!important}.muirtl-11jpb82:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.muirtl-11jpb82:-webkit-autofill{border-radius:inherit}.muirtl-81qg8w > span{padding-right:5px;padding-left:5px;display:inline-block;opacity:0;visibility:visible}.mui-demo{background-color:#fff;color:rgba(0,0,0,0.87);color-scheme:light}</style>
-```
+![デモ「RtlDemo」の画面](/images/mui-complete-manual/customization/right-to-left/RtlDemo.png =700x)
 
 ```tsx
 <CacheProvider value={cacheRtl}>
@@ -763,3 +758,512 @@ function Rtl(props) {
   );
 }
 ```
+
+## 局所的にRTLをやめる（Opting out of RTL locally）
+
+特定のコンポーネントでRTLを無効にするには、テンプレートリテラルの構文を使い、`/* @noflip */`の指示を書きます。
+
+```js
+const LeftToRightTextInRtlApp = styled('div')`
+  /* @noflip */
+  text-align: left;
+`;
+```
+
+デモ「RtlOptOut」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/right-to-left/#opting-out-of-rtl-locally)）
+
+![デモ「RtlOptOut」の画面](/images/mui-complete-manual/customization/right-to-left/RtlOptOut.png =700x)
+
+```tsx
+<FormControlLabel
+  control={<Switch onChange={handleChange} />}
+  label="Toggle RTL"
+/>
+<CacheProvider value={rtl ? rtlCache : ltrCache}>
+  <Box sx={{ flexGrow: 1, mx: 2 }} dir={rtl ? 'rtl' : undefined}>
+    <Normal>RTL normal behavior</Normal>
+    <Noflip>RTL noflip</Noflip>
+  </Box>
+</CacheProvider>
+```
+
+:::details RtlOptOut.tsx（コードの全体、50行）
+```tsx:RtlOptOut.tsx
+import * as React from 'react';
+import { prefixer } from 'stylis';
+import rtlPlugin from '@mui/stylis-plugin-rtl';
+import { CacheProvider } from '@emotion/react';
+import createCache from '@emotion/cache';
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Switch from '@mui/material/Switch';
+
+const Normal = styled('div')`
+  text-align: left;
+`;
+
+const Noflip = styled('div')`
+  /* @noflip */
+  text-align: left;
+`;
+
+const rtlCache = createCache({
+  key: 'muirtl',
+  stylisPlugins: [prefixer, rtlPlugin],
+});
+
+const ltrCache = createCache({
+  key: 'mui',
+});
+
+export default function RtlOptOut() {
+  const [rtl, setRtl] = React.useState(false);
+
+  const handleChange = () => {
+    setRtl(!rtl);
+  };
+
+  return (
+    <Box sx={{ width: '100%', display: 'flex' }}>
+      <FormControlLabel
+        control={<Switch onChange={handleChange} />}
+        label="Toggle RTL"
+      />
+      <CacheProvider value={rtl ? rtlCache : ltrCache}>
+        <Box sx={{ flexGrow: 1, mx: 2 }} dir={rtl ? 'rtl' : undefined}>
+          <Normal>RTL normal behavior</Normal>
+          <Noflip>RTL noflip</Noflip>
+        </Box>
+      </CacheProvider>
+    </Box>
+  );
+}
+```
+:::
+
+# フォーカスの表示（Focus visible）
+
+Material UIのコンポーネント全体に、キーボードでのフォーカスを示す外側の線または内側の線を当てます。
+
+バージョン9.4から、Material UIは、キーボードでのフォーカスを目に見える形で示す表示に、CSSで組み込みの対応をしています。このページのデモは、フォーカスの表示だけを見せるために、リップルを無効にしています。
+
+:::message
+【この本の注釈】このページの要点
+- テーマに`focusVisible: true`を指定すると、ButtonBaseから派生するコンポーネントに、キーボードでフォーカスしたときの表示が付きます
+- 既定の表示は、`palette.primary.main`の色で2pxの実線を、2px離して描くoutlineです
+- `focusVisible`にCSSのオブジェクトを渡すと、色を変えたり、box-shadowを重ねたり、outlineをbox-shadowに置き換えたりできます
+- Tabのように内側に表示を描くコンポーネントは、`insetOverrides`で表示を変えます
+- 有効にすると、Chipなどの半透明の背景によるフォーカスのスタイルは取り除かれ、テーマの表示に統一されます
+:::
+
+## 使い方（Usage）
+
+テーマに`focusVisible: true`を設定すると、[ButtonBase](https://mui.com/material-ui/api/button-base/)から派生するすべてのコンポーネントに、キーボードでフォーカスを受けたとき（マウスなどではなく）に既定のフォーカスの表示が描かれます。
+
+```js
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({ focusVisible: true });
+```
+
+既定のフォーカスの表示は、`palette.primary.main`の色で2ピクセルの実線のoutlineを、2ピクセル離して描くものです。
+
+デモ「FocusVisibleDefault」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/focus-visible/#usage)）
+
+![デモ「FocusVisibleDefault」の画面](/images/mui-complete-manual/customization/focus-visible/FocusVisibleDefault.png =700x)
+
+```tsx
+<ThemeProvider theme={theme}>
+  <Stack spacing={2} sx={{ alignItems: 'center' }}>
+    <Typography variant="body2" color="text.secondary">
+      Press <kbd>Tab</kbd> to move keyboard focus — the ring appears on focus.
+    </Typography>
+    <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+      <Button variant="outlined">Outlined</Button>
+      <IconButton aria-label="delete">
+        <DeleteIcon />
+      </IconButton>
+    </Stack>
+  </Stack>
+</ThemeProvider>
+```
+
+:::details FocusVisibleDefault.tsx（コードの全体、32行）
+```tsx:FocusVisibleDefault.tsx
+import * as React from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import DeleteIcon from '@mui/icons-material/Delete';
+
+const theme = createTheme({
+  focusVisible: true,
+  colorSchemes: { light: true, dark: true },
+  // These demos opt out of the ripple, so the focus ring is the only keyboard indicator.
+  components: { MuiButtonBase: { defaultProps: { disableRipple: true } } },
+});
+
+export default function FocusVisibleDefault() {
+  return (
+    <ThemeProvider theme={theme}>
+      <Stack spacing={2} sx={{ alignItems: 'center' }}>
+        <Typography variant="body2" color="text.secondary">
+          Press <kbd>Tab</kbd> to move keyboard focus — the ring appears on focus.
+        </Typography>
+        <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+          <Button variant="outlined">Outlined</Button>
+          <IconButton aria-label="delete">
+            <DeleteIcon />
+          </IconButton>
+        </Stack>
+      </Stack>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+:::message
+
+outlineを使う理由
+
+CSSの`outline`は、Webの標準にある最も一般的な表示で、ハイコントラストの配色モードを含むほとんどの環境で動きます。
+:::
+
+### 内側のフォーカスの表示（Inner focus indicator）
+
+`Tab`などの一部のコンポーネントは、`overflow`で切り取るコンテナーに切られたり、ほかの要素と重なったりしないように、フォーカスの表示を内側に描きます。
+
+デモ「FocusVisibleInner」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/focus-visible/#inner-focus-indicator)）
+
+![デモ「FocusVisibleInner」の画面](/images/mui-complete-manual/customization/focus-visible/FocusVisibleInner.png =700x)
+
+```tsx
+<ThemeProvider theme={theme}>
+  <Stack spacing={2} sx={{ alignItems: 'center' }}>
+    <Typography variant="body2" color="text.secondary">
+      Press <kbd>Tab</kbd>, then use the arrow keys — the ring insets so the Tabs
+      scroller cannot clip it.
+    </Typography>
+    <Tabs value={value} onChange={handleChange}>
+      <Tab label="One" />
+      <Tab label="Two" />
+      <Tab label="Three" />
+    </Tabs>
+  </Stack>
+</ThemeProvider>
+```
+
+:::details FocusVisibleInner.tsx（コードの全体、35行）
+```tsx:FocusVisibleInner.tsx
+import * as React from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import Stack from '@mui/material/Stack';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Typography from '@mui/material/Typography';
+
+const theme = createTheme({
+  focusVisible: true,
+  colorSchemes: { light: true, dark: true },
+  // These demos opt out of the ripple, so the focus ring is the only keyboard indicator.
+  components: { MuiButtonBase: { defaultProps: { disableRipple: true } } },
+});
+
+export default function FocusVisibleInner() {
+  const [value, setValue] = React.useState(0);
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+  return (
+    <ThemeProvider theme={theme}>
+      <Stack spacing={2} sx={{ alignItems: 'center' }}>
+        <Typography variant="body2" color="text.secondary">
+          Press <kbd>Tab</kbd>, then use the arrow keys — the ring insets so the Tabs
+          scroller cannot clip it.
+        </Typography>
+        <Tabs value={value} onChange={handleChange}>
+          <Tab label="One" />
+          <Tab label="Two" />
+          <Tab label="Three" />
+        </Tabs>
+      </Stack>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+内側にフォーカスの表示を描くコンポーネントの一覧は、下の[すべてのデモ](https://mui.com/material-ui/customization/focus-visible/#full-focus-visible-demo)を見てください。
+
+### 色の付いた面のコンテナー（Colored surface container）
+
+キーボードでのフォーカスの表示に対応するコンポーネントは、`AppBar`、`Alert`、`SnackbarContent`の中でレンダーされると、box-shadowによる表示をもう1層加えて描きます。これは、独自のbox-shadowを指定しない限り、フォーカスの表示の機能を有効にすると既定で付きます。
+
+デモ「FocusVisibleColoredSurface」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/focus-visible/#colored-surface-container)）
+
+![デモ「FocusVisibleColoredSurface」の画面](/images/mui-complete-manual/customization/focus-visible/FocusVisibleColoredSurface.png =700x)
+
+:::details FocusVisibleColoredSurface.tsx（コード、80行）
+```tsx:FocusVisibleColoredSurface.tsx
+import * as React from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import Stack from '@mui/material/Stack';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Alert from '@mui/material/Alert';
+import SnackbarContent from '@mui/material/SnackbarContent';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+import AddIcon from '@mui/icons-material/Add';
+import CloseIcon from '@mui/icons-material/Close';
+
+const theme = createTheme({
+  focusVisible: true,
+  colorSchemes: { light: true, dark: true },
+  // These demos opt out of the ripple, so the focus ring is the only keyboard indicator.
+  components: { MuiButtonBase: { defaultProps: { disableRipple: true } } },
+});
+
+export default function FocusVisibleColoredSurface() {
+  return (
+    <ThemeProvider theme={theme}>
+      <Stack spacing={3} sx={{ alignItems: 'center' }}>
+        <Typography
+          variant="body2"
+          color="text.secondary"
+          sx={{ alignSelf: 'center' }}
+        >
+          Press <kbd>Tab</kbd> — a background-colored box-shadow renders behind the
+          outline so the ring stays visible on the colored surface.
+        </Typography>
+        <AppBar position="static" sx={{ borderRadius: 1 }}>
+          <Toolbar>
+            <IconButton
+              edge="start"
+              color="inherit"
+              aria-label="menu"
+              sx={{ mr: 2 }}
+            >
+              <MenuIcon />
+            </IconButton>
+            <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+              Title
+            </Typography>
+            <Button color="inherit">Login</Button>
+            <IconButton color="inherit" aria-label="add">
+              <AddIcon />
+            </IconButton>
+          </Toolbar>
+        </AppBar>
+        <Alert
+          variant="filled"
+          severity="error"
+          action={
+            <React.Fragment>
+              <Button color="inherit" size="small">
+                UNDO
+              </Button>
+              <IconButton color="inherit" size="small" aria-label="close">
+                <CloseIcon fontSize="inherit" />
+              </IconButton>
+            </React.Fragment>
+          }
+        >
+          Something went wrong
+        </Alert>
+        <SnackbarContent
+          message="Message sent"
+          action={
+            <Button color="inherit" size="small">
+              UNDO
+            </Button>
+          }
+        />
+      </Stack>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+## カスタマイズ（Customization）
+
+`focusVisible`は、既定のスタイルとマージするCSSのオブジェクトを渡してカスタマイズできます。
+
+### outlineの色を変える（Changing the outline color）
+
+色を変えるなどしてoutlineをカスタマイズするには、outlineの色を指定したオブジェクトを`focusVisible`のノードに渡し、既定のoutlineのスタイルとマージします。
+
+```js
+// Recolor only; width and offset stay at the curated 2px.
+createTheme({ focusVisible: { outlineColor: '#9c27b0' } });
+```
+
+デモ「FocusVisibleRecolor」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/focus-visible/#changing-the-outline-color)）
+
+![デモ「FocusVisibleRecolor」の画面](/images/mui-complete-manual/customization/focus-visible/FocusVisibleRecolor.png =700x)
+
+```tsx
+<ThemeProvider theme={theme}>
+  <Button variant="outlined">Tab to me</Button>
+</ThemeProvider>
+```
+
+:::details FocusVisibleRecolor.tsx（コードの全体、19行）
+```tsx:FocusVisibleRecolor.tsx
+import * as React from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import Button from '@mui/material/Button';
+
+// Merge over the curated default: recolor only, width and offset stay at 2px.
+const theme = createTheme({
+  focusVisible: { outlineColor: '#9c27b0' },
+  colorSchemes: { light: true, dark: true },
+  // These demos opt out of the ripple, so the focus ring is the only keyboard indicator.
+  components: { MuiButtonBase: { defaultProps: { disableRipple: true } } },
+});
+
+export default function FocusVisibleRecolor() {
+  return (
+    <ThemeProvider theme={theme}>
+      <Button variant="outlined">Tab to me</Button>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+### box-shadowを2層めに使う（Use box-shadow as a second layer）
+
+`boxShadow`は、outlineに置き換わるのではなく、outlineの上に加わります。これは、どの背景の上でも見える2色の輪（WCAGの達成方法[C40](https://www.w3.org/WAI/WCAG21/Techniques/css/C40)）を作るのに役立ちます。Material UIは、内側にフォーカスの表示を描くコンポーネントではbox-shadowを自動で内側に向けるので、1層だけの単純な値がどこでも使えます。
+
+```js
+createTheme({
+  focusVisible: {
+    /* inner indicator */
+    outlineColor: '#F9F9F9',
+    outlineOffset: 0,
+    /* outer indicator */
+    boxShadow: '0 0 0 4px #193146',
+  },
+});
+```
+
+:::message
+自分でフォーカスのbox-shadowを持つコンポーネントは、両方の層を組み合わせます。たとえば、ButtonとFabは、フォーカスのときのエレベーションを保ったまま、その上に上のbox-shadowを一緒に描きます。
+:::
+
+:::message alert
+box-shadowは1層だけにしてください。コンマで区切った値には対応していません。内側にフォーカスの表示を描くコンポーネントでは最初の層だけが内側に向けられ、それより後の層は外側に向いたまま切り取られて見えなくなります。これらのコンポーネントで複数の層を使うには、[`insetOverrides`](https://mui.com/material-ui/customization/focus-visible/#customizing-the-inner-focus-indicator)で設定します。
+
+2色の輪を作るには、2つのbox-shadowの層を重ねるのではなく、上のように`outlineColor`と`boxShadow`を重ねます。
+:::
+
+デモ「FocusVisibleBoxShadow」（[公式サイトで動きを見る](https://mui.com/material-ui/customization/focus-visible/#use-box-shadow-as-a-second-layer)）
+
+![デモ「FocusVisibleBoxShadow」の画面](/images/mui-complete-manual/customization/focus-visible/FocusVisibleBoxShadow.png =700x)
+
+:::details FocusVisibleBoxShadow.tsx（コード、75行）
+```tsx:FocusVisibleBoxShadow.tsx
+import * as React from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
+import Stack from '@mui/material/Stack';
+import Card from '@mui/material/Card';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+
+const theme = createTheme({
+  focusVisible: {
+    /* inner indicator */
+    outlineColor: '#193146',
+    outlineOffset: 2,
+    /* outer indicator */
+    boxShadow: '0 0 0 4px #FFF',
+  },
+  colorSchemes: { light: true, dark: true },
+  // These demos opt out of the ripple, so the focus ring is the only keyboard indicator.
+  components: { MuiButtonBase: { defaultProps: { disableRipple: true } } },
+});
+
+export default function FocusVisibleBoxShadow() {
+  const [cardTab, setCardTab] = React.useState(0);
+  const [appBarTab, setAppBarTab] = React.useState(0);
+  const handleCardChange = (event: React.SyntheticEvent, newValue: number) => {
+    setCardTab(newValue);
+  };
+  const handleAppBarChange = (event: React.SyntheticEvent, newValue: number) => {
+    setAppBarTab(newValue);
+  };
+  return (
+    <ThemeProvider theme={theme}>
+      <Stack spacing={2} sx={{ width: '100%' }}>
+        <Typography variant="body2" color="text.secondary">
+          Press <kbd>Tab</kbd> — the light outline or the dark box-shadow keeps
+          contrast on either background.
+        </Typography>
+        <Card
+          sx={{
+            px: 3,
+            minHeight: 64,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 3,
+          }}
+        >
+          <Button variant="outlined">Tab to me</Button>
+          <Tabs value={cardTab} onChange={handleCardChange}>
+            <Tab label="Tab one" />
+            <Tab label="Tab two" />
+          </Tabs>
+        </Card>
+        <AppBar position="static" sx={{ borderRadius: 1 }}>
+          <Toolbar sx={{ gap: 3 }}>
+            <Button variant="outlined" color="inherit">
+              Tab to me
+            </Button>
+            <Tabs
+              value={appBarTab}
+              onChange={handleAppBarChange}
+              textColor="inherit"
+              indicatorColor="secondary"
+            >
+              <Tab label="Tab one" />
+              <Tab label="Tab two" />
+            </Tabs>
+          </Toolbar>
+        </AppBar>
+      </Stack>
+    </ThemeProvider>
+  );
+}
+```
+:::
+
+内側にフォーカスの表示を描くコンポーネントで別のbox-shadowを描くには、[内側のフォーカスの表示をカスタマイズする](https://mui.com/material-ui/customization/focus-visible/#customizing-the-inner-focus-indicator)を見てください。
+
+### outlineをbox-shadowに置き換える（Replace outline with box-shadow）
+
+outlineをすべてbox-shadowによる表示に置き換えるには、`outlineColor: 'transparent'`でoutlineを隠します。
+
+```js
+createTheme({
+  focusVisible: {
+    outlineColor: 'transparent',
+    boxShadow: '0 0 0 3px #1976d2',
+  },
+});
+```
+
+:::message
+outlineは`outline: 'none'`ではなく`outlineColor: 'transparent'`で隠してください。[強制カラーモード](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors)では、ブラウザがbox-shadowを取り除き、outlineをシステムの色に強制するので、透明にしたoutlineが表示としてふたたび現れます。`outline: 'none'`はoutlineを取り除くので、キーボードでのフォーカスの表示がまったく無くなります。
+:::

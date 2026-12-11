@@ -1,12 +1,12 @@
 ---
-title: "部品：Autocomplete（1/8）"
+title: "部品：Autocomplete（1/3）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので8章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Autocomplete](https://mui.com/material-ui/react-autocomplete/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # オートコンプリート（Autocomplete）
@@ -16,7 +16,7 @@ title: "部品：Autocomplete（1/8）"
 このウィジェットは、1行のテキストボックスの値を決める次の2種類の場面で役に立ちます。
 
 1. テキストボックスの値を、あらかじめ決めた許される値の中から選ばなければならない場面。たとえば、場所の欄には正しい場所の名前が入っていなければなりません。[コンボボックス](#%E3%82%B3%E3%83%B3%E3%83%9C%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%EF%BC%88combo-box%EF%BC%89)を使います。
-2. テキストボックスにはどんな値を入れてもよいが、入りそうな値を利用者に提案すると役に立つ場面。たとえば、検索の欄では、似た検索や以前の検索を提案して利用者の手間を省けます。[フリーソロ](https://mui.com/material-ui/react-autocomplete/#free-solo)を使います。
+2. テキストボックスにはどんな値を入れてもよいが、入りそうな値を利用者に提案すると役に立つ場面。たとえば、検索の欄では、似た検索や以前の検索を提案して利用者の手間を省けます。[フリーソロ](#%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BD%E3%83%AD%EF%BC%88free-solo%EF%BC%89)を使います。
 
 「react-select」と「downshift」のパッケージを改良したものを目指しています。
 
@@ -42,9 +42,7 @@ title: "部品：Autocomplete（1/8）"
 
 デモ「ComboBox」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#combo-box)）
 
-```html-embed
-<div class="mui-demo"><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="x4" data-shrink="false" for="_r_1_" id="_r_1_-label">Movie</label><div class="MuiOutlinedInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x0"><span aria-invalid="false" id="_r_1_" class="MuiAutocomplete-input x5" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="MuiAutocomplete-endAdornment x6"><span class="x1" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div><fieldset aria-hidden="true" class="x8"><legend class="x9"><span>Movie</span></legend></fieldset></div></div></div></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;color-scheme:dark}.x0{--_trailingPad:14px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;display:inline-flex;align-items:center;width:100%;position:relative;border-radius:var(--mui-shape-borderRadius);padding-right:var(--_trailingPad)}.x1,.x3{display:inline-flex}.x1{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px -2px 0px 0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;border-radius:50%;color:var(--mui-palette-action-active);padding:2px}.x3{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top;width:100%}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{width:300px}.x4{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}.x5{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px;padding-right:0}.x6{position:absolute;right:0;top:50%;transform:translate(0,-50%)}.x7{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x8{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.x9{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.MuiAutocomplete-hasPopupIcon.x2 .MuiAutocomplete-inputRoot{padding-right:30px}.x2 .MuiAutocomplete-inputRoot .MuiAutocomplete-input{width:0;min-width:30px}.x2 .MuiOutlinedInput-root{padding:9px}.MuiAutocomplete-hasPopupIcon.x2 .MuiOutlinedInput-root{padding-right:39px}.x2 .MuiOutlinedInput-root .MuiAutocomplete-input{padding:7.5px 4px 7.5px 5px}.x2 .MuiOutlinedInput-root .MuiAutocomplete-endAdornment{right:9px}.x2 .MuiAutocomplete-input{flex-grow:1;text-overflow:ellipsis;opacity:0}.x2 .MuiAutocomplete-input{opacity:1}.x5::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x5:invalid{box-shadow:none}.x5::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x5::-webkit-input-placeholder{opacity:0!important}.x5:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x5:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x5:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x9>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}</style>
-```
+![デモ「ComboBox」の画面](/images/mui-complete-manual/components/autocomplete/ComboBox.png =700x)
 
 ```tsx
 <Autocomplete
@@ -127,9 +125,7 @@ return <Autocomplete options={options} getOptionKey={(option) => option.id} />;
 
 デモ「OptionValueMapping」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#object-options-with-primitive-values)）
 
-```html-embed
-<div class="mui-demo"><div><div>value: 2</div><br><div class="MuiAutocomplete-hasClearIcon MuiAutocomplete-hasPopupIcon x3"><div class="x4"><label class="x5" data-shrink="true" for="_r_1_" id="_r_1_-label">Film</label><div class="MuiOutlinedInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x0"><span aria-invalid="false" id="_r_1_" class="MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;">The Godfather</span><div class="MuiAutocomplete-endAdornment x7"><span class="x1" aria-label="Clear" title="Clear" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></span><span class="x2" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x9" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div><fieldset aria-hidden="true" class="xa"><legend class="xb"><span>Film</span></legend></fieldset></div></div></div></div></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;color-scheme:dark}.x0{--_trailingPad:14px;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;display:inline-flex;align-items:center;width:100%;position:relative;border-radius:var(--mui-shape-borderRadius);padding-right:var(--_trailingPad)}.x1,.x2,.x4{display:inline-flex}.x1,.x2{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px -2px 0px 0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;border-radius:50%;color:var(--mui-palette-action-active)}.x1{padding:4px;visibility:hidden}.x2{padding:2px}.x4{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top;width:100%}.mui-demo{justify-content:center;padding:24px;display:flex}.x3{width:300px}.x5{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%;z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.x6{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px;padding-right:0}.x7{position:absolute;right:0;top:50%;transform:translate(0,-50%)}.x8,.x9{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor}.x8{font-size:1.25rem}.x9{font-size:1.5rem}.xa{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.xb{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap;max-width:100%}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.MuiAutocomplete-hasPopupIcon.x3 .MuiAutocomplete-inputRoot,.MuiAutocomplete-hasClearIcon.x3 .MuiAutocomplete-inputRoot{padding-right:30px}.MuiAutocomplete-hasPopupIcon.MuiAutocomplete-hasClearIcon.x3 .MuiAutocomplete-inputRoot{padding-right:56px}.x3 .MuiAutocomplete-inputRoot .MuiAutocomplete-input{width:0;min-width:30px}.x3 .MuiOutlinedInput-root{padding:9px}.MuiAutocomplete-hasPopupIcon.x3 .MuiOutlinedInput-root,.MuiAutocomplete-hasClearIcon.x3 .MuiOutlinedInput-root{padding-right:39px}.MuiAutocomplete-hasPopupIcon.MuiAutocomplete-hasClearIcon.x3 .MuiOutlinedInput-root{padding-right:65px}.x3 .MuiOutlinedInput-root .MuiAutocomplete-input{padding:7.5px 4px 7.5px 5px}.x3 .MuiOutlinedInput-root .MuiAutocomplete-endAdornment{right:9px}.x3 .MuiAutocomplete-input{flex-grow:1;text-overflow:ellipsis;opacity:0}.x3 .MuiAutocomplete-input{opacity:1}.x6::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x6:invalid{box-shadow:none}.x6::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x6::-webkit-input-placeholder{opacity:0!important}.x6:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x6:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x6:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xb>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}</style>
-```
+![デモ「OptionValueMapping」の画面](/images/mui-complete-manual/components/autocomplete/OptionValueMapping.png =700x)
 
 ```tsx
 <div>{`value: ${value ?? 'null'}`}</div>
@@ -229,9 +225,7 @@ function FilmAutocomplete(props: FilmAutocompleteProps) {
 
 デモ「Playground」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#playground)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="disable-close-on-select" id="disable-close-on-select-label">disableCloseOnSelect</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="disable-close-on-select" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="clear-on-escape" id="clear-on-escape-label">clearOnEscape</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="clear-on-escape" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="disable-clearable" id="disable-clearable-label">disableClearable</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="disable-clearable" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="include-input-in-list" id="include-input-in-list-label">includeInputInList</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="include-input-in-list" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="flat-demo" id="flat-demo-label">flat</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="flat-demo" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="controlled-demo" id="controlled-demo-label">controlled</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="controlled-demo" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="auto-complete" id="auto-complete-label">autoComplete</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="auto-complete" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="both" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="disable-list-wrap" id="disable-list-wrap-label">disableListWrap</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="disable-list-wrap" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="open-on-focus" id="open-on-focus-label">openOnFocus</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="open-on-focus" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="auto-highlight" id="auto-highlight-label">autoHighlight</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="auto-highlight" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="auto-select" id="auto-select-label">autoSelect</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="auto-select" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root Mui-disabled MuiInputLabel-root x4" data-shrink="false" for="disabled" id="disabled-label">disabled</label><div class="MuiInput-root Mui-disabled MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="disabled" class="MuiInput-input Mui-disabled MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="Mui-disabled Mui-disabled x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="disable-portal" id="disable-portal-label">disablePortal</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="disable-portal" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="blur-on-select" id="blur-on-select-label">blurOnSelect</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="blur-on-select" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="clear-on-blur" id="clear-on-blur-label">clearOnBlur</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="clear-on-blur" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x4" data-shrink="false" for="select-on-focus" id="select-on-focus-label">selectOnFocus</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="select-on-focus" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;"></span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div><div class="MuiAutocomplete-hasPopupIcon x2"><div class="x3"><label class="MuiInputLabel-root MuiInputLabel-root x9" data-shrink="true" for="readOnly" id="readOnly-label">readOnly</label><div class="MuiInput-root MuiInputBase-formControl MuiAutocomplete-inputRoot x5"><span aria-invalid="false" id="readOnly" class="MuiInput-input MuiAutocomplete-input x6" aria-autocomplete="list" aria-expanded="false" role="combobox" style="overflow: hidden; white-space: nowrap;">Inception</span><div class="x7"><span class="x0" aria-label="Open" title="Open" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></span></div></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-opacity-inputPlaceholder:0.42;--mui-opacity-inputUnderline:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-opacity-inputPlaceholder:0.5;--mui-opacity-inputUnderline:0.7;color-scheme:dark}.x0,.x3{display:inline-flex}.x0{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px -2px 0px 0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;border-radius:50%;color:var(--mui-palette-action-active);padding:2px}.x3{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top;width:100%}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:flex;flex-direction:column;width:300px}.x4,.x9{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1)}.x9{transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%}.x5{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;width:100%;position:relative}.x6{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.x7{position:absolute;right:0;top:50%;transform:translate(0,-50%)}.x8{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:var(--mui-spacing)}.MuiAutocomplete-hasPopupIcon.x2 .MuiAutocomplete-inputRoot{padding-right:30px}.x2 .MuiAutocomplete-inputRoot .MuiAutocomplete-input{width:0;min-width:30px}.x2 .MuiInput-root{padding-bottom:1px}.x2 .MuiInput-root .MuiInput-input{padding:4px 4px 4px 0px}.x2 .MuiAutocomplete-input{flex-grow:1;text-overflow:ellipsis;opacity:0}.x2 .MuiAutocomplete-input{opacity:1}.x4.Mui-disabled{color:var(--mui-palette-text-disabled)}.x5.Mui-disabled{color:var(--mui-palette-text-disabled)}label+.x5,.MuiInputLabel-root+.x5{margin-top:16px}.x5::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.x5::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.x5.Mui-disabled:before{border-bottom-style:dotted}.x5::after{border-bottom:2px solid var(--mui-palette-primary-main)}.x6::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x6:invalid{box-shadow:none}.x6::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x6::-webkit-input-placeholder{opacity:0!important}.x6.Mui-disabled{opacity:1;-webkit-text-fill-color:var(--mui-palette-text-disabled)}.x6:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x0.Mui-disabled{background-color:transparent;color:var(--mui-palette-action-disabled)}.x9.Mui-disabled{color:var(--mui-palette-text-disabled)}</style>
-```
+![デモ「Playground」の画面](/images/mui-complete-manual/components/autocomplete/Playground.png =700x)
 
 :::details Playground.tsx（コード、173行）
 ```tsx:Playground.tsx
@@ -410,3 +404,991 @@ const top100Films = [
 ];
 ```
 :::
+
+### 国の選択（Country select）
+
+248の国から1つを選びます。
+
+デモ「CountrySelect」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#country-select)）
+
+![デモ「CountrySelect」の画面](/images/mui-complete-manual/components/autocomplete/CountrySelect.png =700x)
+
+:::details CountrySelect.tsx（コード、65行）
+```tsx:CountrySelect.tsx
+import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+
+export default function CountrySelect() {
+  return (
+    <Autocomplete
+      id="country-select-demo"
+      sx={{ width: 300 }}
+      options={countries}
+      autoHighlight
+      getOptionLabel={(option) => option.label}
+      renderOption={(props, option) => {
+        const { key, ...optionProps } = props;
+        return (
+          <Box
+            key={key}
+            component="li"
+            sx={{ '& > img': { mr: 2, flexShrink: 0 } }}
+            {...optionProps}
+          >
+            <img
+              loading="lazy"
+              width="20"
+              srcSet={`https://flagcdn.com/w40/${option.code.toLowerCase()}.png 2x`}
+              src={`https://flagcdn.com/w20/${option.code.toLowerCase()}.png`}
+              alt=""
+            />
+            {option.label} ({option.code}) +{option.phone}
+          </Box>
+        );
+      }}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          label="Choose a country"
+          slotProps={{
+            ...params.slotProps,
+            htmlInput: {
+              ...params.slotProps.htmlInput,
+              autoComplete: 'new-password', // disable autocomplete and autofill
+            },
+          }}
+        />
+      )}
+    />
+  );
+}
+interface CountryType {
+  code: string;
+  label: string;
+  phone: string;
+  suggested?: boolean;
+}
+// From https://bitbucket.org/atlassian/atlaskit-mk-2/raw/4ad0e56649c3e6c973e226b7efaeb28cb240ccb0/packages/core/select/src/data/countries.js
+const countries: readonly CountryType[] = [
+  { code: 'AD', label: 'Andorra', phone: '376' },
+  {
+    code: 'AE',
+    label: 'United Arab Emirates',
+    phone: '971',
+  },
+  { code: 'AF', label: 'Afghanistan', phone: '93' },
+  // …ほか245件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+### 制御された状態（Controlled states）
+
+このコンポーネントには、制御できる状態が2つあります。
+
+1. 「value」の状態。`value`と`onChange`のpropsの組み合わせで制御します。この状態は、たとえば`Enter`を押したときなどに、利用者が選んだ値を表します。
+2. 「input value」の状態。`inputValue`と`onInputChange`のpropsの組み合わせで制御します。この状態は、テキストボックスに表示されている値を表します。
+
+この2つの状態は切り離されていて、別々に制御する必要があります。
+
+:::message
+
+- 親がpropsを使って管理するコンポーネントを「制御された」コンポーネントと言います。
+- コンポーネント自身のローカルの状態で管理するコンポーネントを「非制御の」コンポーネントと言います。
+
+制御されたコンポーネントと非制御のコンポーネントについて詳しくは、[Reactのドキュメント](https://react.dev/learn/sharing-state-between-components#controlled-and-uncontrolled-components)を参照してください。
+:::
+
+デモ「ControllableStates」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#controlled-states)）
+
+![デモ「ControllableStates」の画面](/images/mui-complete-manual/components/autocomplete/ControllableStates.png =700x)
+
+```tsx:ControllableStates.tsx
+import * as React from 'react';
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+
+const options = ['Option 1', 'Option 2'];
+
+export default function ControllableStates() {
+  const [value, setValue] = React.useState<string | null>(options[0]);
+  const [inputValue, setInputValue] = React.useState('');
+
+  return (
+    <div>
+      <div>{`value: ${value !== null ? `'${value}'` : 'null'}`}</div>
+      <div>{`inputValue: '${inputValue}'`}</div>
+      <br />
+      <Autocomplete
+        value={value}
+        onChange={(event: any, newValue: string | null) => {
+          setValue(newValue);
+        }}
+        inputValue={inputValue}
+        onInputChange={(event, newInputValue) => {
+          setInputValue(newInputValue);
+        }}
+        id="controllable-states-demo"
+        options={options}
+        sx={{ width: 300 }}
+        renderInput={(params) => <TextField {...params} label="Controllable" />}
+      />
+    </div>
+  );
+}
+```
+
+:::message alert
+
+`value`を制御するときは、レンダーのたびに参照が変わらないようにしてください。言い換えると、値が変わらないなら、値への参照も変えてはいけません。
+
+```tsx
+// ⚠️ BAD
+return <Autocomplete multiple value={allValues.filter((v) => v.selected)} />;
+
+// 👍 GOOD
+const selectedValues = React.useMemo(
+  () => allValues.filter((v) => v.selected),
+  [allValues],
+);
+return <Autocomplete multiple value={selectedValues} />;
+```
+
+最初の例では、レンダーのたびに`allValues.filter`が呼ばれ、新しい配列を返します。直し方は、値をメモ化して、必要なときだけ変わるようにすることです。
+:::
+
+## フリーソロ（Free solo）
+
+`freeSolo`をtrueにすると、テキストボックスにどんな値でも入れられます。
+
+### 検索の入力欄（Search input）
+
+このpropは、Googleの検索やreact-autowhateverのような、候補を出す「検索の入力欄」という主な使い方に向けて作られています。
+
+デモ「FreeSolo」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#search-input)）
+
+![デモ「FreeSolo」の画面](/images/mui-complete-manual/components/autocomplete/FreeSolo.png =700x)
+
+:::details FreeSolo.tsx（コード、65行）
+```tsx:FreeSolo.tsx
+import TextField from '@mui/material/TextField';
+import Stack from '@mui/material/Stack';
+import Autocomplete from '@mui/material/Autocomplete';
+
+export default function FreeSolo() {
+  return (
+    <Stack spacing={2} sx={{ width: 300 }}>
+      <Autocomplete
+        id="free-solo-demo"
+        freeSolo
+        resetHighlightOnMouseLeave
+        options={top100Films.map((option) => option.title)}
+        renderInput={(params) => <TextField {...params} label="freeSolo" />}
+      />
+      <Autocomplete
+        freeSolo
+        resetHighlightOnMouseLeave
+        id="free-solo-2-demo"
+        disableClearable
+        options={top100Films.map((option) => option.title)}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            label="Search input"
+            slotProps={{
+              ...params.slotProps,
+              input: {
+                ...params.slotProps.input,
+                type: 'search',
+              },
+            }}
+          />
+        )}
+      />
+      <Autocomplete
+        id="free-solo-demo3"
+        freeSolo
+        resetHighlightOnMouseLeave
+        options={top100Films}
+        renderInput={(params) => (
+          <TextField {...params} label="freeSolo (handle string values)" />
+        )}
+        getOptionLabel={(option) =>
+          typeof option === 'string' ? option : option.title
+        }
+        // this demo demonstrates how the value parameter can be either an object (same type as option) or a string
+        // it could become a string if, for example, you press "Enter" in the input field
+        isOptionEqualToValue={(option, value) => {
+          if (typeof value === 'string') {
+            return option.title === value;
+          }
+          return option.title === value.title;
+        }}
+      />
+    </Stack>
+  );
+}
+
+// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
+const top100Films = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか97件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+:::message alert
+文字列ではない選択肢でフリーソロのモードを使うときは注意してください。型が合わなくなることがあります。
+
+テキストボックスに入力して作った値は、選択肢の型に関係なく、いつも文字列です。
+:::
+
+### 新しい値を作る（Creatable）
+
+このモードを[コンボボックス](#%E3%82%B3%E3%83%B3%E3%83%9C%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%EF%BC%88combo-box%EF%BC%89)のような使い心地（select要素を強化したもの）で使うつもりなら、次の設定をお勧めします。
+
+- `selectOnFocus`：利用者が選んだ値を消しやすくします。
+- `clearOnBlur`：利用者が新しい値を入れやすくします。
+- `handleHomeEndKeys`：`Home`と`End`のキーでポップアップの中のフォーカスを動かせるようにします。
+- `resetHighlightOnMouseLeave`：ポインターがポップアップから出たときに、マウスで付いた強調を消します。
+- 最後の選択肢。たとえば`Add "YOUR SEARCH"`。
+
+デモ「FreeSoloCreateOption」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#creatable)）
+
+![デモ「FreeSoloCreateOption」の画面](/images/mui-complete-manual/components/autocomplete/FreeSoloCreateOption.png =700x)
+
+:::details FreeSoloCreateOption.tsx（コード、89行）
+```tsx:FreeSoloCreateOption.tsx
+import * as React from 'react';
+import TextField from '@mui/material/TextField';
+import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete';
+
+const filter = createFilterOptions<FilmOptionType>();
+
+export default function FreeSoloCreateOption() {
+  const [value, setValue] = React.useState<FilmOptionType | null>(null);
+
+  return (
+    <Autocomplete
+      value={value}
+      onChange={(event, newValue) => {
+        if (typeof newValue === 'string') {
+          setValue({
+            title: newValue,
+          });
+        } else if (newValue && newValue.inputValue) {
+          // Create a new value from the user input
+          setValue({
+            title: newValue.inputValue,
+          });
+        } else {
+          setValue(newValue);
+        }
+      }}
+      filterOptions={(options, params) => {
+        const filtered = filter(options, params);
+
+        const { inputValue } = params;
+        // Suggest the creation of a new value
+        const isExisting = options.some((option) => inputValue === option.title);
+        if (inputValue !== '' && !isExisting) {
+          filtered.push({
+            inputValue,
+            title: `Add "${inputValue}"`,
+          });
+        }
+
+        return filtered;
+      }}
+      selectOnFocus
+      clearOnBlur
+      handleHomeEndKeys
+      id="free-solo-with-text-demo"
+      options={top100Films}
+      getOptionLabel={(option) => {
+        // Value selected with enter, right from the input
+        if (typeof option === 'string') {
+          return option;
+        }
+        // Add "xxx" option created dynamically
+        if (option.inputValue) {
+          return option.inputValue;
+        }
+        // Regular option
+        return option.title;
+      }}
+      renderOption={(props, option) => {
+        const { key, ...optionProps } = props;
+        return (
+          <li key={key} {...optionProps}>
+            {option.title}
+          </li>
+        );
+      }}
+      sx={{ width: 300 }}
+      freeSolo
+      resetHighlightOnMouseLeave
+      renderInput={(params) => (
+        <TextField {...params} label="Free solo with text demo" />
+      )}
+    />
+  );
+}
+
+interface FilmOptionType {
+  inputValue?: string;
+  title: string;
+  year?: number;
+}
+
+// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
+const top100Films: readonly FilmOptionType[] = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか97件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+利用者が新しい値を足したいときに、ダイアログを表示することもできます。
+
+デモ「FreeSoloCreateOptionDialog」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#creatable)）
+
+![デモ「FreeSoloCreateOptionDialog」の画面](/images/mui-complete-manual/components/autocomplete/FreeSoloCreateOptionDialog.png =700x)
+
+:::details FreeSoloCreateOptionDialog.tsx（コード、162行）
+```tsx:FreeSoloCreateOptionDialog.tsx
+import * as React from 'react';
+import TextField from '@mui/material/TextField';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogActions from '@mui/material/DialogActions';
+import Button from '@mui/material/Button';
+import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete';
+
+const filter = createFilterOptions<FilmOptionType>();
+
+export default function FreeSoloCreateOptionDialog() {
+  const [value, setValue] = React.useState<FilmOptionType | null>(null);
+  const [open, toggleOpen] = React.useState(false);
+
+  const handleClose = () => {
+    setDialogValue({
+      title: '',
+      year: '',
+    });
+    toggleOpen(false);
+  };
+
+  const [dialogValue, setDialogValue] = React.useState({
+    title: '',
+    year: '',
+  });
+
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setValue({
+      title: dialogValue.title,
+      year: parseInt(dialogValue.year, 10),
+    });
+    handleClose();
+  };
+
+  return (
+    <React.Fragment>
+      <Autocomplete
+        value={value}
+        onChange={(event, newValue) => {
+          if (typeof newValue === 'string') {
+            // timeout to avoid instant validation of the dialog's form.
+            setTimeout(() => {
+              toggleOpen(true);
+              setDialogValue({
+                title: newValue,
+                year: '',
+              });
+            });
+          } else if (newValue && newValue.inputValue) {
+            toggleOpen(true);
+            setDialogValue({
+              title: newValue.inputValue,
+              year: '',
+            });
+          } else {
+            setValue(newValue);
+          }
+        }}
+        filterOptions={(options, params) => {
+          const filtered = filter(options, params);
+
+          if (params.inputValue !== '') {
+            filtered.push({
+              inputValue: params.inputValue,
+              title: `Add "${params.inputValue}"`,
+            });
+          }
+
+          return filtered;
+        }}
+        id="free-solo-dialog-demo"
+        options={top100Films}
+        getOptionLabel={(option) => {
+          // for example value selected with enter, right from the input
+          if (typeof option === 'string') {
+            return option;
+          }
+          if (option.inputValue) {
+            return option.inputValue;
+          }
+          return option.title;
+        }}
+        selectOnFocus
+        clearOnBlur
+        handleHomeEndKeys
+        renderOption={(props, option) => {
+          const { key, ...optionProps } = props;
+          return (
+            <li key={key} {...optionProps}>
+              {option.title}
+            </li>
+          );
+        }}
+        sx={{ width: 300 }}
+        freeSolo
+        resetHighlightOnMouseLeave
+        renderInput={(params) => <TextField {...params} label="Free solo dialog" />}
+      />
+      <Dialog open={open} onClose={handleClose}>
+        <form onSubmit={handleSubmit}>
+          <DialogTitle>Add a new film</DialogTitle>
+          <DialogContent>
+            <DialogContentText>
+              Did you miss any film in our list? Please, add it!
+            </DialogContentText>
+            <TextField
+              autoFocus
+              margin="dense"
+              id="name"
+              value={dialogValue.title}
+              onChange={(event) =>
+                setDialogValue({
+                  ...dialogValue,
+                  title: event.target.value,
+                })
+              }
+              label="title"
+              type="text"
+              variant="standard"
+            />
+            <TextField
+              margin="dense"
+              id="name"
+              value={dialogValue.year}
+              onChange={(event) =>
+                setDialogValue({
+                  ...dialogValue,
+                  year: event.target.value,
+                })
+              }
+              label="year"
+              type="number"
+              variant="standard"
+            />
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleClose}>Cancel</Button>
+            <Button type="submit">Add</Button>
+          </DialogActions>
+        </form>
+      </Dialog>
+    </React.Fragment>
+  );
+}
+
+interface FilmOptionType {
+  inputValue?: string;
+  title: string;
+  year?: number;
+}
+
+// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
+const top100Films: readonly FilmOptionType[] = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか97件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+## グループ分け（Grouped）
+
+`groupBy` propで選択肢をグループに分けられます。そのときは、選択肢もグループ分けと同じ観点で並べておいてください。そうしないと、見出しが重複して表示されます。
+
+デモ「Grouped」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#grouped)）
+
+![デモ「Grouped」の画面](/images/mui-complete-manual/components/autocomplete/Grouped.png =700x)
+
+```tsx
+<Autocomplete
+  options={options.sort((a, b) => -b.firstLetter.localeCompare(a.firstLetter))}
+  groupBy={(option) => option.firstLetter}
+  getOptionLabel={(option) => option.title}
+  sx={{ width: 300 }}
+  renderInput={(params) => <TextField {...params} label="With categories" />}
+/>
+```
+
+:::details Grouped.tsx（コードの全体、30行）
+```tsx:Grouped.tsx
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+
+export default function Grouped() {
+  const options = top100Films.map((option) => {
+    const firstLetter = option.title[0].toUpperCase();
+    return {
+      firstLetter: /[0-9]/.test(firstLetter) ? '0-9' : firstLetter,
+      ...option,
+    };
+  });
+
+  return (
+    <Autocomplete
+      options={options.sort((a, b) => -b.firstLetter.localeCompare(a.firstLetter))}
+      groupBy={(option) => option.firstLetter}
+      getOptionLabel={(option) => option.title}
+      sx={{ width: 300 }}
+      renderInput={(params) => <TextField {...params} label="With categories" />}
+    />
+  );
+}
+
+// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
+const top100Films = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか97件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+グループのレンダーのしかたを制御するには、独自の`renderGroup` propを渡します。これは、次の2つの項目を持つオブジェクトを受け取る関数です。
+
+- `group`：グループの名前を表す文字列
+- `children`：グループに属するリストの項目の集まり
+
+次のデモでは、このpropを使って独自のマークアップを定義し、既定のグループのスタイルを上書きする方法を示します。
+
+デモ「RenderGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#grouped)）
+
+![デモ「RenderGroup」の画面](/images/mui-complete-manual/components/autocomplete/RenderGroup.png =700x)
+
+```tsx
+<Autocomplete
+  options={options.sort((a, b) => -b.firstLetter.localeCompare(a.firstLetter))}
+  groupBy={(option) => option.firstLetter}
+  getOptionLabel={(option) => option.title}
+  sx={{ width: 300 }}
+  renderInput={(params) => <TextField {...params} label="With categories" />}
+  renderGroup={(params) => (
+    <li key={params.key}>
+      <GroupHeader>{params.group}</GroupHeader>
+      <GroupItems>{params.children}</GroupItems>
+    </li>
+  )}
+/>
+```
+
+:::details RenderGroup.tsx（コードの全体、52行）
+```tsx:RenderGroup.tsx
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+import { styled, lighten, darken } from '@mui/system';
+
+const GroupHeader = styled('div')(({ theme }) => ({
+  position: 'sticky',
+  top: '-8px',
+  padding: '4px 10px',
+  color: theme.palette.primary.main,
+  backgroundColor: lighten(theme.palette.primary.light, 0.85),
+  ...theme.applyStyles('dark', {
+    backgroundColor: darken(theme.palette.primary.main, 0.8),
+  }),
+}));
+
+const GroupItems = styled('ul')({
+  padding: 0,
+});
+
+export default function RenderGroup() {
+  const options = top100Films.map((option) => {
+    const firstLetter = option.title[0].toUpperCase();
+    return {
+      firstLetter: /[0-9]/.test(firstLetter) ? '0-9' : firstLetter,
+      ...option,
+    };
+  });
+
+  return (
+    <Autocomplete
+      options={options.sort((a, b) => -b.firstLetter.localeCompare(a.firstLetter))}
+      groupBy={(option) => option.firstLetter}
+      getOptionLabel={(option) => option.title}
+      sx={{ width: 300 }}
+      renderInput={(params) => <TextField {...params} label="With categories" />}
+      renderGroup={(params) => (
+        <li key={params.key}>
+          <GroupHeader>{params.group}</GroupHeader>
+          <GroupItems>{params.children}</GroupItems>
+        </li>
+      )}
+    />
+  );
+}
+
+// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
+const top100Films = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか97件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+## 無効な選択肢（Disabled options）
+
+デモ「DisabledOptions」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#disabled-options)）
+
+![デモ「DisabledOptions」の画面](/images/mui-complete-manual/components/autocomplete/DisabledOptions.png =700x)
+
+```tsx
+<Autocomplete
+  options={timeSlots}
+  getOptionDisabled={(option) =>
+    option === timeSlots[0] || option === timeSlots[2]
+  }
+  sx={{ width: 300 }}
+  renderInput={(params) => <TextField {...params} label="Disabled options" />}
+/>
+```
+
+:::details DisabledOptions.tsx（コードの全体、23行）
+```tsx:DisabledOptions.tsx
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+
+export default function DisabledOptions() {
+  return (
+    <Autocomplete
+      options={timeSlots}
+      getOptionDisabled={(option) =>
+        option === timeSlots[0] || option === timeSlots[2]
+      }
+      sx={{ width: 300 }}
+      renderInput={(params) => <TextField {...params} label="Disabled options" />}
+    />
+  );
+}
+
+// One time slot every 30 minutes.
+const timeSlots = Array.from(new Array(24 * 2)).map(
+  (_, index) =>
+    `${index < 20 ? '0' : ''}${Math.floor(index / 2)}:${
+      index % 2 === 0 ? '00' : '30'
+    }`,
+);
+```
+:::
+
+## `useAutocomplete`
+
+高度なカスタマイズのために、描画を伴わない（ヘッドレスの）`useAutocomplete()`フックを公開しています。このフックは、JSXのレンダーに関わるpropsを除いて、Autocompleteコンポーネントとほぼ同じオプションを受け取ります。Autocompleteコンポーネントはこのフックで作られています。
+
+```tsx
+import useAutocomplete from '@mui/material/useAutocomplete';
+```
+
+- [gzipで圧縮して4.6 kB](https://bundlephobia.com/package/@mui/material)です。
+
+デモ「UseAutocomplete」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#useautocomplete)）
+
+![デモ「UseAutocomplete」の画面](/images/mui-complete-manual/components/autocomplete/UseAutocomplete.png =700x)
+
+```tsx
+<div {...getRootProps()}>
+  <Label {...getInputLabelProps()}>useAutocomplete</Label>
+  <Input {...getInputProps()} />
+</div>
+{groupedOptions.length > 0 ? (
+  <Listbox {...getListboxProps()}>
+    {groupedOptions.map((option, index) => {
+      const { key, ...optionProps } = getOptionProps({ option, index });
+      return (
+        <li key={key} {...optionProps}>
+          {option.title}
+        </li>
+      );
+    })}
+  </Listbox>
+) : null}
+```
+
+:::details UseAutocomplete.tsx（コードの全体、85行）
+```tsx:UseAutocomplete.tsx
+import useAutocomplete from '@mui/material/useAutocomplete';
+import { styled } from '@mui/system';
+
+const Label = styled('label')({
+  display: 'block',
+});
+
+const Input = styled('input')(({ theme }) => ({
+  width: 200,
+  backgroundColor: '#fff',
+  color: '#000',
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#000',
+    color: '#fff',
+  }),
+}));
+
+const Listbox = styled('ul')(({ theme }) => ({
+  width: 200,
+  margin: 0,
+  padding: 0,
+  zIndex: 1,
+  position: 'absolute',
+  listStyle: 'none',
+  backgroundColor: '#fff',
+  overflow: 'auto',
+  maxHeight: 200,
+  border: '1px solid rgba(0,0,0,.25)',
+  '& li.Mui-focused': {
+    backgroundColor: '#4a8df6',
+    color: 'white',
+    cursor: 'pointer',
+  },
+  '& li:active': {
+    backgroundColor: '#2977f5',
+    color: 'white',
+  },
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#000',
+  }),
+}));
+
+export default function UseAutocomplete() {
+  const {
+    getRootProps,
+    getInputLabelProps,
+    getInputProps,
+    getListboxProps,
+    getOptionProps,
+    groupedOptions,
+  } = useAutocomplete({
+    id: 'use-autocomplete-demo',
+    options: top100Films,
+    getOptionLabel: (option) => option.title,
+  });
+
+  return (
+    <div>
+      <div {...getRootProps()}>
+        <Label {...getInputLabelProps()}>useAutocomplete</Label>
+        <Input {...getInputProps()} />
+      </div>
+      {groupedOptions.length > 0 ? (
+        <Listbox {...getListboxProps()}>
+          {groupedOptions.map((option, index) => {
+            const { key, ...optionProps } = getOptionProps({ option, index });
+            return (
+              <li key={key} {...optionProps}>
+                {option.title}
+              </li>
+            );
+          })}
+        </Listbox>
+      ) : null}
+    </div>
+  );
+}
+
+// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
+const top100Films = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか97件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+### カスタマイズしたフック（Customized hook）
+
+デモ「CustomizedHook」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#customized-hook)）
+
+![デモ「CustomizedHook」の画面](/images/mui-complete-manual/components/autocomplete/CustomizedHook.png =700x)
+
+```tsx
+<CustomAutocomplete<FilmOptionType>
+  id="customized-hook-demo"
+  defaultValue={[top100Films[1]]}
+  options={top100Films}
+  getOptionLabel={(option) => option.title}
+/>
+```
+
+コードは243行あるので載せていません。[CustomizedHook.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/autocomplete/CustomizedHook.tsx)
+
+フックではなく`Autocomplete`コンポーネントを使う例は、[カスタマイズ](https://mui.com/material-ui/react-autocomplete/#customization)の節を参照してください。
+
+## 非同期のリクエスト（Asynchronous requests）
+
+このコンポーネントは、2つの異なる非同期の使い方に対応しています。
+
+- [開いたときに読み込む](#%E9%96%8B%E3%81%84%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AB%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%EF%BC%88load-on-open%EF%BC%89)：コンポーネントが操作されるのを待ってから選択肢を読み込みます。
+- [入力しながら検索する](#%E5%85%A5%E5%8A%9B%E3%81%97%E3%81%AA%E3%81%8C%E3%82%89%E6%A4%9C%E7%B4%A2%E3%81%99%E3%82%8B%EF%BC%88search-as-you-type%EF%BC%89)：キーを押すたびに新しいリクエストを出します。
+
+### 開いたときに読み込む（Load on open）
+
+ネットワークのリクエストが終わるまで、読み込み中の状態を表示します。
+
+デモ「Asynchronous」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#load-on-open)）
+
+![デモ「Asynchronous」の画面](/images/mui-complete-manual/components/autocomplete/Asynchronous.png =700x)
+
+:::details Asynchronous.tsx（コード、78行）
+```tsx:Asynchronous.tsx
+import * as React from 'react';
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+import CircularProgress from '@mui/material/CircularProgress';
+
+interface Film {
+  title: string;
+  year: number;
+}
+
+function sleep(duration: number): Promise<void> {
+  return new Promise<void>((resolve) => {
+    setTimeout(() => {
+      resolve();
+    }, duration);
+  });
+}
+
+export default function Asynchronous() {
+  const [open, setOpen] = React.useState(false);
+  const [options, setOptions] = React.useState<readonly Film[]>([]);
+  const [loading, setLoading] = React.useState(false);
+
+  const handleOpen = () => {
+    setOpen(true);
+    (async () => {
+      setLoading(true);
+      await sleep(1e3); // For demo purposes.
+      setLoading(false);
+
+      setOptions([...topFilms]);
+    })();
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setOptions([]);
+  };
+
+  return (
+    <Autocomplete
+      sx={{ width: 300 }}
+      open={open}
+      onOpen={handleOpen}
+      onClose={handleClose}
+      isOptionEqualToValue={(option, value) => option.title === value.title}
+      getOptionLabel={(option) => option.title}
+      options={options}
+      loading={loading}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          label="Asynchronous"
+          slotProps={{
+            ...params.slotProps,
+            input: {
+              ...params.slotProps.input,
+              endAdornment: (
+                <React.Fragment>
+                  {loading ? <CircularProgress color="inherit" size={20} /> : null}
+                  {params.slotProps.input.endAdornment}
+                </React.Fragment>
+              ),
+            },
+          }}
+        />
+      )}
+    />
+  );
+}
+
+// Top films as rated by IMDb users. http://www.imdb.com/chart/top
+const topFilms = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか29件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+### 入力しながら検索する（Search as you type）
+
+キーを押すたびに新しい選択肢を取得し、テキストボックスのいまの値でサーバー側で絞り込む仕組みなら、リクエストの間引き（スロットリング）を考えるとよいでしょう。
+
+あわせて、`filterOptions` propを上書きして、`Autocomplete`コンポーネントに組み込まれた絞り込みを無効にする必要があります。
+
+```jsx
+<Autocomplete filterOptions={(x) => x} />
+```
+
+### Google Mapsの場所（Google Maps place）
+
+Google Maps Places Autocompleteのための、カスタマイズしたUIです。このデモでは、[Google Maps JavaScript](https://developers.google.com/maps/documentation/javascript/overview)と[Google Places](https://developers.google.com/maps/documentation/places/web-service/overview)のAPIを読み込む必要があります。
+
+デモ「GoogleMaps」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#google-maps-place)）
+
+![デモ「GoogleMaps」の画面](/images/mui-complete-manual/components/autocomplete/GoogleMaps.png =700x)
+
+コードは351行あるので載せていません。[GoogleMaps.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/autocomplete/GoogleMaps.tsx)
+
+このデモは、[autosuggest-highlight](https://github.com/moroshko/autosuggest-highlight)を使っています。これは、autosuggestやautocompleteのコンポーネントの中の文字を強調するための、小さな（1 kB）ユーティリティです。
+
+:::message alert
+Google Maps JavaScript APIとPlaces APIを使い始める前に、自分の[APIキー](https://developers.google.com/maps/documentation/javascript/get-api-key)を取得する必要があります。
+
+このデモでは、APIへのリクエストの割り当て量が限られています。割り当て量を超えると、「Paris」に対する応答が表示されます。
+:::
+
+### 無限の読み込み（Infinite loading）
+
+このデモでは、`@tanstack/react-query`を使い、いまのリストの最後に達したときに新しいデータを取得して、既存の`options`に足していきます。リストは`@tanstack/react-virtual`で仮想化しています。
+
+デモ「InfiniteLoading」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#infinite-loading)）
+
+![デモ「InfiniteLoading」の画面](/images/mui-complete-manual/components/autocomplete/InfiniteLoading.png =700x)
+
+```tsx
+<QueryClientProvider client={queryClient}>
+  <InfiniteQueryAutocomplete />
+</QueryClientProvider>
+```
+
+コードは356行あるので載せていません。[InfiniteLoading.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/autocomplete/InfiniteLoading.tsx)

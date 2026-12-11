@@ -1,5 +1,5 @@
 ---
-title: "Material Design 3とMUI：違いと、寄せるときに起きること（1/3）"
+title: "Material Design 3とMUI：違いと、寄せるときに起きること"
 ---
 
 Material UI v9.6.0の部品はMaterial Design 2（MD2）をもとにしています。この章では、Material Design 3（MD3）との違いを、MUIのテーマのどのキーにあたるかで整理し、テーマだけでMD3に寄せたときにどこまでできて、どこで見た目が崩れるかを、見本とソースで示します。読み終えると、寄せる範囲を決めて、あとでMUIがMD3に対応したときに外しやすい形でテーマを書けるようになります。
@@ -46,9 +46,7 @@ MUIには、MD2の役割にあってMD3に無い`warning`、`info`、`success`�
 
 次の見本は、左が既定のテーマ、右がMD3の基準の配色の色を、対応するキーに入れただけのテーマです。色は変わりますが、角、影、文字の大文字、Switchの形はMD2のままです。入力欄は、ラベルを入力欄の上に置く形（FormLabelとOutlinedInput）で描いています。ラベルの色は`palette.text.secondary`（on surface variantを入れたキー）です。
 
-```html-embed
-<div class="mui-demo"><div class="x6"><div class="x7"><code class="x8">Default theme</code><div class="x9"><span class="x0" role="button" style="text-align: center;">Save</span><span class="x1" role="button" style="text-align: center;">Cancel</span><span class="x2" role="button" style="text-align: center;">Delete</span></div><div class="x9"><div class="xa"><span class="xb">Open</span></div><div class="xc"><span class="xd">Review</span></div><span class="xe"><span class="Mui-checked xf"><input role="switch" aria-label="Notify" class="MuiSwitch-input xg" type="checkbox" checked="" style=""><span class="xh"></span></span><span class="MuiSwitch-track xi"></span></span><span class="Mui-checked xj"><input data-indeterminate="false" aria-label="Done" class="xg" type="checkbox" checked="" style=""><svg class="xk" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span></div><div class="xl"><label class="xm" for="color-mapping-assignee-0">Assignee</label><div class="MuiInputBase-formControl xn"><span aria-invalid="false" id="color-mapping-assignee-0" class="xo" style="overflow: hidden; white-space: nowrap;">Alex</span><fieldset aria-hidden="true" class="xp"><legend class="xq"><span aria-hidden="true">​</span></legend></fieldset></div></div><div class="xr" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"><div class="xs"><h6 class="xt">Write release notes</h6><p class="xu">Due Friday</p></div></div></div><div class="xv"><code class="xw">MD3 baseline colors in palette</code><div class="x9"><span class="x3" role="button" style="text-align: center;">Save</span><span class="x4" role="button" style="text-align: center;">Cancel</span><span class="x5" role="button" style="text-align: center;">Delete</span></div><div class="x9"><div class="xx"><span class="xb">Open</span></div><div class="xy"><span class="xd">Review</span></div><span class="xe"><span class="Mui-checked xz"><input role="switch" aria-label="Notify" class="MuiSwitch-input xg" type="checkbox" checked="" style=""><span class="xh"></span></span><span class="MuiSwitch-track xi"></span></span><span class="Mui-checked x10"><input data-indeterminate="false" aria-label="Done" class="xg" type="checkbox" checked="" style=""><svg class="xk" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path></svg></span></div><div class="xl"><label class="x11" for="color-mapping-assignee-1">Assignee</label><div class="MuiInputBase-formControl x12"><span aria-invalid="false" id="color-mapping-assignee-1" class="xo" style="overflow: hidden; white-space: nowrap;">Alex</span><fieldset aria-hidden="true" class="xp"><legend class="xq"><span aria-hidden="true">​</span></legend></fieldset></div></div><div class="x13" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"><div class="xs"><h6 class="xt">Write release notes</h6><p class="x14">Due Friday</p></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-textColor:#1976d2;--variant-outlinedColor:#1976d2;--variant-outlinedBorder:rgba(25,118,210,0.5);--variant-containedColor:#fff;--variant-containedBg:#1976d2;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x1{border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.x2{--variant-textColor:#d32f2f;--variant-outlinedColor:#d32f2f;--variant-outlinedBorder:rgba(211,47,47,0.5);--variant-containedColor:#fff;--variant-containedBg:#d32f2f;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x3,.x4{--variant-textColor:#6750a4;--variant-outlinedColor:#6750a4;--variant-outlinedBorder:rgba(103,80,164,0.5);--variant-containedColor:#ffffff;--variant-containedBg:#6750a4;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x3{padding:6px 16px;border:0px;border-radius:4px;color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:rgba(0,0,0,0.2) 0px 3px 1px -2px,rgba(0,0,0,0.14) 0px 2px 2px 0px,rgba(0,0,0,0.12) 0px 1px 5px 0px}.x4{border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.x5{--variant-textColor:#b3261e;--variant-outlinedColor:#b3261e;--variant-outlinedBorder:rgba(179,38,30,0.5);--variant-containedColor:#ffffff;--variant-containedBg:#b3261e;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:4px;padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}.x6{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x7,.xv,.x9{display:flex}.x7,.xv{flex-direction:column;padding:16px}.x7{background-color:#fff;color:rgba(0,0,0,0.87)}.xv{background-color:#fef7ff;color:#1d1b20}.x9{flex-direction:row;gap:8px;flex-wrap:wrap;align-items:center}.x8,.xw{font-family:monospace;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.x8{color:rgba(0,0,0,0.6)}.xw{color:#49454f}.xa,.xc,.xx,.xy{max-width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:0.8125rem;display:inline-flex;align-items:center;justify-content:center;height:32px;line-height:1.5}.xa,.xc{color:rgba(0,0,0,0.87);background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xa{background-color:#1976d2;color:#fff}.xc{background-color:transparent;border:1px solid #bdbdbd}.xx,.xy{color:#1d1b20;background-color:rgba(0,0,0,0.08);border-radius:16px;white-space:nowrap;text-decoration:none;border:0;padding:0;vertical-align:middle;box-sizing:border-box}.xx{background-color:#6750a4;color:#ffffff}.xy{background-color:transparent;border:1px solid #bdbdbd}.xb,.xd{overflow:hidden;text-overflow:ellipsis;padding-left:12px;padding-right:12px;white-space:nowrap}.xd{padding-left:11px;padding-right:11px}.xe,.xf,.xz,.xj,.x10,.xl{display:inline-flex}.xe{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.xf,.xz,.xj,.x10{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%}.xf,.xz{position:absolute;top:0;left:0;z-index:1;color:#fff}.xj{color:rgba(0,0,0,0.6)}.x10{color:#49454f}.xl{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xg{position:absolute;opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.xh{box-shadow:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.xi{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:#000;opacity:0.38}.xk{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.xm{color:rgba(0,0,0,0.6);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;margin-bottom:4px;font-size:0.875rem}.xn,.x12{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em}.xn{color:rgba(0,0,0,0.87);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.x12{color:#1d1b20;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:4px}.xo{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:1px;padding:16.5px 14px;padding:8.5px 14px}.xp{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(0,0,0,0.23)}.xq{float:unset;width:auto;overflow:hidden;padding:0;line-height:11px;max-width:0}.xr{background-color:#fff;color:rgba(0,0,0,0.87);border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);overflow:hidden}.xs{padding:16px}.xt,.xu,.x14{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.xt{font-weight:500;font-size:0.875rem;line-height:1.57;letter-spacing:0.00714em}.xu,.x14{font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.xu{color:rgba(0,0,0,0.6)}.x14{color:#49454f}.x11{color:#49454f;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;margin-bottom:4px;font-size:0.875rem}.x13{background-color:#f7f2fa;color:#1d1b20;border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);overflow:hidden}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x7>:not(style):not(style){margin:0}.x7>:not(style)~:not(style){margin-top:12px}.xf.Mui-checked{transform:translateX(20px)}.xf.Mui-checked+.MuiSwitch-track{opacity:0.5}.xf .MuiSwitch-input{left:-100%;width:300%}.xf.Mui-checked{color:#1976d2}.xf.Mui-checked+.MuiSwitch-track{background-color:#1976d2}@media (forced-colors: active){.xi{box-sizing:border-box;border:1px solid ButtonBorder}}.xj.Mui-checked{color:#1976d2}.xo::-webkit-input-placeholder{color:currentColor;opacity:0.42}.xo:invalid{box-shadow:none}.xo::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xo::-webkit-input-placeholder{opacity:0!important}.xo:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xo:-webkit-autofill{border-radius:inherit}.xs:last-child{padding-bottom:24px}.xs:last-child{padding-bottom:16px}.xv>:not(style):not(style){margin:0}.xv>:not(style)~:not(style){margin-top:12px}.xz.Mui-checked{transform:translateX(20px)}.xz.Mui-checked+.MuiSwitch-track{opacity:0.5}.xz .MuiSwitch-input{left:-100%;width:300%}.xz.Mui-checked{color:#6750a4}.xz.Mui-checked+.MuiSwitch-track{background-color:#6750a4}.x10.Mui-checked{color:#6750a4}</style>
-```
+![見本「ColorMapping」の画面](/images/mui-complete-manual/book/md3-differences/ColorMapping.png =700x)
 
 :::details ColorMapping.tsx（コード、109行）
 ```tsx:ColorMapping.tsx
@@ -256,9 +254,7 @@ MUIでは、高さはPaperの`elevation`（0から24）で、影（`shadows`）�
 
 次の見本は、ダークで、左が既定のテーマ、右がPaperの影と重ね色を消し、`elevation`ごとにMD3のダークのsurface containerの色を当てたテーマです。
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><code class="x2">Default dark</code><div class="x3" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.051), rgba(255, 255, 255, 0.051));"><p class="x4">elevation=1</p><span class="x5">3 tasks due this week</span></div><div class="x3" style="--Paper-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.069), rgba(255, 255, 255, 0.069));"><p class="x4">elevation=2</p><span class="x5">3 tasks due this week</span></div><div class="x3" style="--Paper-shadow: 0px 3px 3px -2px rgba(0,0,0,0.2),0px 3px 4px 0px rgba(0,0,0,0.14),0px 1px 8px 0px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.082), rgba(255, 255, 255, 0.082));"><p class="x4">elevation=3</p><span class="x5">3 tasks due this week</span></div><div class="x3" style="--Paper-shadow: 0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.119), rgba(255, 255, 255, 0.119));"><p class="x4">elevation=8</p><span class="x5">3 tasks due this week</span></div></div><div class="x6"><code class="x7">MD3 surface containers</code><div class="x8" style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.051), rgba(255, 255, 255, 0.051));"><p class="x4">elevation=1</p><span class="x9">3 tasks due this week</span></div><div class="xa" style="--Paper-shadow: 0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.069), rgba(255, 255, 255, 0.069));"><p class="x4">elevation=2</p><span class="x9">3 tasks due this week</span></div><div class="xb" style="--Paper-shadow: 0px 3px 3px -2px rgba(0,0,0,0.2),0px 3px 4px 0px rgba(0,0,0,0.14),0px 1px 8px 0px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.082), rgba(255, 255, 255, 0.082));"><p class="x4">elevation=3</p><span class="x9">3 tasks due this week</span></div><div class="xc" style="--Paper-shadow: 0px 5px 5px -3px rgba(0,0,0,0.2),0px 8px 10px 1px rgba(0,0,0,0.14),0px 3px 14px 2px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.119), rgba(255, 255, 255, 0.119));"><p class="x4">elevation=8</p><span class="x9">3 tasks due this week</span></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--mui-spacing))}.x1,.x6{display:flex;flex-direction:column;padding:16px}.x1{background-color:#121212;color:#fff}.x6{background-color:#141218;color:#e6e0e9}.x2,.x7{font-family:monospace;font-weight:400;font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.x2{color:rgba(255,255,255,0.7)}.x7{color:#cac4d0}.x3{background-color:#121212;color:#fff;border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);padding:12px}.x4,.x5,.x9{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x4{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x5,.x9{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em}.x5{color:rgba(255,255,255,0.7)}.x9{color:#cac4d0}.x8,.xa,.xb,.xc{background-color:#211f26;color:#e6e0e9;border-radius:4px;box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);background-image:none;box-shadow:none}.x8{background-color:#1d1b20;padding:12px}.xa{background-color:#211f26;padding:12px}.xb{background-color:#2b2930;padding:12px}.xc{background-color:#36343b;padding:12px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-top:16px}.x6>:not(style):not(style){margin:0}.x6>:not(style)~:not(style){margin-top:16px}</style>
-```
+![見本「SurfacesDark」の画面](/images/mui-complete-manual/book/md3-differences/SurfacesDark.png =700x)
 
 :::details SurfacesDark.tsx（コード、91行）
 ```tsx:SurfacesDark.tsx
@@ -419,3 +415,611 @@ MUIの角は、`shape.borderRadius`（既定値は4）の1つの値を、Button�
 | Dialog | Extra large（28dp） | `shape.borderRadius`（4px） |
 
 TextFieldとMenuは、MD3でも4dpで、MUIの既定と同じです。MD3に寄せるために`shape.borderRadius`を大きくすると、MD3で4dpの部品まで丸くなります。
+
+次の見本は、左が`shape.borderRadius`を28にしたテーマ、右がButtonの角だけを`components`で丸くしたテーマです。
+
+![見本「LargeCorners」の画面](/images/mui-complete-manual/book/md3-differences/LargeCorners.png =700x)
+
+:::details LargeCorners.tsx（コード、105行）
+```tsx:LargeCorners.tsx
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+import ButtonGroup from '@mui/material/ButtonGroup';
+import MenuItem from '@mui/material/MenuItem';
+import MenuList from '@mui/material/MenuList';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
+
+// 左: shape.borderRadius を MD3 の extra large（28）にしたテーマ。角を読む部品がすべて28pxになる
+const globalCorners = createTheme({ shape: { borderRadius: 28 } });
+
+// 右: Button の角だけを丸くしたテーマ。ButtonGroup の外側の箱と ToggleButton は shape.borderRadius（4）のまま
+const buttonOnly = createTheme({
+  components: {
+    MuiButton: { styleOverrides: { root: { borderRadius: 9999 } } },
+  },
+});
+
+const COLUMNS: { label: string; theme: Theme }[] = [
+  { label: 'shape.borderRadius: 28', theme: globalCorners },
+  { label: 'MuiButton borderRadius: 9999 only', theme: buttonOnly },
+];
+
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で塗る箱。読んでいる画面がダークでも、中はそのテーマの色になる。
+// 入れ子のテーマにはtheme.varsが無いので、無いときはthemeから読む
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 列の見出しにする等幅のコードのラベル。
+// 見本の高さが上限の500pxに近いので、行の高さが増えるcaptionにせず、body1の行の高さのまま文字だけ12pxにする
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.body1,
+  fontFamily: 'monospace',
+  fontSize: theme.typography.pxToRem(12),
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// Surfaceは子を横いっぱいに広げるので、ボタンのグループは中身の幅のまま左に寄せる
+const TaskActions = styled(ButtonGroup)({ alignSelf: 'flex-start' });
+const TaskFilter = styled(ToggleButtonGroup)({ alignSelf: 'flex-start' });
+
+// Menuの面（PopoverのPaper）と同じく、はみ出しを隠す。Menuは別の場所に描かれて見本に出ない
+const MenuSurface = styled(Paper)({
+  overflowX: 'hidden',
+  overflowY: 'auto',
+});
+
+// sxの数で書いた角がshape.borderRadiusの倍になることを見せる箱なので、ここだけsxで書く。
+// sxのborderRadius: 1は、shape.borderRadiusの1倍になる
+function SxCorner() {
+  return (
+    <Paper variant="outlined" sx={{ p: 1, borderRadius: 1 }}>
+      sx borderRadius: 1
+    </Paper>
+  );
+}
+
+export default function LargeCorners() {
+  return (
+    <Columns>
+      {COLUMNS.map(({ label, theme }) => (
+        <ThemeProvider key={label} theme={theme}>
+          <Surface spacing={1.5}>
+            <CodeLabel>{label}</CodeLabel>
+            <OutlinedInput defaultValue="Write report" inputProps={{ 'aria-label': 'Task name' }} />
+            <TaskActions variant="contained" aria-label="Task actions">
+              <Button>Edit</Button>
+              <Button>Move</Button>
+              <Button>Archive</Button>
+            </TaskActions>
+            <TaskFilter size="small" value="open" aria-label="Task filter">
+              <ToggleButton value="all">All</ToggleButton>
+              <ToggleButton value="open">Open</ToggleButton>
+              <ToggleButton value="done">Done</ToggleButton>
+            </TaskFilter>
+            <Alert severity="warning">2 tasks are overdue</Alert>
+            <MenuSurface elevation={8}>
+              <MenuList dense>
+                <MenuItem selected>Sort by due date</MenuItem>
+                <MenuItem>Sort by assignee</MenuItem>
+              </MenuList>
+            </MenuSurface>
+            <SxCorner />
+          </Surface>
+        </ThemeProvider>
+      ))}
+    </Columns>
+  );
+}
+```
+:::
+
+左のテーマで起きていることは次のとおりです。
+
+- 入力欄（OutlinedInput）の角も28pxになる。MD3のTextFieldは4dpなので、MD3より丸くなる
+- 既定のテーマの浮き上がるラベルを使っている画面では、ラベルの切り欠きが、左上の曲線の途中にかかる。OutlinedInputの枠（`fieldset`）は左右に`padding: '0 8px'`の固定の余白を持ち、ラベルの切り欠き（`legend`）はその内側から始まる（`OutlinedInput/NotchedOutline.js`）。ラベルは`translate(14px, -9px) scale(0.75)`の固定の位置に置かれる（`InputLabel/InputLabel.js`）。角が28pxだと、曲線の範囲が切り欠きの始まりより広くなり、曲線が途中で切れる。見本の入力欄はラベルを付けないOutlinedInputなので、切り欠きは出ていない。ラベルを枠の外の上に置く形（「MUIリセット：入力欄のラベルを枠の外に置く」）では切り欠きを開けないので、この重なりは起きない
+- Menuの面（Popoverの`Paper`）は`overflowX: 'hidden'`なので、角の内側にはみ出す選択中の項目の地が、曲線で切られる。MenuItemは角を持たないので、選択中やポインターを乗せたときの地の角が曲線に合わない
+- 2行以上のAlertも28pxの角になる
+- `sx={{ borderRadius: 1 }}`のように数で書いた角は、`shape.borderRadius`の倍になる（`@mui/system`の`borders.js`）。既存のコードの`borderRadius: 2`は56pxになる
+
+右のテーマで起きていることは次のとおりです。
+
+- `variant="contained"`のButtonGroupでは、影がグループの外側の箱に付き、その箱の角は`shape.borderRadius`のまま（`ButtonGroup/ButtonGroup.js`）。中のButtonは丸いのに、影の角が四角く残る。ButtonGroupの`root`にも同じ角を書くと揃う
+- ToggleButtonはButtonの上書きを受けない。ToggleButtonとToggleButtonGroupの両方に角を書く
+- ButtonGroupとToggleButtonGroupの中の部品は、グループのスタイルがつなぎ目の側の角を0にするので（セレクタは`.MuiButtonGroup-firstButton`などの2つのクラスで、Buttonの`styleOverrides`より強い）、外側だけが丸くなる
+
+部品ごとにMD3の段を当てるテーマは次のように書けます。`shape.borderRadius`は既定の4のまま残します。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+export const shapeTheme = createTheme({
+  components: {
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      styleOverrides: { root: { borderRadius: 9999 } },
+    },
+    // ButtonGroup の外側の箱（contained のときの影）も同じ角にする
+    MuiButtonGroup: { styleOverrides: { root: { borderRadius: 9999 } } },
+    MuiToggleButtonGroup: { styleOverrides: { root: { borderRadius: 9999 } } },
+    MuiToggleButton: { styleOverrides: { root: { borderRadius: 9999 } } },
+    // MD3 の Chip（filter chip など）は small（8px）
+    MuiChip: { styleOverrides: { root: { borderRadius: 8 } } },
+    // MD3 の Card は medium（12px）
+    MuiCard: { styleOverrides: { root: { borderRadius: 12 } } },
+    // MD3 の Dialog は extra large（28px）
+    MuiDialog: { styleOverrides: { paper: { borderRadius: 28 } } },
+    // MD3 の FAB は large（16px）
+    MuiFab: { styleOverrides: { root: { borderRadius: 16 } } },
+  },
+});
+```
+
+Cardの12pxは、MD3の仕様のサイトの角の段のページにある「Customizing the corner size of the medium style applies the change to all components using this style, such as cards and small FABs」（mediumの段の大きさを変えると、cardや小さいFABなど、この段を使うすべての部品に変更が及ぶ）という説明によります（https://m3.material.io/styles/shape/corner-radius-scale ）。
+
+### 状態の層（ポインター、フォーカス、押したとき）
+
+MD3は、部品の状態を、中身（文字やアイコン）の色を決まった濃さで重ねた層で表します（https://m3.material.io/foundations/interaction/states/state-layers ）。
+
+> The state layer is an overlay with a fixed opacity for each state and uses the same color as the content.
+>
+> 状態の層は、状態ごとに決まった濃さを持つ重ねの層で、中身と同じ色を使います。
+
+| 状態 | MD3（仕様のサイト） | Material UI v9.6.0（ライト） |
+| --- | --- | --- |
+| ポインターを乗せたとき | 8% | `palette.action.hoverOpacity`が`0.04`。`palette.action.hover`は`rgba(0, 0, 0, 0.04)` |
+| フォーカス | 10% | `palette.action.focusOpacity`が`0.12`。`palette.action.focus`は`rgba(0, 0, 0, 0.12)` |
+| 押したとき | 10% | リップル（`currentColor`を濃さ`0.3`で広げる。`ButtonBase/TouchRipple.js`） |
+| ドラッグ | 16% | 無い |
+
+:::message
+Material Webのトークン（`_md-sys-state.scss`、v0_192）では、フォーカスと押したときの濃さが`0.12`です。仕様のサイトの表（`0.1`）と合いません。この章は仕様のサイトの値を使います。
+:::
+
+MUIの部品が状態の色をどう作るかは、部品ごとに違います（v9.6.0のソースで確認）。
+
+| 部品 | ポインターを乗せたときの地 |
+| --- | --- |
+| Button（`text`、`outlined`） | `palette[color].main`を`hoverOpacity`の濃さで。中身の色と同じで、MD3の考え方に近い |
+| Button（`contained`） | `palette[color].dark`。重ねの層ではなく、別の色に替える |
+| IconButton、Checkbox、Switch | `palette.action.active`か`palette[color].main`を`hoverOpacity`の濃さで |
+| ToggleButton | `palette.text.primary`を`hoverOpacity`の濃さで |
+| MenuItem、ListItemButton | `palette.action.hover`（固定の色） |
+
+`palette.action.hover`は`hoverOpacity`から計算されません。v9.6.0の`createPalette`は、ライトの既定値として`hover: 'rgba(0, 0, 0, 0.04)'`と`hoverOpacity: 0.04`を別々に持っています。`hoverOpacity`だけを`0.08`にすると、Buttonは8%になり、MenuItemとListItemButtonは4%のまま残ります。
+
+次の見本は、左が既定のテーマ、右が`hoverOpacity`と`focusOpacity`だけをMD3の値にしたテーマです。ポインターを乗せたときの地は見本では出せないので、部品のスタイルと同じ式で塗った箱で見せています。
+
+![見本「StateLayers」の画面](/images/mui-complete-manual/book/md3-differences/StateLayers.png =700x)
+
+:::details StateLayers.tsx（コード、115行）
+```tsx:StateLayers.tsx
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import MenuItem from '@mui/material/MenuItem';
+import MenuList from '@mui/material/MenuList';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { ThemeProvider, alpha, createTheme, styled, useTheme } from '@mui/material/styles';
+import type { Theme } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
+
+// 右: MD3 の状態の層の濃さ（ポインター 8%、フォーカス 10%）を hoverOpacity と focusOpacity に入れたテーマ。
+// action.hover は hoverOpacity から計算されないので、既定の 4% のまま残る
+const md3Opacity = createTheme({
+  palette: {
+    primary: { main: '#6750a4' },
+    action: { hoverOpacity: 0.08, focusOpacity: 0.1 },
+  },
+});
+
+const COLUMNS: { label: string; theme: Theme }[] = [
+  { label: 'Default theme', theme: createTheme() },
+  { label: 'hoverOpacity 0.08, focusOpacity 0.1', theme: md3Opacity },
+];
+
+// 色見本の四角の大きさ
+const SWATCH_WIDTH = 32;
+const SWATCH_HEIGHT = 24;
+
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で塗る箱。読んでいる画面がダークでも、中はそのテーマの色になる。
+// 入れ子のテーマにはtheme.varsが無いので、無いときはthemeから読む
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// 列の見出しにする等幅のコードのラベル
+const CodeLabel = styled('code')(({ theme }) => ({
+  ...theme.typography.caption,
+  fontFamily: 'monospace',
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 上下の余白を詰めたListItemButton
+const CompactItemButton = styled(ListItemButton)(({ theme }) => ({
+  paddingTop: theme.spacing(0.5),
+  paddingBottom: theme.spacing(0.5),
+}));
+
+// 色見本の四角。塗る色はテーマから計算した値なので、CSS変数--swatch-colorで受け取る
+const SwatchColor = styled('div')(({ theme }) => ({
+  width: SWATCH_WIDTH,
+  height: SWATCH_HEIGHT,
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: 'var(--swatch-color)',
+  border: '1px solid',
+  borderColor: (theme.vars ?? theme).palette.divider,
+}));
+
+// ポインターを乗せたときの地の色は見本では出せないので、部品のスタイルと同じ式で塗った箱で見せる
+function Swatch({ label, color }: { label: string; color: string }) {
+  return (
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+      <SwatchColor style={{ '--swatch-color': color } as CSSProperties} />
+      <Typography variant="caption">{label}</Typography>
+    </Stack>
+  );
+}
+
+function Swatches() {
+  const theme = useTheme();
+  const { action, primary } = theme.palette;
+  return (
+    <Stack spacing={1}>
+      <Swatch label={`Button text, hover: primary ${action.hoverOpacity}`} color={alpha(primary.main, action.hoverOpacity)} />
+      <Swatch label={`ListItemButton, hover: action.hover`} color={action.hover} />
+    </Stack>
+  );
+}
+
+export default function StateLayers() {
+  return (
+    <Columns>
+      {COLUMNS.map(({ label, theme }) => (
+        <ThemeProvider key={label} theme={theme}>
+          <Surface spacing={1.5}>
+            <CodeLabel>{label}</CodeLabel>
+            <Paper variant="outlined">
+              <MenuList dense>
+                <MenuItem>All tasks</MenuItem>
+                <MenuItem selected>Open (selected)</MenuItem>
+                <MenuItem className="Mui-focusVisible">Done (focused)</MenuItem>
+              </MenuList>
+            </Paper>
+            <Paper variant="outlined">
+              <CompactItemButton selected className="Mui-focusVisible">
+                <ListItemText primary="Selected and focused" />
+              </CompactItemButton>
+            </Paper>
+            <Swatches />
+          </Surface>
+        </ThemeProvider>
+      ))}
+    </Columns>
+  );
+}
+```
+:::
+
+`hover`と`focus`も同じ濃さで書きます。MD3の層の色は中身の色なので、文字の色（on surface、`#1d1b20`）を使います。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+export const stateTheme = createTheme({
+  palette: {
+    action: {
+      hoverOpacity: 0.08,
+      focusOpacity: 0.1,
+      // hover と focus は hoverOpacity・focusOpacity から計算されないので、同じ濃さを自分で書く
+      hover: 'rgba(29, 27, 32, 0.08)',
+      focus: 'rgba(29, 27, 32, 0.1)',
+    },
+  },
+});
+```
+
+`variant="contained"`のButtonのポインターの色は、`palette.primary.dark`を替えると変わります。MD3の8%の層に合わせるなら、`main`（`#6750a4`）に中身の色（`#ffffff`）を8%重ねた色を`dark`に渡します。ただし`dark`はほかの部品（`color="primary"`のChipの中のAvatarの地など）でも使われます。
+
+押したときのリップルは、テーマの`components.MuiButtonBase.defaultProps.disableRipple`で消せます。ButtonBaseの型の説明には、リップルを消すとキーボードのフォーカスの見た目が既定では無くなるので、`.Mui-focusVisible`のスタイルを書くようにとあります（`ButtonBase/ButtonBase.d.ts`）。
+
+### 文字の段階
+
+MD3の文字の段階は、display、headline、title、body、labelの5つの役割に、それぞれlarge、medium、smallの3つの大きさを持つ15のスタイルです。Material 3 Expressiveで、太さを上げた強調のスタイル15個が足されました（https://m3.material.io/styles/typography/type-scale-tokens ）。MUIの`typography`は、h1〜h6、subtitle1・2、body1・2、button、caption、overlineの13のバリアントです。
+
+基準の15のスタイルの値は次のとおりです（Material Webの`_md-sys-typescale.scss`）。字体は、display・headline・title largeがbrand、title medium・title small・body・labelがplainで、どちらも既定はRobotoです。
+
+| MD3のスタイル | 大きさ | 行の高さ | 太さ | 近いMUIのバリアント（既定の大きさ） |
+| --- | --- | --- | --- | --- |
+| display large | 3.5625rem（57px） | 4rem | 400 | h2（3.75rem） |
+| display medium | 2.8125rem（45px） | 3.25rem | 400 | h3（3rem） |
+| display small | 2.25rem（36px） | 2.75rem | 400 | h4（2.125rem） |
+| headline large | 2rem（32px） | 2.5rem | 400 | 無い |
+| headline medium | 1.75rem（28px） | 2.25rem | 400 | 無い |
+| headline small | 1.5rem（24px） | 2rem | 400 | h5（1.5rem） |
+| title large | 1.375rem（22px） | 1.75rem | 400 | h6（1.25rem、太さ500） |
+| title medium | 1rem（16px） | 1.5rem | 500 | subtitle1（1rem、太さ400） |
+| title small | 0.875rem（14px） | 1.25rem | 500 | subtitle2（0.875rem、太さ500） |
+| body large | 1rem（16px） | 1.5rem | 400 | body1（1rem） |
+| body medium | 0.875rem（14px） | 1.25rem | 400 | body2（0.875rem） |
+| body small | 0.75rem（12px） | 1rem | 400 | caption（0.75rem） |
+| label large | 0.875rem（14px） | 1.25rem | 500 | button（0.875rem、大文字） |
+| label medium | 0.75rem（12px） | 1rem | 500 | 無い |
+| label small | 0.6875rem（11px） | 1rem | 500 | 無い |
+
+MUIの部品は、決まったバリアントを読みます。Buttonは`typography.button`、MenuItemとListItemTextの主な文字は`body1`（`dense`のときは`body2`）を読みます。Chipの文字（13px）とTooltip（11px）は、`typography.pxToRem()`で計算した固定の大きさです。バリアントの名前をMD3の名前に増やしても、部品が読むバリアントは変わりません。
+
+次の見本は、左が既定のテーマ、右がMD3の値を近い役目の既存のバリアントに入れたテーマです。名前はMUIのままなので、部品が読む文字もMD3の値になります。
+
+![見本「TypeScale」の画面](/images/mui-complete-manual/book/md3-differences/TypeScale.png =700x)
+
+:::details TypeScale.tsx（コード、82行）
+```tsx:TypeScale.tsx
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
+import type { Theme, TypographyVariant } from '@mui/material/styles';
+
+// 右: MD3 の文字の段階（baseline）の値を、近い役目の既存のバリアントに入れたテーマ。
+// 名前は MUI のまま（h5 に headline small の値、など）
+const md3Type = createTheme({
+  typography: {
+    h5: { fontSize: '1.5rem', lineHeight: '2rem', fontWeight: 400, letterSpacing: 0 },
+    h6: { fontSize: '1.375rem', lineHeight: '1.75rem', fontWeight: 400, letterSpacing: 0 },
+    subtitle1: { fontSize: '1rem', lineHeight: '1.5rem', fontWeight: 500, letterSpacing: '0.009375rem' },
+    body1: { fontSize: '1rem', lineHeight: '1.5rem', fontWeight: 400, letterSpacing: '0.03125rem' },
+    body2: { fontSize: '0.875rem', lineHeight: '1.25rem', fontWeight: 400, letterSpacing: '0.015625rem' },
+    button: { fontSize: '0.875rem', lineHeight: '1.25rem', fontWeight: 500, letterSpacing: '0.00625rem', textTransform: 'none' },
+    caption: { fontSize: '0.75rem', lineHeight: '1rem', fontWeight: 400, letterSpacing: '0.025rem' },
+  },
+});
+
+const ROWS: { variant: TypographyVariant; md3: string; text: string }[] = [
+  { variant: 'h5', md3: 'headline small', text: 'Tasks' },
+  { variant: 'h6', md3: 'title large', text: 'This week' },
+  { variant: 'subtitle1', md3: 'title medium', text: 'Write release notes' },
+  { variant: 'body1', md3: 'body large', text: 'Assigned to Alex' },
+  { variant: 'body2', md3: 'body medium', text: 'Due Friday, 3 subtasks' },
+  { variant: 'button', md3: 'label large', text: 'Add task' },
+  { variant: 'caption', md3: 'body small', text: 'Updated 2 hours ago' },
+];
+
+const COLUMNS: { label: string; theme: Theme; showMd3: boolean }[] = [
+  { label: 'Default theme', theme: createTheme(), showMd3: false },
+  { label: 'MD3 baseline values', theme: md3Type, showMd3: true },
+];
+
+// 2つのテーマを左右に並べる
+const Columns = styled('div')(({ theme }) => ({
+  width: '100%',
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: theme.spacing(2),
+}));
+
+// 入れ子のテーマの地の色と文字の色で塗る箱。読んでいる画面がダークでも、中はそのテーマの色になる。
+// 入れ子のテーマにはtheme.varsが無いので、無いときはthemeから読む
+const Surface = styled(Stack)(({ theme }) => ({
+  padding: theme.spacing(2),
+  backgroundColor: (theme.vars ?? theme).palette.background.default,
+  color: (theme.vars ?? theme).palette.text.primary,
+}));
+
+// バリアントの名前を出す等幅のコードのラベル。
+// 見本の高さが上限の500pxに近いので、行の高さが増えるcaptionにせず、body1の行の高さのまま文字だけ12pxにする
+const CodeLabel = styled('code')(({ theme }) => ({
+  display: 'block',
+  ...theme.typography.body1,
+  fontFamily: 'monospace',
+  fontSize: theme.typography.pxToRem(12),
+  color: (theme.vars ?? theme).palette.text.secondary,
+}));
+
+// 文字の見本。buttonとcaptionは既定でspanになるので、どのバリアントも1行ずつに分ける
+const Sample = styled(Typography)({ display: 'block' });
+
+export default function TypeScale() {
+  return (
+    <Columns>
+      {COLUMNS.map(({ label, theme, showMd3 }) => (
+        <ThemeProvider key={label} theme={theme}>
+          <Surface spacing={1}>
+            <CodeLabel>{label}</CodeLabel>
+            {ROWS.map(({ variant, md3, text }) => (
+              <div key={variant}>
+                <CodeLabel>{showMd3 ? `${variant} = ${md3}` : variant}</CodeLabel>
+                <Sample variant={variant}>{text}</Sample>
+              </div>
+            ))}
+          </Surface>
+        </ThemeProvider>
+      ))}
+    </Columns>
+  );
+}
+```
+:::
+
+MD3の名前でも書きたいときは、型を足して独自のバリアントを作ります。部品の中の文字には効かないので、画面で直接使う文字のためのものです。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
+
+declare module '@mui/material/styles' {
+  interface TypographyVariants {
+    titleMedium: CSSProperties;
+    labelLarge: CSSProperties;
+  }
+  interface TypographyVariantsOptions {
+    titleMedium?: CSSProperties;
+    labelLarge?: CSSProperties;
+  }
+}
+
+declare module '@mui/material/Typography' {
+  interface TypographyPropsVariantOverrides {
+    titleMedium: true;
+    labelLarge: true;
+  }
+}
+
+export const typeTheme = createTheme({
+  typography: {
+    titleMedium: { fontSize: '1rem', lineHeight: '1.5rem', fontWeight: 500, letterSpacing: '0.009375rem' },
+    labelLarge: { fontSize: '0.875rem', lineHeight: '1.25rem', fontWeight: 500, letterSpacing: '0.00625rem' },
+    button: { textTransform: 'none', letterSpacing: '0.00625rem' },
+  },
+});
+```
+
+label smallは11pxです。画面の文字を12px以上にする決まりがあるプロジェクトでは、この段は使わないか、12pxにします。
+
+### 部品の違い
+
+MD3の部品の寸法と、v9.6.0の近い部品の寸法を並べました。MD3の値はMaterial Webのトークン（Material 3 Expressiveより前の基準の値）です。
+
+| MD3の部品 | MD3の寸法と色 | Material UI v9.6.0の近い部品 | v9.6.0の寸法と色 |
+| --- | --- | --- | --- |
+| Button（filled） | 高さ40px、角は完全な丸、地はprimary、影なし | Button（`contained`） | 高さ36.5px（`padding: '6px 16px'`と行の高さ1.75）、角4px、地は`primary.main`、影は`shadows[2]` |
+| Button（tonal、elevated） | tonalは地がsecondary container、elevatedは地がsurface container lowで影が高さ1 | 無い | テーマに`variant`を足すか、`styled`の部品で描く |
+| FAB | 56px、角16px、地はprimary container、高さ3 | Fab | 56px、丸、地は`primary.main`（`color="primary"`のとき）、`shadows[6]` |
+| Navigation bar | 高さ80px、地はsurface container、選択中のアイコンの後ろに64×32pxの印 | BottomNavigation | 高さ56px、選択中は文字とアイコンの色が`primary.main`になり、ラベルの文字が12pxから14pxになる |
+| Navigation rail | 画面の横に縦に並ぶナビゲーション | 無い | Drawerか、Listで作る |
+| Segmented button（outlined） | 高さ40px、角は完全な丸、選択中の地はsecondary container | ToggleButtonGroup | 角は`shape.borderRadius`、選択中の地は`text.primary`を`selectedOpacity`の濃さで |
+| Chip（filter chip） | 高さ32px、角8px | Chip | 高さ32px、角16px |
+| TextField（outlined） | 高さ56px（上下の余白16pxずつと、行の高さ24px）、角4px、枠はoutline | TextField（`outlined`） | 高さ56px、角4px、枠は`rgba(0, 0, 0, 0.23)` |
+| Switch | 溝52×32px、つまみはオフで16px、オンで24px | Switch | 溝34×14px、つまみ20px（全体は58×38px） |
+| Slider | 溝の高さ4px、つまみ20px | Slider | 溝の高さ4px、つまみ20px |
+| Menu | 角4px、地はsurface container、高さ2 | Menu | 角4px、地は`background.paper`、`elevation`8 |
+| Dialog | 角28px、地はsurface container high、高さ3 | Dialog | 角4px、地は`background.paper`、`elevation`24 |
+
+Material 3 Expressiveで足された部品（Button groups、FAB menu、Loading indicator、Split button、Toolbars）と変わった部品（App bars、Common buttons、Navigation bar、Sliderなど）は、合わせて14で、公式ブログの一覧で確かめられます（https://m3.material.io/blog/building-with-m3-expressive ）。v9.6.0の`@mui/material`には、Navigation rail、Search、Split button、Loading indicator、Carouselという名前の部品はありません。Split buttonは公式のドキュメントのButtonGroupのページにデモとして載っています。FAB menuに近いものはSpeedDialです。
+
+SwitchとNavigation barは、色だけでなく形が違います。テーマの`styleOverrides`で寸法を書き換えれば近づけられますが、つまみの大きさが状態で変わる動き（MD3のSwitch）のように、部品の中の要素の構造が要るものは、スタイルの上書きだけでは作れないことがあります。Navigation barの印をBottomNavigationで描いた例は「Material Design 3とMUI：いまの対応と見通し」にあります。
+
+## テーマだけで寄せたときに起きること
+
+上の節で確かめたことを、症状ごとにまとめます。
+
+| 症状 | 原因（v9.6.0のソース） | 避け方 |
+| --- | --- | --- |
+| 既定の浮き上がるラベルのTextFieldで、ラベルの切り欠きが角の曲線にかかる | 切り欠きの位置とラベルの位置が固定のpx（`NotchedOutline.js`の`padding: '0 8px'`、`InputLabel.js`の`translate(14px, -9px)`） | MD3でもTextFieldは4dp。`shape.borderRadius`を上げず、OutlinedInputの角を変えない。ラベルを枠の外の上に置く形では、切り欠きが無いので起きない |
+| Menuの選択中の項目の地が、角の曲線で切られる | Popoverの面は`overflowX: 'hidden'`、MenuItemは角を持たない | Menuの角を4pxのままにする。MD3のMenuも4dp |
+| 既存の`sx={{ borderRadius: 2 }}`が大きくなる | `sx`の数は`shape.borderRadius`の倍（`@mui/system/borders`） | `shape.borderRadius`を変えない。固定したいところは`'8px'`のように文字で書く |
+| `variant="contained"`のButtonGroupの影の角が四角い | 影はグループの外側の箱に付き、箱の角は`shape.borderRadius` | `MuiButtonGroup`の`root`にも角を書く |
+| `hoverOpacity`を変えても、MenuItemとListItemButtonの地が変わらない | `palette.action.hover`は固定の色で、`hoverOpacity`から計算されない | `hover`と`focus`も書く |
+| ダークで面が白っぽく明るくなる | Paperの`--Paper-overlay`（`overlays`か`getOverlayAlpha()`） | Paperの`styleOverrides`で`backgroundImage: 'none'` |
+| 独自の色を`color`に渡すと、ポインターの地や文字の色が無い | 独自の色は`augmentColor()`にかからず、`dark`と`contrastText`が作られない | `light`、`dark`、`contrastText`も渡す |
+| 面の段を足したら、Buttonに知らない`color`のスタイルが増えた | `main`という名前の文字のキーを持つオブジェクトは、色として扱われる | 面の段のキーに`main`を使わない |
+| Buttonの文字が大文字のまま | `typography.button.textTransform`が`uppercase` | `typography.button`の`textTransform: 'none'` |
+
+## 寄せる範囲の決め方
+
+テーマで寄せる範囲は、次の3つの段で考えると決めやすくなります。
+
+1. 色だけ。MD3の配色を`palette`の既存のキーに入れる。部品の見た目の形は変わらないが、壊れるところもない。見本の「MD3 baseline colors in palette」がこの段
+2. 色と形と文字。1に加えて、部品ごとの角、影の消し方、文字の段階を`components`と`typography`で変える。この章の表の「避け方」に従えば、見た目が崩れるところを避けられる
+3. 部品の構造まで。tonalのButton、Navigation barの印、Switchの形など、MUIに無い形をスタイルの上書きや独自の部品で作る。MUIのクラス名と中の要素の構造に頼るので、MUIを更新するたびに見本と見比べる必要がある
+
+デザインの担当者がMD3の見た目にどこまで近づけたいかと、MUIを更新するときに見直せる手間を比べて段を選びます。2の段で、MD3の配色、丸いButton、影の少ない面、大文字でない文字が揃います。
+
+## あとで戻しやすい書き方
+
+MUIが将来MD3に対応したときや、MD2の見た目に戻すときに、外す範囲を小さくするための書き方です。
+
+- MD3の値は、テーマを作るファイル1か所にまとめる。部品の`sx`に`#6750a4`や`borderRadius: 9999`を直接書かない。画面のコードはテーマのキー（`'primary.main'`、`'secondary.container'`など）だけを書く
+- 色は、MD3の役割の名前を持つ1つのオブジェクトに置き、そこから`palette`を作る。役割と値の対応が1か所で読める
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+// MD3 の色の役割（基準の配色、ライト）。値を替えるときはここだけを直す
+const md3 = {
+  primary: '#6750a4',
+  onPrimary: '#ffffff',
+  secondary: '#625b71',
+  onSecondary: '#ffffff',
+  error: '#b3261e',
+  onError: '#ffffff',
+  surface: '#fef7ff',
+  surfaceContainer: '#f3edf7',
+  onSurface: '#1d1b20',
+  onSurfaceVariant: '#49454f',
+  outlineVariant: '#cac4d0',
+} as const;
+
+export const theme = createTheme({
+  palette: {
+    primary: { main: md3.primary, contrastText: md3.onPrimary },
+    secondary: { main: md3.secondary, contrastText: md3.onSecondary },
+    error: { main: md3.error, contrastText: md3.onError },
+    background: { default: md3.surface, paper: md3.surfaceContainer },
+    text: { primary: md3.onSurface, secondary: md3.onSurfaceVariant },
+    divider: md3.outlineVariant,
+  },
+});
+```
+
+- 部品の`variant`を足す（tonalのButtonなど）ときは、名前をMD3の名前にそろえる。MUIが同じ名前を用意したときに、テーマの上書きを消すだけで済む見込みがある（MUIがどんな名前を使うかは公表されていない）
+- `shape.borderRadius`と`shadows`の配列は変えず、部品ごとの`styleOverrides`で書く。既定の値を変えると、`sx`の数で書いた角や影もすべて変わり、戻すときにどこが変わったかを探すことになる
+- 型を足す宣言（`declare module`）は、テーマのファイルの隣の1つのファイルにまとめる
+
+`tonal`の`variant`を足す例です。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+declare module '@mui/material/Button' {
+  interface ButtonPropsVariantOverrides {
+    tonal: true;
+  }
+}
+
+export const tonalTheme = createTheme({
+  components: {
+    MuiButton: {
+      variants: [
+        {
+          props: { variant: 'tonal' },
+          style: {
+            backgroundColor: '#e8def8',
+            color: '#1d192b',
+            // secondary container に on secondary container を8%重ねた色
+            '&:hover': { backgroundColor: '#d8cee8' },
+          },
+        },
+      ],
+    },
+  },
+});
+```
+
+`variant="tonal"`のButtonは、`contained`、`outlined`、`text`のどのスタイルも受けません。v9.6.0のButtonの`variant`ごとのスタイルは`props: { variant: 'contained' }`のように名前で分かれているので、`tonal`のButtonには、上の`style`に書いたものと、すべての`variant`に共通の`root`のスタイル（余白、角、文字）だけが当たります。

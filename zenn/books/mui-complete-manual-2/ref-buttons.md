@@ -1,12 +1,13 @@
 ---
-title: "部品：Button・Button Group・Floating Action Button・Toggle Button（1/7）"
+title: "部品：Button・Button Group・Floating Action Button・Toggle Button（1/3）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので7章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Button](https://mui.com/material-ui/react-button/)
+- [Button Group](https://mui.com/material-ui/react-button-group/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # ボタン（Button）
@@ -34,9 +35,7 @@ title: "部品：Button・Button Group・Floating Action Button・Toggle Button�
 
 デモ「BasicButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#basic-button)）
 
-```html-embed
-<div class="mui-demo"><div class="x3"><span class="x0" role="button" style="text-align: center;">Text</span><span class="x1" role="button" style="text-align: center;">Contained</span><span class="x2" role="button" style="text-align: center;">Outlined</span></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1,.x2{--variant-textColor:var(--mui-palette-primary-main);--variant-outlinedColor:var(--mui-palette-primary-main);--variant-outlinedBorder:rgba(var(--mui-palette-primary-mainChannel) / 0.5);--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x1{padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.x2{border-radius:var(--mui-shape-borderRadius);padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}.x3{display:flex;flex-direction:row}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}</style>
-```
+![デモ「BasicButtons」の画面](/images/mui-complete-manual/components/buttons/BasicButtons.png =700x)
 
 ```tsx
 <Button variant="text">Text</Button>
@@ -67,9 +66,7 @@ export default function BasicButtons() {
 
 デモ「TextButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#text-button)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><span class="x0" role="button" style="text-align: center;">Primary</span><span class="Mui-disabled x0" role="button" style="text-align: center;">Disabled</span><a class="x0" tabindex="0">Link</a></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:flex;flex-direction:row}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}.x0.Mui-disabled{color:var(--mui-palette-action-disabled)}</style>
-```
+![デモ「TextButtons」の画面](/images/mui-complete-manual/components/buttons/TextButtons.png =700x)
 
 ```tsx
 <Button>Primary</Button>
@@ -100,9 +97,7 @@ export default function TextButtons() {
 
 デモ「ContainedButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#contained-button)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><span class="x0" role="button" style="text-align: center;">Contained</span><span class="Mui-disabled x0" role="button" style="text-align: center;">Disabled</span><a class="x0" tabindex="0">Link</a></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-0:none;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledBackground:rgba(0,0,0,0.12);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledBackground:rgba(255,255,255,0.12);color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:flex;flex-direction:row}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}.x0.Mui-disabled{color:var(--mui-palette-action-disabled)}.x0.Mui-disabled{color:var(--mui-palette-action-disabled);box-shadow:var(--mui-shadows-0);background-color:var(--mui-palette-action-disabledBackground)}</style>
-```
+![デモ「ContainedButtons」の画面](/images/mui-complete-manual/components/buttons/ContainedButtons.png =700x)
 
 ```tsx
 <Button variant="contained">Contained</Button>
@@ -139,9 +134,7 @@ export default function ContainedButtons() {
 
 デモ「DisableElevation」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#contained-button)）
 
-```html-embed
-<div class="mui-demo"><span class="x0" role="button" style="text-align: center;">Disable elevation</span></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:none}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「DisableElevation」の画面](/images/mui-complete-manual/components/buttons/DisableElevation.png =700x)
 
 ```tsx
 <Button variant="contained" disableElevation>
@@ -171,9 +164,7 @@ export default function DisableElevation() {
 
 デモ「OutlinedButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#outlined-button)）
 
-```html-embed
-<div class="mui-demo"><div class="x1"><span class="x0" role="button" style="text-align: center;">Primary</span><span class="Mui-disabled x0" role="button" style="text-align: center;">Disabled</span><a class="x0" tabindex="0">Link</a></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-disabled:rgba(0,0,0,0.26);--mui-palette-action-disabledBackground:rgba(0,0,0,0.12);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-disabled:rgba(255,255,255,0.3);--mui-palette-action-disabledBackground:rgba(255,255,255,0.12);color-scheme:dark}.x0{--variant-outlinedColor:var(--mui-palette-primary-main);--variant-outlinedBorder:rgba(var(--mui-palette-primary-mainChannel) / 0.5);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border-radius:var(--mui-shape-borderRadius);padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:flex;flex-direction:row}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x1>:not(style):not(style){margin:0}.x1>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}.x0.Mui-disabled{color:var(--mui-palette-action-disabled)}.x0.Mui-disabled{border:1px solid var(--mui-palette-action-disabledBackground)}</style>
-```
+![デモ「OutlinedButtons」の画面](/images/mui-complete-manual/components/buttons/OutlinedButtons.png =700x)
 
 ```tsx
 <Button variant="outlined">Primary</Button>
@@ -226,9 +217,7 @@ export default function OutlinedButtons() {
 
 デモ「ColorButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#color)）
 
-```html-embed
-<div class="mui-demo"><div class="x3"><span class="x0" role="button" style="text-align: center;">Secondary</span><span class="x1" role="button" style="text-align: center;">Success</span><span class="x2" role="button" style="text-align: center;">Error</span></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-secondary-main:#9c27b0;--mui-palette-secondary-contrastText:#fff;--mui-palette-secondary-mainChannel:156 39 176;--mui-palette-error-main:#d32f2f;--mui-palette-error-contrastText:#fff;--mui-palette-error-mainChannel:211 47 47;--mui-palette-success-main:#2e7d32;--mui-palette-success-contrastText:#fff;--mui-palette-success-mainChannel:46 125 50;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-secondary-main:#ce93d8;--mui-palette-secondary-contrastText:rgba(0,0,0,0.87);--mui-palette-secondary-mainChannel:206 147 216;--mui-palette-error-main:#f44336;--mui-palette-error-contrastText:#fff;--mui-palette-error-mainChannel:244 67 54;--mui-palette-success-main:#66bb6a;--mui-palette-success-contrastText:rgba(0,0,0,0.87);--mui-palette-success-mainChannel:102 187 106;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-secondary-main);--variant-outlinedColor:var(--mui-palette-secondary-main);--variant-outlinedBorder:rgba(var(--mui-palette-secondary-mainChannel) / 0.5);--variant-containedColor:var(--mui-palette-secondary-contrastText);--variant-containedBg:var(--mui-palette-secondary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x1{--variant-textColor:var(--mui-palette-success-main);--variant-outlinedColor:var(--mui-palette-success-main);--variant-outlinedBorder:rgba(var(--mui-palette-success-mainChannel) / 0.5);--variant-containedColor:var(--mui-palette-success-contrastText);--variant-containedBg:var(--mui-palette-success-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.x2{--variant-textColor:var(--mui-palette-error-main);--variant-outlinedColor:var(--mui-palette-error-main);--variant-outlinedBorder:rgba(var(--mui-palette-error-mainChannel) / 0.5);--variant-containedColor:var(--mui-palette-error-contrastText);--variant-containedBg:var(--mui-palette-error-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border-radius:var(--mui-shape-borderRadius);padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.mui-demo{justify-content:center;padding:24px;display:flex}.x3{display:flex;flex-direction:row}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}</style>
-```
+![デモ「ColorButtons」の画面](/images/mui-complete-manual/components/buttons/ColorButtons.png =700x)
 
 ```tsx
 <Button color="secondary">Secondary</Button>
@@ -269,9 +258,7 @@ export default function ColorButtons() {
 
 デモ「ButtonSizes」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#sizes)）
 
-```html-embed
-<div class="mui-demo"><div class="x9"><div><span class="x0" role="button" style="text-align: center; margin: 8px;">Small</span><span class="x1" role="button" style="text-align: center; margin: 8px;">Medium</span><span class="x2" role="button" style="text-align: center; margin: 8px;">Large</span></div><div><span class="x3" role="button" style="text-align: center; margin: 8px;">Small</span><span class="x4" role="button" style="text-align: center; margin: 8px;">Medium</span><span class="x5" role="button" style="text-align: center; margin: 8px;">Large</span></div><div><span class="x6" role="button" style="text-align: center; margin: 8px;">Small</span><span class="x7" role="button" style="text-align: center; margin: 8px;">Medium</span><span class="x8" role="button" style="text-align: center; margin: 8px;">Large</span></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x2,.x6,.x8,.x3,.x5,.x1,.x4,.x7{--variant-textColor:var(--mui-palette-primary-main);--variant-outlinedColor:var(--mui-palette-primary-main);--variant-outlinedBorder:rgba(var(--mui-palette-primary-mainChannel) / 0.5);--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500}.x0,.x2,.x6,.x8,.x3,.x5{line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0,.x2,.x6,.x8{border:0px;border-radius:var(--mui-shape-borderRadius)}.x0,.x2{color:var(--variant-textColor);background-color:var(--variant-textBg)}.x0{padding:4px 5px;font-size:0.8125rem}.x2{padding:8px 11px;font-size:0.9375rem}.x6,.x8{color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.x6{padding:4px 10px;font-size:0.8125rem}.x8{padding:8px 22px;font-size:0.9375rem}.x3,.x5{border-radius:var(--mui-shape-borderRadius);border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.x3{padding:3px 9px;font-size:0.8125rem}.x5{padding:7px 21px;font-size:0.9375rem}.x1,.x4,.x7{font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x1{border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.x4{border-radius:var(--mui-shape-borderRadius);padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.x7{padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x9 button{margin:var(--mui-spacing)}</style>
-```
+![デモ「ButtonSizes」の画面](/images/mui-complete-manual/components/buttons/ButtonSizes.png =700x)
 
 ```tsx:ButtonSizes.tsx
 import Box from '@mui/material/Box';
@@ -318,9 +305,7 @@ export default function ButtonSizes() {
 
 デモ「IconLabelButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#buttons-with-icons-and-label)）
 
-```html-embed
-<div class="mui-demo"><div class="x2"><span class="x0" role="button" style="text-align: center;"><span class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span>Delete</span><span class="x1" role="button" style="text-align: center;">Send<span class="x5"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"></path></svg></span></span></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0,.x1{--variant-outlinedColor:var(--mui-palette-primary-main);--variant-outlinedBorder:rgba(var(--mui-palette-primary-mainChannel) / 0.5);--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px}.x0{border-radius:var(--mui-shape-borderRadius);padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor)}.x1{padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{display:flex;flex-direction:row}.x3,.x5{display:inherit}.x3{align-items:center;margin-right:8px;margin-left:-4px}.x5{margin-right:-4px;margin-left:8px}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}.x3::before{content:"\200b";width:0;overflow:hidden}.x3>*:nth-of-type(1){font-size:20px}.x5>*:nth-of-type(1){font-size:20px}</style>
-```
+![デモ「IconLabelButtons」の画面](/images/mui-complete-manual/components/buttons/IconLabelButtons.png =700x)
 
 ```tsx
 <Button variant="outlined" startIcon={<DeleteIcon />}>
@@ -361,9 +346,7 @@ export default function IconLabelButtons() {
 
 デモ「IconButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#icon-button)）
 
-```html-embed
-<div class="mui-demo"><div class="x3"><span class="x0" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><span class="Mui-disabled Mui-disabled x1" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><span class="x2" aria-label="add an alarm" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="m22 5.72-4.6-3.86-1.29 1.53 4.6 3.86zM7.88 3.39 6.6 1.86 2 5.71l1.29 1.53zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9c4.97 0 9-4.03 9-9s-4.03-9-9-9m0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7"></path></svg></span><span class="x1" aria-label="add to shopping cart" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2m10 0c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2m-9.83-3.25.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.86-7.01L19.42 4h-.01l-1.1 2-2.76 5H8.53l-.13-.27L6.16 6l-.95-2-.94-2H1v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.13 0-.25-.11-.25-.25"></path></svg></span></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-secondary-main:#9c27b0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-action-disabled:rgba(0,0,0,0.26);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-secondary-main:#ce93d8;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-action-disabled:rgba(255,255,255,0.3);color-scheme:dark}.x0,.x1,.x2{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%}.x0{color:var(--mui-palette-action-active)}.x1{color:var(--mui-palette-primary-main)}.x2{color:var(--mui-palette-secondary-main)}.mui-demo{justify-content:center;padding:24px;display:flex}.x3{display:flex;flex-direction:row}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3>:not(style):not(style){margin:0}.x3>:not(style)~:not(style){margin-left:var(--mui-spacing)}.x0.Mui-disabled{background-color:transparent;color:var(--mui-palette-action-disabled)}.x1.Mui-disabled{background-color:transparent;color:var(--mui-palette-action-disabled)}.x2.Mui-disabled{background-color:transparent;color:var(--mui-palette-action-disabled)}</style>
-```
+![デモ「IconButtons」の画面](/images/mui-complete-manual/components/buttons/IconButtons.png =700x)
 
 ```tsx
 <IconButton aria-label="delete">
@@ -415,9 +398,7 @@ export default function IconButtons() {
 
 デモ「IconButtonSizes」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#sizes-2)）
 
-```html-embed
-<div class="mui-demo"><div class="x2"><span class="x0" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><span class="x0" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><span class="x1" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span><span class="x1" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x3" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;color-scheme:dark}.x0,.x1{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;border-radius:50%;color:var(--mui-palette-action-active)}.x0{padding:5px;font-size:1.125rem}.x1{padding:12px;font-size:1.75rem}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{display:flex;flex-direction:row;align-items:center}.x3,.x4,.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor}.x3{font-size:inherit}.x4{font-size:1.25rem}.x5{font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2>:not(style):not(style){margin:0}.x2>:not(style)~:not(style){margin-left:var(--mui-spacing)}</style>
-```
+![デモ「IconButtonSizes」の画面](/images/mui-complete-manual/components/buttons/IconButtonSizes.png =700x)
 
 ```tsx
 <IconButton aria-label="delete" size="small">
@@ -456,6 +437,1066 @@ export default function IconButtonSizes() {
         <DeleteIcon fontSize="inherit" />
       </IconButton>
     </Stack>
+  );
+}
+```
+:::
+
+### 色（Colors）
+
+コンポーネントにテーマのカラーパレットを当てるには、`color` propを使います。
+
+デモ「IconButtonColors」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#colors)）
+
+![デモ「IconButtonColors」の画面](/images/mui-complete-manual/components/buttons/IconButtonColors.png =700x)
+
+```tsx
+<IconButton aria-label="fingerprint" color="secondary">
+  <Fingerprint />
+</IconButton>
+<IconButton aria-label="fingerprint" color="success">
+  <Fingerprint />
+</IconButton>
+```
+
+:::details IconButtonColors.tsx（コードの全体、16行）
+```tsx:IconButtonColors.tsx
+import Stack from '@mui/material/Stack';
+import IconButton from '@mui/material/IconButton';
+import Fingerprint from '@mui/icons-material/Fingerprint';
+
+export default function IconButtonColors() {
+  return (
+    <Stack direction="row" spacing={1}>
+      <IconButton aria-label="fingerprint" color="secondary">
+        <Fingerprint />
+      </IconButton>
+      <IconButton aria-label="fingerprint" color="success">
+        <Fingerprint />
+      </IconButton>
+    </Stack>
+  );
+}
+```
+:::
+
+### 読み込み中（Loading）
+
+バージョン6.4.0から、`loading` propを使うと、アイコンボタンを読み込み中の状態にし、操作できないようにできます。
+
+デモ「LoadingIconButton」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#loading)）
+
+![デモ「LoadingIconButton」の画面](/images/mui-complete-manual/components/buttons/LoadingIconButton.png =700x)
+
+```tsx
+<Tooltip title="Click to see loading">
+  <IconButton onClick={() => setLoading(true)} loading={loading}>
+    <ShoppingCartIcon />
+  </IconButton>
+</Tooltip>
+```
+
+:::details LoadingIconButton.tsx（コードの全体、21行）
+```tsx:LoadingIconButton.tsx
+import * as React from 'react';
+import Tooltip from '@mui/material/Tooltip';
+import IconButton from '@mui/material/IconButton';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+
+export default function LoadingIconButton() {
+  const [loading, setLoading] = React.useState(false);
+  React.useEffect(() => {
+    const timeout = setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+    return () => clearTimeout(timeout);
+  });
+  return (
+    <Tooltip title="Click to see loading">
+      <IconButton onClick={() => setLoading(true)} loading={loading}>
+        <ShoppingCartIcon />
+      </IconButton>
+    </Tooltip>
+  );
+}
+```
+:::
+
+### バッジ（Badge）
+
+[`Badge`](https://mui.com/material-ui/react-badge/)コンポーネントを使うと、`IconButton`にバッジを付けられます。
+
+デモ「IconButtonWithBadge」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#badge)）
+
+![デモ「IconButtonWithBadge」の画面](/images/mui-complete-manual/components/buttons/IconButtonWithBadge.png =700x)
+
+```tsx
+<IconButton aria-label="view cart with 2 items">
+  <ShoppingCartIcon fontSize="small" />
+  <CartBadge badgeContent={2} color="primary" overlap="circular" />
+</IconButton>
+```
+
+:::details IconButtonWithBadge.tsx（コードの全体、20行）
+```tsx:IconButtonWithBadge.tsx
+import { styled } from '@mui/material/styles';
+import IconButton from '@mui/material/IconButton';
+import Badge, { badgeClasses } from '@mui/material/Badge';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
+
+const CartBadge = styled(Badge)`
+  & .${badgeClasses.badge} {
+    top: -12px;
+    right: -6px;
+  }
+`;
+
+export default function IconButtonWithBadge() {
+  return (
+    <IconButton aria-label="view cart with 2 items">
+      <ShoppingCartIcon fontSize="small" />
+      <CartBadge badgeContent={2} color="primary" overlap="circular" />
+    </IconButton>
+  );
+}
+```
+:::
+
+## ファイルのアップロード（File upload）
+
+ファイルをアップロードするボタンを作るには、`component="label"`でボタンをlabelにし、見た目では隠した`file`型のinputを作ります。
+
+デモ「InputFileUpload」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#file-upload)）
+
+![デモ「InputFileUpload」の画面](/images/mui-complete-manual/components/buttons/InputFileUpload.png =700x)
+
+```tsx
+<Button
+  component="label"
+  role={undefined}
+  variant="contained"
+  tabIndex={-1}
+  startIcon={<CloudUploadIcon />}
+>
+  Upload files
+  <VisuallyHiddenInput
+    type="file"
+    onChange={(event) => console.log(event.target.files)}
+    multiple
+  />
+</Button>
+```
+
+:::details InputFileUpload.tsx（コードの全体、33行）
+```tsx:InputFileUpload.tsx
+import { styled } from '@mui/material/styles';
+import Button from '@mui/material/Button';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+
+const VisuallyHiddenInput = styled('input')({
+  clipPath: 'inset(50%)',
+  height: 1,
+  overflow: 'hidden',
+  position: 'absolute',
+  bottom: 0,
+  left: 0,
+  whiteSpace: 'nowrap',
+  width: 1,
+});
+
+export default function InputFileUpload() {
+  return (
+    <Button
+      component="label"
+      role={undefined}
+      variant="contained"
+      tabIndex={-1}
+      startIcon={<CloudUploadIcon />}
+    >
+      Upload files
+      <VisuallyHiddenInput
+        type="file"
+        onChange={(event) => console.log(event.target.files)}
+        multiple
+      />
+    </Button>
+  );
+}
+```
+:::
+
+## 読み込み中（Loading）
+
+バージョン6.4.0から、`loading` propを使うと、ボタンを読み込み中の状態にし、操作できないようにできます。
+
+デモ「LoadingButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#loading-2)）
+
+![デモ「LoadingButtons」の画面](/images/mui-complete-manual/components/buttons/LoadingButtons.png =700x)
+
+:::details LoadingButtons.tsx（コード、60行）
+```tsx:LoadingButtons.tsx
+import Button from '@mui/material/Button';
+import SaveIcon from '@mui/icons-material/Save';
+import Stack from '@mui/material/Stack';
+
+export default function LoadingButtons() {
+  return (
+    <Stack spacing={2}>
+      <Stack direction="row" spacing={2}>
+        <Button loading variant="outlined">
+          Submit
+        </Button>
+        <Button loading loadingIndicator="Loading…" variant="outlined">
+          Fetch data
+        </Button>
+        <Button
+          loading
+          loadingPosition="start"
+          startIcon={<SaveIcon />}
+          variant="outlined"
+        >
+          Save
+        </Button>
+      </Stack>
+      <Button
+        fullWidth
+        loading
+        loadingPosition="start"
+        startIcon={<SaveIcon />}
+        variant="outlined"
+      >
+        Full width
+      </Button>
+      <Button
+        fullWidth
+        loading
+        loadingPosition="end"
+        endIcon={<SaveIcon />}
+        variant="outlined"
+      >
+        Full width
+      </Button>
+      <Stack direction="row" spacing={2}>
+        <Button loading variant="outlined" loadingPosition="start">
+          Submit
+        </Button>
+        <Button loading variant="outlined" loadingPosition="end">
+          Submit
+        </Button>
+        <Button
+          loading
+          variant="outlined"
+          loadingPosition="end"
+          startIcon={<SaveIcon />}
+        >
+          Save
+        </Button>
+      </Stack>
+    </Stack>
+  );
+}
+```
+:::
+
+読み込み中のスイッチを切り替えると、状態の間のトランジションを見られます。
+
+デモ「LoadingButtonsTransition」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#loading-2)）
+
+![デモ「LoadingButtonsTransition」の画面](/images/mui-complete-manual/components/buttons/LoadingButtonsTransition.png =700x)
+
+:::details LoadingButtonsTransition.tsx（コード、104行）
+```tsx:LoadingButtonsTransition.tsx
+import * as React from 'react';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Switch from '@mui/material/Switch';
+import SaveIcon from '@mui/icons-material/Save';
+import SendIcon from '@mui/icons-material/Send';
+
+export default function LoadingButtonsTransition() {
+  const [loading, setLoading] = React.useState(true);
+  function handleClick() {
+    setLoading(true);
+  }
+
+  return (
+    <div>
+      <FormControlLabel
+        sx={{ display: 'block' }}
+        control={
+          <Switch
+            checked={loading}
+            onChange={() => setLoading(!loading)}
+            name="loading"
+            color="primary"
+          />
+        }
+        label="Loading"
+      />
+      <Box sx={{ '& > button': { m: 1 } }}>
+        <Button
+          size="small"
+          onClick={handleClick}
+          loading={loading}
+          variant="outlined"
+          disabled
+        >
+          Disabled
+        </Button>
+        <Button
+          size="small"
+          onClick={handleClick}
+          loading={loading}
+          loadingIndicator="Loading…"
+          variant="outlined"
+        >
+          Fetch data
+        </Button>
+        <Button
+          size="small"
+          onClick={handleClick}
+          endIcon={<SendIcon />}
+          loading={loading}
+          loadingPosition="end"
+          variant="contained"
+        >
+          Send
+        </Button>
+        <Button
+          size="small"
+          color="secondary"
+          onClick={handleClick}
+          loading={loading}
+          loadingPosition="start"
+          startIcon={<SaveIcon />}
+          variant="contained"
+        >
+          Save
+        </Button>
+      </Box>
+      <Box sx={{ '& > button': { m: 1 } }}>
+        <Button onClick={handleClick} loading={loading} variant="outlined" disabled>
+          Disabled
+        </Button>
+        <Button
+          onClick={handleClick}
+          loading={loading}
+          loadingIndicator="Loading…"
+          variant="outlined"
+        >
+          Fetch data
+        </Button>
+        <Button
+          onClick={handleClick}
+          endIcon={<SendIcon />}
+          loading={loading}
+          loadingPosition="end"
+          variant="contained"
+        >
+          Send
+        </Button>
+        <Button
+          color="secondary"
+          onClick={handleClick}
+          loading={loading}
+          loadingPosition="start"
+          startIcon={<SaveIcon />}
+          variant="contained"
+        >
+          Save
+        </Button>
+      </Box>
+    </div>
+  );
+}
+```
+:::
+
+:::message alert
+`loading` propに`boolean`を設定すると、[Google翻訳によるクラッシュ](https://github.com/mui/material-ui/issues/27853)を防ぐため、読み込み中の表示のラッパーが常にDOMに置かれます。
+
+`loading`の値は、常に`null`か`boolean`にしてください。次の書き方はGoogle翻訳によるクラッシュを起こすことがあるため、勧めません。
+
+```jsx
+<Button {...(isFetching && { loading: true })}> // ❌ Don't do this
+```
+
+:::
+
+## ネイティブでないボタンをレンダーする（Rendering non-native buttons）
+
+`<div>`のような操作できない要素をレンダーするReactコンポーネントを[`component`](https://mui.com/material-ui/guides/composition/#passing-other-react-components) propに渡すとき、`nativeButton` propを使うと、ボタンをキーボードで操作できるままにできます。
+
+```jsx
+const CustomButton = React.forwardRef(function CustomButton(props, ref) {
+  return <div ref={ref} {...props} />;
+})
+
+<Button component={CustomButton} nativeButton={false}>
+  OK
+</Button>
+```
+
+:::message
+【この本の注釈】補足：`nativeButton`は、`component`や`slots`に渡したReactコンポーネントがネイティブの`<button>`要素をレンダーするかどうかを、MUIに伝えるpropです。`component`に文字列のタグ名を渡したときは、それが`'button'`かどうかでMUIが判断します（根拠：MUI v9.6.0のButtonBaseの型と実装）。
+:::
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例を示します。詳しくは[上書きのドキュメントのページ](https://mui.com/material-ui/customization/how-to-customize/)を見てください。
+
+デモ「CustomizedButtons」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#customization)）
+
+![デモ「CustomizedButtons」の画面](/images/mui-complete-manual/components/buttons/CustomizedButtons.png =700x)
+
+```tsx
+<ColorButton variant="contained">Custom CSS</ColorButton>
+<BootstrapButton variant="contained" disableRipple>
+  Bootstrap
+</BootstrapButton>
+```
+
+:::details CustomizedButtons.tsx（コードの全体、60行）
+```tsx:CustomizedButtons.tsx
+import { styled } from '@mui/material/styles';
+import type { ButtonProps } from '@mui/material/Button';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import { purple } from '@mui/material/colors';
+
+const BootstrapButton = styled(Button)({
+  boxShadow: 'none',
+  textTransform: 'none',
+  fontSize: 16,
+  padding: '6px 12px',
+  border: '1px solid',
+  lineHeight: 1.5,
+  backgroundColor: '#0063cc',
+  borderColor: '#0063cc',
+  fontFamily: [
+    '-apple-system',
+    'BlinkMacSystemFont',
+    '"Segoe UI"',
+    'Roboto',
+    '"Helvetica Neue"',
+    'Arial',
+    'sans-serif',
+    '"Apple Color Emoji"',
+    '"Segoe UI Emoji"',
+    '"Segoe UI Symbol"',
+  ].join(','),
+  '&:hover': {
+    backgroundColor: '#0069d9',
+    borderColor: '#0062cc',
+    boxShadow: 'none',
+  },
+  '&:active': {
+    boxShadow: 'none',
+    backgroundColor: '#0062cc',
+    borderColor: '#005cbf',
+  },
+  '&:focus': {
+    boxShadow: '0 0 0 0.2rem rgba(0,123,255,.5)',
+  },
+});
+
+const ColorButton = styled(Button)<ButtonProps>(({ theme }) => ({
+  color: theme.palette.getContrastText(purple[500]),
+  backgroundColor: purple[500],
+  '&:hover': {
+    backgroundColor: purple[700],
+  },
+}));
+
+export default function CustomizedButtons() {
+  return (
+    <Stack spacing={2} direction="row">
+      <ColorButton variant="contained">Custom CSS</ColorButton>
+      <BootstrapButton variant="contained" disableRipple>
+        Bootstrap
+      </BootstrapButton>
+    </Stack>
+  );
+}
+```
+:::
+
+着想を得たい場合は、[MUI Treasuryのカスタマイズの例](https://mui-treasury.com/primitive/button)を見てください。
+
+## 複雑なボタン（Complex button）
+
+テキストボタン、塗りつぶしのボタン、フローティングアクションボタン、アイコンボタンは、どれも同じコンポーネントである`ButtonBase`の上に作られています。この低いレベルのコンポーネントを使うと、独自の操作を作れます。
+
+デモ「ButtonBaseDemo」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button/#complex-button)）
+
+![デモ「ButtonBaseDemo」の画面](/images/mui-complete-manual/components/buttons/ButtonBaseDemo.png =700x)
+
+:::details ButtonBaseDemo.tsx（コード、125行）
+```tsx:ButtonBaseDemo.tsx
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
+import Typography from '@mui/material/Typography';
+
+const images = [
+  {
+    url: '/static/images/buttons/breakfast.jpg',
+    title: 'Breakfast',
+    width: '40%',
+  },
+  {
+    url: '/static/images/buttons/burgers.jpg',
+    title: 'Burgers',
+    width: '30%',
+  },
+  {
+    url: '/static/images/buttons/camera.jpg',
+    title: 'Camera',
+    width: '30%',
+  },
+];
+
+const ImageButton = styled(ButtonBase)(({ theme }) => ({
+  position: 'relative',
+  height: 200,
+  [theme.breakpoints.down('sm')]: {
+    width: '100% !important', // Overrides inline-style
+    height: 100,
+  },
+  '&:hover, &.Mui-focusVisible': {
+    zIndex: 1,
+    '& .MuiImageBackdrop-root': {
+      opacity: 0.15,
+    },
+    '& .MuiImageMarked-root': {
+      opacity: 0,
+    },
+    '& .MuiTypography-root': {
+      border: '4px solid currentColor',
+    },
+  },
+}));
+
+const ImageSrc = styled('span')({
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  top: 0,
+  bottom: 0,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center 40%',
+});
+
+const Image = styled('span')(({ theme }) => ({
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  top: 0,
+  bottom: 0,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  color: theme.palette.common.white,
+}));
+
+const ImageBackdrop = styled('span')(({ theme }) => ({
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  top: 0,
+  bottom: 0,
+  backgroundColor: theme.palette.common.black,
+  opacity: 0.4,
+  transition: theme.transitions.create('opacity'),
+}));
+
+const ImageMarked = styled('span')(({ theme }) => ({
+  height: 3,
+  width: 18,
+  backgroundColor: theme.palette.common.white,
+  position: 'absolute',
+  bottom: -2,
+  left: 'calc(50% - 9px)',
+  transition: theme.transitions.create('opacity'),
+}));
+
+export default function ButtonBaseDemo() {
+  return (
+    <Box sx={{ display: 'flex', flexWrap: 'wrap', minWidth: 300, width: '100%' }}>
+      {images.map((image) => (
+        <ImageButton
+          focusRipple
+          key={image.title}
+          style={{
+            width: image.width,
+          }}
+        >
+          <ImageSrc style={{ backgroundImage: `url(${image.url})` }} />
+          <ImageBackdrop className="MuiImageBackdrop-root" />
+          <Image>
+            <Typography
+              component="span"
+              variant="subtitle1"
+              sx={[
+                {
+                  color: 'inherit',
+                },
+                (theme) => ({
+                  position: 'relative',
+                  p: 4,
+                  pt: 2,
+                  pb: `calc(${theme.spacing(1)} + 6px)`,
+                }),
+              ]}
+            >
+              {image.title}
+              <ImageMarked className="MuiImageMarked-root" />
+            </Typography>
+          </Image>
+        </ImageButton>
+      ))}
+    </Box>
+  );
+}
+```
+:::
+
+## 他社製のルーティングライブラリ（Third-party routing library）
+
+よくある使い方の1つに、サーバーとのHTTPのやり取りをせず、クライアントの中だけでページを移ることがあります。`ButtonBase`コンポーネントは、この使い方のために`component` propを持っています。[詳しいガイド](https://mui.com/material-ui/integrations/routing/#button)もあります。
+
+## 制約（Limitations）
+
+### カーソルのnot-allowed（Cursor not-allowed）
+
+ButtonBaseコンポーネントは、無効のボタンに`pointer-events: none;`を設定します。このため、無効を示すカーソルが表示されません。
+
+`not-allowed`を使いたい場合は、2つの方法があります。
+
+1. 「CSSだけ」。`<button>`要素の無効の状態で、pointer-eventsのスタイルを外します。
+
+```css
+.MuiButtonBase-root:disabled {
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+```
+
+ただし、次の点に注意してください。
+
+- [無効の要素にツールチップ](https://mui.com/material-ui/react-tooltip/#disabled-elements)を表示する必要があるときは、`pointer-events: none;`を戻してください。
+- ボタン以外の要素、たとえばリンクの`<a>`要素をレンダーする場合は、カーソルが変わりません。
+
+2. 「DOMを変える」。ボタンを包みます。
+
+```jsx
+<span style={{ cursor: 'not-allowed' }}>
+  <Button component={Link} disabled>
+    disabled
+  </Button>
+</span>
+```
+
+この方法には、どんな要素でも使えるという利点があります。たとえば、リンクの`<a>`要素にも使えます。
+
+# ボタングループ（Button Group）
+
+ButtonGroupコンポーネントを使うと、関連するボタンをまとめられます。
+
+:::message
+【この本の注釈】このページの要点
+- ボタンを`ButtonGroup`で包むとまとまります。ボタンは直接の子にします
+- `variant`・`size`・`color`・`orientation`で見た目と向きを変えます
+- ドロップダウンと組み合わせて、分割ボタンを作れます
+- `disableElevation`でエレベーションを無くし、`Button`の`loading`で読み込み中にできます
+:::
+
+## 基本のボタングループ（Basic button group）
+
+ボタンは、`ButtonGroup`コンポーネントで包むとまとめられます。ボタンは直接の子である必要があります。
+
+デモ「BasicButtonGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button-group/#basic-button-group)）
+
+![デモ「BasicButtonGroup」の画面](/images/mui-complete-manual/components/button-group/BasicButtonGroup.png =700x)
+
+```tsx
+<ButtonGroup variant="contained" aria-label="Basic button group">
+  <Button>One</Button>
+  <Button>Two</Button>
+  <Button>Three</Button>
+</ButtonGroup>
+```
+
+:::details BasicButtonGroup.tsx（コードの全体、12行）
+```tsx:BasicButtonGroup.tsx
+import Button from '@mui/material/Button';
+import ButtonGroup from '@mui/material/ButtonGroup';
+
+export default function BasicButtonGroup() {
+  return (
+    <ButtonGroup variant="contained" aria-label="Basic button group">
+      <Button>One</Button>
+      <Button>Two</Button>
+      <Button>Three</Button>
+    </ButtonGroup>
+  );
+}
+```
+:::
+
+## ボタンのバリアント（Button variants）
+
+標準のボタンのバリアントにすべて対応しています。
+
+デモ「VariantButtonGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button-group/#button-variants)）
+
+![デモ「VariantButtonGroup」の画面](/images/mui-complete-manual/components/button-group/VariantButtonGroup.png =700x)
+
+```tsx
+<ButtonGroup variant="outlined" aria-label="Basic button group">
+  <Button>One</Button>
+  <Button>Two</Button>
+  <Button>Three</Button>
+</ButtonGroup>
+<ButtonGroup variant="text" aria-label="Basic button group">
+  <Button>One</Button>
+  <Button>Two</Button>
+  <Button>Three</Button>
+</ButtonGroup>
+```
+
+:::details VariantButtonGroup.tsx（コードの全体、29行）
+```tsx:VariantButtonGroup.tsx
+import Button from '@mui/material/Button';
+import ButtonGroup from '@mui/material/ButtonGroup';
+import Box from '@mui/material/Box';
+
+export default function VariantButtonGroup() {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        '& > *': {
+          m: 1,
+        },
+      }}
+    >
+      <ButtonGroup variant="outlined" aria-label="Basic button group">
+        <Button>One</Button>
+        <Button>Two</Button>
+        <Button>Three</Button>
+      </ButtonGroup>
+      <ButtonGroup variant="text" aria-label="Basic button group">
+        <Button>One</Button>
+        <Button>Two</Button>
+        <Button>Three</Button>
+      </ButtonGroup>
+    </Box>
+  );
+}
+```
+:::
+
+## サイズと色（Sizes and colors）
+
+`size`と`color`のpropsを使うと、ボタングループの見た目を制御できます。
+
+デモ「GroupSizesColors」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button-group/#sizes-and-colors)）
+
+![デモ「GroupSizesColors」の画面](/images/mui-complete-manual/components/button-group/GroupSizesColors.png =700x)
+
+```tsx
+<ButtonGroup size="small" aria-label="Small button group">
+  {buttons}
+</ButtonGroup>
+<ButtonGroup color="secondary" aria-label="Medium-sized button group">
+  {buttons}
+</ButtonGroup>
+<ButtonGroup size="large" aria-label="Large button group">
+  {buttons}
+</ButtonGroup>
+```
+
+:::details GroupSizesColors.tsx（コードの全体、34行）
+```tsx:GroupSizesColors.tsx
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import ButtonGroup from '@mui/material/ButtonGroup';
+
+const buttons = [
+  <Button key="one">One</Button>,
+  <Button key="two">Two</Button>,
+  <Button key="three">Three</Button>,
+];
+
+export default function GroupSizesColors() {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        '& > *': {
+          m: 1,
+        },
+      }}
+    >
+      <ButtonGroup size="small" aria-label="Small button group">
+        {buttons}
+      </ButtonGroup>
+      <ButtonGroup color="secondary" aria-label="Medium-sized button group">
+        {buttons}
+      </ButtonGroup>
+      <ButtonGroup size="large" aria-label="Large button group">
+        {buttons}
+      </ButtonGroup>
+    </Box>
+  );
+}
+```
+:::
+
+## 縦のグループ（Vertical group）
+
+`orientation` propを使うと、ボタングループを縦に表示できます。
+
+デモ「GroupOrientation」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button-group/#vertical-group)）
+
+![デモ「GroupOrientation」の画面](/images/mui-complete-manual/components/button-group/GroupOrientation.png =700x)
+
+```tsx:GroupOrientation.tsx
+import Button from '@mui/material/Button';
+import ButtonGroup from '@mui/material/ButtonGroup';
+import Box from '@mui/material/Box';
+
+const buttons = [
+  <Button key="one">One</Button>,
+  <Button key="two">Two</Button>,
+  <Button key="three">Three</Button>,
+];
+
+export default function GroupOrientation() {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        '& > *': {
+          m: 1,
+        },
+      }}
+    >
+      <ButtonGroup orientation="vertical" aria-label="Vertical button group">
+        {buttons}
+      </ButtonGroup>
+      <ButtonGroup
+        orientation="vertical"
+        aria-label="Vertical button group"
+        variant="contained"
+      >
+        {buttons}
+      </ButtonGroup>
+      <ButtonGroup
+        orientation="vertical"
+        aria-label="Vertical button group"
+        variant="text"
+      >
+        {buttons}
+      </ButtonGroup>
+    </Box>
+  );
+}
+```
+
+## 分割ボタン（Split button）
+
+`ButtonGroup`を使って、分割ボタンも作れます。ドロップダウンでは、（この例のように）ボタンの操作を変えたり、関連する操作をすぐに実行したりできます。
+
+デモ「SplitButton」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button-group/#split-button)）
+
+![デモ「SplitButton」の画面](/images/mui-complete-manual/components/button-group/SplitButton.png =700x)
+
+:::details SplitButton.tsx（コード、102行）
+```tsx:SplitButton.tsx
+import * as React from 'react';
+import Button from '@mui/material/Button';
+import ButtonGroup from '@mui/material/ButtonGroup';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import ClickAwayListener from '@mui/material/ClickAwayListener';
+import Grow from '@mui/material/Grow';
+import Paper from '@mui/material/Paper';
+import Popper from '@mui/material/Popper';
+import MenuItem from '@mui/material/MenuItem';
+import MenuList from '@mui/material/MenuList';
+
+const options = ['Create a merge commit', 'Squash and merge', 'Rebase and merge'];
+
+export default function SplitButton() {
+  const [open, setOpen] = React.useState(false);
+  const anchorRef = React.useRef<HTMLDivElement>(null);
+  const [selectedIndex, setSelectedIndex] = React.useState(1);
+
+  const handleClick = () => {
+    console.info(`You clicked ${options[selectedIndex]}`);
+  };
+
+  const handleMenuItemClick = (
+    event: React.MouseEvent<HTMLLIElement, MouseEvent>,
+    index: number,
+  ) => {
+    setSelectedIndex(index);
+    setOpen(false);
+  };
+
+  const handleToggle = () => {
+    setOpen((prevOpen) => !prevOpen);
+  };
+
+  const handleClose = (event: Event) => {
+    if (
+      anchorRef.current &&
+      anchorRef.current.contains(event.target as HTMLElement)
+    ) {
+      return;
+    }
+
+    setOpen(false);
+  };
+
+  return (
+    <React.Fragment>
+      <ButtonGroup
+        variant="contained"
+        ref={anchorRef}
+        aria-label="Button group with a nested menu"
+      >
+        <Button onClick={handleClick}>{options[selectedIndex]}</Button>
+        <Button
+          size="small"
+          aria-controls={open ? 'split-button-menu' : undefined}
+          aria-expanded={open ? 'true' : undefined}
+          aria-label="select merge strategy"
+          aria-haspopup="menu"
+          onClick={handleToggle}
+        >
+          <ArrowDropDownIcon />
+        </Button>
+      </ButtonGroup>
+      <Popper
+        sx={{ zIndex: 1 }}
+        open={open}
+        anchorEl={anchorRef.current}
+        role={undefined}
+        transition
+        disablePortal
+      >
+        {({ TransitionProps, placement }) => (
+          <Grow
+            {...TransitionProps}
+            style={{
+              transformOrigin:
+                placement === 'bottom' ? 'center top' : 'center bottom',
+            }}
+          >
+            <Paper>
+              <ClickAwayListener onClickAway={handleClose}>
+                <MenuList id="split-button-menu" autoFocusItem>
+                  {options.map((option, index) => (
+                    <MenuItem
+                      key={option}
+                      disabled={index === 2}
+                      selected={index === selectedIndex}
+                      onClick={(event) => handleMenuItemClick(event, index)}
+                    >
+                      {option}
+                    </MenuItem>
+                  ))}
+                </MenuList>
+              </ClickAwayListener>
+            </Paper>
+          </Grow>
+        )}
+      </Popper>
+    </React.Fragment>
+  );
+}
+```
+:::
+
+## エレベーションを無くす（Disabled elevation）
+
+`disableElevation` propで、エレベーションを無くせます。
+
+デモ「DisableElevation」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button-group/#disabled-elevation)）
+
+![デモ「DisableElevation」の画面](/images/mui-complete-manual/components/button-group/DisableElevation.png =700x)
+
+```tsx
+<ButtonGroup
+  disableElevation
+  variant="contained"
+  aria-label="Disabled button group"
+>
+  <Button>One</Button>
+  <Button>Two</Button>
+</ButtonGroup>
+```
+
+:::details DisableElevation.tsx（コードの全体、15行）
+```tsx:DisableElevation.tsx
+import ButtonGroup from '@mui/material/ButtonGroup';
+import Button from '@mui/material/Button';
+
+export default function DisableElevation() {
+  return (
+    <ButtonGroup
+      disableElevation
+      variant="contained"
+      aria-label="Disabled button group"
+    >
+      <Button>One</Button>
+      <Button>Two</Button>
+    </ButtonGroup>
+  );
+}
+```
+:::
+
+## 読み込み中（Loading）
+
+`Button`の`loading` propを使うと、ボタンを読み込み中の状態にして、操作できないようにできます。
+
+デモ「LoadingButtonGroup」（[公式サイトで動きを見る](https://mui.com/material-ui/react-button-group/#loading)）
+
+![デモ「LoadingButtonGroup」の画面](/images/mui-complete-manual/components/button-group/LoadingButtonGroup.png =700x)
+
+```tsx
+<ButtonGroup variant="outlined" aria-label="Loading button group">
+  <Button>Submit</Button>
+  <Button>Fetch data</Button>
+  <Button loading loadingPosition="start" startIcon={<SaveIcon />}>
+    Save
+  </Button>
+</ButtonGroup>
+```
+
+:::details LoadingButtonGroup.tsx（コードの全体、15行）
+```tsx:LoadingButtonGroup.tsx
+import ButtonGroup from '@mui/material/ButtonGroup';
+import Button from '@mui/material/Button';
+import SaveIcon from '@mui/icons-material/Save';
+
+export default function LoadingButtonGroup() {
+  return (
+    <ButtonGroup variant="outlined" aria-label="Loading button group">
+      <Button>Submit</Button>
+      <Button>Fetch data</Button>
+      <Button loading loadingPosition="start" startIcon={<SaveIcon />}>
+        Save
+      </Button>
+    </ButtonGroup>
   );
 }
 ```

@@ -1,12 +1,14 @@
 ---
-title: "部品：List・Transfer List（1/5）"
+title: "部品：List・Transfer List（1/2）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので5章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Lists](https://mui.com/material-ui/react-list/)
+- [Transfer List](https://mui.com/material-ui/react-transfer-list/)
+- [List API](https://mui.com/material-ui/api/list/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # リスト（Lists）
@@ -41,9 +43,7 @@ Material UIのリストは、関連する複数のコンポーネントを組み
 
 デモ「BasicList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#introduction)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><nav aria-label="main mailbox folders"><ul class="x1"><li class="x2"><div class="x3" tabindex="0" role="button"><div class="x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.11-.9-2-2-2m0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19z"></path></svg></div><div class="x6"><span class="MuiTypography-root MuiListItemText-primary x7">Inbox</span></div></div></li><li class="x2"><div class="x3" tabindex="0" role="button"><div class="x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zM12 13 3.74 7.84 12 3l8.26 4.84z"></path></svg></div><div class="x6"><span class="MuiTypography-root MuiListItemText-primary x7">Drafts</span></div></div></li></ul></nav><hr class="x8"><nav aria-label="secondary mailbox folders"><ul class="x1"><li class="x2"><div class="x3" tabindex="0" role="button"><div class="x6"><span class="MuiTypography-root MuiListItemText-primary x7">Trash</span></div></div></li><li class="x2"><a class="x3" tabindex="0"><div class="x6"><span class="MuiTypography-root MuiListItemText-primary x7">Spam</span></div></a></li></ul></nav></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;max-width:360px;background-color:var(--mui-palette-background-paper)}.x1{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px}.x2{display:flex;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left}.x3{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;display:flex;flex-grow:1;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-width:0;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.x4{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x6{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x8{margin:0;flex-shrink:0;border-width:0;border-style:solid;border-color:var(--mui-palette-divider);border-bottom-width:thin}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.MuiTypography-root:where(.x6 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x6 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「BasicList」の画面](/images/mui-complete-manual/components/lists/BasicList.png =700x)
 
 :::details BasicList.tsx（コード、51行）
 ```tsx:BasicList.tsx
@@ -122,9 +122,7 @@ import ListItem from '@mui/material/ListItem';
 
 デモ「NestedList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#nested-list)）
 
-```html-embed
-<div class="mui-demo"><nav class="x0" aria-labelledby="nested-list-subheader"><div class="x1" id="nested-list-subheader">Nested List Items</div><div class="x2" tabindex="0" role="button"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"></path></svg></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Sent mail</span></div></div><div class="x2" tabindex="0" role="button"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zM12 13 3.74 7.84 12 3l8.26 4.84z"></path></svg></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Drafts</span></div></div><div class="x2" tabindex="0" role="button"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H4.99c-1.11 0-1.98.9-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19zm-3-5h-2V7h-4v3H8l4 4z"></path></svg></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Inbox</span></div><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"></path></svg></div><div class="x7" style="min-height: 0px;"><div class="x8"><div class="x9"><div class="xa"><div class="xb" tabindex="0" role="button"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28z"></path></svg></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Starred</span></div></div></div></div></div></div></nav></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.xa,.x0{list-style:none;margin:0;padding:0;position:relative}.x0{padding-top:8px;padding-bottom:8px;padding-top:0;isolation:isolate;width:100%;max-width:360px;background-color:var(--mui-palette-background-paper)}.x1{box-sizing:border-box;line-height:48px;list-style:none;color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;padding-left:16px;padding-right:16px;position:sticky;top:0;z-index:1;background-color:var(--mui-palette-background-paper)}.x2,.xb{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;display:flex;flex-grow:1;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-width:0;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.xb{padding-left:calc(4 * var(--mui-spacing))}.x3{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{height:0;overflow:hidden;height:auto;overflow:visible}.x8{display:flex;width:100%}.x9{width:100%}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「NestedList」の画面](/images/mui-complete-manual/components/lists/NestedList.png =700x)
 
 :::details NestedList.tsx（コード、64行）
 ```tsx:NestedList.tsx
@@ -199,9 +197,7 @@ export default function NestedList() {
 
 デモ「FolderList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#folder-list)）
 
-```html-embed
-<div class="mui-demo"><ul class="x0"><li class="x1"><div class="x2"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2M8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"></path></svg></div></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Photos</span><p class="MuiTypography-root MuiListItemText-secondary x7">Jan 9, 2014</p></div></li><li class="x1"><div class="x2"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2m-6 0h-4V4h4z"></path></svg></div></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Work</span><p class="MuiTypography-root MuiListItemText-secondary x7">Jan 7, 2014</p></div></li><li class="x1"><div class="x2"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="m13.127 14.56 1.43-1.43 6.44 6.443L19.57 21zm4.293-5.73 2.86-2.86c-3.95-3.95-10.35-3.96-14.3-.02 3.93-1.3 8.31-.25 11.44 2.88M5.95 5.98c-3.94 3.95-3.93 10.35.02 14.3l2.86-2.86C5.7 14.29 4.65 9.91 5.95 5.98m.02-.02-.01.01c-.38 3.01 1.17 6.88 4.3 10.02l5.73-5.73c-3.13-3.13-7.01-4.68-10.02-4.3"></path></svg></div></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Vacation</span><p class="MuiTypography-root MuiListItemText-secondary x7">July 20, 2014</p></div></li></ul></div><style>:root,[data-theme="light"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-600,#757575);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px;width:100%;max-width:360px;background-color:var(--mui-palette-background-paper)}.x1{display:flex;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.x2{min-width:56px;flex-shrink:0}.x3{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:var(--mui-palette-background-default);background-color:var(--mui-palette-Avatar-defaultBg)}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px;margin-top:6px;margin-bottom:6px}.x6,.x7{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x6{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (forced-colors: active){.x3{box-sizing:border-box;border:1px solid ButtonBorder}}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「FolderList」の画面](/images/mui-complete-manual/components/lists/FolderList.png =700x)
 
 ```tsx:FolderList.tsx
 import List from '@mui/material/List';
@@ -251,9 +247,7 @@ export default function FolderList() {
 
 デモ「InteractiveList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#interactive)）
 
-```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><label class="x4"><span class="x5"><input data-indeterminate="false" class="x6" type="checkbox" style=""><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="MuiTypography-root x8">Enable dense</span></label><label class="x4"><span class="x5"><input data-indeterminate="false" class="x6" type="checkbox" style=""><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg></span><span class="MuiTypography-root x8">Enable secondary text</span></label></div><div class="x0"><div class="x9"><div class="MuiTypography-root xa">Text only</div><div class="xb"><ul class="xc"><li class="xd"><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li><li class="xd"><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li><li class="xd"><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li></ul></div></div><div class="x9"><div class="MuiTypography-root xa">Icon with text</div><div class="xb"><ul class="xc"><li class="xd"><div class="xf"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li><li class="xd"><div class="xf"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li><li class="xd"><div class="xf"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li></ul></div></div></div><div class="x0"><div class="x9"><div class="MuiTypography-root xa">Avatar with text</div><div class="xb"><ul class="xc"><li class="xd"><div class="xg"><div class="xh"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li><li class="xd"><div class="xg"><div class="xh"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li><li class="xd"><div class="xg"><div class="xh"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div></li></ul></div></div><div class="x9"><div class="MuiTypography-root xa">Avatar with text and icon</div><div class="xb"><ul class="xc"><li class="xi"><div class="xg"><div class="xh"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div><div class="xj"><span class="x1" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span></div></li><li class="xi"><div class="xg"><div class="xh"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div><div class="xj"><span class="x1" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span></div></li><li class="xi"><div class="xg"><div class="xh"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg></div></div><div class="xe"><span class="MuiTypography-root MuiListItemText-primary x8">Single-line item</span></div><div class="xj"><span class="x1" aria-label="delete" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><svg class="x7" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"></path></svg></span></div></li></ul></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-600,#757575);color-scheme:dark}.x0{--Grid-columnSpacing:calc(2 * var(--mui-spacing));--Grid-rowSpacing:calc(2 * var(--mui-spacing));flex-flow:wrap;min-width:0px;box-sizing:border-box;display:flex;gap:var(--Grid-rowSpacing) var(--Grid-columnSpacing)}.x1,.x5,.x4{display:inline-flex;align-items:center}.x1,.x5{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent}.x1{border:0px;margin:0px -12px 0px 0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:var(--mui-palette-action-active)}.x5{border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;color:var(--mui-palette-text-secondary)}.x4{vertical-align:middle;margin-left:-11px;margin-right:16px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{flex-grow:1;max-width:752px}.x3,.xd,.xi{display:flex}.x3{flex-direction:column;flex-wrap:wrap;flex-direction:row}.xd,.xi{justify-content:flex-start;align-items:center;position:relative;text-decoration:none;width:100%;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.xi{padding-right:48px}.x6,.xj{position:absolute}.x6{opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.xj{right:16px;top:50%;transform:translateY(-50%)}.x7{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x8,.xa{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif}.x8{font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.xa{font-weight:500;font-size:1.25rem;line-height:1.6;letter-spacing:0.0075em;margin-top:calc(4 * var(--mui-spacing));margin-bottom:calc(2 * var(--mui-spacing))}.x9{flex-grow:0;flex-basis:auto;width:calc(100% * 12 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 12) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)));min-width:0;box-sizing:border-box}.xb{background-color:var(--mui-palette-background-paper)}.xc{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px}.xe{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.xf{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.xg{min-width:56px;flex-shrink:0}.xh{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:var(--mui-palette-background-default);background-color:var(--mui-palette-Avatar-defaultBg)}.x0 > *{--Grid-parent-columns:12}.x0 > *{--Grid-parent-columnSpacing:calc(2 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (min-width:900px){.x9{flex-grow:0;flex-basis:auto;width:calc(100% * 6 / var(--Grid-parent-columns) - (var(--Grid-parent-columns) - 6) * (var(--Grid-parent-columnSpacing) / var(--Grid-parent-columns)))}}.MuiTypography-root:where(.xe .MuiListItemText-primary){display:block}.MuiTypography-root:where(.xe .MuiListItemText-secondary){display:block}@media (forced-colors: active){.xh{box-sizing:border-box;border:1px solid ButtonBorder}}</style>
-```
+![デモ「InteractiveList」の画面](/images/mui-complete-manual/components/lists/InteractiveList.png =700x)
 
 :::details InteractiveList.tsx（コード、170行）
 ```tsx:InteractiveList.tsx
@@ -434,9 +428,7 @@ export default function InteractiveList() {
 
 デモ「SelectedListItem」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#selected-listitem)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><nav class="x1" aria-label="main mailbox folders"><div class="x2" tabindex="0" role="button"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.11-.9-2-2-2m0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19z"></path></svg></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Inbox</span></div></div><div class="Mui-selected x2" tabindex="0" role="button"><div class="x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zM12 13 3.74 7.84 12 3l8.26 4.84z"></path></svg></div><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Drafts</span></div></div></nav><hr class="x7"><nav class="x1" aria-label="secondary mailbox folder"><div class="x2" tabindex="0" role="button"><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Trash</span></div></div><div class="x2" tabindex="0" role="button"><div class="x5"><span class="MuiTypography-root MuiListItemText-primary x6">Spam</span></div></div></nav></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-action-selectedOpacity:0.08;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-action-selectedOpacity:0.16;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;max-width:360px;background-color:var(--mui-palette-background-paper)}.x1{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px}.x2{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;display:flex;flex-grow:1;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-width:0;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.x3{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{margin:0;flex-shrink:0;border-width:0;border-style:solid;border-color:var(--mui-palette-divider);border-bottom-width:thin}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2.Mui-selected{background-color:rgba(var(--mui-palette-primary-mainChannel) / calc(var(--mui-palette-action-selectedOpacity)))}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「SelectedListItem」の画面](/images/mui-complete-manual/components/lists/SelectedListItem.png =700x)
 
 :::details SelectedListItem.tsx（コード、60行）
 ```tsx:SelectedListItem.tsx
@@ -502,3 +494,837 @@ export default function SelectedListItem() {
 }
 ```
 :::
+
+## リストの項目のそろえ方（Align list items）
+
+3行以上を表示すると、アバターは上にそろいません。Material Designのガイドラインに従ってアバターを上にそろえるには、`alignItems="flex-start"` propを設定してください。
+
+デモ「AlignItemsList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#align-list-items)）
+
+![デモ「AlignItemsList」の画面](/images/mui-complete-manual/components/lists/AlignItemsList.png =700x)
+
+:::details AlignItemsList.tsx（コード、77行）
+```tsx:AlignItemsList.tsx
+import * as React from 'react';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import Divider from '@mui/material/Divider';
+import ListItemText from '@mui/material/ListItemText';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
+import Avatar from '@mui/material/Avatar';
+import Typography from '@mui/material/Typography';
+
+export default function AlignItemsList() {
+  return (
+    <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+      <ListItem alignItems="flex-start">
+        <ListItemAvatar>
+          <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
+        </ListItemAvatar>
+        <ListItemText
+          primary="Brunch this weekend?"
+          secondary={
+            <React.Fragment>
+              <Typography
+                component="span"
+                variant="body2"
+                sx={{ color: 'text.primary', display: 'inline' }}
+              >
+                Ali Connors
+              </Typography>
+              {" — I'll be in your neighborhood doing errands this…"}
+            </React.Fragment>
+          }
+        />
+      </ListItem>
+      <Divider variant="inset" component="li" />
+      <ListItem alignItems="flex-start">
+        <ListItemAvatar>
+          <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
+        </ListItemAvatar>
+        <ListItemText
+          primary="Summer BBQ"
+          secondary={
+            <React.Fragment>
+              <Typography
+                component="span"
+                variant="body2"
+                sx={{ color: 'text.primary', display: 'inline' }}
+              >
+                to Scott, Alex, Jennifer
+              </Typography>
+              {" — Wish I could come, but I'm out of town this…"}
+            </React.Fragment>
+          }
+        />
+      </ListItem>
+      <Divider variant="inset" component="li" />
+      <ListItem alignItems="flex-start">
+        <ListItemAvatar>
+          <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
+        </ListItemAvatar>
+        <ListItemText
+          primary="Oui Oui"
+          secondary={
+            <React.Fragment>
+              <Typography
+                component="span"
+                variant="body2"
+                sx={{ color: 'text.primary', display: 'inline' }}
+              >
+                Sandra Adams
+              </Typography>
+              {' — Do you have Paris recommendations? Have you ever…'}
+            </React.Fragment>
+          }
+        />
+      </ListItem>
+    </List>
+  );
+}
+```
+:::
+
+## リストの操作の部品（List Controls）
+
+### チェックボックス（Checkbox）
+
+チェックボックスは、主な操作にも補助の操作にもできます。
+
+主な操作にする場合は、`ListItemButton`が`role="checkbox"`と`aria-checked`を使ってチェックボックスとして働きます。`CheckBox`と`CheckBoxOutlineBlank`のアイコンが、チェックの状態を表示します。行をクリックするか、行にフォーカスがある状態で`Space`を押すと、状態が切り替わります。コメントのボタンは補助の操作で、別の操作の対象です。
+
+デモ「CheckboxList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#checkbox)）
+
+![デモ「CheckboxList」の画面](/images/mui-complete-manual/components/lists/CheckboxList.png =700x)
+
+:::details CheckboxList.tsx（コード、70行）
+```tsx:CheckboxList.tsx
+import * as React from 'react';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import IconButton from '@mui/material/IconButton';
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import CommentIcon from '@mui/icons-material/Comment';
+
+export default function CheckboxList() {
+  const [checked, setChecked] = React.useState([0]);
+
+  const handleToggle = (value: number) => () => {
+    const currentIndex = checked.indexOf(value);
+    const newChecked = [...checked];
+
+    if (currentIndex === -1) {
+      newChecked.push(value);
+    } else {
+      newChecked.splice(currentIndex, 1);
+    }
+
+    setChecked(newChecked);
+  };
+
+  return (
+    <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+      {[0, 1, 2, 3].map((value) => {
+        const labelId = `checkbox-list-label-${value}`;
+        const labelValue = `Line item ${value + 1}`;
+        const isChecked = checked.includes(value);
+        const SelectionIcon = isChecked ? CheckBoxIcon : CheckBoxOutlineBlankIcon;
+
+        return (
+          <ListItem
+            key={value}
+            secondaryAction={
+              <IconButton edge="end" aria-label={`see comments for ${labelValue}`}>
+                <CommentIcon />
+              </IconButton>
+            }
+            disablePadding
+          >
+            <ListItemButton
+              role="checkbox"
+              aria-checked={isChecked}
+              aria-labelledby={labelId}
+              onClick={handleToggle(value)}
+              dense
+            >
+              <ListItemIcon>
+                <SelectionIcon
+                  sx={{
+                    color: isChecked ? 'primary.main' : 'text.secondary',
+                    padding: '9px',
+                    marginLeft: '-12px',
+                    boxSizing: 'content-box',
+                  }}
+                />
+              </ListItemIcon>
+              <ListItemText id={labelId} primary={labelValue} />
+            </ListItemButton>
+          </ListItem>
+        );
+      })}
+    </List>
+  );
+}
+```
+:::
+
+チェックボックスは、リストの項目の補助の操作で、別の操作の対象です。
+
+デモ「CheckboxListSecondary」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#checkbox)）
+
+![デモ「CheckboxListSecondary」の画面](/images/mui-complete-manual/components/lists/CheckboxListSecondary.png =700x)
+
+:::details CheckboxListSecondary.tsx（コード、57行）
+```tsx:CheckboxListSecondary.tsx
+import * as React from 'react';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
+import Checkbox from '@mui/material/Checkbox';
+import Avatar from '@mui/material/Avatar';
+
+export default function CheckboxListSecondary() {
+  const [checked, setChecked] = React.useState([1]);
+
+  const handleToggle = (value: number) => () => {
+    const currentIndex = checked.indexOf(value);
+    const newChecked = [...checked];
+
+    if (currentIndex === -1) {
+      newChecked.push(value);
+    } else {
+      newChecked.splice(currentIndex, 1);
+    }
+
+    setChecked(newChecked);
+  };
+
+  return (
+    <List dense sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+      {[0, 1, 2, 3].map((value) => {
+        const labelId = `checkbox-list-secondary-label-${value}`;
+        return (
+          <ListItem
+            key={value}
+            secondaryAction={
+              <Checkbox
+                edge="end"
+                onChange={handleToggle(value)}
+                checked={checked.includes(value)}
+                slotProps={{ input: { 'aria-labelledby': labelId } }}
+              />
+            }
+            disablePadding
+          >
+            <ListItemButton>
+              <ListItemAvatar>
+                <Avatar
+                  alt={`Avatar n°${value + 1}`}
+                  src={`/static/images/avatar/${value + 1}.jpg`}
+                />
+              </ListItemAvatar>
+              <ListItemText id={labelId} primary={`Line item ${value + 1}`} />
+            </ListItemButton>
+          </ListItem>
+        );
+      })}
+    </List>
+  );
+}
+```
+:::
+
+### スイッチ（Switch）
+
+スイッチは補助の操作で、別の操作の対象です。
+
+デモ「SwitchListSecondary」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#switch)）
+
+![デモ「SwitchListSecondary」の画面](/images/mui-complete-manual/components/lists/SwitchListSecondary.png =700x)
+
+:::details SwitchListSecondary.tsx（コード、62行）
+```tsx:SwitchListSecondary.tsx
+import * as React from 'react';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import ListSubheader from '@mui/material/ListSubheader';
+import Switch from '@mui/material/Switch';
+import WifiIcon from '@mui/icons-material/Wifi';
+import BluetoothIcon from '@mui/icons-material/Bluetooth';
+
+export default function SwitchListSecondary() {
+  const [checked, setChecked] = React.useState(['wifi']);
+
+  const handleToggle = (value: string) => () => {
+    const currentIndex = checked.indexOf(value);
+    const newChecked = [...checked];
+
+    if (currentIndex === -1) {
+      newChecked.push(value);
+    } else {
+      newChecked.splice(currentIndex, 1);
+    }
+
+    setChecked(newChecked);
+  };
+
+  return (
+    <List
+      sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}
+      subheader={<ListSubheader>Settings</ListSubheader>}
+    >
+      <ListItem>
+        <ListItemIcon>
+          <WifiIcon />
+        </ListItemIcon>
+        <ListItemText id="switch-list-label-wifi" primary="Wi-Fi" />
+        <Switch
+          edge="end"
+          onChange={handleToggle('wifi')}
+          checked={checked.includes('wifi')}
+          slotProps={{
+            input: { 'aria-labelledby': 'switch-list-label-wifi' },
+          }}
+        />
+      </ListItem>
+      <ListItem>
+        <ListItemIcon>
+          <BluetoothIcon />
+        </ListItemIcon>
+        <ListItemText id="switch-list-label-bluetooth" primary="Bluetooth" />
+        <Switch
+          edge="end"
+          onChange={handleToggle('bluetooth')}
+          checked={checked.includes('bluetooth')}
+          slotProps={{
+            input: { 'aria-labelledby': 'switch-list-label-bluetooth' },
+          }}
+        />
+      </ListItem>
+    </List>
+  );
+}
+```
+:::
+
+## 固定されるサブヘッダー（Sticky subheader）
+
+スクロールすると、サブヘッダーは次のサブヘッダーに押し出されるまで、画面の上に固定されたままになります。この機能は、CSSのstickyの配置に頼っています。
+
+デモ「PinnedSubheaderList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#sticky-subheader)）
+
+![デモ「PinnedSubheaderList」の画面](/images/mui-complete-manual/components/lists/PinnedSubheaderList.png =700x)
+
+```tsx:PinnedSubheaderList.tsx
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemText from '@mui/material/ListItemText';
+import ListSubheader from '@mui/material/ListSubheader';
+
+export default function PinnedSubheaderList() {
+  return (
+    <List
+      sx={{
+        width: '100%',
+        maxWidth: 360,
+        bgcolor: 'background.paper',
+        position: 'relative',
+        overflow: 'auto',
+        maxHeight: 300,
+        '& ul': { padding: 0 },
+      }}
+      subheader={<li />}
+    >
+      {[0, 1, 2, 3, 4].map((sectionId) => (
+        <li key={`section-${sectionId}`}>
+          <ul>
+            <ListSubheader>{`I'm sticky ${sectionId}`}</ListSubheader>
+            {[0, 1, 2].map((item) => (
+              <ListItem key={`item-${sectionId}-${item}`}>
+                <ListItemText primary={`Item ${item}`} />
+              </ListItem>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </List>
+  );
+}
+```
+
+## 字下げしたリストの項目（Inset List Item）
+
+`inset` propを使うと、先頭にアイコンやアバターが無いリストの項目を、それらがある項目と正しくそろえられます。
+
+デモ「InsetList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#inset-list-item)）
+
+![デモ「InsetList」の画面](/images/mui-complete-manual/components/lists/InsetList.png =700x)
+
+```tsx:InsetList.tsx
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import StarIcon from '@mui/icons-material/Star';
+
+export default function InsetList() {
+  return (
+    <List
+      sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}
+      aria-label="contacts"
+    >
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemIcon>
+            <StarIcon />
+          </ListItemIcon>
+          <ListItemText primary="Chelsea Otakan" />
+        </ListItemButton>
+      </ListItem>
+      <ListItem disablePadding>
+        <ListItemButton>
+          <ListItemText inset primary="Eric Hoffman" />
+        </ListItemButton>
+      </ListItem>
+    </List>
+  );
+}
+```
+
+## 左右の余白の無いリスト（Gutterless list）
+
+独自の左右の余白を持つコンポーネントの中にリストをレンダーするときは、`disableGutters`で`ListItem`の左右の余白を無くせます。
+
+デモ「GutterlessList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#gutterless-list)）
+
+![デモ「GutterlessList」の画面](/images/mui-complete-manual/components/lists/GutterlessList.png =700x)
+
+```tsx
+<List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+  {[1, 2, 3].map((value) => (
+    <ListItem
+      key={value}
+      disableGutters
+      secondaryAction={
+        <IconButton aria-label="comment">
+          <CommentIcon />
+        </IconButton>
+      }
+    >
+      <ListItemText primary={`Line item ${value}`} />
+    </ListItem>
+  ))}
+</List>
+```
+
+:::details GutterlessList.tsx（コードの全体、25行）
+```tsx:GutterlessList.tsx
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemText from '@mui/material/ListItemText';
+import CommentIcon from '@mui/icons-material/Comment';
+import IconButton from '@mui/material/IconButton';
+
+export default function GutterlessList() {
+  return (
+    <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+      {[1, 2, 3].map((value) => (
+        <ListItem
+          key={value}
+          disableGutters
+          secondaryAction={
+            <IconButton aria-label="comment">
+              <CommentIcon />
+            </IconButton>
+          }
+        >
+          <ListItemText primary={`Line item ${value}`} />
+        </ListItem>
+      ))}
+    </List>
+  );
+}
+```
+:::
+
+## 仮想化したリスト（Virtualized List）
+
+次の例では、[react-window](https://github.com/bvaughn/react-window)を`List`コンポーネントと組み合わせて使う方法を示します。200行をレンダーしており、さらに多くの行も問題なく扱えます。仮想化は性能の問題の解決に役立ちます。
+
+デモ「VirtualizedList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#virtualized-list)）
+
+![デモ「VirtualizedList」の画面](/images/mui-complete-manual/components/lists/VirtualizedList.png =700x)
+
+```tsx
+<List
+  rowHeight={46}
+  rowCount={200}
+  style={{ height: 400 }}
+  rowProps={{}}
+  overscanCount={5}
+  rowComponent={renderRow}
+/>
+```
+
+:::details VirtualizedList.tsx（コードの全体、35行）
+```tsx:VirtualizedList.tsx
+import Box from '@mui/material/Box';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import type { RowComponentProps } from 'react-window';
+import { List } from 'react-window';
+
+function renderRow(props: RowComponentProps) {
+  const { index, style, ariaAttributes } = props;
+
+  return (
+    <ListItem style={style} component="div" disablePadding {...ariaAttributes}>
+      <ListItemButton>
+        <ListItemText primary={`Item ${index + 1}`} />
+      </ListItemButton>
+    </ListItem>
+  );
+}
+
+export default function VirtualizedList() {
+  return (
+    <Box
+      sx={{ width: '100%', height: 400, maxWidth: 360, bgcolor: 'background.paper' }}
+    >
+      <List
+        rowHeight={46}
+        rowCount={200}
+        style={{ height: 400 }}
+        rowProps={{}}
+        overscanCount={5}
+        rowComponent={renderRow}
+      />
+    </Box>
+  );
+}
+```
+:::
+
+できるだけ[react-window](https://github.com/bvaughn/react-window)を使うことをおすすめします。このライブラリで目的の使い方に対応できない場合は、[react-virtuoso](https://github.com/petyosi/react-virtuoso)などの代わりのライブラリを検討してください。
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例をいくつか示します。詳しくは[上書きのドキュメントのページ](https://mui.com/material-ui/customization/how-to-customize/)を参照してください。
+
+デモ「CustomizedList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-list/#customization)）
+
+![デモ「CustomizedList」の画面](/images/mui-complete-manual/components/lists/CustomizedList.png =700x)
+
+コードは243行あるので載せていません。[CustomizedList.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/lists/CustomizedList.tsx)
+
+# トランスファーリスト（Transfer List）
+
+トランスファーリスト（「シャトル」とも呼ばれます）を使うと、利用者は項目を一覧の間で移せます。Material UIにはTransfer Listコンポーネントはありません。ここのデモは、ほかのコンポーネントを組み合わせて作っています。
+
+:::message
+【この本の注釈】このページの要点
+- `@mui/material`は`TransferList`コンポーネントを公開していません。デモをプロジェクトに写して使います
+- デモはMenu List・Button・Checkboxを組み合わせて作られています
+- 項目の数が少ないときはAutocompleteの複数選択を使うほうが向いています
+- 各一覧に`aria-labelledby`か`aria-label`で名前を付け、項目を移したあともフォーカスの行き先が予測できるようにします
+:::
+
+:::message
+トランスファーリストは[Material Design](https://m2.material.io/)のガイドラインに含まれておらず、`@mui/material`は`TransferList`コンポーネントを公開していません。次のデモは、[Menu List](https://mui.com/material-ui/react-menu/#composition-with-menu-list)、[Button](https://mui.com/material-ui/react-button/)、[Checkbox](https://mui.com/material-ui/react-checkbox/)で作っています。プロジェクトに写し、必要に応じて変えて使ってください。
+:::
+
+## 基本のトランスファーリスト（Basic transfer list）
+
+この例では、一通りそろえるために「すべて移す」ボタンを入れています。ただし、すべてのトランスファーリストにこのボタンが要るわけではありません。
+
+デモ「TransferList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-transfer-list/#basic-transfer-list)）
+
+![デモ「TransferList」の画面](/images/mui-complete-manual/components/transfer-list/TransferList.png =700x)
+
+:::details TransferList.tsx（コード、192行）
+```tsx:TransferList.tsx
+import * as React from 'react';
+import Grid from '@mui/material/Grid';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Button from '@mui/material/Button';
+import Paper from '@mui/material/Paper';
+import Stack from '@mui/material/Stack';
+import MenuItem from '@mui/material/MenuItem';
+import MenuList from '@mui/material/MenuList';
+import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+
+function not(a: readonly number[], b: readonly number[]) {
+  return a.filter((value) => !b.includes(value));
+}
+
+function intersection(a: readonly number[], b: readonly number[]) {
+  return a.filter((value) => b.includes(value));
+}
+
+type CustomListProps = {
+  'aria-label': string;
+  items: readonly number[];
+  selected: readonly number[];
+  handleToggle: (value: number) => () => void;
+};
+
+const CustomList = React.forwardRef(function CustomList(
+  props: CustomListProps,
+  ref: React.Ref<HTMLDivElement & { focus: () => void }>,
+) {
+  const { 'aria-label': ariaLabel, items, selected, handleToggle } = props;
+
+  return (
+    <Paper sx={{ width: 200, height: 230, overflow: 'auto' }}>
+      <MenuList
+        aria-label={ariaLabel}
+        aria-multiselectable="true"
+        role="listbox"
+        dense
+        component="div"
+        ref={ref}
+      >
+        {items.map((value: number) => {
+          const labelId = `transfer-list-item-${value}-label`;
+          const isSelected = selected.includes(value);
+          const SelectionIcon = isSelected ? CheckBoxIcon : CheckBoxOutlineBlankIcon;
+
+          return (
+            <MenuItem
+              component="div"
+              key={value}
+              role="option"
+              aria-selected={isSelected}
+              aria-labelledby={labelId}
+              onClick={handleToggle(value)}
+            >
+              <ListItemIcon>
+                <SelectionIcon
+                  sx={{
+                    color: isSelected ? 'primary.main' : 'text.secondary',
+                    padding: '9px',
+                    boxSizing: 'content-box',
+                  }}
+                />
+              </ListItemIcon>
+              <ListItemText id={labelId} primary={`List item ${value + 1}`} />
+            </MenuItem>
+          );
+        })}
+      </MenuList>
+    </Paper>
+  );
+});
+
+export default function TransferList() {
+  const [selected, setSelected] = React.useState<readonly number[]>([]);
+  const [left, setLeft] = React.useState<readonly number[]>([0, 1, 2, 3]);
+  const [right, setRight] = React.useState<readonly number[]>([4, 5, 6, 7]);
+
+  const leftSelected = intersection(selected, left);
+  const rightSelected = intersection(selected, right);
+
+  const leftListRef = React.useRef<HTMLDivElement & { focus: () => void }>(null);
+  const rightListRef = React.useRef<HTMLDivElement & { focus: () => void }>(null);
+
+  const handleToggle = (value: number) => () => {
+    const currentIndex = selected.indexOf(value);
+    const newSelected = [...selected];
+
+    if (currentIndex === -1) {
+      newSelected.push(value);
+    } else {
+      newSelected.splice(currentIndex, 1);
+    }
+
+    setSelected(newSelected);
+  };
+
+  const handleAllRight = () => {
+    setRight(right.concat(left));
+    setLeft([]);
+    setSelected(not(selected, left));
+    rightListRef.current?.focus();
+  };
+
+  const handleSelectedRight = () => {
+    setRight(right.concat(leftSelected));
+    setLeft(not(left, leftSelected));
+    setSelected(not(selected, leftSelected));
+    rightListRef.current?.focus();
+  };
+
+  const handleSelectedLeft = () => {
+    setLeft(left.concat(rightSelected));
+    setRight(not(right, rightSelected));
+    setSelected(not(selected, rightSelected));
+    leftListRef.current?.focus();
+  };
+
+  const handleAllLeft = () => {
+    setLeft(left.concat(right));
+    setRight([]);
+    setSelected(not(selected, right));
+    leftListRef.current?.focus();
+  };
+
+  return (
+    <Grid
+      container
+      spacing={2}
+      sx={{ justifyContent: 'center', alignItems: 'center' }}
+    >
+      <CustomList
+        aria-label="choices"
+        ref={leftListRef}
+        items={left}
+        selected={selected}
+        handleToggle={handleToggle}
+      />
+      <Stack>
+        <Button
+          sx={{ my: 0.5 }}
+          variant="outlined"
+          size="small"
+          onClick={handleAllRight}
+          disabled={left.length === 0}
+          aria-label="move all right"
+        >
+          ≫
+        </Button>
+        <Button
+          sx={{ my: 0.5 }}
+          variant="outlined"
+          size="small"
+          onClick={handleSelectedRight}
+          disabled={leftSelected.length === 0}
+          aria-label="move selected right"
+        >
+          &gt;
+        </Button>
+        <Button
+          sx={{ my: 0.5 }}
+          variant="outlined"
+          size="small"
+          onClick={handleSelectedLeft}
+          disabled={rightSelected.length === 0}
+          aria-label="move selected left"
+        >
+          &lt;
+        </Button>
+        <Button
+          sx={{ my: 0.5 }}
+          variant="outlined"
+          size="small"
+          onClick={handleAllLeft}
+          disabled={right.length === 0}
+          aria-label="move all left"
+        >
+          ≪
+        </Button>
+      </Stack>
+      <CustomList
+        aria-label="chosen"
+        ref={rightListRef}
+        items={right}
+        selected={selected}
+        handleToggle={handleToggle}
+      />
+    </Grid>
+  );
+}
+```
+:::
+
+## 機能を足したトランスファーリスト（Enhanced transfer list）
+
+この例では、「すべて移す」ボタンの代わりに「すべて選ぶ／すべて外す」のチェックボックスを置き、数を表示する部分を足しています。
+
+デモ「SelectAllTransferList」（[公式サイトで動きを見る](https://mui.com/material-ui/react-transfer-list/#enhanced-transfer-list)）
+
+![デモ「SelectAllTransferList」の画面](/images/mui-complete-manual/components/transfer-list/SelectAllTransferList.png =700x)
+
+コードは211行あるので載せていません。[SelectAllTransferList.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/transfer-list/SelectAllTransferList.tsx)
+
+## 制限（Limitations）
+
+これらのデモがうまく動くのはデスクトップだけです。選ぶ選択肢の数が限られているときは、[Autocomplete](https://mui.com/material-ui/react-autocomplete/#multiple-values)コンポーネントを使うほうがよいでしょう。モバイルへの対応が重要な場合は、[#27579](https://github.com/mui/material-ui/issues/27579)を見てください。
+
+## アクセシビリティ（Accessibility）
+
+これらのデモは、複数選択の[ARIA Listboxes with Rearrangeable Options example](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/)に部分的に従っています。リストボックスで`aria-activedescendant`を使う代わりに、一覧の項目に直接フォーカスを移します。
+
+トランスファーリストを組み立てるときは、次のようにします。
+
+- 各一覧に、見えるラベルを参照する`aria-labelledby`か、`aria-label`で、アクセシブルな名前を付けます。
+- 項目を移すボタンには分かりやすいラベルを付け、項目を移したあとも（一覧が空になったときも含めて）フォーカスの行き先が予測できるようにします。
+- フォーカスのあるボタンが無効になったときは、キーボードの利用者が操作を続けられるように、筋の通った移り先へフォーカスを明示的に移します。
+
+# APIリファレンス
+
+## List API
+
+ReactのListコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Lists](#%E3%83%AA%E3%82%B9%E3%83%88%EF%BC%88lists%EF%BC%89)
+- [Menubar](https://mui.com/material-ui/react-menubar/)
+
+### インポート（Import）
+```jsx
+import List from '@mui/material/List';
+// or
+import { List } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| dense | bool | false | trueの場合、キーボードとマウスでの入力向けに詰めた縦のpaddingを、リストとリストの項目に使います。このpropは、子孫のコンポーネントからdenseコンテキストとして使えます。 |
+| disablePadding | bool | false | trueの場合、リストの縦のpaddingを取り除きます。 |
+| subheader | node | \- | サブヘッダーの内容です。ふつうはListSubheaderです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiList`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiList-dense | dense | denseの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiList-padding | padding | disablePadding={true}でない場合に、ルート要素に適用されるスタイルです。 |
+| .MuiList-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiList-subheader | subheader | サブヘッダーを指定した場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/List/List.js)を見ることを検討してください。

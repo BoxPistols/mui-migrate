@@ -1,12 +1,12 @@
 ---
-title: "部品：Tabs（1/4）"
+title: "部品：Tabs（1/2）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので4章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Tabs](https://mui.com/material-ui/react-tabs/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # タブ（Tabs）
@@ -32,9 +32,7 @@ title: "部品：Tabs（1/4）"
 
 デモ「BasicTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#introduction)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2"><div class="x3" style="overflow: hidden; margin-bottom: 0px;"><div aria-label="basic tabs example" role="tablist" class="x4"><span class="Mui-selected x5" role="tab" aria-selected="true" id="simple-tab-0" aria-controls="simple-tabpanel-0">Item One</span><span class="x5" role="tab" aria-selected="false" id="simple-tab-1" aria-controls="simple-tabpanel-1">Item Two</span><span class="x5" role="tab" aria-selected="false" id="simple-tab-2" aria-controls="simple-tabpanel-2">Item Three</span></div><span class="x6" style="left: 0px; width: 102.875px;"></span></div></div></div><div role="tabpanel" tabindex="0" id="simple-tabpanel-0" aria-labelledby="simple-tab-0"><div class="x7">Item One</div></div><div role="tabpanel" hidden="" tabindex="0" id="simple-tabpanel-1" aria-labelledby="simple-tab-1"></div><div role="tabpanel" hidden="" tabindex="0" id="simple-tabpanel-2" aria-labelledby="simple-tab-2"></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%}.x1{border-bottom:1px solid;border-color:var(--mui-palette-divider)}.x2{overflow:hidden;min-height:48px;-webkit-overflow-scrolling:touch;display:flex}.x3{position:relative;display:inline-block;flex:1 1 auto;white-space:nowrap;overflow-x:hidden;width:100%}.x4{display:flex}.x5{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25;letter-spacing:0.02857em;text-transform:uppercase;max-width:360px;min-width:90px;position:relative;min-height:48px;flex-shrink:0;padding:12px 16px;overflow:hidden;white-space:normal;text-align:center;flex-direction:column;color:var(--mui-palette-text-secondary)}.x6{position:absolute;height:2px;bottom:0;width:100%;background-color:var(--mui-palette-primary-main)}.x7{padding:calc(3 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x5.Mui-selected{color:var(--mui-palette-primary-main)}</style>
-```
+![デモ「BasicTabs」の画面](/images/mui-complete-manual/components/tabs/BasicTabs.png =700x)
 
 ```tsx
 <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
@@ -140,9 +138,7 @@ import Tab from '@mui/material/Tab';
 
 デモ「LabTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#experimental-api)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2" style="overflow: hidden; margin-bottom: 0px;"><div aria-label="lab tabs" role="tablist" class="x3"><span class="Mui-selected x4" role="tab" aria-selected="true" aria-controls="mui-p-24808-P-1" id="mui-p-24808-T-1">Item One</span><span class="x4" role="tab" aria-selected="false" aria-controls="mui-p-24808-P-2" id="mui-p-24808-T-2">Item Two</span></div><span class="x5" style="left: 0px; width: 102.875px;"></span></div></div><div class="x6" role="tabpanel" tabindex="0" aria-labelledby="mui-p-24808-T-1" id="mui-p-24808-P-1">Item One</div><div class="x6" hidden="" role="tabpanel" tabindex="0" aria-labelledby="mui-p-24808-T-2" id="mui-p-24808-P-2"></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x1{overflow:hidden;min-height:48px;-webkit-overflow-scrolling:touch;display:flex;border-bottom:1px solid;border-color:var(--mui-palette-divider)}.x2{position:relative;display:inline-block;flex:1 1 auto;white-space:nowrap;overflow-x:hidden;width:100%}.x3{display:flex}.x4{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25;letter-spacing:0.02857em;text-transform:uppercase;max-width:360px;min-width:90px;position:relative;min-height:48px;flex-shrink:0;padding:12px 16px;overflow:hidden;white-space:normal;text-align:center;flex-direction:column;color:var(--mui-palette-text-secondary)}.x5{position:absolute;height:2px;bottom:0;width:100%;background-color:var(--mui-palette-primary-main)}.x6{padding:calc(3 * var(--mui-spacing))}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4.Mui-selected{color:var(--mui-palette-primary-main)}</style>
-```
+![デモ「LabTabs」の画面](/images/mui-complete-manual/components/tabs/LabTabs.png =700x)
 
 ```tsx
 <TabContext value={value}>
@@ -213,9 +209,7 @@ export default function LabTabs() {
 
 デモ「KeepMountedLabTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#with-lab-api)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2" style="overflow: hidden; margin-bottom: 0px;"><div aria-label="keep mounted tabs example" role="tablist" class="x3"><span class="Mui-selected x4" role="tab" aria-selected="true" aria-controls="mui-p-71634-P-1" id="mui-p-71634-T-1">Item One</span><span class="x4" role="tab" aria-selected="false" aria-controls="mui-p-71634-P-2" id="mui-p-71634-T-2">Item Two</span></div><span class="x5" style="left: 0px; width: 102.875px;"></span></div></div><div class="x6" role="tabpanel" aria-labelledby="mui-p-71634-T-1" id="mui-p-71634-P-1"><div class="x7"><label class="x8" data-shrink="false" for="_r_1_" id="_r_1_-label">Item One input</label><div class="MuiInputBase-formControl x9"><span aria-invalid="false" id="_r_1_" class="xa" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span><fieldset aria-hidden="true" class="xb"><legend class="xc"><span>Item One input</span></legend></fieldset></div></div></div><div class="x6" hidden="" role="tabpanel" aria-labelledby="mui-p-71634-T-2" id="mui-p-71634-P-2"><div class="x7"><label class="x8" data-shrink="false" for="_r_2_" id="_r_2_-label">Item Two input</label><div class="MuiInputBase-formControl x9"><span aria-invalid="false" id="_r_2_" class="xa" style="overflow: hidden; white-space: nowrap;"></span><fieldset aria-hidden="true" class="xb"><legend class="xc"><span>Item Two input</span></legend></fieldset></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%}.x1{overflow:hidden;min-height:48px;-webkit-overflow-scrolling:touch;display:flex;border-bottom:1px solid;border-color:var(--mui-palette-divider)}.x2{position:relative;display:inline-block;flex:1 1 auto;white-space:nowrap;overflow-x:hidden;width:100%}.x3{display:flex}.x4,.x7{display:inline-flex}.x4{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25;letter-spacing:0.02857em;text-transform:uppercase;max-width:360px;min-width:90px;position:relative;min-height:48px;flex-shrink:0;padding:12px 16px;overflow:hidden;white-space:normal;text-align:center;flex-direction:column;color:var(--mui-palette-text-secondary)}.x7{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.x5{position:absolute;height:2px;bottom:0;width:100%;background-color:var(--mui-palette-primary-main)}.x6{padding:calc(3 * var(--mui-spacing))}.x8{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}.x9{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:var(--mui-shape-borderRadius)}.xa{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px}.xb{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.xc{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4.Mui-selected{color:var(--mui-palette-primary-main)}.xa::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xa:invalid{box-shadow:none}.xa::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xa::-webkit-input-placeholder{opacity:0!important}.xa:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xa:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xa:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xc>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}</style>
-```
+![デモ「KeepMountedLabTabs」の画面](/images/mui-complete-manual/components/tabs/KeepMountedLabTabs.png =700x)
 
 ```tsx
 <TabContext value={value}>
@@ -283,9 +277,7 @@ export default function KeepMountedLabTabs() {
 
 デモ「KeepMountedStandardTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#with-standard-api)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2" style="overflow: hidden; margin-bottom: 0px;"><div aria-label="keep mounted tabs example" role="tablist" class="x3"><span class="Mui-selected x4" role="tab" aria-selected="true" id="keep-mounted-tab-0" aria-controls="keep-mounted-tabpanel-0">Item One</span><span class="x4" role="tab" aria-selected="false" id="keep-mounted-tab-1" aria-controls="keep-mounted-tabpanel-1">Item Two</span></div><span class="x5" style="left: 0px; width: 102.875px;"></span></div></div><div role="tabpanel" id="keep-mounted-tabpanel-0" aria-labelledby="keep-mounted-tab-0"><div class="x6"><div class="x7"><label class="x8" data-shrink="false" for="_r_1_" id="_r_1_-label">Item One input</label><div class="MuiInputBase-formControl x9"><span aria-invalid="false" id="_r_1_" class="xa" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span><fieldset aria-hidden="true" class="xb"><legend class="xc"><span>Item One input</span></legend></fieldset></div></div></div></div><div role="tabpanel" hidden="" id="keep-mounted-tabpanel-1" aria-labelledby="keep-mounted-tab-1"><div class="x6"><div class="x7"><label class="x8" data-shrink="false" for="_r_2_" id="_r_2_-label">Item Two input</label><div class="MuiInputBase-formControl x9"><span aria-invalid="false" id="_r_2_" class="xa" style="overflow: hidden; white-space: nowrap;"></span><fieldset aria-hidden="true" class="xb"><legend class="xc"><span>Item Two input</span></legend></fieldset></div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-default:#fff;--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-default:#121212;--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%}.x1{overflow:hidden;min-height:48px;-webkit-overflow-scrolling:touch;display:flex;border-bottom:1px solid;border-color:var(--mui-palette-divider)}.x2{position:relative;display:inline-block;flex:1 1 auto;white-space:nowrap;overflow-x:hidden;width:100%}.x3{display:flex}.x4,.x7{display:inline-flex}.x4{align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25;letter-spacing:0.02857em;text-transform:uppercase;max-width:360px;min-width:90px;position:relative;min-height:48px;flex-shrink:0;padding:12px 16px;overflow:hidden;white-space:normal;text-align:center;flex-direction:column;color:var(--mui-palette-text-secondary)}.x7{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.x5{position:absolute;height:2px;bottom:0;width:100%;background-color:var(--mui-palette-primary-main)}.x6{padding:calc(3 * var(--mui-spacing))}.x8{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}.x9{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:var(--mui-shape-borderRadius)}.xa{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px}.xb{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.xc{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4.Mui-selected{color:var(--mui-palette-primary-main)}.xa::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xa:invalid{box-shadow:none}.xa::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xa::-webkit-input-placeholder{opacity:0!important}.xa:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xa:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xa:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xc>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}</style>
-```
+![デモ「KeepMountedStandardTabs」の画面](/images/mui-complete-manual/components/tabs/KeepMountedStandardTabs.png =700x)
 
 ```tsx
 <Tabs
@@ -378,9 +370,7 @@ export default function KeepMountedStandardTabs() {
 
 デモ「TabsWrappedLabel」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#wrapped-labels)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2" style="overflow: hidden; margin-bottom: 0px;"><div aria-label="wrapped label tabs example" role="tablist" class="x3"><span class="Mui-selected x4" role="tab" aria-selected="true">New Arrivals in the Longest Text of Nonfiction that should appear in the next line</span><span class="x6" role="tab" aria-selected="false">Item Two</span><span class="x6" role="tab" aria-selected="false">Item Three</span></div><span class="x5" style="left: 0px; width: 360px;"></span></div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%}.x1{overflow:hidden;min-height:48px;-webkit-overflow-scrolling:touch;display:flex}.x2{position:relative;display:inline-block;flex:1 1 auto;white-space:nowrap;overflow-x:hidden;width:100%}.x3{display:flex}.x6,.x4{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25;letter-spacing:0.02857em;text-transform:uppercase;max-width:360px;min-width:90px;position:relative;min-height:48px;flex-shrink:0;padding:12px 16px;overflow:hidden;white-space:normal;text-align:center;flex-direction:column;color:var(--mui-palette-text-secondary)}.x4{font-size:0.75rem}.x5{position:absolute;height:2px;bottom:0;width:100%;background-color:var(--mui-palette-primary-main)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4.Mui-selected{color:var(--mui-palette-primary-main)}.x6.Mui-selected{color:var(--mui-palette-primary-main)}</style>
-```
+![デモ「TabsWrappedLabel」の画面](/images/mui-complete-manual/components/tabs/TabsWrappedLabel.png =700x)
 
 ```tsx
 <Tabs
@@ -437,9 +427,7 @@ export default function TabsWrappedLabel() {
 
 デモ「ColorTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#colored-tab)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><div class="x2" style="overflow: hidden; margin-bottom: 0px;"><div aria-label="secondary tabs example" role="tablist" class="x3"><span class="Mui-selected x4" role="tab" aria-selected="true">Item One</span><span class="x4" role="tab" aria-selected="false">Item Two</span><span class="x4" role="tab" aria-selected="false">Item Three</span></div><span class="x5" style="left: 0px; width: 102.875px;"></span></div></div></div></div><style>:root,[data-theme="light"]{--mui-palette-secondary-main:#9c27b0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-secondary-main:#ce93d8;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{width:100%}.x1{overflow:hidden;min-height:48px;-webkit-overflow-scrolling:touch;display:flex}.x2{position:relative;display:inline-block;flex:1 1 auto;white-space:nowrap;overflow-x:hidden;width:100%}.x3{display:flex}.x4{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25;letter-spacing:0.02857em;text-transform:uppercase;max-width:360px;min-width:90px;position:relative;min-height:48px;flex-shrink:0;padding:12px 16px;overflow:hidden;white-space:normal;text-align:center;flex-direction:column;color:var(--mui-palette-text-secondary)}.x5{position:absolute;height:2px;bottom:0;width:100%;background-color:var(--mui-palette-secondary-main)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x4.Mui-selected{color:var(--mui-palette-secondary-main)}</style>
-```
+![デモ「ColorTabs」の画面](/images/mui-complete-manual/components/tabs/ColorTabs.png =700x)
 
 ```tsx
 <Tabs
@@ -494,9 +482,7 @@ export default function ColorTabs() {
 
 デモ「DisabledTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#disabled-tab)）
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1" style="overflow: hidden; margin-bottom: 0px;"><div aria-label="disabled tabs example" role="tablist" class="x2"><span class="x3" role="tab" aria-selected="false">Active</span><span class="Mui-disabled Mui-disabled x3" role="tab" aria-selected="false">Disabled</span><span class="Mui-selected x3" role="tab" aria-selected="true">Active</span></div><span class="x4" style="left: 194.453px; width: 90px;"></span></div></div></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-text-disabled:rgba(0,0,0,0.38);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-text-disabled:rgba(255,255,255,0.5);--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{overflow:hidden;min-height:48px;-webkit-overflow-scrolling:touch;display:flex}.x1{position:relative;display:inline-block;flex:1 1 auto;white-space:nowrap;overflow-x:hidden;width:100%}.x2{display:flex}.x3{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25;letter-spacing:0.02857em;text-transform:uppercase;max-width:360px;min-width:90px;position:relative;min-height:48px;flex-shrink:0;padding:12px 16px;overflow:hidden;white-space:normal;text-align:center;flex-direction:column;color:var(--mui-palette-text-secondary)}.x4{position:absolute;height:2px;bottom:0;width:100%;background-color:var(--mui-palette-primary-main)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x3.Mui-selected{color:var(--mui-palette-primary-main)}.x3.Mui-disabled{color:var(--mui-palette-text-disabled)}</style>
-```
+![デモ「DisabledTabs」の画面](/images/mui-complete-manual/components/tabs/DisabledTabs.png =700x)
 
 ```tsx
 <Tabs value={value} onChange={handleChange} aria-label="disabled tabs example">
@@ -525,6 +511,1008 @@ export default function DisabledTabs() {
       <Tab label="Disabled" disabled />
       <Tab label="Active" />
     </Tabs>
+  );
+}
+```
+:::
+
+## 固定のタブ（Fixed tabs）
+
+固定のタブは、タブの数が限られていて、位置が変わらないことで利用者が手の動きで覚えやすくなる場合に使います。
+
+### 全幅（Full width）
+
+小さな表示領域では、`variant="fullWidth"`のpropを使います。
+
+デモ「FullWidthTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#full-width)）
+
+![デモ「FullWidthTabs」の画面](/images/mui-complete-manual/components/tabs/FullWidthTabs.png =700x)
+
+:::details FullWidthTabs.tsx（コード、79行）
+```tsx:FullWidthTabs.tsx
+import * as React from 'react';
+import { useTheme } from '@mui/material/styles';
+import AppBar from '@mui/material/AppBar';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+
+interface TabPanelProps {
+  children?: React.ReactNode;
+  dir?: string;
+  index: number;
+  value: number;
+}
+
+function TabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      tabIndex={0}
+      id={`full-width-tabpanel-${index}`}
+      aria-labelledby={`full-width-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+function a11yProps(index: number) {
+  return {
+    id: `full-width-tab-${index}`,
+    'aria-controls': `full-width-tabpanel-${index}`,
+  };
+}
+
+export default function FullWidthTabs() {
+  const theme = useTheme();
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ bgcolor: 'background.paper', width: 500 }}>
+      <AppBar position="static">
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          indicatorColor="secondary"
+          textColor="inherit"
+          variant="fullWidth"
+          aria-label="full width tabs example"
+        >
+          <Tab label="Item One" {...a11yProps(0)} />
+          <Tab label="Item Two" {...a11yProps(1)} />
+          <Tab label="Item Three" {...a11yProps(2)} />
+        </Tabs>
+      </AppBar>
+      <TabPanel value={value} index={0} dir={theme.direction}>
+        Item One
+      </TabPanel>
+      <TabPanel value={value} index={1} dir={theme.direction}>
+        Item Two
+      </TabPanel>
+      <TabPanel value={value} index={2} dir={theme.direction}>
+        Item Three
+      </TabPanel>
+    </Box>
+  );
+}
+```
+:::
+
+### 中央揃え（Centered）
+
+大きな表示領域では、`centered`のpropを使います。
+
+デモ「CenteredTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#centered)）
+
+![デモ「CenteredTabs」の画面](/images/mui-complete-manual/components/tabs/CenteredTabs.png =700x)
+
+```tsx
+<Tabs value={value} onChange={handleChange} centered>
+  <Tab label="Item One" />
+  <Tab label="Item Two" />
+  <Tab label="Item Three" />
+</Tabs>
+```
+
+:::details CenteredTabs.tsx（コードの全体、22行）
+```tsx:CenteredTabs.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+
+export default function CenteredTabs() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ width: '100%', bgcolor: 'background.paper' }}>
+      <Tabs value={value} onChange={handleChange} centered>
+        <Tab label="Item One" />
+        <Tab label="Item Two" />
+        <Tab label="Item Three" />
+      </Tabs>
+    </Box>
+  );
+}
+```
+:::
+
+## スクロールできるタブ（Scrollable tabs）
+
+### 自動のスクロールボタン（Automatic scroll buttons）
+
+`variant="scrollable"`と`scrollButtons="auto"`のpropsを使うと、デスクトップでは左右のスクロールボタンを表示し、モバイルでは隠します。
+
+デモ「ScrollableTabsButtonAuto」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#automatic-scroll-buttons)）
+
+![デモ「ScrollableTabsButtonAuto」の画面](/images/mui-complete-manual/components/tabs/ScrollableTabsButtonAuto.png =700x)
+
+```tsx
+<Tabs
+  value={value}
+  onChange={handleChange}
+  variant="scrollable"
+  scrollButtons="auto"
+  aria-label="scrollable auto tabs example"
+>
+  <Tab label="Item One" />
+  <Tab label="Item Two" />
+  <Tab label="Item Three" />
+  <Tab label="Item Four" />
+  <Tab label="Item Five" />
+  <Tab label="Item Six" />
+  <Tab label="Item Seven" />
+</Tabs>
+```
+
+:::details ScrollableTabsButtonAuto.tsx（コードの全体、32行）
+```tsx:ScrollableTabsButtonAuto.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Box from '@mui/material/Box';
+
+export default function ScrollableTabsButtonAuto() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ maxWidth: { xs: 320, sm: 480 }, bgcolor: 'background.paper' }}>
+      <Tabs
+        value={value}
+        onChange={handleChange}
+        variant="scrollable"
+        scrollButtons="auto"
+        aria-label="scrollable auto tabs example"
+      >
+        <Tab label="Item One" />
+        <Tab label="Item Two" />
+        <Tab label="Item Three" />
+        <Tab label="Item Four" />
+        <Tab label="Item Five" />
+        <Tab label="Item Six" />
+        <Tab label="Item Seven" />
+      </Tabs>
+    </Box>
+  );
+}
+```
+:::
+
+### スクロールボタンを常に出す（Forced scroll buttons）
+
+`scrollButtons={true}`と`allowScrollButtonsMobile`のpropを使うと、どの表示領域でも左右のスクロールボタンを表示します。
+
+デモ「ScrollableTabsButtonForce」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#forced-scroll-buttons)）
+
+![デモ「ScrollableTabsButtonForce」の画面](/images/mui-complete-manual/components/tabs/ScrollableTabsButtonForce.png =700x)
+
+```tsx
+<Tabs
+  value={value}
+  onChange={handleChange}
+  variant="scrollable"
+  scrollButtons
+  allowScrollButtonsMobile
+  aria-label="scrollable force tabs example"
+>
+  <Tab label="Item One" />
+  <Tab label="Item Two" />
+  <Tab label="Item Three" />
+  <Tab label="Item Four" />
+  <Tab label="Item Five" />
+  <Tab label="Item Six" />
+  <Tab label="Item Seven" />
+</Tabs>
+```
+
+:::details ScrollableTabsButtonForce.tsx（コードの全体、33行）
+```tsx:ScrollableTabsButtonForce.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Box from '@mui/material/Box';
+
+export default function ScrollableTabsButtonForce() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ maxWidth: { xs: 320, sm: 480 }, bgcolor: 'background.paper' }}>
+      <Tabs
+        value={value}
+        onChange={handleChange}
+        variant="scrollable"
+        scrollButtons
+        allowScrollButtonsMobile
+        aria-label="scrollable force tabs example"
+      >
+        <Tab label="Item One" />
+        <Tab label="Item Two" />
+        <Tab label="Item Three" />
+        <Tab label="Item Four" />
+        <Tab label="Item Five" />
+        <Tab label="Item Six" />
+        <Tab label="Item Seven" />
+      </Tabs>
+    </Box>
+  );
+}
+```
+:::
+
+ボタンが常に見えるようにしたい場合は、不透明度をカスタマイズしてください。
+
+```css
+.MuiTabs-scrollButtons.Mui-disabled {
+  opacity: 0.3;
+}
+```
+
+デモ「ScrollableTabsButtonVisible」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#forced-scroll-buttons)）
+
+![デモ「ScrollableTabsButtonVisible」の画面](/images/mui-complete-manual/components/tabs/ScrollableTabsButtonVisible.png =700x)
+
+```tsx:ScrollableTabsButtonVisible.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Tabs, { tabsClasses } from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+
+export default function ScrollableTabsButtonVisible() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box
+      sx={{
+        flexGrow: 1,
+        maxWidth: { xs: 320, sm: 480 },
+        bgcolor: 'background.paper',
+      }}
+    >
+      <Tabs
+        value={value}
+        onChange={handleChange}
+        variant="scrollable"
+        scrollButtons
+        aria-label="visible arrows tabs example"
+        sx={{
+          [`& .${tabsClasses.scrollButtons}`]: {
+            '&.Mui-disabled': { opacity: 0.3 },
+          },
+        }}
+      >
+        <Tab label="Item One" />
+        <Tab label="Item Two" />
+        <Tab label="Item Three" />
+        <Tab label="Item Four" />
+        <Tab label="Item Five" />
+        <Tab label="Item Six" />
+        <Tab label="Item Seven" />
+      </Tabs>
+    </Box>
+  );
+}
+```
+
+### スクロールボタンを出さない（Prevent scroll buttons）
+
+`scrollButtons={false}`にすると、左右のスクロールボタンは表示されません。スクロールはすべて、ユーザーエージェントのスクロールの仕組み（たとえば左右のスワイプや、Shiftを押しながらのマウスホイールなど）で行います。
+
+デモ「ScrollableTabsButtonPrevent」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#prevent-scroll-buttons)）
+
+![デモ「ScrollableTabsButtonPrevent」の画面](/images/mui-complete-manual/components/tabs/ScrollableTabsButtonPrevent.png =700x)
+
+```tsx
+<Tabs
+  value={value}
+  onChange={handleChange}
+  variant="scrollable"
+  scrollButtons={false}
+  aria-label="scrollable prevent tabs example"
+>
+  <Tab label="Item One" />
+  <Tab label="Item Two" />
+  <Tab label="Item Three" />
+  <Tab label="Item Four" />
+  <Tab label="Item Five" />
+  <Tab label="Item Six" />
+  <Tab label="Item Seven" />
+</Tabs>
+```
+
+:::details ScrollableTabsButtonPrevent.tsx（コードの全体、32行）
+```tsx:ScrollableTabsButtonPrevent.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Box from '@mui/material/Box';
+
+export default function ScrollableTabsButtonPrevent() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ maxWidth: { xs: 320, sm: 480 }, bgcolor: 'background.paper' }}>
+      <Tabs
+        value={value}
+        onChange={handleChange}
+        variant="scrollable"
+        scrollButtons={false}
+        aria-label="scrollable prevent tabs example"
+      >
+        <Tab label="Item One" />
+        <Tab label="Item Two" />
+        <Tab label="Item Three" />
+        <Tab label="Item Four" />
+        <Tab label="Item Five" />
+        <Tab label="Item Six" />
+        <Tab label="Item Seven" />
+      </Tabs>
+    </Box>
+  );
+}
+```
+:::
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例を示します。詳しくは[上書きのドキュメントのページ](https://mui.com/material-ui/customization/how-to-customize/)を参照してください。
+
+デモ「CustomizedTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#customization)）
+
+![デモ「CustomizedTabs」の画面](/images/mui-complete-manual/components/tabs/CustomizedTabs.png =700x)
+
+:::details CustomizedTabs.tsx（コード、127行）
+```tsx:CustomizedTabs.tsx
+import * as React from 'react';
+import { styled } from '@mui/material/styles';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Box from '@mui/material/Box';
+
+const AntTabs = styled(Tabs)({
+  borderBottom: '1px solid #e8e8e8',
+  '& .MuiTabs-indicator': {
+    backgroundColor: '#1890ff',
+  },
+});
+
+const AntTab = styled((props: StyledTabProps) => <Tab disableRipple {...props} />)(
+  ({ theme }) => ({
+    textTransform: 'none',
+    minWidth: 0,
+    [theme.breakpoints.up('sm')]: {
+      minWidth: 0,
+    },
+    fontWeight: theme.typography.fontWeightRegular,
+    marginRight: theme.spacing(1),
+    color: 'rgba(0, 0, 0, 0.85)',
+    fontFamily: [
+      '-apple-system',
+      'BlinkMacSystemFont',
+      '"Segoe UI"',
+      'Roboto',
+      '"Helvetica Neue"',
+      'Arial',
+      'sans-serif',
+      '"Apple Color Emoji"',
+      '"Segoe UI Emoji"',
+      '"Segoe UI Symbol"',
+    ].join(','),
+    '&:hover': {
+      color: '#40a9ff',
+      opacity: 1,
+    },
+    '&.Mui-selected': {
+      color: '#1890ff',
+      fontWeight: theme.typography.fontWeightMedium,
+    },
+    '&.Mui-focusVisible': {
+      backgroundColor: '#d1eaff',
+    },
+  }),
+);
+
+interface StyledTabsProps {
+  children?: React.ReactNode;
+  value: number;
+  onChange: (event: React.SyntheticEvent, newValue: number) => void;
+}
+
+const StyledTabs = styled((props: StyledTabsProps) => (
+  <Tabs
+    {...props}
+    slotProps={{
+      indicator: { children: <span className="MuiTabs-indicatorSpan" /> },
+    }}
+  />
+))({
+  '& .MuiTabs-indicator': {
+    display: 'flex',
+    justifyContent: 'center',
+    backgroundColor: 'transparent',
+  },
+  '& .MuiTabs-indicatorSpan': {
+    maxWidth: 40,
+    width: '100%',
+    backgroundColor: '#635ee7',
+  },
+});
+
+interface StyledTabProps {
+  label: string;
+}
+
+const StyledTab = styled((props: StyledTabProps) => (
+  <Tab disableRipple {...props} />
+))(({ theme }) => ({
+  textTransform: 'none',
+  fontWeight: theme.typography.fontWeightRegular,
+  fontSize: theme.typography.pxToRem(15),
+  marginRight: theme.spacing(1),
+  color: 'rgba(255, 255, 255, 0.7)',
+  '&.Mui-selected': {
+    color: '#fff',
+  },
+  '&.Mui-focusVisible': {
+    backgroundColor: 'rgba(100, 95, 228, 0.32)',
+  },
+}));
+
+export default function CustomizedTabs() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Box sx={{ bgcolor: '#fff' }}>
+        <AntTabs value={value} onChange={handleChange} aria-label="ant example">
+          <AntTab label="Tab 1" />
+          <AntTab label="Tab 2" />
+          <AntTab label="Tab 3" />
+        </AntTabs>
+        <Box sx={{ p: 3 }} />
+      </Box>
+      <Box sx={{ bgcolor: '#2e1534' }}>
+        <StyledTabs
+          value={value}
+          onChange={handleChange}
+          aria-label="styled tabs example"
+        >
+          <StyledTab label="Workflows" />
+          <StyledTab label="Datasets" />
+          <StyledTab label="Connections" />
+        </StyledTabs>
+        <Box sx={{ p: 3 }} />
+      </Box>
+    </Box>
+  );
+}
+```
+:::
+
+参考になる例を探しているなら、[MUI Treasuryのカスタマイズの例](https://mui-treasury.com/primitive/tabs)を見られます。
+
+## 縦のタブ（Vertical tabs）
+
+既定の横のタブではなく縦のタブにするには、`orientation="vertical"`を使います。
+
+デモ「VerticalTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#vertical-tabs)）
+
+![デモ「VerticalTabs」の画面](/images/mui-complete-manual/components/tabs/VerticalTabs.png =700x)
+
+:::details VerticalTabs.tsx（コード、91行）
+```tsx:VerticalTabs.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
+
+function TabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      tabIndex={0}
+      id={`vertical-tabpanel-${index}`}
+      aria-labelledby={`vertical-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+function a11yProps(index: number) {
+  return {
+    id: `vertical-tab-${index}`,
+    'aria-controls': `vertical-tabpanel-${index}`,
+  };
+}
+
+export default function VerticalTabs() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box
+      sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', height: 224 }}
+    >
+      <Tabs
+        orientation="vertical"
+        variant="scrollable"
+        value={value}
+        onChange={handleChange}
+        aria-label="Vertical tabs example"
+        sx={{ borderRight: 1, borderColor: 'divider' }}
+      >
+        <Tab label="Item One" {...a11yProps(0)} />
+        <Tab label="Item Two" {...a11yProps(1)} />
+        <Tab label="Item Three" {...a11yProps(2)} />
+        <Tab label="Item Four" {...a11yProps(3)} />
+        <Tab label="Item Five" {...a11yProps(4)} />
+        <Tab label="Item Six" {...a11yProps(5)} />
+        <Tab label="Item Seven" {...a11yProps(6)} />
+      </Tabs>
+      <TabPanel value={value} index={0}>
+        Item One
+      </TabPanel>
+      <TabPanel value={value} index={1}>
+        Item Two
+      </TabPanel>
+      <TabPanel value={value} index={2}>
+        Item Three
+      </TabPanel>
+      <TabPanel value={value} index={3}>
+        Item Four
+      </TabPanel>
+      <TabPanel value={value} index={4}>
+        Item Five
+      </TabPanel>
+      <TabPanel value={value} index={5}>
+        Item Six
+      </TabPanel>
+      <TabPanel value={value} index={6}>
+        Item Seven
+      </TabPanel>
+    </Box>
+  );
+}
+```
+:::
+
+`visibleScrollbar`で、スクロールバーを表示できる点も覚えておいてください。
+
+## ナビゲーションのタブ（Nav tabs）
+
+既定では、タブは`button`の要素を使いますが、独自のタグやコンポーネントを渡せます。タブによるナビゲーションを実装する例を示します。
+
+デモ「NavTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#nav-tabs)）
+
+![デモ「NavTabs」の画面](/images/mui-complete-manual/components/tabs/NavTabs.png =700x)
+
+```tsx
+<Tabs
+  value={value}
+  onChange={handleChange}
+  aria-label="nav tabs example"
+  role="navigation"
+>
+  <LinkTab label="Page One" href="/drafts" />
+  <LinkTab label="Page Two" href="/trash" />
+  <LinkTab label="Page Three" href="/spam" />
+</Tabs>
+```
+
+:::details NavTabs.tsx（コードの全体、74行）
+```tsx:NavTabs.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+
+function samePageLinkNavigation(
+  event: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
+) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 || // ignore everything but left-click
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.shiftKey
+  ) {
+    return false;
+  }
+  return true;
+}
+
+interface LinkTabProps {
+  label?: string;
+  href?: string;
+  selected?: boolean;
+}
+
+function LinkTab(props: LinkTabProps) {
+  return (
+    <Tab
+      component="a"
+      onClick={(event: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+        // Routing libraries handle this, you can remove the onClick handle when using them.
+        if (samePageLinkNavigation(event)) {
+          event.preventDefault();
+        }
+      }}
+      aria-current={props.selected && 'page'}
+      {...props}
+    />
+  );
+}
+
+export default function NavTabs() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    // event.type can be equal to focus with selectionFollowsFocus.
+    if (
+      event.type !== 'click' ||
+      (event.type === 'click' &&
+        samePageLinkNavigation(
+          event as React.MouseEvent<HTMLAnchorElement, MouseEvent>,
+        ))
+    ) {
+      setValue(newValue);
+    }
+  };
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Tabs
+        value={value}
+        onChange={handleChange}
+        aria-label="nav tabs example"
+        role="navigation"
+      >
+        <LinkTab label="Page One" href="/drafts" />
+        <LinkTab label="Page Two" href="/trash" />
+        <LinkTab label="Page Three" href="/spam" />
+      </Tabs>
+    </Box>
+  );
+}
+```
+:::
+
+### 外部のルーティングライブラリ（Third-party routing library）
+
+よくある用途の1つは、サーバーへのHTTPの往復をせずに、クライアントだけでナビゲーションを行うことです。`Tab`コンポーネントは、この用途のために`component`のpropを用意しています。[より詳しいガイド](https://mui.com/material-ui/integrations/routing/#tabs)を参照してください。
+
+## アイコンのタブ（Icon tabs）
+
+タブのラベルは、すべてアイコンにするか、すべて文字にします。
+
+デモ「IconTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#icon-tabs)）
+
+![デモ「IconTabs」の画面](/images/mui-complete-manual/components/tabs/IconTabs.png =700x)
+
+```tsx
+<Tabs value={value} onChange={handleChange} aria-label="icon tabs example">
+  <Tab icon={<PhoneIcon />} aria-label="phone" />
+  <Tab icon={<FavoriteIcon />} aria-label="favorite" />
+  <Tab icon={<PersonPinIcon />} aria-label="person" />
+</Tabs>
+```
+
+:::details IconTabs.tsx（コードの全体、22行）
+```tsx:IconTabs.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import PhoneIcon from '@mui/icons-material/Phone';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import PersonPinIcon from '@mui/icons-material/PersonPin';
+
+export default function IconTabs() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Tabs value={value} onChange={handleChange} aria-label="icon tabs example">
+      <Tab icon={<PhoneIcon />} aria-label="phone" />
+      <Tab icon={<FavoriteIcon />} aria-label="favorite" />
+      <Tab icon={<PersonPinIcon />} aria-label="person" />
+    </Tabs>
+  );
+}
+```
+:::
+
+デモ「IconLabelTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#icon-tabs)）
+
+![デモ「IconLabelTabs」の画面](/images/mui-complete-manual/components/tabs/IconLabelTabs.png =700x)
+
+```tsx
+<Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
+  <Tab icon={<PhoneIcon />} label="RECENTS" />
+  <Tab icon={<FavoriteIcon />} label="FAVORITES" />
+  <Tab icon={<PersonPinIcon />} label="NEARBY" />
+</Tabs>
+```
+
+:::details IconLabelTabs.tsx（コードの全体、22行）
+```tsx:IconLabelTabs.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import PhoneIcon from '@mui/icons-material/Phone';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import PersonPinIcon from '@mui/icons-material/PersonPin';
+
+export default function IconLabelTabs() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Tabs value={value} onChange={handleChange} aria-label="icon label tabs example">
+      <Tab icon={<PhoneIcon />} label="RECENTS" />
+      <Tab icon={<FavoriteIcon />} label="FAVORITES" />
+      <Tab icon={<PersonPinIcon />} label="NEARBY" />
+    </Tabs>
+  );
+}
+```
+:::
+
+## アイコンの位置（Icon position）
+
+既定では、アイコンはタブの`top`に置かれます。ほかに対応している位置は、`start`、`end`、`bottom`です。
+
+デモ「IconPositionTabs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#icon-position)）
+
+![デモ「IconPositionTabs」の画面](/images/mui-complete-manual/components/tabs/IconPositionTabs.png =700x)
+
+```tsx
+<Tabs
+  value={value}
+  onChange={handleChange}
+  aria-label="icon position tabs example"
+>
+  <Tab icon={<PhoneIcon />} label="top" />
+  <Tab icon={<PhoneMissedIcon />} iconPosition="start" label="start" />
+  <Tab icon={<FavoriteIcon />} iconPosition="end" label="end" />
+  <Tab icon={<PersonPinIcon />} iconPosition="bottom" label="bottom" />
+</Tabs>
+```
+
+:::details IconPositionTabs.tsx（コードの全体、28行）
+```tsx:IconPositionTabs.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import PhoneIcon from '@mui/icons-material/Phone';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import PersonPinIcon from '@mui/icons-material/PersonPin';
+import PhoneMissedIcon from '@mui/icons-material/PhoneMissed';
+
+export default function IconPositionTabs() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Tabs
+      value={value}
+      onChange={handleChange}
+      aria-label="icon position tabs example"
+    >
+      <Tab icon={<PhoneIcon />} label="top" />
+      <Tab icon={<PhoneMissedIcon />} iconPosition="start" label="start" />
+      <Tab icon={<FavoriteIcon />} iconPosition="end" label="end" />
+      <Tab icon={<PersonPinIcon />} iconPosition="bottom" label="bottom" />
+    </Tabs>
+  );
+}
+```
+:::
+
+## アクセシビリティ（Accessibility）
+
+（WAI-ARIA: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/）
+
+支援技術に必要な情報を渡すには、次の手順が要ります。
+
+1. `Tabs`に、`aria-label`か`aria-labelledby`でラベルを付けます。
+2. 各`Tab`は、正しい`id`、`aria-controls`、`aria-labelledby`を設定して、対応する`[role="tabpanel"]`と結び付ける必要があります。
+3. タブパネルにフォーカスできる内容が無い場合や、意味のある内容を持つ最初の要素がフォーカスできない場合は、パネルに`tabIndex={0}`を設定します。
+
+いまの実装の例は、このページのデモにあります。`@mui/lab`には、追加の作業が要らない[実験的なAPI](#%E5%AE%9F%E9%A8%93%E7%9A%84%E3%81%AAapi%EF%BC%88experimental-api%EF%BC%89)も公開しています。
+
+### キーボードのナビゲーション（Keyboard navigation）
+
+このコンポーネントは、「手動での選択」の動きでキーボードのナビゲーションを実装しています。「選択がフォーカスに自動で付いてくる」動きに切り替えたい場合は、`Tabs`コンポーネントに`selectionFollowsFocus`を渡します。WAI-ARIA Authoring Practicesには、[選択をフォーカスに自動で付いてこさせるかどうかの決め方](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#x6-4-deciding-when-to-make-selection-automatically-follow-focus)についての詳しいガイドがあります。
+
+#### デモ（Demo）
+
+次の2つのデモは、キーボードのナビゲーションの動きだけが違います。タブにフォーカスを置き、矢印キー（たとえば`Arrow Left`）で移動すると、違いが分かります。
+
+```jsx
+/* Tabs where selection follows focus */
+<Tabs selectionFollowsFocus />
+```
+
+デモ「AccessibleTabs1」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#keyboard-navigation)）
+
+![デモ「AccessibleTabs1」の画面](/images/mui-complete-manual/components/tabs/AccessibleTabs1.png =700x)
+
+```tsx
+<Tabs
+  onChange={handleChange}
+  value={value}
+  aria-label="Tabs where selection follows focus"
+  selectionFollowsFocus
+>
+  <Tab label="Item One" />
+  <Tab label="Item Two" />
+  <Tab label="Item Three" />
+</Tabs>
+```
+
+:::details AccessibleTabs1.tsx（コードの全体、26行）
+```tsx:AccessibleTabs1.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Box from '@mui/material/Box';
+
+export default function AccessibleTabs1() {
+  const [value, setValue] = React.useState(0);
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Tabs
+        onChange={handleChange}
+        value={value}
+        aria-label="Tabs where selection follows focus"
+        selectionFollowsFocus
+      >
+        <Tab label="Item One" />
+        <Tab label="Item Two" />
+        <Tab label="Item Three" />
+      </Tabs>
+    </Box>
+  );
+}
+```
+:::
+
+```jsx
+/* Tabs where each tab needs to be selected manually */
+<Tabs />
+```
+
+デモ「AccessibleTabs2」（[公式サイトで動きを見る](https://mui.com/material-ui/react-tabs/#keyboard-navigation)）
+
+![デモ「AccessibleTabs2」の画面](/images/mui-complete-manual/components/tabs/AccessibleTabs2.png =700x)
+
+```tsx
+<Tabs
+  onChange={handleChange}
+  value={value}
+  aria-label="Tabs where each tab needs to be selected manually"
+>
+  <Tab label="Item One" />
+  <Tab label="Item Two" />
+  <Tab label="Item Three" />
+</Tabs>
+```
+
+:::details AccessibleTabs2.tsx（コードの全体、25行）
+```tsx:AccessibleTabs2.tsx
+import * as React from 'react';
+import Tabs from '@mui/material/Tabs';
+import Tab from '@mui/material/Tab';
+import Box from '@mui/material/Box';
+
+export default function AccessibleTabs2() {
+  const [value, setValue] = React.useState(0);
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Tabs
+        onChange={handleChange}
+        value={value}
+        aria-label="Tabs where each tab needs to be selected manually"
+      >
+        <Tab label="Item One" />
+        <Tab label="Item Two" />
+        <Tab label="Item Three" />
+      </Tabs>
+    </Box>
   );
 }
 ```

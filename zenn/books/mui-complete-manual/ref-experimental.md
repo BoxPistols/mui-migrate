@@ -1,13 +1,13 @@
 ---
-title: "実験的なAPI：クラス名のジェネレーターと密度の強化（1/4）"
+title: "実験的なAPI：クラス名のジェネレーターと密度の強化"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので4章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [ClassName generator](https://mui.com/material-ui/experimental-api/classname-generator/)
 - [Enhance density](https://mui.com/material-ui/experimental-api/enhance-density/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # クラス名のジェネレーター（ClassName generator）
@@ -253,9 +253,7 @@ function App() {
 
 デモ「EnhanceDensityDemo」（[公式サイトで動きを見る](https://mui.com/material-ui/experimental-api/enhance-density/#usage)）
 
-```html-embed
-<div class="mui-demo"><div class="x2"><div class="x3"><div class="x4"><div class="x5"><div class="x6"><span class="x0" role="button" style="text-align: center;"><span class="x7"><svg class="x8" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path></svg></span><span>Button</span></span></div></div><svg class="xo" aria-hidden="true" data-annotations="true"><defs><pattern id="_r_6_" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch" x1="0" y1="0" x2="0" y2="6" stroke-width="3"></line></pattern></defs><g class="pass-lines"><g class="tone-padding"><rect class="padding-box" x="249.34375" y="105" width="16" height="30"></rect><rect class="padding-box" x="352.65625" y="105" width="16" height="30"></rect><line class="leader" x1="257.34375" y1="135" x2="257.34375" y2="158"></line><line class="leader" x1="360.65625" y1="135" x2="360.65625" y2="158"></line><line class="leader" x1="257.34375" y1="158" x2="360.65625" y2="158"></line><line class="leader" x1="309" y1="158" x2="309" y2="168"></line><text x="309" y="184" text-anchor="middle">medium (16px)</text></g><g class="tone-gap"><rect class="gap-box" fill="url(#_r_6_)" x="284.9375" y="105" width="8" height="30"></rect><line class="leader" x1="288.9375" y1="105" x2="288.9375" y2="82"></line><line class="leader" x1="288.9375" y1="82" x2="288.9375" y2="72"></line><text x="288.9375" y="66" text-anchor="middle">xSmall (8px)</text></g><g><rect class="slot-outline" x="266.34375" y="111.203125" width="17.59375" height="17.59375"></rect><line class="leader" x1="265.34375" y1="120" x2="226.34375" y2="120"></line><line class="leader" x1="226.34375" y1="120" x2="216.34375" y2="120"></line><text x="212.34375" y="120" text-anchor="end" dominant-baseline="middle">0.8lh (19.6px)</text></g><g><line class="dim" x1="379.65625" y1="104" x2="379.65625" y2="136"></line><line class="dim" x1="375.65625" y1="104" x2="383.65625" y2="104"></line><line class="dim" x1="375.65625" y1="136" x2="383.65625" y2="136"></line><text x="389.65625" y="120" text-anchor="start" dominant-baseline="middle">touchTarget (32px)</text></g></g><g class="pass-labels"><g class="tone-padding"><rect class="padding-box" x="249.34375" y="105" width="16" height="30"></rect><rect class="padding-box" x="352.65625" y="105" width="16" height="30"></rect><line class="leader" x1="257.34375" y1="135" x2="257.34375" y2="158"></line><line class="leader" x1="360.65625" y1="135" x2="360.65625" y2="158"></line><line class="leader" x1="257.34375" y1="158" x2="360.65625" y2="158"></line><line class="leader" x1="309" y1="158" x2="309" y2="168"></line><text x="309" y="184" text-anchor="middle">medium (16px)</text></g><g class="tone-gap"><rect class="gap-box" fill="url(#_r_6_)" x="284.9375" y="105" width="8" height="30"></rect><line class="leader" x1="288.9375" y1="105" x2="288.9375" y2="82"></line><line class="leader" x1="288.9375" y1="82" x2="288.9375" y2="72"></line><text x="288.9375" y="66" text-anchor="middle">xSmall (8px)</text></g><g><rect class="slot-outline" x="266.34375" y="111.203125" width="17.59375" height="17.59375"></rect><line class="leader" x1="265.34375" y1="120" x2="226.34375" y2="120"></line><line class="leader" x1="226.34375" y1="120" x2="216.34375" y2="120"></line><text x="212.34375" y="120" text-anchor="end" dominant-baseline="middle">0.8lh (19.6px)</text></g><g><line class="dim" x1="379.65625" y1="104" x2="379.65625" y2="136"></line><line class="dim" x1="375.65625" y1="104" x2="383.65625" y2="104"></line><line class="dim" x1="375.65625" y1="136" x2="383.65625" y2="136"></line><text x="389.65625" y="120" text-anchor="start" dominant-baseline="middle">touchTarget (32px)</text></g></g></svg></div></div><hr class="x9"><div class="xa"><label class="xb"><span class="xc"><span class="Mui-checked Mui-checked Mui-checked xd"><input role="switch" class="MuiSwitch-input xe" type="checkbox" checked="" style=""><span class="xf"></span></span><span class="MuiSwitch-track xg"></span></span><span class="xh">Enhance density</span></label><div class="xi"><div class="xj" data-shrink="true" id="_r_3_-label">Button size</div><div class="MuiInputBase-root MuiInputBase-formControl xk"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="_r_3_-label" id="_r_3_" class="MuiSelect-select x1">medium</div><svg class="xl" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><fieldset aria-hidden="true" class="xm"><legend class="xn"><span>Button size</span></legend></fieldset></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#000;--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-palette-Switch-defaultColor:var(--mui-palette-common-white,#fff);--mui-opacity-inputPlaceholder:0.42;--mui-opacity-switchTrack:0.38;color-scheme:light}[data-theme="dark"]{--mui-palette-common-white:#fff;--mui-palette-common-onBackground:#fff;--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-grey-300:#e0e0e0;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-palette-Switch-defaultColor:var(--mui-palette-grey-300,#e0e0e0);--mui-opacity-inputPlaceholder:0.5;--mui-opacity-switchTrack:0.3;color-scheme:dark}.x0{--variant-outlinedColor:#1976d2;--variant-outlinedBorder:rgba(25,118,210,0.5);--_padInline:16px;display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;min-width:64px;border-radius:4px;padding:5px 15px;border-width:1px;border-style:solid;border-image:none;border-color:var(--variant-outlinedBorder,currentColor);background-color:var(--variant-outlinedBg);color:var(--variant-outlinedColor);font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;padding-block:0px;gap:8px;padding-inline:var(--_padInline);min-height:32px}.mui-demo{justify-content:center;padding:24px;display:flex}.x2{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);width:100%}.x3{overflow-x:auto;padding:calc(2 * var(--mui-spacing))}.x4{position:relative;width:100%;min-width:520px;height:240px;margin-left:auto;margin-right:auto}.x5,.xo,.xe{position:absolute}.x5{inset:0;display:grid;place-items:center}.xo{inset:0;width:100%;height:100%;overflow:visible;z-index:1200;color:var(--mui-palette-text-secondary);font-size:13px}.xe{opacity:0;width:100%;height:100%;top:0;left:0;margin:0;padding:0;z-index:1}.x6{display:contents}.x7{display:inherit;align-items:center;margin-right:8px;margin-left:-4px;margin:0}.x8,.xl{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x8{font-size:16px}.xl{position:absolute;right:0;top:calc(50% - .5em);color:var(--mui-palette-action-active);right:7px}.x9{margin:0;flex-shrink:0;border-width:0;border-style:solid;border-color:var(--mui-palette-divider);border-bottom-width:thin}.xh{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.xa{padding-left:calc(2 * var(--mui-spacing));padding-right:calc(2 * var(--mui-spacing));padding-top:var(--mui-spacing);padding-bottom:var(--mui-spacing);display:flex;align-items:center;justify-content:center;gap:calc(3 * var(--mui-spacing));flex-wrap:wrap}.xb,.xd,.xc,.xi{display:inline-flex}.xb,.xd{align-items:center}.xb{vertical-align:middle;margin-left:-11px;margin-right:16px}.xd{justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;padding:9px;border-radius:50%;position:absolute;top:0;left:0;z-index:1;color:var(--mui-palette-Switch-defaultColor)}.xc{width:58px;height:38px;overflow:hidden;padding:12px;box-sizing:border-box;position:relative;flex-shrink:0;z-index:0;vertical-align:middle}.xi{flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top;min-width:120px}.xf{box-shadow:var(--mui-shadows-1);background-color:currentColor;box-sizing:border-box;border:1px solid transparent;width:20px;height:20px;border-radius:50%}.xg{height:100%;width:100%;border-radius:7px;z-index:-1;background-color:var(--mui-palette-common-onBackground);opacity:var(--mui-opacity-switchTrack)}.xj{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,17px) scale(1);transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%;z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(14px,9px) scale(1);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.xk{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative;border-radius:var(--mui-shape-borderRadius)}.x1{-moz-appearance:none;-webkit-appearance:none;border-radius:0;border-radius:var(--mui-shape-borderRadius);font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding-top:1px;padding:16.5px 14px;padding:8.5px 14px}.xm{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.xn{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap;max-width:100%}.MuiInputBase-root:has(> .x1){--_endAdornment:0px}.MuiInputBase-root:has(> .x1){--_caret:32px}.MuiInputBase-root:has(> .x1 ~ .MuiInputAdornment-root){--_endAdornment:28px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x7::before{content:"\200b";width:0;overflow:hidden}.x7>*:nth-of-type(1){font-size:20px}.x7>*:nth-of-type(1){font-size:0.8lh}.xd.Mui-checked{transform:translateX(20px)}.xd.Mui-checked+.MuiSwitch-track{opacity:0.5}.xd .MuiSwitch-input{left:-100%;width:300%}.xd.Mui-checked{color:var(--mui-palette-primary-main)}.xd.Mui-checked+.MuiSwitch-track{background-color:var(--mui-palette-primary-main)}@media (forced-colors: active){.xg{box-sizing:border-box;border:1px solid ButtonBorder}}.x1[multiple]{height:auto}.x1:not([multiple]) option,.x1:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x1.x1.x1{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x1.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x1::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x1:invalid{box-shadow:none}.x1::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x1::-webkit-input-placeholder{opacity:0!important}.x1:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x1:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x1:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xn>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.xo text{fill:currentColor;stroke:var(--mui-palette-background-paper);stroke-width:4;stroke-linejoin:round;paint-order:stroke}.xo .pass-lines text{display:none}.xo .pass-labels line,.xo .pass-labels rect,.xo .pass-labels path{display:none}.xo .dim{stroke:currentColor;fill:none}.xo .leader{stroke:currentColor;fill:none;stroke-dasharray:3 3;opacity:0.6}.xo .padding-box{fill:#c3e5a5;fill-opacity:0.7;stroke:#7ba85a}.xo .slot-outline{fill:none;stroke:currentColor;stroke-dasharray:2 2;opacity:0.6}.xo .gap-box{stroke:#9b6cd9;stroke-dasharray:2 2}.xo .hatch{stroke:#9b6cd9;opacity:0.55}.xo .tone-padding{color:#4f7a35}.xo .tone-gap{color:#6c3fb0}*:where([data-theme="dark"]) .xo .tone-padding{color:#a9d18a}*:where([data-theme="dark"]) .xo .tone-gap{color:#c9adf0}</style>
-```
+![デモ「EnhanceDensityDemo」の画面](/images/mui-complete-manual/experimental-api/enhance-density/EnhanceDensityDemo.png =700x)
 
 :::details EnhanceDensityDemo.tsx（コード、160行）
 ```tsx:EnhanceDensityDemo.tsx
@@ -452,3 +450,507 @@ const theme = enhanceDensity(createTheme(), {
   iconSize: 20,
 });
 ```
+
+デモ「TouchTargetDemo」（[公式サイトで動きを見る](https://mui.com/material-ui/experimental-api/enhance-density/#consistent-sizing)）
+
+![デモ「TouchTargetDemo」の画面](/images/mui-complete-manual/experimental-api/enhance-density/TouchTargetDemo.png =700x)
+
+:::details TouchTargetDemo.tsx（コード、158行）
+```tsx:TouchTargetDemo.tsx
+import * as React from 'react';
+import {
+  createTheme,
+  unstable_enhanceDensity as enhanceDensity,
+  ThemeProvider,
+} from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import Paper from '@mui/material/Paper';
+import Slider from '@mui/material/Slider';
+import Typography from '@mui/material/Typography';
+import DraftsIcon from '@mui/icons-material/Drafts';
+import InboxIcon from '@mui/icons-material/Inbox';
+import SettingsIcon from '@mui/icons-material/Settings';
+import StarIcon from '@mui/icons-material/Star';
+import type { Claim } from './densityAnnotations';
+import { Annotate, useClaims } from './densityAnnotations';
+
+const TOUCH_STEPS = [32, 36, 40, 44];
+const ICON_STEPS = [12, 14, 16, 20, 24];
+
+const ITEMS = [
+  { label: 'Inbox', icon: <InboxIcon /> },
+  { label: 'Starred', icon: <StarIcon /> },
+  { label: 'Drafts', icon: <DraftsIcon /> },
+  { label: 'Settings', icon: <SettingsIcon /> },
+];
+
+const CLAIMS: Claim[] = [
+  {
+    on: '.MuiListItemButton-root',
+    aspect: 'touch-target',
+    token: 'touchTarget',
+    route: { gutter: 'right' },
+  },
+  {
+    on: '.MuiListItemIcon-root',
+    aspect: 'icon',
+    token: 'iconSize',
+    route: { gutter: 'left' },
+  },
+];
+
+function Knob({
+  label,
+  value,
+  steps,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  steps: number[];
+  onChange: (next: number) => void;
+}) {
+  return (
+    <Box sx={{ px: 3, py: 1.5 }}>
+      <Typography variant="body2" sx={{ mb: 0.5 }}>
+        <code>{label}</code>
+      </Typography>
+      <Slider
+        value={value}
+        onChange={(event, next) => onChange(next as number)}
+        step={null}
+        min={steps[0]}
+        max={steps[steps.length - 1]}
+        marks={steps.map((step) => ({ value: step, label: `${step}` }))}
+        valueLabelDisplay="off"
+        aria-label={label}
+      />
+    </Box>
+  );
+}
+
+const themes = new Map<string, ReturnType<typeof enhanceDensity>>();
+function themeFor(touchTarget: number, iconSize: number) {
+  const key = `${touchTarget}:${iconSize}`;
+  let theme = themes.get(key);
+  if (!theme) {
+    theme = enhanceDensity(
+      createTheme({ colorSchemes: { light: true, dark: true } }),
+      {
+        touchTarget,
+        iconSize,
+      },
+    );
+    themes.set(key, theme);
+  }
+  return theme;
+}
+
+export default function TouchTargetDemo() {
+  // @focus-start @padding 1
+  const [touchTarget, setTouchTarget] = React.useState(32);
+  const [iconSize, setIconTarget] = React.useState(16);
+  const stageRef = React.useRef<HTMLDivElement>(null);
+  const demoRef = React.useRef<HTMLDivElement>(null);
+  const state = useClaims(stageRef, demoRef, CLAIMS);
+
+  const theme = React.useMemo(
+    () => themeFor(touchTarget, iconSize),
+    [touchTarget, iconSize],
+  );
+
+  return (
+    <Paper variant="outlined" sx={{ width: '100%' }}>
+      <Box sx={{ overflowX: 'auto', py: 2 }}>
+        <Box ref={stageRef} sx={{ position: 'relative', minWidth: 440 }}>
+          <ThemeProvider theme={theme}>
+            <Box
+              ref={demoRef}
+              component="nav"
+              aria-label="mailbox folders"
+              sx={{ width: 240, mx: 'auto' }}
+            >
+              <List disablePadding>
+                {ITEMS.map((item, index) => (
+                  <React.Fragment key={item.label}>
+                    {index > 0 ? <Divider component="li" /> : null}
+                    <ListItem disablePadding>
+                      <ListItemButton>
+                        <ListItemIcon>{item.icon}</ListItemIcon>
+                        <ListItemText primary={item.label} />
+                      </ListItemButton>
+                    </ListItem>
+                  </React.Fragment>
+                ))}
+              </List>
+            </Box>
+          </ThemeProvider>
+          {state ? <Annotate items={state.items} bounds={state.bounds} /> : null}
+        </Box>
+      </Box>
+      <Divider />
+      <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+        <Knob
+          label="iconSize"
+          value={iconSize}
+          steps={ICON_STEPS}
+          onChange={setIconTarget}
+        />
+        <Box sx={{ borderLeft: '1px solid', borderColor: 'divider' }}>
+          <Knob
+            label="touchTarget"
+            value={touchTarget}
+            steps={TOUCH_STEPS}
+            onChange={setTouchTarget}
+          />
+        </Box>
+      </Box>
+    </Paper>
+  );
+  // @focus-end
+}
+```
+:::
+
+:::message
+サイズが1つしかない操作できるコンポーネントと、`size="medium"`のものは、少なくとも`touchTarget`の大きさを占めます。
+
+`small`のサイズのpropを持つ操作できるコンポーネントは、WCAG 2.2の最小のターゲットサイズである24×24px以上のタッチ領域を保ちます。
+
+- Checkbox、Radio、Switch、グループにしたToggleButton、縦向きのButtonGroupの中のボタンは、24pxまで大きくなります。
+- Button、IconButton、ToggleButton、PaginationItem、クリックできるChipは、サイズを保ちます。透明な`::before`がタッチ領域を広げ、マージンでその場所を確保して、近くのコントロールと重ならないようにします。横向きのButtonGroupでは、代わりにグループがその場所を確保します。
+
+密なListItemButtonも24pxまで大きくなります。コンポーネントがすでに24px以上の高さなら、何も変わりません。
+:::
+
+### スペーシングの尺度（Spacing scale）
+
+すべてのコンポーネントが、同じ決まった段階の組から余白とサイズを取ります。そのため、コンポーネントをまたいでそろうべき部分は同じ値を共有します。
+
+| 段階 | 値 | 主な用途 |
+| :-------- | :---- | :------------------------------------ |
+| `xxSmall` | 4px   | アイコンとラベルの間隔、詰めた内側の余白 |
+| `xSmall`  | 8px   | 詰めたパディング、小さいコントロールの内側の余白 |
+| `small`   | 12px  | 既定の行内のパディング |
+| `medium`  | 16px  | コンテナーのパディング |
+| `large`   | 24px  | 大きい行内のパディング、ダイアログのマージン |
+| `xLarge`  | 32px  | 広い内側の余白 |
+| `xxLarge` | 48px  | 大きい面 |
+
+中くらいのコントロールの高さは、上で説明した`touchTarget`です。ほかの高さは、そこに段階を1つ足すか引くかで決まります。小さいコントロールは`touchTarget`から`xxSmall`を引いたもの、大きいコントロールは`touchTarget`に`small`を足したもの、小さい表の行は`touchTarget`に`xxSmall`を足したもの、中くらいの表の行は`touchTarget`に`xxSmall`を2つ足したものです。
+
+これらはテーマのスペーシングの単位の倍数ではなく絶対的な値なので、`spacing`を何に設定しても`small`は12pxです。値を変えるには、[カスタムの尺度](#%E5%B0%BA%E5%BA%A6%E3%81%AE%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA%EF%BC%88customizing-the-scale%EF%BC%89)を渡します。
+
+この尺度は、すでに使っているスペーシングのAPIの上に載っています。覚える新しい関数も、テーマの新しい項目もありません。[`theme.spacing()`](https://mui.com/material-ui/customization/spacing/)は、これまで受け付けていた数値やCSSの値に加えて段階の名前も解決し、先頭にダッシュを付けると段階の値を負にします。
+
+```js
+const theme = enhanceDensity(createTheme());
+
+theme.spacing('small'); // '12px'
+theme.spacing('-xSmall'); // '-8px'
+
+<Box sx={{ p: 'small', gap: 'xSmall' }} />;
+// .Box-hashed-class { padding: 12px; gap: 8px; }
+```
+
+:::message alert
+自分の`styleOverrides`は、`enhanceDensity`に渡すテーマのほうに足してください。エンハンサーはあなたの上書きを最後の層として残すので、密度の値より優先されます。あとから`createTheme(enhancedTheme, { components: ... })`で足すと、上書きしたスロットがまるごと置き換わり（配列の値はマージされません）、そのスロットの密度のスタイルが知らないうちに失われます。
+:::
+
+テーマでのコンポーネントの上書きでこの尺度を使うには、テーマを受け取って`theme.spacing(<scale>)`を呼ぶコールバックを書きます。
+
+```js
+const customTheme = enhanceDensity(
+  createTheme({
+    components: {
+      MuiCard: {
+        styleOverrides: {
+          root: ({ theme }) => ({ padding: theme.spacing('medium') }),
+        },
+      },
+    },
+  }),
+);
+```
+
+### CSS変数への対応（CSS variables support）
+
+[CSSテーマ変数](https://mui.com/material-ui/customization/css-theme-variables/overview/)で作ったテーマでは、段階はグローバルなCSS変数としても出力され、`theme.spacing()`はその変数への参照を返します。代わりの値として段階のpxの値が付きます。
+
+```js
+const theme = enhanceDensity(createTheme({ cssVariables: true }));
+
+theme.spacing('small'); // 'var(--mui-spacing-small, 12px)'
+
+// A step given an explicit value falls back to that length:
+const dense = enhanceDensity(createTheme({ cssVariables: true }), {
+  spacing: { small: 8 },
+});
+
+dense.spacing('small'); // 'var(--mui-spacing-small, 8px)'
+```
+
+段階の変数は`--mui-spacing`の倍数ではなく、ただのpxの値で定義されます。そのため、CSSからスペーシングの単位を上書きすると`theme.spacing(2)`は変わりますが、名前の付いた段階は変わりません。
+
+つまり、この尺度はふつうのCSSから読むことも上書きすることもでき、ページの一部の領域だけを対象にすることもできます。
+
+```css
+.dense-region {
+  --mui-spacing-medium: 12px;
+}
+```
+
+サイズの2つの定数も変数として出力されます。
+
+```css
+.compact-region {
+  --mui-touchTarget: 28px;
+  --mui-iconSize: 14px;
+}
+```
+
+:::message alert
+入れ子の`ThemeProvider`は、そのテーマが外側のテーマと同じ`cssVarPrefix`でCSS変数を使っていると、自分の尺度を当てません。入れ子のプロバイダーは自分のスタイルシートを出力しないので、中のコンポーネントは外側のテーマの変数を読みます。ページの一部の密度を変えるには、上に示したようにラッパー要素で変数を上書きするか、内側のテーマに別の`cssVarPrefix`を付けてください。
+:::
+
+:::message
+【この本の注釈】補足：`cssVarPrefix`は、CSS変数の接頭辞（既定は`--mui`）を変える設定で、`createTheme({ cssVariables: { cssVarPrefix: 'any' } })`のように指定します（根拠：公式のCSS theme variablesのConfigurationのページ）。
+:::
+
+これらは箱の間隔ではなく箱の大きさを決めるものなので、スペーシングのキーではありません。代わりにテーマから読み取ります。
+
+```js
+const Control = styled('div')(({ theme }) => ({
+  height: (theme.vars || theme).touchTarget,
+}));
+```
+
+CSSテーマ変数のテーマでは、`theme.vars`が変数への参照を返すので、値はCSSでの上書きにも従います。そうでないテーマでは、テーマが長さの値そのものを持っています。
+
+:::message
+`theme.spacing()`は`touchTarget`と`iconSize`を解決しません。また、どちらも`enhanceDensity`をかけるまでは`undefined`です。
+:::
+
+### TypeScript
+
+`enhanceDensity`が返すテーマには、`touchTarget`と`iconSize`の型が付いています。`styled`や`sx`のコールバックなど、どこでも`Theme`の型にこれらを持たせ、`theme.spacing()`の候補に段階の名前を出すには、アプリで密度の型を一度だけimportします。
+
+```ts
+import type {} from '@mui/material/themeDensityAugmentation';
+```
+
+これらの型がオプトインなのは、エンハンサーを使わないプロジェクトで、独自の`Theme`の拡張とスペーシングの型を変えずに保つためです。
+
+## すべてのコンポーネント（All components）
+
+コンポーネントを選ぶと、その寸法がスペーシングの尺度にどう対応するかが見られます。パディングの輪、子要素の間隔、コントロールが落ち着く高さを、それぞれレンダーされた要素から測り、それを生んだ段階の名前で示します。
+
+デモ「AllComponentsDemo」（[公式サイトで動きを見る](https://mui.com/material-ui/experimental-api/enhance-density/#all-components)）
+
+![デモ「AllComponentsDemo」の画面](/images/mui-complete-manual/experimental-api/enhance-density/AllComponentsDemo.png =700x)
+
+コードは275行あるので載せていません。[AllComponentsDemo.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/experimental-api/enhance-density/AllComponentsDemo.tsx)
+
+## 尺度のカスタマイズ（Customizing the scale）
+
+既定値を上書きするには、`enhanceDensity`に2つめの引数を渡します。
+
+次の例は、とても密なアプリケーション向けに尺度をすべて上書きしたものです。
+
+```js
+const theme = enhanceDensity(
+  createTheme({
+    typography: {
+      body1: { fontSize: '0.75rem', lineHeight: '16px' },
+      body2: { fontSize: '0.6875rem', lineHeight: '14px' },
+      caption: { fontSize: '0.6875rem', lineHeight: '14px' },
+      button: { fontSize: '0.75rem', lineHeight: '16px' },
+    },
+  }),
+  {
+    spacing: {
+      xxSmall: 2,
+      xSmall: 4,
+      small: 8,
+      medium: 12,
+      large: 16,
+      xLarge: 24,
+      xxLarge: 32,
+    },
+    touchTarget: 24,
+    iconSize: 12,
+  },
+);
+```
+
+コントロールの高さには、その文字1行とパディングが収まる必要があります。既定の文字の大きさの段階では、body1の1行は24pxなので、24pxの`touchTarget`ではパディングの余地がありません。`touchTarget`を下げるときは、上の例のように、文字の大きさの段階も合わせて下げてください。
+
+尺度は7つの段階と2つのサイズからなる閉じた組です。値は数値でなければならず、ピクセルとして解釈されます。省いたものは既定値のままです。
+
+`large`の段階はDialogのマージンを決めます。`scroll="body"`のDialogは、狭い画面でも32pxのマージンの場所を取るので、`large`の段階を32pxより大きくすると、そのDialogは画面より広くなります。
+
+尺度は最初の呼び出しで渡してください。すでに強化されたテーマに`enhanceDensity`を呼ぶと、開発時にはエラーを記録し、そのテーマを変えずに返します。
+
+テーマが最終的に持つ数値は、`theme.unstable_densityScale`（`spacing`、`touchTarget`、`iconSize`）として読み取れます。CSSではなくJavaScriptでサイズを計算するコードのためのものです。
+
+:::message alert
+エンハンサーは、新しい段階を足すことにも、既存の段階を取り除くことにも対応していません。7つの段階と2つのサイズは固定です。
+:::
+
+## 密度のレシピ（Density recipes）
+
+このレシピは、さまざまな種類のアプリケーションに対応するため、複数の密度を必要とするデザインシステムを示します。密度は低・中・高の3つで定義され、それぞれが独自のスペーシングの値とターゲットのサイズを持ちます。低と高は、ターゲットのサイズに合うように文字の大きさの段階も変えます。中は既定のままです。
+
+上にある密度の選択欄で、密度ごとの違いを見てください。それぞれの密度の実際の値を見るには、「Show code」を押して`./densityRecipes.ts`のファイルを探してください。
+
+デモ「DensityRecipesDemo」（[公式サイトで動きを見る](https://mui.com/material-ui/experimental-api/enhance-density/#density-recipes)）
+
+![デモ「DensityRecipesDemo」の画面](/images/mui-complete-manual/experimental-api/enhance-density/DensityRecipesDemo.png =700x)
+
+:::details DensityRecipesDemo.tsx（コード、137行）
+```tsx:DensityRecipesDemo.tsx
+import * as React from 'react';
+import {
+  createTheme,
+  unstable_enhanceDensity as enhanceDensity,
+  ThemeProvider,
+} from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Switch from '@mui/material/Switch';
+import Tab from '@mui/material/Tab';
+import Tabs from '@mui/material/Tabs';
+import TextField from '@mui/material/TextField';
+import densityRecipes from './densityRecipes';
+import recipeUis from './recipeUis';
+import type { Claim } from './densityAnnotations';
+import { Annotate, useClaims } from './densityAnnotations';
+
+const colorSchemes = { light: true, dark: true };
+
+const chromeTheme = enhanceDensity(createTheme({ colorSchemes }));
+
+const CLAIMS: Claim[] = [
+  {
+    on: '[data-measure]:not([data-measure="left"])',
+    aspect: 'touch-target',
+    route: { gutter: 'right' },
+  },
+  {
+    on: '[data-measure="left"]',
+    aspect: 'touch-target',
+    route: { gutter: 'left' },
+  },
+];
+
+export default function DensityRecipesDemo() {
+  // @focus-start @padding 1
+  const [recipeId, setRecipeId] = React.useState('medium');
+  const [measured, setMeasured] = React.useState(false);
+  const [uiIndex, setUiIndex] = React.useState(0);
+  const stageRef = React.useRef<HTMLDivElement>(null);
+  const demoRef = React.useRef<HTMLDivElement>(null);
+  const state = useClaims(stageRef, demoRef, measured ? CLAIMS : []);
+
+  const recipe =
+    densityRecipes.find((item) => item.id === recipeId) ?? densityRecipes[1];
+
+  const theme = React.useMemo(
+    () =>
+      enhanceDensity(
+        createTheme({
+          colorSchemes,
+          focusVisible: true,
+          typography: recipe.typography,
+        }),
+        recipe.scale,
+      ),
+    [recipe],
+  );
+
+  const Ui = recipeUis[uiIndex].Component;
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <ThemeProvider theme={chromeTheme}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 2,
+            flexWrap: 'wrap',
+            pt: 1,
+            pb: 2,
+          }}
+        >
+          <TextField
+            select
+            size="small"
+            label="Density"
+            value={recipeId}
+            onChange={(event) => setRecipeId(event.target.value)}
+            sx={{ minWidth: 140 }}
+          >
+            {densityRecipes.map((item) => (
+              <MenuItem key={item.id} value={item.id}>
+                {item.label}
+              </MenuItem>
+            ))}
+          </TextField>
+          <FormControlLabel
+            sx={{ ml: 'auto', mr: 0 }}
+            control={
+              <Switch
+                checked={measured}
+                onChange={(event) => setMeasured(event.target.checked)}
+              />
+            }
+            label="Height measurement"
+          />
+        </Box>
+        <Tabs
+          value={uiIndex}
+          onChange={(event, next) => setUiIndex(next)}
+          aria-label="example UI"
+          slotProps={{ list: { sx: { justifyContent: 'center' } } }}
+        >
+          {recipeUis.map((ui) => (
+            <Tab key={ui.id} label={ui.label} sx={{ textTransform: 'none' }} />
+          ))}
+        </Tabs>
+      </ThemeProvider>
+      <Divider />
+      <Box sx={{ overflowX: 'auto' }}>
+        <Box
+          ref={stageRef}
+          sx={{
+            position: 'relative',
+            py: 4,
+            px: 9,
+            minWidth: 520,
+          }}
+        >
+          <ThemeProvider theme={theme}>
+            <Box ref={demoRef}>
+              <Ui />
+            </Box>
+          </ThemeProvider>
+          {measured && state ? (
+            <Annotate items={state.items} bounds={state.bounds} />
+          ) : null}
+        </Box>
+      </Box>
+    </Box>
+  );
+  // @focus-end
+}
+```
+:::

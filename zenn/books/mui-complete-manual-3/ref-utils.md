@@ -1,15 +1,16 @@
 ---
-title: "部品：Click-Away Listener・No SSR・Popover・Popper・Portal・Transitions（1/4）"
+title: "部品：Click-Away Listener・No SSR・Popover・Popper・Portal・Transitions（1/3）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので4章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Click-Away Listener](https://mui.com/material-ui/react-click-away-listener/)
 - [No SSR](https://mui.com/material-ui/react-no-ssr/)
 - [Popover](https://mui.com/material-ui/react-popover/)
 - [Popper](https://mui.com/material-ui/react-popper/)
+- [Portal](https://mui.com/material-ui/react-portal/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # 外側のクリックの検知（Click-Away Listener）
@@ -26,11 +27,13 @@ Click-Away Listenerコンポーネントは、子要素の外側でクリック�
 
 ## はじめに（Introduction）
 
-Click-Away Listenerは、子要素の外側のクリックのイベントを待ち受ける補助のコンポーネントです（子要素は1つだけしか受け取らないことに注意してください）。利用者がドキュメントのほかの場所をクリックしたときに閉じる必要がある、[Popper](#%E3%83%9D%E3%83%83%E3%83%91%E3%83%BC%EF%BC%88popper%EF%BC%89)のようなコンポーネントに役立ちます。Click-Away Listenerは、[Portal](https://mui.com/material-ui/react-portal/)コンポーネントにも対応しています。
+Click-Away Listenerは、子要素の外側のクリックのイベントを待ち受ける補助のコンポーネントです（子要素は1つだけしか受け取らないことに注意してください）。利用者がドキュメントのほかの場所をクリックしたときに閉じる必要がある、[Popper](#%E3%83%9D%E3%83%83%E3%83%91%E3%83%BC%EF%BC%88popper%EF%BC%89)のようなコンポーネントに役立ちます。Click-Away Listenerは、[Portal](#%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%EF%BC%88portal%EF%BC%89)コンポーネントにも対応しています。
 
 次のデモは、利用者がページのほかの場所をクリックしたときに、ドロップダウンのメニューを隠す方法を示します。
 
 デモ「ClickAway」（[公式サイトで動きを見る](https://mui.com/material-ui/react-click-away-listener/#introduction)）
+
+![デモ「ClickAway」の画面](/images/mui-complete-manual/components/click-away-listener/ClickAway.png =700x)
 
 ```tsx
 <ClickAwayListener onClickAway={handleClickAway}>
@@ -106,9 +109,11 @@ import ClickAwayListener from '@mui/material/ClickAwayListener';
 
 ### Portalと一緒に使う（Use with Portal）
 
-次のデモは、[Portal](https://mui.com/material-ui/react-portal/)コンポーネントを使い、ドロップダウンをいまのDOMの階層の外にある新しい部分木にレンダーします。
+次のデモは、[Portal](#%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%EF%BC%88portal%EF%BC%89)コンポーネントを使い、ドロップダウンをいまのDOMの階層の外にある新しい部分木にレンダーします。
 
 デモ「PortalClickAway」（[公式サイトで動きを見る](https://mui.com/material-ui/react-click-away-listener/#use-with-portal)）
+
+![デモ「PortalClickAway」の画面](/images/mui-complete-manual/components/click-away-listener/PortalClickAway.png =700x)
 
 ```tsx
 <ClickAwayListener onClickAway={handleClickAway}>
@@ -188,6 +193,8 @@ export default function PortalClickAway() {
 :::
 
 デモ「LeadingClickAway」（[公式サイトで動きを見る](https://mui.com/material-ui/react-click-away-listener/#listening-for-leading-events)）
+
+![デモ「LeadingClickAway」の画面](/images/mui-complete-manual/components/click-away-listener/LeadingClickAway.png =700x)
 
 ```tsx
 <ClickAwayListener
@@ -305,9 +312,7 @@ No-SSRは、子をサーバーでレンダーさせず、代わりにクライ�
 
 デモ「SimpleNoSsr」（[公式サイトで動きを見る](https://mui.com/material-ui/react-no-ssr/#introduction)）
 
-```html-embed
-<div class="mui-demo"><div><div class="x0">Server and Client</div><div class="x1">Client only</div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-secondary-main:#9c27b0;--mui-palette-secondary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-secondary-main:#ce93d8;--mui-palette-secondary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{padding:calc(2 * var(--mui-spacing))}.x0{background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText)}.x1{background-color:var(--mui-palette-secondary-main);color:var(--mui-palette-secondary-contrastText)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「SimpleNoSsr」の画面](/images/mui-complete-manual/components/no-ssr/SimpleNoSsr.png =700x)
 
 ```tsx
 <Box sx={{ p: 2, bgcolor: 'primary.main', color: 'primary.contrastText' }}>
@@ -363,6 +368,8 @@ No-SSRは、クライアント側で特定のコンポーネントのレンダ�
 次のデモは、`defer` propを使い、No-SSRの中に入れたもの以外のアプリの部分を優先してレンダーする方法を示します。
 
 デモ「FrameDeferring」（[公式サイトで動きを見る](https://mui.com/material-ui/react-no-ssr/#delay-client-side-rendering)）
+
+![デモ「FrameDeferring」の画面](/images/mui-complete-manual/components/no-ssr/FrameDeferring.png =700x)
 
 :::details FrameDeferring.tsx（コード、55行）
 ```tsx:FrameDeferring.tsx
@@ -449,9 +456,7 @@ Popoverは、ある内容の上に別の内容を表示するのに使えます�
 
 デモ「BasicPopover」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popover/#basic-popover)）
 
-```html-embed
-<div class="mui-demo"><div><span class="x0" role="button" style="text-align: center;">Open Popover</span></div></div><style>:root{--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「BasicPopover」の画面](/images/mui-complete-manual/components/popover/BasicPopover.png =700x)
 
 ```tsx
 <Button aria-describedby={id} variant="contained" onClick={handleClick}>
@@ -529,9 +534,7 @@ export default function BasicPopover() {
 
 デモ「MouseHoverPopover」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popover/#mouse-hover-interaction)）
 
-```html-embed
-<div class="mui-demo"><div><p class="x0" aria-haspopup="true">Hover with a Popover.</p></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「MouseHoverPopover」の画面](/images/mui-complete-manual/components/popover/MouseHoverPopover.png =700x)
 
 ```tsx:MouseHoverPopover.tsx
 import * as React from 'react';
@@ -599,9 +602,7 @@ interface PopoverVirtualElement {
 
 デモ「VirtualElementPopover」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popover/#virtual-element)）
 
-```html-embed
-<div class="mui-demo"><div><p class="x0">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ipsum purus, bibendum sit amet vulputate eget, porta semper ligula. Donec bibendum vulputate erat, ac fringilla mi finibus nec. Donec ac dolor sed dolor porttitor blandit vel vel purus. Fusce vel malesuada ligula. Nam quis vehicula ante, eu finibus est. Proin ullamcorper fermentum orci, quis finibus massa. Nunc lobortis, massa ut rutrum ultrices, metus metus finibus ex, sit amet facilisis neque enim sed neque. Quisque accumsan metus vel maximus consequat. Suspendisse lacinia tellus a libero volutpat maximus.</p></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「VirtualElementPopover」の画面](/images/mui-complete-manual/components/popover/VirtualElementPopover.png =700x)
 
 :::details VirtualElementPopover.tsx（コード、60行）
 ```tsx:VirtualElementPopover.tsx
@@ -675,7 +676,7 @@ export default function VirtualElementPopover() {
 - [ノードの種類（Node types）](https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeType)
 
 :::message alert
-Popoverコンポーネントで仮の要素を使うには、`nodeType`のプロパティが必要です。これは、[`Popper`](https://mui.com/material-ui/react-popper/#virtual-element)や[`Tooltip`](https://mui.com/material-ui/react-tooltip/#virtual-element)のコンポーネントで使う仮の要素とは違います。この2つでは、このプロパティは要りません。
+Popoverコンポーネントで仮の要素を使うには、`nodeType`のプロパティが必要です。これは、[`Popper`](#%E4%BB%AE%E3%81%AE%E8%A6%81%E7%B4%A0%EF%BC%88virtual-element%EF%BC%89-1)や[`Tooltip`](https://mui.com/material-ui/react-tooltip/#virtual-element)のコンポーネントで使う仮の要素とは違います。この2つでは、このプロパティは要りません。
 :::
 
 ## トランジション（Transitions）
@@ -695,9 +696,7 @@ Popoverは、既定で[Grow](https://mui.com/material-ui/transitions/#grow)を�
 
 デモ「PopoverPopupState」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popover/#material-ui-popup-state)）
 
-```html-embed
-<div class="mui-demo"><div><span class="x0" aria-haspopup="true" role="button" style="text-align: center;">Open Popover</span></div></div><style>:root{--mui-shape-borderRadius:4px;--mui-shadows-2:0px 3px 1px -2px rgba(0,0,0,0.2),0px 2px 2px 0px rgba(0,0,0,0.14),0px 1px 5px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-containedColor:var(--mui-palette-primary-contrastText);--variant-containedBg:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;padding:6px 16px;border:0px;border-radius:var(--mui-shape-borderRadius);color:var(--variant-containedColor);background-color:var(--variant-containedBg);box-shadow:var(--mui-shadows-2)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「PopoverPopupState」の画面](/images/mui-complete-manual/components/popover/PopoverPopupState.png =700x)
 
 ```tsx:PopoverPopupState.tsx
 import Typography from '@mui/material/Typography';
@@ -741,7 +740,7 @@ Popperコンポーネントの重要な機能。
 
 - 正確な位置合わせのために、外部のライブラリ（[Popper.js](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/index.md)）を使います。
 - react-popperの代わりになるAPIです。簡潔さを目指しています。
-- レンダーの問題を避けるため、子要素はドキュメントのbodyへの[Portal](https://mui.com/material-ui/react-portal/)になります。この動作は`disablePortal`で無効にできます。
+- レンダーの問題を避けるため、子要素はドキュメントのbodyへの[Portal](#%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB%EF%BC%88portal%EF%BC%89)になります。この動作は`disablePortal`で無効にできます。
 - [Popover](#%E3%83%9D%E3%83%83%E3%83%97%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%EF%BC%88popover%EF%BC%89)コンポーネントのようにスクロールを止めることはありません。ポッパーの配置は、ビューポートの中で使える範囲に合わせて更新されます。
 - 外側をクリックしても、Popperコンポーネントは隠れません。この動作が必要なら、[Click-Away Listener](#%E5%A4%96%E5%81%B4%E3%81%AE%E3%82%AF%E3%83%AA%E3%83%83%E3%82%AF%E3%81%AE%E6%A4%9C%E7%9F%A5%EF%BC%88click-away-listener%EF%BC%89)を使えます。[メニューのドキュメントの節](https://mui.com/material-ui/react-menu/#composition-with-menu-list)にある例を見てください。
 - `anchorEl`は、新しい`Popper.js`のインスタンスを作るときの基準のオブジェクトとして渡されます。
@@ -758,9 +757,7 @@ Popperコンポーネントの重要な機能。
 
 デモ「SimplePopper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#basic-popper)）
 
-```html-embed
-<div class="mui-demo"><div><span role="button" style="display: inline-block; font-family: Arial; font-size: 13.3333px; line-height: normal; letter-spacing: normal; text-align: center; color: rgb(0, 0, 0); background-color: rgb(239, 239, 239); cursor: default; padding: 1px 6px; border-width: 2px; border-style: outset; border-color: rgb(0, 0, 0);">Toggle Popper</span></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「SimplePopper」の画面](/images/mui-complete-manual/components/popper/SimplePopper.png =700x)
 
 ```tsx
 <button aria-describedby={id} type="button" onClick={handleClick}>
@@ -817,9 +814,7 @@ Popperは[react-transition-group](https://github.com/reactjs/react-transition-gr
 
 デモ「TransitionsPopper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#transitions)）
 
-```html-embed
-<div class="mui-demo"><div><span role="button" style="display: inline-block; font-family: Arial; font-size: 13.3333px; line-height: normal; letter-spacing: normal; text-align: center; color: rgb(0, 0, 0); background-color: rgb(239, 239, 239); cursor: default; padding: 1px 6px; border-width: 2px; border-style: outset; border-color: rgb(0, 0, 0);">Toggle Popper</span></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「TransitionsPopper」の画面](/images/mui-complete-manual/components/popper/TransitionsPopper.png =700x)
 
 ```tsx
 <button aria-describedby={id} type="button" onClick={handleClick}>
@@ -879,9 +874,7 @@ export default function TransitionsPopper() {
 
 デモ「SpringPopper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#transitions)）
 
-```html-embed
-<div class="mui-demo"><div><span role="button" style="display: inline-block; font-family: Arial; font-size: 13.3333px; line-height: normal; letter-spacing: normal; text-align: center; color: rgb(0, 0, 0); background-color: rgb(239, 239, 239); cursor: default; padding: 1px 6px; border-width: 2px; border-style: outset; border-color: rgb(0, 0, 0);">Toggle Popper</span></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「SpringPopper」の画面](/images/mui-complete-manual/components/popper/SpringPopper.png =700x)
 
 ```tsx
 <button aria-describedby={id} type="button" onClick={handleClick}>
@@ -966,4 +959,331 @@ export default function SpringPopper() {
   );
 }
 ```
+:::
+
+## 位置を決めたポッパー（Positioned popper）
+
+デモ「PositionedPopper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#positioned-popper)）
+
+![デモ「PositionedPopper」の画面](/images/mui-complete-manual/components/popper/PositionedPopper.png =700x)
+
+:::details PositionedPopper.tsx（コード、66行）
+```tsx:PositionedPopper.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import type { PopperPlacementType } from '@mui/material/Popper';
+import Popper from '@mui/material/Popper';
+import Typography from '@mui/material/Typography';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import Fade from '@mui/material/Fade';
+import Paper from '@mui/material/Paper';
+
+export default function PositionedPopper() {
+  const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
+  const [open, setOpen] = React.useState(false);
+  const [placement, setPlacement] = React.useState<PopperPlacementType>();
+
+  const handleClick =
+    (newPlacement: PopperPlacementType) =>
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      setAnchorEl(event.currentTarget);
+      setOpen((prev) => placement !== newPlacement || !prev);
+      setPlacement(newPlacement);
+    };
+
+  return (
+    <Box sx={{ width: 500 }}>
+      <Popper
+        // Note: The following zIndex style is specifically for documentation purposes and may not be necessary in your application.
+        sx={{ zIndex: 1200 }}
+        open={open}
+        anchorEl={anchorEl}
+        placement={placement}
+        transition
+      >
+        {({ TransitionProps }) => (
+          <Fade {...TransitionProps} timeout={350}>
+            <Paper>
+              <Typography sx={{ p: 2 }}>The content of the Popper.</Typography>
+            </Paper>
+          </Fade>
+        )}
+      </Popper>
+      <Stack direction="row" sx={{ justifyContent: 'center' }}>
+        <Button onClick={handleClick('top-start')}>top-start</Button>
+        <Button onClick={handleClick('top')}>top</Button>
+        <Button onClick={handleClick('top-end')}>top-end</Button>
+      </Stack>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+        <Stack direction="column" sx={{ alignItems: 'flex-start' }}>
+          <Button onClick={handleClick('left-start')}>left-start</Button>
+          <Button onClick={handleClick('left')}>left</Button>
+          <Button onClick={handleClick('left-end')}>left-end</Button>
+        </Stack>
+        <Stack direction="column" sx={{ alignItems: 'flex-end' }}>
+          <Button onClick={handleClick('right-start')}>right-start</Button>
+          <Button onClick={handleClick('right')}>right</Button>
+          <Button onClick={handleClick('right-end')}>right-end</Button>
+        </Stack>
+      </Box>
+      <Stack direction="row" sx={{ justifyContent: 'center' }}>
+        <Button onClick={handleClick('bottom-start')}>bottom-start</Button>
+        <Button onClick={handleClick('bottom')}>bottom</Button>
+        <Button onClick={handleClick('bottom-end')}>bottom-end</Button>
+      </Stack>
+    </Box>
+  );
+}
+```
+:::
+
+## スクロールを試す（Scroll playground）
+
+デモ「ScrollPlayground」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#scroll-playground)）
+
+コードは586行あるので載せていません。[ScrollPlayground.jsの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/popper/ScrollPlayground.js)
+
+## 仮の要素（Virtual element）
+
+`anchorEl` propの値には、仮のDOM要素への参照を渡せます。[`VirtualElement`](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/virtual-elements.md)の形をしたオブジェクトを作る必要があります。
+
+テキストの一部を選ぶと、ポッパーが表示されます。
+
+デモ「VirtualElementPopper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#virtual-element)）
+
+![デモ「VirtualElementPopper」の画面](/images/mui-complete-manual/components/popper/VirtualElementPopper.png =700x)
+
+:::details VirtualElementPopper.tsx（コード、81行）
+```tsx:VirtualElementPopper.tsx
+import * as React from 'react';
+import type { PopperProps } from '@mui/material/Popper';
+import Popper from '@mui/material/Popper';
+import Typography from '@mui/material/Typography';
+import Fade from '@mui/material/Fade';
+import Paper from '@mui/material/Paper';
+
+export default function VirtualElementPopper() {
+  const [open, setOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState<PopperProps['anchorEl']>(null);
+
+  const previousAnchorElPosition = React.useRef<DOMRect>(undefined);
+
+  React.useEffect(() => {
+    if (anchorEl) {
+      if (typeof anchorEl === 'object') {
+        previousAnchorElPosition.current = anchorEl.getBoundingClientRect();
+      } else {
+        previousAnchorElPosition.current = anchorEl().getBoundingClientRect();
+      }
+    }
+  }, [anchorEl]);
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleMouseUp = () => {
+    const selection = window.getSelection();
+
+    // Resets when the selection has a length of 0
+    if (!selection || selection.anchorOffset === selection.focusOffset) {
+      handleClose();
+      return;
+    }
+
+    const getBoundingClientRect = () => {
+      if (selection.rangeCount === 0 && previousAnchorElPosition.current) {
+        setOpen(false);
+        return previousAnchorElPosition.current;
+      }
+      return selection.getRangeAt(0).getBoundingClientRect();
+    };
+
+    setOpen(true);
+
+    setAnchorEl({ getBoundingClientRect });
+  };
+
+  const id = open ? 'virtual-element-popper' : undefined;
+
+  return (
+    <div onMouseLeave={handleClose}>
+      <Typography aria-describedby={id} onMouseUp={handleMouseUp}>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ipsum purus,
+        bibendum sit amet vulputate eget, porta semper ligula. Donec bibendum
+        vulputate erat, ac fringilla mi finibus nec. Donec ac dolor sed dolor
+        porttitor blandit vel vel purus. Fusce vel malesuada ligula. Nam quis
+        vehicula ante, eu finibus est. Proin ullamcorper fermentum orci, quis finibus
+        massa. Nunc lobortis, massa ut rutrum ultrices, metus metus finibus ex, sit
+        amet facilisis neque enim sed neque. Quisque accumsan metus vel maximus
+        consequat. Suspendisse lacinia tellus a libero volutpat maximus.
+      </Typography>
+      <Popper
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        transition
+        placement="bottom-start"
+      >
+        {({ TransitionProps }) => (
+          <Fade {...TransitionProps} timeout={350}>
+            <Paper>
+              <Typography sx={{ p: 2 }}>The content of the Popper.</Typography>
+            </Paper>
+          </Fade>
+        )}
+      </Popper>
+    </div>
+  );
+}
+```
+:::
+
+## 補助のプロジェクト（Supplementary projects）
+
+より高度な使い方では、次のものを利用できるかもしれません。
+
+### material-ui-popup-state
+
+![stars](https://img.shields.io/github/stars/jcoreio/material-ui-popup-state?style=social&label=Star)
+![npm downloads](https://img.shields.io/npm/dm/material-ui-popup-state.svg)
+
+[`material-ui-popup-state`](https://github.com/jcoreio/material-ui-popup-state)のパッケージは、ほとんどの場合にポッパーの状態の管理を引き受けてくれます。
+
+デモ「PopperPopupState」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#material-ui-popup-state)）
+
+![デモ「PopperPopupState」の画面](/images/mui-complete-manual/components/popper/PopperPopupState.png =700x)
+
+```tsx:PopperPopupState.tsx
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Popper from '@mui/material/Popper';
+import PopupState, { bindToggle, bindPopper } from 'material-ui-popup-state';
+import Fade from '@mui/material/Fade';
+import Paper from '@mui/material/Paper';
+
+export default function PopperPopupState() {
+  return (
+    <PopupState variant="popper" popupId="demo-popup-popper">
+      {(popupState) => (
+        <div>
+          <Button variant="contained" {...bindToggle(popupState)}>
+            Toggle Popper
+          </Button>
+          <Popper {...bindPopper(popupState)} transition>
+            {({ TransitionProps }) => (
+              <Fade {...TransitionProps} timeout={350}>
+                <Paper>
+                  <Typography sx={{ p: 2 }}>The content of the Popper.</Typography>
+                </Paper>
+              </Fade>
+            )}
+          </Popper>
+        </div>
+      )}
+    </PopupState>
+  );
+}
+```
+
+# ポータル（Portal）
+
+Portalコンポーネントを使うと、子をPortal自身のDOMの階層の外にあるDOMノードへレンダーできます。
+
+:::message
+【この本の注釈】このページの要点
+- Portalは、Reactの`createPortal()`をコンポーネントの形で使えるようにした補助のコンポーネントで、ModalとPopperが内部で使っています
+- 子をマウントする先のDOMノードは、`container` propで渡します
+- サーバーではDOMのAPIが無いため、`container`にはコールバックを渡します
+- Portalの子はサーバーではレンダーされず、クライアントでのハイドレーションが必要です
+:::
+
+## はじめに（Introduction）
+
+Portalは、[Reactの`createPortal()` API](https://react.dev/reference/react-dom/createPortal)を元に作った補助のコンポーネントです。`createPortal()`の機能を、扱いやすいコンポーネントの形で使えるようにします。[Modal](https://mui.com/material-ui/react-modal/)と[Popper](#%E3%83%9D%E3%83%83%E3%83%91%E3%83%BC%EF%BC%88popper%EF%BC%89)のコンポーネントが内部で使っています。
+
+:::message
+[Reactのドキュメント](https://react.dev/reference/react-dom/createPortal)によると、ポータルは「子要素を入れ物から見た目の上で『はみ出させる』必要があるとき」に役立ちます。たとえば、モーダルやツールチップのように、ドキュメントの通常の流れの外に置く必要があるものです。
+:::
+
+通常、コンポーネントの子は、そのコンポーネントのDOMの木の中にレンダーされます。ただし、子をDOMの別の場所にマウントする必要があることもあります。Portalコンポーネントは`container` propを受け取り、子をマウントする先のDOMノードへの`ref`を渡します。
+
+次のデモは、Portalの中に入れた`<span>`を、PortalのDOMの階層の外にあるノードへ足す様子を示します。「Mount children」を押して、動きを確かめてください。
+
+デモ「SimplePortal」（[公式サイトで動きを見る](https://mui.com/material-ui/react-portal/#introduction)）
+
+![デモ「SimplePortal」の画面](/images/mui-complete-manual/components/portal/SimplePortal.png =700x)
+
+```tsx
+<button type="button" onClick={handleClick}>
+  {show ? 'Unmount children' : 'Mount children'}
+</button>
+<Box sx={{ p: 1, my: 1, border: '1px solid' }}>
+  It looks like I will render here.
+  {show ? (
+    <Portal container={() => container.current!}>
+      <span>But I actually render here!</span>
+    </Portal>
+  ) : null}
+</Box>
+<Box sx={{ p: 1, my: 1, border: '1px solid' }} ref={container} />
+```
+
+:::details SimplePortal.tsx（コードの全体、29行）
+```tsx:SimplePortal.tsx
+import * as React from 'react';
+import Portal from '@mui/material/Portal';
+import { Box } from '@mui/system';
+
+export default function SimplePortal() {
+  const [show, setShow] = React.useState(false);
+  const container = React.useRef(null);
+
+  const handleClick = () => {
+    setShow(!show);
+  };
+
+  return (
+    <div>
+      <button type="button" onClick={handleClick}>
+        {show ? 'Unmount children' : 'Mount children'}
+      </button>
+      <Box sx={{ p: 1, my: 1, border: '1px solid' }}>
+        It looks like I will render here.
+        {show ? (
+          <Portal container={() => container.current!}>
+            <span>But I actually render here!</span>
+          </Portal>
+        ) : null}
+      </Box>
+      <Box sx={{ p: 1, my: 1, border: '1px solid' }} ref={container} />
+    </div>
+  );
+}
+```
+:::
+
+## 基本（Basics）
+
+### インポート（Import）
+
+```jsx
+import Portal from '@mui/material/Portal';
+```
+
+## カスタマイズ（Customization）
+
+### サーバー側のポータル（Server-side Portals）
+
+サーバーではDOMのAPIを使えないため、`container` propにコールバックを使う必要があります。このコールバックは、Reactのレイアウトのエフェクトの中で呼ばれます。
+
+```jsx
+<Portal container={() => document.getElementById('filter-panel')!}>
+  <Child />
+</Portal>
+```
+
+:::message alert
+Portalコンポーネントでは、子要素をサーバーでレンダーできません。クライアント側でのハイドレーションが必要です。これは、Reactがサーバーでの[`createPortal()` API](https://react.dev/reference/react-dom/createPortal)に対応していないためです。詳しくは[このGitHubのissue](https://github.com/react/react/issues/13097)を見てください。
 :::

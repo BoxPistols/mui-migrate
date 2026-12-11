@@ -1,12 +1,13 @@
 ---
-title: "部品：Menu・Menubar（1/3）"
+title: "部品：Menu・Menubar（1/2）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので2章に分けています（これは1章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Menu](https://mui.com/material-ui/react-menu/)
+- [Menubar](https://mui.com/material-ui/react-menubar/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
 # メニュー（Menu）
@@ -29,7 +30,7 @@ title: "部品：Menu・Menubar（1/3）"
 
 - Menu：メニューの入れ物と面です。
 - Menu Item：利用者がメニューから選ぶ選択肢です。
-- Menu List（省略可）：Menu Itemを入れる、組み立てて使える別の入れ物です。詳しくは[Menu Listを使った組み立て](https://mui.com/material-ui/react-menu/#composition-with-menu-list)を参照してください。
+- Menu List（省略可）：Menu Itemを入れる、組み立てて使える別の入れ物です。詳しくは[Menu Listを使った組み立て](#menu-list%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%9F%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6%EF%BC%88composition-with-menu-list%EF%BC%89)を参照してください。
 
 ## 基本のメニュー（Basic menu）
 
@@ -39,9 +40,7 @@ title: "部品：Menu・Menubar（1/3）"
 
 デモ「BasicMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#basic-menu)）
 
-```html-embed
-<div class="mui-demo"><div><span class="x0" id="_r_1_-button" aria-haspopup="true" aria-expanded="false" role="button" style="text-align: center;">Dashboard</span></div></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「BasicMenu」の画面](/images/mui-complete-manual/components/menus/BasicMenu.png =700x)
 
 ```tsx:BasicMenu.tsx
 import * as React from 'react';
@@ -99,9 +98,7 @@ export default function BasicMenu() {
 
 デモ「IconMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#icon-menu)）
 
-```html-embed
-<div class="mui-demo"><div class="x0" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><ul class="x1" role="menu" tabindex="-1"><li class="x2" tabindex="0" role="menuitem"><div class="MuiListItemIcon-root x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2m0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2m6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5M19 3l-6 6 2 2 7-7V3z"></path></svg></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Cut</span></div><p class="MuiTypography-root x7">⌘X</p></li><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemIcon-root x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2m0 16H8V7h11z"></path></svg></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Copy</span></div><p class="MuiTypography-root x7">⌘C</p></li><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemIcon-root x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 2h-4.18C14.4.84 13.3 0 12 0S9.6.84 9.18 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1m7 18H5V4h2v3h10V4h2z"></path></svg></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Paste</span></div><p class="MuiTypography-root x7">⌘V</p></li><hr class="MuiDivider-root x8"><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemIcon-root x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96"></path></svg></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Web Clipboard</span></div></li></ul></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);width:320px;max-width:100%}.x1{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px}.x2{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:flex;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-height:48px;padding-top:6px;padding-bottom:6px;box-sizing:border-box;white-space:nowrap;padding-left:16px;padding-right:16px}.x3{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.25rem}.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x6,.x7,.x8{margin:0}.x6,.x7{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x6{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x7{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}.x8{flex-shrink:0;border-width:0;border-style:solid;border-color:var(--mui-palette-divider);border-bottom-width:thin}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2+.MuiDivider-root{margin-top:var(--mui-spacing);margin-bottom:var(--mui-spacing)}.x2 .MuiListItemText-root{margin-top:0;margin-bottom:0}.x2 .MuiListItemIcon-root{min-width:36px}@media (min-width:600px){.x2{min-height:auto}}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「IconMenu」の画面](/images/mui-complete-manual/components/menus/IconMenu.png =700x)
 
 :::details IconMenu.tsx（コード、54行）
 ```tsx:IconMenu.tsx
@@ -168,9 +165,7 @@ export default function IconMenu() {
 
 デモ「DenseMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#dense-menu)）
 
-```html-embed
-<div class="mui-demo"><div class="x0" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><ul class="x1" role="menu" tabindex="-1"><li class="x2" tabindex="0" role="menuitem"><div class="MuiListItemText-root MuiListItemText-inset x3"><span class="MuiTypography-root MuiListItemText-primary x4">Single</span></div></li><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemText-root MuiListItemText-inset x3"><span class="MuiTypography-root MuiListItemText-primary x4">1.15</span></div></li><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemText-root MuiListItemText-inset x3"><span class="MuiTypography-root MuiListItemText-primary x4">Double</span></div></li><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemIcon-root x5"><svg class="x6" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg></div>Custom: 1.2</li><hr class="MuiDivider-root x7"><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemText-root x8"><span class="MuiTypography-root MuiListItemText-primary x4">Add space before paragraph</span></div></li><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemText-root x8"><span class="MuiTypography-root MuiListItemText-primary x4">Add space after paragraph</span></div></li><hr class="MuiDivider-root x7"><li class="x2" tabindex="-1" role="menuitem"><div class="MuiListItemText-root x8"><span class="MuiTypography-root MuiListItemText-primary x4">Custom spacing…</span></div></li></ul></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);width:320px}.x1{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px}.x2{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:flex;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-height:48px;padding-top:6px;padding-bottom:6px;box-sizing:border-box;white-space:nowrap;padding-left:16px;padding-right:16px;min-height:32px;padding-top:4px;padding-bottom:4px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x8,.x3{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x3{padding-left:56px}.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em}.x7{margin:0;flex-shrink:0;border-width:0;border-style:solid;border-color:var(--mui-palette-divider);border-bottom-width:thin}.x5{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.x6{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2+.MuiDivider-root{margin-top:var(--mui-spacing);margin-bottom:var(--mui-spacing)}.x2 .MuiListItemText-root{margin-top:0;margin-bottom:0}.x2 .MuiListItemText-inset{padding-left:36px}.x2 .MuiListItemIcon-root{min-width:36px}.x2 .MuiListItemIcon-root svg{font-size:1.25rem}.MuiTypography-root:where(.x3 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x3 .MuiListItemText-secondary){display:block}.MuiTypography-root:where(.x8 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x8 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「DenseMenu」の画面](/images/mui-complete-manual/components/menus/DenseMenu.png =700x)
 
 ```tsx:DenseMenu.tsx
 import Paper from '@mui/material/Paper';
@@ -223,9 +218,7 @@ export default function DenseMenu() {
 
 デモ「SimpleListMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#selected-menu)）
 
-```html-embed
-<div class="mui-demo"><div><nav class="x0" aria-label="Device settings"><div class="x1" tabindex="0" role="button" id="lock-button" aria-haspopup="listbox" aria-controls="lock-menu" aria-label="when device is locked" aria-expanded="false"><div class="x2"><span class="MuiTypography-root MuiListItemText-primary x3">When device is locked</span><p class="MuiTypography-root MuiListItemText-secondary x4">Show all notification content</p></div></div></nav></div></div><style>:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px;background-color:var(--mui-palette-background-paper)}.x1{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;display:flex;flex-grow:1;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-width:0;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.x2{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px;margin-top:6px;margin-bottom:6px}.x3,.x4{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.x3{font-size:1rem;line-height:1.5;letter-spacing:0.00938em}.x4{font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:var(--mui-palette-text-secondary)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.MuiTypography-root:where(.x2 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x2 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「SimpleListMenu」の画面](/images/mui-complete-manual/components/menus/SimpleListMenu.png =700x)
 
 :::details SimpleListMenu.tsx（コード、81行）
 ```tsx:SimpleListMenu.tsx
@@ -323,9 +316,7 @@ export default function SimpleListMenu() {
 
 デモ「CheckboxMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#checkbox-and-radio-menu-items)）
 
-```html-embed
-<div class="mui-demo"><div class="x0" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><ul class="x1" role="menu" tabindex="-1"><li class="Mui-selected x2" tabindex="0" role="menuitemcheckbox" aria-checked="true"><div class="MuiListItemIcon-root x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path></svg></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Show toolbar</span></div></li><li class="x2" tabindex="-1" role="menuitemcheckbox" aria-checked="false"><div class="MuiListItemIcon-root x3"></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Show sidebar</span></div></li><li class="x2" tabindex="-1" role="menuitemcheckbox" aria-checked="false"><div class="MuiListItemIcon-root x3"></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Show status bar</span></div></li></ul></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-action-selectedOpacity:0.08;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-action-selectedOpacity:0.16;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);width:320px;max-width:100%}.x1{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px}.x2{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:flex;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-height:48px;padding-top:6px;padding-bottom:6px;box-sizing:border-box;white-space:nowrap;padding-left:16px;padding-right:16px}.x3{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.25rem}.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2.Mui-selected{background-color:rgba(var(--mui-palette-primary-mainChannel) / calc(var(--mui-palette-action-selectedOpacity)))}.x2 .MuiListItemText-root{margin-top:0;margin-bottom:0}.x2 .MuiListItemIcon-root{min-width:36px}@media (min-width:600px){.x2{min-height:auto}}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「CheckboxMenu」の画面](/images/mui-complete-manual/components/menus/CheckboxMenu.png =700x)
 
 ```tsx:CheckboxMenu.tsx
 import * as React from 'react';
@@ -373,9 +364,7 @@ export default function CheckboxMenu() {
 
 デモ「RadioMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#checkbox-and-radio-menu-items)）
 
-```html-embed
-<div class="mui-demo"><div class="x0" style="--Paper-shadow: var(--mui-shadows-1); --Paper-overlay: var(--mui-overlays-1);"><ul class="x1" role="menu" tabindex="-1"><li class="Mui-selected x2" tabindex="0" role="menuitemradio" aria-checked="true"><div class="MuiListItemIcon-root x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5m0-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8"></path></svg></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Name</span></div></li><li class="x2" tabindex="-1" role="menuitemradio" aria-checked="false"><div class="MuiListItemIcon-root x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8"></path></svg></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Date modified</span></div></li><li class="x2" tabindex="-1" role="menuitemradio" aria-checked="false"><div class="MuiListItemIcon-root x3"><svg class="x4" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8"></path></svg></div><div class="MuiListItemText-root x5"><span class="MuiTypography-root MuiListItemText-primary x6">Size</span></div></li></ul></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px;--mui-shadows-1:0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12)}:root,[data-theme="light"]{--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-action-selectedOpacity:0.08;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-action-selectedOpacity:0.16;--mui-overlays-1:linear-gradient(rgba(255 255 255 / 0.051),rgba(255 255 255 / 0.051));color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);box-shadow:var(--Paper-shadow);background-image:var(--Paper-overlay);width:320px;max-width:100%}.x1{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px}.x2{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;display:flex;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-height:48px;padding-top:6px;padding-bottom:6px;box-sizing:border-box;white-space:nowrap;padding-left:16px;padding-right:16px}.x3{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.x4{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.25rem}.x5{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x6{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2.Mui-selected{background-color:rgba(var(--mui-palette-primary-mainChannel) / calc(var(--mui-palette-action-selectedOpacity)))}.x2 .MuiListItemText-root{margin-top:0;margin-bottom:0}.x2 .MuiListItemIcon-root{min-width:36px}@media (min-width:600px){.x2{min-height:auto}}.MuiTypography-root:where(.x5 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x5 .MuiListItemText-secondary){display:block}</style>
-```
+![デモ「RadioMenu」の画面](/images/mui-complete-manual/components/menus/RadioMenu.png =700x)
 
 ```tsx:RadioMenu.tsx
 import * as React from 'react';
@@ -424,9 +413,7 @@ export default function RadioMenu() {
 
 デモ「PositionedMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#positioned-menu)）
 
-```html-embed
-<div class="mui-demo"><div><span class="x0" id="demo-positioned-button" aria-haspopup="true" aria-expanded="false" role="button" style="text-align: center;">Dashboard</span></div></div><style>:root{--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.x0{--variant-textColor:var(--mui-palette-primary-main);display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;font-family:Roboto,Helvetica,Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.75;letter-spacing:0.02857em;text-transform:uppercase;min-width:64px;border:0px;border-radius:var(--mui-shape-borderRadius);padding:6px 8px;color:var(--variant-textColor);background-color:var(--variant-textBg)}.mui-demo{justify-content:center;padding:24px;display:flex}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}</style>
-```
+![デモ「PositionedMenu」の画面](/images/mui-complete-manual/components/menus/PositionedMenu.png =700x)
 
 ```tsx:PositionedMenu.tsx
 import * as React from 'react';
@@ -475,6 +462,957 @@ export default function PositionedMenu() {
         <MenuItem onClick={handleClose}>Logout</MenuItem>
       </Menu>
     </div>
+  );
+}
+```
+
+## Menu Listを使った組み立て（Composition with Menu List）
+
+Menuコンポーネントは内部でPopoverコンポーネントを使っています。しかし、たとえば別の位置の決め方を使いたい場合や、スクロールを止めたくない場合があります。
+
+Menu Listコンポーネントを使うと、こうした使い方のために独自のメニューを組み立てられます。Menu Listの主な役割はフォーカスの扱いです。次のデモは、Menu Listを使い、Menuの既定のPopoverの代わりにPopperコンポーネントを使って組み立てた例です。
+
+デモ「MenuListComposition」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#composition-with-menu-list)）
+
+![デモ「MenuListComposition」の画面](/images/mui-complete-manual/components/menus/MenuListComposition.png =700x)
+
+:::details MenuListComposition.tsx（コード、105行）
+```tsx:MenuListComposition.tsx
+import * as React from 'react';
+import Button from '@mui/material/Button';
+import ClickAwayListener from '@mui/material/ClickAwayListener';
+import Grow from '@mui/material/Grow';
+import Paper from '@mui/material/Paper';
+import Popper from '@mui/material/Popper';
+import MenuItem from '@mui/material/MenuItem';
+import MenuList from '@mui/material/MenuList';
+import Stack from '@mui/material/Stack';
+
+export default function MenuListComposition() {
+  const [open, setOpen] = React.useState(false);
+  const anchorRef = React.useRef<HTMLButtonElement>(null);
+
+  const handleToggle = () => {
+    setOpen((prevOpen) => !prevOpen);
+  };
+
+  const handleClose = (event: Event | React.SyntheticEvent) => {
+    if (
+      anchorRef.current &&
+      anchorRef.current.contains(event.target as HTMLElement)
+    ) {
+      return;
+    }
+
+    setOpen(false);
+  };
+
+  function handleListKeyDown(event: React.KeyboardEvent) {
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      setOpen(false);
+    } else if (event.key === 'Escape') {
+      setOpen(false);
+    }
+  }
+
+  // return focus to the button when we transitioned from !open -> open
+  const prevOpen = React.useRef(open);
+  React.useEffect(() => {
+    if (prevOpen.current === true && open === false) {
+      anchorRef.current!.focus();
+    }
+
+    prevOpen.current = open;
+  }, [open]);
+
+  return (
+    <Stack direction="row" spacing={2}>
+      <Paper>
+        <MenuList>
+          <MenuItem>Profile</MenuItem>
+          <MenuItem>My account</MenuItem>
+          <MenuItem>Logout</MenuItem>
+        </MenuList>
+      </Paper>
+      <div>
+        <Button
+          ref={anchorRef}
+          id="composition-button"
+          aria-controls={open ? 'composition-menu' : undefined}
+          aria-expanded={open}
+          aria-haspopup="true"
+          onClick={handleToggle}
+        >
+          Dashboard
+        </Button>
+        <Popper
+          open={open}
+          anchorEl={anchorRef.current}
+          role={undefined}
+          placement="bottom-start"
+          transition
+          disablePortal
+        >
+          {({ TransitionProps, placement }) => (
+            <Grow
+              {...TransitionProps}
+              style={{
+                transformOrigin:
+                  placement === 'bottom-start' ? 'left top' : 'left bottom',
+              }}
+            >
+              <Paper>
+                <ClickAwayListener onClickAway={handleClose}>
+                  <MenuList
+                    autoFocusItem={open}
+                    id="composition-menu"
+                    aria-labelledby="composition-button"
+                    onKeyDown={handleListKeyDown}
+                  >
+                    <MenuItem onClick={handleClose}>Profile</MenuItem>
+                    <MenuItem onClick={handleClose}>My account</MenuItem>
+                    <MenuItem onClick={handleClose}>Logout</MenuItem>
+                  </MenuList>
+                </ClickAwayListener>
+              </Paper>
+            </Grow>
+          )}
+        </Popper>
+      </div>
+    </Stack>
+  );
+}
+```
+:::
+
+## アカウントのメニュー（Account menu）
+
+`Menu`の内容には、`Avatar`などのほかのコンポーネントを混ぜられます。
+
+デモ「AccountMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#account-menu)）
+
+![デモ「AccountMenu」の画面](/images/mui-complete-manual/components/menus/AccountMenu.png =700x)
+
+:::details AccountMenu.tsx（コード、107行）
+```tsx:AccountMenu.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Avatar from '@mui/material/Avatar';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
+import Typography from '@mui/material/Typography';
+import Tooltip from '@mui/material/Tooltip';
+import PersonAdd from '@mui/icons-material/PersonAdd';
+import Settings from '@mui/icons-material/Settings';
+import Logout from '@mui/icons-material/Logout';
+
+export default function AccountMenu() {
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  return (
+    <React.Fragment>
+      <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
+        <Typography sx={{ minWidth: 100 }}>Contact</Typography>
+        <Typography sx={{ minWidth: 100 }}>Profile</Typography>
+        <Tooltip title="Account settings">
+          <IconButton
+            onClick={handleClick}
+            size="small"
+            sx={{ ml: 2 }}
+            aria-controls={open ? 'account-menu' : undefined}
+            aria-haspopup="true"
+            aria-expanded={open}
+          >
+            <Avatar sx={{ width: 32, height: 32 }}>M</Avatar>
+          </IconButton>
+        </Tooltip>
+      </Box>
+      <Menu
+        anchorEl={anchorEl}
+        id="account-menu"
+        open={open}
+        onClose={handleClose}
+        onClick={handleClose}
+        slotProps={{
+          paper: {
+            elevation: 0,
+            sx: {
+              overflow: 'visible',
+              filter: 'drop-shadow(0px 2px 8px rgba(0,0,0,0.32))',
+              mt: 1.5,
+              '& .MuiAvatar-root': {
+                width: 32,
+                height: 32,
+                ml: -0.5,
+                mr: 1,
+              },
+              '&::before': {
+                content: '""',
+                display: 'block',
+                position: 'absolute',
+                top: 0,
+                right: 14,
+                width: 10,
+                height: 10,
+                bgcolor: 'background.paper',
+                transform: 'translateY(-50%) rotate(45deg)',
+                zIndex: 0,
+              },
+            },
+          },
+        }}
+        transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+        anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+      >
+        <MenuItem onClick={handleClose}>
+          <Avatar /> Profile
+        </MenuItem>
+        <MenuItem onClick={handleClose}>
+          <Avatar /> My account
+        </MenuItem>
+        <Divider />
+        <MenuItem onClick={handleClose}>
+          <ListItemIcon>
+            <PersonAdd fontSize="small" />
+          </ListItemIcon>
+          Add another account
+        </MenuItem>
+        <MenuItem onClick={handleClose}>
+          <ListItemIcon>
+            <Settings fontSize="small" />
+          </ListItemIcon>
+          Settings
+        </MenuItem>
+        <MenuItem onClick={handleClose}>
+          <ListItemIcon>
+            <Logout fontSize="small" />
+          </ListItemIcon>
+          Logout
+        </MenuItem>
+      </Menu>
+    </React.Fragment>
+  );
+}
+```
+:::
+
+## カスタマイズ（Customization）
+
+コンポーネントをカスタマイズする例を示します。詳しくは[上書きのドキュメントのページ](https://mui.com/material-ui/customization/how-to-customize/)を参照してください。
+
+デモ「CustomizedMenus」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#customization)）
+
+![デモ「CustomizedMenus」の画面](/images/mui-complete-manual/components/menus/CustomizedMenus.png =700x)
+
+:::details CustomizedMenus.tsx（コード、115行）
+```tsx:CustomizedMenus.tsx
+import * as React from 'react';
+import { styled, alpha } from '@mui/material/styles';
+import Button from '@mui/material/Button';
+import type { MenuProps } from '@mui/material/Menu';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import EditIcon from '@mui/icons-material/Edit';
+import Divider from '@mui/material/Divider';
+import ArchiveIcon from '@mui/icons-material/Archive';
+import FileCopyIcon from '@mui/icons-material/FileCopy';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+
+const StyledMenu = styled((props: MenuProps) => (
+  <Menu
+    elevation={0}
+    anchorOrigin={{
+      vertical: 'bottom',
+      horizontal: 'right',
+    }}
+    transformOrigin={{
+      vertical: 'top',
+      horizontal: 'right',
+    }}
+    {...props}
+  />
+))(({ theme }) => ({
+  '& .MuiPaper-root': {
+    borderRadius: 6,
+    marginTop: theme.spacing(1),
+    minWidth: 180,
+    color: 'rgb(55, 65, 81)',
+    boxShadow:
+      'rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0.05) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px',
+    '& .MuiMenu-list': {
+      padding: '4px 0',
+    },
+    '& .MuiMenuItem-root': {
+      '& .MuiSvgIcon-root': {
+        fontSize: 18,
+        color: theme.palette.text.secondary,
+        marginRight: theme.spacing(1.5),
+        ...theme.applyStyles('dark', {
+          color: 'inherit',
+        }),
+      },
+      '&:active': {
+        backgroundColor: alpha(
+          theme.palette.primary.main,
+          theme.palette.action.selectedOpacity,
+        ),
+      },
+    },
+    ...theme.applyStyles('dark', {
+      color: theme.palette.grey[300],
+    }),
+  },
+}));
+
+export default function CustomizedMenus() {
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <div>
+      <Button
+        id="demo-customized-button"
+        aria-controls={open ? 'demo-customized-menu' : undefined}
+        aria-haspopup="true"
+        aria-expanded={open}
+        variant="contained"
+        disableElevation
+        onClick={handleClick}
+        endIcon={<KeyboardArrowDownIcon />}
+      >
+        Options
+      </Button>
+      <StyledMenu
+        id="demo-customized-menu"
+        slotProps={{
+          list: {
+            'aria-labelledby': 'demo-customized-button',
+          },
+        }}
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+      >
+        <MenuItem onClick={handleClose} disableRipple>
+          <EditIcon />
+          Edit
+        </MenuItem>
+        <MenuItem onClick={handleClose} disableRipple>
+          <FileCopyIcon />
+          Duplicate
+        </MenuItem>
+        <Divider sx={{ my: 0.5 }} />
+        <MenuItem onClick={handleClose} disableRipple>
+          <ArchiveIcon />
+          Archive
+        </MenuItem>
+        <MenuItem onClick={handleClose} disableRipple>
+          <MoreHorizIcon />
+          More
+        </MenuItem>
+      </StyledMenu>
+    </div>
+  );
+}
+```
+:::
+
+`MenuItem`は、`ListItem`にいくつかのスタイルを足したラッパーです。`MenuItem`コンポーネントでも、リストと同じ組み立ての機能を使えます。
+
+参考になる例を探しているなら、[MUI Treasuryのカスタマイズの例](https://mui-treasury.com/primitive/menu)を見られます。
+
+## 高さに上限のあるメニュー（Max height menu）
+
+メニューの高さのせいですべてのメニューの項目を表示できない場合は、メニューの中をスクロールできます。
+
+デモ「LongMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#max-height-menu)）
+
+![デモ「LongMenu」の画面](/images/mui-complete-manual/components/menus/LongMenu.png =700x)
+
+:::details LongMenu.tsx（コード、73行）
+```tsx:LongMenu.tsx
+import * as React from 'react';
+import IconButton from '@mui/material/IconButton';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+
+const options = [
+  'None',
+  'Atria',
+  'Callisto',
+  'Dione',
+  'Ganymede',
+  'Hangouts Call',
+  'Luna',
+  'Oberon',
+  'Phobos',
+  'Pyxis',
+  'Sedna',
+  'Titania',
+  'Triton',
+  'Umbriel',
+];
+
+const ITEM_HEIGHT = 48;
+
+export default function LongMenu() {
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <div>
+      <IconButton
+        aria-label="more"
+        id="long-button"
+        aria-controls={open ? 'long-menu' : undefined}
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={handleClick}
+      >
+        <MoreVertIcon />
+      </IconButton>
+      <Menu
+        id="long-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        slotProps={{
+          paper: {
+            style: {
+              maxHeight: ITEM_HEIGHT * 4.5,
+              width: '20ch',
+            },
+          },
+          list: {
+            'aria-labelledby': 'long-button',
+          },
+        }}
+      >
+        {options.map((option) => (
+          <MenuItem key={option} selected={option === 'Pyxis'} onClick={handleClose}>
+            {option}
+          </MenuItem>
+        ))}
+      </Menu>
+    </div>
+  );
+}
+```
+:::
+
+## 制限（Limitations）
+
+flexboxのレイアウトの中で`text-overflow: ellipsis`が効かなくなる[flexboxの不具合](https://issues.chromium.org/issues/40344463)があります。この問題は、`Typography`コンポーネントに`noWrap`を付けて使うことで回避できます。
+
+デモ「TypographyMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#limitations)）
+
+![デモ「TypographyMenu」の画面](/images/mui-complete-manual/components/menus/TypographyMenu.png =700x)
+
+```tsx:TypographyMenu.tsx
+import MenuList from '@mui/material/MenuList';
+import MenuItem from '@mui/material/MenuItem';
+import Paper from '@mui/material/Paper';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import Typography from '@mui/material/Typography';
+import DraftsIcon from '@mui/icons-material/Drafts';
+import SendIcon from '@mui/icons-material/Send';
+import PriorityHighIcon from '@mui/icons-material/PriorityHigh';
+
+export default function TypographyMenu() {
+  return (
+    <Paper sx={{ width: 230 }}>
+      <MenuList>
+        <MenuItem>
+          <ListItemIcon>
+            <SendIcon fontSize="small" />
+          </ListItemIcon>
+          <Typography variant="inherit">A short message</Typography>
+        </MenuItem>
+        <MenuItem>
+          <ListItemIcon>
+            <PriorityHighIcon fontSize="small" />
+          </ListItemIcon>
+          <Typography variant="inherit">A very long text that overflows</Typography>
+        </MenuItem>
+        <MenuItem>
+          <ListItemIcon>
+            <DraftsIcon fontSize="small" />
+          </ListItemIcon>
+          <Typography variant="inherit" noWrap>
+            A very long text that overflows
+          </Typography>
+        </MenuItem>
+      </MenuList>
+    </Paper>
+  );
+}
+```
+
+## トランジションの変更（Change transition）
+
+別のトランジションを使うには、`slots.transition`と`slotProps.transition`を使います。
+
+デモ「FadeMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#change-transition)）
+
+![デモ「FadeMenu」の画面](/images/mui-complete-manual/components/menus/FadeMenu.png =700x)
+
+```tsx:FadeMenu.tsx
+import * as React from 'react';
+import Button from '@mui/material/Button';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Fade from '@mui/material/Fade';
+
+export default function FadeMenu() {
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <div>
+      <Button
+        id="fade-button"
+        aria-controls={open ? 'fade-menu' : undefined}
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={handleClick}
+      >
+        Dashboard
+      </Button>
+      <Menu
+        id="fade-menu"
+        slotProps={{
+          list: {
+            'aria-labelledby': 'fade-button',
+          },
+        }}
+        slots={{ transition: Fade }}
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+      >
+        <MenuItem onClick={handleClose}>Profile</MenuItem>
+        <MenuItem onClick={handleClose}>My account</MenuItem>
+        <MenuItem onClick={handleClose}>Logout</MenuItem>
+      </Menu>
+    </div>
+  );
+}
+```
+
+## コンテキストメニュー（Context menu）
+
+コンテキストメニューの例です（右クリックで開きます）。
+
+デモ「ContextMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#context-menu)）
+
+![デモ「ContextMenu」の画面](/images/mui-complete-manual/components/menus/ContextMenu.png =700x)
+
+:::details ContextMenu.tsx（コード、71行）
+```tsx:ContextMenu.tsx
+import * as React from 'react';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Typography from '@mui/material/Typography';
+
+export default function ContextMenu() {
+  const [contextMenu, setContextMenu] = React.useState<{
+    mouseX: number;
+    mouseY: number;
+  } | null>(null);
+
+  const handleContextMenu = (event: React.MouseEvent) => {
+    event.preventDefault();
+
+    setContextMenu(
+      contextMenu === null
+        ? {
+            mouseX: event.clientX + 2,
+            mouseY: event.clientY - 6,
+          }
+        : // repeated contextmenu when it is already open closes it with Chrome 84 on Ubuntu
+          // Other native context menus might behave different.
+          // With this behavior we prevent contextmenu from the backdrop to re-locale existing context menus.
+          null,
+    );
+
+    // Prevent text selection lost after opening the context menu on Safari and Firefox
+    const selection = document.getSelection();
+    if (selection && selection.rangeCount > 0) {
+      const range = selection.getRangeAt(0);
+
+      setTimeout(() => {
+        selection.addRange(range);
+      });
+    }
+  };
+
+  const handleClose = () => {
+    setContextMenu(null);
+  };
+
+  return (
+    <div onContextMenu={handleContextMenu} style={{ cursor: 'context-menu' }}>
+      <Typography>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ipsum purus,
+        bibendum sit amet vulputate eget, porta semper ligula. Donec bibendum
+        vulputate erat, ac fringilla mi finibus nec. Donec ac dolor sed dolor
+        porttitor blandit vel vel purus. Fusce vel malesuada ligula. Nam quis
+        vehicula ante, eu finibus est. Proin ullamcorper fermentum orci, quis finibus
+        massa. Nunc lobortis, massa ut rutrum ultrices, metus metus finibus ex, sit
+        amet facilisis neque enim sed neque. Quisque accumsan metus vel maximus
+        consequat. Suspendisse lacinia tellus a libero volutpat maximus.
+      </Typography>
+      <Menu
+        open={contextMenu !== null}
+        onClose={handleClose}
+        anchorReference="anchorPosition"
+        anchorPosition={
+          contextMenu !== null
+            ? { top: contextMenu.mouseY, left: contextMenu.mouseX }
+            : undefined
+        }
+      >
+        <MenuItem onClick={handleClose}>Copy</MenuItem>
+        <MenuItem onClick={handleClose}>Print</MenuItem>
+        <MenuItem onClick={handleClose}>Highlight</MenuItem>
+        <MenuItem onClick={handleClose}>Email</MenuItem>
+      </Menu>
+    </div>
+  );
+}
+```
+:::
+
+## グループに分けたメニュー（Grouped Menu）
+
+`ListSubheader`コンポーネントで分類を表示します。
+
+デモ「GroupedMenu」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#grouped-menu)）
+
+![デモ「GroupedMenu」の画面](/images/mui-complete-manual/components/menus/GroupedMenu.png =700x)
+
+:::details GroupedMenu.tsx（コード、59行）
+```tsx:GroupedMenu.tsx
+import * as React from 'react';
+import Button from '@mui/material/Button';
+import ListSubheader from '@mui/material/ListSubheader';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import { styled } from '@mui/material/styles';
+
+const StyledListHeader = styled(ListSubheader)({
+  backgroundImage: 'var(--Paper-overlay)',
+});
+
+export default function GroupedMenu() {
+  const id = React.useId();
+  const buttonId = `${id}-button`;
+  const menuId = `${id}-menu`;
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <div>
+      <Button
+        id={buttonId}
+        aria-controls={open ? menuId : undefined}
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={handleClick}
+      >
+        Dashboard
+      </Button>
+      <Menu
+        id={menuId}
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        slotProps={{
+          list: {
+            'aria-labelledby': buttonId,
+            sx: {
+              py: 0,
+            },
+          },
+        }}
+      >
+        <StyledListHeader>Category 1</StyledListHeader>
+        <MenuItem onClick={handleClose}>Option 1</MenuItem>
+        <MenuItem onClick={handleClose}>Option 2</MenuItem>
+        <StyledListHeader>Category 2</StyledListHeader>
+        <MenuItem onClick={handleClose}>Option 3</MenuItem>
+        <MenuItem onClick={handleClose}>Option 4</MenuItem>
+      </Menu>
+    </div>
+  );
+}
+```
+:::
+
+## 補助のプロジェクト（Supplementary projects）
+
+より高度な使い方には、次のものが役立つかもしれません。
+
+### material-ui-popup-state
+
+![stars](https://img.shields.io/github/stars/jcoreio/material-ui-popup-state?style=social&label=Star)
+![npm downloads](https://img.shields.io/npm/dm/material-ui-popup-state.svg)
+
+[`material-ui-popup-state`](https://github.com/jcoreio/material-ui-popup-state)パッケージは、ほとんどの場合、メニューの状態の管理を代わりに引き受けます。
+
+デモ「MenuPopupState」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menu/#material-ui-popup-state)）
+
+![デモ「MenuPopupState」の画面](/images/mui-complete-manual/components/menus/MenuPopupState.png =700x)
+
+```tsx
+<PopupState variant="popover" popupId="demo-popup-menu">
+  {(popupState) => (
+    <React.Fragment>
+      <Button variant="contained" {...bindTrigger(popupState)}>
+        Dashboard
+      </Button>
+      <Menu {...bindMenu(popupState)}>
+        <MenuItem onClick={popupState.close}>Profile</MenuItem>
+        <MenuItem onClick={popupState.close}>My account</MenuItem>
+        <MenuItem onClick={popupState.close}>Logout</MenuItem>
+      </Menu>
+    </React.Fragment>
+  )}
+</PopupState>
+```
+
+:::details MenuPopupState.tsx（コードの全体、24行）
+```tsx:MenuPopupState.tsx
+import * as React from 'react';
+import Button from '@mui/material/Button';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import PopupState, { bindTrigger, bindMenu } from 'material-ui-popup-state';
+
+export default function MenuPopupState() {
+  return (
+    <PopupState variant="popover" popupId="demo-popup-menu">
+      {(popupState) => (
+        <React.Fragment>
+          <Button variant="contained" {...bindTrigger(popupState)}>
+            Dashboard
+          </Button>
+          <Menu {...bindMenu(popupState)}>
+            <MenuItem onClick={popupState.close}>Profile</MenuItem>
+            <MenuItem onClick={popupState.close}>My account</MenuItem>
+            <MenuItem onClick={popupState.close}>Logout</MenuItem>
+          </Menu>
+        </React.Fragment>
+      )}
+    </PopupState>
+  );
+}
+```
+:::
+
+# メニューバー（Menubar）
+
+アクセシブルなアプリケーションのメニューを作るためのReactコンポーネントです。
+
+:::message
+【この本の注釈】このページの要点
+- Material UIにはメニューバーのコンポーネントが含まれていません
+- このページのデモは、Base UIの`Menubar`で組み立て、Material Design（MD2）に合わせてスタイルを当てたものです
+- 使うには`@base-ui/react`をインストールし、デモのコードを自分のプロジェクトに写します
+- ショートカットの表示は`hint`、アイコンは`icon`のpropで付けます
+:::
+
+メニューバーは、デスクトップのアプリケーションにあるような、常に表示されているメニューです。よく使うコマンドを、いつも同じ形でまとめて示します。
+
+Material UIには、メニューバーのコンポーネントは最初からは含まれていません。そこでこのページでは、[Base UIの`Menubar`](https://base-ui.com/react/components/menubar)で組み立て、Material Design（MD2）の仕様に合わせてスタイルを当てたコンポーネントを示します。これらはMaterial UIと一緒に使えます。
+
+そのため、先に進む前にBase UIをインストールする必要があります。そのあと、以降の例をそのまま自分のアプリにコピーして貼り付けられます。Base UIはツリーシェイキングに対応しているので、最終的なバンドルには、プロジェクトで使ったコンポーネントだけが含まれます。
+
+```bash:npm
+npm install @base-ui/react
+```
+
+```bash:pnpm
+pnpm add @base-ui/react
+```
+
+```bash:yarn
+yarn add @base-ui/react
+```
+
+## 使い方（Usage）
+
+1. 下のデモから、見た目の必要に合うものを1つ選びます。
+2. ツールバーの「Expand code」をクリックします。
+3. `./Menubar`で始まるファイルを選びます。
+4. コードをコピーして、プロジェクトに貼り付けます。
+
+## 基本のメニューバー（Basic menubar）
+
+基本のメニューバーのコンポーネントは、メニューを開くボタンを1行に並べて表示します。それぞれのボタンは、メニューの項目を入れたドロップダウンを開きます。
+
+デモ「BasicMenubar」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menubar/#basic-menubar)）
+
+![デモ「BasicMenubar」の画面](/images/mui-complete-manual/components/menubar/BasicMenubar.png =700x)
+
+:::details BasicMenubar.tsx（コード、61行）
+```tsx:BasicMenubar.tsx
+import * as React from 'react';
+import {
+  Menubar,
+  MenuRoot,
+  MenuTrigger,
+  MenuPortal,
+  MenuPositioner,
+  MenuPopup,
+  MenuItem,
+  MenuSeparator,
+  MenuSubmenuRoot,
+  MenuSubmenuTrigger,
+} from './components/Menubar';
+
+export default function BasicMenubar() {
+  return (
+    <Menubar>
+      <MenuRoot>
+        <MenuTrigger>File</MenuTrigger>
+        <MenuPortal>
+          <MenuPositioner sideOffset={4} alignOffset={-2}>
+            <MenuPopup>
+              <MenuItem>New</MenuItem>
+              <MenuItem>Open…</MenuItem>
+              <MenuItem>Save</MenuItem>
+              <MenuItem>Save as…</MenuItem>
+              <MenuSeparator />
+              <MenuSubmenuRoot>
+                <MenuSubmenuTrigger>Share</MenuSubmenuTrigger>
+                <MenuPortal>
+                  <MenuPositioner alignOffset={-4}>
+                    <MenuPopup>
+                      <MenuItem>Email link</MenuItem>
+                      <MenuItem>Copy link</MenuItem>
+                    </MenuPopup>
+                  </MenuPositioner>
+                </MenuPortal>
+              </MenuSubmenuRoot>
+              <MenuSeparator />
+              <MenuItem>Close</MenuItem>
+            </MenuPopup>
+          </MenuPositioner>
+        </MenuPortal>
+      </MenuRoot>
+
+      <MenuRoot>
+        <MenuTrigger>Help</MenuTrigger>
+        <MenuPortal>
+          <MenuPositioner sideOffset={4}>
+            <MenuPopup>
+              <MenuItem>Documentation</MenuItem>
+              <MenuItem>Release notes</MenuItem>
+              <MenuSeparator />
+              <MenuItem>About</MenuItem>
+            </MenuPopup>
+          </MenuPositioner>
+        </MenuPortal>
+      </MenuRoot>
+    </Menubar>
+  );
+}
+```
+:::
+
+## ショートカットの表示（Shortcut hints）
+
+`hint` propを使うと、メニューの項目の横にキーボードのショートカットを表示できます。
+
+デモ「ShortcutHintsMenubar」（[公式サイトで動きを見る](https://mui.com/material-ui/react-menubar/#shortcut-hints)）
+
+![デモ「ShortcutHintsMenubar」の画面](/images/mui-complete-manual/components/menubar/ShortcutHintsMenubar.png =700x)
+
+```tsx:ShortcutHintsMenubar.tsx
+import * as React from 'react';
+import {
+  Menubar,
+  MenuRoot,
+  MenuTrigger,
+  MenuPortal,
+  MenuPositioner,
+  MenuPopup,
+  MenuItem,
+  MenuSeparator,
+} from './components/Menubar';
+
+export default function ShortcutHintsMenubar() {
+  return (
+    <Menubar>
+      <MenuRoot>
+        <MenuTrigger>File</MenuTrigger>
+        <MenuPortal>
+          <MenuPositioner sideOffset={4} alignOffset={-2}>
+            <MenuPopup>
+              <MenuItem hint="⌘N">New</MenuItem>
+              <MenuItem hint="⌘O">Open…</MenuItem>
+              <MenuItem hint="⌘S">Save</MenuItem>
+              <MenuItem hint="⇧⌘S">Save As…</MenuItem>
+              <MenuSeparator />
+              <MenuItem hint="⌘P">Print…</MenuItem>
+            </MenuPopup>
+          </MenuPositioner>
+        </MenuPortal>
+      </MenuRoot>
+
+      <MenuRoot>
+        <MenuTrigger>Edit</MenuTrigger>
+        <MenuPortal>
+          <MenuPositioner sideOffset={4} alignOffset={-2}>
+            <MenuPopup>
+              <MenuItem hint="⌘Z">Undo</MenuItem>
+              <MenuItem hint="⇧⌘Z">Redo</MenuItem>
+              <MenuSeparator />
+              <MenuItem hint="⌘X">Cut</MenuItem>
+              <MenuItem hint="⌘C">Copy</MenuItem>
+              <MenuItem hint="⌘V">Paste</MenuItem>
+            </MenuPopup>
+          </MenuPositioner>
+        </MenuPortal>
+      </MenuRoot>
+    </Menubar>
   );
 }
 ```

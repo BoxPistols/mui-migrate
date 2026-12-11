@@ -1,423 +1,1249 @@
 ---
-title: "部品：Avatar・Badge・Chip・Divider（2/6）間隔（Spacing）"
+title: "部品：Avatar・Badge・Chip・Divider（2/3）チップ（Chip）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので6章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
-- [Avatar](https://mui.com/material-ui/react-avatar/)
-- [Badge](https://mui.com/material-ui/react-badge/)
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+- [Chip](https://mui.com/material-ui/react-chip/)
+- [Divider](https://mui.com/material-ui/react-divider/)
+- [Avatar API](https://mui.com/material-ui/api/avatar/)
+- [AvatarGroup API](https://mui.com/material-ui/api/avatar-group/)
+- [Badge API](https://mui.com/material-ui/api/badge/)
+- [Chip API](https://mui.com/material-ui/api/chip/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
-### 間隔（Spacing）
+# チップ（Chip）
 
-`spacing` propで、アバターどうしの間隔を変えられます。用意された値（既定の`"medium"`か`"small"`）のどちらかを使うか、独自の数値を設定します。
+チップは、入力、属性、操作を表す小さな要素です。
 
-デモ「Spacing」（[公式サイトで動きを見る](https://mui.com/material-ui/react-avatar/#spacing)）
+チップを使うと、利用者は情報を入力したり、選択をしたり、内容を絞り込んだり、操作を実行したりできます。
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1" style="--AvatarGroup-spacing: -8px;"><div class="MuiAvatar-root x2"><img alt="Cindy Baker" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div><div class="MuiAvatar-root x2"><img alt="Travis Howard" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div><div class="MuiAvatar-root x2"><img alt="Remy Sharp" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div></div><div class="x1" style="--AvatarGroup-spacing: -16px;"><div class="MuiAvatar-root x2"><img alt="Cindy Baker" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div><div class="MuiAvatar-root x2"><img alt="Travis Howard" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div><div class="MuiAvatar-root x2"><img alt="Remy Sharp" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div></div><div class="x1" style="--AvatarGroup-spacing: -24px;"><div class="MuiAvatar-root x2"><img alt="Cindy Baker" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div><div class="MuiAvatar-root x2"><img alt="Travis Howard" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div><div class="MuiAvatar-root x2"><img alt="Remy Sharp" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;color-scheme:light}[data-theme="dark"]{--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x1{display:flex}.x0{flex-direction:column}.x1{flex-direction:row-reverse}.x2{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden}.x3{width:100%;height:100%;text-align:center;object-fit:cover;color:transparent;text-indent:10000px}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-top:calc(4 * var(--mui-spacing))}.x1 .MuiAvatar-root{border:2px solid var(--mui-palette-background-default);box-sizing:content-box;margin-left:var(--AvatarGroup-spacing,-8px)}.x1 .MuiAvatar-root:last-child{margin-left:0}</style>
-```
-
-```tsx
-<AvatarGroup spacing="medium">
-  <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
-  <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
-  <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
-</AvatarGroup>
-<AvatarGroup spacing="small">
-  <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
-  <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
-  <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
-</AvatarGroup>
-<AvatarGroup spacing={24}>
-  <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
-  <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
-  <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
-</AvatarGroup>
-```
-
-:::details Spacing.tsx（コードの全体、25行）
-```tsx:Spacing.tsx
-import Avatar from '@mui/material/Avatar';
-import AvatarGroup from '@mui/material/AvatarGroup';
-import Stack from '@mui/material/Stack';
-
-export default function Spacing() {
-  return (
-    <Stack spacing={4}>
-      <AvatarGroup spacing="medium">
-        <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
-        <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
-        <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
-      </AvatarGroup>
-      <AvatarGroup spacing="small">
-        <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
-        <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
-        <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
-      </AvatarGroup>
-      <AvatarGroup spacing={24}>
-        <Avatar alt="Remy Sharp" src="/static/images/avatar/1.jpg" />
-        <Avatar alt="Travis Howard" src="/static/images/avatar/2.jpg" />
-        <Avatar alt="Cindy Baker" src="/static/images/avatar/3.jpg" />
-      </AvatarGroup>
-    </Stack>
-  );
-}
-```
-:::
-
-## バッジ付き（With badge）
-
-デモ「BadgeAvatars」（[公式サイトで動きを見る](https://mui.com/material-ui/react-avatar/#with-badge)）
-
-```html-embed
-<div class="mui-demo"><div class="x0"><span class="x1"><div class="x2"><img alt="Remy Sharp, online" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div><span aria-hidden="true" class="MuiBadge-badge x4" style="--Badge-translate: 50%, 50%; --Badge-inset: auto 14% 14% auto; --Badge-origin: 100% 100%;"></span></span><span class="x5"><div class="x2"><img alt="Travis Howard, 2 unread messages" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div><span aria-hidden="true" class="MuiBadge-badge x6" style="--Badge-translate: 50%, 50%; --Badge-inset: auto 14% 14% auto; --Badge-origin: 100% 100%;">2</span></span><span class="x5"><svg class="x7" role="img" viewBox="0 0 24 24"><path d="M6 2c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm7 7V3.5L18.5 9z"></path><title>Q4 budget spreadsheet, last edited by Remy Sharp</title></svg><span aria-hidden="true" class="MuiBadge-badge x8" style="--Badge-translate: 50%, 50%; --Badge-inset: auto 0 0 auto; --Badge-origin: 100% 100%;"><div class="x9"><img alt="" class="x3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23c5d3e0%22%2F%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2234%22%20r%3D%2213%22%20fill%3D%22%23eef3f8%22%2F%3E%3Cpath%20d%3D%22M0%20120%2048%2062l30%2034%2022-24%2060%2048z%22%20fill%3D%22%238fa5ba%22%2F%3E%3C%2Fsvg%3E"></div></span></span></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0,.x4,.x6,.x8{display:flex;flex-direction:row}.x4,.x6,.x8{flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;position:absolute;box-sizing:border-box;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.75rem;min-width:20px;line-height:1;padding:0 6px;height:20px;border-radius:10px;z-index:1}.x4{border-radius:4px;height:8px;min-width:8px;padding:0;inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}.x6{background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}.x8{inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}.x1,.x5,.x2,.x9{position:relative}.x1,.x5{display:inline-flex;vertical-align:middle;flex-shrink:0}.x2,.x9{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden}.x9{width:22px;height:22px;border:2px solid #fff}.x3{width:100%;height:100%;text-align:center;object-fit:cover;color:transparent;text-indent:10000px}.x7{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:2.1875rem;color:var(--mui-palette-action-active)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style):not(style){margin:0}.x0>:not(style)~:not(style){margin-left:calc(2 * var(--mui-spacing))}.x1 .MuiBadge-badge{background-color:#44b700;color:#44b700;box-shadow:0 0 0 2px #fff}.x1 .MuiBadge-badge::after{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;animation:ripple 1.2s infinite ease-in-out;border:1px solid currentColor;content:""}@media (forced-colors: active){.x4{border:1px solid ButtonBorder}}@media (forced-colors: active){.x6{border:1px solid ButtonBorder}}@media (forced-colors: active){.x8{border:1px solid ButtonBorder}}@keyframes ripple{0%{transform:scale(0.8);opacity:1}100%{transform:scale(2.4);opacity:0}}</style>
-```
-
-:::details BadgeAvatars.tsx（コード、75行）
-```tsx:BadgeAvatars.tsx
-import { styled } from '@mui/material/styles';
-import Badge from '@mui/material/Badge';
-import Avatar from '@mui/material/Avatar';
-import Stack from '@mui/material/Stack';
-import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
-
-const StyledBadge = styled(Badge)(({ theme }) => ({
-  '& .MuiBadge-badge': {
-    backgroundColor: '#44b700',
-    color: '#44b700',
-    boxShadow: `0 0 0 2px ${theme.palette.background.paper}`,
-    '&::after': {
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      width: '100%',
-      height: '100%',
-      borderRadius: '50%',
-      animation: 'ripple 1.2s infinite ease-in-out',
-      border: '1px solid currentColor',
-      content: '""',
-    },
-  },
-  '@keyframes ripple': {
-    '0%': {
-      transform: 'scale(.8)',
-      opacity: 1,
-    },
-    '100%': {
-      transform: 'scale(2.4)',
-      opacity: 0,
-    },
-  },
-}));
-
-const SmallAvatar = styled(Avatar)(({ theme }) => ({
-  width: 22,
-  height: 22,
-  border: `2px solid ${theme.palette.background.paper}`,
-}));
-
-export default function BadgeAvatars() {
-  return (
-    <Stack direction="row" spacing={2}>
-      <StyledBadge
-        overlap="circular"
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        variant="dot"
-      >
-        <Avatar alt="Remy Sharp, online" src="/static/images/avatar/1.jpg" />
-      </StyledBadge>
-      <Badge
-        overlap="circular"
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        badgeContent={2}
-        color="primary"
-      >
-        <Avatar
-          alt="Travis Howard, 2 unread messages"
-          src="/static/images/avatar/2.jpg"
-        />
-      </Badge>
-      <Badge
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        badgeContent={<SmallAvatar alt="" src="/static/images/avatar/1.jpg" />}
-      >
-        <InsertDriveFileIcon
-          color="action"
-          fontSize="large"
-          titleAccess="Q4 budget spreadsheet, last edited by Remy Sharp"
-        />
-      </Badge>
-    </Stack>
-  );
-}
-```
-:::
-
-## アバターのアップロード（Avatar upload）
-
-デモ「UploadAvatars」（[公式サイトで動きを見る](https://mui.com/material-ui/react-avatar/#avatar-upload)）
-
-```html-embed
-<div class="mui-demo"><label class="x0" tabindex="-1" aria-label="Avatar image"><div class="x1"><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg></div></label></div><style>:root,[data-theme="light"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-400,#bdbdbd);color-scheme:light}[data-theme="dark"]{--mui-palette-grey-400:#bdbdbd;--mui-palette-grey-600:#757575;--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-Avatar-defaultBg:var(--mui-palette-grey-600,#757575);color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;border-radius:40px}.x1{position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;font-family:"Roboto","Helvetica","Arial",sans-serif;font-size:1.25rem;line-height:1;border-radius:50%;overflow:hidden;color:var(--mui-palette-background-default);background-color:var(--mui-palette-Avatar-defaultBg)}.x2{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem;width:75%;height:75%}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0:has(:focus-visible){outline:2px solid;outline-offset:2px}@media (forced-colors: active){.x1{box-sizing:border-box;border:1px solid ButtonBorder}}</style>
-```
-
-:::details UploadAvatars.tsx（コード、53行）
-```tsx:UploadAvatars.tsx
-import * as React from 'react';
-import Avatar from '@mui/material/Avatar';
-import ButtonBase from '@mui/material/ButtonBase';
-
-export default function UploadAvatars() {
-  const [avatarSrc, setAvatarSrc] = React.useState<string | undefined>(undefined);
-
-  const handleAvatarChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      // Read the file as a data URL
-      const reader = new FileReader();
-      reader.onload = () => {
-        setAvatarSrc(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  return (
-    <ButtonBase
-      component="label"
-      role={undefined}
-      tabIndex={-1} // prevent label from tab focus
-      aria-label="Avatar image"
-      sx={{
-        borderRadius: '40px',
-        '&:has(:focus-visible)': {
-          outline: '2px solid',
-          outlineOffset: '2px',
-        },
-      }}
-    >
-      <Avatar alt="Upload new avatar" src={avatarSrc} />
-      <input
-        type="file"
-        accept="image/*"
-        style={{
-          border: 0,
-          clipPath: 'inset(50%)',
-          height: '1px',
-          margin: '-1px',
-          overflow: 'hidden',
-          padding: 0,
-          position: 'absolute',
-          whiteSpace: 'nowrap',
-          width: '1px',
-        }}
-        onChange={handleAvatarChange}
-      />
-    </ButtonBase>
-  );
-}
-```
-:::
-
-# バッジ（Badge）
-
-Badgeは、子要素の右上に小さなバッジを作ります。
+ここでは単独のコンポーネントとして載せていますが、最もよくある使い方は何らかの入力の中で使うものです。そのため、ここで示す動作の一部は、実際に使う場面の中では示していません。
 
 :::message
 【この本の注釈】このページの要点
-- バッジは補助的な状態を示すものです。意味は、バッジを持つ要素のアクセシブルな名前にも含めます
-- `badgeContent`で数やラベルを、`variant="dot"`で数の無い点を表示します
-- 表示は`invisible`で制御し、0のときは自動で隠れます。0も見せるには`showZero`を使います
-- 位置は`anchorOrigin`で、丸い要素に付けるときは`overlap`で調整します
+- Chipのバリアントは、塗りつぶし（既定）と枠線の2つです
+- `onClick`を渡すとクリックでき、`onDelete`を渡すと削除のアイコンが出ます
+- 先頭には`avatar`でアバターを、`icon`でアイコンを置けます
+- 複数行で表示するには、`sx`で高さとラベルの`whiteSpace`を変えます
 :::
 
-## 使い方の指針（Usage guidelines）
+## 基本のチップ（Basic chip）
 
-- 補助的な状態にバッジを使う：バッジは、短い数や小さな状態を示すのに使います。受信箱のボタンの未読のメッセージのように、すでにある操作の部品や項目を補うものです。その状態がそれだけで重要なら、バッジだけに頼らず、UIの中に表示します。
-- バッジを持つ要素にラベルを付ける：バッジは別の要素に結び付いた視覚的な手がかりなので、その意味はその要素のアクセシブルな名前に含めます。たとえば、対象の要素には`aria-label="Inbox"`ではなく`aria-label="Inbox, 4 unread messages"`を使います。
-- 簡単な状態には点のバッジを使う：点のバッジは文字も数も表示しないので、`Online`や`Unread`のように、周りのUIで状態がはっきり分かるときだけ使います。
+`Chip`コンポーネントは、枠線と塗りつぶしのスタイルに対応しています。
 
-デモ「BadgeIntro」（[公式サイトで動きを見る](https://mui.com/material-ui/react-badge/#usage-guidelines)）
+デモ「BasicChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#basic-chip)）
 
-```html-embed
-<div class="mui-demo"><span class="x0" aria-label="show more than 99 unread notifications" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><span class="x1"><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5z"></path></svg><span aria-hidden="true" class="x3" style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;">99+</span></span></span></div><style>:root,[data-theme="light"]{--mui-palette-secondary-main:#9c27b0;--mui-palette-secondary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-secondary-main:#ce93d8;--mui-palette-secondary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;color-scheme:dark}.x0{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:var(--mui-palette-action-active)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{position:relative;display:inline-flex;vertical-align:middle;flex-shrink:0}.x2{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x3{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;position:absolute;box-sizing:border-box;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.75rem;min-width:20px;line-height:1;padding:0 6px;height:20px;border-radius:10px;z-index:1;background-color:var(--mui-palette-secondary-main);color:var(--mui-palette-secondary-contrastText);inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (forced-colors: active){.x3{border:1px solid ButtonBorder}}</style>
-```
+![デモ「BasicChips」の画面](/images/mui-complete-manual/components/chips/BasicChips.png =700x)
 
 ```tsx
-<IconButton aria-label={label}>
-  <Badge
-    badgeContent={unreadNotificationsCount}
-    color="secondary"
-    max={maxVisibleNotifications}
-  >
-    <MailIcon />
-  </Badge>
-</IconButton>
+<Chip label="Chip Filled" />
+<Chip label="Chip Outlined" variant="outlined" />
 ```
 
-:::details BadgeIntro.tsx（コードの全体、32行）
-```tsx:BadgeIntro.tsx
-import IconButton from '@mui/material/IconButton';
-import Badge from '@mui/material/Badge';
-import MailIcon from '@mui/icons-material/Mail';
+:::details BasicChips.tsx（コードの全体、11行）
+```tsx:BasicChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
 
-const maxVisibleNotifications = 99;
-const unreadNotificationsCount = 100;
-
-function getUnreadNotificationsLabel(count: number) {
-  if (count === 0) {
-    return 'show no unread notifications';
-  }
-  if (count > maxVisibleNotifications) {
-    return `show more than ${maxVisibleNotifications} unread notifications`;
-  }
-  return `show ${count} unread notification${count === 1 ? '' : 's'}`;
-}
-
-export default function BadgeIntro() {
-  const label = getUnreadNotificationsLabel(unreadNotificationsCount);
-
+export default function BasicChips() {
   return (
-    <IconButton aria-label={label}>
-      <Badge
-        badgeContent={unreadNotificationsCount}
-        color="secondary"
-        max={maxVisibleNotifications}
-      >
-        <MailIcon />
-      </Badge>
-    </IconButton>
+    <Stack direction="row" spacing={1}>
+      <Chip label="Chip Filled" />
+      <Chip label="Chip Outlined" variant="outlined" />
+    </Stack>
   );
 }
 ```
 :::
 
-このデモは、同じパターンを`Badge`付きの`ListItemButton`に当てたものです。表示している数を項目のアクセシブルな名前に含めているので、周りのUIの文脈の中で読み上げられます。
+## チップの操作（Chip actions）
 
-デモ「BadgeListItem」（[公式サイトで動きを見る](https://mui.com/material-ui/react-badge/#usage-guidelines)）
+次の操作を使えます。
 
-```html-embed
-<div class="mui-demo"><div class="x0"><nav class="x1" aria-label="mail folders"><div class="Mui-selected x2" tabindex="0" role="button" aria-current="page" aria-label="Inbox, 4 unread messages"><div class="x3"><span class="x4"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H4.99c-1.11 0-1.98.89-1.98 2L3 19c0 1.1.88 2 1.99 2H19c1.1 0 2-.9 2-2V5c0-1.11-.9-2-2-2m0 12h-4c0 1.66-1.35 3-3 3s-3-1.34-3-3H4.99V5H19z"></path></svg><span aria-hidden="true" class="x6" style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;">4</span></span></div><div class="x7"><span class="MuiTypography-root MuiListItemText-primary x8">Inbox</span></div></div><div class="x2" tabindex="0" role="button"><div class="x3"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"></path></svg></div><div class="x7"><span class="MuiTypography-root MuiListItemText-primary x8">Sent</span></div></div><div class="x2" tabindex="0" role="button"><div class="x3"><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2zM12 13 3.74 7.84 12 3l8.26 4.84z"></path></svg></div><div class="x7"><span class="MuiTypography-root MuiListItemText-primary x8">Drafts</span></div></div></nav></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-primary-mainChannel:25 118 210;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-divider:rgba(0,0,0,0.12);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-action-selectedOpacity:0.08;color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-primary-mainChannel:144 202 249;--mui-palette-text-primary:#fff;--mui-palette-divider:rgba(255,255,255,0.12);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-action-selectedOpacity:0.16;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x0{background-color:var(--mui-palette-background-paper);color:var(--mui-palette-text-primary);border-radius:var(--mui-shape-borderRadius);border:1px solid var(--mui-palette-divider);width:320px;max-width:100%}.x1{list-style:none;margin:0;padding:0;position:relative;padding-top:8px;padding-bottom:8px;padding-top:0;padding-bottom:0}.x2{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0;margin:0;border-radius:0;padding:0;vertical-align:middle;-moz-appearance:none;-webkit-appearance:none;text-decoration:none;color:inherit;display:flex;flex-grow:1;justify-content:flex-start;align-items:center;position:relative;text-decoration:none;min-width:0;box-sizing:border-box;text-align:left;padding-top:8px;padding-bottom:8px;padding-left:16px;padding-right:16px}.x3{min-width:calc(4.5 * var(--mui-spacing));color:var(--mui-palette-action-active);flex-shrink:0;display:inline-flex}.x4{position:relative;display:inline-flex;vertical-align:middle;flex-shrink:0}.x5{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x6{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;position:absolute;box-sizing:border-box;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.75rem;min-width:20px;line-height:1;padding:0 6px;height:20px;border-radius:10px;z-index:1;background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}.x7{flex:1 1 auto;min-width:0;margin-top:4px;margin-bottom:4px}.x8{margin:0;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x2.Mui-selected{background-color:rgba(var(--mui-palette-primary-mainChannel) / calc(var(--mui-palette-action-selectedOpacity)))}@media (forced-colors: active){.x6{border:1px solid ButtonBorder}}.MuiTypography-root:where(.x7 .MuiListItemText-primary){display:block}.MuiTypography-root:where(.x7 .MuiListItemText-secondary){display:block}</style>
+- `onClick` propを定義したチップは、フォーカス、ホバー、クリックで見た目が変わります。
+- `onDelete` propを定義したチップは、削除のアイコンを表示します。このアイコンはホバーで見た目が変わります。
+
+### クリックできるチップ（Clickable）
+
+デモ「ClickableChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#clickable)）
+
+![デモ「ClickableChips」の画面](/images/mui-complete-manual/components/chips/ClickableChips.png =700x)
+
+```tsx
+<Chip label="Clickable" onClick={handleClick} />
+<Chip label="Clickable" variant="outlined" onClick={handleClick} />
 ```
 
-```tsx:BadgeListItem.tsx
-import Badge from '@mui/material/Badge';
-import List from '@mui/material/List';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import Paper from '@mui/material/Paper';
-import DraftsIcon from '@mui/icons-material/Drafts';
-import InboxIcon from '@mui/icons-material/Inbox';
-import SendIcon from '@mui/icons-material/Send';
+:::details ClickableChips.tsx（コードの全体、15行）
+```tsx:ClickableChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
 
-const unreadMessagesCount = 4;
+export default function ClickableChips() {
+  const handleClick = () => {
+    console.info('You clicked the Chip.');
+  };
 
-export default function BadgeListItem() {
   return (
-    <Paper variant="outlined" sx={{ width: 320, maxWidth: '100%' }}>
-      <List component="nav" aria-label="mail folders" sx={{ py: 0 }}>
-        <ListItemButton
-          selected
-          aria-current="page"
-          aria-label={`Inbox, ${unreadMessagesCount} unread messages`}
-        >
-          <ListItemIcon>
-            <Badge badgeContent={unreadMessagesCount} color="primary">
-              <InboxIcon />
-            </Badge>
-          </ListItemIcon>
-          <ListItemText primary="Inbox" />
-        </ListItemButton>
-        <ListItemButton>
-          <ListItemIcon>
-            <SendIcon />
-          </ListItemIcon>
-          <ListItemText primary="Sent" />
-        </ListItemButton>
-        <ListItemButton>
-          <ListItemIcon>
-            <DraftsIcon />
-          </ListItemIcon>
-          <ListItemText primary="Drafts" />
-        </ListItemButton>
-      </List>
+    <Stack direction="row" spacing={1}>
+      <Chip label="Clickable" onClick={handleClick} />
+      <Chip label="Clickable" variant="outlined" onClick={handleClick} />
+    </Stack>
+  );
+}
+```
+:::
+
+### 削除できるチップ（Deletable）
+
+デモ「DeletableChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#deletable)）
+
+![デモ「DeletableChips」の画面](/images/mui-complete-manual/components/chips/DeletableChips.png =700x)
+
+```tsx
+<Chip label="Deletable" onDelete={handleDelete} />
+<Chip label="Deletable" variant="outlined" onDelete={handleDelete} />
+```
+
+:::details DeletableChips.tsx（コードの全体、15行）
+```tsx:DeletableChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+
+export default function DeletableChips() {
+  const handleDelete = () => {
+    console.info('You clicked the delete icon.');
+  };
+
+  return (
+    <Stack direction="row" spacing={1}>
+      <Chip label="Deletable" onDelete={handleDelete} />
+      <Chip label="Deletable" variant="outlined" onDelete={handleDelete} />
+    </Stack>
+  );
+}
+```
+:::
+
+### クリックも削除もできるチップ（Clickable and deletable）
+
+デモ「ClickableAndDeletableChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#clickable-and-deletable)）
+
+![デモ「ClickableAndDeletableChips」の画面](/images/mui-complete-manual/components/chips/ClickableAndDeletableChips.png =700x)
+
+```tsx
+<Chip
+  label="Clickable Deletable"
+  onClick={handleClick}
+  onDelete={handleDelete}
+/>
+<Chip
+  label="Clickable Deletable"
+  variant="outlined"
+  onClick={handleClick}
+  onDelete={handleDelete}
+/>
+```
+
+:::details ClickableAndDeletableChips.tsx（コードの全体、28行）
+```tsx:ClickableAndDeletableChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+
+export default function ClickableAndDeletableChips() {
+  const handleClick = () => {
+    console.info('You clicked the Chip.');
+  };
+
+  const handleDelete = () => {
+    console.info('You clicked the delete icon.');
+  };
+
+  return (
+    <Stack direction="row" spacing={1}>
+      <Chip
+        label="Clickable Deletable"
+        onClick={handleClick}
+        onDelete={handleDelete}
+      />
+      <Chip
+        label="Clickable Deletable"
+        variant="outlined"
+        onClick={handleClick}
+        onDelete={handleDelete}
+      />
+    </Stack>
+  );
+}
+```
+:::
+
+### クリックできるリンク（Clickable link）
+
+デモ「ClickableLinkChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#clickable-link)）
+
+![デモ「ClickableLinkChips」の画面](/images/mui-complete-manual/components/chips/ClickableLinkChips.png =700x)
+
+```tsx
+<Chip label="Clickable Link" component="a" href="#basic-chip" clickable />
+<Chip
+  label="Clickable Link"
+  component="a"
+  href="#basic-chip"
+  variant="outlined"
+  clickable
+/>
+```
+
+:::details ClickableLinkChips.tsx（コードの全体、17行）
+```tsx:ClickableLinkChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+
+export default function ClickableLinkChips() {
+  return (
+    <Stack direction="row" spacing={1}>
+      <Chip label="Clickable Link" component="a" href="#basic-chip" clickable />
+      <Chip
+        label="Clickable Link"
+        component="a"
+        href="#basic-chip"
+        variant="outlined"
+        clickable
+      />
+    </Stack>
+  );
+}
+```
+:::
+
+### 独自の削除のアイコン（Custom delete icon）
+
+デモ「CustomDeleteIconChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#custom-delete-icon)）
+
+![デモ「CustomDeleteIconChips」の画面](/images/mui-complete-manual/components/chips/CustomDeleteIconChips.png =700x)
+
+```tsx
+<Chip
+  label="Custom delete icon"
+  onClick={handleClick}
+  onDelete={handleDelete}
+  deleteIcon={<DoneIcon />}
+/>
+<Chip
+  label="Custom delete icon"
+  onClick={handleClick}
+  onDelete={handleDelete}
+  deleteIcon={<DeleteIcon />}
+  variant="outlined"
+/>
+```
+
+:::details CustomDeleteIconChips.tsx（コードの全体、32行）
+```tsx:CustomDeleteIconChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import DoneIcon from '@mui/icons-material/Done';
+import DeleteIcon from '@mui/icons-material/Delete';
+
+export default function CustomDeleteIconChips() {
+  const handleClick = () => {
+    console.info('You clicked the Chip.');
+  };
+
+  const handleDelete = () => {
+    console.info('You clicked the delete icon.');
+  };
+
+  return (
+    <Stack direction="row" spacing={1}>
+      <Chip
+        label="Custom delete icon"
+        onClick={handleClick}
+        onDelete={handleDelete}
+        deleteIcon={<DoneIcon />}
+      />
+      <Chip
+        label="Custom delete icon"
+        onClick={handleClick}
+        onDelete={handleDelete}
+        deleteIcon={<DeleteIcon />}
+        variant="outlined"
+      />
+    </Stack>
+  );
+}
+```
+:::
+
+## チップの装飾（Chip adornments）
+
+コンポーネントの先頭に装飾を足せます。
+
+アバターを足すには`avatar` propを、アイコンを足すには`icon` propを使います。
+
+### アバターのチップ（Avatar chip）
+
+デモ「AvatarChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#avatar-chip)）
+
+![デモ「AvatarChips」の画面](/images/mui-complete-manual/components/chips/AvatarChips.png =700x)
+
+```tsx
+<Chip avatar={<Avatar>M</Avatar>} label="Avatar" />
+<Chip
+  avatar={<Avatar alt="Natacha" src="/static/images/avatar/1.jpg" />}
+  label="Avatar"
+  variant="outlined"
+/>
+```
+
+:::details AvatarChips.tsx（コードの全体、16行）
+```tsx:AvatarChips.tsx
+import Avatar from '@mui/material/Avatar';
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+
+export default function AvatarChips() {
+  return (
+    <Stack direction="row" spacing={1}>
+      <Chip avatar={<Avatar>M</Avatar>} label="Avatar" />
+      <Chip
+        avatar={<Avatar alt="Natacha" src="/static/images/avatar/1.jpg" />}
+        label="Avatar"
+        variant="outlined"
+      />
+    </Stack>
+  );
+}
+```
+:::
+
+### アイコンのチップ（Icon chip）
+
+デモ「IconChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#icon-chip)）
+
+![デモ「IconChips」の画面](/images/mui-complete-manual/components/chips/IconChips.png =700x)
+
+```tsx
+<Chip icon={<FaceIcon />} label="With Icon" />
+<Chip icon={<FaceIcon />} label="With Icon" variant="outlined" />
+```
+
+:::details IconChips.tsx（コードの全体、12行）
+```tsx:IconChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import FaceIcon from '@mui/icons-material/Face';
+
+export default function IconChips() {
+  return (
+    <Stack direction="row" spacing={1}>
+      <Chip icon={<FaceIcon />} label="With Icon" />
+      <Chip icon={<FaceIcon />} label="With Icon" variant="outlined" />
+    </Stack>
+  );
+}
+```
+:::
+
+## チップの色（Color chip）
+
+`color` propを使うと、テーマのパレットから色を指定できます。
+
+デモ「ColorChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#color-chip)）
+
+![デモ「ColorChips」の画面](/images/mui-complete-manual/components/chips/ColorChips.png =700x)
+
+```tsx
+<Stack direction="row" spacing={1}>
+  <Chip label="primary" color="primary" />
+  <Chip label="success" color="success" />
+</Stack>
+<Stack direction="row" spacing={1}>
+  <Chip label="primary" color="primary" variant="outlined" />
+  <Chip label="success" color="success" variant="outlined" />
+</Stack>
+```
+
+:::details ColorChips.tsx（コードの全体、17行）
+```tsx:ColorChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+
+export default function ColorChips() {
+  return (
+    <Stack spacing={1} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={1}>
+        <Chip label="primary" color="primary" />
+        <Chip label="success" color="success" />
+      </Stack>
+      <Stack direction="row" spacing={1}>
+        <Chip label="primary" color="primary" variant="outlined" />
+        <Chip label="success" color="success" variant="outlined" />
+      </Stack>
+    </Stack>
+  );
+}
+```
+:::
+
+## チップの大きさ（Sizes chip）
+
+`size` propを使うと、小さいChipを指定できます。
+
+デモ「SizesChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#sizes-chip)）
+
+![デモ「SizesChips」の画面](/images/mui-complete-manual/components/chips/SizesChips.png =700x)
+
+```tsx
+<Chip label="Small" size="small" />
+<Chip label="Small" size="small" variant="outlined" />
+```
+
+:::details SizesChips.tsx（コードの全体、11行）
+```tsx:SizesChips.tsx
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+
+export default function SizesChips() {
+  return (
+    <Stack direction="row" spacing={1}>
+      <Chip label="Small" size="small" />
+      <Chip label="Small" size="small" variant="outlined" />
+    </Stack>
+  );
+}
+```
+:::
+
+## 複数行のチップ（Multiline chip）
+
+既定では、Chipはラベルを1行だけで表示します。複数行の内容に対応させるには、`sx` propを使って、Chipコンポーネントに`height:auto`を、`label`のスタイルに`whiteSpace: normal`を足します。
+
+デモ「MultilineChips」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#multiline-chip)）
+
+![デモ「MultilineChips」の画面](/images/mui-complete-manual/components/chips/MultilineChips.png =700x)
+
+```tsx
+<Chip
+  sx={{
+    height: 'auto',
+    '& .MuiChip-label': {
+      display: 'block',
+      whiteSpace: 'normal',
+    },
+  }}
+  label="This is a chip that has multiple lines."
+/>
+```
+
+:::details MultilineChips.tsx（コードの全体、19行）
+```tsx:MultilineChips.tsx
+import Chip from '@mui/material/Chip';
+import Box from '@mui/material/Box';
+
+export default function MultilineChips() {
+  return (
+    <Box sx={{ width: 100 }}>
+      <Chip
+        sx={{
+          height: 'auto',
+          '& .MuiChip-label': {
+            display: 'block',
+            whiteSpace: 'normal',
+          },
+        }}
+        label="This is a chip that has multiple lines."
+      />
+    </Box>
+  );
+}
+```
+:::
+
+## チップの配列（Chip array）
+
+値の配列から複数のチップをレンダーする例です。チップを削除すると、配列からも取り除かれます。なお、`onClick` propを定義していないため、`Chip`はフォーカスできますが、クリックやタッチをしても浮き上がる表示にはなりません。
+
+デモ「ChipsArray」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#chip-array)）
+
+![デモ「ChipsArray」の画面](/images/mui-complete-manual/components/chips/ChipsArray.png =700x)
+
+:::details ChipsArray.tsx（コード、60行）
+```tsx:ChipsArray.tsx
+import * as React from 'react';
+import { styled } from '@mui/material/styles';
+import Chip from '@mui/material/Chip';
+import Paper from '@mui/material/Paper';
+import TagFacesIcon from '@mui/icons-material/TagFaces';
+
+interface ChipData {
+  key: number;
+  label: string;
+}
+
+const ListItem = styled('li')(({ theme }) => ({
+  margin: theme.spacing(0.5),
+}));
+
+export default function ChipsArray() {
+  const [chipData, setChipData] = React.useState<readonly ChipData[]>([
+    { key: 0, label: 'Angular' },
+    { key: 1, label: 'jQuery' },
+    { key: 2, label: 'Polymer' },
+    { key: 3, label: 'React' },
+    { key: 4, label: 'Vue.js' },
+  ]);
+
+  const handleDelete = (chipToDelete: ChipData) => () => {
+    setChipData((chips) => chips.filter((chip) => chip.key !== chipToDelete.key));
+  };
+
+  return (
+    <Paper
+      sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+        listStyle: 'none',
+        p: 0.5,
+        m: 0,
+      }}
+      component="ul"
+    >
+      {chipData.map((data) => {
+        let icon;
+
+        if (data.label === 'React') {
+          icon = <TagFacesIcon />;
+        }
+
+        return (
+          <ListItem key={data.key}>
+            <Chip
+              icon={icon}
+              label={data.label}
+              onDelete={data.label === 'React' ? undefined : handleDelete(data)}
+            />
+          </ListItem>
+        );
+      })}
     </Paper>
   );
 }
 ```
+:::
 
-## バッジの内容（Badge content）
+## チップを試す場所（Chip playground）
 
-`badgeContent`を使うと、包んだ要素に短い数やラベルを足せます。
+デモ「ChipsPlayground」（[公式サイトで動きを見る](https://mui.com/material-ui/react-chip/#chip-playground)）
 
-デモ「SimpleBadge」（[公式サイトで動きを見る](https://mui.com/material-ui/react-badge/#badge-content)）
+コードは291行あるので載せていません。[ChipsPlayground.jsの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/chips/ChipsPlayground.js)
 
-```html-embed
-<div class="mui-demo"><span class="x0" aria-label="show 4 unread messages" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><span class="x1"><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5z"></path></svg><span aria-hidden="true" class="x3" style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;">4</span></span></span></div><style>:root,[data-theme="light"]{--mui-palette-primary-main:#1976d2;--mui-palette-primary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-primary-main:#90caf9;--mui-palette-primary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;color-scheme:dark}.x0{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:var(--mui-palette-action-active)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{position:relative;display:inline-flex;vertical-align:middle;flex-shrink:0}.x2{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x3{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;position:absolute;box-sizing:border-box;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.75rem;min-width:20px;line-height:1;padding:0 6px;height:20px;border-radius:10px;z-index:1;background-color:var(--mui-palette-primary-main);color:var(--mui-palette-primary-contrastText);inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (forced-colors: active){.x3{border:1px solid ButtonBorder}}</style>
+## アクセシビリティ（Accessibility）
+
+Chipが削除できるかクリックできる場合、Chipはタブ順の中のボタンになります。Chipにフォーカスがあるとき（たとえばTabキーで移ったとき）、`Backspace`か`Delete`を離す（`keyup`イベント）と`onDelete`ハンドラーが呼ばれ、`Escape`を離すとChipからフォーカスが外れます。
+
+# 区切り線（Divider）
+
+Dividerコンポーネントは、要素をまとめて見た目の階層を補強するための、細く目立たない線を表示します。
+
+:::message
+【この本の注釈】このページの要点
+- Dividerは、既定では濃い灰色の`<hr>`としてレンダーされます
+- バリアントは`fullWidth`（既定）・`inset`・`middle`の3つです
+- 縦の区切り線は`orientation="vertical"`で作り、flexのコンテナーの中では`flexItem`を付けます
+- 飾りとして使うときは`aria-hidden="true"`を付け、スクリーンリーダーに読ませないようにします
+:::
+
+## はじめに（Introduction）
+
+Material UIのDividerコンポーネントは、既定では濃い灰色の`<hr>`としてレンダーされます。スタイルを手早く調整するための便利なpropsをいくつか持っています。
+
+デモ「IntroDivider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-divider/#introduction)）
+
+![デモ「IntroDivider」の画面](/images/mui-complete-manual/components/dividers/IntroDivider.png =700x)
+
+```tsx:IntroDivider.tsx
+import Card from '@mui/material/Card';
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import Divider from '@mui/material/Divider';
+import Typography from '@mui/material/Typography';
+
+export default function IntroDivider() {
+  return (
+    <Card variant="outlined" sx={{ maxWidth: 360 }}>
+      <Box sx={{ p: 2 }}>
+        <Stack
+          direction="row"
+          sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+        >
+          <Typography gutterBottom variant="h5" component="div">
+            Toothbrush
+          </Typography>
+          <Typography gutterBottom variant="h6" component="div">
+            $4.50
+          </Typography>
+        </Stack>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          Pinstriped cornflower blue cotton blouse takes you on a walk to the park or
+          just down the hall.
+        </Typography>
+      </Box>
+      <Divider />
+      <Box sx={{ p: 2 }}>
+        <Typography gutterBottom variant="body2">
+          Select type
+        </Typography>
+        <Stack direction="row" spacing={1}>
+          <Chip color="primary" label="Soft" size="small" />
+          <Chip label="Medium" size="small" />
+          <Chip label="Hard" size="small" />
+        </Stack>
+      </Box>
+    </Card>
+  );
+}
 ```
+
+## 基本（Basics）
+
+```jsx
+import Divider from '@mui/material/Divider';
+```
+
+### バリアント（Variants）
+
+Dividerコンポーネントは、`fullWidth`（既定）、`inset`、`middle`の3つのバリアントに対応しています。
+
+デモ「DividerVariants」（[公式サイトで動きを見る](https://mui.com/material-ui/react-divider/#variants)）
+
+![デモ「DividerVariants」の画面](/images/mui-complete-manual/components/dividers/DividerVariants.png =700x)
+
+```tsx:DividerVariants.tsx
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemText from '@mui/material/ListItemText';
+import Divider from '@mui/material/Divider';
+
+const style = {
+  py: 0,
+  width: '100%',
+  maxWidth: 360,
+  borderRadius: 2,
+  border: '1px solid',
+  borderColor: 'divider',
+  backgroundColor: 'background.paper',
+};
+
+export default function DividerVariants() {
+  return (
+    <List sx={style}>
+      <ListItem>
+        <ListItemText primary="Full width variant below" />
+      </ListItem>
+      <Divider component="li" />
+      <ListItem>
+        <ListItemText primary="Inset variant below" />
+      </ListItem>
+      <Divider variant="inset" component="li" />
+      <ListItem>
+        <ListItemText primary="Middle variant below" />
+      </ListItem>
+      <Divider variant="middle" component="li" />
+      <ListItem>
+        <ListItemText primary="List item" />
+      </ListItem>
+    </List>
+  );
+}
+```
+
+### 向き（Orientation）
+
+Dividerを横から縦に変えるには、`orientation` propを使います。縦の向きを使うとき、DividerはWAI-ARIAの[仕様](https://www.w3.org/TR/wai-aria-1.2/#separator)に従うため、`<hr>`の代わりに、対応するアクセシビリティの属性を持つ`<div>`をレンダーします。
+
+デモ「VerticalDividers」（[公式サイトで動きを見る](https://mui.com/material-ui/react-divider/#orientation)）
+
+![デモ「VerticalDividers」の画面](/images/mui-complete-manual/components/dividers/VerticalDividers.png =700x)
 
 ```tsx
-<IconButton aria-label="show 4 unread messages">
-  <Badge badgeContent={4} color="primary">
-    <MailIcon />
-  </Badge>
-</IconButton>
+<FormatAlignLeftIcon />
+<FormatAlignCenterIcon />
+<FormatAlignRightIcon />
+<Divider orientation="vertical" flexItem />
+<FormatBoldIcon />
 ```
 
-:::details SimpleBadge.tsx（コードの全体、13行）
-```tsx:SimpleBadge.tsx
-import Badge from '@mui/material/Badge';
-import IconButton from '@mui/material/IconButton';
-import MailIcon from '@mui/icons-material/Mail';
+:::details VerticalDividers.tsx（コードの全体、34行）
+```tsx:VerticalDividers.tsx
+import FormatAlignLeftIcon from '@mui/icons-material/FormatAlignLeft';
+import FormatAlignCenterIcon from '@mui/icons-material/FormatAlignCenter';
+import FormatAlignRightIcon from '@mui/icons-material/FormatAlignRight';
+import FormatBoldIcon from '@mui/icons-material/FormatBold';
+import Box from '@mui/material/Box';
+import Divider, { dividerClasses } from '@mui/material/Divider';
 
-export default function SimpleBadge() {
+export default function VerticalDividers() {
   return (
-    <IconButton aria-label="show 4 unread messages">
-      <Badge badgeContent={4} color="primary">
-        <MailIcon />
-      </Badge>
-    </IconButton>
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        border: '1px solid',
+        borderColor: 'divider',
+        borderRadius: 1,
+        bgcolor: 'background.paper',
+        color: 'text.secondary',
+        '& svg': {
+          m: 1,
+        },
+        [`& .${dividerClasses.root}`]: {
+          mx: 0.5,
+        },
+      }}
+    >
+      <FormatAlignLeftIcon />
+      <FormatAlignCenterIcon />
+      <FormatAlignRightIcon />
+      <Divider orientation="vertical" flexItem />
+      <FormatBoldIcon />
+    </Box>
   );
 }
 ```
 :::
 
-### 点のバッジ（Dot badge）
+### flexの項目（Flex item）
 
-数の無い小さな状態の表示には、`variant="dot"`を使います。
+flexのコンテナーの中でDividerを使うときは、`flexItem` propを使って表示します。
 
-デモ「DotBadge」（[公式サイトで動きを見る](https://mui.com/material-ui/react-badge/#dot-badge)）
+デモ「FlexDivider」（[公式サイトで動きを見る](https://mui.com/material-ui/react-divider/#flex-item)）
 
-```html-embed
-<div class="mui-demo"><span class="x0" aria-label="show new notifications" role="button" style="font-family: Arial; line-height: normal; letter-spacing: normal;"><span class="x1"><svg class="x2" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2m6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1z"></path></svg><span aria-hidden="true" class="x3" style="--Badge-translate: 50%, -50%; --Badge-inset: 0 0 auto auto; --Badge-origin: 100% 0%;"></span></span></span></div><style>:root,[data-theme="light"]{--mui-palette-secondary-main:#9c27b0;--mui-palette-secondary-contrastText:#fff;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);color-scheme:light}[data-theme="dark"]{--mui-palette-secondary-main:#ce93d8;--mui-palette-secondary-contrastText:rgba(0,0,0,0.87);--mui-palette-text-primary:#fff;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;color-scheme:dark}.x0{display:inline-flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;background-color:transparent;border:0px;margin:0px;vertical-align:middle;appearance:none;text-decoration:none;text-align:center;flex:0 0 auto;font-size:1.5rem;padding:8px;border-radius:50%;color:var(--mui-palette-action-active)}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{position:relative;display:inline-flex;vertical-align:middle;flex-shrink:0}.x2{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x3{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;position:absolute;box-sizing:border-box;font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:500;font-size:0.75rem;min-width:20px;line-height:1;padding:0 6px;height:20px;border-radius:10px;z-index:1;background-color:var(--mui-palette-secondary-main);color:var(--mui-palette-secondary-contrastText);border-radius:4px;height:8px;min-width:8px;padding:0;inset:var(--Badge-inset);transform:scale(1) translate(var(--Badge-translate));transform-origin:var(--Badge-origin)}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}@media (forced-colors: active){.x3{border:1px solid ButtonBorder}}</style>
-```
+![デモ「FlexDivider」の画面](/images/mui-complete-manual/components/dividers/FlexDivider.png =700x)
 
 ```tsx
-<IconButton aria-label="show new notifications">
-  <Badge color="secondary" variant="dot">
-    <NotificationsIcon />
-  </Badge>
-</IconButton>
+<FormatBoldIcon />
+<Divider orientation="vertical" variant="middle" flexItem />
+<FormatItalicIcon />
 ```
 
-:::details DotBadge.tsx（コードの全体、13行）
-```tsx:DotBadge.tsx
-import IconButton from '@mui/material/IconButton';
-import Badge from '@mui/material/Badge';
-import NotificationsIcon from '@mui/icons-material/Notifications';
+:::details FlexDivider.tsx（コードの全体、27行）
+```tsx:FlexDivider.tsx
+import FormatBoldIcon from '@mui/icons-material/FormatBold';
+import FormatItalicIcon from '@mui/icons-material/FormatItalic';
+import Box from '@mui/material/Box';
+import Divider from '@mui/material/Divider';
 
-export default function DotBadge() {
+export default function FlexDivider() {
   return (
-    <IconButton aria-label="show new notifications">
-      <Badge color="secondary" variant="dot">
-        <NotificationsIcon />
-      </Badge>
-    </IconButton>
+    <Box
+      sx={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        border: '1px solid',
+        borderColor: 'divider',
+        borderRadius: 2,
+        bgcolor: 'background.paper',
+        color: 'text.secondary',
+        '& svg': {
+          m: 1,
+        },
+      }}
+    >
+      <FormatBoldIcon />
+      <Divider orientation="vertical" variant="middle" flexItem />
+      <FormatItalicIcon />
+    </Box>
   );
 }
 ```
 :::
+
+### 子要素を持つ場合（With children）
+
+Dividerで包んだ要素の位置をそろえるには、`textAlign` propを使います。
+
+デモ「DividerText」（[公式サイトで動きを見る](https://mui.com/material-ui/react-divider/#with-children)）
+
+![デモ「DividerText」の画面](/images/mui-complete-manual/components/dividers/DividerText.png =700x)
+
+```tsx
+<Root>
+  {content}
+  <Divider>CENTER</Divider>
+  {content}
+  <Divider textAlign="left">LEFT</Divider>
+  {content}
+  <Divider textAlign="right">RIGHT</Divider>
+  {content}
+  <Divider>
+    <Chip label="Chip" size="small" />
+  </Divider>
+  {content}
+</Root>
+```
+
+:::details DividerText.tsx（コードの全体、34行）
+```tsx:DividerText.tsx
+import { styled } from '@mui/material/styles';
+import Divider from '@mui/material/Divider';
+import Chip from '@mui/material/Chip';
+
+const Root = styled('div')(({ theme }) => ({
+  width: '100%',
+  ...theme.typography.body2,
+  color: (theme.vars || theme).palette.text.secondary,
+  '& > :not(style) ~ :not(style)': {
+    marginTop: theme.spacing(2),
+  },
+}));
+
+export default function DividerText() {
+  const content = (
+    <p>{`Lorem ipsum dolor sit amet, consectetur adipiscing elit.`}</p>
+  );
+
+  return (
+    <Root>
+      {content}
+      <Divider>CENTER</Divider>
+      {content}
+      <Divider textAlign="left">LEFT</Divider>
+      {content}
+      <Divider textAlign="right">RIGHT</Divider>
+      {content}
+      <Divider>
+        <Chip label="Chip" size="small" />
+      </Divider>
+      {content}
+    </Root>
+  );
+}
+```
+:::
+
+## カスタマイズ（Customization）
+
+### Listと一緒に使う（Use with a List）
+
+Listの項目を区切るためにDividerを使うときは、`component` propを使って`<li>`としてレンダーしてください。そうしないと、正しいHTMLの要素になりません。
+
+デモ「ListDividers」（[公式サイトで動きを見る](https://mui.com/material-ui/react-divider/#use-with-a-list)）
+
+![デモ「ListDividers」の画面](/images/mui-complete-manual/components/dividers/ListDividers.png =700x)
+
+```tsx:ListDividers.tsx
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemText from '@mui/material/ListItemText';
+import Divider from '@mui/material/Divider';
+
+const style = {
+  p: 0,
+  width: '100%',
+  maxWidth: 360,
+  borderRadius: 2,
+  border: '1px solid',
+  borderColor: 'divider',
+  backgroundColor: 'background.paper',
+};
+
+export default function ListDividers() {
+  return (
+    <List sx={style} aria-label="mailbox folders">
+      <ListItem>
+        <ListItemText primary="Inbox" />
+      </ListItem>
+      <Divider component="li" />
+      <ListItem>
+        <ListItemText primary="Drafts" />
+      </ListItem>
+      <Divider component="li" />
+      <ListItem>
+        <ListItemText primary="Trash" />
+      </ListItem>
+      <Divider component="li" />
+      <ListItem>
+        <ListItemText primary="Spam" />
+      </ListItem>
+    </List>
+  );
+}
+```
+
+### アイコンのまとまり（Icon grouping）
+
+次のデモは、`variant="middle"`と`orientation="vertical"`のpropsを組み合わせる方法を示します。
+
+デモ「VerticalDividerMiddle」（[公式サイトで動きを見る](https://mui.com/material-ui/react-divider/#icon-grouping)）
+
+![デモ「VerticalDividerMiddle」の画面](/images/mui-complete-manual/components/dividers/VerticalDividerMiddle.png =700x)
+
+```tsx:VerticalDividerMiddle.tsx
+import Card from '@mui/material/Card';
+import Divider, { dividerClasses } from '@mui/material/Divider';
+import FormatAlignLeftIcon from '@mui/icons-material/FormatAlignLeft';
+import FormatAlignCenterIcon from '@mui/icons-material/FormatAlignCenter';
+import FormatAlignRightIcon from '@mui/icons-material/FormatAlignRight';
+import FormatBoldIcon from '@mui/icons-material/FormatBold';
+
+export default function VerticalDividerMiddle() {
+  return (
+    <Card
+      variant="outlined"
+      sx={{
+        display: 'flex',
+        color: 'text.secondary',
+        '& svg': {
+          m: 1,
+        },
+        [`& .${dividerClasses.root}`]: {
+          mx: 0.5,
+        },
+      }}
+    >
+      <FormatAlignLeftIcon />
+      <FormatAlignCenterIcon />
+      <FormatAlignRightIcon />
+      <Divider orientation="vertical" variant="middle" flexItem />
+      <FormatBoldIcon />
+    </Card>
+  );
+}
+```
+
+## アクセシビリティ（Accessibility）
+
+Dividerは`<hr>`要素で、暗黙の`separator`のロールを持つため、スクリーンリーダーには「Horizontal Splitter」（`orientation` propを使っている場合はvertical）として読み上げられます。
+
+純粋に見た目のための要素として使う場合は、`aria-hidden="true"`を設定することを勧めます。こうすると、スクリーンリーダーはこの要素を飛ばします。
+
+```js
+<Divider aria-hidden="true" />
+```
+
+文字やチップのようなほかの要素を包むためにDividerを使う場合は、`component` propを使ってレンダーする要素を素の`<div>`に変え、`role="presentation"`を設定することを勧めます。こうすると、中の要素の意味を保ったまま、Divider自体はスクリーンリーダーに読み上げられなくなります。
+
+```js
+<Divider component="div" role="presentation">
+  <Typography>Text element</Typography>
+</Divider>
+```
+
+## 構造（Anatomy）
+
+Dividerコンポーネントは、ルートの`<hr>`でできています。
+
+```html
+<hr class="MuiDivider-root">
+  <!-- Divider children goes here -->
+</hr>
+```
+
+# APIリファレンス
+
+## Avatar API
+
+ReactのAvatarコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Avatar](https://mui.com/material-ui/react-avatar/)
+
+### インポート（Import）
+```jsx
+import Avatar from '@mui/material/Avatar';
+// or
+import { Avatar } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| alt | string | \- | srcまたはsrcSetと組み合わせて、描画するimg要素にalt属性を与えるのに使います。 |
+| children | node | \- | srcが設定されていない場合に、Avatarの中にアイコンや文字の要素を描画するのに使います。要素か、単なる文字列を渡せます。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| sizes | string | \- | img要素のsizes属性です。 |
+| slotProps | { fallback?: func\| object, img?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { fallback?: elementType, img?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| src | string | \- | img要素のsrc属性です。 |
+| srcSet | string | \- | img要素のsrcSet属性です。レスポンシブな画像の表示にはこの属性を使います。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'circular'\| 'rounded'\| 'square'\| string | 'circular' | アバターの形です。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiAvatar`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiAvatar-root | 'div' | ルートのスロットをレンダーするコンポーネントです。 |
+| img | .MuiAvatar-img | 'img' | imgスロットを描画するコンポーネントです。 |
+| fallback | .MuiAvatar-fallback | Person icon | fallbackスロットを描画するコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiAvatar-circular | circular | variant="circular"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiAvatar-colorDefault | colorDefault | srcもsrcSetも無い場合に、ルート要素に適用されるスタイルです。 |
+| .MuiAvatar-rounded | rounded | variant="rounded"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiAvatar-square | square | variant="square"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Avatar/Avatar.js)を見ることを検討してください。
+
+## AvatarGroup API
+
+ReactのAvatarGroupコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Avatar](https://mui.com/material-ui/react-avatar/)
+
+### インポート（Import）
+```jsx
+import AvatarGroup from '@mui/material/AvatarGroup';
+// or
+import { AvatarGroup } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | 重ねて並べるアバターです。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-1)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| max | number | 5 | +xの前に表示するアバターの最大数です。 |
+| renderSurplus | func | \- | extraAvatarsを独自に描画する関数です。シグネチャ:function(surplus: number) => React.ReactNode。surplusは追加のアバターの数です。 |
+| slotProps | { surplus?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { surplus?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| spacing | 'medium'\| 'small'\| number | 'medium' | アバターの間隔です。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| total | number | children.length | アバターの総数です。追加のアバターの数を計算するのに使われます。 |
+| variant | 'circular'\| 'rounded'\| 'square'\| string | 'circular' | 使用するバリアントです。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiAvatarGroup`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| surplus |  | Avatar | 表示しきれないアバターの数を示すアバターを描画するコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiAvatarGroup-avatar | avatar | アバターの各要素に適用されるスタイルです。 |
+| .MuiAvatarGroup-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/AvatarGroup/AvatarGroup.js)を見ることを検討してください。
+
+## Badge API
+
+ReactのBadgeコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Avatar](https://mui.com/material-ui/react-avatar/)
+- [Badge](https://mui.com/material-ui/react-badge/)
+
+### インポート（Import）
+```jsx
+import Badge from '@mui/material/Badge';
+// or
+import { Badge } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| anchorOrigin | { horizontal?: 'left'\| 'right', vertical?: 'bottom'\| 'top' } | { vertical: 'top', horizontal: 'right', } | バッジの位置の基準です。 |
+| badgeContent | node | \- | バッジの中に描画する内容です。 |
+| children | node | \- | バッジは、このノードを基準にして付けられます。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-2)を参照してください。 |
+| color | 'default'\| 'primary'\| 'secondary'\| 'error'\| 'info'\| 'success'\| 'warning'\| string | 'default' | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| invisible | bool | false | trueの場合、バッジを見えなくします。 |
+| max | number | 99 | 表示する数の最大値です。 |
+| overlap | 'circular'\| 'rectangular' | 'rectangular' | バッジが重なる、包まれた要素の形です。 |
+| showZero | bool | false | badgeContentが0のときにバッジを隠すかどうかを決めます。 |
+| slotProps | { badge?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { badge?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'dot'\| 'standard'\| string | 'standard' | 使用するバリアントです。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiBadge`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiBadge-root | span | ルートをレンダーするコンポーネントです。 |
+| badge | .MuiBadge-badge | span | バッジを描画するコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiBadge-anchorOriginBottomLeft | anchorOriginBottomLeft | anchorOrigin={{ 'bottom', 'left' }}の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginBottomLeftCircular | anchorOriginBottomLeftCircular | anchorOrigin={{ 'bottom', 'left' }} overlap="circular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginBottomLeftRectangular | anchorOriginBottomLeftRectangular | anchorOrigin={{ 'bottom', 'left' }} overlap="rectangular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginBottomRight | anchorOriginBottomRight | anchorOrigin={{ 'bottom', 'right' }}の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginBottomRightCircular | anchorOriginBottomRightCircular | anchorOrigin={{ 'bottom', 'right' }} overlap="circular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginBottomRightRectangular | anchorOriginBottomRightRectangular | anchorOrigin={{ 'bottom', 'right' }} overlap="rectangular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginTopLeft | anchorOriginTopLeft | anchorOrigin={{ 'top', 'left' }}の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginTopLeftCircular | anchorOriginTopLeftCircular | anchorOrigin={{ 'top', 'left' }} overlap="circular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginTopLeftRectangular | anchorOriginTopLeftRectangular | anchorOrigin={{ 'top', 'left' }} overlap="rectangular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginTopRight | anchorOriginTopRight | anchorOrigin={{ 'top', 'right' }}の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginTopRightCircular | anchorOriginTopRightCircular | anchorOrigin={{ 'top', 'right' }} overlap="circular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-anchorOriginTopRightRectangular | anchorOriginTopRightRectangular | anchorOrigin={{ 'top', 'right' }} overlap="rectangular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-colorError | colorError | color="error"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-colorInfo | colorInfo | color="info"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-colorPrimary | colorPrimary | color="primary"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-colorSecondary | colorSecondary | color="secondary"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-colorSuccess | colorSuccess | color="success"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-colorWarning | colorWarning | color="warning"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-dot | dot | variant="dot"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-invisible | invisible | invisible={true}の場合に、バッジのspan要素に適用される状態のクラスです。 |
+| .MuiBadge-overlapCircular | overlapCircular | overlap="circular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-overlapRectangular | overlapRectangular | overlap="rectangular"の場合に、バッジのspan要素に適用されるスタイルです。 |
+| .MuiBadge-standard | standard | variant="standard"の場合に、バッジのspan要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Badge/Badge.js)を見ることを検討してください。
+
+## Chip API
+
+ReactのChipコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Chip](#%E3%83%81%E3%83%83%E3%83%97%EF%BC%88chip%EF%BC%89)
+
+### インポート（Import）
+```jsx
+import Chip from '@mui/material/Chip';
+// or
+import { Chip } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+Chipは、連絡先のような複合的なものを小さなブロックで表します。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| avatar | element | \- | 表示するAvatar要素です。 |
+| children | unsupportedProp | \- | このpropには対応していません。子の構造を変える必要がある場合は、component propを使ってください。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-3)を参照してください。 |
+| clickable | bool | \- | trueの場合、onClick propを指定していなくても、チップがクリックできる見た目になり、押すと浮き上がります。falseの場合、onClick propを指定していても、チップはクリックできる見た目になりません。たとえば、component propと組み合わせて、リンクのChipがクリックできることを示すのに使えます。注意: これは見た目を決めるだけで、onClickのイベントには影響しません。 |
+| color | 'default'\| 'primary'\| 'secondary'\| 'error'\| 'info'\| 'success'\| 'warning'\| string | 'default' | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| deleteIcon | element | \- | 既定の削除アイコンの要素を上書きします。onDeleteを指定しているときだけ表示されます。 |
+| disabled | bool | false | trueの場合、コンポーネントは無効になります。 |
+| icon | element | \- | アイコンの要素です。 |
+| label | node | \- | コンポーネントの中身です。 |
+| nativeButton | bool | \- | trueの場合、コンポーネントがネイティブの<button>要素になることを前提にします。省くと、独自のコンポーネントは、いまのラッパーが持つ既定のボタンの意味づけを引き継ぎます。独自のコンポーネントがネイティブの<button>になるときはtrue、ボタン以外の要素になるときはfalseにしてください。 |
+| onDelete | func | \- | 削除アイコンがクリックされたときに呼ばれるコールバックです。指定すると削除アイコンが表示されます。 |
+| size | 'medium'\| 'small'\| string | 'medium' | コンポーネントのサイズです。 |
+| skipFocusWhenDisabled | bool | false | trueの場合、無効になっているチップからフォーカスが外れるようにします。falseの場合、無効になっているチップがフォーカスを受け取れるようにします。 |
+| slotProps | { label?: func\| object, root?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
+| slots | { label?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'filled'\| 'outlined'\| string | 'filled' | 使用するバリアントです。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiChip`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### スロット（Slots）
+| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
+|---|---|---|---|
+| root | .MuiChip-root | div | ルートをレンダーするコンポーネントです。 |
+| label | .MuiChip-label | span | ラベルをレンダーするコンポーネントです。 |
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-focusVisible |  | キーボードでフォーカスされたときに、ルート要素に適用される状態のクラスです。 |
+| .MuiChip-avatar | avatar | アバターの要素に適用されるスタイルです。 |
+| .MuiChip-clickable | clickable | onClickが定義されているか、clickable={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-colorDefault | colorDefault | color="default"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-colorError | colorError | color="error"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-colorInfo | colorInfo | color="info"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-colorPrimary | colorPrimary | color="primary"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-colorSecondary | colorSecondary | color="secondary"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-colorSuccess | colorSuccess | color="success"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-colorWarning | colorWarning | color="warning"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-deletable | deletable | onDeleteが定義されている場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-deleteIcon | deleteIcon | deleteIcon要素に適用されるスタイルです。 |
+| .MuiChip-filled | filled | variant="filled"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-icon | icon | アイコンの要素に適用されるスタイルです。 |
+| .MuiChip-outlined | outlined | variant="outlined"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-sizeMedium | sizeMedium | size="medium"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiChip-sizeSmall | sizeSmall | size="small"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Chip/Chip.js)を見ることを検討してください。

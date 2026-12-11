@@ -1,322 +1,1064 @@
 ---
-title: "部品：Text Field・Textarea Autosize（2/8）複数行（Multiline）"
+title: "部品：Text Field・Textarea Autosize（2/3）"
 ---
 
 :::message
-この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので8章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
 - [Text Field](https://mui.com/material-ui/react-text-field/)
+- [Textarea Autosize](https://mui.com/material-ui/react-textarea-autosize/)
+- [FilledInput API](https://mui.com/material-ui/api/filled-input/)
+- [FormControl API](https://mui.com/material-ui/api/form-control/)
+- [FormHelperText API](https://mui.com/material-ui/api/form-helper-text/)
+- [Input API](https://mui.com/material-ui/api/input/)
+- [InputAdornment API](https://mui.com/material-ui/api/input-adornment/)
 
-デモには、公式のコードを既定のテーマで描いた見本を載せています。見本は見た目を確かめるためのもので、押しても開いたり切り替わったりしません（Zennの埋め込みではJavaScriptが動かないためです）。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
 
-## 複数行（Multiline）
+### テーマのスタイルの上書きのAPIを使う（Using the theme style overrides API）
 
-`multiline` propを付けると、テキストフィールドは[Textarea Autosize](https://mui.com/material-ui/react-textarea-autosize/)の要素に変わります。`rows` propを設定しない限り、テキストフィールドの高さは内容に合わせて動的に変わります。`minRows`と`maxRows`のpropsで、高さの範囲を決められます。
+`styleOverrides`のキーを使うと、Material UIがDOMに入れるどのスタイルでも変えられます。詳しくは[テーマのスタイルの上書き](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)のドキュメントを見てください。
 
-デモ「MultilineTextFields」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#multiline)）
+デモ「CustomizedInputsStyleOverrides」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#using-the-theme-style-overrides-api)）
 
-```html-embed
-<div class="mui-demo"><div class="x0" novalidate=""><div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root x2" data-shrink="false" for="outlined-multiline-flexible" id="outlined-multiline-flexible-label">Multiline</label><div class="MuiInputBase-formControl x3"><div aria-invalid="false" id="outlined-multiline-flexible" class="x4" style="height: 23px; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word;"></div><fieldset aria-hidden="true" class="x5"><legend class="x6"><span>Multiline</span></legend></fieldset></div></div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root x2" data-shrink="false" for="outlined-textarea" id="outlined-textarea-label">Multiline Placeholder</label><div class="MuiInputBase-formControl x3"><div aria-invalid="false" id="outlined-textarea" class="x4" style="height: 23px; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word;"></div><fieldset aria-hidden="true" class="x5"><legend class="x6"><span>Multiline Placeholder</span></legend></fieldset></div></div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root x7" data-shrink="true" for="outlined-multiline-static" id="outlined-multiline-static-label">Multiline</label><div class="MuiInputBase-formControl x3"><div aria-invalid="false" id="outlined-multiline-static" class="x4" style="height: 92px; white-space: pre-wrap; overflow: auto; overflow-wrap: break-word;">Default Value</div><fieldset aria-hidden="true" class="x5"><legend class="x8"><span>Multiline</span></legend></fieldset></div></div></div><div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root x9" data-shrink="false" for="filled-multiline-flexible" id="filled-multiline-flexible-label">Multiline</label><div class="MuiInputBase-formControl xa"><div aria-invalid="false" id="filled-multiline-flexible" class="xb" style="height: 23px; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word;"></div></div></div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root x9" data-shrink="false" for="filled-textarea" id="filled-textarea-label">Multiline Placeholder</label><div class="MuiInputBase-formControl xa"><div aria-invalid="false" id="filled-textarea" class="xb" style="height: 23px; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word;"></div></div></div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root xc" data-shrink="true" for="filled-multiline-static" id="filled-multiline-static-label">Multiline</label><div class="MuiInputBase-formControl xa"><div aria-invalid="false" id="filled-multiline-static" class="xb" style="height: 92px; white-space: pre-wrap; overflow: auto; overflow-wrap: break-word;">Default Value</div></div></div></div><div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root xd" data-shrink="false" for="standard-multiline-flexible" id="standard-multiline-flexible-label">Multiline</label><div class="MuiInputBase-formControl xe"><div aria-invalid="false" id="standard-multiline-flexible" class="xf" style="height: 23px; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word;"></div></div></div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root xd" data-shrink="false" for="standard-textarea" id="standard-textarea-label">Multiline Placeholder</label><div class="MuiInputBase-formControl xe"><div aria-invalid="false" id="standard-textarea" class="xf" style="height: 23px; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word;"></div></div></div><div class="MuiTextField-root x1"><label class="MuiInputLabel-root MuiInputLabel-root xg" data-shrink="true" for="standard-multiline-static" id="standard-multiline-static-label">Multiline</label><div class="MuiInputBase-formControl xe"><div aria-invalid="false" id="standard-multiline-static" class="xf" style="height: 92px; white-space: pre-wrap; overflow: auto; overflow-wrap: break-word;">Default Value</div></div></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-FilledInput-bg:rgba(0,0,0,0.06);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;--mui-opacity-inputUnderline:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-FilledInput-bg:rgba(255,255,255,0.09);--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;--mui-opacity-inputUnderline:0.7;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x1{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xd,.x2,.x9,.xg,.x7,.xc{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1)}.x2{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px)}.x9{z-index:1;transform:translate(12px,16px) scale(1);max-width:calc(100% - 24px)}.xg,.x7,.xc{transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%}.x7{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.xc{z-index:1;transform:translate(12px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(12px,7px) scale(0.75);max-width:calc(133% - 24px)}.xe,.x3,.xa{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;padding:4px 0 5px;position:relative}.x3{border-radius:var(--mui-shape-borderRadius);padding:16.5px 14px}.xa{background-color:var(--mui-palette-FilledInput-bg);border-top-left-radius:var(--mui-shape-borderRadius);border-top-right-radius:var(--mui-shape-borderRadius);padding:25px 12px 8px}.xf,.x4,.xb{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;height:auto;resize:none;padding:0;padding-top:0}.x4{padding:16.5px 14px;padding:0}.xb{padding-top:25px;padding-right:12px;padding-bottom:8px;padding-left:12px;padding-top:0;padding-bottom:0;padding-left:0;padding-right:0}.x5{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.x6,.x8{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap}.x8{max-width:100%}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0 .MuiTextField-root{margin:var(--mui-spacing);width:25ch}.x4::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x4:invalid{box-shadow:none}.x4::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x4::-webkit-input-placeholder{opacity:0!important}.x4:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x4:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x4:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x6>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.x8>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}.xa::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.xa::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.xa::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xb::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xb:invalid{box-shadow:none}.xb::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xb::-webkit-input-placeholder{opacity:0!important}.xb:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xb:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .xb:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}label+.xe,.MuiInputLabel-root+.xe{margin-top:16px}.xe::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.xe::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.xe::after{border-bottom:2px solid var(--mui-palette-primary-main)}.xf::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.xf:invalid{box-shadow:none}.xf::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .xf::-webkit-input-placeholder{opacity:0!important}.xf:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}</style>
+![デモ「CustomizedInputsStyleOverrides」の画面](/images/mui-complete-manual/components/text-fields/CustomizedInputsStyleOverrides.png =700x)
+
+```tsx
+<ThemeProvider theme={customTheme(outerTheme)}>
+  <TextField label="Outlined" />
+  <TextField label="Filled" variant="filled" />
+  <TextField label="Standard" variant="standard" />
+</ThemeProvider>
 ```
 
-:::details MultilineTextFields.tsx（コード、83行）
-```tsx:MultilineTextFields.tsx
-import Box from '@mui/material/Box';
+:::details CustomizedInputsStyleOverrides.tsx（コードの全体、90行）
+```tsx:CustomizedInputsStyleOverrides.tsx
 import TextField from '@mui/material/TextField';
+import { outlinedInputClasses } from '@mui/material/OutlinedInput';
+import Box from '@mui/material/Box';
+import type { Theme } from '@mui/material/styles';
+import { ThemeProvider, useTheme } from '@mui/material/styles';
 
-export default function MultilineTextFields() {
+const customTheme = (outerTheme: Theme): Theme => ({
+  ...outerTheme,
+  components: {
+    ...outerTheme.components,
+    MuiTextField: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          '--TextField-brandBorderColor': '#E0E3E7',
+          '--TextField-brandBorderHoverColor': '#B2BAC2',
+          '--TextField-brandBorderFocusedColor': '#6F7E8C',
+          ...theme.applyStyles('dark', {
+            '--TextField-brandBorderColor': '#6F7E8C',
+            '--TextField-brandBorderHoverColor': '#B2BAC2',
+            '--TextField-brandBorderFocusedColor': '#E0E3E7',
+          }),
+          '& label.Mui-focused': {
+            color: 'var(--TextField-brandBorderFocusedColor)',
+          },
+        }),
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        notchedOutline: {
+          borderColor: 'var(--TextField-brandBorderColor)',
+        },
+        root: {
+          [`&:hover .${outlinedInputClasses.notchedOutline}`]: {
+            borderColor: 'var(--TextField-brandBorderHoverColor)',
+          },
+          [`&.Mui-focused .${outlinedInputClasses.notchedOutline}`]: {
+            borderColor: 'var(--TextField-brandBorderFocusedColor)',
+          },
+        },
+      },
+    },
+    MuiFilledInput: {
+      styleOverrides: {
+        root: {
+          '&::before, &::after': {
+            borderBottom: '2px solid var(--TextField-brandBorderColor)',
+          },
+          '&:hover:not(.Mui-disabled, .Mui-error):before': {
+            borderBottom: '2px solid var(--TextField-brandBorderHoverColor)',
+          },
+          '&.Mui-focused:after': {
+            borderBottom: '2px solid var(--TextField-brandBorderFocusedColor)',
+          },
+        },
+      },
+    },
+    MuiInput: {
+      styleOverrides: {
+        root: {
+          '&::before': {
+            borderBottom: '2px solid var(--TextField-brandBorderColor)',
+          },
+          '&:hover:not(.Mui-disabled, .Mui-error):before': {
+            borderBottom: '2px solid var(--TextField-brandBorderHoverColor)',
+          },
+          '&.Mui-focused:after': {
+            borderBottom: '2px solid var(--TextField-brandBorderFocusedColor)',
+          },
+        },
+      },
+    },
+  },
+});
+
+export default function CustomizedInputsStyleOverrides() {
+  const outerTheme = useTheme();
+
   return (
     <Box
-      component="form"
-      sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }}
-      noValidate
-      autoComplete="off"
+      sx={{ display: 'grid', gridTemplateColumns: { sm: '1fr 1fr 1fr' }, gap: 2 }}
     >
-      <div>
-        <TextField
-          id="outlined-multiline-flexible"
-          label="Multiline"
-          multiline
-          maxRows={4}
-        />
-        <TextField
-          id="outlined-textarea"
-          label="Multiline Placeholder"
-          placeholder="Placeholder"
-          multiline
-        />
-        <TextField
-          id="outlined-multiline-static"
-          label="Multiline"
-          multiline
-          rows={4}
-          defaultValue="Default Value"
-        />
-      </div>
-      <div>
-        <TextField
-          id="filled-multiline-flexible"
-          label="Multiline"
-          multiline
-          maxRows={4}
-          variant="filled"
-        />
-        <TextField
-          id="filled-textarea"
-          label="Multiline Placeholder"
-          placeholder="Placeholder"
-          multiline
-          variant="filled"
-        />
-        <TextField
-          id="filled-multiline-static"
-          label="Multiline"
-          multiline
-          rows={4}
-          defaultValue="Default Value"
-          variant="filled"
-        />
-      </div>
-      <div>
-        <TextField
-          id="standard-multiline-flexible"
-          label="Multiline"
-          multiline
-          maxRows={4}
-          variant="standard"
-        />
-        <TextField
-          id="standard-textarea"
-          label="Multiline Placeholder"
-          placeholder="Placeholder"
-          multiline
-          variant="standard"
-        />
-        <TextField
-          id="standard-multiline-static"
-          label="Multiline"
-          multiline
-          rows={4}
-          defaultValue="Default Value"
-          variant="standard"
-        />
-      </div>
+      <ThemeProvider theme={customTheme(outerTheme)}>
+        <TextField label="Outlined" />
+        <TextField label="Filled" variant="filled" />
+        <TextField label="Standard" variant="standard" />
+      </ThemeProvider>
     </Box>
   );
 }
 ```
 :::
 
-## 選択式（Select）
+カスタマイズはCSSだけにとどまりません。コンポーネントを組み合わせて独自のコンポーネントを作り、アプリに独自の印象を持たせられます。次の例は、Googleマップを参考にして[`InputBase`](https://mui.com/material-ui/api/input-base/)コンポーネントで作ったものです。
 
-`select` propを付けると、テキストフィールドは内部で[Select](https://mui.com/material-ui/react-select/)コンポーネントを使います。
+デモ「CustomizedInputBase」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#using-the-theme-style-overrides-api)）
 
-デモ「SelectTextFields」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#select)）
+![デモ「CustomizedInputBase」の画面](/images/mui-complete-manual/components/text-fields/CustomizedInputBase.png =700x)
 
-```html-embed
-<div class="mui-demo"><div class="x6" novalidate=""><div><div class="MuiTextField-root x7"><div class="MuiInputLabel-root MuiInputLabel-root xi" data-shrink="true" id="outlined-select-currency-label">Select</div><div class="MuiInputBase-root MuiInputBase-formControl x8"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="outlined-select-currency-label" aria-describedby="outlined-select-currency-helper-text" id="outlined-select-currency" class="MuiSelect-select x0">€</div><svg class="x9" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><fieldset aria-hidden="true" class="xa"><legend class="xj"><span>Select</span></legend></fieldset></div><p class="xb" id="outlined-select-currency-helper-text">Please select your currency</p></div><div class="MuiTextField-root x7"><label class="MuiInputLabel-root MuiInputLabel-root xi" data-shrink="true" for="outlined-select-currency-native" id="outlined-select-currency-native-label">Native select</label><div class="MuiInputBase-root MuiInputBase-formControl x8"><span class="x1" aria-invalid="false" aria-describedby="outlined-select-currency-native-helper-text" id="outlined-select-currency-native" style="white-space: nowrap; align-items: center; overflow: hidden;">€</span><svg class="xc" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg><fieldset aria-hidden="true" class="xa"><legend class="xj"><span>Native select</span></legend></fieldset></div><p class="xb" id="outlined-select-currency-native-helper-text">Please select your currency</p></div></div><div><div class="MuiTextField-root x7"><div class="MuiInputLabel-root MuiInputLabel-root xk" data-shrink="true" id="filled-select-currency-label">Select</div><div class="MuiInputBase-root MuiInputBase-formControl xd"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="filled-select-currency-label" aria-describedby="filled-select-currency-helper-text" id="filled-select-currency" class="MuiSelect-select x2">€</div><svg class="x9" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="xb" id="filled-select-currency-helper-text">Please select your currency</p></div><div class="MuiTextField-root x7"><label class="MuiInputLabel-root MuiInputLabel-root xk" data-shrink="true" for="filled-select-currency-native" id="filled-select-currency-native-label">Native select</label><div class="MuiInputBase-root MuiInputBase-formControl xd"><span class="x3" aria-invalid="false" aria-describedby="filled-select-currency-native-helper-text" id="filled-select-currency-native" style="white-space: nowrap; align-items: center; overflow: hidden;">€</span><svg class="xc" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="xb" id="filled-select-currency-native-helper-text">Please select your currency</p></div></div><div><div class="MuiTextField-root x7"><div class="MuiInputLabel-root MuiInputLabel-root xl" data-shrink="true" id="standard-select-currency-label">Select</div><div class="MuiInputBase-root MuiInputBase-formControl xe"><div tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="standard-select-currency-label" aria-describedby="standard-select-currency-helper-text" id="standard-select-currency" class="MuiSelect-select x4">€</div><svg class="xf" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="xg" id="standard-select-currency-helper-text">Please select your currency</p></div><div class="MuiTextField-root x7"><label class="MuiInputLabel-root MuiInputLabel-root xl" data-shrink="true" for="standard-select-currency-native" id="standard-select-currency-native-label">Native select</label><div class="MuiInputBase-root MuiInputBase-formControl xe"><span class="x5" aria-invalid="false" aria-describedby="standard-select-currency-native-helper-text" id="standard-select-currency-native" style="white-space: nowrap; align-items: center; overflow: hidden;">€</span><svg class="xh" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"></path></svg></div><p class="xg" id="standard-select-currency-native-helper-text">Please select your currency</p></div></div></div></div><style>:root{--mui-spacing:8px;--mui-shape-borderRadius:4px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-paper:#fff;--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-palette-FilledInput-bg:rgba(0,0,0,0.06);--mui-palette-Input-autofillWebkitBoxShadow:none;--mui-opacity-inputPlaceholder:0.42;--mui-opacity-inputUnderline:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-paper:#121212;--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-palette-FilledInput-bg:rgba(255,255,255,0.09);--mui-palette-Input-autofillWebkitBoxShadow:0 0 0 100px #266798 inset;--mui-opacity-inputPlaceholder:0.5;--mui-opacity-inputUnderline:0.7;color-scheme:dark}.MuiInputBase-root:has(> .x0){--_endAdornment:0px}.MuiInputBase-root:has(> .x0){--_caret:32px}.MuiInputBase-root:has(> .x0 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x1){--_endAdornment:0px}.MuiInputBase-root:has(> .x1){--_caret:32px}.MuiInputBase-root:has(> .x1 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x2){--_endAdornment:0px}.MuiInputBase-root:has(> .x2){--_caret:32px}.MuiInputBase-root:has(> .x2 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x3){--_endAdornment:0px}.MuiInputBase-root:has(> .x3){--_caret:32px}.MuiInputBase-root:has(> .x3 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x4){--_endAdornment:0px}.MuiInputBase-root:has(> .x4){--_caret:24px}.MuiInputBase-root:has(> .x4 ~ .MuiInputAdornment-root){--_endAdornment:28px}.MuiInputBase-root:has(> .x5){--_endAdornment:0px}.MuiInputBase-root:has(> .x5){--_caret:24px}.MuiInputBase-root:has(> .x5 ~ .MuiInputAdornment-root){--_endAdornment:28px}.mui-demo{justify-content:center;padding:24px;display:flex}.x7{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xe,.x8,.xd{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative}.x8{border-radius:var(--mui-shape-borderRadius)}.xd{background-color:var(--mui-palette-FilledInput-bg);border-top-left-radius:var(--mui-shape-borderRadius);border-top-right-radius:var(--mui-shape-borderRadius)}.x0,.x1,.x4,.x5,.x2,.x3{-moz-appearance:none;-webkit-appearance:none;border-radius:0}.x0,.x1{border-radius:var(--mui-shape-borderRadius);font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms;padding:16.5px 14px}.x4,.x5,.x2,.x3{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}.x2,.x3{padding-top:25px;padding-right:12px;padding-bottom:8px;padding-left:12px}.xf,.xh,.x9,.xc{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem;position:absolute;right:0;top:calc(50% - .5em);color:var(--mui-palette-action-active)}.x9,.xc{right:7px}.xa{text-align:left;position:absolute;bottom:0;right:0;top:-5px;left:0;margin:0;padding:0 8px;border-radius:inherit;border-style:solid;border-width:1px;overflow:hidden;min-width:0%;border-color:rgba(var(--mui-palette-common-onBackgroundChannel) / 0.23)}.xg,.xb,.xl,.xi,.xk{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400}.xg,.xb{font-size:0.75rem;line-height:1.66;letter-spacing:0.03333em;text-align:left;margin-top:3px;margin-right:0;margin-bottom:0;margin-left:0}.xb{margin-left:14px;margin-right:14px}.xl,.xi,.xk{font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1);transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%}.xi{z-index:1;transform:translate(14px,16px) scale(1);max-width:calc(100% - 24px);max-width:calc(133% - 32px);transform:translate(14px,-9px) scale(0.75)}.xk{z-index:1;transform:translate(12px,16px) scale(1);max-width:calc(100% - 24px);transform:translate(12px,7px) scale(0.75);max-width:calc(133% - 24px)}.xj{float:unset;width:auto;overflow:hidden;display:block;padding:0;height:11px;font-size:0.75em;visibility:hidden;max-width:0.01px;white-space:nowrap;max-width:100%}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x6 .MuiTextField-root{margin:var(--mui-spacing);width:25ch}.x0[multiple]{height:auto}.x0:not([multiple]) option,.x0:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x0.x0.x0{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x0.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x0::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x0:invalid{box-shadow:none}.x0::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x0::-webkit-input-placeholder{opacity:0!important}.x0:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x0:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x0:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x1[multiple]{height:auto}.x1:not([multiple]) option,.x1:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x1.x1.x1{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x1::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x1:invalid{box-shadow:none}.x1::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x1::-webkit-input-placeholder{opacity:0!important}.x1:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x1:-webkit-autofill{border-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x1:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.xd::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.xd::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.xd::after{border-bottom:2px solid var(--mui-palette-primary-main)}.x2[multiple]{height:auto}.x2:not([multiple]) option,.x2:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x2.x2.x2{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x2.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x2::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x2:invalid{box-shadow:none}.x2::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x2::-webkit-input-placeholder{opacity:0!important}.x2:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x2:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x2:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}.x3[multiple]{height:auto}.x3:not([multiple]) option,.x3:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x3.x3.x3{padding-right:calc(var(--_caret,32px) + var(--_endAdornment,0px))}.x3::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x3:invalid{box-shadow:none}.x3::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x3::-webkit-input-placeholder{opacity:0!important}.x3:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x3:-webkit-autofill{border-top-left-radius:inherit;border-top-right-radius:inherit;-webkit-box-shadow:var(--mui-palette-Input-autofillWebkitBoxShadow)}*:where([data-theme="dark"]) .x3:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff}label+.xe,.MuiInputLabel-root+.xe{margin-top:16px}.xe::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.xe::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.xe::after{border-bottom:2px solid var(--mui-palette-primary-main)}.x4[multiple]{height:auto}.x4:not([multiple]) option,.x4:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x4.x4.x4{padding-right:calc(var(--_caret,24px) + var(--_endAdornment,0px));min-width:16px}.x4.MuiSelect-select{height:auto;min-height:1.4375em;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.x4::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x4:invalid{box-shadow:none}.x4::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x4::-webkit-input-placeholder{opacity:0!important}.x4:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.x5[multiple]{height:auto}.x5:not([multiple]) option,.x5:not([multiple]) optgroup{background-color:var(--mui-palette-background-paper)}.x5.x5.x5{padding-right:calc(var(--_caret,24px) + var(--_endAdornment,0px));min-width:16px}.x5::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x5:invalid{box-shadow:none}.x5::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x5::-webkit-input-placeholder{opacity:0!important}.x5:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}.xj>span{padding-left:5px;padding-right:5px;display:inline-block;opacity:0;visibility:visible}</style>
-```
+```tsx:CustomizedInputBase.tsx
+import Paper from '@mui/material/Paper';
+import InputBase from '@mui/material/InputBase';
+import Divider from '@mui/material/Divider';
+import IconButton from '@mui/material/IconButton';
+import MenuIcon from '@mui/icons-material/Menu';
+import SearchIcon from '@mui/icons-material/Search';
+import DirectionsIcon from '@mui/icons-material/Directions';
 
-:::details SelectTextFields.tsx（コード、137行）
-```tsx:SelectTextFields.tsx
-import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
-import MenuItem from '@mui/material/MenuItem';
-
-const currencies = [
-  {
-    value: 'USD',
-    label: '$',
-  },
-  {
-    value: 'EUR',
-    label: '€',
-  },
-  {
-    value: 'BTC',
-    label: '฿',
-  },
-  {
-    value: 'JPY',
-    label: '¥',
-  },
-];
-
-export default function SelectTextFields() {
+export default function CustomizedInputBase() {
   return (
-    <Box
+    <Paper
       component="form"
-      sx={{ '& .MuiTextField-root': { m: 1, width: '25ch' } }}
-      noValidate
-      autoComplete="off"
+      sx={{ p: '2px 4px', display: 'flex', alignItems: 'center', width: 400 }}
     >
-      <div>
-        <TextField
-          id="outlined-select-currency"
-          select
-          label="Select"
-          defaultValue="EUR"
-          helperText="Please select your currency"
-        >
-          {currencies.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </TextField>
-        <TextField
-          id="outlined-select-currency-native"
-          select
-          label="Native select"
-          defaultValue="EUR"
-          slotProps={{
-            select: {
-              native: true,
-            },
-          }}
-          helperText="Please select your currency"
-        >
-          {currencies.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </TextField>
-      </div>
-      <div>
-        <TextField
-          id="filled-select-currency"
-          select
-          label="Select"
-          defaultValue="EUR"
-          helperText="Please select your currency"
-          variant="filled"
-        >
-          {currencies.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </TextField>
-        <TextField
-          id="filled-select-currency-native"
-          select
-          label="Native select"
-          defaultValue="EUR"
-          slotProps={{
-            select: {
-              native: true,
-            },
-          }}
-          helperText="Please select your currency"
-          variant="filled"
-        >
-          {currencies.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </TextField>
-      </div>
-      <div>
-        <TextField
-          id="standard-select-currency"
-          select
-          label="Select"
-          defaultValue="EUR"
-          helperText="Please select your currency"
-          variant="standard"
-        >
-          {currencies.map((option) => (
-            <MenuItem key={option.value} value={option.value}>
-              {option.label}
-            </MenuItem>
-          ))}
-        </TextField>
-        <TextField
-          id="standard-select-currency-native"
-          select
-          label="Native select"
-          defaultValue="EUR"
-          slotProps={{
-            select: {
-              native: true,
-            },
-          }}
-          helperText="Please select your currency"
-          variant="standard"
-        >
-          {currencies.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </TextField>
-      </div>
-    </Box>
+      <IconButton sx={{ p: '10px' }} aria-label="menu">
+        <MenuIcon />
+      </IconButton>
+      <InputBase
+        sx={{ ml: 1, flex: 1 }}
+        placeholder="Search Google Maps"
+        inputProps={{ 'aria-label': 'search google maps' }}
+      />
+      <IconButton type="button" sx={{ p: '10px' }} aria-label="search">
+        <SearchIcon />
+      </IconButton>
+      <Divider sx={{ height: 28, m: 0.5 }} orientation="vertical" />
+      <IconButton color="primary" sx={{ p: '10px' }} aria-label="directions">
+        <DirectionsIcon />
+      </IconButton>
+    </Paper>
   );
 }
 ```
-:::
 
-## アイコン（Icons）
+### 自動入力のスタイル（Autofill styles）
 
-テキストフィールドにアイコンを表示する方法はいくつかあります。
+ブラウザーが入力欄を自動入力すると、ブラウザーは入力欄に独自の背景色を塗ります。outlinedとfilledのバリアントでは、内側の`box-shadow`でこの背景色を覆えます。この`box-shadow`は、配色ごとにテーマのトークン`palette.Input.autofillWebkitBoxShadow`で設定します。既定では、ライトの配色では`none`（ブラウザーの色がそのまま見える）、ダークの配色では`0 0 0 100px #266798 inset`です。
 
-デモ「InputWithIcon」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#icons)）
+このトークンは、[CSSテーマ変数](https://mui.com/material-ui/customization/css-theme-variables/overview/)を有効にしたときだけ適用されます。
 
-```html-embed
-<div class="mui-demo"><div class="x0"><div class="x1"><label class="MuiInputLabel-root MuiInputLabel-root x2" data-shrink="true" for="_r_1_-input">With a start adornment</label><div class="MuiInputBase-formControl x3"><div class="x4"><span aria-hidden="true">​</span><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6m0 14c-2.03 0-4.43-.82-6.14-2.88C7.55 15.8 9.68 15 12 15s4.45.8 6.14 2.12C16.43 19.18 14.03 20 12 20"></path></svg></div><span aria-invalid="false" id="_r_1_-input" class="x6" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span></div></div><div class="x7"><label class="MuiInputLabel-root MuiInputLabel-root x2" data-shrink="true" for="_r_2_-input" id="_r_2_-input-label">TextField</label><div class="MuiInputBase-formControl x3"><div class="x4"><span aria-hidden="true">​</span><svg class="x5" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6m0 14c-2.03 0-4.43-.82-6.14-2.88C7.55 15.8 9.68 15 12 15s4.45.8 6.14 2.12C16.43 19.18 14.03 20 12 20"></path></svg></div><span aria-invalid="false" id="_r_2_-input" class="x6" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span></div></div><div class="x8"><svg class="x9" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6m0 14c-2.03 0-4.43-.82-6.14-2.88C7.55 15.8 9.68 15 12 15s4.45.8 6.14 2.12C16.43 19.18 14.03 20 12 20"></path></svg><div class="x7"><label class="MuiInputLabel-root MuiInputLabel-root xa" data-shrink="false" for="_r_3_-input" id="_r_3_-input-label">With sx</label><div class="MuiInputBase-formControl x3"><span aria-invalid="false" id="_r_3_-input" class="x6" style="overflow: hidden; white-space: nowrap; width: 166px; max-width: 100%;"></span></div></div></div></div></div><style>:root{--mui-spacing:8px}:root,[data-theme="light"]{--mui-palette-common-onBackgroundChannel:0 0 0;--mui-palette-primary-main:#1976d2;--mui-palette-text-primary:rgba(0,0,0,0.87);--mui-palette-text-secondary:rgba(0,0,0,0.6);--mui-palette-background-default:#fff;--mui-palette-action-active:rgba(0,0,0,0.54);--mui-opacity-inputPlaceholder:0.42;--mui-opacity-inputUnderline:0.42;color-scheme:light}[data-theme="dark"]{--mui-palette-common-onBackgroundChannel:255 255 255;--mui-palette-primary-main:#90caf9;--mui-palette-text-primary:#fff;--mui-palette-text-secondary:rgba(255,255,255,0.7);--mui-palette-background-default:#121212;--mui-palette-action-active:#fff;--mui-opacity-inputPlaceholder:0.5;--mui-opacity-inputUnderline:0.7;color-scheme:dark}.mui-demo{justify-content:center;padding:24px;display:flex}.x1,.x7{display:inline-flex;flex-direction:column;position:relative;min-width:0;padding:0;margin:0;border:0;vertical-align:top}.xa,.x2{color:var(--mui-palette-text-secondary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;padding:0;position:relative;display:block;transform-origin:top left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;position:absolute;left:0;top:0;transform:translate(0,20px) scale(1)}.x2{transform:translate(0,-1.5px) scale(0.75);transform-origin:top left;max-width:133%}.x3{font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.4375em;letter-spacing:0.00938em;color:var(--mui-palette-text-primary);box-sizing:border-box;position:relative;display:inline-flex;align-items:center;position:relative}.x4,.x8{display:flex}.x4{max-height:2em;align-items:center;white-space:nowrap;color:var(--mui-palette-action-active);margin-right:8px}.x8{align-items:flex-end}.x5,.x9{width:1em;height:1em;display:inline-block;flex-shrink:0;fill:currentColor;font-size:1.5rem}.x9{color:var(--mui-palette-action-active);margin-right:var(--mui-spacing);margin-top:calc(0.5 * var(--mui-spacing));margin-bottom:calc(0.5 * var(--mui-spacing))}.x6{font:inherit;letter-spacing:inherit;color:currentColor;padding:4px 0 5px;border:0;box-sizing:content-box;background:none;height:1.4375em;margin:0;display:block;min-width:0;width:100%;animation-name:mui-auto-fill-cancel;animation-duration:10ms}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}*,*::before,*::after{box-sizing:inherit}strong,b{font-weight:700}body{margin:0;color:var(--mui-palette-text-primary);font-family:"Roboto","Helvetica","Arial",sans-serif;font-weight:400;font-size:1rem;line-height:1.5;letter-spacing:0.00938em;background-color:var(--mui-palette-background-default)}body::backdrop{background-color:var(--mui-palette-background-default)}.x0>:not(style){margin:var(--mui-spacing)}label+.x3,.MuiInputLabel-root+.x3{margin-top:16px}.x3::after{left:0;bottom:0;content:"";position:absolute;right:0;transform:scaleX(0)}.x3::before{border-bottom:1px solid rgba(var(--mui-palette-common-onBackgroundChannel) / calc(var(--mui-opacity-inputUnderline)));left:0;bottom:0;content:"";position:absolute;right:0}.x3::after{border-bottom:2px solid var(--mui-palette-primary-main)}.x6::-webkit-input-placeholder{color:currentColor;opacity:var(--mui-opacity-inputPlaceholder)}.x6:invalid{box-shadow:none}.x6::-webkit-search-decoration{-webkit-appearance:none}label[data-shrink=false]+.MuiInputBase-formControl .x6::-webkit-input-placeholder{opacity:0!important}.x6:-webkit-autofill{animation-duration:5000s;animation-name:mui-auto-fill}</style>
+```js
+const theme = createTheme({
+  cssVariables: true,
+  colorSchemes: {
+    light: {
+      palette: {
+        Input: { autofillWebkitBoxShadow: '0 0 0 100px #e8f0fe inset' },
+      },
+    },
+    dark: {
+      palette: {
+        Input: { autofillWebkitBoxShadow: '0 0 0 100px #1e3a5f inset' },
+      },
+    },
+  },
+});
 ```
 
-```tsx:InputWithIcon.tsx
+このトークンは文字の色には影響しません。ダークの配色では、自動入力された文字とキャレットは白のままです。
+
+着想を得たい場合は、[MUI Treasuryのカスタマイズの例](https://mui-treasury.com/primitive/text-field)を見てください。
+
+## `useFormControl`
+
+高度なカスタマイズのために、`useFormControl()`フックが公開されています。このフックは、親の`FormControl`コンポーネントのコンテキストの値を返します。
+
+API
+
+```jsx
+import { useFormControl } from '@mui/material/FormControl';
+```
+
+戻り値
+
+`value`（object）
+
+- `value.adornedStart`（bool）：子の`Input`または`Select`コンポーネントに、先頭の装飾があるかどうかを示します。
+- `value.setAdornedStart`（func）：状態の値`adornedStart`を設定する関数です。
+- `value.color`（string）：使われているテーマの色です。`FormControl`の`color` propから引き継ぎます。
+- `value.disabled`（bool）：コンポーネントが無効の状態で表示されているかどうかを示します。`FormControl`の`disabled` propから引き継ぎます。
+- `value.error`（bool）：コンポーネントがエラーの状態で表示されているかどうかを示します。`FormControl`の`error` propから引き継ぎます。
+- `value.filled`（bool）：入力欄に値が入っているかどうかを示します。
+- `value.focused`（bool）：コンポーネントとその子がフォーカスされた状態で表示されているかどうかを示します。
+- `value.fullWidth`（bool）：コンポーネントがコンテナの幅いっぱいに広がっているかどうかを示します。`FormControl`の`fullWidth` propから引き継ぎます。
+- `value.hiddenLabel`（bool）：ラベルが隠されているかどうかを示します。`FormControl`の`hiddenLabel` propから引き継ぎます。
+- `value.required`（bool）：ラベルが、入力が必須であることを示しているかどうかを示します。`FormControl`の`required` propから引き継ぎます。
+- `value.size`（string）：コンポーネントの大きさです。`FormControl`の`size` propから引き継ぎます。
+- `value.variant`（string）：`FormControl`コンポーネントとその子で使われているバリアントです。`FormControl`の`variant` propから引き継ぎます。
+- `value.onBlur`（func）：入力欄からフォーカスが外れたときに呼びます。
+- `value.onFocus`（func）：入力欄にフォーカスが当たったときに呼びます。
+- `value.onEmpty`（func）：入力欄が空になったときに呼びます。
+- `value.onFilled`（func）：入力欄に値が入ったときに呼びます。
+
+例
+
+デモ「UseFormControl」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#useformcontrol)）
+
+![デモ「UseFormControl」の画面](/images/mui-complete-manual/components/text-fields/UseFormControl.png =700x)
+
+```tsx
+<form noValidate autoComplete="off">
+  <FormControl sx={{ width: '25ch' }}>
+    <OutlinedInput placeholder="Please enter text" />
+    <MyFormHelperText />
+  </FormControl>
+</form>
+```
+
+:::details UseFormControl.tsx（コードの全体、29行）
+```tsx:UseFormControl.tsx
 import * as React from 'react';
+import FormControl, { useFormControl } from '@mui/material/FormControl';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import FormHelperText from '@mui/material/FormHelperText';
+
+function MyFormHelperText() {
+  const { focused } = useFormControl() || {};
+
+  const helperText = React.useMemo(() => {
+    if (focused) {
+      return 'This field is being focused';
+    }
+
+    return 'Helper text';
+  }, [focused]);
+
+  return <FormHelperText>{helperText}</FormHelperText>;
+}
+
+export default function UseFormControl() {
+  return (
+    <form noValidate autoComplete="off">
+      <FormControl sx={{ width: '25ch' }}>
+        <OutlinedInput placeholder="Please enter text" />
+        <MyFormHelperText />
+      </FormControl>
+    </form>
+  );
+}
+```
+:::
+
+## 制限（Limitations）
+
+### 縮小（Shrink）
+
+入力欄のラベルの「縮小」の状態は、常に正しいとは限りません。入力欄のラベルは、入力欄に何かが表示されたらすぐに縮むはずです。しかし、状況によっては「縮小」の状態を判断できません（日時の入力欄、Stripeの入力欄）。ラベルと内容が重なることがあります。
+
+![shrink](https://mui.com/static/images/text-fields/shrink.png)
+
+この問題を回避するには、ラベルの「縮小」の状態を強制します。
+
+```jsx
+<TextField slotProps={{ inputLabel: { shrink: true } }} />
+```
+
+または
+
+```jsx
+<InputLabel shrink>Count</InputLabel>
+```
+
+### 浮かぶラベル（Floating label）
+
+浮かぶラベルは絶対位置で配置されます。ページのレイアウトには影響しません。正しく表示されるよう、入力欄をラベルより大きくしてください。
+
+### type="number"
+
+:::message alert
+使い勝手の問題が起こりうるため、テキストフィールドで`type="number"`を使うことはおすすめしません。
+
+- 一部の数字ではない文字（'e'、'+'、'-'、'.'）を受け付け、それ以外の文字は知らせずに捨てます
+- スクロールで数を増減させる機能のせいで、意図しない、気づきにくい変更が起こることがあります
+- ほかにもあります。`<input type="number">`の制限について詳しくは、[Why the GOV.UK Design System team changed the input type for numbers](https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/)を見てください
+
+  :::
+
+数の検証をするテキストフィールドが必要なときは、代わりに[Number Field](https://mui.com/material-ui/react-number-field/)を使えます。
+
+### 補助テキスト（Helper text）
+
+補助テキストのpropは、テキストフィールドの高さに影響します。補助テキストのあるテキストフィールドと無いテキストフィールドを横に並べると、高さがそろいません。例を示します。
+
+デモ「HelperTextMisaligned」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#helper-text)）
+
+![デモ「HelperTextMisaligned」の画面](/images/mui-complete-manual/components/text-fields/HelperTextMisaligned.png =700x)
+
+```tsx
+<TextField
+  helperText="Please enter your name"
+  id="demo-helper-text-misaligned"
+  label="Name"
+/>
+<TextField id="demo-helper-text-misaligned-no-helper" label="Name" />
+```
+
+:::details HelperTextMisaligned.tsx（コードの全体、15行）
+```tsx:HelperTextMisaligned.tsx
 import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+
+export default function HelperTextMisaligned() {
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'center', '& > :not(style)': { m: 1 } }}>
+      <TextField
+        helperText="Please enter your name"
+        id="demo-helper-text-misaligned"
+        label="Name"
+      />
+      <TextField id="demo-helper-text-misaligned-no-helper" label="Name" />
+    </Box>
+  );
+}
+```
+:::
+
+これは、`helperText` propに空白の文字を1つ渡すと直せます。
+
+デモ「HelperTextAligned」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#helper-text)）
+
+![デモ「HelperTextAligned」の画面](/images/mui-complete-manual/components/text-fields/HelperTextAligned.png =700x)
+
+```tsx
+<TextField
+  helperText="Please enter your name"
+  id="demo-helper-text-aligned"
+  label="Name"
+/>
+<TextField
+  helperText=" "
+  id="demo-helper-text-aligned-no-helper"
+  label="Name"
+/>
+```
+
+:::details HelperTextAligned.tsx（コードの全体、19行）
+```tsx:HelperTextAligned.tsx
+import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+
+export default function HelperTextAligned() {
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'center', '& > :not(style)': { m: 1 } }}>
+      <TextField
+        helperText="Please enter your name"
+        id="demo-helper-text-aligned"
+        label="Name"
+      />
+      <TextField
+        helperText=" "
+        id="demo-helper-text-aligned-no-helper"
+        label="Name"
+      />
+    </Box>
+  );
+}
+```
+:::
+
+## 他社の入力のライブラリーとの統合（Integration with 3rd party input libraries）
+
+他社のライブラリーを使って、入力欄の書式を整えられます。`inputComponent`プロパティーで、`<input>`要素の独自の実装を渡す必要があります。
+
+次のデモでは、[react-imask](https://github.com/uNmAnNeR/imaskjs)と[react-number-format](https://github.com/s-yadav/react-number-format)のライブラリーを使っています。同じ考え方は、たとえば[react-stripe-element](https://github.com/mui/material-ui/issues/16037)にも使えます。
+
+デモ「FormattedInputs」（[公式サイトで動きを見る](https://mui.com/material-ui/react-text-field/#integration-with-3rd-party-input-libraries)）
+
+![デモ「FormattedInputs」の画面](/images/mui-complete-manual/components/text-fields/FormattedInputs.png =700x)
+
+:::details FormattedInputs.tsx（コード、71行）
+```tsx:FormattedInputs.tsx
+import * as React from 'react';
+import { IMaskInput } from 'react-imask';
+import { NumericFormat } from 'react-number-format';
+import Stack from '@mui/material/Stack';
 import Input from '@mui/material/Input';
 import InputLabel from '@mui/material/InputLabel';
-import InputAdornment from '@mui/material/InputAdornment';
-import FormControl from '@mui/material/FormControl';
 import TextField from '@mui/material/TextField';
-import AccountCircle from '@mui/icons-material/AccountCircle';
+import FormControl from '@mui/material/FormControl';
 
-export default function InputWithIcon() {
-  const adornmentId = React.useId();
-  const textFieldId = React.useId();
-  const sxId = React.useId();
+interface CustomProps {
+  onChange: (event: { target: { name: string; value: string } }) => void;
+  name: string;
+}
+
+const TextMaskCustom = React.forwardRef<HTMLInputElement, CustomProps>(
+  function TextMaskCustom(props, ref) {
+    const { onChange, ...other } = props;
+    return (
+      <IMaskInput
+        {...other}
+        mask="(#00) 000-0000"
+        definitions={{
+          '#': /[1-9]/,
+        }}
+        inputRef={ref}
+        onAccept={(value: any) => onChange({ target: { name: props.name, value } })}
+        overwrite
+      />
+    );
+  },
+);
+
+export default function FormattedInputs() {
+  const id = React.useId();
+  const [values, setValues] = React.useState({
+    textmask: '(100) 000-0000',
+    numberformat: '1320',
+  });
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setValues({
+      ...values,
+      [event.target.name]: event.target.value,
+    });
+  };
+
   return (
-    <Box sx={{ '& > :not(style)': { m: 1 } }}>
+    <Stack direction="row" spacing={2}>
       <FormControl variant="standard">
-        <InputLabel htmlFor={`${adornmentId}-input`}>
-          With a start adornment
-        </InputLabel>
+        <InputLabel htmlFor={`${id}-input`}>react-imask</InputLabel>
         <Input
-          id={`${adornmentId}-input`}
-          startAdornment={
-            <InputAdornment position="start">
-              <AccountCircle />
-            </InputAdornment>
-          }
+          value={values.textmask}
+          onChange={handleChange}
+          name="textmask"
+          id={`${id}-input`}
+          inputComponent={TextMaskCustom as any}
         />
       </FormControl>
-      <TextField
-        id={`${textFieldId}-input`}
-        label="TextField"
-        slotProps={{
-          input: {
-            startAdornment: (
-              <InputAdornment position="start">
-                <AccountCircle />
-              </InputAdornment>
-            ),
-          },
-        }}
+      <NumericFormat
+        value={values.numberformat}
+        onChange={handleChange}
+        customInput={TextField}
+        thousandSeparator
+        valueIsNumericString
+        prefix="$"
         variant="standard"
+        label="react-number-format"
       />
-      <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
-        <AccountCircle sx={{ color: 'action.active', mr: 1, my: 0.5 }} />
-        <TextField id={`${sxId}-input`} label="With sx" variant="standard" />
-      </Box>
-    </Box>
+    </Stack>
   );
 }
 ```
+:::
+
+渡す入力のコンポーネントは、次のインターフェースを実装した値を持つrefを公開する必要があります。
+
+```ts
+interface InputElement {
+  focus(): void;
+  value?: string;
+}
+```
+
+```jsx
+const MyInputComponent = React.forwardRef((props, ref) => {
+  const { component: Component, ...other } = props;
+
+  // implement `InputElement` interface
+  React.useImperativeHandle(ref, () => ({
+    focus: () => {
+      // logic to focus the rendered component from 3rd party belongs here
+    },
+    // hiding the value e.g. react-stripe-elements
+  }));
+
+  // `Component` will be your `SomeThirdPartyComponent` from below
+  return <Component {...other} />;
+});
+
+// usage
+<TextField
+  slotProps={{
+    input: {
+      inputComponent: MyInputComponent,
+      inputProps: {
+        component: SomeThirdPartyComponent,
+      },
+    },
+  }}
+/>;
+```
+
+## アクセシビリティ（Accessibility）
+
+テキストフィールドをアクセシブルにするには、入力欄をラベルと補助テキストに結び付ける必要があります。中にあるDOMのノードは、次の構造にします。
+
+```jsx
+<div class="form-control">
+  <label for="my-input">Email address</label>
+  <input id="my-input" aria-describedby="my-helper-text" />
+  <span id="my-helper-text">We'll never share your email.</span>
+</div>
+```
+
+- `TextField`コンポーネントを使っている場合は、一意の`id`を渡すだけで済みます。ただし、`TextField`をクライアント側だけで使う場合は不要です。UIがハイドレーションされるまで、`id`を明示していない`TextField`には、ラベルが結び付きません。
+- コンポーネントを組み立てて使う場合は、次のようにします。
+
+```jsx
+<FormControl>
+  <InputLabel htmlFor="my-input">Email address</InputLabel>
+  <Input id="my-input" aria-describedby="my-helper-text" />
+  <FormHelperText id="my-helper-text">We'll never share your email.</FormHelperText>
+</FormControl>
+```
+
+## 補完するプロジェクト（Supplementary projects）
+
+より高度な使い方では、次のものが役に立つかもしれません。
+
+- [react-hook-form-mui](https://github.com/dohomi/react-hook-form-mui)：Material UIと[react-hook-form](https://react-hook-form.com/)を組み合わせたものです。
+- [formik-material-ui](https://github.com/stackworx/formik-mui)：Material UIを[formik](https://formik.org/)と一緒に使うためのバインディングです。
+- [mui-rff](https://github.com/lookfirst/mui-rff)：Material UIを[React Final Form](https://final-form.org/react)と一緒に使うためのバインディングです。
+- [@ui-schema/ds-material](https://www.npmjs.com/package/@ui-schema/ds-material)：Material UIを[UI Schema](https://github.com/ui-schema/ui-schema)と一緒に使うためのバインディングです。JSON Schemaに対応しています。
+
+# 高さが自動で変わるテキストエリア（Textarea Autosize）
+
+Textarea Autosizeコンポーネントは、中の内容の長さに合わせて高さを自動で調整します。
+
+:::message
+【この本の注釈】このページの要点
+- `TextareaAutosize`は、ネイティブの`<textarea>`の代わりに使うユーティリティーのコンポーネントです
+- キーボードからの入力やウィンドウの大きさの変更に合わせて、高さが自動で変わります
+- 空のときは1行で表示されます
+- 最小の高さは`minRows`、最大の高さは`maxRows`で、行数で指定します
+:::
+
+## はじめに（Introduction）
+
+Textarea Autosizeは、HTMLのネイティブの`<textarea>`の代わりになるユーティリティーのコンポーネントです。キーボードからの入力や、ウィンドウの大きさが変わったときのイベントに応じて、高さが自動で調整されます。
+
+既定では、空のTextarea Autosizeコンポーネントは、次のデモのように1行でレンダーされます。
+
+デモ「EmptyTextarea」（[公式サイトで動きを見る](https://mui.com/material-ui/react-textarea-autosize/#introduction)）
+
+![デモ「EmptyTextarea」の画面](/images/mui-complete-manual/components/textarea-autosize/EmptyTextarea.png =700x)
+
+```tsx
+<TextareaAutosize
+  aria-label="empty textarea"
+  placeholder="Empty"
+  style={{ width: 200 }}
+/>
+```
+
+:::details EmptyTextarea.tsx（コードの全体、11行）
+```tsx:EmptyTextarea.tsx
+import TextareaAutosize from '@mui/material/TextareaAutosize';
+
+export default function EmptyTextarea() {
+  return (
+    <TextareaAutosize
+      aria-label="empty textarea"
+      placeholder="Empty"
+      style={{ width: 200 }}
+    />
+  );
+}
+```
+:::
+
+## 基本（Basics）
+
+### インポート（Import）
+
+```jsx
+import TextareaAutosize from '@mui/material/TextareaAutosize';
+```
+
+### 最小の高さ（Minimum height）
+
+`minRows` propで、コンポーネントの最小の高さを決めます。
+
+デモ「MinHeightTextarea」（[公式サイトで動きを見る](https://mui.com/material-ui/react-textarea-autosize/#minimum-height)）
+
+![デモ「MinHeightTextarea」の画面](/images/mui-complete-manual/components/textarea-autosize/MinHeightTextarea.png =700x)
+
+```tsx
+<TextareaAutosize
+  aria-label="minimum height"
+  minRows={3}
+  placeholder="Minimum 3 rows"
+  style={{ width: 200 }}
+/>
+```
+
+:::details MinHeightTextarea.tsx（コードの全体、12行）
+```tsx:MinHeightTextarea.tsx
+import TextareaAutosize from '@mui/material/TextareaAutosize';
+
+export default function MinHeightTextarea() {
+  return (
+    <TextareaAutosize
+      aria-label="minimum height"
+      minRows={3}
+      placeholder="Minimum 3 rows"
+      style={{ width: 200 }}
+    />
+  );
+}
+```
+:::
+
+### 最大の高さ（Maximum height）
+
+`maxRows` propで、コンポーネントの最大の高さを決めます。
+
+デモ「MaxHeightTextarea」（[公式サイトで動きを見る](https://mui.com/material-ui/react-textarea-autosize/#maximum-height)）
+
+![デモ「MaxHeightTextarea」の画面](/images/mui-complete-manual/components/textarea-autosize/MaxHeightTextarea.png =700x)
+
+```tsx
+<TextareaAutosize
+  maxRows={4}
+  aria-label="maximum height"
+  placeholder="Maximum 4 rows"
+  defaultValue="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+      ut labore et dolore magna aliqua."
+  style={{ width: 200 }}
+/>
+```
+
+:::details MaxHeightTextarea.tsx（コードの全体、14行）
+```tsx:MaxHeightTextarea.tsx
+import TextareaAutosize from '@mui/material/TextareaAutosize';
+
+export default function MaxHeightTextarea() {
+  return (
+    <TextareaAutosize
+      maxRows={4}
+      aria-label="maximum height"
+      placeholder="Maximum 4 rows"
+      defaultValue="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+          ut labore et dolore magna aliqua."
+      style={{ width: 200 }}
+    />
+  );
+}
+```
+:::
+
+# APIリファレンス
+
+## FilledInput API
+
+ReactのFilledInputコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Text Field](https://mui.com/material-ui/react-text-field/)
+
+### インポート（Import）
+```jsx
+import FilledInput from '@mui/material/FilledInput';
+// or
+import { FilledInput } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[InputBase](https://mui.com/material-ui/api/input-base/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| autoComplete | string | \- | このpropは、特にモバイル端末で、利用者がフォームを速く入力できるようにします。名前は紛らわしいかもしれませんが、実際は自動入力（autofill）に近いものです。詳しくは[仕様](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)を参照してください。 |
+| autoFocus | bool | \- | trueの場合、最初のマウントのときにinput要素にフォーカスします。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
+| color | 'primary'\| 'secondary'\| string | \- | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'primary'）です。 |
+| defaultValue | any | \- | 既定値です。コンポーネントが制御されていないときに使います。 |
+| disabled | bool | \- | trueの場合、コンポーネントは無効になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| disableUnderline | bool | false | trueの場合、inputに下線が付きません。 |
+| endAdornment | node | \- | このコンポーネントの末尾に置くInputAdornmentです。 |
+| error | bool | \- | trueの場合、inputはエラーを示します。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| fullWidth | bool | false | trueの場合、inputはコンテナの幅いっぱいに広がります。 |
+| hiddenLabel | bool | false | trueの場合、ラベルを隠します。FilledInputの密度を上げるために使います。input要素には必ずaria-labelを付けてください。 |
+| id | string | \- | input要素のidです。 |
+| inputComponent | elementType | 'input' | input要素に使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| inputProps | object | {} | input要素に適用される[属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#attributes)です。 |
+| inputRef | ref | \- | input要素にrefを渡します。 |
+| margin | 'dense'\| 'none' | \- | denseの場合、縦のスペーシングを調整します。通常はFormControlからコンテキストで受け取ります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'none'）です。 |
+| maxRows | number\| string | \- | multilineオプションがtrueのときに表示する最大の行数です。 |
+| minRows | number\| string | \- | multilineオプションがtrueのときに表示する最小の行数です。 |
+| multiline | bool | false | trueの場合、[TextareaAutosize](https://mui.com/material-ui/react-textarea-autosize/)要素をレンダーします。 |
+| name | string | \- | input要素のname属性です。 |
+| onChange | func | \- | 値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.ChangeEvent<HTMLTextAreaElement \| HTMLInputElement>) => void。event：コールバックのイベントの発生元です。event.target.value（string）にアクセスすると、新しい値を取り出せます。 |
+| placeholder | string | \- | 利用者が値を入力する前に、inputの中に表示される短いヒントです。 |
+| readOnly | bool | \- | 利用者がフィールドの値を変えられないようにします（フィールドの操作自体は妨げません）。 |
+| required | bool | \- | trueの場合、input要素は必須になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| rows | number\| string | \- | multilineオプションがtrueのときに表示する行数です。 |
+| slotProps | { input?: object, root?: object } | {} | スロットのコンポーネントに渡す追加のpropsです。既存のpropsを上書きすることも、新しいpropsを足すこともできます。 |
+| slots | { input?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| startAdornment | node | \- | このコンポーネントの先頭に置くInputAdornmentです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| type | string | 'text' | input要素の種類です。[有効なHTML5のinputの種類](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#input%5Ftypes)にしてください。 |
+| value | any | \- | input要素の値です。制御されたコンポーネントでは必須です。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、FilledInputでも[InputBase](https://mui.com/material-ui/api/input-base/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiFilledInput`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-error |  | error={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-focused |  | コンポーネントがフォーカスされているときに、ルート要素に適用される状態のクラスです。 |
+| .MuiFilledInput-adornedEnd | adornedEnd | endAdornmentを指定した場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFilledInput-adornedStart | adornedStart | startAdornmentを指定した場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFilledInput-colorSecondary | colorSecondary | colorがsecondaryの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFilledInput-hiddenLabel | hiddenLabel | hiddenLabel={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFilledInput-input | input | input要素に適用されるスタイルです。 |
+| .MuiFilledInput-multiline | multiline | multiline={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFilledInput-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiFilledInput-sizeSmall | sizeSmall | size="small"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFilledInput-underline | underline | disableUnderline={true}でない場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/FilledInput/FilledInput.js)を見ることを検討してください。
+
+## FormControl API
+
+ReactのFormControlコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Checkbox](https://mui.com/material-ui/react-checkbox/)
+- [Number Field](https://mui.com/material-ui/react-number-field/)
+- [Radio Group](https://mui.com/material-ui/react-radio-button/)
+- [Switch](https://mui.com/material-ui/react-switch/)
+- [Text Field](https://mui.com/material-ui/react-text-field/)
+
+### インポート（Import）
+```jsx
+import FormControl from '@mui/material/FormControl';
+// or
+import { FormControl } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+フォームの入力欄に、filled、focused、error、requiredのようなコンテキストを渡します。コンテキストに頼ることで柔軟に扱え、`FormControl`の子要素の間で状態が常にそろうことを保証できます。このコンテキストは次のコンポーネントが使います。
+
+- FormLabel
+- FormHelperText
+- Input
+- InputLabel
+
+下に組み合わせの例を1つ載せています。ほかの例は[デモ](https://mui.com/material-ui/react-text-field/#components)にあります。
+
+```jsx
+<FormControl>
+  <InputLabel htmlFor="my-input">Email address</InputLabel>
+  <Input id="my-input" aria-describedby="my-helper-text" />
+  <FormHelperText id="my-helper-text">We'll never share your email.</FormHelperText>
+</FormControl>
+
+```
+
+コピーコピーしました（またはC）
+
+⚠️FormControlの中で使える`InputBase`は1つだけです。複数あると見た目が食い違うためです。たとえば、同時にフォーカスできる入力欄は1つだけなので、状態を共有すべきではありません。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| children | node | \- | コンポーネントの中身です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-1)を参照してください。 |
+| color | 'primary'\| 'secondary'\| 'error'\| 'info'\| 'success'\| 'warning'\| string | 'primary' | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| disabled | bool | false | trueの場合、ラベル、入力欄、補助テキストを無効の状態で表示します。 |
+| error | bool | false | trueの場合、ラベルをエラーの状態で表示します。 |
+| focused | bool | \- | trueの場合、コンポーネントをフォーカスされた状態で表示します。 |
+| fullWidth | bool | false | trueの場合、コンポーネントがコンテナの幅いっぱいに広がります。 |
+| hiddenLabel | bool | false | trueの場合、ラベルを隠します。FilledInputの密度を上げるために使います。input要素には必ずaria-labelを付けてください。 |
+| margin | 'dense'\| 'none'\| 'normal' | 'none' | denseまたはnormalの場合、このコンポーネントと中に含まれるコンポーネントの縦のスペーシングを調整します。 |
+| required | bool | false | trueの場合、ラベルはinputが必須であることを示します。 |
+| size | 'medium'\| 'small'\| string | 'medium' | コンポーネントのサイズです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'filled'\| 'outlined'\| 'standard' | 'outlined' | 使用するバリアントです。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiFormControl`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiFormControl-fullWidth | fullWidth | fullWidth={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFormControl-marginDense | marginDense | margin="dense"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFormControl-marginNormal | marginNormal | margin="normal"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFormControl-root | root | ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/FormControl/FormControl.js)を見ることを検討してください。
+
+## FormHelperText API
+
+ReactのFormHelperTextコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Number Field](https://mui.com/material-ui/react-number-field/)
+- [Text Field](https://mui.com/material-ui/react-text-field/)
+
+### インポート（Import）
+```jsx
+import FormHelperText from '@mui/material/FormHelperText';
+// or
+import { FormHelperText } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 説明 |
+|---|---|---|
+| children | node | コンポーネントの内容です。' 'を渡すと、このコンポーネントは後で表示するメッセージのために1行の高さを確保します。 |
+| classes | object | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-2)を参照してください。 |
+| component | elementType | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| disabled | bool | trueの場合、補助テキストを無効の状態で表示します。 |
+| error | bool | trueの場合、補助テキストをエラーの状態で表示します。 |
+| filled | bool | trueの場合、補助テキストにfilledのclassesのキーを使います。 |
+| focused | bool | trueの場合、補助テキストにfocusedのclassesのキーを使います。 |
+| margin | 'dense' | denseの場合、縦のスペーシングを調整します。通常はFormControlからコンテキストで受け取ります。 |
+| required | bool | trueの場合、補助テキストにrequiredのclassesのキーを使います。 |
+| sx | Array<func\| object\| bool>\| func\| object | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'filled'\| 'outlined'\| 'standard'\| string | 使用するバリアントです。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiFormHelperText`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-error |  | error={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-focused |  | focused={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-required |  | required={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiFormHelperText-contained | contained | variant="filled"またはvariant="outlined"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiFormHelperText-filled | filled | filled={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .MuiFormHelperText-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiFormHelperText-sizeSmall | sizeSmall | size="small"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/FormHelperText/FormHelperText.js)を見ることを検討してください。
+
+## Input API
+
+ReactのInputコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Text Field](https://mui.com/material-ui/react-text-field/)
+
+### インポート（Import）
+```jsx
+import Input from '@mui/material/Input';
+// or
+import { Input } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+[InputBase](https://mui.com/material-ui/api/input-base/)コンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| autoComplete | string | \- | このpropは、特にモバイル端末で、利用者がフォームを速く入力できるようにします。名前は紛らわしいかもしれませんが、実際は自動入力（autofill）に近いものです。詳しくは[仕様](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)を参照してください。 |
+| autoFocus | bool | \- | trueの場合、最初のマウントのときにinput要素にフォーカスします。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-3)を参照してください。 |
+| color | 'primary'\| 'secondary'\| string | \- | コンポーネントの色です。既定のテーマの色とカスタムのテーマの色の両方に対応しています。カスタムの色は[パレットのカスタマイズのガイド](https://mui.com/material-ui/customization/palette/#custom-colors)に示す方法で追加できます。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'primary'）です。 |
+| defaultValue | any | \- | 既定値です。コンポーネントが制御されていないときに使います。 |
+| disabled | bool | \- | trueの場合、コンポーネントは無効になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| disableUnderline | bool | false | trueの場合、inputに下線が付きません。 |
+| endAdornment | node | \- | このコンポーネントの末尾に置くInputAdornmentです。 |
+| error | bool | \- | trueの場合、inputはエラーを示します。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| fullWidth | bool | false | trueの場合、inputはコンテナの幅いっぱいに広がります。 |
+| id | string | \- | input要素のidです。 |
+| inputComponent | elementType | 'input' | input要素に使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| inputProps | object | {} | input要素に適用される[属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#attributes)です。 |
+| inputRef | ref | \- | input要素にrefを渡します。 |
+| margin | 'dense'\| 'none' | \- | denseの場合、縦のスペーシングを調整します。通常はFormControlからコンテキストで受け取ります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（'none'）です。 |
+| maxRows | number\| string | \- | multilineオプションがtrueのときに表示する最大の行数です。 |
+| minRows | number\| string | \- | multilineオプションがtrueのときに表示する最小の行数です。 |
+| multiline | bool | false | trueの場合、[TextareaAutosize](https://mui.com/material-ui/react-textarea-autosize/)要素をレンダーします。 |
+| name | string | \- | input要素のname属性です。 |
+| onChange | func | \- | 値が変わったときに呼ばれるコールバックです。シグネチャ:function(event: React.ChangeEvent<HTMLTextAreaElement \| HTMLInputElement>) => void。event：コールバックのイベントの発生元です。event.target.value（string）にアクセスすると、新しい値を取り出せます。 |
+| placeholder | string | \- | 利用者が値を入力する前に、inputの中に表示される短いヒントです。 |
+| readOnly | bool | \- | 利用者がフィールドの値を変えられないようにします（フィールドの操作自体は妨げません）。 |
+| required | bool | \- | trueの場合、input要素は必須になります。このpropの既定値は、親のFormControlコンポーネントから受け継いだ値（false）です。 |
+| rows | number\| string | \- | multilineオプションがtrueのときに表示する行数です。 |
+| slotProps | { input?: object, root?: object } | {} | スロットのコンポーネントに渡す追加のpropsです。既存のpropsを上書きすることも、新しいpropsを足すこともできます。 |
+| slots | { input?: elementType, root?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
+| startAdornment | node | \- | このコンポーネントの先頭に置くInputAdornmentです。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| type | string | 'text' | input要素の種類です。[有効なHTML5のinputの種類](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#input%5Ftypes)にしてください。 |
+| value | any | \- | input要素の値です。制御されたコンポーネントでは必須です。 |
+
+`ref`はルート要素に渡されます。
+
+#### 継承（Inheritance）
+上には明記していませんが、Inputでも[InputBase](https://mui.com/material-ui/api/input-base/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
+
+#### テーマの既定のprops（Theme default props）
+`MuiInput`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .Mui-disabled |  | disabled={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .Mui-error |  | error={true}の場合に、ルート要素に適用される状態のクラスです。 |
+| .Mui-focused |  | コンポーネントがフォーカスされている場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInput-colorSecondary | colorSecondary | colorがsecondaryの場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInput-formControl | formControl | コンポーネントがFormControlの子孫の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInput-fullWidth | fullWidth | fullWidth={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInput-input | input | input要素に適用されるスタイルです。 |
+| .MuiInput-inputTypeSearch | inputTypeSearch | type="search"の場合に、input要素に適用されるスタイルです。 |
+| .MuiInput-multiline | multiline | multiline={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInput-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiInput-sizeSmall | sizeSmall | size="small"の場合に、input要素に適用されるスタイルです。 |
+| .MuiInput-underline | underline | disableUnderline={true}でない場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Input/Input.js)を見ることを検討してください。
+
+## InputAdornment API
+
+ReactのInputAdornmentコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
+
+### デモ（Demos）
+このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
+
+- [Text Field](https://mui.com/material-ui/react-text-field/)
+
+### インポート（Import）
+```jsx
+import InputAdornment from '@mui/material/InputAdornment';
+// or
+import { InputAdornment } from '@mui/material';
+```
+
+[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
+
+### Props
+ネイティブのコンポーネントのpropsも使えます。
+
+| 名前 | 型 | 既定値 | 説明 |
+|---|---|---|---|
+| position\* | 'end'\| 'start' | \- | Inputを基準にして、この装飾が表示される位置です。 |
+| children | node | \- | コンポーネントの内容です。ふつうはIconButtonか文字列です。 |
+| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89-4)を参照してください。 |
+| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
+| disablePointerEvents | bool | false | ルートでポインターイベントを無効にします。これにより、装飾部分の内容をクリックすると入力欄にフォーカスが移ります。 |
+| disableTypography | bool | false | childrenが文字列のとき、Typographyコンポーネントで包まないようにします。 |
+| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
+| variant | 'filled'\| 'outlined'\| 'standard' | \- | 使うバリアントです。注: TextFieldコンポーネントやFormControlコンポーネントを使っている場合は、これを手で設定する必要はありません。 |
+
+`ref`はルート要素に渡されます。
+
+#### テーマの既定のprops（Theme default props）
+`MuiInputAdornment`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
+
+### CSSクラス（CSS classes）
+これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
+
+| クラス名 | ルール名 | 説明 |
+|---|---|---|
+| .MuiInputAdornment-disablePointerEvents | disablePointerEvents | disablePointerEvents={true}の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputAdornment-filled | filled | variant="filled"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputAdornment-hiddenLabel | hiddenLabel | 装飾が<FormControl hiddenLabel />の中で使われている場合に適用されるスタイルです。 |
+| .MuiInputAdornment-outlined | outlined | variant="outlined"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputAdornment-positionEnd | positionEnd | position="end"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputAdornment-positionStart | positionStart | position="start"の場合に、ルート要素に適用されるスタイルです。 |
+| .MuiInputAdornment-root | root | ルート要素に適用されるスタイルです。 |
+| .MuiInputAdornment-sizeSmall | sizeSmall | 装飾が<FormControl size="small" />の中で使われている場合に適用されるスタイルです。 |
+| .MuiInputAdornment-standard | standard | variant="standard"の場合に、ルート要素に適用されるスタイルです。 |
+
+コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
+
+- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
+- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
+
+### ソースコード（Source code）
+このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/InputAdornment/InputAdornment.js)を見ることを検討してください。
