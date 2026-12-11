@@ -75,6 +75,8 @@ async function main() {
         await page.waitForTimeout(350);
         const root = page.locator("#root");
         const box = await root.boundingBox();
+        // 見えない要素は位置が取れない。そのまま進むと理由の分からないエラーになるので、ここで理由を書いて飛ばす
+        if (!box) throw new Error("#root の位置が取れませんでした（画面に何も描かれていません）");
         const clipped = box.height > MAX_HEIGHT;
         const shot = clipped
           ? await page.screenshot({ animations: "disabled", caret: "hide", clip: { x: box.x, y: 0, width: box.width, height: HEIGHT } })
