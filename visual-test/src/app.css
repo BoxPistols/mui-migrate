@@ -1291,27 +1291,116 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* 組ごとに列の幅が変わらないように固定する。狭い画面では、上の .table-scroll で表だけを横に送る */
+.bench table {
+  table-layout: fixed;
+  min-width: 960px;
+}
+
+.bench .bench-rows {
+  width: 88px;
+  text-align: right;
+}
+
 .bench th,
 .bench td {
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--line);
   text-align: right;
   white-space: nowrap;
+  vertical-align: top;
 }
 
 .bench thead th {
   color: var(--ink-sub);
   font-family: var(--sans);
   font-weight: 600;
+  vertical-align: bottom;
+}
+
+/* 上の段の見出し（初回の描画・再描画）は、下の3列の上に中央で置き、左の区切りで2つの群を分ける */
+.bench thead .bench-group {
+  color: var(--ink);
+  text-align: center;
+}
+
+.bench .bench-group,
+.bench tr > .bench-before {
+  border-left: 1px solid var(--line-strong);
+}
+
+/* 変換後の列は、アクセントの薄い地で左の変換前と見分ける */
+.bench .bench-after {
+  background: var(--accent-soft);
+}
+
+.bench thead .bench-before,
+.bench thead .bench-after {
+  color: var(--ink);
+}
+
+.bench .bench-side {
+  display: block;
+  color: var(--ink-sub);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.bench .bench-value {
+  display: block;
+  color: var(--ink);
+}
+
+/* 同じ行の2つの値のうち、長いほうを全幅にした横棒 */
+.bench .bench-bar {
+  display: block;
+  height: 6px;
+  margin: var(--space-1) 0;
+  background: var(--surface-sunken);
+  border-radius: 3px;
+  overflow: hidden;
+  direction: rtl;
+}
+
+.bench .bench-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ink-sub);
+}
+
+.bench .bench-after .bench-bar > span {
+  background: var(--accent);
 }
 
 .bench .iqr {
-  margin-left: var(--space-1);
+  display: block;
   color: var(--ink-sub);
+  font-size: 12px;
 }
 
-.bench .delta {
-  font-weight: 500;
+.bench .bench-change {
+  font-family: var(--sans);
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.bench .bench-change.good {
+  color: var(--ok);
+}
+
+.bench .bench-change.bad {
+  color: var(--ng);
+}
+
+.bench .bench-change.same {
+  color: var(--ink-sub);
+  font-weight: 400;
+}
+
+.bench-legend {
+  margin: 0;
+  color: var(--ink-sub);
+  font-size: var(--font-s);
 }
 
 .bench-env,

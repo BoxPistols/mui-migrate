@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { Fragment, StrictMode, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import manifest from './generated/manifest.json';
@@ -696,14 +696,25 @@ type Bench = {
   render: { case: string; n: number; mount: BenchStat; update: BenchStat }[];
 };
 
-// 比べる組。左がsx、右が置き換えた書き方
-const BENCH_PAIRS = (): { a: string; b: string; label: string; note: string }[] => [
-  { a: 'box-sx', b: 'div-styled', label: t("「Boxにsx」と「styled('div')」", "Box with sx vs styled('div')"), note: t('MUI公式の「Performance tradeoffs」と同じ組です', 'The same pair as “Performance tradeoffs” in the MUI docs') },
-  { a: 'box-sx', b: 'parent-sx', label: t('「Boxにsx」と「親の1つのsxに子セレクタ」', 'Box with sx vs child selectors in one parent sx'), note: t('MUI公式が挙げる回避策。各行は素のdivにします', 'The workaround the MUI docs suggest. Each row is a plain div') },
-  { a: 'sx-inline', b: 'styled', label: t('「ListItemにsx」と「styled(ListItem)」', 'ListItem with sx vs styled(ListItem)'), note: t('MUIの部品の行。部品そのものの描画が時間の大半を占めます', 'Rows of MUI components. Rendering the components themselves takes most of the time') },
-  { a: 'sx-dynamic', b: 'styled-dynamic', label: t('行ごとに変わる幅：sxとCSS変数', 'A width that differs per row: sx vs a CSS variable'), note: t('値が行ごとに違うとき', 'When the value differs on every row') },
-  { a: 'tasklist-before', b: 'tasklist-after', label: t('TaskList：変換前と変換後', 'TaskList: before and after'), note: t('mui-migrateで実際に変換した見本', 'A sample actually converted with mui-migrate') },
+// 比べる組。左がsx（変換前）、右が置き換えた書き方（変換後）。after は右の列の見出しに出す書き方の名前
+const BENCH_PAIRS = (): { a: string; b: string; after: string; label: string; note: string }[] => [
+  { a: 'box-sx', b: 'div-styled', after: "styled('div')", label: t("「Boxにsx」と「styled('div')」", "Box with sx vs styled('div')"), note: t('MUI公式の「Performance tradeoffs」と同じ組です', 'The same pair as “Performance tradeoffs” in the MUI docs') },
+  { a: 'box-sx', b: 'parent-sx', after: t('親の1つのsx', 'One parent sx'), label: t('「Boxにsx」と「親の1つのsxに子セレクタ」', 'Box with sx vs child selectors in one parent sx'), note: t('MUI公式が挙げる回避策。各行は素のdivにします', 'The workaround the MUI docs suggest. Each row is a plain div') },
+  { a: 'sx-inline', b: 'styled', after: 'styled(ListItem)', label: t('「ListItemにsx」と「styled(ListItem)」', 'ListItem with sx vs styled(ListItem)'), note: t('MUIの部品の行。部品そのものの描画が時間の大半を占めます', 'Rows of MUI components. Rendering the components themselves takes most of the time') },
+  { a: 'sx-dynamic', b: 'styled-dynamic', after: t('CSS変数', 'CSS variable'), label: t('行ごとに変わる幅：sxとCSS変数', 'A width that differs per row: sx vs a CSS variable'), note: t('値が行ごとに違うとき', 'When the value differs on every row') },
+  { a: 'tasklist-before', b: 'tasklist-after', after: 'styled', label: t('TaskList：変換前と変換後', 'TaskList: before and after'), note: t('mui-migrateで実際に変換した見本', 'A sample actually converted with mui-migrate') },
 ];
+
+// 変換前を基準にした変化。中央の半分の範囲が重なるときは、ばらつきの内として色を付けない
+function benchChange(before: BenchStat, after: BenchStat) {
+  const ratio = (after.median - before.median) / before.median;
+  const pct = Math.abs(ratio * 100).toFixed(0);
+  const overlaps = after.p25 <= before.p75 && before.p25 <= after.p75;
+  if (overlaps) return { tone: 'same', mark: '≈', text: t(`ほぼ同じ（${ratio <= 0 ? '−' : '+'}${pct}%）`, `About the same (${ratio <= 0 ? '−' : '+'}${pct}%)`) };
+  return ratio < 0
+    ? { tone: 'good', mark: '↓', text: t(`${pct}%短い`, `${pct}% shorter`) }
+    : { tone: 'bad', mark: '↑', text: t(`${pct}%長い`, `${pct}% longer`) };
+}
 
 function BenchView() {
   const [bench, setBench] = useState<Bench | null>(null);
@@ -716,32 +727,72 @@ function BenchView() {
   if (!bench) return <p className="bench-empty">{t('測定の結果がありません。visual-testフォルダでnr benchを実行してください。', 'No benchmark results. Run nr bench in the visual-test folder.')}</p>;
   const sizes = [...new Set(bench.render.map((r) => r.n))];
   const find = (c: string, n: number) => bench.render.find((r) => r.case === c && r.n === n);
-  const pct = (a: number, b: number) => `${b <= a ? '−' : '+'}${Math.abs(((b - a) / a) * 100).toFixed(0)}%`;
+  // 値と、同じ行の2つの値のうち長いほうを物差しにした横棒と、中央の半分の範囲
+  const cell = (s: BenchStat, scale: number, side: 'before' | 'after') => (
+    <td className={`bench-${side}`}>
+      <span className="bench-value">{s.median.toFixed(1)}ms</span>
+      <span className="bench-bar" aria-hidden="true">
+        <span style={{ width: `${(s.median / scale) * 100}%` }} />
+      </span>
+      <span className="iqr">{t(`${s.p25.toFixed(1)}〜${s.p75.toFixed(1)}`, `${s.p25.toFixed(1)}–${s.p75.toFixed(1)}`)}</span>
+    </td>
+  );
+  const change = (before: BenchStat, after: BenchStat) => {
+    const c = benchChange(before, after);
+    return (
+      <td className={`bench-change ${c.tone}`}>
+        <span aria-hidden="true">{c.mark} </span>
+        {c.text}
+      </td>
+    );
+  };
   return (
     <div className="bench">
       <p className="guide-lead">
         {t(
-          `sxと置き換えた書き方の、初回の描画と再描画にかかった時間の中央値です。本番ビルドをChromiumで開き、${bench.environment.iterations}回ずつ測りました。括弧の中は、中央の半分の回が入った範囲です。比べる前に、両方の見た目が画素単位で同じであることを確かめています。結果の読み方は、解説とQ&Aの「`,
-          `Median time for the first render and for re-renders, sx versus the replacement. Each was measured ${bench.environment.iterations} times on a production build in Chromium. The range in parentheses holds the middle half of the runs. Before comparing, both were checked to look identical pixel for pixel. How to read the results is explained in the Q&A “`,
+          `sx（変換前）と置き換えた書き方（変換後）の、初回の描画と再描画にかかった時間の中央値です。本番ビルドをChromiumで開き、${bench.environment.iterations}回ずつ測りました。値の下の数字は、中央の半分の回が入った範囲です。比べる前に、両方の見た目が画素単位で同じであることを確かめています。結果の読み方は、解説とQ&Aの「`,
+          `Median time for the first render and for re-renders, sx (before) versus the replacement (after). Each was measured ${bench.environment.iterations} times on a production build in Chromium. The numbers under each value give the range of the middle half of the runs. Before comparing, both were checked to look identical pixel for pixel. How to read the results is explained in the Q&A “`,
         )}
         <a href="#guide/qa-0">{t('styledにすると速くなりますか', 'Does styled make it faster?')}</a>
         {t('」にあります。', '”.')}
       </p>
+      <p className="bench-legend">
+        {t(
+          '変化は、変換前の時間を基準にした増減です。短くなったものを緑、長くなったものを赤で示します。中央の半分の範囲が重なるものは、ばらつきの内として「ほぼ同じ」にします。',
+          'The change is relative to the time before conversion. Shorter times are green and longer times are red. When the middle-half ranges overlap, the difference is within the noise and is shown as “about the same”.',
+        )}
+      </p>
       {BENCH_PAIRS().map((p) => (
-        <section key={p.a} className="bench-pair">
+        <section key={p.a + p.b} className="bench-pair">
           <h3>{p.label}</h3>
           <p className="bench-note">{p.note}</p>
           <div className="table-scroll">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">{t('行の数', 'Rows')}</th>
-                  <th scope="col">{t('初回（sx）', 'First render (sx)')}</th>
-                  <th scope="col">{t('初回（置き換え後）', 'First render (replaced)')}</th>
-                  <th scope="col">{t('差', 'Change')}</th>
-                  <th scope="col">{t('再描画（sx）', 'Re-render (sx)')}</th>
-                  <th scope="col">{t('再描画（置き換え後）', 'Re-render (replaced)')}</th>
-                  <th scope="col">{t('差', 'Change')}</th>
+                  <th scope="col" rowSpan={2} className="bench-rows">
+                    {t('行の数', 'Rows')}
+                  </th>
+                  <th scope="colgroup" colSpan={3} className="bench-group">
+                    {t('初回の描画', 'First render')}
+                  </th>
+                  <th scope="colgroup" colSpan={3} className="bench-group">
+                    {t('再描画', 'Re-render')}
+                  </th>
+                </tr>
+                <tr>
+                  {[0, 1].map((i) => (
+                    <Fragment key={i}>
+                      <th scope="col" className="bench-before">
+                        sx<span className="bench-side">{t('変換前', 'before')}</span>
+                      </th>
+                      <th scope="col" className="bench-after">
+                        {p.after}
+                        <span className="bench-side">{t('変換後', 'after')}</span>
+                      </th>
+                      <th scope="col">{t('変化', 'Change')}</th>
+                    </Fragment>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -749,20 +800,17 @@ function BenchView() {
                   const a = find(p.a, n);
                   const b = find(p.b, n);
                   if (!a || !b) return null;
-                  const cell = (s: BenchStat) => (
-                    <td>
-                      {s.median.toFixed(1)}ms<span className="iqr">{t(`（${s.p25.toFixed(1)}〜${s.p75.toFixed(1)}）`, ` (${s.p25.toFixed(1)}–${s.p75.toFixed(1)})`)}</span>
-                    </td>
-                  );
+                  const mount = Math.max(a.mount.median, b.mount.median);
+                  const update = Math.max(a.update.median, b.update.median);
                   return (
                     <tr key={n}>
                       <th scope="row">{n.toLocaleString(locale())}</th>
-                      {cell(a.mount)}
-                      {cell(b.mount)}
-                      <td className="delta">{pct(a.mount.median, b.mount.median)}</td>
-                      {cell(a.update)}
-                      {cell(b.update)}
-                      <td className="delta">{pct(a.update.median, b.update.median)}</td>
+                      {cell(a.mount, mount, 'before')}
+                      {cell(b.mount, mount, 'after')}
+                      {change(a.mount, b.mount)}
+                      {cell(a.update, update, 'before')}
+                      {cell(b.update, update, 'after')}
+                      {change(a.update, b.update)}
                     </tr>
                   );
                 })}
