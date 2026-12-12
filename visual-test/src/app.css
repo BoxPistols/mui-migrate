@@ -307,13 +307,24 @@ body {
   color: var(--ink);
   font: 400 12px / 1.5 var(--sans);
   white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
+  visibility: hidden;
 }
 
+/* リンクとツールチップの間の隙間。ここにもホバーが続くので、ポインターをツールチップへ移しても消えない */
+.icon-link[data-tip]::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  visibility: hidden;
+}
+
+.icon-link:hover::before,
 .icon-link:hover::after,
 .icon-link:focus-visible::after {
-  opacity: 1;
+  visibility: visible;
 }
 
 /* ---- 上のバー ---- */
