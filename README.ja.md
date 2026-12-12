@@ -172,6 +172,9 @@ node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
 | `init` | 設定（`.claude/mui-migrate/config.json`）を作り、ESLintとコミット前チェックに足す行を、そのまま貼れる形で表示する。すでにある設定は書き換えない |
 | `audit [dir] [--json]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える |
 | `similar [dir] [--json]` | 同じ要素への同じ指定（`sx`のオブジェクトと`styled(...)({...})`）が2つ以上のファイルにあるものを、共通の部品にまとめる候補として出す。書き換えない |
+| `similar [dir] --propose [--out <file>]` | `sx`の組を、名前の付いた`styled`の部品にしたコードの案を出す。`--out`でそのファイルに書く（既にあるファイルには書かない）。元のファイルは書き換えない |
+| `upgrade-check [dir] [--files] [--json]` | MUIをv9へ上げるときに書き換えが要る箇所（消えたSystem props・props・アイコン、Gridの書き方、テーマのキー）を種類ごとに数える。出力は件数とファイル数だけで、`--files`のときだけ場所も出す |
+| `compare-storybook <前> <後> [--out <dir>] [--only <文字>] [--workers <数>]` | 変換や更新の前と後に`build-storybook`で組み立てたフォルダを、全ストーリーで撮って比べる（画像と計算後のスタイル）。前は2回撮り、描くたびに変わるストーリーは比べない。値を1px変えた後でも差が出ることを毎回確かめる。対象のプロジェクトのPlaywrightを使う |
 | `convert <file...>` | 変換を差分で表示する。書き込まない |
 | `convert <file...> --write` | ファイルを書き換え、プロジェクトに Prettier があれば整形する |
 | `convert <file...> --lang en` | 要約・理由・解説の案内を英語で出す（環境変数`MUI_MIGRATE_LANG=en`でも同じ）。ほかのコマンドは日本語だけ |

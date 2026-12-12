@@ -170,6 +170,9 @@ node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
 | `init` | Create the settings file (`.claude/mui-migrate/config.json`) and print the lines to add for ESLint and a pre-commit check, ready to paste. Existing settings are not overwritten |
 | `audit [dir] [--json]` | List every `sx` with a priority (HIGH = inside a loop) and count hard-coded values |
 | `similar [dir] [--json]` | List styles that the same element gets in two or more files (`sx` objects and `styled(...)({...})`), as candidates for a shared component. Nothing is written |
+| `similar [dir] --propose [--out <file>]` | Turn the `sx` groups into named `styled` components and print the code. `--out` writes it to a new file (an existing file is never overwritten). Your files are not changed |
+| `upgrade-check [dir] [--files] [--json]` | Count what needs changing to upgrade MUI to v9 (removed system props, props and icons, Grid usage, theme keys), by kind. It prints only counts and file counts; `--files` also prints the places |
+| `compare-storybook <before> <after> [--out <dir>] [--only <text>] [--workers <n>]` | Shoot every story of two `build-storybook` outputs (before and after a conversion or upgrade) and compare images and computed styles. The before side is shot twice, and stories that change on every render are skipped. Each run also checks that a 1px change is detected. Uses your project's Playwright |
 | `convert <file...>` | Show the conversion as a diff. Nothing is written |
 | `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists |
 | `convert <file...> --lang en` | Print the summary, reasons and guide links in English (or set `MUI_MIGRATE_LANG=en`). The other commands print Japanese only |

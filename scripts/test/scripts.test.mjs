@@ -215,6 +215,26 @@ test("similar は、同じ要素に同じ指定をしているものが2つ以�
   assert.match(cli(dir, "similar", "src").stdout, /同じ指定がある要素: 2組/);
 });
 
+test("similar --proposeは、sxの組を名前の付いたstyledの部品にした案を出し、元のファイルは書き換えない", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-similar-"));
+  // 既定のsrcDir（src）と違うフォルダを指定して、指定が効くことも確かめる
+  fs.mkdirSync(path.join(dir, "app"));
+  const a = `import Typography from '@mui/material/Typography';\nexport const A = () => <Typography sx={{ color: 'text.secondary', fontSize: 12 }} />;\n`;
+  const b = `import { Typography } from '@mui/material';\nimport { styled } from '@mui/material/styles';\n// styledの数はpxなので、sxの同じ文字とは別の組にする\nconst T = styled(Typography)({ fontSize: 12, color: 'text.secondary' });\nexport const B = () => <><T /><Typography sx={{ fontSize: 12, color: 'text.secondary' }} /></>;\n`;
+  fs.writeFileSync(path.join(dir, "app/A.tsx"), a);
+  fs.writeFileSync(path.join(dir, "app/B.tsx"), b);
+  const r = JSON.parse(cli(dir, "similar", "app", "--propose", "--json").stdout);
+  assert.deepEqual(r.items.map((i) => [i.name, i.places.length]), [["Text", 2]]);
+  assert.match(r.code, /^import Typography from "@mui\/material\/Typography";/);
+  assert.match(r.code, /export const Text = styled\(Typography\)\(\(\{ theme \}\) => \(\{\n  color: \(theme\.vars \|\| theme\)\.palette\.text\.secondary,\n  fontSize: 12,/);
+  const out = path.join(dir, "app/shared.tsx");
+  assert.equal(cli(dir, "similar", "app", "--propose", "--out", out).status, 0);
+  assert.equal(fs.readFileSync(out, "utf8"), r.code);
+  // 既にあるファイルには書かない
+  assert.equal(cli(dir, "similar", "app", "--propose", "--out", out).status, 1);
+  assert.equal(fs.readFileSync(path.join(dir, "app/A.tsx"), "utf8"), a);
+});
+
 test("Next.js の App Router では、'use client' の無いファイルを styled に移さず、フックも部品を分ける形を案内する", () => {
   const dir = makeRepo();
   fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies: { next: "15.0.0" } }));
