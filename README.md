@@ -12,7 +12,7 @@ It is designed for teams where many developers write inline `sx` and are not yet
 
 Nothing is published to the npm registry. Everything is distributed from this GitHub repository.
 
-> **Status: v0.1 (early).** The engine, CLI, ESLint rules (including `--fix`), hooks and plugin manifests are tested, and `eslint --fix`, the hooks and `/mui-migrate:sx-fix` have been run against a real MUI repository. Installing from the marketplace and converting a public Next.js dashboard have also been tried. See [docs/status.md](docs/status.md) (Japanese).
+> **Status: v0.2 (early).** The engine, CLI, ESLint rules (including `--fix`), hooks and plugin manifests are tested, and `eslint --fix`, the hooks and `/mui-migrate:sx-fix` have been run against a real MUI repository. Installing from the marketplace and converting a public Next.js dashboard have also been tried. See [docs/status.md](docs/status.md) (Japanese).
 
 ## Contents
 
@@ -48,9 +48,9 @@ Before moving `sx` around, decide what the components should look like. MUI's de
 `modernize` writes one theme file that changes the defaults for the whole app, so the per-component overrides are no longer needed. It does not touch your JSX.
 
 ```bash
-node <path-to-mui-migrate>/cli/mui-migrate.mjs modernize --list                      # show the recipes
-node <path-to-mui-migrate>/cli/mui-migrate.mjs modernize                             # print the theme file (nothing is written)
-node <path-to-mui-migrate>/cli/mui-migrate.mjs modernize --out src/theme/modern.ts   # write it
+npx mui-migrate modernize --list                      # show the recipes
+npx mui-migrate modernize                             # print the theme file (nothing is written)
+npx mui-migrate modernize --out src/theme/modern.ts   # write it
 ```
 
 ```ts
@@ -77,21 +77,28 @@ Once the theme carries the look, use the rest of this toolset to remove the `sx`
 
 ## Quick start
 
-Try it on the bundled sample code without touching your own project:
+Try it on your own project without installing anything. Nothing is written to your code:
+
+```bash
+npx github:BoxPistols/mui-migrate audit src              # list every sx with a priority
+npx github:BoxPistols/mui-migrate convert src/List.tsx   # show the conversion as a diff
+```
+
+To use it every day, add it to the project. One package holds the CLI and the ESLint plugin:
+
+```bash
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/mui-migrate-0.2.0.tgz
+npx mui-migrate init      # create the settings file and print the lines to add for ESLint and pre-commit
+npx mui-migrate --help
+```
+
+The package is a tarball attached to each GitHub Release. Your lockfile records its integrity hash, so a modified file is detected. To update, change the version in the URL.
+
+To try the Claude Code plugin on the bundled sample code, clone the repository:
 
 ```bash
 git clone https://github.com/BoxPistols/mui-migrate.git
-cd mui-migrate
-npm ci
-npm run sandbox:audit     # list every sx in sandbox/src with a priority
-npm run sandbox:dry-run   # show the conversion as a diff (no files are changed)
-npm run sandbox:lint      # run the ESLint rules on the sample
-```
-
-Then try the Claude Code plugin against the same sample:
-
-```bash
-cd sandbox
+cd mui-migrate/sandbox
 claude --plugin-dir ..
 ```
 
@@ -162,7 +169,8 @@ A file cannot be marked `verified` while it still has `sx` inside a loop. If new
 Run it from your project root. It uses your project's `typescript`. TypeScript 5 and 6 are supported. TypeScript 7 (the native port) has no JavaScript API for reading code, so mui-migrate falls back to its own bundled `typescript` and prints a notice.
 
 ```bash
-node <path-to-mui-migrate>/cli/mui-migrate.mjs <command>
+npx mui-migrate <command>     # after installing it in the project (see Quick start)
+npx mui-migrate --help        # the list of commands; add --lang en for English
 ```
 
 | Command | Description |
@@ -187,31 +195,23 @@ Example: add a pre-commit check with husky:
 
 ```bash
 # .husky/pre-commit
-node <path-to-mui-migrate>/cli/mui-migrate.mjs check --staged
+npx mui-migrate check --staged
 ```
 
 ## ESLint plugin
 
-The plugin is attached to each GitHub Release as a tarball. It is not on the npm registry.
-
-```json
-{
-  "devDependencies": {
-    "eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.1.0/eslint-plugin-mui-migrate-0.1.0.tgz"
-  }
-}
-```
+The plugin is part of the `mui-migrate` package (see [Quick start](#quick-start)).
 
 ```js
 // eslint.config.js
-import muiMigrate from "eslint-plugin-mui-migrate";
+import muiMigrate from "mui-migrate/eslint-plugin";
 
 export default [
   { files: ["src/**/*.tsx"], ...muiMigrate.configs.recommended },
 ];
 ```
 
-Your lockfile records the tarball's integrity hash, so a modified file is detected. To update, change the version in the URL.
+If you only want the ESLint rules, the plugin is also attached to each Release on its own. Add `"eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/eslint-plugin-mui-migrate-0.2.0.tgz"` to `devDependencies` and import `eslint-plugin-mui-migrate` instead.
 
 | Rule | Default | Reports | Fixed by `eslint --fix` |
 |---|---|---|---|
@@ -255,7 +255,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - uses: BoxPistols/mui-migrate/actions/check@v0.1.0
+      - uses: BoxPistols/mui-migrate/actions/check@v0.2.0
         with: { base: ${{ github.base_ref }} }
 ```
 
@@ -381,11 +381,11 @@ docs/             Status, action catalogue, CLAUDE.md snippet
 
 ## Releasing
 
-1. Release by pushing a tag. This attaches the ESLint plugin tarball to the Release:
+1. Set the same version in `package.json`, `eslint-plugin/package.json` and `.claude-plugin/*.json` (`npm test` checks that they match), then release by pushing a tag. This attaches the `mui-migrate` and ESLint plugin tarballs to the Release:
 
    ```bash
-   git tag v0.1.0
-   git push origin v0.1.0
+   git tag v0.2.0
+   git push origin v0.2.0
    ```
 
 2. The comparison screen and the web converter are deployed to Netlify from your machine. The check and benchmark results exist only locally, so Netlify does not build the site. Run `npm run compare` and `npm run bench` in `visual-test`, then:

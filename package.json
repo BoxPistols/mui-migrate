@@ -1,11 +1,36 @@
 {
   "name": "mui-migrate",
+  "version": "0.2.0",
   "private": true,
   "description": "MUI の sx を styled とテーマの値へ移すためのツール群。Claude Code プラグイン + ESLint プラグイン + CLI + Web。npm には公開しない",
   "license": "MIT",
   "type": "module",
+  "bin": {
+    "mui-migrate": "cli/mui-migrate.mjs"
+  },
+  "exports": {
+    "./eslint-plugin": "./eslint-plugin/index.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "cli",
+    "engine/engine.js",
+    "engine/package.json",
+    "scripts/*.mjs",
+    "scripts/lib",
+    "rules",
+    "modern",
+    "web/src/engine-messages.mjs",
+    "eslint-plugin/index.js",
+    "eslint-plugin/rules",
+    "eslint-plugin/lib",
+    "eslint-plugin/package.json"
+  ],
   "scripts": {
-    "test": "node engine/test/run.mjs && node --test engine/test/tokens.test.mjs engine/test/props.test.mjs engine/test/names.test.mjs scripts/test/scripts.test.mjs eslint-plugin/test/rules.test.mjs rules/rules.test.mjs web/test/engine-messages.test.mjs scripts/test/zenn.test.mjs scripts/test/modern.test.mjs scripts/test/storybook-compare.test.mjs scripts/test/upgrade-check.test.mjs scripts/test/similar-propose.test.mjs",
+    "test": "node engine/test/run.mjs && node --test engine/test/tokens.test.mjs engine/test/props.test.mjs engine/test/names.test.mjs scripts/test/scripts.test.mjs eslint-plugin/test/rules.test.mjs rules/rules.test.mjs web/test/engine-messages.test.mjs scripts/test/zenn.test.mjs scripts/test/modern.test.mjs scripts/test/storybook-compare.test.mjs scripts/test/upgrade-check.test.mjs scripts/test/similar-propose.test.mjs scripts/test/package.test.mjs",
     "test:update": "node engine/test/run.mjs --update",
     "web:build": "node web/build.mjs",
     "site:build": "node scripts/build-site.mjs",
@@ -16,9 +41,11 @@
     "sandbox:lint": "cd sandbox && eslint --no-warn-ignored src",
     "validate:plugin": "bash scripts/validate-plugin.sh"
   },
+  "dependencies": {
+    "typescript": "^5.6.3"
+  },
   "devDependencies": {
     "@typescript-eslint/parser": "^8.0.0",
-    "eslint": "^9.0.0",
-    "typescript": "^5.6.3"
+    "eslint": "^9.0.0"
   }
 }

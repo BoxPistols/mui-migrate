@@ -199,8 +199,12 @@ function init() {
     fs.writeFileSync(ignore, current + (current && !current.endsWith("\n") ? "\n" : "") + missing.join("\n") + "\n");
     console.log(`.gitignore に足しました: ${missing.join("、")}`);
   }
-  const cli = path.join(HERE, "mui-migrate.mjs");
-  const plugin = path.join(HERE, "..", "eslint-plugin", "index.js");
+  // プロジェクトに入れてあるとき（node_modulesの中）は、どのマシンでも同じに書ける形で案内する
+  // pnpmなどはnode_modulesの中をリンクにするので、実体の場所で比べる
+  const linked = path.join(root, "node_modules", "mui-migrate", "cli");
+  const installed = fs.existsSync(linked) && fs.realpathSync(linked) === fs.realpathSync(HERE);
+  const cli = installed ? "npx --no mui-migrate" : `node "${path.join(HERE, "mui-migrate.mjs")}"`;
+  const plugin = installed ? "mui-migrate/eslint-plugin" : path.join(HERE, "..", "eslint-plugin", "index.js");
   console.log(`
 残りの手順（必要なものだけ）
 
@@ -212,13 +216,13 @@ function init() {
 
 2. コミット前に、変更した行だけを検査する（.husky/pre-commit など）:
 
-   node "${cli}" check --staged
+   ${cli} check --staged
 
 3. いまある sx を調べて、機械的に直せる分を直す:
 
-   node "${cli}" audit
-   node "${cli}" convert <ファイル>          差分を表示するだけ
-   node "${cli}" convert <ファイル> --write  書き込む
+   ${cli} audit
+   ${cli} convert <ファイル>          差分を表示するだけ
+   ${cli} convert <ファイル> --write  書き込む
 
 4. 直書きの色と余白も自動で置き換えるには、${rel(shared)} の tokens に、テーマと照らした対応を書く:
 
@@ -244,7 +248,30 @@ else if (cmd === "init") init();
 else if (cmd === "modernize") delegate("modernize.mjs");
 else if (cmd === "upgrade-check") delegate("upgrade-check.mjs");
 else if (cmd === "compare-storybook") delegate("compare-storybook.mjs");
+else if (cmd === "--version" || cmd === "-v") console.log(JSON.parse(fs.readFileSync(path.join(HERE, "..", "package.json"), "utf8")).version);
 else {
-  console.log(`${t("使い方", "Usage")}: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | similar [dir] [--propose [--out <file>]] | convert <file...> [--write] [--all] [--props] [--vars | --no-vars] [--after-imports] [--lang en] | check [--staged | --range <ref>] | upgrade-check [dir] [--files] [--json] | compare-storybook <before> <after> [--out <dir>] [--only <text>]`);
-  process.exit(cmd ? 1 : 0);
+  const known = !cmd || cmd === "--help" || cmd === "-h" || cmd === "help";
+  if (!known) console.error(t(`mui-migrate: 知らないコマンドです: ${cmd}`, `mui-migrate: unknown command: ${cmd}`));
+  const rows = [
+    ["init", "設定を作り、ESLintとコミット前の検査の足し方を表示する", "Create the settings file and print how to add ESLint and a pre-commit check"],
+    ["modernize [--out <file>] [--list]", "MUIの既定の見た目を直すテーマのファイルを作る", "Create a theme file that resets MUI's default look"],
+    ["audit [dir] [--json]", "sxの箇所を優先度つきで一覧にする", "List every sx with a priority"],
+    ["convert <file...> [--write] [--all] [--props]", "変換を差分で表示する。--writeで書き込む", "Show the conversion as a diff; --write rewrites the files"],
+    ["check [--staged | --range <ref>]", "変更した行だけを検査する", "Check only the changed lines"],
+    ["similar [dir] [--propose [--out <file>]]", "2つ以上のファイルにある同じ指定を、共通の部品の候補に出す", "List styles repeated across files as shared component candidates"],
+    ["upgrade-check [dir] [--files] [--json]", "MUIをv9へ上げるときに書き換えが要る箇所を数える", "Count what needs changing to upgrade MUI to v9"],
+    ["compare-storybook <before> <after>", "組み立てたStorybookを2つ撮って、見た目を比べる", "Shoot two Storybook builds and compare the look"],
+  ];
+  const width = Math.max(...rows.map((r) => r[0].length));
+  const out = [
+    `${t("使い方", "Usage")}: mui-migrate <command>`,
+    "",
+    ...rows.map(([name, ja, en]) => `  ${name.padEnd(width)}  ${t(ja, en)}`),
+    "",
+    t("後ろに`--lang en`を付けると、この表示とconvertの結果を英語にします。`--version`でバージョンを表示します。", "Append --lang en to print this help and the convert output in English. --version prints the version."),
+    t("既にあるコードを書き換えるのは、`convert --write`だけです。", "Only convert --write rewrites existing code."),
+    "https://github.com/BoxPistols/mui-migrate#cli",
+  ].join("\n");
+  (known ? console.log : console.error)(out);
+  process.exit(known ? 0 : 1);
 }
