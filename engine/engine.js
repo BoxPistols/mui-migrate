@@ -961,6 +961,15 @@
     return false;
   }
 
+  // ファイルの先頭の指示（'use client' など）の並びに 'use client' があるか
+  function isClientModule(sf) {
+    for (const st of sf.statements) {
+      if (!ts.isExpressionStatement(st) || !ts.isStringLiteral(st.expression)) return false;
+      if (st.expression.text === "use client") return true;
+    }
+    return false;
+  }
+
   function analyzeSite(attr, sf, opts, allowed) {
     const opening = attr.parent.parent; // JsxOpeningElement | JsxSelfClosingElement
     if (!opening || !opening.tagName) return null;
@@ -991,6 +1000,14 @@
       site.tagRanges.push({ start: closing.tagName.getStart(sf), end: closing.tagName.getEnd() });
     }
     site.openingRange = { start: opening.getStart(sf), end: opening.getEnd() };
+
+    // サーバーコンポーネントでは styled() を呼べない（sx は MUI の部品の中で処理されるので動く）。
+    // opts.serverComponents のときは、'use client' の無いファイルを styled に移さない
+    if (opts.serverComponents && !isClientModule(sf)) {
+      site.status = "skip";
+      site.reasons.push("'use client' の無いファイルはサーバーコンポーネントになり得るので、styled を呼べません。クライアントの部品なら、ファイルの先頭に 'use client' を書いてから変換してください");
+      return site;
+    }
 
     if (/^[a-z]/.test(tag) && !tag.includes(".")) {
       site.htmlElement = true;

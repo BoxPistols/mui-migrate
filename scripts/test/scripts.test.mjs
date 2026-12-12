@@ -214,3 +214,23 @@ test("similar は、同じ要素に同じ指定をしているものが2つ以�
   ]);
   assert.match(cli(dir, "similar", "src").stdout, /同じ指定がある要素: 2組/);
 });
+
+test("Next.js の App Router では、'use client' の無いファイルを styled に移さず、フックも部品を分ける形を案内する", () => {
+  const dir = makeRepo();
+  fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies: { next: "15.0.0" } }));
+  fs.mkdirSync(path.join(dir, "src/app"));
+  const src = "import Box from '@mui/material/Box';\nexport const List = ({ xs }: { xs: string[] }) => <>{xs.map((x) => <Box key={x} sx={{ p: 1 }} />)}</>;\n";
+  fs.writeFileSync(path.join(dir, "src/components/Server.tsx"), src);
+  fs.writeFileSync(path.join(dir, "src/components/Client.tsx"), `'use client';\n${src}`);
+  const server = cli(dir, "convert", "src/components/Server.tsx");
+  assert.match(server.stdout, /変換する箇所がありません\n  残した2行目 <Box>: 'use client' の無いファイルは/);
+  assert.match(cli(dir, "convert", "src/components/Client.tsx").stdout, /styledにした1か所/);
+  // 設定で false にすれば、App Router でも前と同じに変換する
+  fs.writeFileSync(path.join(dir, ".claude/mui-migrate/config.json"), JSON.stringify({ mode: "new", serverComponents: false }));
+  assert.match(cli(dir, "convert", "src/components/Server.tsx").stdout, /styledにした1か所/);
+  fs.writeFileSync(path.join(dir, ".claude/mui-migrate/config.json"), JSON.stringify({ mode: "new", lintCommand: `node ${path.join(ROOT, "scripts/test/fake-eslint.mjs")}`, lintRules: ["mui-migrate/"] }));
+  const r = hook(dir, "src/components/Server.tsx");
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /サーバーコンポーネントでは styled を呼べません/);
+  assert.doesNotMatch(hook(dir, "src/components/Client.tsx").stderr, /サーバーコンポーネント/);
+});

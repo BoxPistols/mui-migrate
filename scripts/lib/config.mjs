@@ -31,7 +31,18 @@ const DEFAULTS = {
   // true にすると、ループの変数などで変わる値も styled に移す（条件で切り替わる値は真偽値の props と variants、
   // 文字列の値は CSS 変数）。props の名前は条件から機械的に決めるので、既定では移さず、変換しない理由として知らせる
   dynamicProps: false,
+  // true にすると、'use client' の無いファイルを styled に移さない（サーバーコンポーネントでは styled を呼べないため）。
+  // 書かなければ、Next.js の App Router（package.json に next があり、app か src/app のフォルダがある）のときだけ true になる
+  serverComponents: null,
 };
+
+/** サーバーコンポーネントを使うプロジェクトか。設定の serverComponents が true / false ならそれに従う */
+export function serverComponentsFor(dir, config) {
+  if (typeof config.serverComponents === "boolean") return config.serverComponents;
+  const pkg = readJson(path.join(dir, "package.json"));
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  return Boolean(deps.next) && (fs.existsSync(path.join(dir, "app")) || fs.existsSync(path.join(dir, "src", "app")));
+}
 
 export function projectDir() {
   return process.env.CLAUDE_PROJECT_DIR ?? process.cwd();

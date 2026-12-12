@@ -12,7 +12,7 @@ It is designed for teams where many developers write inline `sx` and are not yet
 
 Nothing is published to the npm registry. Everything is distributed from this GitHub repository.
 
-> **Status: v0.1 (early).** The engine, CLI, ESLint rules (including `--fix`), hooks and plugin manifests are tested, and `eslint --fix`, the hooks and `/mui-migrate:sx-fix` have been run against a real MUI repository. Installing from the marketplace has not been tried yet. See [docs/status.md](docs/status.md) (Japanese).
+> **Status: v0.1 (early).** The engine, CLI, ESLint rules (including `--fix`), hooks and plugin manifests are tested, and `eslint --fix`, the hooks and `/mui-migrate:sx-fix` have been run against a real MUI repository. Installing from the marketplace and converting a public Next.js dashboard have also been tried. See [docs/status.md](docs/status.md) (Japanese).
 
 ## Contents
 
@@ -298,6 +298,7 @@ Settings are read from, in order of priority:
 | `vrtCommand` | Visual regression test command (for example `npx test-storybook`). If empty, migration stops at `converted` |
 | `useVars` | How colours are written in `styled`. `"fallback"` writes `(theme.vars || theme).palette` (works with and without a CSS variables theme), `true` writes `theme.vars.palette` (assumes a CSS variables theme and the `themeCssVarsAugmentation` types), `false` writes `theme.palette` |
 | `dynamicProps` | When `true`, values that depend on loop variables and other local variables also move into `styled` (values switched by a condition become boolean props and `variants`; string values become CSS variables). Prop names are derived mechanically from the condition, so check them after converting. Defaults to `false`; same as `--props` for `convert` |
+| `serverComponents` | When `true`, files without `'use client'` are not moved to `styled`, because `styled()` cannot be called in a server component. If unset, it is `true` only for a Next.js App Router project (`next` in `package.json` and an `app` or `src/app` folder). Used by the CLI, `eslint --fix` and the changed-line check |
 | `tokens.colors` | Map of hard-coded colours to palette paths (for example `{ "#1976d2": "primary.main" }`). Only the listed colours are replaced. Letter case and 3-digit versus 6-digit hex are treated as the same colour |
 | `tokens.spacingUnit` | The px value of `theme.spacing(1)` (8 in the default MUI theme). When set, spacing such as `'16px'` becomes `2`. Values that do not fit a 0.5 step (`'13px'`) are left alone |
 | `tokens.common` | When `true`, `#fff` and `#000` become `common.white` and `common.black`. Set it only if your theme does not override `palette.common` |

@@ -75,6 +75,21 @@ export const useVarsFor = (cwd, option) => option ?? sharedConfig(cwd).useVars ?
 // 変数で変わる値を props と variants、CSS 変数に移すか。props の名前を機械的に決めるので、明示されたときだけ有効にする
 export const dynamicPropsFor = (cwd, option) => (option ?? sharedConfig(cwd).dynamicProps) === true;
 
+// サーバーコンポーネントでは styled() を呼べないので、'use client' の無いファイルを styled に移さない。
+// 設定に書かなければ、Next.js の App Router（package.json に next があり、app か src/app のフォルダがある）のときだけ有効にする
+export function serverComponentsFor(cwd, option) {
+  const value = option ?? sharedConfig(cwd).serverComponents;
+  if (typeof value === "boolean") return value;
+  let pkg = {};
+  try {
+    pkg = JSON.parse(fs.readFileSync(path.join(cwd, "package.json"), "utf8"));
+  } catch {
+    // package.json が無い、または読めないときは使わないものとして扱う
+  }
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+  return Boolean(deps.next) && (fs.existsSync(path.join(cwd, "app")) || fs.existsSync(path.join(cwd, "src", "app")));
+}
+
 export const TOKENS_SCHEMA = {
   type: "object",
   properties: {

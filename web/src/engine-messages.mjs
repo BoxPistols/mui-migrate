@@ -37,6 +37,7 @@ const ENGINE_MESSAGES_EN = [
   [/^(.+) の値が、xs〜xl 以外をキーにしたオブジェクトです（独自の幅の名前やコンテナクエリは、自動では移せません）$/, (m) => `The value of ${m[1]} is an object keyed by something other than xs–xl (custom breakpoint names and container queries cannot be moved automatically)`],
   [/^スプレッド（\.\.\.(.+)）の中身を、styled の定義に書き写しました。元の定数を使わなくなったら消してください$/s, (m) => `The contents of the spread (...${m[1]}) were copied into the styled definition. Remove the original constant if it is no longer used`],
   [/^style の指定が既にあるため、CSS 変数を自動では足せません$/, () => "The element already has a style attribute, so CSS variables cannot be added automatically"],
+  [/^'use client' の無いファイルはサーバーコンポーネントになり得るので、styled を呼べません。クライアントの部品なら、ファイルの先頭に 'use client' を書いてから変換してください$/, () => "A file without 'use client' may be a server component, where styled cannot be called. If it is a client component, add 'use client' at the top of the file and convert again"],
   [/^component の指定がある要素には、props を自動では足せません$/, () => "Props cannot be added automatically to an element that sets component"],
   [/^(.+): palette\.mode の分岐 → theme\.applyStyles\('dark'\)$/, (m) => `${m[1]}: palette.mode branch → theme.applyStyles('dark')`],
 ];

@@ -1,6 +1,6 @@
 // .map() / .flatMap() のコールバック内にある sx を検知する。件数ぶんスタイル計算が走るため styled にする。
 // 自動修正は engine の変換をそのまま使う（CLI の convert と同じ結果になる）。
-import { engineFor, tokensFor, useVarsFor, dynamicPropsFor, TOKENS_SCHEMA } from "../lib/engine.js";
+import { engineFor, tokensFor, useVarsFor, dynamicPropsFor, serverComponentsFor, TOKENS_SCHEMA } from "../lib/engine.js";
 
 const LOOP_METHODS = new Set(["map", "flatMap"]);
 
@@ -30,6 +30,7 @@ export default {
           placement: { enum: ["bottom", "afterImports"] },
           // true: 繰り返しの変数などで変わる値も直す（条件で切り替わる値は props と variants、文字列の値は CSS 変数）。既定は false
           dynamicProps: { type: "boolean" },
+          serverComponents: { type: "boolean" },
           tokens: TOKENS_SCHEMA,
         },
         additionalProperties: false,
@@ -63,6 +64,7 @@ export default {
           placement: option.placement ?? "bottom",
           tokens: tokensFor(cwd, option.tokens),
           dynamicProps: dynamicPropsFor(cwd, option.dynamicProps),
+          serverComponents: serverComponentsFor(cwd, option.serverComponents),
           dedupe: true,
           // .jsx / .js には型の指定（as typeof ...）を書けない
           typescript: /\.[cm]?tsx?$/.test(context.filename ?? context.getFilename()),
