@@ -300,7 +300,7 @@ Action は tag か commit SHA で固定してください。
 | `vrtCommand` | 見た目の差分テストのコマンド（例: `npx test-storybook`）。空なら移行は「変換済み・未確認」で止まる |
 | `useVars` | `styled`に移した色の書き方。`"fallback"`は`(theme.vars || theme).palette`（CSS変数のテーマでもそうでないテーマでも動く）、`true`は`theme.vars.palette`（CSS変数のテーマで、`themeCssVarsAugmentation`の型を入れている前提）、`false`は`theme.palette` |
 | `dynamicProps` | `true`にすると、ループの変数などで変わる値も`styled`に移す（条件で切り替わる値は真偽値のpropsと`variants`、文字列の値はCSS変数）。propsの名前は条件から機械的に決めるので、変換のあとに確かめる。既定は`false`で、`convert`の`--props`と同じ |
-| `serverComponents` | `true`にすると、`'use client'`の無いファイルを`styled`に移さない（サーバーコンポーネントでは`styled()`を呼べないため）。書かなければ、Next.jsのApp Router（`package.json`に`next`があり、`app`か`src/app`のフォルダがある）のときだけ`true`になる。CLI・`eslint --fix`・変更した行の検査が使う |
+| `serverComponents` | `true`にすると、`'use client'`の無いファイルを`styled`に移さない（サーバーコンポーネントでは`styled()`を呼べないため）。書かなければ、変換するファイルから上へたどって最初に見つかった`package.json`の場所で判定し、Next.jsのApp Router（その`package.json`に`next`があり、同じ場所に`app`か`src/app`のフォルダがある）のときだけ`true`になる。モノレポで子のアプリの外にファイルを置いているなど、この判定に当たらないときは`true`を書く。CLI・`eslint --fix`・変更した行の検査が使う |
 | `tokens.colors` | 直書きの色と、paletteのパスの対応（例: `{ "#1976d2": "primary.main" }`）。書いた色だけを自動で置き換える。大文字と小文字、3桁と6桁の違いは同じ色として扱う |
 | `tokens.spacingUnit` | `theme.spacing(1)`のpx（MUIの既定は8）。書くと、余白の`'16px'`を`2`に置き換える。0.5刻みに収まらない値（`'13px'`）は置き換えない |
 | `tokens.common` | `true`にすると`#fff`と`#000`を`common.white`と`common.black`に置き換える。テーマが`palette.common`を変えていないときだけ`true`にする |

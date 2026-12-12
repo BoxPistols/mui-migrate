@@ -1,7 +1,7 @@
 // 1ファイルについて「変更した行の違反」と「変更していない既存のループ内 sx」を分けて返す。
 import fs from "node:fs";
 import { auditSource, isTarget } from "./audit.mjs";
-import { projectDir, serverComponentsFor } from "./config.mjs";
+import { projectDir, serverComponentsFor, hasUseClient } from "./config.mjs";
 import { changedLines, inChanged } from "./diff.mjs";
 import { lintFile } from "./lint.mjs";
 import { loadRules, ruleForViolation, ruleLine } from "../../rules/rules.mjs";
@@ -19,7 +19,7 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
   const violations = [];
 
   // サーバーコンポーネントでは styled() を呼べない。そのまま styled にすると組み立てが止まるので、先に分ける形を案内する
-  const server = serverComponentsFor(projectDir(), cfg) && !/^\s*(?:\/\/[^\n]*\n\s*|\/\*[\s\S]*?\*\/\s*)*['"]use client['"]/.test(fs.readFileSync(file, "utf8"));
+  const server = serverComponentsFor(projectDir(), cfg, file) && !hasUseClient(fs.readFileSync(file, "utf8"));
   for (const s of audit.sites) {
     if (s.loopDepth > 0 && overlaps(s, changed)) {
       const detail = server

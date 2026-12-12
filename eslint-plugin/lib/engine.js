@@ -77,17 +77,21 @@ export const dynamicPropsFor = (cwd, option) => (option ?? sharedConfig(cwd).dyn
 
 // サーバーコンポーネントでは styled() を呼べないので、'use client' の無いファイルを styled に移さない。
 // 設定に書かなければ、Next.js の App Router（package.json に next があり、app か src/app のフォルダがある）のときだけ有効にする
-export function serverComponentsFor(cwd, option) {
+// file を渡すと、そのファイルから上へたどって最初に見つかった package.json の場所で判定する（モノレポの子のアプリ）
+export function serverComponentsFor(cwd, option, file) {
   const value = option ?? sharedConfig(cwd).serverComponents;
   if (typeof value === "boolean") return value;
+  const root = path.resolve(cwd);
+  let at = file ? path.dirname(path.resolve(root, file)) : root;
+  while (!fs.existsSync(path.join(at, "package.json")) && at !== root && path.dirname(at) !== at) at = path.dirname(at);
   let pkg = {};
   try {
-    pkg = JSON.parse(fs.readFileSync(path.join(cwd, "package.json"), "utf8"));
+    pkg = JSON.parse(fs.readFileSync(path.join(at, "package.json"), "utf8"));
   } catch {
     // package.json が無い、または読めないときは使わないものとして扱う
   }
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-  return Boolean(deps.next) && (fs.existsSync(path.join(cwd, "app")) || fs.existsSync(path.join(cwd, "src", "app")));
+  return Boolean(deps.next) && (fs.existsSync(path.join(at, "app")) || fs.existsSync(path.join(at, "src", "app")));
 }
 
 export const TOKENS_SCHEMA = {

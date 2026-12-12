@@ -234,3 +234,25 @@ test("Next.js の App Router では、'use client' の無いファイルを styl
   assert.match(r.stderr, /サーバーコンポーネントでは styled を呼べません/);
   assert.doesNotMatch(hook(dir, "src/components/Client.tsx").stderr, /サーバーコンポーネント/);
 });
+
+test("'use client' の判定は、先頭のコメントを飛ばし、コメントの中の文字は数えず、長いコメントの列でも止まらない", async () => {
+  const { hasUseClient } = await import("../lib/config.mjs");
+  assert.equal(hasUseClient("// header\n/* note */\n'use client';\nimport x from 'x';"), true);
+  assert.equal(hasUseClient('"use strict";\n"use client"'), true);
+  assert.equal(hasUseClient("// 'use client' is required\nexport const a = 1;"), false);
+  assert.equal(hasUseClient("import x from 'x';\n'use client';"), false);
+  const start = Date.now();
+  assert.equal(hasUseClient("/* h */\n".repeat(5000) + "import x from 'x';"), false);
+  assert.ok(Date.now() - start < 200);
+});
+
+test("モノレポでは、ファイルに近い package.json の場所で App Router を見分ける", async () => {
+  const { serverComponentsFor } = await import("../lib/config.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-mono-"));
+  fs.writeFileSync(path.join(dir, "package.json"), "{}");
+  fs.mkdirSync(path.join(dir, "apps/web/src/app/tasks"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "apps/web/package.json"), JSON.stringify({ dependencies: { next: "15.0.0" } }));
+  assert.equal(serverComponentsFor(dir, {}, "apps/web/src/app/tasks/page.tsx"), true);
+  assert.equal(serverComponentsFor(dir, {}), false);
+  assert.equal(serverComponentsFor(dir, { serverComponents: false }, "apps/web/src/app/tasks/page.tsx"), false);
+});

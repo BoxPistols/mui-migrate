@@ -58,7 +58,6 @@ const opts = {
   tokens: config.tokens,
   dedupe: true,
   dynamicProps: flags.has("--props") || config.dynamicProps === true,
-  serverComponents: serverComponentsFor(projectDir(), config),
 };
 
 // engine の文言のうち、--props で移した値の知らせと、--props で移せるかもしれない「残した理由」
@@ -101,7 +100,7 @@ function convert(files) {
   for (const file of files) {
     const src = fs.readFileSync(file, "utf8");
     // .jsx / .js には型の指定（as typeof ...）を書けない
-    const r = engineOf().migrate(src, { ...opts, typescript: /\.[cm]?tsx?$/.test(file) });
+    const r = engineOf().migrate(src, { ...opts, serverComponents: serverComponentsFor(projectDir(), config, file), typescript: /\.[cm]?tsx?$/.test(file) });
     if (!r.changed) {
       console.log(`${file}: ${t("変換する箇所がありません", "nothing to convert")}`);
       // 変換しなかった理由が同じなら1行にまとめる（サーバーコンポーネントのファイルでは全部の箇所が同じ理由になる）

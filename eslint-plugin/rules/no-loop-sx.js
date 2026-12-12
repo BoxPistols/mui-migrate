@@ -64,7 +64,7 @@ export default {
           placement: option.placement ?? "bottom",
           tokens: tokensFor(cwd, option.tokens),
           dynamicProps: dynamicPropsFor(cwd, option.dynamicProps),
-          serverComponents: serverComponentsFor(cwd, option.serverComponents),
+          serverComponents: serverComponentsFor(cwd, option.serverComponents, context.filename ?? context.getFilename()),
           dedupe: true,
           // .jsx / .js には型の指定（as typeof ...）を書けない
           typescript: /\.[cm]?tsx?$/.test(context.filename ?? context.getFilename()),
