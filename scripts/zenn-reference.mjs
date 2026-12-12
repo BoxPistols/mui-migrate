@@ -358,7 +358,11 @@ export function resolveLinks(chapters, { user }) {
       return user ? `https://zenn.dev/${user}/books/${to.book}/viewer/${to.slug}#${to.zid}` : outside;
     });
     if (body.includes(OPEN) || body.includes(CLOSE)) throw new Error(`変換の印が残っています: ${chapter.slug}`);
-    return { ...chapter, body };
+    // 原文の /blob/-/ は、mui.comが表示するときにバージョンへ書き換える場所。この本ではv9.6.0へ書き換える
+    // 原文のリンクのうち、v9.6.0で拡張子が変わったファイル（.js → .ts）も直す
+    const pinned = body.replace(/(github\.com\/mui\/material-ui\/(?:blob|tree))\/-\//g, "$1/v9.6.0/")
+      .replaceAll("mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.js", "mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.ts");
+    return { ...chapter, body: pinned };
   });
   return { chapters: resolved, missed };
 }

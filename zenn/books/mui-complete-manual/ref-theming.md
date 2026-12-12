@@ -580,7 +580,7 @@ function App() {
 
 このツリー表示で、既定値でのテーマのオブジェクトがどのような形かを調べられます。
 
-テーマがどのように組み立てられるかを詳しく知りたい場合は、[`material-ui/style/createTheme.ts`](https://github.com/mui/material-ui/blob/-/packages/mui-material/src/styles/createTheme.ts)と、`createTheme()`が使っている関連の読み込み先を見てください。
+テーマがどのように組み立てられるかを詳しく知りたい場合は、[`material-ui/style/createTheme.ts`](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/styles/createTheme.ts)と、`createTheme()`が使っている関連の読み込み先を見てください。
 
 ドキュメントのすべてのページで`theme`変数が公開されているので、ブラウザのコンソールでドキュメントのテーマのオブジェクトを試せます。
 

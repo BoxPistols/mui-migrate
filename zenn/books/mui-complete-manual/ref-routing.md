@@ -531,7 +531,7 @@ export default function ListRouter() {
 
 [examplesのフォルダ](https://github.com/mui/material-ui/tree/v9.x/examples/material-ui-nextjs-pages-router-ts)に、[Next.jsのLinkコンポーネント](https://nextjs.org/docs/pages/api-reference/components/link)をMaterial UIと組み合わせて使うためのアダプターがあります。
 
-- アダプターの1つめは、[`NextLinkComposed`](https://github.com/mui/material-ui/blob/-/examples/material-ui-nextjs-pages-router-ts/src/Link.tsx)コンポーネントです。このコンポーネントはスタイルを持たず、ページの移動だけを受け持ちます。名前の衝突を避けるため、`href` propは`to`という名前に変えてあります。これはreact-routerのLinkコンポーネントと同じ形です。
+- アダプターの1つめは、[`NextLinkComposed`](https://github.com/mui/material-ui/blob/v9.6.0/examples/material-ui-nextjs-pages-router-ts/src/Link.tsx)コンポーネントです。このコンポーネントはスタイルを持たず、ページの移動だけを受け持ちます。名前の衝突を避けるため、`href` propは`to`という名前に変えてあります。これはreact-routerのLinkコンポーネントと同じ形です。
 
   ```tsx
   import Button from '@mui/material/Button';

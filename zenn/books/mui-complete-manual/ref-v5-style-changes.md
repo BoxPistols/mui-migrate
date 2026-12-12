@@ -302,7 +302,7 @@ export default function GlobalCssPriority() {
 :::message alert
 styled-componentsを使い、独自の`target`を持つ`StyleSheetManager`を置いている場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。
 
-その方法は、`@mui/styled-engine-sc`パッケージの[`StyledEngineProvider`の実装](https://github.com/mui/material-ui/blob/-/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.js)で確かめられます。
+その方法は、`@mui/styled-engine-sc`パッケージの[`StyledEngineProvider`の実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.ts)で確かめられます。
 :::
 
 ## テーマの構造（Theme structure）

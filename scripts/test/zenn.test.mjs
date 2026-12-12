@@ -246,3 +246,12 @@ test("この本のデモは、道具の検査でループの中のsxと直書き
   // この本は「見た目はstyledとテーマに書く」と勧めているので、見本のコードも同じ決まりで書く
   assert.deepEqual(found, BEFORE_EXAMPLES, "場所は`node cli/mui-migrate.mjs audit zenn/embed/src/book`で確かめる");
 });
+
+test("書き出した章に、バージョンの決まっていないGitHubのリンク（/blob/-/）が残っていない", () => {
+  for (const { slug } of BOOKS) {
+    const dir = path.join(ROOT, "zenn", "books", slug);
+    for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".md"))) {
+      assert.doesNotMatch(fs.readFileSync(path.join(dir, f), "utf8"), /github\.com\/mui\/material-ui\/(?:blob|tree)\/-\//, `${slug}/${f}`);
+    }
+  }
+});
