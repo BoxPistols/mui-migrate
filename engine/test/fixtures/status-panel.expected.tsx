@@ -11,16 +11,16 @@ export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
     <Grid container spacing={2}>
       {metrics.map((m) => (
         <Grid item xs={6} md={3} key={m.label}>
-          <StatusPanelContainer>
-            <StatusPanelTypography>{m.label}</StatusPanelTypography>
+          <StatusPanelMetricContainer>
+            <StatusPanelMetricLabel>{m.label}</StatusPanelMetricLabel>
             <Typography sx={{ typography: 'h5', color: m.warn ? 'warning.main' : 'text.primary' }}>{m.value}</Typography>
-          </StatusPanelContainer>
+          </StatusPanelMetricContainer>
         </Grid>
       ))}
     </Grid>
     <StatusPanelStack direction="row" spacing={1}>
-      <StatusPanelContainer2 />
-      <StatusPanelTypography3>All changes saved</StatusPanelTypography3>
+      <StatusPanelContainer />
+      <StatusPanelText>All changes saved</StatusPanelText>
     </StatusPanelStack>
   </StatusPanelPaper>
 );
@@ -32,14 +32,14 @@ const StatusPanelPaper = styled(Paper)(({ theme }) => ({
   ...theme.applyStyles('dark', { backgroundColor: '#1c2320' }),
 }));
 
-const StatusPanelContainer = styled('div')(({ theme }) => ({
+const StatusPanelMetricContainer = styled('div')(({ theme }) => ({
   padding: theme.spacing(1.5),
   borderRadius: theme.shape.borderRadius,
   backgroundColor: theme.vars.palette.action.hover,
   textAlign: 'center',
 }));
 
-const StatusPanelTypography = styled(Typography)(({ theme }) => ({
+const StatusPanelMetricLabel = styled(Typography)(({ theme }) => ({
   fontSize: 12,
   color: theme.vars.palette.text.secondary,
 }));
@@ -48,7 +48,7 @@ const StatusPanelStack = styled(Stack)(({ theme }) => ({
   marginTop: theme.spacing(2),
 }));
 
-const StatusPanelContainer2 = styled('div')(({ theme }) => ({
+const StatusPanelContainer = styled('div')(({ theme }) => ({
   width: 8,
   height: 8,
   borderRadius: '50%',
@@ -56,6 +56,6 @@ const StatusPanelContainer2 = styled('div')(({ theme }) => ({
   marginTop: '6px',
 }));
 
-const StatusPanelTypography3 = styled(Typography)({
+const StatusPanelText = styled(Typography)({
   fontSize: 12,
 });

@@ -11,10 +11,10 @@ export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
     <Grid container spacing={2}>
       {metrics.map((m) => (
         <Grid item xs={6} md={3} key={m.label}>
-          <StatusPanelContainer>
-            <StatusPanelTypography>{m.label}</StatusPanelTypography>
+          <StatusPanelMetricContainer>
+            <StatusPanelMetricLabel>{m.label}</StatusPanelMetricLabel>
             <Typography sx={{ typography: 'h5', color: m.warn ? 'warning.main' : 'text.primary' }}>{m.value}</Typography>
-          </StatusPanelContainer>
+          </StatusPanelMetricContainer>
         </Grid>
       ))}
     </Grid>
@@ -25,14 +25,14 @@ export const StatusPanel = ({ metrics }: { metrics: Metric[] }) => (
   </Paper>
 );
 
-const StatusPanelContainer = styled('div')(({ theme }) => ({
+const StatusPanelMetricContainer = styled('div')(({ theme }) => ({
   padding: theme.spacing(1.5),
   borderRadius: theme.shape.borderRadius,
   backgroundColor: theme.vars.palette.action.hover,
   textAlign: 'center',
 }));
 
-const StatusPanelTypography = styled(Typography)(({ theme }) => ({
+const StatusPanelMetricLabel = styled(Typography)(({ theme }) => ({
   fontSize: 12,
   color: theme.vars.palette.text.secondary,
 }));

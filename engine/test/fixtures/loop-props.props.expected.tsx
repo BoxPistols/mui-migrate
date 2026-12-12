@@ -19,24 +19,24 @@ export function TaskBoard({ tasks, activeId, dense }: { tasks: Task[]; activeId:
           done={Boolean(task.done)}
           late={task.status === 'late'}
         >
-          <TaskBoardTypography
+          <TaskBoardItemTitle
             done={Boolean(task.done)}
-            style={{ '--TaskBoardTypography-pl': `${task.depth * 16}px` } as React.CSSProperties}
+            style={{ '--TaskBoardItemTitle-pl': `${task.depth * 16}px` } as React.CSSProperties}
           >
             {task.title}
-          </TaskBoardTypography>
-          <TaskBoardChip
+          </TaskBoardItemTitle>
+          <TaskBoardItemChip
             size="small"
             label={`${task.progress}%`}
             progressAtLeast80={task.progress >= 80}
             late={task.status === 'late'}
             first={index === 0}
           />
-          <TaskBoardContainer>
-            <TaskBoardContainer2 done={task.status === 'done'} style={{ '--TaskBoardContainer2-width': `${task.progress}%` } as React.CSSProperties} />
-          </TaskBoardContainer>
-          <TaskBoardContainer3 done={Boolean(task.done)} />
-          <TaskBoardContainer4 done={Boolean(task.done)}>{index + 1}</TaskBoardContainer4>
+          <TaskBoardItemContainer>
+            <TaskBoardItemPrimaryContainer done={task.status === 'done'} style={{ '--TaskBoardItemPrimaryContainer-width': `${task.progress}%` } as React.CSSProperties} />
+          </TaskBoardItemContainer>
+          <TaskBoardItemWarningContainer done={Boolean(task.done)} />
+          <TaskBoardItemMutedContainer done={Boolean(task.done)}>{index + 1}</TaskBoardItemMutedContainer>
           <Box sx={{ ml: 1, mt: task.depth }}>{task.depth}</Box>
         </TaskBoardListItemButton>
       ))}
@@ -85,11 +85,11 @@ const TaskBoardListItemButton = styled(ListItemButton, { shouldForwardProp: (pro
   ],
 }));
 
-const TaskBoardTypography = styled(Typography, { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>(({ theme }) => ({
+const TaskBoardItemTitle = styled(Typography, { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>(({ theme }) => ({
   flexGrow: 1,
   color: theme.vars.palette.text.primary,
   textDecoration: 'none',
-  paddingLeft: 'var(--TaskBoardTypography-pl)',
+  paddingLeft: 'var(--TaskBoardItemTitle-pl)',
   variants: [
     {
       props: { done: true },
@@ -101,7 +101,7 @@ const TaskBoardTypography = styled(Typography, { shouldForwardProp: (prop) => pr
   ],
 }));
 
-const TaskBoardChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'progressAtLeast80' && prop !== 'late' && prop !== 'first' && prop !== 'sx' && prop !== 'as' })<{ progressAtLeast80: boolean; late: boolean; first: boolean }>(({ theme }) => ({
+const TaskBoardItemChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'progressAtLeast80' && prop !== 'late' && prop !== 'first' && prop !== 'sx' && prop !== 'as' })<{ progressAtLeast80: boolean; late: boolean; first: boolean }>(({ theme }) => ({
   backgroundColor: theme.vars.palette.grey[200],
   fontWeight: 400,
   variants: [
@@ -126,7 +126,7 @@ const TaskBoardChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'prog
   ],
 }));
 
-const TaskBoardContainer = styled('div')(({ theme }) => ({
+const TaskBoardItemContainer = styled('div')(({ theme }) => ({
   width: 80,
   height: 6,
   borderRadius: theme.shape.borderRadius,
@@ -134,8 +134,8 @@ const TaskBoardContainer = styled('div')(({ theme }) => ({
   marginLeft: theme.spacing(2),
 }));
 
-const TaskBoardContainer2 = styled('div', { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>(({ theme }) => ({
-  width: 'var(--TaskBoardContainer2-width)',
+const TaskBoardItemPrimaryContainer = styled('div', { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>(({ theme }) => ({
+  width: 'var(--TaskBoardItemPrimaryContainer-width)',
   height: '100%',
   borderRadius: theme.shape.borderRadius,
   backgroundColor: theme.vars.palette.primary.main,
@@ -149,7 +149,7 @@ const TaskBoardContainer2 = styled('div', { shouldForwardProp: (prop) => prop !=
   ],
 }));
 
-const TaskBoardContainer3 = styled('div', { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>(({ theme }) => ({
+const TaskBoardItemWarningContainer = styled('div', { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>(({ theme }) => ({
   marginLeft: theme.spacing(1),
   width: 8,
   height: 8,
@@ -164,7 +164,7 @@ const TaskBoardContainer3 = styled('div', { shouldForwardProp: (prop) => prop !=
   ],
 }));
 
-const TaskBoardContainer4 = styled('div', { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>(({ theme }) => ({
+const TaskBoardItemMutedContainer = styled('div', { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>(({ theme }) => ({
   variants: [
     {
       props: { done: true },

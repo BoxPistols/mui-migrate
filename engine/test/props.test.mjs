@@ -30,7 +30,7 @@ test("指定が無ければ、変数で変わる sx は変換せず、理由を�
 
 test("条件で切り替わる値は、真偽値の props と variants に移す", () => {
   const r = run("<Box key={task.id} sx={{ p: 1, color: task.done ? 'text.secondary' : 'text.primary' }} />");
-  assert.match(r.code, /<TaskListContainer key=\{task\.id\} done=\{Boolean\(task\.done\)\} \/>/);
+  assert.match(r.code, /<TaskListItemContainer key=\{task\.id\} done=\{Boolean\(task\.done\)\} \/>/);
   assert.match(r.code, /styled\('div', \{ shouldForwardProp: \(prop\) => prop !== 'done' && prop !== 'sx' && prop !== 'as' \}\)<\{ done: boolean \}>/);
   assert.match(r.code, /\n  color: \(theme\.vars \|\| theme\)\.palette\.text\.primary,\n  variants: \[\n    \{\n      props: \{ done: true \},\n      style: \{\n        color: \(theme\.vars \|\| theme\)\.palette\.text\.secondary,\n      \},\n    \},\n  \],/);
   assert.deepEqual(engine.checkSyntax(r.code), []);
@@ -86,8 +86,8 @@ test("入れ子のセレクタの中の条件は、variants の中でも同じ�
 
 test("文字列の値は CSS 変数で渡し、数値かもしれない余白は移さない", () => {
   const r = run("<Box key={task.id} sx={{ width: `${task.progress}%`, opacity: task.opacity }} />");
-  assert.match(r.code, /style=\{\{ '--TaskListContainer-width': `\$\{task\.progress\}%`, '--TaskListContainer-opacity': task\.opacity \} as React\.CSSProperties\}/);
-  assert.match(r.code, /width: 'var\(--TaskListContainer-width\)',\n  opacity: 'var\(--TaskListContainer-opacity\)',/);
+  assert.match(r.code, /style=\{\{ '--TaskListItemContainer-width': `\$\{task\.progress\}%`, '--TaskListItemContainer-opacity': task\.opacity \} as React\.CSSProperties\}/);
+  assert.match(r.code, /width: 'var\(--TaskListItemContainer-width\)',\n  opacity: 'var\(--TaskListItemContainer-opacity\)',/);
   assert.doesNotMatch(r.code, /shouldForwardProp/);
   const spacing = run("<Box key={task.id} sx={{ mt: task.depth }} />");
   assert.equal(spacing.changed, false);
@@ -162,7 +162,7 @@ test("文字列から props の名前を作るとき、大文字だけの語は�
 test("JavaScript のファイルには、型の指定を書かない", () => {
   const r = run("<Typography key={task.id} component=\"span\" sx={{ color: task.done ? 'text.secondary' : 'text.primary', width: `${task.progress}%` }} />", { typescript: false });
   assert.match(r.code, /shouldForwardProp: \(prop\) => prop !== 'done' && prop !== 'sx' && prop !== 'as' \}\)\(\(\{ theme \}\)/);
-  assert.match(r.code, /style=\{\{ '--TaskListTypography-width': `\$\{task\.progress\}%` \}\}/);
+  assert.match(r.code, /style=\{\{ '--TaskListItemText-width': `\$\{task\.progress\}%` \}\}/);
   assert.doesNotMatch(r.code, /as React\.CSSProperties|<\{ done: boolean \}>|as typeof/);
 });
 
@@ -246,16 +246,16 @@ export function TaskList() {
   assert.deepEqual(engine.checkSyntax(r.code), []);
   const at = (text) => { const i = r.code.indexOf(text); assert.ok(i >= 0, `${text} が無い:\n${r.code}`); return i; };
   // コメントは元の文に付いたまま、定義はその前に入る
-  assert.ok(at("const StyledSpan = styled('span')") < at("// 区切りの記号"));
+  assert.ok(at("const StyledLabel = styled('span')") < at("// 区切りの記号"));
   assert.ok(at("// 区切りの記号") < at("const bullet = ("));
   // 参照する定数（SIZE）より後ろ、使う文より前
-  assert.ok(at("const SIZE = 24;") < at("const StyledContainer = styled('div')"));
-  assert.ok(at("const StyledContainer = styled('div')") < at("const icons = "));
+  assert.ok(at("const SIZE = 24;") < at("const StyledNameContainer = styled('div')"));
+  assert.ok(at("const StyledNameContainer = styled('div')") < at("const icons = "));
   // 関数の中で使う定義は、これまでどおり末尾
-  assert.ok(at("export function TaskList()") < at("const TaskListTypography = styled(Typography)"));
+  assert.ok(at("export function TaskList()") < at("const TaskListText = styled(Typography)"));
   // import の直後に置く指定なら、どれも import の直後
   const top = all(src.replace("const SIZE = 24;\n", "").replace("width: SIZE", "width: 24"), { placement: "afterImports" });
-  assert.ok(top.code.indexOf("const StyledSpan = styled('span')") < top.code.indexOf("const bullet = ("));
+  assert.ok(top.code.indexOf("const StyledLabel = styled('span')") < top.code.indexOf("const bullet = ("));
   assert.deepEqual(engine.checkSyntax(top.code), []);
   // import の無い断片でも、使う文の前に入る
   const fragment = all("const bullet = <Box sx={{ mx: '2px' }} />;\nexport const TaskList = () => <p>{bullet}</p>;\n", { placement: "afterImports" });

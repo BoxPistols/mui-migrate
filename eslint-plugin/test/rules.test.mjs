@@ -17,9 +17,9 @@ const LOOP_BEFORE = `import { Box } from '@mui/material';
 const A = () => items.map((i) => <Box key={i} sx={{ p: 1 }} />);
 `;
 const LOOP_AFTER = `import { styled } from '@mui/material/styles';
-const A = () => items.map((i) => <AContainer key={i} />);
+const A = () => items.map((i) => <AItemContainer key={i} />);
 
-const AContainer = styled('div')(({ theme }) => ({
+const AItemContainer = styled('div')(({ theme }) => ({
   padding: theme.spacing(1),
 }));
 `;
@@ -35,19 +35,19 @@ test("no-loop-sx", () => {
       { code: LOOP_BEFORE, output: LOOP_AFTER, errors: [{ messageId: "loopSx" }] },
       {
         code: "const A = () => items.flatMap(function (i) { return <Box key={i} sx={{ p: 1 }} />; });",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.flatMap(function (i) { return <AContainer key={i} />; });\n\nconst AContainer = styled('div')(({ theme }) => ({\n  padding: theme.spacing(1),\n}));\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.flatMap(function (i) { return <AItemContainer key={i} />; });\n\nconst AItemContainer = styled('div')(({ theme }) => ({\n  padding: theme.spacing(1),\n}));\n",
         errors: [{ messageId: "loopSx" }],
       },
       // 1つのファイルに複数あっても、1回の修正でまとめて直す
       {
         code: "const A = () => items.map((i) => <Box key={i} sx={{ p: 1 }}><Typography sx={{ mt: 2 }}>{i}</Typography></Box>);",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AContainer key={i}><ATypography>{i}</ATypography></AContainer>);\n\nconst AContainer = styled('div')(({ theme }) => ({\n  padding: theme.spacing(1),\n}));\n\nconst ATypography = styled(Typography)(({ theme }) => ({\n  marginTop: theme.spacing(2),\n}));\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemContainer key={i}><AItemText>{i}</AItemText></AItemContainer>);\n\nconst AItemContainer = styled('div')(({ theme }) => ({\n  padding: theme.spacing(1),\n}));\n\nconst AItemText = styled(Typography)(({ theme }) => ({\n  marginTop: theme.spacing(2),\n}));\n",
         errors: [{ messageId: "loopSx" }, { messageId: "loopSx" }],
       },
       // 中身が同じ定義は1つにまとめる
       {
         code: "const A = () => items.map((i) => <li key={i}><IconButton sx={{ mr: 1 }} /><IconButton sx={{ mr: 1 }} /><IconButton sx={{ mr: 2 }} /></li>);",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <li key={i}><AIconButton /><AIconButton /><AIconButton3 /></li>);\n\nconst AIconButton = styled(IconButton)(({ theme }) => ({\n  marginRight: theme.spacing(1),\n}));\n\nconst AIconButton3 = styled(IconButton)(({ theme }) => ({\n  marginRight: theme.spacing(2),\n}));\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <li key={i}><AItemIconButton /><AItemIconButton /><AItemWideIconButton /></li>);\n\nconst AItemIconButton = styled(IconButton)(({ theme }) => ({\n  marginRight: theme.spacing(1),\n}));\n\nconst AItemWideIconButton = styled(IconButton)(({ theme }) => ({\n  marginRight: theme.spacing(2),\n}));\n",
         errors: [{ messageId: "loopSx" }, { messageId: "loopSx" }, { messageId: "loopSx" }],
       },
       // 繰り返しの変数を参照する sx は機械的には直せないので、検知だけ
@@ -55,13 +55,13 @@ test("no-loop-sx", () => {
       // dynamicProps: true は、条件で切り替わる値を props と variants に、文字列の値を CSS 変数に移す
       {
         code: "const A = () => items.map((i) => <Chip key={i.id} sx={{ opacity: i.done ? 0.5 : 1 }} />);",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AChip key={i.id} done={Boolean(i.done)} />);\n\nconst AChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })({\n  opacity: 1,\n  variants: [\n    {\n      props: { done: true },\n      style: {\n        opacity: 0.5,\n      },\n    },\n  ],\n});\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemChip key={i.id} done={Boolean(i.done)} />);\n\nconst AItemChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })({\n  opacity: 1,\n  variants: [\n    {\n      props: { done: true },\n      style: {\n        opacity: 0.5,\n      },\n    },\n  ],\n});\n",
         options: [{ dynamicProps: true }],
         errors: [{ messageId: "loopSx" }],
       },
       {
         code: "const A = () => items.map((i) => <Box key={i.id} sx={{ width: `${i.progress}%` }} />);",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AContainer key={i.id} style={{ '--AContainer-width': `${i.progress}%` } as React.CSSProperties} />);\n\nconst AContainer = styled('div')({\n  width: 'var(--AContainer-width)',\n});\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemContainer key={i.id} style={{ '--AItemContainer-width': `${i.progress}%` } as React.CSSProperties} />);\n\nconst AItemContainer = styled('div')({\n  width: 'var(--AItemContainer-width)',\n});\n",
         options: [{ dynamicProps: true }],
         filename: "A.tsx",
         errors: [{ messageId: "loopSx" }],
@@ -82,40 +82,40 @@ test("no-loop-sx", () => {
       // useVars: true は theme.vars.palette（CSS 変数のテーマと型の設定がある前提の書き方）
       {
         code: "const A = () => items.map((i) => <Chip key={i} sx={{ color: 'text.secondary' }} />);",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AChip key={i} />);\n\nconst AChip = styled(Chip)(({ theme }) => ({\n  color: theme.vars.palette.text.secondary,\n}));\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemChip key={i} />);\n\nconst AItemChip = styled(Chip)(({ theme }) => ({\n  color: theme.vars.palette.text.secondary,\n}));\n",
         options: [{ useVars: true }],
         errors: [{ messageId: "loopSx" }],
       },
       // component を持つ要素は、元の部品の型を付ける（付けないと component が型の誤りになる）
       {
         code: "const A = () => items.map((i) => <Typography key={i} component='span' sx={{ fontWeight: 700 }}>{i}</Typography>);",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <ATypography key={i} component='span'>{i}</ATypography>);\n\nconst ATypography = styled(Typography)({\n  fontWeight: 700,\n}) as typeof Typography;\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemText key={i} component='span'>{i}</AItemText>);\n\nconst AItemText = styled(Typography)({\n  fontWeight: 700,\n}) as typeof Typography;\n",
         filename: "A.tsx",
         errors: [{ messageId: "loopSx" }],
       },
       // .jsx には型の指定を書かない
       {
         code: "const A = () => items.map((i) => <Typography key={i} component='span' sx={{ fontWeight: 700 }}>{i}</Typography>);",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <ATypography key={i} component='span'>{i}</ATypography>);\n\nconst ATypography = styled(Typography)({\n  fontWeight: 700,\n});\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemText key={i} component='span'>{i}</AItemText>);\n\nconst AItemText = styled(Typography)({\n  fontWeight: 700,\n});\n",
         filename: "A.jsx",
         errors: [{ messageId: "loopSx" }],
       },
       // sx の中でだけ使っていた useTheme は、変換のあと使われなくなるので外す
       {
         code: "import { Chip, useTheme } from '@mui/material';\nconst A = () => {\n  const theme = useTheme();\n  return items.map((i) => <Chip key={i} sx={{ color: theme.palette.mode === 'dark' ? '#eee' : 'text.primary' }} />);\n};\n",
-        output: "import { Chip } from '@mui/material';\nimport { styled } from '@mui/material/styles';\nconst A = () => {\n  return items.map((i) => <AChip key={i} />);\n};\n\nconst AChip = styled(Chip)(({ theme }) => ({\n  color: (theme.vars || theme).palette.text.primary,\n  ...theme.applyStyles('dark', { color: '#eee' }),\n}));\n",
+        output: "import { Chip } from '@mui/material';\nimport { styled } from '@mui/material/styles';\nconst A = () => {\n  return items.map((i) => <AItemChip key={i} />);\n};\n\nconst AItemChip = styled(Chip)(({ theme }) => ({\n  color: (theme.vars || theme).palette.text.primary,\n  ...theme.applyStyles('dark', { color: '#eee' }),\n}));\n",
         errors: [{ messageId: "loopSx" }],
       },
       // ほかでも theme を使っていれば残す
       {
         code: "import { Chip, useTheme } from '@mui/material';\nconst A = () => {\n  const theme = useTheme();\n  return items.map((i) => <Chip key={i} title={theme.palette.mode} sx={{ color: theme.palette.text.primary }} />);\n};\n",
-        output: "import { Chip, useTheme } from '@mui/material';\nimport { styled } from '@mui/material/styles';\nconst A = () => {\n  const theme = useTheme();\n  return items.map((i) => <AChip key={i} title={theme.palette.mode} />);\n};\n\nconst AChip = styled(Chip)(({ theme }) => ({\n  color: theme.palette.text.primary,\n}));\n",
+        output: "import { Chip, useTheme } from '@mui/material';\nimport { styled } from '@mui/material/styles';\nconst A = () => {\n  const theme = useTheme();\n  return items.map((i) => <AItemChip key={i} title={theme.palette.mode} />);\n};\n\nconst AItemChip = styled(Chip)(({ theme }) => ({\n  color: theme.palette.text.primary,\n}));\n",
         errors: [{ messageId: "loopSx" }],
       },
       // tokens に書いた対応は、styled の中でもテーマの値になる
       {
         code: "const A = () => items.map((i) => <Chip key={i} sx={{ color: '#1976D2', mt: '16px' }} />);",
-        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AChip key={i} />);\n\nconst AChip = styled(Chip)(({ theme }) => ({\n  color: (theme.vars || theme).palette.primary.main,\n  marginTop: theme.spacing(2),\n}));\n",
+        output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemChip key={i} />);\n\nconst AItemChip = styled(Chip)(({ theme }) => ({\n  color: (theme.vars || theme).palette.primary.main,\n  marginTop: theme.spacing(2),\n}));\n",
         options: [{ tokens: { colors: { "#1976d2": "primary.main" }, spacingUnit: 8 } }],
         errors: [{ messageId: "loopSx" }],
       },
@@ -197,12 +197,12 @@ test("eslint --fix で、styled への変換と値の置き換えが1回で終�
       "  <Box sx={{ bgcolor: 'common.white', p: 2 }}>",
       "    <Typography sx={{ color: 'primary.main' }}>Tasks</Typography>",
       "    {tasks.map((t) => (",
-      "      <TaskListContainer key={t}>{t}</TaskListContainer>",
+      "      <TaskListItemContainer key={t}>{t}</TaskListItemContainer>",
       "    ))}",
       "  </Box>",
       ");",
       "",
-      "const TaskListContainer = styled('div')(({ theme }) => ({",
+      "const TaskListItemContainer = styled('div')(({ theme }) => ({",
       "  paddingTop: theme.spacing(1),",
       "  paddingBottom: theme.spacing(1),",
       "  color: (theme.vars || theme).palette.primary.main,",
@@ -255,14 +255,14 @@ test("eslint --fix で、設定の dynamicProps が true なら、変数で変�
       "export const TaskList = ({ tasks }: { tasks: Task[] }) => (",
       "  <Box>",
       "    {tasks.map((t) => (",
-      "      <TaskListChip key={t.id} label={t.id} done={Boolean(t.done)} style={{ '--TaskListChip-width': `${t.progress}%` } as React.CSSProperties} />",
+      "      <TaskListItemChip key={t.id} label={t.id} done={Boolean(t.done)} style={{ '--TaskListItemChip-width': `${t.progress}%` } as React.CSSProperties} />",
       "    ))}",
       "  </Box>",
       ");",
       "",
-      "const TaskListChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>({",
+      "const TaskListItemChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'done' && prop !== 'sx' && prop !== 'as' })<{ done: boolean }>({",
       "  opacity: 1,",
-      "  width: 'var(--TaskListChip-width)',",
+      "  width: 'var(--TaskListItemChip-width)',",
       "  variants: [",
       "    {",
       "      props: { done: true },",

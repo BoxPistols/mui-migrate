@@ -6,9 +6,9 @@ export const Legend = ({ items }: { items: string[] }) => (
   <LegendStack
   >
     {items.map((i) => (
-      <LegendContainer key={i}>
+      <LegendItemContainer key={i}>
         {i}
-      </LegendContainer>
+      </LegendItemContainer>
     ))}
   </LegendStack>
 );
@@ -29,6 +29,6 @@ const LegendStack = styled(Stack)(({ theme }) => ({
   },
 }));
 
-const LegendContainer = styled('div')(({ theme }) => ({
+const LegendItemContainer = styled('div')(({ theme }) => ({
   marginTop: theme.spacing(1), /* 上だけ */
 }));

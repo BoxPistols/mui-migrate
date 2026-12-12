@@ -38,9 +38,9 @@ export function TaskBoard({ tasks, activeId, dense }: { tasks: Task[]; activeId:
             label={`${task.progress}%`}
             sx={{ bgcolor: task.status === 'late' ? 'error.light' : task.progress >= 80 ? 'success.light' : 'grey.200', fontWeight: index === 0 ? 700 : 400 }}
           />
-          <TaskBoardContainer>
+          <TaskBoardItemContainer>
             <Box sx={{ width: `${task.progress}%`, height: '100%', borderRadius: 1, bgcolor: task.status !== 'done' ? 'primary.main' : 'success.main' }} />
-          </TaskBoardContainer>
+          </TaskBoardItemContainer>
           <Box sx={[{ ml: 1, width: 8, height: 8, borderRadius: '50%' }, !task.done && { bgcolor: 'warning.main' }]} />
           <Box sx={task.done ? { ml: 1, color: 'text.disabled' } : { ml: 1, color: 'text.secondary', fontWeight: 500 }}>{index + 1}</Box>
           <Box sx={{ ml: 1, mt: task.depth }}>{task.depth}</Box>
@@ -50,7 +50,7 @@ export function TaskBoard({ tasks, activeId, dense }: { tasks: Task[]; activeId:
   );
 }
 
-const TaskBoardContainer = styled('div')(({ theme }) => ({
+const TaskBoardItemContainer = styled('div')(({ theme }) => ({
   width: 80,
   height: 6,
   borderRadius: theme.shape.borderRadius,

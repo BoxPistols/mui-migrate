@@ -9,15 +9,15 @@ export function TaskList({ tasks, selectedId }: { tasks: Task[]; selectedId?: st
       <Typography variant="h6" component="p" sx={{ mb: 2, color: 'text.primary' }}>Tasks</Typography>
       <List sx={{ width: 1, maxWidth: 'md', mx: 'auto' }}>
         {tasks.map((t) => (
-          <TaskListListItem
+          <TaskListItem
             key={t.id}
           >
-            <TaskListTypography>{t.name}</TaskListTypography>
-            <TaskListChip
+            <TaskListItemName>{t.name}</TaskListItemName>
+            <TaskListItemChip
               label={`${t.progress}%`}
               progressBelow20={t.progress < 20}
             />
-          </TaskListListItem>
+          </TaskListItem>
         ))}
       </List>
       <Box sx={[{ mt: 2, display: 'flex', gap: 1 }, !!selectedId && { opacity: 0.6 }]} />
@@ -28,7 +28,7 @@ export function TaskList({ tasks, selectedId }: { tasks: Task[]; selectedId?: st
   );
 }
 
-const TaskListListItem = styled(ListItem)(({ theme }) => ({
+const TaskListItem = styled(ListItem)(({ theme }) => ({
   paddingTop: theme.spacing(1.5),
   paddingBottom: theme.spacing(1.5),
   paddingLeft: theme.spacing(1),
@@ -45,12 +45,12 @@ const TaskListListItem = styled(ListItem)(({ theme }) => ({
   },
 }));
 
-const TaskListTypography = styled(Typography)(({ theme }) => ({
+const TaskListItemName = styled(Typography)(({ theme }) => ({
   flex: 1,
   fontWeight: theme.typography.fontWeightMedium,
 }));
 
-const TaskListChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'progressBelow20' && prop !== 'sx' && prop !== 'as' })<{ progressBelow20: boolean }>(({ theme }) => ({
+const TaskListItemChip = styled(Chip, { shouldForwardProp: (prop) => prop !== 'progressBelow20' && prop !== 'sx' && prop !== 'as' })<{ progressBelow20: boolean }>(({ theme }) => ({
   backgroundColor: theme.vars.palette.success.light,
   color: theme.vars.palette.common.white,
   variants: [
