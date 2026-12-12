@@ -50,8 +50,22 @@ test("--lang enのenを、対象のフォルダとして読まない", () => {
   assert.match(r.stdout, /sx: 1 places/);
 });
 
-test("環境変数は設定より優先する（設定が英語でも日本語に戻せる）", () => {
-  assert.match(cli(project({ lang: "en" }), ["audit", "src"], { MUI_MIGRATE_LANG: "ja" }).stdout, /1 か所/);
+test("環境変数と引数は設定より優先する（設定が英語でも日本語に戻せる）", () => {
+  const dir = project({ lang: "en", srcDir: "src" });
+  assert.match(cli(dir, ["audit", "src"], { MUI_MIGRATE_LANG: "ja" }).stdout, /1 か所/);
+  // --lang ja の ja を、対象のフォルダとして読まない
+  for (const args of [["audit", "--lang", "ja"], ["audit", "--lang=ja"]]) {
+    const r = cli(dir, args);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /1 か所/);
+  }
+});
+
+test("設定が既にあるとき、init --lang enは設定を書き換えず、足す行を知らせる", () => {
+  const dir = project({ mode: "new" });
+  const r = cli(dir, ["init", "--lang", "en"]);
+  assert.match(r.stdout, /add "lang": "en" to \.claude\/mui-migrate\/config\.json/);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, ".claude/mui-migrate/config.json"), "utf8")), { mode: "new" });
 });
 
 test("init --lang enは、英語で案内し、設定にも言語を書く", () => {

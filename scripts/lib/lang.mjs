@@ -10,7 +10,12 @@ function configLang() {
   }
 }
 
+// 引数の --lang <値> と --lang=<値> を取り除いた残り。値を対象のフォルダとして読まないように、各コマンドはこれを使う
+export const withoutLang = (list) => list.filter((a, i) => a !== "--lang" && !a.startsWith("--lang=") && list[i - 1] !== "--lang");
+
 const argv = process.argv.slice(2);
-const flag = argv.includes("--lang=en") || argv.some((a, i) => a === "en" && argv[i - 1] === "--lang");
-export const EN = flag || (process.env.MUI_MIGRATE_LANG ?? configLang()) === "en";
+const at = argv.indexOf("--lang");
+const flag = at >= 0 ? argv[at + 1] : argv.find((a) => a.startsWith("--lang="))?.slice("--lang=".length);
+// 優先の順: 引数 > 環境変数 > 設定
+export const EN = (flag ?? process.env.MUI_MIGRATE_LANG ?? configLang()) === "en";
 export const t = (ja, en) => (EN ? en : ja);

@@ -24,7 +24,7 @@ import { loadRules, ruleForChange, ruleForStep, ruleForSkipReason, ruleLine } fr
 import { loadTypescript } from "../scripts/lib/typescript.mjs";
 import { translateEngineMessage } from "../web/src/engine-messages.mjs";
 import { loadConfig, configPaths, projectDir, serverComponentsFor } from "../scripts/lib/config.mjs";
-import { EN, t } from "../scripts/lib/lang.mjs";
+import { EN, t, withoutLang } from "../scripts/lib/lang.mjs";
 
 // --lang en（または環境変数 MUI_MIGRATE_LANG=en、設定の lang: "en"）で、表示を英語にする（scripts/lib/lang.mjs）。
 // engine の文言は日本語のまま返るので、変換ページと同じ表（web/src/engine-messages.mjs）で置き換える
@@ -50,7 +50,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const cmd = args[0];
 const flags = new Set(args.filter((a) => a.startsWith("--")));
-const positional = args.slice(1).filter((a, i, all) => !a.startsWith("--") && !(a === "en" && all[i - 1] === "--lang"));
+const positional = withoutLang(args.slice(1)).filter((a) => !a.startsWith("--"));
 const config = loadConfig();
 const opts = {
   useVars: flags.has("--no-vars") ? false : flags.has("--vars") ? true : config.useVars,
@@ -179,6 +179,8 @@ function init() {
   const rel = (p) => path.relative(root, p) || ".";
   if (fs.existsSync(shared)) {
     console.log(t(`設定はすでにあります: ${rel(shared)}（書き換えていません）`, `The settings file already exists: ${rel(shared)} (not changed)`));
+    // 既にある設定は書き換えないので、英語を選んだのに設定が英語でなければ、足す行を知らせる
+    if (EN && loadConfig().lang !== "en") console.log(`To print the CLI and ESLint messages in English by default, add "lang": "en" to ${rel(shared)}`);
   } else {
     fs.mkdirSync(path.dirname(shared), { recursive: true });
     const initial = {
@@ -269,8 +271,8 @@ Remaining steps (only the ones you need)
 
 const delegate = (script) => {
   // 言語の指定は環境変数で渡す（渡した先が --lang en の en を対象のフォルダとして読まないように、引数からは外す）
-  const rest = args.slice(1).filter((a, i, all) => a !== "--lang=en" && a !== "--lang" && !(a === "en" && all[i - 1] === "--lang"));
-  const env = EN ? { ...process.env, MUI_MIGRATE_LANG: "en" } : process.env;
+  const rest = withoutLang(args.slice(1));
+  const env = { ...process.env, MUI_MIGRATE_LANG: EN ? "en" : "ja" };
   const r = spawnSync(process.execPath, [path.join(HERE, "..", "scripts", script), ...rest], { stdio: "inherit", env });
   process.exit(r.status ?? 1);
 };
