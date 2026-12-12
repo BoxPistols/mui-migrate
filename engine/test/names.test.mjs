@@ -35,3 +35,22 @@ test("項目の名前から、頭の名前にある語を除く", () => {
 test("アイコンの書体の違いは名前に入れない", () => {
   assert.deepEqual(names("import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';\nexport function TaskList() { return <CheckCircleOutlineIcon sx={{ mr: 1 }} />; }"), ["TaskListCheckCircleIcon"]);
 });
+
+test("子の部品の名前で呼び分けるときも、アイコンの書体を入れない", () => {
+  const src = "import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';\nexport function Panel() { return <><Box sx={{ p: 1 }} /><Box sx={{ display: 'block' }}><CheckCircleOutlinedIcon /></Box></>; }";
+  assert.deepEqual(names(src), ["PanelContainer", "PanelCheckCircleIconContainer"]);
+});
+
+test("ファイルの直下の let を読む定義は、まとめない", () => {
+  const n = names("let opacity = 0.5;\nconst first = <Box sx={{ opacity }} />;\nopacity = 1;\nconst second = <Box sx={{ opacity }} />;\nexport function A() { return <>{first}{second}</>; }");
+  assert.notEqual(n[0], n[1]);
+  // const なら値は変わらないので、まとめる
+  const c = names("const opacity = 0.5;\nconst first = <Box sx={{ opacity }} />;\nconst second = <Box sx={{ opacity }} />;\nexport function A() { return <>{first}{second}</>; }");
+  assert.equal(c[0], c[1]);
+});
+
+test("名前だけ同じで中身が違う定義は、片方を捨てない", () => {
+  const src = "import Box from '@mui/material/Box';\nexport function Panel() { return <><Box sx={{ p: 1 }} /><Box sx={{ p: 2 }} /></>; }";
+  const out = engine.apply(src, engine.analyze(src, {}).sites.map((site) => ({ site, name: "PanelContainer" })), {});
+  assert.equal(out.code.match(/const PanelContainer\b/g).length, 2);
+});

@@ -270,18 +270,20 @@
     return [...new Set(out)];
   }
 
-  function assignNames(sites, taken) {
-    // 中身がまったく同じ定義は、1つの名前にまとめる
+  function assignNames(sites, taken, mutable = new Set()) {
+    // 中身がまったく同じ定義は、1つの名前にまとめる。ファイルの直下の let・var を読む定義は、値が要素ごとに違いうるのでまとめない
     const groups = new Map();
     for (const s of sites) {
       if (s.status === "skip" || s.body == null) continue;
-      const key = definitionText(s, "");
+      const text = definitionText(s, "");
+      const key = (s.localRefs || []).some((r) => mutable.has(r)) ? `${text}\0${s.id}` : text;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(s);
     }
     const named = new Map(); // 基本の名前 → [その名前の系統で付けた定義の語]
-    for (const [key, members] of groups) {
+    for (const members of groups.values()) {
       const s = members[0];
+      const key = definitionText(s, "");
       const comp = prefixOf(s.component);
       const role = roleOf(s);
       // 繰り返しの中の要素には、項目の名前を入れる（頭の名前に含まれていれば Item）
@@ -290,7 +292,7 @@
       if (item && roleWords.includes(item)) item = null; // ListItemButton などは、役目の名前が項目であることを示している
       const base = joinName(comp, item, role);
       const own = STYLE_WORDS.filter(([re]) => re.test(key)).map(([, w]) => w);
-      if (s.nameHints.child && s.nameHints.child !== role) own.push(`${pascal(s.nameHints.child)}`);
+      if (s.nameHints.child && s.nameHints.child !== role) own.push(pascal(s.nameHints.child).replace(ICON_STYLE, ""));
       const others = named.get(base) || [];
       // 数字は元の名前にあるもの（Grid2、Looks3Icon）だけで、こちらからは足さない
       const fits = (n) => /^[A-Z][A-Za-z0-9]*$/.test(n) && !taken.has(n);
@@ -1052,7 +1054,9 @@
     };
     visit(sf);
 
-    assignNames(sites.filter(opts.nameOnly || (() => true)), new Set(usedNames));
+    const mutable = new Set(sf.statements.filter((st) => ts.isVariableStatement(st) && !(st.declarationList.flags & ts.NodeFlags.Const))
+      .flatMap((st) => st.declarationList.declarations.filter((d) => ts.isIdentifier(d.name)).map((d) => d.name.text)));
+    assignNames(sites.filter(opts.nameOnly || (() => true)), new Set(usedNames), mutable);
     return { sites, parseErrors: sf.parseDiagnostics ? sf.parseDiagnostics.length : 0, usedNames: [...usedNames] };
   }
 
@@ -1365,11 +1369,11 @@
         for (const r of site.tagRanges) edits.push({ ...r, text: use });
         edits.push({ ...site.attrRange, text: site.dynamic ? dynamicAttrs(site, use).map((a) => site.attrLead + a).join("") : "" });
         if (site.dropComponentAttr) edits.push({ ...site.dropComponentAttr, text: "" });
-        // 中身が同じ定義は、解析の時点で同じ名前になっている。定義は1つだけ書く
-        if (use === name && !defs.some((d) => d.name === name)) defs.push({ name, text: definitionText(site, name), at: null });
+        // 中身が同じ定義は、解析の時点で同じ名前になっている。定義は1つだけ書く（名前だけ同じで中身が違うなら、両方書いて重なりを型の検査で見せる）
+        if (use === name && !defs.some((d) => d.name === name && d.text === definitionText(site, name))) defs.push({ name, text: definitionText(site, name), at: null });
         if (!sameDefs.has(body)) sameDefs.set(body, name);
         if (site.hostStart != null) {
-          const def = defs.find((d) => d.name === use);
+          const def = defs.find((d) => d.name === use && d.text === definitionText(site, use));
           def.at = def.at == null ? site.hostStart : Math.min(def.at, site.hostStart);
         }
       }
