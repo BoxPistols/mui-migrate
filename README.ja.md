@@ -185,7 +185,7 @@ npx mui-migrate --help        # コマンドの一覧
 | `compare-storybook <前> <後> [--out <dir>] [--only <文字>] [--workers <数>]` | 変換や更新の前と後に`build-storybook`で組み立てたフォルダを、全ストーリーで撮って比べる（画像と計算後のスタイル）。前は2回撮り、描くたびに変わるストーリーは比べない。値を1px変えた後でも差が出ることを毎回確かめる。対象のプロジェクトのPlaywrightを使う |
 | `convert <file...>` | 変換を差分で表示する。書き込まない |
 | `convert <file...> --write` | ファイルを書き換え、プロジェクトに Prettier があれば整形する |
-| `<コマンド> --lang en` | 出力を英語にする。チーム全体とESLintの指摘も英語にするときは、設定のファイルに`"lang": "en"`を書く（設定のファイルを新しく作るときは`init --lang en`が書く。既にあるファイルには自分で足す）。環境変数`MUI_MIGRATE_LANG=en`か`ja`は設定より優先する。`similar`・`upgrade-check`・`compare-storybook`は、いまは日本語だけ |
+| `<コマンド> --lang en` | 出力を英語にする。チーム全体とESLintの指摘も英語にするときは、設定のファイルに`"lang": "en"`を書く（設定のファイルを新しく作るときは`init --lang en`が書く。既にあるファイルには自分で足す）。環境変数`MUI_MIGRATE_LANG=en`か`ja`は設定より優先する。`compare-storybook`の要素ごとのスタイルの差だけは日本語のまま |
 | `check` | コミットしていない変更行だけを検査する |
 | `check --staged` | ステージした行だけを検査する（pre-commit 用） |
 | `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |
@@ -379,7 +379,7 @@ mui-migrateはテーマのファイルを読みません。`tokens`は、テー�
 - 直書きの検知は文字列リテラルだけです。三項演算子やテンプレート文字列の中は拾いません
 - `{` の直後に書いたコメント（`'&:hover': { // …` など）は消えます
 - MUI の公式 codemod があるもの（非推奨 props、システム props、Grid の移行）は作り直しません。[docs/action-catalog.md](docs/action-catalog.md) を見てください
-- CLI、フック、Web の画面のメッセージは日本語です。Claude はあなたの言語で報告します
+- CLIとESLintのメッセージは、英語を選ばなければ（`--lang en`か`"lang": "en"`）日本語です。フックがClaudeに渡すメッセージは日本語で、Claudeはあなたの言語で報告します
 
 ## 開発
 

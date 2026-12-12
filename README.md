@@ -183,7 +183,7 @@ npx mui-migrate --help        # the list of commands; add --lang en for English
 | `compare-storybook <before> <after> [--out <dir>] [--only <text>] [--workers <n>]` | Shoot every story of two `build-storybook` outputs (before and after a conversion or upgrade) and compare images and computed styles. The before side is shot twice, and stories that change on every render are skipped. Each run also checks that a 1px change is detected. Uses your project's Playwright |
 | `convert <file...>` | Show the conversion as a diff. Nothing is written |
 | `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists |
-| `<command> --lang en` | Print the output in English. To make English the default for the whole team, including ESLint messages, set `"lang": "en"` in the settings file (`init --lang en` writes it when it creates the file; for an existing file, add it yourself). `MUI_MIGRATE_LANG=en` or `ja` overrides the setting. `similar`, `upgrade-check` and `compare-storybook` print Japanese only for now |
+| `<command> --lang en` | Print the output in English. To make English the default for the whole team, including ESLint messages, set `"lang": "en"` in the settings file (`init --lang en` writes it when it creates the file; for an existing file, add it yourself). `MUI_MIGRATE_LANG=en` or `ja` overrides the setting. The per-element style differences in `compare-storybook` stay in Japanese |
 | `check` | Check only uncommitted changed lines |
 | `check --staged` | Check only staged lines (for pre-commit) |
 | `check --range origin/main` | Check lines changed since a base commit (for CI) |
@@ -269,7 +269,7 @@ A single-page tool that converts pasted code and shows the result and the diff s
 - Each `sx` is marked as convertible, convertible with notes, or needing manual / AI work, with the reason
 - When opened inside Claude, AI features are available: naming suggestions, conversion proposals for `sx` that cannot be converted by rule (for example values that depend on props), and a review of the diff
 
-The UI is in Japanese at the moment.
+The UI follows the browser language (Japanese or English) and can be switched from the top bar.
 
 ## Configuration
 
@@ -354,7 +354,7 @@ The converter leaves these unchanged and explains why: `sx` that reads component
 - Hard-coded values are detected only in string literals, not inside ternaries or template strings
 - A comment placed right after `{` (for example `'&:hover': { // …`) is dropped
 - Where an official MUI codemod exists (deprecated props, system props, Grid migration), this project does not reimplement it. See [docs/action-catalog.md](docs/action-catalog.md) (Japanese)
-- CLI, hook and web UI messages are in Japanese. Claude reports to you in your language
+- CLI and ESLint messages are in Japanese unless you choose English (`--lang en` or `"lang": "en"`). Messages that hooks send to Claude are in Japanese; Claude reports to you in your language
 
 ## Development
 

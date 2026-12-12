@@ -9,15 +9,16 @@ import { createRequire } from "node:module";
 import { loadConfig, projectDir } from "./lib/config.mjs";
 import { loadTypescript } from "./lib/typescript.mjs";
 import { findSimilar, proposeShared } from "./lib/similar.mjs";
+import { t, withoutLang } from "./lib/lang.mjs";
 
 const cfg = loadConfig();
-const args = process.argv.slice(2);
+const args = withoutLang(process.argv.slice(2));
 const asJson = args.includes("--json");
 const propose = args.includes("--propose");
 const outIndex = args.indexOf("--out");
 const out = outIndex >= 0 ? args[outIndex + 1] : null;
 if (outIndex >= 0 && (!out || out.startsWith("--"))) {
-  console.error("--outには書き出すファイルの場所を指定してください");
+  console.error(t("--outには書き出すファイルの場所を指定してください", "--out needs the path of the file to write"));
   process.exit(2);
 }
 const root = args.find((a, i) => !a.startsWith("--") && (outIndex < 0 || i !== outIndex + 1)) ?? cfg.srcDir;
@@ -35,7 +36,7 @@ if (propose) {
   const r = proposeShared(engine, groups);
   // process.exitは標準出力を書き終える前に止めることがあるので、出し終えたら自然に終わらせる
   if (asJson) console.log(JSON.stringify(r, null, 2));
-  else if (!r.items.length) console.log("共通の部品にできるsxの組は見つかりませんでした");
+  else if (!r.items.length) console.log(t("共通の部品にできるsxの組は見つかりませんでした", "No sx groups were found that can become shared components"));
   else printProposal(r);
 } else if (asJson) {
   console.log(JSON.stringify(groups, null, 2));
@@ -51,13 +52,13 @@ function printProposal(r) {
       fs.writeFileSync(out, r.code, { flag: "wx" });
     } catch (e) {
       if (e.code !== "EEXIST") throw e;
-      console.error(`${out}は既にあります。別の名前を指定してください（既にあるファイルには書きません）`);
+      console.error(t(`${out}は既にあります。別の名前を指定してください（既にあるファイルには書きません）`, `${out} already exists. Choose another name (existing files are never overwritten)`));
       process.exitCode = 1;
       return;
     }
-    console.log(`共通の部品の案を${out}に書きました（${r.items.length}個）。元のファイルは書き換えていません。\n`);
+    console.log(t(`共通の部品の案を${out}に書きました（${r.items.length}個）。元のファイルは書き換えていません。\n`, `Wrote ${r.items.length} proposed shared components to ${out}. Your files were not changed.\n`));
   } else {
-    console.log(`共通の部品の案（${r.items.length}個）。共通の場所のファイルに置き、下の場所のsxを部品に置き換えます。--out <file>で書き出せます。\n`);
+    console.log(t(`共通の部品の案（${r.items.length}個）。共通の場所のファイルに置き、下の場所のsxを部品に置き換えます。--out <file>で書き出せます。\n`, `${r.items.length} proposed shared components. Put them in a shared file and replace the sx at the places below. --out <file> writes them to a file.\n`));
     console.log(r.code);
   }
   for (const it of r.items) {
@@ -65,22 +66,22 @@ function printProposal(r) {
     for (const p of it.places) console.log(`  ${p.file}:${p.line}`);
   }
   const styledGroups = groups.filter((g) => g.how === "styled").length;
-  if (styledGroups) console.log(`\nstyledで同じ定義をしている組が${styledGroups}組あります。1つを共通の場所へ移して、ほかはそれをimportしてください（mui-migrate similarで場所が出ます）。`);
-  console.log("\nimportの場所は、元のファイルから見た場所のままです。置いたファイルに合わせて直してください。値が同じでも役目が違うなら、まとめなくてかまいません。");
+  if (styledGroups) console.log(t(`\nstyledで同じ定義をしている組が${styledGroups}組あります。1つを共通の場所へ移して、ほかはそれをimportしてください（mui-migrate similarで場所が出ます）。`, `\n${styledGroups} group(s) repeat the same styled definition. Move one to a shared place and import it from the others (mui-migrate similar shows where).`));
+  console.log(t("\nimportの場所は、元のファイルから見た場所のままです。置いたファイルに合わせて直してください。値が同じでも役目が違うなら、まとめなくてかまいません。", "\nImport paths are relative to the original files; adjust them for the file you put the code in. If the same values serve different roles, there is no need to merge them."));
 }
 
 function printGroups() {
   if (!groups.length) {
-    console.log("2つ以上のファイルに同じ指定がある要素は見つかりませんでした");
+    console.log(t("2つ以上のファイルに同じ指定がある要素は見つかりませんでした", "No element gets the same styles in two or more files"));
     return;
   }
-  console.log(`2つ以上のファイルに同じ指定がある要素: ${groups.length}組`);
-  console.log("名前を付けた部品（styled）にして共通の場所に置くと、1か所で直せます。値が同じでも役目が違うなら、まとめなくてかまいません。\n");
+  console.log(t(`2つ以上のファイルに同じ指定がある要素: ${groups.length}組`, `Elements that get the same styles in two or more files: ${groups.length} group(s)`));
+  console.log(t("名前を付けた部品（styled）にして共通の場所に置くと、1か所で直せます。値が同じでも役目が違うなら、まとめなくてかまいません。\n", "Make each a named styled component in a shared place so it can be changed in one place. If the same values serve different roles, there is no need to merge them.\n"));
   for (const g of groups.slice(0, 20)) {
-    console.log(`<${g.element}> ${g.style}  ${g.places.length}か所`);
-    for (const p of g.places) console.log(`  ${p.file}:${p.line}（${p.how}）`);
+    console.log(t(`<${g.element}> ${g.style}  ${g.places.length}か所`, `<${g.element}> ${g.style}  ${g.places.length} places`));
+    for (const p of g.places) console.log(t(`  ${p.file}:${p.line}（${p.how}）`, `  ${p.file}:${p.line} (${p.how})`));
     console.log("");
   }
-  if (groups.length > 20) console.log(`ほかに${groups.length - 20}組あります。全部は--jsonで出ます。`);
-  console.log("--proposeを付けると、sxの組を名前の付いたstyledの部品にしたコードの案を出します。");
+  if (groups.length > 20) console.log(t(`ほかに${groups.length - 20}組あります。全部は--jsonで出ます。`, `${groups.length - 20} more group(s). --json prints them all.`));
+  console.log(t("--proposeを付けると、sxの組を名前の付いたstyledの部品にしたコードの案を出します。", "--propose prints code that turns the sx groups into named styled components."));
 }
