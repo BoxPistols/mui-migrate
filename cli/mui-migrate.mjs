@@ -21,7 +21,7 @@ import { spawnSync } from "node:child_process";
 import { loadRules, ruleForChange, ruleForStep, ruleForSkipReason, ruleLine } from "../rules/rules.mjs";
 import { loadTypescript } from "../scripts/lib/typescript.mjs";
 import { translateEngineMessage } from "../web/src/engine-messages.mjs";
-import { loadConfig, configPaths } from "../scripts/lib/config.mjs";
+import { loadConfig, configPaths, projectDir, serverComponentsFor } from "../scripts/lib/config.mjs";
 
 // --lang en（または環境変数 MUI_MIGRATE_LANG=en）で、convert と使い方の表示を英語にする。
 // engine の文言は日本語のまま返るので、変換ページと同じ表（web/src/engine-messages.mjs）で置き換える
@@ -100,8 +100,15 @@ function convert(files) {
   for (const file of files) {
     const src = fs.readFileSync(file, "utf8");
     // .jsx / .js には型の指定（as typeof ...）を書けない
-    const r = engineOf().migrate(src, { ...opts, typescript: /\.[cm]?tsx?$/.test(file) });
-    if (!r.changed) { console.log(`${file}: ${t("変換する箇所がありません", "nothing to convert")}`); continue; }
+    const r = engineOf().migrate(src, { ...opts, serverComponents: serverComponentsFor(projectDir(), config, file), typescript: /\.[cm]?tsx?$/.test(file) });
+    if (!r.changed) {
+      console.log(`${file}: ${t("変換する箇所がありません", "nothing to convert")}`);
+      // 変換しなかった理由が同じなら1行にまとめる（サーバーコンポーネントのファイルでは全部の箇所が同じ理由になる）
+      const reasons = new Set(r.skipped.flatMap((s) => s.reasons));
+      if (reasons.size === 1 && r.skipped.length > 1) console.log(`  ${t(`残した${r.skipped.length}か所`, `Left ${r.skipped.length} places as is`)}: ${msg([...reasons][0])}`);
+      else for (const s of r.skipped) console.log(`  ${t(`残した${s.line}行目`, `Left as is, line ${s.line}`)} <${s.tag}>: ${s.reasons.map(msg).join(" / ") || t("対象外", "out of scope")}`);
+      continue;
+    }
     changed++;
     const styledCount = r.steps.filter((s) => s.kind === "styled").length;
     const refineCount = r.steps.filter((s) => s.kind === "refine").length;

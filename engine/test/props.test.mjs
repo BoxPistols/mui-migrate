@@ -326,3 +326,15 @@ test("数値の border は、0 も sx と同じ「0px solid」にする", () => 
   const r = all(`${HEAD}export function TaskList() {\n  return <Box sx={{ border: 0, borderBottomWidth: 2, borderLeft: 1 }} />;\n}\n`);
   assert.match(r.code, /border: '0px solid',\n  borderBottomWidth: 2,\n  borderLeft: '1px solid',/);
 });
+
+test("serverComponents のときは、'use client' の無いファイルを styled に移さず、理由を知らせる", () => {
+  const body = `export function TaskList({ tasks }: { tasks: string[] }) {\n  return <>{tasks.map((t) => <Box key={t} sx={{ p: 2 }} />)}</>;\n}\n`;
+  const server = all(`${HEAD}${body}`, { serverComponents: true });
+  assert.equal(server.changed, false);
+  assert.match(server.skipped[0].reasons[0], /^'use client' の無いファイルはサーバーコンポーネントになり得るので/);
+  // 'use client' があれば変換する。指定が無ければ前と同じに変換する
+  // 'use client' は先頭に残す（後ろに回ると効かない）
+  assert.match(all(`'use client';\n${HEAD}${body}`, { serverComponents: true }).code, /^'use client';\n[\s\S]*= styled\('div'\)/);
+  assert.match(all(`"use client"\n${HEAD}${body}`, { serverComponents: true }).code, /^"use client"\n[\s\S]*= styled\('div'\)/);
+  assert.match(all(`${HEAD}${body}`).code, /= styled\('div'\)/);
+});

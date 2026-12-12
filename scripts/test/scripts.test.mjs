@@ -214,3 +214,45 @@ test("similar は、同じ要素に同じ指定をしているものが2つ以�
   ]);
   assert.match(cli(dir, "similar", "src").stdout, /同じ指定がある要素: 2組/);
 });
+
+test("Next.js の App Router では、'use client' の無いファイルを styled に移さず、フックも部品を分ける形を案内する", () => {
+  const dir = makeRepo();
+  fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ dependencies: { next: "15.0.0" } }));
+  fs.mkdirSync(path.join(dir, "src/app"));
+  const src = "import Box from '@mui/material/Box';\nexport const List = ({ xs }: { xs: string[] }) => <>{xs.map((x) => <Box key={x} sx={{ p: 1 }} />)}</>;\n";
+  fs.writeFileSync(path.join(dir, "src/components/Server.tsx"), src);
+  fs.writeFileSync(path.join(dir, "src/components/Client.tsx"), `'use client';\n${src}`);
+  const server = cli(dir, "convert", "src/components/Server.tsx");
+  assert.match(server.stdout, /変換する箇所がありません\n  残した2行目 <Box>: 'use client' の無いファイルは/);
+  assert.match(cli(dir, "convert", "src/components/Client.tsx").stdout, /styledにした1か所/);
+  // 設定で false にすれば、App Router でも前と同じに変換する
+  fs.writeFileSync(path.join(dir, ".claude/mui-migrate/config.json"), JSON.stringify({ mode: "new", serverComponents: false }));
+  assert.match(cli(dir, "convert", "src/components/Server.tsx").stdout, /styledにした1か所/);
+  fs.writeFileSync(path.join(dir, ".claude/mui-migrate/config.json"), JSON.stringify({ mode: "new", lintCommand: `node ${path.join(ROOT, "scripts/test/fake-eslint.mjs")}`, lintRules: ["mui-migrate/"] }));
+  const r = hook(dir, "src/components/Server.tsx");
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /サーバーコンポーネントでは styled を呼べません/);
+  assert.doesNotMatch(hook(dir, "src/components/Client.tsx").stderr, /サーバーコンポーネント/);
+});
+
+test("'use client' の判定は、先頭のコメントを飛ばし、コメントの中の文字は数えず、長いコメントの列でも止まらない", async () => {
+  const { hasUseClient } = await import("../lib/config.mjs");
+  assert.equal(hasUseClient("// header\n/* note */\n'use client';\nimport x from 'x';"), true);
+  assert.equal(hasUseClient('"use strict";\n"use client"'), true);
+  assert.equal(hasUseClient("// 'use client' is required\nexport const a = 1;"), false);
+  assert.equal(hasUseClient("import x from 'x';\n'use client';"), false);
+  const start = Date.now();
+  assert.equal(hasUseClient("/* h */\n".repeat(5000) + "import x from 'x';"), false);
+  assert.ok(Date.now() - start < 200);
+});
+
+test("モノレポでは、ファイルに近い package.json の場所で App Router を見分ける", async () => {
+  const { serverComponentsFor } = await import("../lib/config.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-mono-"));
+  fs.writeFileSync(path.join(dir, "package.json"), "{}");
+  fs.mkdirSync(path.join(dir, "apps/web/src/app/tasks"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "apps/web/package.json"), JSON.stringify({ dependencies: { next: "15.0.0" } }));
+  assert.equal(serverComponentsFor(dir, {}, "apps/web/src/app/tasks/page.tsx"), true);
+  assert.equal(serverComponentsFor(dir, {}), false);
+  assert.equal(serverComponentsFor(dir, { serverComponents: false }, "apps/web/src/app/tasks/page.tsx"), false);
+});
