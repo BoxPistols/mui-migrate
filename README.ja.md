@@ -77,7 +77,7 @@ const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
 自分のプロジェクトを触らずに、同梱の見本コードで試せます。
 
 ```bash
-git clone https://github.com/<owner>/mui-migrate.git
+git clone https://github.com/BoxPistols/mui-migrate.git
 cd mui-migrate
 npm ci
 npm run sandbox:audit     # sandbox/src の sx を優先度付きで一覧にする
@@ -103,7 +103,7 @@ claude --plugin-dir ..
 ### 導入
 
 ```
-/plugin marketplace add <owner>/mui-migrate
+/plugin marketplace add BoxPistols/mui-migrate
 /plugin install mui-migrate@mui-migrate
 ```
 
@@ -192,7 +192,7 @@ GitHub の Release に tarball として添付します。npm レジストリに
 ```json
 {
   "devDependencies": {
-    "eslint-plugin-mui-migrate": "https://github.com/<owner>/mui-migrate/releases/download/v0.1.0/eslint-plugin-mui-migrate-0.1.0.tgz"
+    "eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.1.0/eslint-plugin-mui-migrate-0.1.0.tgz"
   }
 }
 ```
@@ -250,7 +250,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - uses: <owner>/mui-migrate/actions/check@v0.1.0
+      - uses: BoxPistols/mui-migrate/actions/check@v0.1.0
         with: { base: ${{ github.base_ref }} }
 ```
 
@@ -385,25 +385,16 @@ sandbox/          安全に試すための見本コード
 docs/             状態、対応の一覧、CLAUDE.md に足す数行
 ```
 
-## このリポジトリを公開する手順
+## リリースとデプロイ
 
-1. GitHub に空のリポジトリ `mui-migrate` を作る
-2. `.claude-plugin/plugin.json`、`.claude-plugin/marketplace.json`、`LICENSE` の `TBD` と、README の `<owner>` を自分の GitHub アカウント名に置き換える
-3. push する
-
-   ```bash
-   git remote add origin git@github.com:<owner>/mui-migrate.git
-   git push -u origin main
-   ```
-
-4. tagをpushしてリリースする。ESLintプラグインのtarballがReleaseに付きます
+1. tagをpushしてリリースする。ESLintプラグインのtarballがReleaseに付きます
 
    ```bash
    git tag v0.1.0
    git push origin v0.1.0
    ```
 
-5. 比較の画面とWebの変換ツールはNetlifyに手元から配置します。検査と測定の結果が手元にしか無いため、Netlify側ではビルドしません。`visual-test`で`npm run compare`と`npm run bench`を実行してから、次を実行します
+2. 比較の画面とWebの変換ツールはNetlifyに手元から配置します。検査と測定の結果が手元にしか無いため、Netlify側ではビルドしません。`visual-test`で`npm run compare`と`npm run bench`を実行してから、次を実行します
 
    ```bash
    npm run site:build

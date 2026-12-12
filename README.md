@@ -76,7 +76,7 @@ Once the theme carries the look, use the rest of this toolset to remove the `sx`
 Try it on the bundled sample code without touching your own project:
 
 ```bash
-git clone https://github.com/<owner>/mui-migrate.git
+git clone https://github.com/BoxPistols/mui-migrate.git
 cd mui-migrate
 npm ci
 npm run sandbox:audit     # list every sx in sandbox/src with a priority
@@ -102,7 +102,7 @@ claude --plugin-dir ..
 ### Install
 
 ```
-/plugin marketplace add <owner>/mui-migrate
+/plugin marketplace add BoxPistols/mui-migrate
 /plugin install mui-migrate@mui-migrate
 ```
 
@@ -190,7 +190,7 @@ The plugin is attached to each GitHub Release as a tarball. It is not on the npm
 ```json
 {
   "devDependencies": {
-    "eslint-plugin-mui-migrate": "https://github.com/<owner>/mui-migrate/releases/download/v0.1.0/eslint-plugin-mui-migrate-0.1.0.tgz"
+    "eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.1.0/eslint-plugin-mui-migrate-0.1.0.tgz"
   }
 }
 ```
@@ -248,7 +248,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - uses: <owner>/mui-migrate/actions/check@v0.1.0
+      - uses: BoxPistols/mui-migrate/actions/check@v0.1.0
         with: { base: ${{ github.base_ref }} }
 ```
 
@@ -371,25 +371,16 @@ sandbox/          Sample code for trying everything safely
 docs/             Status, action catalogue, CLAUDE.md snippet
 ```
 
-## Publishing this repository
+## Releasing
 
-1. Create an empty repository named `mui-migrate` on GitHub
-2. Replace `TBD` in `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `LICENSE`, and `<owner>` in the READMEs, with your GitHub account
-3. Push:
-
-   ```bash
-   git remote add origin git@github.com:<owner>/mui-migrate.git
-   git push -u origin main
-   ```
-
-4. Release by pushing a tag. This attaches the ESLint plugin tarball to the Release:
+1. Release by pushing a tag. This attaches the ESLint plugin tarball to the Release:
 
    ```bash
    git tag v0.1.0
    git push origin v0.1.0
    ```
 
-5. The comparison screen and the web converter are deployed to Netlify from your machine. The check and benchmark results exist only locally, so Netlify does not build the site. Run `npm run compare` and `npm run bench` in `visual-test`, then:
+2. The comparison screen and the web converter are deployed to Netlify from your machine. The check and benchmark results exist only locally, so Netlify does not build the site. Run `npm run compare` and `npm run bench` in `visual-test`, then:
 
    ```bash
    npm run site:build
