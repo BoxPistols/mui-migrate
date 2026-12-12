@@ -24,11 +24,10 @@ import { loadRules, ruleForChange, ruleForStep, ruleForSkipReason, ruleLine } fr
 import { loadTypescript } from "../scripts/lib/typescript.mjs";
 import { translateEngineMessage } from "../web/src/engine-messages.mjs";
 import { loadConfig, configPaths, projectDir, serverComponentsFor } from "../scripts/lib/config.mjs";
+import { EN, t, withoutLang } from "../scripts/lib/lang.mjs";
 
-// --lang en（または環境変数 MUI_MIGRATE_LANG=en）で、convert と使い方の表示を英語にする。
+// --lang en（または環境変数 MUI_MIGRATE_LANG=en、設定の lang: "en"）で、表示を英語にする（scripts/lib/lang.mjs）。
 // engine の文言は日本語のまま返るので、変換ページと同じ表（web/src/engine-messages.mjs）で置き換える
-const EN = process.argv.includes("--lang=en") || process.argv.slice(2).join(" ").includes("--lang en") || process.env.MUI_MIGRATE_LANG === "en";
-const t = (ja, en) => (EN ? en : ja);
 const msg = (text) => (EN ? translateEngineMessage(text) : text);
 const rules = loadRules(EN ? path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "rules", "en") : undefined);
 
@@ -51,7 +50,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const cmd = args[0];
 const flags = new Set(args.filter((a) => a.startsWith("--")));
-const positional = args.slice(1).filter((a, i, all) => !a.startsWith("--") && !(a === "en" && all[i - 1] === "--lang"));
+const positional = withoutLang(args.slice(1)).filter((a) => !a.startsWith("--"));
 const config = loadConfig();
 const opts = {
   useVars: flags.has("--no-vars") ? false : flags.has("--vars") ? true : config.useVars,
@@ -179,7 +178,9 @@ function init() {
   const { shared } = configPaths(root);
   const rel = (p) => path.relative(root, p) || ".";
   if (fs.existsSync(shared)) {
-    console.log(`設定はすでにあります: ${rel(shared)}（書き換えていません）`);
+    console.log(t(`設定はすでにあります: ${rel(shared)}（書き換えていません）`, `The settings file already exists: ${rel(shared)} (not changed)`));
+    // 既にある設定は書き換えないので、英語を選んだのに設定が英語でなければ、足す行を知らせる
+    if (EN && loadConfig().lang !== "en") console.log(`To print the CLI and ESLint messages in English by default, add "lang": "en" to ${rel(shared)}`);
   } else {
     fs.mkdirSync(path.dirname(shared), { recursive: true });
     const initial = {
@@ -187,9 +188,11 @@ function init() {
       srcDir: fs.existsSync(path.join(root, "src")) ? "src" : ".",
       useVars: "fallback",
       tokens: { common: false, colors: {}, spacingUnit: 0 },
+      // 英語で始めた人には、チームのほかの人とESLintにも英語で出るように、設定にも書いておく
+      ...(EN ? { lang: "en" } : {}),
     };
     fs.writeFileSync(shared, JSON.stringify(initial, null, 2) + "\n");
-    console.log(`設定を作りました: ${rel(shared)}`);
+    console.log(t(`設定を作りました: ${rel(shared)}`, `Created the settings file: ${rel(shared)}`));
   }
   const ignore = path.join(root, ".gitignore");
   const wanted = [".claude/mui-migrate/config.local.json", ".claude/tmp/"];
@@ -197,7 +200,7 @@ function init() {
   const missing = wanted.filter((line) => !current.split(/\r?\n/).includes(line));
   if (missing.length) {
     fs.writeFileSync(ignore, current + (current && !current.endsWith("\n") ? "\n" : "") + missing.join("\n") + "\n");
-    console.log(`.gitignore に足しました: ${missing.join("、")}`);
+    console.log(t(`.gitignore に足しました: ${missing.join("、")}`, `Added to .gitignore: ${missing.join(", ")}`));
   }
   // プロジェクトに入れてあるとき（node_modulesの中）は、どのマシンでも同じに書ける形で案内する
   // pnpmなどはnode_modulesの中をリンクにするので、実体の場所で比べる
@@ -205,6 +208,37 @@ function init() {
   const installed = fs.existsSync(linked) && fs.realpathSync(linked) === fs.realpathSync(HERE);
   const cli = installed ? "npx --no mui-migrate" : `node "${path.join(HERE, "mui-migrate.mjs")}"`;
   const plugin = installed ? "mui-migrate/eslint-plugin" : path.join(HERE, "..", "eslint-plugin", "index.js");
+  if (EN) {
+    console.log(`
+Remaining steps (only the ones you need)
+
+1. Detect and fix with ESLint (eslint --fix). Add to eslint.config.js:
+
+   import muiMigrate from "${plugin}";
+   // add to the array
+   { files: ["${fs.existsSync(path.join(root, "src")) ? "src/" : ""}**/*.{tsx,jsx}"], ...muiMigrate.configs.recommended },
+
+2. Check only the changed lines before a commit (.husky/pre-commit, for example):
+
+   ${cli} check --staged
+
+3. Look at the sx you have now, and fix what can be fixed mechanically:
+
+   ${cli} audit
+   ${cli} convert <file>          show the diff only
+   ${cli} convert <file> --write  rewrite the file
+
+4. To also replace hard-coded colours and spacing, write the mappings you have checked against your theme in tokens in ${rel(shared)}:
+
+   "tokens": { "common": false, "colors": { "#1976d2": "primary.main" }, "spacingUnit": 8 }
+
+   Set common to true only if your theme does not override palette.common (#fff / #000 become common.white / common.black).
+   spacingUnit is the px value of theme.spacing(1).
+
+5. Colours in styled are written as (theme.vars || theme).palette (works with any theme).
+   With a CSS variables theme and the themeCssVarsAugmentation types, set useVars to true to get theme.vars.palette.`);
+    return;
+  }
   console.log(`
 残りの手順（必要なものだけ）
 
@@ -236,7 +270,10 @@ function init() {
 }
 
 const delegate = (script) => {
-  const r = spawnSync(process.execPath, [path.join(HERE, "..", "scripts", script), ...args.slice(1)], { stdio: "inherit" });
+  // 言語の指定は環境変数で渡す（渡した先が --lang en の en を対象のフォルダとして読まないように、引数からは外す）
+  const rest = withoutLang(args.slice(1));
+  const env = { ...process.env, MUI_MIGRATE_LANG: EN ? "en" : "ja" };
+  const r = spawnSync(process.execPath, [path.join(HERE, "..", "scripts", script), ...rest], { stdio: "inherit", env });
   process.exit(r.status ?? 1);
 };
 

@@ -11,6 +11,13 @@ export const MODE_LABELS = {
   touched: "触ったファイルも少し直す（変更行に加え、同じファイルのループ内 sx を別コミットで直す提案をする）",
 };
 
+export const MODE_LABELS_EN = {
+  off: "off (nothing is checked)",
+  warn: "warn (reported, not fixed)",
+  new: "new (problems in changed lines must be fixed)",
+  touched: "touched (as new, and suggests converting loop sx in the same file as a separate commit)",
+};
+
 const DEFAULTS = {
   mode: "new",
   srcDir: "src",

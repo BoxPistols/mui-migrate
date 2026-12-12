@@ -88,7 +88,7 @@ To use it every day, add it to the project. One package holds the CLI and the ES
 
 ```bash
 npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/mui-migrate-0.2.0.tgz
-npx mui-migrate init      # create the settings file and print the lines to add for ESLint and pre-commit
+npx mui-migrate init --lang en   # create the settings file (English output) and print the lines to add for ESLint and pre-commit
 npx mui-migrate --help
 ```
 
@@ -183,7 +183,7 @@ npx mui-migrate --help        # the list of commands; add --lang en for English
 | `compare-storybook <before> <after> [--out <dir>] [--only <text>] [--workers <n>]` | Shoot every story of two `build-storybook` outputs (before and after a conversion or upgrade) and compare images and computed styles. The before side is shot twice, and stories that change on every render are skipped. Each run also checks that a 1px change is detected. Uses your project's Playwright |
 | `convert <file...>` | Show the conversion as a diff. Nothing is written |
 | `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists |
-| `convert <file...> --lang en` | Print the summary, reasons and guide links in English (or set `MUI_MIGRATE_LANG=en`). The other commands print Japanese only |
+| `<command> --lang en` | Print the output in English. To make English the default for the whole team, including ESLint messages, set `"lang": "en"` in the settings file (`init --lang en` writes it when it creates the file; for an existing file, add it yourself). `MUI_MIGRATE_LANG=en` or `ja` overrides the setting. `similar`, `upgrade-check` and `compare-storybook` print Japanese only for now |
 | `check` | Check only uncommitted changed lines |
 | `check --staged` | Check only staged lines (for pre-commit) |
 | `check --range origin/main` | Check lines changed since a base commit (for CI) |
@@ -301,6 +301,7 @@ Settings are read from, in order of priority:
 | `vrtCommand` | Visual regression test command (for example `npx test-storybook`). If empty, migration stops at `converted` |
 | `useVars` | How colours are written in `styled`. `"fallback"` writes `(theme.vars || theme).palette` (works with and without a CSS variables theme), `true` writes `theme.vars.palette` (assumes a CSS variables theme and the `themeCssVarsAugmentation` types), `false` writes `theme.palette` |
 | `dynamicProps` | When `true`, values that depend on loop variables and other local variables also move into `styled` (values switched by a condition become boolean props and `variants`; string values become CSS variables). Prop names are derived mechanically from the condition, so check them after converting. Defaults to `false`; same as `--props` for `convert` |
+| `lang` | `"en"` prints the CLI, the changed-line check and ESLint messages in English. Defaults to Japanese |
 | `serverComponents` | When `true`, files without `'use client'` are not moved to `styled`, because `styled()` cannot be called in a server component. If unset, the nearest `package.json` above each file decides: it is `true` only for a Next.js App Router app (`next` in that `package.json` and an `app` or `src/app` folder next to it). Set `true` when this check does not fit, for example in a monorepo where the files live outside the app folder. Used by the CLI, `eslint --fix` and the changed-line check |
 | `tokens.colors` | Map of hard-coded colours to palette paths (for example `{ "#1976d2": "primary.main" }`). Only the listed colours are replaced. Letter case and 3-digit versus 6-digit hex are treated as the same colour |
 | `tokens.spacingUnit` | The px value of `theme.spacing(1)` (8 in the default MUI theme). When set, spacing such as `'16px'` becomes `2`. Values that do not fit a 0.5 step (`'13px'`) are left alone |

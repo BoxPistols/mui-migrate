@@ -185,7 +185,7 @@ npx mui-migrate --help        # コマンドの一覧
 | `compare-storybook <前> <後> [--out <dir>] [--only <文字>] [--workers <数>]` | 変換や更新の前と後に`build-storybook`で組み立てたフォルダを、全ストーリーで撮って比べる（画像と計算後のスタイル）。前は2回撮り、描くたびに変わるストーリーは比べない。値を1px変えた後でも差が出ることを毎回確かめる。対象のプロジェクトのPlaywrightを使う |
 | `convert <file...>` | 変換を差分で表示する。書き込まない |
 | `convert <file...> --write` | ファイルを書き換え、プロジェクトに Prettier があれば整形する |
-| `convert <file...> --lang en` | 要約・理由・解説の案内を英語で出す（環境変数`MUI_MIGRATE_LANG=en`でも同じ）。ほかのコマンドは日本語だけ |
+| `<コマンド> --lang en` | 出力を英語にする。チーム全体とESLintの指摘も英語にするときは、設定のファイルに`"lang": "en"`を書く（設定のファイルを新しく作るときは`init --lang en`が書く。既にあるファイルには自分で足す）。環境変数`MUI_MIGRATE_LANG=en`か`ja`は設定より優先する。`similar`・`upgrade-check`・`compare-storybook`は、いまは日本語だけ |
 | `check` | コミットしていない変更行だけを検査する |
 | `check --staged` | ステージした行だけを検査する（pre-commit 用） |
 | `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |
@@ -314,6 +314,7 @@ Action は tag か commit SHA で固定してください。
 | `vrtCommand` | 見た目の差分テストのコマンド（例: `npx test-storybook`）。空なら移行は「変換済み・未確認」で止まる |
 | `useVars` | `styled`に移した色の書き方。`"fallback"`は`(theme.vars || theme).palette`（CSS変数のテーマでもそうでないテーマでも動く）、`true`は`theme.vars.palette`（CSS変数のテーマで、`themeCssVarsAugmentation`の型を入れている前提）、`false`は`theme.palette` |
 | `dynamicProps` | `true`にすると、ループの変数などで変わる値も`styled`に移す（条件で切り替わる値は真偽値のpropsと`variants`、文字列の値はCSS変数）。propsの名前は条件から機械的に決めるので、変換のあとに確かめる。既定は`false`で、`convert`の`--props`と同じ |
+| `lang` | `"en"`にすると、CLI・変更行の検査・ESLintの指摘を英語で出す。既定は日本語 |
 | `serverComponents` | `true`にすると、`'use client'`の無いファイルを`styled`に移さない（サーバーコンポーネントでは`styled()`を呼べないため）。書かなければ、変換するファイルから上へたどって最初に見つかった`package.json`の場所で判定し、Next.jsのApp Router（その`package.json`に`next`があり、同じ場所に`app`か`src/app`のフォルダがある）のときだけ`true`になる。モノレポで子のアプリの外にファイルを置いているなど、この判定に当たらないときは`true`を書く。CLI・`eslint --fix`・変更した行の検査が使う |
 | `tokens.colors` | 直書きの色と、paletteのパスの対応（例: `{ "#1976d2": "primary.main" }`）。書いた色だけを自動で置き換える。大文字と小文字、3桁と6桁の違いは同じ色として扱う |
 | `tokens.spacingUnit` | `theme.spacing(1)`のpx（MUIの既定は8）。書くと、余白の`'16px'`を`2`に置き換える。0.5刻みに収まらない値（`'13px'`）は置き換えない |

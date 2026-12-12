@@ -24,6 +24,8 @@ export const RECIPES = [
     id: "flat",
     title: "影を輪郭に替える",
     complaint: "PaperやCardの影が重く、画面が古く見える",
+    titleEn: "Shadows become outlines",
+    complaintEn: "Shadows on Paper and Card are heavy and make screens look dated",
     build: () => ({
       shadows: softShadows(),
       components: {
@@ -43,6 +45,8 @@ export const RECIPES = [
     id: "ripple",
     title: "リップルを止め、フォーカスの輪郭を出す",
     complaint: "押すたびに広がる波紋が目立ち、操作が遅く感じる",
+    titleEn: "Ripples are turned off and a focus outline is shown",
+    complaintEn: "The ripple on every press stands out and makes actions feel slow",
     // リップルはキーボードのフォーカスの表示も兼ねている。止めるときは、代わりの輪郭を必ず出す
     build: ({ focusRing }) => ({
       ...(focusRing === "theme" ? { focusVisible: true } : {}),
@@ -60,6 +64,8 @@ export const RECIPES = [
     id: "compact",
     title: "大きさを1段階小さくする",
     complaint: "ボタンも入力欄も表も大きく、1画面に入る情報が少ない",
+    titleEn: "Controls are one size smaller",
+    complaintEn: "Buttons, fields and tables are large, so less fits on one screen",
     // density が "enhance" のときは、ここではなくテーマ全体を unstable_enhanceDensity で包む（toSource が書く）
     build: ({ density }) =>
       density !== "props"
@@ -92,6 +98,8 @@ export const RECIPES = [
     id: "corners",
     title: "角の丸みをそろえる",
     complaint: "Chipだけ丸みが強いなど、部品ごとに角が違う",
+    titleEn: "Corner radius is the same across components",
+    complaintEn: "Corners differ by component; Chip alone is much rounder",
     build: ({ radius }) => ({
       ...(radius === undefined ? {} : { shape: { borderRadius: radius } }),
       components: {
@@ -103,6 +111,8 @@ export const RECIPES = [
     id: "text",
     title: "文字を読みやすくする",
     complaint: "ボタンが大文字になり、ツールチップの文字が11pxで小さい",
+    titleEn: "Text is easier to read",
+    complaintEn: "Buttons are uppercased and tooltip text is a small 11px",
     build: () => ({
       typography: { button: { textTransform: "none", letterSpacing: 0 } },
       components: {
@@ -114,6 +124,8 @@ export const RECIPES = [
     id: "spacing",
     title: "余白の偏りを直す",
     complaint: "Cardの最後の要素だけ下の余白が広い",
+    titleEn: "Uneven default padding is evened out",
+    complaintEn: "Only the last element of a Card has wider bottom padding",
     build: () => ({
       components: {
         MuiCardContent: { styleOverrides: { root: ({ theme }) => ({ "&:last-child": { paddingBottom: theme.spacing(2) } }) } },
@@ -124,6 +136,8 @@ export const RECIPES = [
     id: "label",
     title: "入力欄のラベルを枠の外の上に置く",
     complaint: "入力欄のラベルが枠の中から浮き上がり、空の欄と値の入った欄で見た目が変わる",
+    titleEn: "Field labels sit above the field",
+    complaintEn: "The label floats out of the field, so empty and filled fields look different",
     // outlined（TextFieldの既定のvariant）が前提。filledとstandardは、ラベルのぶんの余白を入力欄の側でも取るので合わない。
     // TextFieldのslotPropsでshrinkを渡すと、TextFieldが枠に切れ目を作り直すので、ここではInputLabelの既定値として渡す
     build: () => ({
@@ -143,6 +157,8 @@ export const RECIPES = [
     id: "motion",
     title: "動きを短くする",
     complaint: "メニューやダイアログの開閉、色の変化の動きが長く、操作のあとに待たされる",
+    titleEn: "Transitions are shorter",
+    complaintEn: "Menus, dialogs and colour changes animate for long, so you wait after each action",
     // OSで動きを減らす設定にしている人には、動きを止める（motion.reducedMotion は v9.1 以降。それより前では書かない）
     build: ({ reducedMotion }) => ({
       ...(reducedMotion ? { motion: { reducedMotion: "system" } } : {}),

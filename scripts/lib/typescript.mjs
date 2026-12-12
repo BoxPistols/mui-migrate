@@ -2,6 +2,7 @@
 // typescript 7はGoで書き直されたもので、エンジンが使うJavaScriptのAPI（createSourceFileなど）を持たない
 import path from "node:path";
 import { createRequire } from "node:module";
+import { t } from "./lang.mjs";
 
 export const SUPPORTED_MAJORS = [5, 6];
 
@@ -33,13 +34,25 @@ function pick(projectDir, { warn = (m) => console.error(m) } = {}) {
   if (project && isSupported(project)) return project;
   const own = tryRequire(import.meta.url);
   if (own && isSupported(own)) {
-    if (project) warn(`mui-migrate: 対象のプロジェクトのtypescript ${project.version}には対応していないので、mui-migrateに同梱のtypescript ${own.version}で読みます。`);
+    if (project) {
+      warn(
+        t(
+          `mui-migrate: 対象のプロジェクトのtypescript ${project.version}には対応していないので、mui-migrateに同梱のtypescript ${own.version}で読みます。`,
+          `mui-migrate: typescript ${project.version} in this project is not supported, so the code is read with typescript ${own.version} bundled with mui-migrate.`,
+        ),
+      );
+    }
     return own;
   }
-  const found = project ? `対象のプロジェクトのtypescriptは${project.version}です。` : "対象のプロジェクトにtypescriptが見つかりません。";
+  const majors = SUPPORTED_MAJORS.join(t("系か", " or "));
   throw new Error(
-    `mui-migrate: コードを読むためのtypescriptが使えません。${found}` +
-      `mui-migrateはtypescriptの${SUPPORTED_MAJORS.join("系か")}系で動きます（7系はJavaScriptのAPIを持たないため使えません）。` +
-      `mui-migrateのフォルダで npm ci を実行するか、対象のプロジェクトに npm i -D typescript@5 を入れてください。`,
+    t(
+      `mui-migrate: コードを読むためのtypescriptが使えません。${project ? `対象のプロジェクトのtypescriptは${project.version}です。` : "対象のプロジェクトにtypescriptが見つかりません。"}` +
+        `mui-migrateはtypescriptの${majors}系で動きます（7系はJavaScriptのAPIを持たないため使えません）。` +
+        `mui-migrateのフォルダで npm ci を実行するか、対象のプロジェクトに npm i -D typescript@5 を入れてください。`,
+      `mui-migrate: no usable typescript to read the code. ${project ? `This project has typescript ${project.version}.` : "typescript was not found in this project."} ` +
+        `mui-migrate works with typescript ${majors} (7 has no JavaScript API). ` +
+        `Run npm i -D typescript@5 in this project, or npm ci in the mui-migrate folder.`,
+    ),
   );
 }

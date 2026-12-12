@@ -2,6 +2,10 @@
 import fs from "node:fs";
 import { auditSource, isTarget } from "./audit.mjs";
 import { projectDir, serverComponentsFor, hasUseClient } from "./config.mjs";
+import { EN, t } from "./lang.mjs";
+import { fileURLToPath } from "node:url";
+
+const RULES_EN_DIR = fileURLToPath(new URL("../../rules/en/", import.meta.url));
 import { changedLines, inChanged } from "./diff.mjs";
 import { lintFile } from "./lint.mjs";
 import { loadRules, ruleForViolation, ruleLine } from "../../rules/rules.mjs";
@@ -23,8 +27,11 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
   for (const s of audit.sites) {
     if (s.loopDepth > 0 && overlaps(s, changed)) {
       const detail = server
-        ? `繰り返し描画される <${s.element}> に sx があります。このファイルには 'use client' が無く、サーバーコンポーネントでは styled を呼べません。繰り返す部分を 'use client' のファイルの部品に分けてから styled にしてください`
-        : `繰り返し描画される <${s.element}> に sx があります。styled にしてください`;
+        ? t(
+            `繰り返し描画される <${s.element}> に sx があります。このファイルには 'use client' が無く、サーバーコンポーネントでは styled を呼べません。繰り返す部分を 'use client' のファイルの部品に分けてから styled にしてください`,
+            `<${s.element}> is rendered in a loop with sx. This file has no 'use client', and styled cannot be called in a server component. Move the repeated part into a component in a 'use client' file, then use styled`,
+          )
+        : t(`繰り返し描画される <${s.element}> に sx があります。styled にしてください`, `<${s.element}> is rendered in a loop with sx. Use styled instead`);
       violations.push({ line: s.line, kind: "loop-sx", detail });
     }
   }
@@ -36,7 +43,7 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
   for (const r of [...audit.rawColors, ...audit.rawLengths]) {
     if (!inChanged(r.line, changed)) continue;
     if (linted.some((m) => m.line === r.line && m.message.includes(`'${r.value}'`))) continue;
-    violations.push({ line: r.line, kind: "raw-value", detail: `${r.property}: '${r.value}' が直書きです。テーマの値にしてください` });
+    violations.push({ line: r.line, kind: "raw-value", detail: t(`${r.property}: '${r.value}' が直書きです。テーマの値にしてください`, `${r.property}: '${r.value}' is hard-coded. Use a theme value`) });
   }
 
   const legacyHigh = audit.sites.filter((s) => s.loopDepth > 0 && !overlaps(s, changed));
@@ -46,10 +53,12 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
 
 // 違反ごとに、当たる解説とMUI公式のページを1行添える（直す側が理由を知らずに直さないように）
 export function formatViolations(r) {
-  const rules = loadRules();
+  const rules = EN ? loadRules(RULES_EN_DIR) : loadRules();
   return r.violations
     .map((v) => {
-      const line = ruleLine(rules, ruleForViolation(v.kind, v.detail));
+      const id = ruleForViolation(v.kind, v.detail);
+      const rule = rules[id];
+      const line = !EN ? ruleLine(rules, id) : rule ? `Guide: ${rule.title} (${rule.file})${rule.refs[0] ? `  MUI docs: ${rule.refs[0].url}` : ""}` : "";
       return `  ${r.file}:${v.line} [${v.kind}] ${v.detail}${line ? `\n    ${line}` : ""}`;
     })
     .join("\n");
