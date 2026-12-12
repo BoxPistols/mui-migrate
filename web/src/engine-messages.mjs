@@ -24,6 +24,7 @@ const ENGINE_MESSAGES_EN = [
   [/^三項演算子で切り替える sx は、props と variants を使う形に直す必要があります$/, () => "An sx switched by a ternary needs to be rewritten with props and variants"],
   [/^外で定義したスタイル（(.+)）を参照しています。定義元を直接直してください$/, (m) => `References a style defined elsewhere (${m[1]}). Fix it where it is defined`],
   [/^この書き方の sx は自動では変換しません$/, () => "This form of sx is not converted automatically"],
+  [/^同じファイルに似た要素が多く、番号を使わずに名前を決められないため、sx のまま残しました（(.+)）$/, (m) => `Kept as sx: the file has many similar elements, and no name could be chosen without a number (${m[1]})`],
   [/^Box に (.+) の指定があるため styled\(Box\) にしました。これらも styled に移すと軽くなります$/, (m) => `Used styled(Box) because Box has ${m[1]}. Moving these into styled too makes rendering lighter`],
   [/^component に要素以外が指定されているため styled\(Box\) にしました$/, () => "Used styled(Box) because component is set to something other than an element"],
   [/^ファイル内の定数（(.+)）を参照しているため、定義はファイル末尾に置きました$/, (m) => `The definitions were placed at the end of the file because they reference constants in the file (${m[1]})`],

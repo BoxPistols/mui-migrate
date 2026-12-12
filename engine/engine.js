@@ -138,6 +138,170 @@
     return found;
   }
 
+  // ---- 名前 ----------------------------------------------------------------
+  // 名前に番号を付けない。番号は、どの部品が何を描くのかを読み手に伝えないため。
+  // 中身が同じ定義は同じ名前にし、違う定義は「部品の名前＋（繰り返しの項目）＋（見た目の違い）＋役目」で呼び分ける
+
+  const HTML_ROLES = { ul: "List", ol: "List", li: "Item", span: "Label", p: "Paragraph", section: "Section", header: "Header", footer: "Footer", nav: "Nav", aside: "Aside", main: "Main", article: "Article", form: "Form", img: "Image", a: "Link", button: "Button", label: "Label", table: "Table", thead: "Head", tbody: "Body", tr: "Row", td: "Cell", th: "HeaderCell", h1: "Heading", h2: "Heading", h3: "Heading", h4: "Heading", h5: "Heading", h6: "Heading", pre: "Code", code: "Code", dl: "Details", dt: "Term", dd: "Description", figure: "Figure", figcaption: "Caption", hr: "Divider", div: "Container" };
+  const TYPOGRAPHY_ROLES = { h1: "Heading", h2: "Heading", h3: "Heading", h4: "Heading", h5: "Heading", h6: "Heading", subtitle1: "Subtitle", subtitle2: "Subtitle", body1: "Text", body2: "Text", caption: "Caption", overline: "Overline", button: "ButtonText" };
+  // 何も伝えない引数の名前。これらのときは、配列の名前から項目の名前を作る
+  const GENERIC_PARAMS = new Set(["item", "i", "x", "el", "e", "d", "v", "value", "entry", "row", "data", "node", "obj", "o", "it", "_", "a", "b", "c", "p", "s", "t", "r", "n", "k"]);
+  // 定義の中身から読み取れる見た目の違い。名前が重なったときに、前にあるものから使う
+  const STYLE_WORDS = [
+    [/palette\.text\.secondary/, "Muted"], [/palette\.text\.disabled/, "Disabled"],
+    [/palette\.(primary)\./, "Primary"], [/palette\.(secondary)\./, "Secondary"], [/palette\.error\./, "Error"], [/palette\.warning\./, "Warning"], [/palette\.success\./, "Success"], [/palette\.info\./, "Info"],
+    [/fontWeight: (?:theme\.typography\.fontWeightBold|[6-9]00|'bold')/, "Bold"], [/fontWeight: (?:theme\.typography\.fontWeightMedium|500)/, "Medium"],
+    [/fontFamily: [^\n]*mono/i, "Mono"], [/textTransform: 'uppercase'/, "Upper"],
+    [/textAlign: 'center'|justifyContent: 'center'/, "Centered"], [/textAlign: '(?:right|end)'|justifyContent: '(?:flex-)?end'/, "End"],
+    [/justifyContent: 'space-between'/, "Spread"], [/flexWrap: 'wrap'/, "Wrapping"],
+    [/textOverflow: 'ellipsis'|WebkitLineClamp/, "Truncated"], [/position: 'sticky'/, "Sticky"], [/position: '(?:absolute|fixed)'/, "Floating"],
+    [/cursor: 'pointer'/, "Clickable"], [/^\s*(?:flex: 1|flexGrow: 1),/m, "Fill"], [/^\s*width: '100%'/m, "Full"], [/^\s*maxWidth:/m, "Narrow"],
+    [/^\s*border(?:Top|Bottom|Left|Right)?: /m, "Bordered"], [/^\s*backgroundColor:/m, "Filled"], [/^\s*borderRadius:/m, "Rounded"],
+    [/^\s*opacity:/m, "Faded"], [/^\s*gap: theme\.spacing\((?:0\.\d+|1)\)/m, "Tight"], [/^\s*gap: theme\.spacing\((?:[3-9]|\d{2})/m, "Loose"],
+    [/^\s*padding(?:Top|Bottom|Left|Right)?:/m, "Padded"], [/^\s*margin(?:Top|Bottom|Left|Right)?:/m, "Spaced"], [/^\s*fontSize:/m, "Sized"],
+    [/^\s*(?:height|minHeight):/m, "Tall"], [/^\s*overflow(?:X|Y)?: '(?:auto|scroll)'/m, "Scrollable"], [/^\s*boxShadow:/m, "Raised"],
+  ];
+
+  const pascal = (s) => String(s).replace(/[^A-Za-z0-9]+(.)/g, (_, c) => c.toUpperCase()).replace(/[^A-Za-z0-9]/g, "").replace(/^./, (c) => c.toUpperCase());
+  function singular(w) {
+    if (/ies$/i.test(w)) return w.slice(0, -3) + "y";
+    if (/(?:ss|us|is)$/i.test(w)) return w;
+    if (/(?:sh|ch|x|s)es$/i.test(w)) return w.slice(0, -2);
+    if (/s$/i.test(w)) return w.slice(0, -1);
+    return w;
+  }
+  const words = (name) => name.match(/[A-Z][a-z0-9]*|[a-z0-9]+/g) || [];
+
+  // 要素のまわりから、名前の手がかりを集める
+  function nameHints(attr, opening, element, sf) {
+    const hints = {};
+    const attrText = (name) => {
+      const a = opening.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(sf) === name);
+      return a && a.initializer && ts.isStringLiteral(a.initializer) ? a.initializer.text : null;
+    };
+    hints.variant = attrText("variant");
+    // 繰り返しの項目: いちばん内側の .map の配列の名前（tasks → Task）か、意味のある引数の名前
+    for (let n = attr.parent; n; n = n.parent) {
+      if ((ts.isArrowFunction(n) || ts.isFunctionExpression(n)) && n.parent && ts.isCallExpression(n.parent) &&
+        ts.isPropertyAccessExpression(n.parent.expression) && ["map", "flatMap"].includes(n.parent.expression.name.text)) {
+        const list = n.parent.expression.expression;
+        const listName = ts.isIdentifier(list) ? list.text : ts.isPropertyAccessExpression(list) ? list.name.text : null;
+        const param = n.parameters[0] && ts.isIdentifier(n.parameters[0].name) ? n.parameters[0].name.text : null;
+        const fromList = listName && /^[A-Za-z]+$/.test(listName) && singular(listName) !== listName ? singular(listName) : null;
+        hints.item = fromList ? pascal(fromList) : param && !GENERIC_PARAMS.has(param) ? pascal(param) : null;
+        break;
+      }
+    }
+    // 中身: 文字だけか、項目の値を1つだけ出すか（{task.name} → Name）、最初の子の部品
+    if (ts.isJsxElement(element)) {
+      const kids = element.children.filter((c) => !(ts.isJsxText(c) && !c.text.trim()));
+      if (kids.length && kids.every((c) => ts.isJsxText(c))) hints.textOnly = true;
+      if (kids.length === 1 && ts.isJsxExpression(kids[0]) && kids[0].expression && ts.isPropertyAccessExpression(kids[0].expression)) hints.field = pascal(kids[0].expression.name.text);
+      const firstEl = kids.find((c) => ts.isJsxElement(c) || ts.isJsxSelfClosingElement(c));
+      if (firstEl) hints.child = (ts.isJsxElement(firstEl) ? firstEl.openingElement : firstEl).tagName.getText(sf).split(".").pop();
+    }
+    return hints;
+  }
+
+  function roleOf(s) {
+    const h = s.nameHints || {};
+    const last = s.tag.split(".").pop();
+    if (last === "Typography") {
+      if (h.field) return h.field;
+      const fromSx = (s.body || "").match(/typography\.(h[1-6]|subtitle[12]|body[12]|caption|overline)\b/);
+      return TYPOGRAPHY_ROLES[h.variant] || TYPOGRAPHY_ROLES[fromSx && fromSx[1]] || "Text";
+    }
+    if (s.tag === "Box") {
+      const el = s.target && s.target.startsWith("'") ? s.target.replace(/'/g, "") : null;
+      if (el && el !== "div") return HTML_ROLES[el] || pascal(el);
+      const body = s.body || "";
+      if (/display: 'grid'/.test(body)) return "Grid";
+      if (/display: '(?:inline-)?flex'/.test(body)) return /flexDirection: 'column'/.test(body) ? "Column" : "Row";
+      if (h.field) return h.field;
+      if (h.textOnly) return "Text";
+      return "Container";
+    }
+    return pascal(last);
+  }
+
+  function prefixOf(component) {
+    if (!component || !/^[A-Z]/.test(component)) return "Styled";
+    return component;
+  }
+
+  // 前の語の末尾と後ろの語の先頭が同じなら、重ねずにつなぐ（TaskList + ListItem → TaskListItem）
+  function joinName(...parts) {
+    let out = [];
+    for (const p of parts.filter(Boolean)) {
+      const w = words(p);
+      let k = Math.min(out.length, w.length);
+      while (k > 0 && out.slice(-k).join("") !== w.slice(0, k).join("")) k--;
+      out = out.concat(w.slice(k));
+    }
+    return out.join("");
+  }
+
+  // 2つの定義で、同じ指定の数の値だけが違うものを探し、こちらが大きければ Wide、小さければ Compact を返す
+  function valueWords(mine, other) {
+    const props = (text) => new Map([...text.matchAll(/^\s*([A-Za-z]+): (.+),$/gm)].map((m) => [m[1], m[2]]));
+    const num = (v) => { const m = String(v).match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : null; };
+    const a = props(mine), b = props(other);
+    const out = [];
+    for (const [k, v] of a) {
+      if (!b.has(k) || b.get(k) === v) continue;
+      const x = num(v), y = num(b.get(k));
+      if (x != null && y != null && x !== y) out.push(x > y ? "Wide" : "Compact");
+    }
+    return [...new Set(out)];
+  }
+
+  function assignNames(sites, taken) {
+    // 中身がまったく同じ定義は、1つの名前にまとめる
+    const groups = new Map();
+    for (const s of sites) {
+      if (s.status === "skip" || s.body == null) continue;
+      const key = definitionText(s, "");
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(s);
+    }
+    const named = new Map(); // 基本の名前 → [その名前の系統で付けた定義の語]
+    for (const [key, members] of groups) {
+      const s = members[0];
+      const comp = prefixOf(s.component);
+      const role = roleOf(s);
+      // 繰り返しの中の要素には、項目の名前を入れる（頭の名前に含まれていれば Item）
+      const roleWords = words(role);
+      let item = s.loopDepth > 0 ? (s.nameHints.item && !comp.includes(s.nameHints.item) ? s.nameHints.item : "Item") : null;
+      if (item && roleWords.includes(item)) item = null; // ListItemButton などは、役目の名前が項目であることを示している
+      const base = joinName(comp, item, role);
+      const own = STYLE_WORDS.filter(([re]) => re.test(key)).map(([, w]) => w);
+      if (s.nameHints.child && s.nameHints.child !== role) own.push(`${pascal(s.nameHints.child)}`);
+      const others = named.get(base) || [];
+      const fits = (n) => /^[A-Z][A-Za-z]*$/.test(n) && !taken.has(n);
+      const qualified = (qs) => joinName(comp, item, ...qs, role);
+      let name = fits(base) ? base : null;
+      // 名前が重なったら、同じ系統のほかの定義に無い見た目の違いを足す。番号は使わない
+      const distinct = own.filter((w) => !others.some((o) => o.words.includes(w)));
+      // ほかの定義と同じ指定で値だけが違うなら、大小で呼び分ける（mr: 1 と mr: 2 → Compact と Wide）
+      const byValue = others.flatMap((o) => valueWords(key, o.key));
+      for (const pool of [distinct, byValue, own]) {
+        if (name) break;
+        for (const w of pool) if (fits(qualified([w]))) { name = qualified([w]); break; }
+        for (let i = 0; !name && i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) if (fits(qualified([pool[i], pool[j]]))) { name = qualified([pool[i], pool[j]]); break; }
+      }
+      if (!name) {
+        // 名前を決められない要素は変換しない（番号の名前にするより、sx のまま残すほうが読める）
+        for (const m of members) { m.status = "skip"; m.reasons.push(`同じファイルに似た要素が多く、番号を使わずに名前を決められないため、sx のまま残しました（${base}）`); }
+        continue;
+      }
+      taken.add(name);
+      named.set(base, [...others, { words: own, key }]);
+      for (const m of members) m.defaultName = name;
+    }
+    // 変換しない要素にも、表示のための名前を付けておく
+    for (const s of sites) if (!s.defaultName) s.defaultName = joinName(prefixOf(s.component), roleOf(s));
+  }
+
   function loopDepth(node) {
     let d = 0;
     for (let n = node.parent; n; n = n.parent) {
@@ -872,19 +1036,7 @@
     };
     visit(sf);
 
-    // 既定の名前（コンポーネント名 + 要素名、重複は番号）
-    const taken = new Set(usedNames);
-    for (const s of sites.filter(opts.nameOnly || (() => true))) {
-      const comp = s.component || "Styled";
-      let role = s.tag.split(".").pop().replace(/^./, (c) => c.toUpperCase());
-      if (s.tag === "Box") role = s.target && s.target !== "'div'" && s.target !== "Box" ? s.target.replace(/'/g, "").replace(/^./, (c) => c.toUpperCase()) : "Container";
-      let name = comp + role;
-      if (!/^[A-Z]/.test(name)) name = "Styled" + name;
-      let n = name, i = 2;
-      while (taken.has(n)) n = name + i++;
-      taken.add(n);
-      s.defaultName = n;
-    }
+    assignNames(sites.filter(opts.nameOnly || (() => true)), new Set(usedNames));
     return { sites, parseErrors: sf.parseDiagnostics ? sf.parseDiagnostics.length : 0, usedNames: [...usedNames] };
   }
 
@@ -1140,6 +1292,7 @@
     else if (generic) site.castTo = tag;
     // ファイルを読み込んだ時点で作られる要素は、定義がその文より前に要る
     if (runsAtLoad(attr)) site.hostStart = hostStatementStart(attr, sf);
+    site.nameHints = nameHints(attr, opening, element, sf);
 
     site.errors = ctx.errors;
     site.replaced = ctx.replaced;
@@ -1196,7 +1349,8 @@
         for (const r of site.tagRanges) edits.push({ ...r, text: use });
         edits.push({ ...site.attrRange, text: site.dynamic ? dynamicAttrs(site, use).map((a) => site.attrLead + a).join("") : "" });
         if (site.dropComponentAttr) edits.push({ ...site.dropComponentAttr, text: "" });
-        if (use === name) defs.push({ name, text: definitionText(site, name), at: null });
+        // 中身が同じ定義は、解析の時点で同じ名前になっている。定義は1つだけ書く
+        if (use === name && !defs.some((d) => d.name === name)) defs.push({ name, text: definitionText(site, name), at: null });
         if (!sameDefs.has(body)) sameDefs.set(body, name);
         if (site.hostStart != null) {
           const def = defs.find((d) => d.name === use);

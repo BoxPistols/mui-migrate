@@ -16,13 +16,13 @@ export const Legend = ({ items }: { items: string[] }) => (
     }}
   >
     {items.map((i) => (
-      <LegendContainer key={i}>
+      <LegendItemContainer key={i}>
         {i}
-      </LegendContainer>
+      </LegendItemContainer>
     ))}
   </Stack>
 );
 
-const LegendContainer = styled('div')(({ theme }) => ({
+const LegendItemContainer = styled('div')(({ theme }) => ({
   marginTop: theme.spacing(1), /* 上だけ */
 }));
