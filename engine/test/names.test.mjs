@@ -16,6 +16,11 @@ test("名前に番号を付けない", () => {
   for (const n of names(src)) assert.doesNotMatch(n, /\d/);
 });
 
+test("元の名前にある数字は残し、変換する", () => {
+  const sites = engine.analyze("import Grid2 from '@mui/material/Grid2';\nexport function TaskList() { return <><Grid2 sx={{ p: 1 }} /><Grid2 sx={{ p: 1, color: 'text.secondary' }} /></>; }", {}).sites;
+  assert.deepEqual(sites.map((s) => [s.defaultName, s.status === "skip"]), [["TaskListGrid2", false], ["TaskListMutedGrid2", false]]);
+});
+
 test("部品の名前の末尾の、何を描くかを伝えない語は外す", () => {
   assert.deepEqual(names("export function TaskSummaryContent() { return <Typography variant=\"h6\" sx={{ mb: 1 }} />; }"), ["TaskSummaryHeading"]);
   // 1語だけなら残す

@@ -292,7 +292,8 @@
       const own = STYLE_WORDS.filter(([re]) => re.test(key)).map(([, w]) => w);
       if (s.nameHints.child && s.nameHints.child !== role) own.push(`${pascal(s.nameHints.child)}`);
       const others = named.get(base) || [];
-      const fits = (n) => /^[A-Z][A-Za-z]*$/.test(n) && !taken.has(n);
+      // 数字は元の名前にあるもの（Grid2、Looks3Icon）だけで、こちらからは足さない
+      const fits = (n) => /^[A-Z][A-Za-z0-9]*$/.test(n) && !taken.has(n);
       const qualified = (qs) => joinName(comp, item, ...qs, role);
       let name = fits(base) ? base : null;
       // 名前が重なったら、同じ系統のほかの定義に無い見た目の違いを足す。番号は使わない
