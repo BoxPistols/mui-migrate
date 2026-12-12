@@ -69,7 +69,16 @@ async function shoot(browser, dir, id, { mutate = false, wait = 700 } = {}) {
     await ctx.addInitScript(() => {
       const T = new Date("2026-01-15T10:00:00+09:00").getTime();
       const D = Date;
-      globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } };
+      // newを付けないDate()は文字列を返すので、関数のまま差し替える
+      function FixedDate(...a) {
+        if (!new.target) return new D(T).toString();
+        return new D(...(a.length ? a : [T]));
+      }
+      FixedDate.prototype = D.prototype;
+      FixedDate.now = () => T;
+      FixedDate.parse = D.parse;
+      FixedDate.UTC = D.UTC;
+      globalThis.Date = FixedDate;
       let s = 1;
       Math.random = () => ((s = (s * 16807) % 2147483647) / 2147483647);
     });
@@ -85,7 +94,13 @@ async function shoot(browser, dir, id, { mutate = false, wait = 700 } = {}) {
     await page.goto(`${HOST}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`, { waitUntil: "load" });
     await page.waitForSelector("#storybook-root > *, #root > *", { timeout: 15000 }).catch(() => {});
     await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}" });
-    if (mutate) await page.addStyleTag({ content: "#storybook-root > *, #root > * { padding-top: 1px !important; }" });
+    // 描画で例外が出たストーリーは、Storybookのエラーの画面になる。一致として数えない
+    if (await page.evaluate(() => document.body.classList.contains("sb-show-errordisplay"))) throw new Error("描画でエラーが出ました");
+    // 今の値に1pxを足す（既に1pxの要素でも値が変わるように）
+    if (mutate) await page.evaluate(() => {
+      const el = document.querySelector("#storybook-root > *, #root > *");
+      if (el) el.style.setProperty("padding-top", `${parseFloat(getComputedStyle(el).paddingTop) + 1}px`, "important");
+    });
     await page.waitForTimeout(wait);
     const png = await page.screenshot({ fullPage: true });
     const styles = await page.evaluate(() => [...document.querySelectorAll("#storybook-root *, #root *")].filter((el) => !el.closest("canvas")).map((el) => {
@@ -103,10 +118,16 @@ async function shoot(browser, dir, id, { mutate = false, wait = 700 } = {}) {
 
 // beforeとafterはbuild-storybookの出力のフォルダ。結果と、違ったストーリーの画像をoutDirに書く
 export async function compareStorybooks({ chromium, before, after, outDir, only, workers = 4, onProgress = () => {} }) {
-  const ids = storyIds(before).filter((id) => !only || id.includes(only));
-  const browser = await chromium.launch();
-  const result = { stories: ids.length, compared: 0, elements: 0, same: [], imageDiff: [], styleDiff: [], unstable: [], failed: [], mutationDetected: null };
+  const pick = (dir) => storyIds(dir).filter((id) => !only || id.includes(only));
+  const beforeIds = pick(before);
+  const afterIds = new Set(pick(after));
+  // 両方にあるストーリーを撮って比べる。片方にしか無いストーリーは、増えた・消えたとして知らせる
+  const ids = beforeIds.filter((id) => afterIds.has(id));
+  const added = [...afterIds].filter((id) => !beforeIds.includes(id));
+  const removed = beforeIds.filter((id) => !afterIds.has(id));
   fs.mkdirSync(outDir, { recursive: true });
+  const result = { stories: ids.length, compared: 0, elements: 0, same: [], imageDiff: [], styleDiff: [], unstable: [], failed: [], added, removed, mutationDetected: null };
+  const browser = await chromium.launch();
   const queue = [...ids];
   let done = 0;
   async function worker() {

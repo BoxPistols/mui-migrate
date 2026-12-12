@@ -10,10 +10,18 @@ const ts = createRequire(import.meta.url)("typescript");
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "fixtures", "upgrade");
 const count = Object.fromEntries(countUpgrade(ts, DIR).rows.map((r) => [r.kind, r.count]));
 
+test("namespace importの部品、式の中の文字、CSSのクラス名も数える", () => {
+  // Extra.tsx: <Mui.Box mt>と<Typography color={"text.secondary"}>。color={"textSecondary"}は色になるので数えない
+  assert.equal(count["System props（Box）"], 2);
+  assert.equal(count["System props（Typography）"], 2);
+  assert.equal(count["値が式で決まらないcolor（Typography。色の名前なら残り、それ以外はSystem props）"], 1);
+  assert.equal(count["Gridのdirection（columnは消えた）"], 1); // rowは数えない
+  assert.equal(count["値が式で決まらないGridのdirection（columnとcolumn-reverseなら書き換える）"], 1);
+  assert.equal(count["消えたクラス名・styleOverridesのキー（containedPrimary）"], 2); // Sample.tsxとstyles.css
+});
+
 test("System propsを、部品自身のpropと色として受け付ける値を除いて数える", () => {
-  assert.equal(count["System props（Box）"], 1); // mt
   assert.equal(count["System props（Stack）"], 1); // alignItems。directionはStack自身のprop
-  assert.equal(count["System props（Typography）"], 1); // color="text.secondary"。textSecondaryは色になる
   assert.equal(count["System props（Link）"], undefined); // Linkのcolorはv9でも当たる
 });
 
@@ -21,9 +29,8 @@ test("v9で消えたprops・アイコン・Gridの書き方・テーマのキー
   for (const k of ["Dialog.PaperProps", "Dialog.disableEscapeKeyDown", "Divider.light", "TextField.InputProps", "Typography.paragraph"]) assert.equal(count[`消えたprops（${k}）`], 1, k);
   assert.equal(count["消えたアイコン（…Outline）"], 1);
   assert.equal(count["GridLegacyの書き方（item・xs〜xl）"], 2);
-  assert.equal(count["消えたクラス名・styleOverridesのキー（containedPrimary）"], 1);
 });
 
 test("importの別名を元の部品の名前に引き直す", () => {
-  assert.equal(count["要素の数（Typography）"], 2); // Typography as T
+  assert.equal(count["要素の数（Typography）"], 5); // Sample.tsxのTypography as Tが2つと、Extra.tsxの3つ
 });

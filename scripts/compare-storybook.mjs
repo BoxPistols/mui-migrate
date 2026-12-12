@@ -25,6 +25,10 @@ for (const dir of [before, after]) {
 const root = projectDir();
 const outDir = path.resolve(valueOf("--out") ?? path.join(root, ".claude", "tmp", "storybook-compare"));
 const workers = Number(valueOf("--workers") ?? 4);
+if (!Number.isInteger(workers) || workers < 1) {
+  console.error("--workersには1以上の整数を指定してください");
+  process.exit(2);
+}
 
 let chromium;
 try {
@@ -42,7 +46,9 @@ if (process.stderr.isTTY) process.stderr.write("\n");
 if (args.includes("--json")) {
   console.log(JSON.stringify(result, null, 2));
 } else {
-  console.log(`ストーリー${result.stories}個のうち${result.compared}個（要素${result.elements}個）を比べました`);
+  console.log(`前と後の両方にあるストーリー${result.stories}個のうち${result.compared}個（要素${result.elements}個）を比べました`);
+  if (result.added.length) console.log(`  変換後にだけあるストーリー${result.added.length}個: ${result.added.slice(0, 10).join(", ")}`);
+  if (result.removed.length) console.log(`  変換後に無くなったストーリー${result.removed.length}個: ${result.removed.slice(0, 10).join(", ")}`);
   if (result.unstable.length) console.log(`  描くたびに変わるので比べなかったもの${result.unstable.length}個: ${result.unstable.slice(0, 10).join(", ")}${result.unstable.length > 10 ? "ほか" : ""}`);
   if (result.failed.length) console.log(`  撮れなかったもの${result.failed.length}個: ${result.failed.slice(0, 5).map((f) => `${f.id}（${f.error}）`).join(", ")}`);
   console.log(`  画像が違うもの${result.imageDiff.length}個${result.imageDiff.length ? `: ${result.imageDiff.slice(0, 10).join(", ")}` : ""}`);
@@ -52,5 +58,6 @@ if (args.includes("--json")) {
   console.log(`結果: ${path.join(outDir, "result.json")}${result.imageDiff.length ? `（違った画像も同じフォルダにあります）` : ""}`);
   if (result.unstable.length > result.compared / 10) console.log("描くたびに変わるものが多いときは、--workers 1で撮り直すと減ることがあります");
 }
-const differs = result.imageDiff.length || result.styleDiff.length || result.failed.length || result.mutationDetected === false;
-process.exit(differs ? 1 : 0);
+const differs = result.imageDiff.length || result.styleDiff.length || result.failed.length || result.added.length || result.removed.length || result.mutationDetected === false;
+// process.exitは標準出力を書き終える前に止めることがあるので、終了コードだけを決める
+process.exitCode = differs ? 1 : 0;

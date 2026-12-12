@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node engine/test/run.mjs && node --test engine/test/tokens.test.mjs engine/test/props.test.mjs engine/test/names.test.mjs scripts/test/scripts.test.mjs eslint-plugin/test/rules.test.mjs rules/rules.test.mjs web/test/engine-messages.test.mjs scripts/test/zenn.test.mjs scripts/test/modern.test.mjs scripts/test/storybook-compare.test.mjs scripts/test/upgrade-check.test.mjs",
+    "test": "node engine/test/run.mjs && node --test engine/test/tokens.test.mjs engine/test/props.test.mjs engine/test/names.test.mjs scripts/test/scripts.test.mjs eslint-plugin/test/rules.test.mjs rules/rules.test.mjs web/test/engine-messages.test.mjs scripts/test/zenn.test.mjs scripts/test/modern.test.mjs scripts/test/storybook-compare.test.mjs scripts/test/upgrade-check.test.mjs scripts/test/similar-propose.test.mjs",
     "test:update": "node engine/test/run.mjs --update",
     "web:build": "node web/build.mjs",
     "site:build": "node scripts/build-site.mjs",

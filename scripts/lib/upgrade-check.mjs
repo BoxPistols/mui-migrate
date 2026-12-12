@@ -60,7 +60,8 @@ function walk(dir, out = []) {
     if (e.name === "node_modules" || e.name.startsWith(".") || e.name === "dist" || e.name === "build" || e.name === "coverage") continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
-    else if (/\.(tsx|jsx|ts|js|mjs)$/.test(e.name) && !/\.d\.ts$/.test(e.name)) out.push(p);
+    // CSSは、消えたクラス名を文字で探すためだけに読む
+    else if (/\.(tsx|jsx|ts|js|mjs|css|scss)$/.test(e.name) && !/\.d\.ts$/.test(e.name)) out.push(p);
   }
   return out;
 }
@@ -72,12 +73,14 @@ function muiImports(ts, sf, add) {
     if (!ts.isImportDeclaration(st)) continue;
     const from = st.moduleSpecifier.text;
     if (!/^@mui\//.test(from)) continue;
-    if (/^@mui\/material\/GridLegacy|Unstable_Grid|^@mui\/material\/Grid2/.test(from)) add("GridLegacy・Grid2のimport", sf.fileName);
+    if (/^@mui\/material\/(?:GridLegacy|Unstable_Grid|Grid2)/.test(from)) add("GridLegacy・Grid2のimport", sf.fileName);
     const clause = st.importClause;
     if (!clause) continue;
     const sub = from.split("/")[2];
     if (clause.name && sub) map.set(clause.name.text, from.startsWith("@mui/icons-material") ? `icon:${sub}` : sub);
     const nb = clause.namedBindings;
+    // import * as Mui from '@mui/material'は、<Mui.Box>のMuiを覚えておき、要素の名前を引くときに外す
+    if (nb && ts.isNamespaceImport(nb) && !from.startsWith("@mui/icons-material")) map.set(`${nb.name.text}.*`, sub ?? "*");
     if (nb && ts.isNamedImports(nb)) for (const el of nb.elements) {
       const orig = (el.propertyName ?? el.name).text;
       if (orig === "GridLegacy" || orig === "Grid2") add("GridLegacy・Grid2のimport", sf.fileName);
@@ -85,6 +88,15 @@ function muiImports(ts, sf, add) {
     }
   }
   return map;
+}
+
+// 属性の値の文字。direction="x"とdirection={"x"}は"x"、式で決まらないものはundefined、値の無いものはnull
+function staticText(ts, init) {
+  if (!init) return null;
+  if (ts.isStringLiteral(init)) return init.text;
+  const e = ts.isJsxExpression(init) ? init.expression : null;
+  if (e && (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e))) return e.text;
+  return undefined;
 }
 
 export function countUpgrade(ts, root) {
@@ -102,7 +114,7 @@ export function countUpgrade(ts, root) {
       const m = src.match(re);
       if (m) add(`消えたクラス名・styleOverridesのキー（${k}）`, rel, m.length);
     }
-    if (!/@mui\//.test(src)) continue;
+    if (!/@mui\//.test(src) || /\.s?css$/.test(file)) continue;
     muiFileCount++;
     const kind = /\.(tsx|jsx)$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
     const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, /\.(ts|tsx)$/.test(file) ? kind : ts.ScriptKind.JSX);
@@ -113,7 +125,10 @@ export function countUpgrade(ts, root) {
     const visit = (node) => {
       if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
         const tag = node.tagName.getText(sf);
-        const comp = names.get(tag);
+        const [ns, member] = tag.split(".");
+        // <Mui.Box>（import * as Mui from '@mui/material'）と<Box>（default・named import）
+        const nsOf = member && names.get(`${ns}.*`);
+        const comp = nsOf ? (nsOf === "*" ? member : nsOf) : names.get(tag);
         if (comp && !comp.startsWith("icon:")) {
           add(`要素の数（${comp}）`, rel);
           for (const attr of node.attributes.properties) {
@@ -123,13 +138,20 @@ export function countUpgrade(ts, root) {
             if (SYSTEM_PROP_COMPONENTS.has(comp) && SYSTEM_PROPS.has(name) && !OWN_PROPS[comp]?.has(name)) {
               // Typographyのcolorは、パレットの名前とtextPrimary・textSecondary・textDisabledだけを色にする（それ以外は色が付かない）。
               // Linkのcolorは、それ以外の値もsxとして当てるので、v9でもそのまま動く（Link.js 9.6.0）
-              const v = attr.initializer && ts.isStringLiteral(attr.initializer) ? attr.initializer.text : null;
-              const keeps = name === "color" && (comp === "Link" || (comp === "Typography" && v !== null && TYPOGRAPHY_COLORS.has(v)));
-              if (!keeps) add(`System props（${comp}）`, rel);
+              const v = staticText(ts, attr.initializer);
+              if (name === "color" && comp === "Typography" && v === undefined) add("値が式で決まらないcolor（Typography。色の名前なら残り、それ以外はSystem props）", rel);
+              else {
+                const keeps = name === "color" && (comp === "Link" || (comp === "Typography" && TYPOGRAPHY_COLORS.has(v)));
+                if (!keeps) add(`System props（${comp}）`, rel);
+              }
             }
             if (REMOVED_PROPS[comp]?.includes(name)) add(`消えたprops（${comp}.${name}）`, rel);
             if (comp === "Grid" && ["item", "xs", "sm", "md", "lg", "xl"].includes(name)) add("GridLegacyの書き方（item・xs〜xl）", rel);
-            if (comp === "Grid" && name === "direction") add("Gridのdirection（columnは消えた）", rel);
+            if (comp === "Grid" && name === "direction") {
+              const v = staticText(ts, attr.initializer);
+              if (v === undefined) add("値が式で決まらないGridのdirection（columnとcolumn-reverseなら書き換える）", rel);
+              else if (v === "column" || v === "column-reverse") add("Gridのdirection（columnは消えた）", rel);
+            }
           }
         }
       }
