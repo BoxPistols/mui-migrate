@@ -24,7 +24,7 @@ Nothing is published to the npm registry. Everything is distributed from this Gi
 - [Conversion rules](#conversion-rules)
 - [Limitations](#limitations)
 - [Development](#development)
-- [Publishing this repository](#publishing-this-repository)
+- [Releasing](#releasing)
 
 ## What it does
 
