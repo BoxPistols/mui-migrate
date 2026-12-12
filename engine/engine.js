@@ -162,6 +162,11 @@
     [/^\s*(?:height|minHeight):/m, "Tall"], [/^\s*overflow(?:X|Y)?: '(?:auto|scroll)'/m, "Scrollable"], [/^\s*boxShadow:/m, "Raised"],
   ];
 
+  // 部品の名前の末尾にあっても、何を描くかを伝えない語。定義の名前の頭に使うときは外す（ContrastRatiosShowcase → ContrastRatios）
+  const GENERIC_TAIL = new Set(["Content", "Showcase", "Overview", "Page", "View", "Screen", "Wrapper", "Component", "Demo", "Example", "Story", "Stories"]);
+  // アイコンの書体の違い。役目の名前には要らない（CheckCircleOutlineIcon → CheckCircleIcon）
+  const ICON_STYLE = /(?:Outlined|Outline|Rounded|Sharp|TwoTone)(?=Icon$)/;
+
   const pascal = (s) => String(s).replace(/[^A-Za-z0-9]+(.)/g, (_, c) => c.toUpperCase()).replace(/[^A-Za-z0-9]/g, "").replace(/^./, (c) => c.toUpperCase());
   function singular(w) {
     if (/ies$/i.test(w)) return w.slice(0, -3) + "y";
@@ -221,12 +226,22 @@
       if (h.textOnly) return "Text";
       return "Container";
     }
-    return pascal(last);
+    return pascal(last).replace(ICON_STYLE, "");
   }
 
   function prefixOf(component) {
     if (!component || !/^[A-Z]/.test(component)) return "Styled";
-    return component;
+    const w = words(component);
+    while (w.length > 1 && GENERIC_TAIL.has(w[w.length - 1])) w.pop();
+    return w.join("");
+  }
+
+  // 項目の名前から、頭の名前にすでにある語を除く（TouchTargets ＋ TouchTargetSpec → Spec）
+  function itemOf(item, prefix) {
+    if (!item) return null;
+    const have = new Set(words(prefix).map((w) => singular(w).toLowerCase()));
+    const rest = words(item).filter((w) => !have.has(singular(w).toLowerCase()));
+    return rest.length ? rest.join("") : null;
   }
 
   // 前の語の末尾と後ろの語の先頭が同じなら、重ねずにつなぐ（TaskList + ListItem → TaskListItem）
@@ -271,7 +286,7 @@
       const role = roleOf(s);
       // 繰り返しの中の要素には、項目の名前を入れる（頭の名前に含まれていれば Item）
       const roleWords = words(role);
-      let item = s.loopDepth > 0 ? (s.nameHints.item && !comp.includes(s.nameHints.item) ? s.nameHints.item : "Item") : null;
+      let item = s.loopDepth > 0 ? itemOf(s.nameHints.item, comp) || "Item" : null;
       if (item && roleWords.includes(item)) item = null; // ListItemButton などは、役目の名前が項目であることを示している
       const base = joinName(comp, item, role);
       const own = STYLE_WORDS.filter(([re]) => re.test(key)).map(([, w]) => w);
