@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { RECIPES, DEFAULTS, toSource } from "../modern/recipes.mjs";
+import { t } from "./lib/lang.mjs";
 
 const args = process.argv.slice(2);
 const has = (flag) => args.includes(flag);
@@ -32,7 +33,7 @@ const atLeast = (v, major, minor) => v && (v.major > major || (v.major === major
 
 function main() {
   if (has("--list")) {
-    for (const r of RECIPES) console.log(`${r.id.padEnd(8)} ${r.title}\n         ${r.complaint}`);
+    for (const r of RECIPES) console.log(`${r.id.padEnd(8)} ${t(r.title, r.titleEn)}\n         ${t(r.complaint, r.complaintEn)}`);
     return;
   }
   const version = muiVersion();
@@ -42,7 +43,7 @@ function main() {
   // テーマの motion.reducedMotion は v9.1 から。バージョンが分からないときは書かない
   const reducedMotion = Boolean(atLeast(version, 9, 1));
   if (density === "enhance" && version && !atLeast(version, 9, 6)) {
-    console.error(`--density enhance は @mui/material 9.6 以降で使えます（入っているのは ${version.major}.${version.minor}）。--density props を使ってください`);
+    console.error(t(`--density enhance は @mui/material 9.6 以降で使えます（入っているのは ${version.major}.${version.minor}）。--density props を使ってください`, `--density enhance needs @mui/material 9.6 or later (installed: ${version.major}.${version.minor}). Use --density props`));
     process.exit(1);
   }
   let source;
@@ -63,18 +64,18 @@ function main() {
   if (!out) return void process.stdout.write(source);
   const file = path.resolve(out);
   if (fs.existsSync(file) && !has("--force")) {
-    console.error(`${out} はすでにあります。上書きするときは --force を付けてください`);
+    console.error(t(`${out} はすでにあります。上書きするときは --force を付けてください`, `${out} already exists. Pass --force to overwrite it`));
     process.exit(1);
   }
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, source);
-  console.log(`テーマの設定を書きました: ${out}
-使い方: 自分のテーマの設定を渡して、テーマを作る
+  console.log(`${t(`テーマの設定を書きました: ${out}`, `Wrote the theme file: ${out}`)}
+${t("使い方: 自分のテーマの設定を渡して、テーマを作る", "Usage: pass your own theme options to create the theme")}
 
   import { createModernTheme } from './${path.basename(out).replace(/\.tsx?$/, "")}';
   const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
 
-画面のコードに elevation や size を直接書いている箇所は、テーマより優先されます。次のように探せます
+${t("画面のコードに elevation や size を直接書いている箇所は、テーマより優先されます。次のように探せます", "Places that set elevation or size directly in the JSX take priority over the theme. Find them with")}
 
   grep -rnE 'elevation=\\{|size="(medium|large)"|variant="(filled|standard)"|disableElevation=\\{false\\}|disableRipple=\\{false\\}|shrink' src`);
 }

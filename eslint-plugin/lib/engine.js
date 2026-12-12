@@ -65,6 +65,9 @@ function sharedConfig(cwd) {
   return sharedConfigs.get(cwd);
 }
 
+// 指摘の文を英語にするか。環境変数 MUI_MIGRATE_LANG が設定の lang より優先する（CLIと同じ）
+export const englishFor = (cwd) => (process.env.MUI_MIGRATE_LANG ?? sharedConfig(cwd).lang) === "en";
+
 // common（#fff / #000 を common.white / common.black にする）は、テーマで palette.common を変えていると色が変わるので、
 // 明示されたときだけ有効にする
 export const tokensFor = (cwd, option) => ({ common: false, ...(option ?? sharedConfig(cwd).tokens) });

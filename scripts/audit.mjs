@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadConfig, projectDir } from "./lib/config.mjs";
 import { auditDir } from "./lib/audit.mjs";
+import { t } from "./lib/lang.mjs";
 
 const cfg = loadConfig();
 const asJson = process.argv.includes("--json");
@@ -19,10 +20,12 @@ if (asJson) {
   process.exit(0);
 }
 const count = (p) => result.sites.filter((s) => s.priority === p).length;
-console.log(`sx: ${result.sites.length} か所（${new Set(result.sites.map((s) => s.file)).size} ファイル） HIGH ${count("HIGH")} / MEDIUM ${count("MEDIUM")} / LOW ${count("LOW")}`);
-console.log(`直書きの色 ${result.rawColors.length} / 直書きの長さ ${result.rawLengths.length}`);
-console.log(`詳細: ${outPath}\n`);
-console.log("| 優先度 | 場所 | 要素 | ループ | キー数 | 直書き |\n|---|---|---|---|---|---|");
+const files = new Set(result.sites.map((s) => s.file)).size;
+const levels = `HIGH ${count("HIGH")} / MEDIUM ${count("MEDIUM")} / LOW ${count("LOW")}`;
+console.log(t(`sx: ${result.sites.length} か所（${files} ファイル） ${levels}`, `sx: ${result.sites.length} places (${files} files) ${levels}`));
+console.log(t(`直書きの色 ${result.rawColors.length} / 直書きの長さ ${result.rawLengths.length}`, `Hard-coded colours ${result.rawColors.length} / hard-coded lengths ${result.rawLengths.length}`));
+console.log(t(`詳細: ${outPath}\n`, `Details: ${outPath}\n`));
+console.log(t("| 優先度 | 場所 | 要素 | ループ | キー数 | 直書き |", "| Priority | Place | Element | Loop depth | Keys | Hard-coded |") + "\n|---|---|---|---|---|---|");
 for (const s of result.sites.slice(0, 30)) {
   console.log(`| ${s.priority} | ${s.file}:${s.line} | ${s.element} | ${s.loopDepth} | ${s.keyCount} | ${s.rawCount} |`);
 }

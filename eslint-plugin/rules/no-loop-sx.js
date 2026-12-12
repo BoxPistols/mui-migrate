@@ -1,6 +1,6 @@
 // .map() / .flatMap() のコールバック内にある sx を検知する。件数ぶんスタイル計算が走るため styled にする。
 // 自動修正は engine の変換をそのまま使う（CLI の convert と同じ結果になる）。
-import { engineFor, tokensFor, useVarsFor, dynamicPropsFor, serverComponentsFor, TOKENS_SCHEMA } from "../lib/engine.js";
+import { engineFor, tokensFor, useVarsFor, dynamicPropsFor, serverComponentsFor, englishFor, TOKENS_SCHEMA } from "../lib/engine.js";
 
 const LOOP_METHODS = new Set(["map", "flatMap"]);
 
@@ -39,6 +39,8 @@ export default {
     messages: {
       loopSx: "繰り返し描画される <{{tag}}> に sx があります。styled にしてください（件数ぶんスタイル計算が走ります）",
       convertFile: "このファイルの繰り返し描画の sx を styled にする",
+      loopSxEn: "<{{tag}}> is rendered in a loop with sx. Use styled instead (styles are computed once per item)",
+      convertFileEn: "Convert the loop sx in this file to styled",
     },
   },
   create(context) {
@@ -46,6 +48,7 @@ export default {
     const option = context.options[0] ?? {};
     const mode = option.fix ?? "auto";
     const cwd = context.cwd ?? process.cwd();
+    const english = englishFor(cwd);
 
     // styled への変換は import と定義の追加を伴うので、1か所ずつではなくファイル全体を1回で直す。
     // 変換できる箇所の最初の報告にだけ修正を付ける（複数の報告に付けると、同じ範囲の修正として1つしか当たらない）
@@ -96,11 +99,11 @@ export default {
         if (!inLoop) return;
         const opening = node.parent;
         const tag = sourceCode.getText(opening.name);
-        const report = { node, messageId: "loopSx", data: { tag } };
+        const report = { node, messageId: english ? "loopSxEn" : "loopSx", data: { tag } };
         const converted = conversion();
         if (converted && converted.starts.has(node.range[0])) {
           const fix = (fixer) => fixer.replaceTextRange(converted.range, converted.text);
-          if (mode === "suggest") report.suggest = [{ messageId: "convertFile", fix }];
+          if (mode === "suggest") report.suggest = [{ messageId: english ? "convertFileEn" : "convertFile", fix }];
           else if (!attached) {
             attached = true;
             report.fix = fix;

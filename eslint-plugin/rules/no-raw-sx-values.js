@@ -1,6 +1,6 @@
 // sx の中の直書きの色（#hex, rgb(), hsl()）と長さ（px / rem / em）を検知する。
 // 見た目を変えずにテーマの値へ置き換えられるものだけを自動で直す（common.white / common.black と、tokens に書かれた対応）。
-import { engineFor, tokensFor, TOKENS_SCHEMA } from "../lib/engine.js";
+import { engineFor, tokensFor, englishFor, TOKENS_SCHEMA } from "../lib/engine.js";
 
 const RAW_COLOR = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
 const RAW_LENGTH = /^-?\d+(\.\d+)?(px|rem|em)$/;
@@ -24,12 +24,15 @@ export default {
     messages: {
       rawColor: "{{key}}: '{{value}}' は直書きの色です。テーマの値（theme.vars.palette.*）にしてください",
       rawLength: "{{key}}: '{{value}}' は直書きの長さです。theme.spacing() などにしてください",
+      rawColorEn: "{{key}}: '{{value}}' is a hard-coded colour. Use a theme value (theme.vars.palette.*)",
+      rawLengthEn: "{{key}}: '{{value}}' is a hard-coded length. Use theme.spacing() or another theme value",
     },
   },
   create(context) {
     const sourceCode = context.sourceCode ?? context.getSourceCode();
     const option = context.options[0] ?? {};
     const cwd = context.cwd ?? process.cwd();
+    const english = englishFor(cwd);
 
     // 置き換え先は engine が決める（CLI の convert と同じ結果になる）。決まらない値は検知だけ
     function replacement(key, node) {
@@ -64,7 +67,7 @@ export default {
         const messageId = RAW_COLOR.test(v.value) ? "rawColor" : RAW_LENGTH.test(v.value) ? "rawLength" : null;
         if (!messageId) continue;
         const text = replacement(name, v);
-        context.report({ node: v, messageId, data: { key, value: v.value }, fix: text === null ? null : (fixer) => fixer.replaceText(v, text) });
+        context.report({ node: v, messageId: english ? `${messageId}En` : messageId, data: { key, value: v.value }, fix: text === null ? null : (fixer) => fixer.replaceText(v, text) });
       }
     }
     function fromExpr(expr) {

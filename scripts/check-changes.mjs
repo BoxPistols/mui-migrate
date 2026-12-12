@@ -5,7 +5,8 @@
 //   node scripts/check-changes.mjs --range origin/main   基準ブランチからの変更（CI 用）
 //   --json を付けると結果を JSON で出す（/mui-migrate:sx-fix が使う。終了コードは常に 0）
 // 終了コード: モードが new / touched で違反があれば 1。off / warn では常に 0
-import { loadConfig, projectDir, MODE_LABELS } from "./lib/config.mjs";
+import { loadConfig, projectDir, MODE_LABELS, MODE_LABELS_EN } from "./lib/config.mjs";
+import { t } from "./lib/lang.mjs";
 import { changedFiles } from "./lib/diff.mjs";
 import { checkFile, formatViolations } from "./lib/check.mjs";
 
@@ -30,13 +31,13 @@ if (withViolations.length === 0) process.exit(0);
 
 const total = withViolations.reduce((n, r) => n + r.violations.length, 0);
 const lines = [
-  `[sx] 変更した行に ${total} 件の指摘があります（モード: ${MODE_LABELS[cfg.mode]}）`,
+  t(`[sx] 変更した行に ${total} 件の指摘があります（モード: ${MODE_LABELS[cfg.mode]}）`, `[sx] ${total} problem(s) in the changed lines (mode: ${MODE_LABELS_EN[cfg.mode]})`),
   ...withViolations.map(formatViolations),
   "",
-  "Claude Code で /mui-migrate:sx-fix を実行すると、変更した行の範囲だけを直せます。",
+  t("Claude Code で /mui-migrate:sx-fix を実行すると、変更した行の範囲だけを直せます。", "Run /mui-migrate:sx-fix in Claude Code to fix only the changed lines, or npx mui-migrate convert <file> to see what can be converted."),
 ];
 if (withViolations.some((r) => !r.lintAvailable)) {
-  lines.push("（リンターを呼べなかったため、直書きの検知は簡易版で行いました）");
+  lines.push(t("（リンターを呼べなかったため、直書きの検知は簡易版で行いました）", "(The linter could not be run, so hard-coded values were detected with the built-in check)"));
 }
 
 if (cfg.mode === "warn") {
