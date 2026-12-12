@@ -707,6 +707,8 @@ const BENCH_PAIRS = (): { a: string; b: string; after: string; label: string; no
 
 // 変換前を基準にした変化。中央の半分の範囲が重なるときは、ばらつきの内として色を付けない
 function benchChange(before: BenchStat, after: BenchStat) {
+  // 測定が途中で止まった結果などで基準が0のときは、割合を出さない
+  if (!(before.median > 0)) return { tone: 'same', mark: '–', text: t('比べられません', 'Not comparable') };
   const ratio = (after.median - before.median) / before.median;
   const pct = Math.abs(ratio * 100).toFixed(0);
   const overlaps = after.p25 <= before.p75 && before.p25 <= after.p75;
@@ -732,7 +734,7 @@ function BenchView() {
     <td className={`bench-${side}`}>
       <span className="bench-value">{s.median.toFixed(1)}ms</span>
       <span className="bench-bar" aria-hidden="true">
-        <span style={{ width: `${(s.median / scale) * 100}%` }} />
+        <span style={{ width: `${scale > 0 ? (s.median / scale) * 100 : 0}%` }} />
       </span>
       <span className="iqr">{t(`${s.p25.toFixed(1)}〜${s.p75.toFixed(1)}`, `${s.p25.toFixed(1)}–${s.p75.toFixed(1)}`)}</span>
     </td>
