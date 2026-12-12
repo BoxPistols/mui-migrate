@@ -143,7 +143,7 @@ export default function PlainCssPriority() {
 }
 ```
 
-注：styled-componentsを使っていて、`StyleSheetManager`に独自の`target`を指定している場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。どう実装するかを知りたい場合は、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/-/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.js)の実装を参照してください。
+注：styled-componentsを使っていて、`StyleSheetManager`に独自の`target`を指定している場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。どう実装するかを知りたい場合は、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.ts)の実装を参照してください。
 
 ### 内側の要素（Deeper elements）
 
@@ -321,7 +321,7 @@ export default function GlobalCssPriority() {
 }
 ```
 
-注：styled-componentsを使っていて、`StyleSheetManager`に独自の`target`を指定している場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。どう実装するかを知りたい場合は、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/-/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.js)の実装を参照してください。
+注：styled-componentsを使っていて、`StyleSheetManager`に独自の`target`を指定している場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。どう実装するかを知りたい場合は、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.ts)の実装を参照してください。
 
 ### 内側の要素（Deeper elements）
 
@@ -767,7 +767,7 @@ export default function CssModulesPriority() {
 }
 ```
 
-注：styled-componentsで`StyleSheetManager`と独自の`target`を使っている場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。例として、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/-/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.js)の実装を参照してください。
+注：styled-componentsで`StyleSheetManager`と独自の`target`を使っている場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。例として、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.ts)の実装を参照してください。
 
 ### 内側の要素（Deeper elements）
 
@@ -1036,7 +1036,7 @@ export default function PlainCssPriority() {
 }
 ```
 
-注：styled-componentsを使っていて、`StyleSheetManager`に独自の`target`を指定している場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。どう実装するかを知りたい場合は、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/-/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.js)の実装を参照してください。
+注：styled-componentsを使っていて、`StyleSheetManager`に独自の`target`を指定している場合は、そのtargetがHTMLの`<head>`の最初の要素になるようにしてください。どう実装するかを知りたい場合は、`@mui/styled-engine-sc`パッケージにある[`StyledEngineProvider`](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-styled-engine-sc/src/StyledEngineProvider/StyledEngineProvider.ts)の実装を参照してください。
 
 5. `Portal`に関わる要素の差し込み先のコンテナーを変え、手順3でTailwindの設定の`important`のオプションに使った、アプリのメインのラッパーの下に差し込まれるようにします。
 
