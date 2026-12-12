@@ -39,15 +39,30 @@ function tagName(ts, node) {
   return node.tagName.getText();
 }
 
+// ファイルのimportから、名前 → どこから何を読んだか（共通の部品の案にimportを書くため）
+function importsOf(ts, sf) {
+  const map = new Map();
+  for (const st of sf.statements) {
+    if (!ts.isImportDeclaration(st) || !st.importClause || st.importClause.isTypeOnly) continue;
+    const from = st.moduleSpecifier.text;
+    if (st.importClause.name) map.set(st.importClause.name.text, { from, imported: "default" });
+    const nb = st.importClause.namedBindings;
+    if (nb && ts.isNamedImports(nb)) for (const el of nb.elements) map.set(el.name.text, { from, imported: (el.propertyName ?? el.name).text });
+  }
+  return map;
+}
+
 /** 1ファイルの中の、比べられる指定を集める */
 export function collectStyles(ts, file, src = fs.readFileSync(file, "utf8")) {
   const kind = file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
   const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, kind);
   const out = [];
+  const imports = importsOf(ts, sf);
   const push = (node, element, how, obj) => {
     const text = objectOf(ts, obj);
     if (text === null || obj.properties.length < MIN_KEYS) return;
-    out.push({ file, line: sf.getLineAndCharacterOfPosition(node.getStart()).line + 1, element, how, style: text });
+    const source = imports.get(element.split(".")[0]) ?? null;
+    out.push({ file, line: sf.getLineAndCharacterOfPosition(node.getStart()).line + 1, element, how, style: text, source });
   };
   const visit = (node) => {
     if (ts.isJsxAttribute(node) && node.name.getText() === "sx" && node.initializer && ts.isJsxExpression(node.initializer)
@@ -72,8 +87,9 @@ export function findSimilar(ts, root) {
   const groups = new Map();
   for (const file of walk(root)) {
     for (const s of collectStyles(ts, file)) {
-      const id = `${s.element}\u0000${s.style}`;
-      const g = groups.get(id) ?? { element: s.element, style: s.style, places: [] };
+      // sxの数（p: 2はtheme.spacing(2)）とstyledの数（px）は、同じ文字でも見た目が違うので分ける
+      const id = `${s.element}\u0000${s.how}\u0000${s.style}`;
+      const g = groups.get(id) ?? { element: s.element, how: s.how, style: s.style, source: s.source, places: [] };
       g.places.push({ file: s.file, line: s.line, how: s.how });
       groups.set(id, g);
     }
@@ -81,4 +97,49 @@ export function findSimilar(ts, root) {
   return [...groups.values()]
     .filter((g) => new Set(g.places.map((p) => p.file)).size >= 2)
     .sort((a, b) => b.places.length - a.places.length || a.element.localeCompare(b.element));
+}
+
+// MUIの部品のうち、共通の部品の名前にそのまま使うとimportとぶつかるもの
+const TAKEN = new Set(["Box", "Container", "Grid", "Stack", "Paper", "Card", "List", "ListItem", "Divider", "Link", "Typography", "Button", "Chip", "Avatar", "Badge", "Toolbar"]);
+
+/**
+ * 候補の組から、共通の部品の案を作る。変換はengineに任せ（sxの変換と同じ書き方と名前になる）、
+ * ファイルは書き換えない。返すのは、共通の場所に置くコードと、どの組がどの名前になったか
+ */
+export function proposeShared(engine, groups) {
+  const usable = groups.filter((g) => g.how === "sx" && (/^[a-z][a-z0-9]*$/.test(g.element) || g.source));
+  const imports = new Map([["Box", 'import Box from "@mui/material/Box";']]);
+  const lines = usable.map((g) => {
+    if (/^[a-z]/.test(g.element)) return `<Box component="${g.element}" sx={${g.style}} />`;
+    const local = g.element.split(".")[0];
+    const { from, imported } = g.source;
+    if (!imports.has(local)) imports.set(local, imported === "default" ? `import ${local} from "${from}";` : `import { ${imported === local ? local : `${imported} as ${local}`} } from "${from}";`);
+    return `<${g.element} sx={${g.style}} />`;
+  });
+  if (!lines.length) return { code: "", items: [], skipped: groups };
+  const head = [...imports.values()];
+  const src = `${head.join("\n")}\nexport function Shared() {\n  return <>\n${lines.map((l) => `    ${l}`).join("\n")}\n  </>;\n}\n`;
+  const r = engine.migrate(src, { scope: "all", dedupe: false, useVars: "fallback", typescript: true });
+  const first = head.length + 3; // 1つめの要素の行（importの後に、関数の行とreturnの行がある）
+  const byLine = new Map(r.steps.filter((st) => st.kind === "styled").map((st) => [st.line, st.name]));
+  const rename = (n) => {
+    const short = n.replace(/^Shared/, "");
+    return short && !TAKEN.has(short) && !imports.has(short) ? short : n;
+  };
+  const items = [];
+  const skipped = groups.filter((g) => !usable.includes(g) && g.how !== "styled");
+  const renames = [];
+  usable.forEach((g, i) => {
+    const name = byLine.get(first + i);
+    if (!name) return skipped.push(g);
+    items.push({ ...g, name: rename(name) });
+    renames.push([name, rename(name)]);
+  });
+  // engineが書いた定義だけを取り出し、名前を短くする。使う側のShared() は捨てる
+  const body = r.code.slice(r.code.indexOf("\n}\n", r.code.indexOf("export function Shared")) + 3).trim();
+  let defs = body;
+  for (const [from, to] of renames) defs = defs.replace(new RegExp(`\\b${from}\\b`, "g"), to);
+  const usedImports = head.filter((line) => new RegExp(`\\b${line.match(/import (?:\{ (?:\w+ as )?)?(\w+)/)[1]}\\b`).test(defs));
+  const code = [...usedImports, "import { styled } from '@mui/material/styles';", "", ...defs.split(/\n(?=const )/).map((d) => `export ${d.trim()}\n`)].join("\n");
+  return { code, items, skipped };
 }

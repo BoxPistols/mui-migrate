@@ -4,6 +4,8 @@
 //   mui-migrate convert <file...> [--write]       変換結果を差分で表示する。--write でファイルを書き換える
 //   mui-migrate check [--staged | --range <ref>]  変更した行だけを検査する（pre-commit / CI 用）
 //   mui-migrate init                              対象のプロジェクトに設定を作り、残りの手順を表示する
+//   mui-migrate upgrade-check [dir]               MUIをv9へ上げるときに書き換えが要る箇所を種類ごとに数える（scripts/upgrade-check.mjs）
+//   mui-migrate compare-storybook <前> <後>       変換の前と後に組み立てたStorybookを全ストーリーで撮って比べる（scripts/compare-storybook.mjs）
 //   mui-migrate modernize [--out <file>]          影・リップル・大きさなどを今の画面向けに寄せるテーマの設定を作る（scripts/modernize.mjs）
 //   オプション: --vars（theme.vars.palette を使う） --no-vars（theme.palette を使う）
 //               どちらも付けなければ設定の useVars（既定は (theme.vars || theme).palette。どのテーマでも動く）
@@ -240,7 +242,9 @@ else if (cmd === "convert") convert(positional);
 else if (cmd === "check") delegate("check-changes.mjs");
 else if (cmd === "init") init();
 else if (cmd === "modernize") delegate("modernize.mjs");
+else if (cmd === "upgrade-check") delegate("upgrade-check.mjs");
+else if (cmd === "compare-storybook") delegate("compare-storybook.mjs");
 else {
-  console.log(`${t("使い方", "Usage")}: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | similar [dir] | convert <file...> [--write] [--all] [--props] [--vars | --no-vars] [--after-imports] [--lang en] | check [--staged | --range <ref>]`);
+  console.log(`${t("使い方", "Usage")}: mui-migrate init | modernize [--out <file>] [--list] | audit [dir] | similar [dir] [--propose [--out <file>]] | convert <file...> [--write] [--all] [--props] [--vars | --no-vars] [--after-imports] [--lang en] | check [--staged | --range <ref>] | upgrade-check [dir] [--files] [--json] | compare-storybook <before> <after> [--out <dir>] [--only <text>]`);
   process.exit(cmd ? 1 : 0);
 }
