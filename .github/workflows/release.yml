@@ -16,7 +16,8 @@ jobs:
       - run: npm ci
       - run: npm test
       # ESLint プラグインを tarball にして Release に添付する（npm には出さない）
-      - run: cd eslint-plugin && npm pack --pack-destination ../dist
+      # npm pack は置き場所のフォルダを作らないので、先に作る
+      - run: mkdir -p dist && cd eslint-plugin && npm pack --pack-destination ../dist
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*.tgz
