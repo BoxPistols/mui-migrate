@@ -2,6 +2,10 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
+- Conversion walkthrough and benchmarks: https://mui-migrate.netlify.app/
+- Browser-based converter: https://mui-migrate.netlify.app/converter/
+- Companion book, MUI Complete Manual in Japanese (Zenn): https://zenn.dev/ait?tab=books
+
 Tools for moving MUI `sx` styles to `styled` components and theme values — a Claude Code plugin, an ESLint plugin, a CLI, a GitHub Action, and a browser-based converter, all built on one conversion engine.
 
 It is designed for teams where many developers write inline `sx` and are not yet comfortable with `styled`. New code is written correctly from the start, only the lines you change are checked, and existing code is migrated file by file when you ask for it.

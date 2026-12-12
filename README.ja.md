@@ -2,6 +2,10 @@
 
 [English](README.md) | [日本語](README.ja.md)
 
+- 変換の過程と速さの測定: https://mui-migrate.netlify.app/
+- ブラウザで動く変換ツール: https://mui-migrate.netlify.app/converter/
+- 解説の本「MUI完全日本語マニュアル」（Zenn）: https://zenn.dev/ait?tab=books
+
 MUI の `sx` で書かれたスタイルを、`styled` コンポーネントとテーマの値へ移すためのツール群です。Claude Code プラグイン、ESLint プラグイン、CLI、GitHub Action、ブラウザで動く変換ツールがあり、すべて同じ変換エンジンを使います。
 
 sx をインラインで書く開発者が多く、`styled` にまだ慣れていないチームを想定しています。新しく書くコードは最初から正しい形で書き、チェックは変更した行だけにかけ、既存のコードは頼まれたときにファイル単位で移します。
