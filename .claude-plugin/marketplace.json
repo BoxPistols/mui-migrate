@@ -12,6 +12,6 @@
   ],
   "metadata": {
     "description": "Migrate MUI sx to styled components and theme values / MUI の sx を styled とテーマの値へ移す",
-    "version": "0.1.0"
+    "version": "0.2.0"
   }
 }

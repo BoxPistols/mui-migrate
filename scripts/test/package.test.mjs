@@ -1,0 +1,92 @@
+// 配布する中身（package.jsonのfiles）だけでCLIが動くことを確かめる。
+// リポジトリの中では動いても、配布に入れ忘れたファイルがあると、入れた先でだけ止まるため
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+
+const packed = (() => {
+  const r = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  return JSON.parse(r.stdout)[0].files.map((f) => f.path);
+})();
+
+// 配布する中身を、プロジェクトのnode_modulesに入れた形で並べる
+function install() {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-pkg-")));
+  const dest = path.join(dir, "node_modules", "mui-migrate");
+  for (const file of packed) {
+    fs.mkdirSync(path.dirname(path.join(dest, file)), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, file), path.join(dest, file));
+  }
+  fs.symlinkSync(path.join(ROOT, "node_modules", "typescript"), path.join(dir, "node_modules", "typescript"));
+  fs.mkdirSync(path.join(dir, "src"));
+  fs.writeFileSync(path.join(dir, "package.json"), "{}");
+  fs.writeFileSync(
+    path.join(dir, "src", "List.tsx"),
+    "import Box from '@mui/material/Box';\nexport const List = ({ items }: { items: string[] }) => <Box>{items.map((t) => <Box key={t} sx={{ p: 2 }}>{t}</Box>)}</Box>;\n",
+  );
+  const run = (...args) => spawnSync(process.execPath, [path.join(dest, PKG.bin["mui-migrate"]), ...args], { cwd: dir, encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: dir } });
+  return { dir, run };
+}
+
+test("配布する中身に、実行の入口と、そこから読むファイルがすべて入っている", () => {
+  const set = new Set(packed);
+  assert.ok(set.has(PKG.bin["mui-migrate"]), "binのファイルが配布に入っていません");
+  const missing = [];
+  for (const file of packed.filter((f) => /\.(mjs|js)$/.test(f))) {
+    const src = fs.readFileSync(path.join(ROOT, file), "utf8");
+    for (const m of src.matchAll(/^\s*(?:import|export)\b[^;]*?\bfrom\s*["'](\.\.?\/[^"']+)["']|\bimport\(\s*["'](\.\.?\/[^"']+)["']\s*\)/gm)) {
+      const target = path.posix.normalize(path.posix.join(path.posix.dirname(file), m[1] || m[2]));
+      // 書き出すコードの見本の中のimport（${…}を含む）は、このツールが読むファイルではない
+      if (target.includes("${")) continue;
+      if (!set.has(target)) missing.push(`${file} → ${target}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test("配布する中身だけで、audit・convert・modernize・upgrade-check・similarが動く", () => {
+  const { run } = install();
+  for (const args of [["audit", "src"], ["convert", "src/List.tsx"], ["modernize", "--list"], ["upgrade-check", "src"], ["similar", "src"], ["check"]]) {
+    const r = run(...args);
+    assert.equal(r.status, 0, `${args.join(" ")}: ${r.stderr}`);
+  }
+  assert.match(run("convert", "src/List.tsx").stdout, /styled\('div'\)/);
+});
+
+test("プロジェクトに入れてあるとき、initはどのマシンでも同じに書ける形で案内する", () => {
+  const { dir, run } = install();
+  const r = run("init");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /from "mui-migrate\/eslint-plugin"/);
+  assert.match(r.stdout, /npx --no mui-migrate check --staged/);
+  assert.ok(!r.stdout.includes(dir), "案内にこのマシンの絶対パスが出ています");
+  assert.equal(PKG.exports["./eslint-plugin"], "./eslint-plugin/index.js");
+});
+
+test("--versionはpackage.jsonのバージョンを出し、プラグインとESLintプラグインのバージョンもそろっている", () => {
+  const r = spawnSync(process.execPath, [path.join(ROOT, "cli/mui-migrate.mjs"), "--version"], { encoding: "utf8" });
+  assert.equal(r.stdout.trim(), PKG.version);
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
+  assert.equal(read(".claude-plugin/plugin.json").version, PKG.version);
+  assert.equal(read(".claude-plugin/marketplace.json").metadata.version, PKG.version);
+  assert.equal(read("eslint-plugin/package.json").version, PKG.version);
+});
+
+test("--helpは終了コード0で使い方を出し、知らないコマンドは終了コード1で止まる", () => {
+  const cli = (...args) => spawnSync(process.execPath, [path.join(ROOT, "cli/mui-migrate.mjs"), ...args], { encoding: "utf8" });
+  const help = cli("--help");
+  assert.equal(help.status, 0);
+  for (const name of ["init", "modernize", "audit", "convert", "check", "similar", "upgrade-check", "compare-storybook"]) assert.match(help.stdout, new RegExp(`^  ${name}\\b`, "m"));
+  assert.match(cli("--help", "--lang", "en").stdout, /^Usage: /);
+  const unknown = cli("nope");
+  assert.equal(unknown.status, 1);
+  assert.match(unknown.stderr, /知らないコマンドです: nope/);
+});

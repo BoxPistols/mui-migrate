@@ -12,7 +12,7 @@ sx をインラインで書く開発者が多く、`styled` にまだ慣れて�
 
 npm レジストリには公開しません。配布はすべてこの GitHub リポジトリから行います。
 
-> **状態: v0.1（初期のバージョン）** エンジン、CLI、ESLintのルール（`--fix`を含む）、フック、プラグインの定義はテスト済みです。`eslint --fix`、フック、`/mui-migrate:sx-fix`は、実際のMUIのリポジトリで動かして確かめました。marketplaceからの導入と、公開されているNext.jsのダッシュボードでの変換も確かめました。詳しくは [docs/status.md](docs/status.md) を見てください。
+> **状態: v0.2（初期のバージョン）** エンジン、CLI、ESLintのルール（`--fix`を含む）、フック、プラグインの定義はテスト済みです。`eslint --fix`、フック、`/mui-migrate:sx-fix`は、実際のMUIのリポジトリで動かして確かめました。marketplaceからの導入と、公開されているNext.jsのダッシュボードでの変換も確かめました。詳しくは [docs/status.md](docs/status.md) を見てください。
 
 ## 目次
 
@@ -49,9 +49,9 @@ npm レジストリには公開しません。配布はすべてこの GitHub �
 `modernize`は、アプリ全体の既定の見た目を変えるテーマのファイルを1つ作ります。部品ごとの上書きが要らなくなります。画面のコード（JSX）は書き換えません。
 
 ```bash
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --list                      # レシピの一覧
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize                             # テーマのファイルの中身を表示する（書き込まない）
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --out src/theme/modern.ts   # ファイルに書く
+npx mui-migrate modernize --list                      # レシピの一覧
+npx mui-migrate modernize                             # テーマのファイルの中身を表示する（書き込まない）
+npx mui-migrate modernize --out src/theme/modern.ts   # ファイルに書く
 ```
 
 ```ts
@@ -78,21 +78,28 @@ const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
 
 ## まず試す
 
-自分のプロジェクトを触らずに、同梱の見本コードで試せます。
+何も入れずに、自分のプロジェクトで試せます。コードは書き換えません。
+
+```bash
+npx github:BoxPistols/mui-migrate audit src              # sxを優先度つきで一覧にする
+npx github:BoxPistols/mui-migrate convert src/List.tsx   # 変換を差分で表示する
+```
+
+ふだん使うときは、プロジェクトに入れます。CLIとESLintプラグインが1つのパッケージに入っています。
+
+```bash
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/mui-migrate-0.2.0.tgz
+npx mui-migrate init      # 設定のファイルを作り、ESLintとコミット前の検査に足す行を表示する
+npx mui-migrate --help
+```
+
+パッケージは、GitHubのReleaseに付けたtarballです。ロックファイルにハッシュが記録されるので、中身が変わると検知できます。更新するときは、URLのバージョンを変えます。
+
+Claude Codeプラグインを同梱の見本コードで試すときは、リポジトリをクローンします。
 
 ```bash
 git clone https://github.com/BoxPistols/mui-migrate.git
-cd mui-migrate
-npm ci
-npm run sandbox:audit     # sandbox/src の sx を優先度付きで一覧にする
-npm run sandbox:dry-run   # 変換を差分で表示する（ファイルは変えない）
-npm run sandbox:lint      # 見本に ESLint ルールをかける
-```
-
-同じ見本で Claude Code プラグインも試せます。
-
-```bash
-cd sandbox
+cd mui-migrate/sandbox
 claude --plugin-dir ..
 ```
 
@@ -164,7 +171,8 @@ claude --plugin-dir ..
 プロジェクトのルートで実行します。プロジェクトの `typescript` を使います。対応するのは`typescript`の5系と6系です。7系（Goで書き直されたもの）はコードを読むためのAPIを持たないので、そのときはmui-migrateに同梱の`typescript`で読み、その旨を表示します。
 
 ```bash
-node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
+npx mui-migrate <コマンド>    # プロジェクトに入れたあと（「まず試す」を参照）
+npx mui-migrate --help        # コマンドの一覧
 ```
 
 | コマンド | 内容 |
@@ -189,20 +197,23 @@ node <mui-migrate の場所>/cli/mui-migrate.mjs <コマンド>
 
 ```bash
 # .husky/pre-commit
-node <mui-migrate の場所>/cli/mui-migrate.mjs check --staged
+npx mui-migrate check --staged
 ```
 
 ## ESLint プラグイン
 
-GitHub の Release に tarball として添付します。npm レジストリにはありません。
+`mui-migrate`のパッケージに入っています（[まず試す](#まず試す)を参照）。
 
-```json
-{
-  "devDependencies": {
-    "eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.1.0/eslint-plugin-mui-migrate-0.1.0.tgz"
-  }
-}
+```js
+// eslint.config.js
+import muiMigrate from "mui-migrate/eslint-plugin";
+
+export default [
+  { files: ["src/**/*.tsx"], ...muiMigrate.configs.recommended },
+];
 ```
+
+ESLintのルールだけを使うときのために、プラグインだけのtarballもReleaseに付けています。`devDependencies`に`"eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/eslint-plugin-mui-migrate-0.2.0.tgz"`を足し、`eslint-plugin-mui-migrate`からimportします。
 
 ```js
 // eslint.config.js
@@ -257,7 +268,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - uses: BoxPistols/mui-migrate/actions/check@v0.1.0
+      - uses: BoxPistols/mui-migrate/actions/check@v0.2.0
         with: { base: ${{ github.base_ref }} }
 ```
 
@@ -395,11 +406,11 @@ docs/             状態、対応の一覧、CLAUDE.md に足す数行
 
 ## リリースとデプロイ
 
-1. tagをpushしてリリースする。ESLintプラグインのtarballがReleaseに付きます
+1. `package.json`・`eslint-plugin/package.json`・`.claude-plugin/*.json`のバージョンをそろえ（そろっているかは`npm test`が検査します）、tagをpushしてリリースする。`mui-migrate`とESLintプラグインのtarballがReleaseに付きます
 
    ```bash
-   git tag v0.1.0
-   git push origin v0.1.0
+   git tag v0.2.0
+   git push origin v0.2.0
    ```
 
 2. 比較の画面とWebの変換ツールはNetlifyに手元から配置します。検査と測定の結果が手元にしか無いため、Netlify側ではビルドしません。`visual-test`で`npm run compare`と`npm run bench`を実行してから、次を実行します

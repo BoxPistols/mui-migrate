@@ -15,9 +15,13 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
+      # tagとpackage.jsonのバージョンが違うと、READMEが案内するURLにtarballが付かない
+      - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       # ESLint プラグインを tarball にして Release に添付する（npm には出さない）
       # npm pack は置き場所のフォルダを作らないので、先に作る
       - run: mkdir -p dist && cd eslint-plugin && npm pack --pack-destination ../dist
+      # CLIとESLintプラグインを1つにしたtarball（npx mui-migrateで使う）
+      - run: npm pack --pack-destination dist
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*.tgz
