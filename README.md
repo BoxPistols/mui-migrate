@@ -12,7 +12,7 @@ It is designed for teams where many developers write inline `sx` and are not yet
 
 Nothing is published to the npm registry. Everything is distributed from this GitHub repository.
 
-> **Status: v0.2 (early).** The engine, CLI, ESLint rules (including `--fix`), hooks and plugin manifests are tested, and `eslint --fix`, the hooks and `/mui-migrate:sx-fix` have been run against a real MUI repository. Installing from the marketplace and converting a public Next.js dashboard have also been tried. See [docs/status.md](docs/status.md) (Japanese).
+> **Status: v0.3 (early).** The engine, CLI, ESLint rules (including `--fix`), hooks and plugin manifests are tested, and `eslint --fix`, the hooks and `/mui-migrate:sx-fix` have been run against a real MUI repository. Installing from the marketplace and converting a public Next.js dashboard have also been tried. See [docs/status.md](docs/status.md) (Japanese).
 
 ## Contents
 
@@ -87,7 +87,7 @@ npx github:BoxPistols/mui-migrate convert src/List.tsx   # show the conversion a
 To use it every day, add it to the project. One package holds the CLI and the ESLint plugin:
 
 ```bash
-npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/mui-migrate-0.2.0.tgz
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.3.0/mui-migrate-0.3.0.tgz
 npx mui-migrate init --lang en   # create the settings file (English output) and print the lines to add for ESLint and pre-commit
 npx mui-migrate --help
 ```
@@ -211,7 +211,7 @@ export default [
 ];
 ```
 
-If you only want the ESLint rules, the plugin is also attached to each Release on its own. Add `"eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/eslint-plugin-mui-migrate-0.2.0.tgz"` to `devDependencies` and import `eslint-plugin-mui-migrate` instead.
+If you only want the ESLint rules, the plugin is also attached to each Release on its own. Add `"eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.3.0/eslint-plugin-mui-migrate-0.3.0.tgz"` to `devDependencies` and import `eslint-plugin-mui-migrate` instead.
 
 | Rule | Default | Reports | Fixed by `eslint --fix` |
 |---|---|---|---|
@@ -255,7 +255,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - uses: BoxPistols/mui-migrate/actions/check@v0.2.0
+      - uses: BoxPistols/mui-migrate/actions/check@v0.3.0
         with: { base: ${{ github.base_ref }} }
 ```
 
@@ -385,8 +385,8 @@ docs/             Status, action catalogue, CLAUDE.md snippet
 1. Set the same version in `package.json`, `eslint-plugin/package.json` and `.claude-plugin/*.json` (`npm test` checks that they match), then release by pushing a tag. This attaches the `mui-migrate` and ESLint plugin tarballs to the Release:
 
    ```bash
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.3.0
+   git push origin v0.3.0
    ```
 
 2. The comparison screen and the web converter are deployed to Netlify from your machine. The check and benchmark results exist only locally, so Netlify does not build the site. Run `npm run compare` and `npm run bench` in `visual-test`, then:

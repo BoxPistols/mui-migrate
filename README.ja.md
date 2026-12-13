@@ -12,7 +12,7 @@ sx をインラインで書く開発者が多く、`styled` にまだ慣れて�
 
 npm レジストリには公開しません。配布はすべてこの GitHub リポジトリから行います。
 
-> **状態: v0.2（初期のバージョン）** エンジン、CLI、ESLintのルール（`--fix`を含む）、フック、プラグインの定義はテスト済みです。`eslint --fix`、フック、`/mui-migrate:sx-fix`は、実際のMUIのリポジトリで動かして確かめました。marketplaceからの導入と、公開されているNext.jsのダッシュボードでの変換も確かめました。詳しくは [docs/status.md](docs/status.md) を見てください。
+> **状態: v0.3（初期のバージョン）** エンジン、CLI、ESLintのルール（`--fix`を含む）、フック、プラグインの定義はテスト済みです。`eslint --fix`、フック、`/mui-migrate:sx-fix`は、実際のMUIのリポジトリで動かして確かめました。marketplaceからの導入と、公開されているNext.jsのダッシュボードでの変換も確かめました。詳しくは [docs/status.md](docs/status.md) を見てください。
 
 ## 目次
 
@@ -88,7 +88,7 @@ npx github:BoxPistols/mui-migrate convert src/List.tsx   # 変換を差分で表
 ふだん使うときは、プロジェクトに入れます。CLIとESLintプラグインが1つのパッケージに入っています。
 
 ```bash
-npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/mui-migrate-0.2.0.tgz
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.3.0/mui-migrate-0.3.0.tgz
 npx mui-migrate init      # 設定のファイルを作り、ESLintとコミット前の検査に足す行を表示する
 npx mui-migrate --help
 ```
@@ -213,7 +213,7 @@ export default [
 ];
 ```
 
-ESLintのルールだけを使うときのために、プラグインだけのtarballもReleaseに付けています。`devDependencies`に`"eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.2.0/eslint-plugin-mui-migrate-0.2.0.tgz"`を足し、`eslint-plugin-mui-migrate`からimportします。
+ESLintのルールだけを使うときのために、プラグインだけのtarballもReleaseに付けています。`devDependencies`に`"eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.3.0/eslint-plugin-mui-migrate-0.3.0.tgz"`を足し、`eslint-plugin-mui-migrate`からimportします。
 
 ```js
 // eslint.config.js
@@ -268,7 +268,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - uses: BoxPistols/mui-migrate/actions/check@v0.2.0
+      - uses: BoxPistols/mui-migrate/actions/check@v0.3.0
         with: { base: ${{ github.base_ref }} }
 ```
 
@@ -410,8 +410,8 @@ docs/             状態、対応の一覧、CLAUDE.md に足す数行
 1. `package.json`・`eslint-plugin/package.json`・`.claude-plugin/*.json`のバージョンをそろえ（そろっているかは`npm test`が検査します）、tagをpushしてリリースする。`mui-migrate`とESLintプラグインのtarballがReleaseに付きます
 
    ```bash
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag v0.3.0
+   git push origin v0.3.0
    ```
 
 2. 比較の画面とWebの変換ツールはNetlifyに手元から配置します。検査と測定の結果が手元にしか無いため、Netlify側ではビルドしません。`visual-test`で`npm run compare`と`npm run bench`を実行してから、次を実行します
