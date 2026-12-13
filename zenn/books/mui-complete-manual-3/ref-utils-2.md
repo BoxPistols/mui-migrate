@@ -4,18 +4,338 @@ title: "部品：Click-Away Listener・No SSR・Popover・Popper・Portal・Tran
 
 :::message
 この章は、MUI公式ドキュメント（Material UI v9.6.0）の次のページを日本語に訳したものです。長いので3章に分けています（これは2章め）。原文の著作権表示とライセンス（MIT）は「ライセンスと原文の出どころ」の章にあります。「【この本の注釈】」で始まる囲みは、この本で足した説明です。
+- [Popper](https://mui.com/material-ui/react-popper/)
+- [Portal](https://mui.com/material-ui/react-portal/)
 - [Transitions](https://mui.com/material-ui/transitions/)
-- [ClickAwayListener API](https://mui.com/material-ui/api/click-away-listener/)
-- [Collapse API](https://mui.com/material-ui/api/collapse/)
-- [Fade API](https://mui.com/material-ui/api/fade/)
-- [Grow API](https://mui.com/material-ui/api/grow/)
-- [NoSsr API](https://mui.com/material-ui/api/no-ssr/)
-- [Popover API](https://mui.com/material-ui/api/popover/)
-- [Popper API](https://mui.com/material-ui/api/popper/)
-- [Portal API](https://mui.com/material-ui/api/portal/)
-- [Slide API](https://mui.com/material-ui/api/slide/)
 
 デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
+:::
+
+## 位置を決めたポッパー（Positioned popper）
+
+デモ「PositionedPopper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#positioned-popper)）
+
+![デモ「PositionedPopper」の画面](/images/mui-complete-manual/components/popper/PositionedPopper.png =700x)
+
+:::details PositionedPopper.tsx（コード、66行）
+```tsx:PositionedPopper.tsx
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import type { PopperPlacementType } from '@mui/material/Popper';
+import Popper from '@mui/material/Popper';
+import Typography from '@mui/material/Typography';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import Fade from '@mui/material/Fade';
+import Paper from '@mui/material/Paper';
+
+export default function PositionedPopper() {
+  const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
+  const [open, setOpen] = React.useState(false);
+  const [placement, setPlacement] = React.useState<PopperPlacementType>();
+
+  const handleClick =
+    (newPlacement: PopperPlacementType) =>
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      setAnchorEl(event.currentTarget);
+      setOpen((prev) => placement !== newPlacement || !prev);
+      setPlacement(newPlacement);
+    };
+
+  return (
+    <Box sx={{ width: 500 }}>
+      <Popper
+        // Note: The following zIndex style is specifically for documentation purposes and may not be necessary in your application.
+        sx={{ zIndex: 1200 }}
+        open={open}
+        anchorEl={anchorEl}
+        placement={placement}
+        transition
+      >
+        {({ TransitionProps }) => (
+          <Fade {...TransitionProps} timeout={350}>
+            <Paper>
+              <Typography sx={{ p: 2 }}>The content of the Popper.</Typography>
+            </Paper>
+          </Fade>
+        )}
+      </Popper>
+      <Stack direction="row" sx={{ justifyContent: 'center' }}>
+        <Button onClick={handleClick('top-start')}>top-start</Button>
+        <Button onClick={handleClick('top')}>top</Button>
+        <Button onClick={handleClick('top-end')}>top-end</Button>
+      </Stack>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+        <Stack direction="column" sx={{ alignItems: 'flex-start' }}>
+          <Button onClick={handleClick('left-start')}>left-start</Button>
+          <Button onClick={handleClick('left')}>left</Button>
+          <Button onClick={handleClick('left-end')}>left-end</Button>
+        </Stack>
+        <Stack direction="column" sx={{ alignItems: 'flex-end' }}>
+          <Button onClick={handleClick('right-start')}>right-start</Button>
+          <Button onClick={handleClick('right')}>right</Button>
+          <Button onClick={handleClick('right-end')}>right-end</Button>
+        </Stack>
+      </Box>
+      <Stack direction="row" sx={{ justifyContent: 'center' }}>
+        <Button onClick={handleClick('bottom-start')}>bottom-start</Button>
+        <Button onClick={handleClick('bottom')}>bottom</Button>
+        <Button onClick={handleClick('bottom-end')}>bottom-end</Button>
+      </Stack>
+    </Box>
+  );
+}
+```
+:::
+
+## スクロールを試す（Scroll playground）
+
+デモ「ScrollPlayground」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#scroll-playground)）
+
+コードは586行あるので載せていません。[ScrollPlayground.jsの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/popper/ScrollPlayground.js)
+
+## 仮の要素（Virtual element）
+
+`anchorEl` propの値には、仮のDOM要素への参照を渡せます。[`VirtualElement`](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/virtual-elements.md)の形をしたオブジェクトを作る必要があります。
+
+テキストの一部を選ぶと、ポッパーが表示されます。
+
+デモ「VirtualElementPopper」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#virtual-element)）
+
+![デモ「VirtualElementPopper」の画面](/images/mui-complete-manual/components/popper/VirtualElementPopper.png =700x)
+
+:::details VirtualElementPopper.tsx（コード、81行）
+```tsx:VirtualElementPopper.tsx
+import * as React from 'react';
+import type { PopperProps } from '@mui/material/Popper';
+import Popper from '@mui/material/Popper';
+import Typography from '@mui/material/Typography';
+import Fade from '@mui/material/Fade';
+import Paper from '@mui/material/Paper';
+
+export default function VirtualElementPopper() {
+  const [open, setOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState<PopperProps['anchorEl']>(null);
+
+  const previousAnchorElPosition = React.useRef<DOMRect>(undefined);
+
+  React.useEffect(() => {
+    if (anchorEl) {
+      if (typeof anchorEl === 'object') {
+        previousAnchorElPosition.current = anchorEl.getBoundingClientRect();
+      } else {
+        previousAnchorElPosition.current = anchorEl().getBoundingClientRect();
+      }
+    }
+  }, [anchorEl]);
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleMouseUp = () => {
+    const selection = window.getSelection();
+
+    // Resets when the selection has a length of 0
+    if (!selection || selection.anchorOffset === selection.focusOffset) {
+      handleClose();
+      return;
+    }
+
+    const getBoundingClientRect = () => {
+      if (selection.rangeCount === 0 && previousAnchorElPosition.current) {
+        setOpen(false);
+        return previousAnchorElPosition.current;
+      }
+      return selection.getRangeAt(0).getBoundingClientRect();
+    };
+
+    setOpen(true);
+
+    setAnchorEl({ getBoundingClientRect });
+  };
+
+  const id = open ? 'virtual-element-popper' : undefined;
+
+  return (
+    <div onMouseLeave={handleClose}>
+      <Typography aria-describedby={id} onMouseUp={handleMouseUp}>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ipsum purus,
+        bibendum sit amet vulputate eget, porta semper ligula. Donec bibendum
+        vulputate erat, ac fringilla mi finibus nec. Donec ac dolor sed dolor
+        porttitor blandit vel vel purus. Fusce vel malesuada ligula. Nam quis
+        vehicula ante, eu finibus est. Proin ullamcorper fermentum orci, quis finibus
+        massa. Nunc lobortis, massa ut rutrum ultrices, metus metus finibus ex, sit
+        amet facilisis neque enim sed neque. Quisque accumsan metus vel maximus
+        consequat. Suspendisse lacinia tellus a libero volutpat maximus.
+      </Typography>
+      <Popper
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        transition
+        placement="bottom-start"
+      >
+        {({ TransitionProps }) => (
+          <Fade {...TransitionProps} timeout={350}>
+            <Paper>
+              <Typography sx={{ p: 2 }}>The content of the Popper.</Typography>
+            </Paper>
+          </Fade>
+        )}
+      </Popper>
+    </div>
+  );
+}
+```
+:::
+
+## 補助のプロジェクト（Supplementary projects）
+
+より高度な使い方では、次のものを利用できるかもしれません。
+
+### material-ui-popup-state
+
+![stars](https://img.shields.io/github/stars/jcoreio/material-ui-popup-state?style=social&label=Star)
+![npm downloads](https://img.shields.io/npm/dm/material-ui-popup-state.svg)
+
+[`material-ui-popup-state`](https://github.com/jcoreio/material-ui-popup-state)のパッケージは、ほとんどの場合にポッパーの状態の管理を引き受けてくれます。
+
+デモ「PopperPopupState」（[公式サイトで動きを見る](https://mui.com/material-ui/react-popper/#material-ui-popup-state)）
+
+![デモ「PopperPopupState」の画面](/images/mui-complete-manual/components/popper/PopperPopupState.png =700x)
+
+```tsx:PopperPopupState.tsx
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import Popper from '@mui/material/Popper';
+import PopupState, { bindToggle, bindPopper } from 'material-ui-popup-state';
+import Fade from '@mui/material/Fade';
+import Paper from '@mui/material/Paper';
+
+export default function PopperPopupState() {
+  return (
+    <PopupState variant="popper" popupId="demo-popup-popper">
+      {(popupState) => (
+        <div>
+          <Button variant="contained" {...bindToggle(popupState)}>
+            Toggle Popper
+          </Button>
+          <Popper {...bindPopper(popupState)} transition>
+            {({ TransitionProps }) => (
+              <Fade {...TransitionProps} timeout={350}>
+                <Paper>
+                  <Typography sx={{ p: 2 }}>The content of the Popper.</Typography>
+                </Paper>
+              </Fade>
+            )}
+          </Popper>
+        </div>
+      )}
+    </PopupState>
+  );
+}
+```
+
+# ポータル（Portal）
+
+Portalコンポーネントを使うと、子をPortal自身のDOMの階層の外にあるDOMノードへレンダーできます。
+
+:::message
+【この本の注釈】このページの要点
+- Portalは、Reactの`createPortal()`をコンポーネントの形で使えるようにした補助のコンポーネントで、ModalとPopperが内部で使っています
+- 子をマウントする先のDOMノードは、`container` propで渡します
+- サーバーではDOMのAPIが無いため、`container`にはコールバックを渡します
+- Portalの子はサーバーではレンダーされず、クライアントでのハイドレーションが必要です
+:::
+
+## はじめに（Introduction）
+
+Portalは、[Reactの`createPortal()` API](https://react.dev/reference/react-dom/createPortal)を元に作った補助のコンポーネントです。`createPortal()`の機能を、扱いやすいコンポーネントの形で使えるようにします。[Modal](https://mui.com/material-ui/react-modal/)と[Popper](https://mui.com/material-ui/react-popper/)のコンポーネントが内部で使っています。
+
+:::message
+[Reactのドキュメント](https://react.dev/reference/react-dom/createPortal)によると、ポータルは「子要素を入れ物から見た目の上で『はみ出させる』必要があるとき」に役立ちます。たとえば、モーダルやツールチップのように、ドキュメントの通常の流れの外に置く必要があるものです。
+:::
+
+通常、コンポーネントの子は、そのコンポーネントのDOMの木の中にレンダーされます。ただし、子をDOMの別の場所にマウントする必要があることもあります。Portalコンポーネントは`container` propを受け取り、子をマウントする先のDOMノードへの`ref`を渡します。
+
+次のデモは、Portalの中に入れた`<span>`を、PortalのDOMの階層の外にあるノードへ足す様子を示します。「Mount children」を押して、動きを確かめてください。
+
+デモ「SimplePortal」（[公式サイトで動きを見る](https://mui.com/material-ui/react-portal/#introduction)）
+
+![デモ「SimplePortal」の画面](/images/mui-complete-manual/components/portal/SimplePortal.png =700x)
+
+```tsx
+<button type="button" onClick={handleClick}>
+  {show ? 'Unmount children' : 'Mount children'}
+</button>
+<Box sx={{ p: 1, my: 1, border: '1px solid' }}>
+  It looks like I will render here.
+  {show ? (
+    <Portal container={() => container.current!}>
+      <span>But I actually render here!</span>
+    </Portal>
+  ) : null}
+</Box>
+<Box sx={{ p: 1, my: 1, border: '1px solid' }} ref={container} />
+```
+
+:::details SimplePortal.tsx（コードの全体、29行）
+```tsx:SimplePortal.tsx
+import * as React from 'react';
+import Portal from '@mui/material/Portal';
+import { Box } from '@mui/system';
+
+export default function SimplePortal() {
+  const [show, setShow] = React.useState(false);
+  const container = React.useRef(null);
+
+  const handleClick = () => {
+    setShow(!show);
+  };
+
+  return (
+    <div>
+      <button type="button" onClick={handleClick}>
+        {show ? 'Unmount children' : 'Mount children'}
+      </button>
+      <Box sx={{ p: 1, my: 1, border: '1px solid' }}>
+        It looks like I will render here.
+        {show ? (
+          <Portal container={() => container.current!}>
+            <span>But I actually render here!</span>
+          </Portal>
+        ) : null}
+      </Box>
+      <Box sx={{ p: 1, my: 1, border: '1px solid' }} ref={container} />
+    </div>
+  );
+}
+```
+:::
+
+## 基本（Basics）
+
+### インポート（Import）
+
+```jsx
+import Portal from '@mui/material/Portal';
+```
+
+## カスタマイズ（Customization）
+
+### サーバー側のポータル（Server-side Portals）
+
+サーバーではDOMのAPIを使えないため、`container` propにコールバックを使う必要があります。このコールバックは、Reactのレイアウトのエフェクトの中で呼ばれます。
+
+```jsx
+<Portal container={() => document.getElementById('filter-panel')!}>
+  <Child />
+</Portal>
+```
+
+:::message alert
+Portalコンポーネントでは、子要素をサーバーでレンダーできません。クライアント側でのハイドレーションが必要です。これは、Reactがサーバーでの[`createPortal()` API](https://react.dev/reference/react-dom/createPortal)に対応していないためです。詳しくは[このGitHubのissue](https://github.com/react/react/issues/13097)を見てください。
 :::
 
 # トランジション（Transitions）
@@ -630,455 +950,3 @@ export default function TransitionGroupExample() {
 }
 ```
 :::
-
-## トランジションのスロット（Transition slots）
-
-Material UIの多くのコンポーネントは、内部でこれらのトランジションを使っています。既定のトランジションをカスタマイズするには、`slots.transition`と`slotProps.transition`を使います。上のどのコンポーネントでも、独自に実装したトランジションでも使えます。トランジションは次の条件を満たす必要があります。
-
-- `in` propを受け取ること。これは開いているか閉じているかの状態に対応します。
-- 現れるトランジションが始まるときに、コールバックの`onEnter` propを呼ぶこと。
-- 消えるトランジションが終わったときに、コールバックの`onExited` propを呼ぶこと。この2つのコールバックにより、閉じた状態でトランジションが終わったときに、子をアンマウントできます。
-
-独自のトランジションの作り方について詳しくは、react-transition-groupの[`Transition`のドキュメント](https://reactcommunity.org/react-transition-group/transition/)を見てください。いくつかのコンポーネントのページにある、トランジションの節も見てください。
-
-- [Modal](https://mui.com/material-ui/react-modal/#transitions)
-- [Dialog](https://mui.com/material-ui/react-dialog/#transitions)
-- [Popper](https://mui.com/material-ui/react-popper/#transitions)
-- [Snackbar](https://mui.com/material-ui/react-snackbar/#transitions)
-- [Tooltip](https://mui.com/material-ui/react-tooltip/#transitions)
-
-## 性能とSEO（Performance & SEO）
-
-トランジションのコンポーネントの内容は、既定では`in={false}`でもマウントされます。この既定の動きは、サーバーサイドレンダリングとSEOを考えたものです。トランジションの中で重いコンポーネントのツリーをレンダーする場合は、`unmountOnExit` propを有効にして、この既定の動きを変えるとよいかもしれません。
-
-```jsx
-<Fade in={false} unmountOnExit />
-```
-
-性能の最適化はどれもそうですが、これで何でも解決するわけではありません。まずボトルネックを特定し、それからこれらの最適化の方法を試してください。
-
-# APIリファレンス
-
-## ClickAwayListener API
-
-ReactのClickAwayListenerコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Click-Away Listener](https://mui.com/material-ui/react-click-away-listener/)
-- [Menu](https://mui.com/material-ui/react-menu/)
-
-### インポート（Import）
-```jsx
-import ClickAwayListener from '@mui/material/ClickAwayListener';
-// or
-import { ClickAwayListener } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-ドキュメントのどこかで、その要素の外側で起きたクリックのイベントを待ち受けます。たとえば、ページのほかの場所がクリックされたらメニューを隠したいときに使います。
-
-### Props
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| children\* | element | \- | 包まれる要素です。この要素は[refを保持できる必要があります](https://mui.com/material-ui/guides/composition/#caveat-with-refs)。 |
-| onClickAway\* | func | \- | 「要素の外側のクリック」のイベントを検出したときに呼ばれるコールバックです。 |
-| disableReactTree | bool | false | trueの場合、Reactのツリーを無視して、DOMのツリーだけを見ます。このpropは、ポータルで描画された要素の扱いを変えます。 |
-| mouseEvent | 'onClick'\| 'onMouseDown'\| 'onMouseUp'\| 'onPointerDown'\| 'onPointerUp'\| false | 'onClick' | 待ち受けるマウスのイベントです。falseを渡すと待ち受けを無効にできます。 |
-| touchEvent | 'onTouchEnd'\| 'onTouchStart'\| false | 'onTouchEnd' | 待ち受けるタッチのイベントです。falseを渡すと待ち受けを無効にできます。 |
-
-このコンポーネントはrefを保持できません。
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/ClickAwayListener/ClickAwayListener.tsx)を見ることを検討してください。
-
-## Collapse API
-
-ReactのCollapseコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Card](https://mui.com/material-ui/react-card/)
-- [Lists](https://mui.com/material-ui/react-list/)
-- [Transitions](#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%EF%BC%88transitions%EF%BC%89)
-
-### インポート（Import）
-```jsx
-import Collapse from '@mui/material/Collapse';
-// or
-import { Collapse } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-Collapseトランジションは、[縦のステッパー](https://mui.com/material-ui/react-stepper/#vertical-stepper)のStepContentコンポーネントで使われています。
-
-### Props
-[Transition](https://reactcommunity.org/react-transition-group/transition/#Transition-props)コンポーネントのpropsも使えます。
-
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| addEndListener | func | \- | トランジションの終了を判定する独自のトリガーを追加します。トランジションが終わったことの判定に独自のロジックが要るときに使います。注意：タイムアウトを指定している場合は、代わりの手段としてタイムアウトも引き続き使われます。シグネチャ:function(node: HTMLElement, done: Function) => void。node：トランジションしているDOMノードです。done：トランジションが終わったときにこれを呼び出します。 |
-| children | node | \- | 折りたたむ内容のノードです。 |
-| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#css%E3%82%AF%E3%83%A9%E3%82%B9%EF%BC%88css-classes%EF%BC%89)を参照してください。 |
-| collapsedSize | number\| string | '0px' | 折りたたんだときのコンテナーの幅（横の場合）または高さ（縦の場合）です。 |
-| component | element type | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。このコンポーネントは[refを保持できる必要があります](https://mui.com/material-ui/guides/composition/#caveat-with-refs)。 |
-| disablePrefersReducedMotion | bool | false | trueの場合、トランジションはtheme.motion.reducedMotionを無視し、通常のタイミングを保ちます。 |
-| easing | { enter?: string, exit?: string }\| string | \- | トランジションのタイミング関数です。1つのイージングを指定することも、enterとexitの値を持つオブジェクトを指定することもできます。 |
-| in | bool | \- | trueの場合、コンポーネントはトランジションしながら表示されます。 |
-| orientation | 'horizontal'\| 'vertical' | 'vertical' | トランジションの向きです。 |
-| slotProps | { root?: func\| object, wrapper?: func\| object, wrapperInner?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
-| slots | { root?: elementType, wrapper?: elementType, wrapperInner?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
-| timeout | 'auto'\| number\| { appear?: number, enter?: number, exit?: number } | duration.standard | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。'auto'にすると、高さからトランジションの時間を自動で計算します。 |
-
-`ref`はルート要素に渡されます。
-
-#### 継承（Inheritance）
-上には明記していませんが、Collapseでもreact-transition-groupの[Transition](https://reactcommunity.org/react-transition-group/transition/#Transition-props)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
-
-#### テーマの既定のprops（Theme default props）
-`MuiCollapse`を使うと、このコンポーネントの既定のpropsを[テーマで](https://mui.com/material-ui/customization/theme-components/#theme-default-props)変更できます。
-
-### スロット（Slots）
-| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
-|---|---|---|---|
-| root | .MuiCollapse-root | 'div' | ルートをレンダーするコンポーネントです。 |
-| wrapper | .MuiCollapse-wrapper | 'div' | ラッパーを描画するコンポーネントです。 |
-| wrapperInner | .MuiCollapse-wrapperInner | 'div' | 内側のラッパーを描画するコンポーネントです。 |
-
-### CSSクラス（CSS classes）
-これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
-
-| クラス名 | ルール名 | 説明 |
-|---|---|---|
-| .MuiCollapse-entered | entered | トランジションが入り終わったときに、ルート要素に適用されるスタイルです。 |
-| .MuiCollapse-hidden | hidden | トランジションが出終わり、かつcollapsedSize \= 0pxのときに、ルート要素に適用されるスタイルです。 |
-| .MuiCollapse-horizontal | horizontal | orientation="horizontal"の場合に、ルート要素に適用される状態のクラスです。 |
-
-コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
-
-- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
-- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Collapse/Collapse.js)を見ることを検討してください。
-
-## Fade API
-
-ReactのFadeコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Transitions](#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%EF%BC%88transitions%EF%BC%89)
-
-### インポート（Import）
-```jsx
-import Fade from '@mui/material/Fade';
-// or
-import { Fade } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-Fadeトランジションは、[Modal](https://mui.com/material-ui/react-modal/)コンポーネントで使われています。
-
-### Props
-[Transition](https://reactcommunity.org/react-transition-group/transition/#Transition-props)コンポーネントのpropsも使えます。
-
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| children\* | element | \- | 子の中身となる単一の要素です。この要素は[refを保持できる必要があります](https://mui.com/material-ui/guides/composition/#caveat-with-refs)。 |
-| addEndListener | func | \- | トランジションの終了を判定する独自のトリガーを追加します。トランジションが終わったことの判定に独自のロジックが要るときに使います。注意：タイムアウトを指定している場合は、代わりの手段としてタイムアウトも引き続き使われます。シグネチャ:function(node: HTMLElement, done: Function) => void。node：トランジションしているDOMノードです。done：トランジションが終わったときにこれを呼び出します。 |
-| appear | bool | true | inもtrueの場合に、最初のマウントのときにenterのトランジションを行います。この動作を無効にするにはfalseにします。 |
-| disablePrefersReducedMotion | bool | false | trueの場合、トランジションはtheme.motion.reducedMotionを無視し、通常のタイミングを保ちます。 |
-| easing | { enter?: string, exit?: string }\| string | \- | トランジションのタイミング関数です。1つのイージングを指定することも、enterとexitの値を持つオブジェクトを指定することもできます。 |
-| in | bool | \- | trueの場合、コンポーネントはトランジションしながら表示されます。 |
-| timeout | number\| { appear?: number, enter?: number, exit?: number } | { enter: theme.transitions.duration.enteringScreen, exit: theme.transitions.duration.leavingScreen, } | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。 |
-
-`ref`はルート要素に渡されます。
-
-#### 継承（Inheritance）
-上には明記していませんが、Fadeでもreact-transition-groupの[Transition](https://reactcommunity.org/react-transition-group/transition/#Transition-props)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Fade/Fade.js)を見ることを検討してください。
-
-## Grow API
-
-ReactのGrowコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Popover](https://mui.com/material-ui/react-popover/)
-- [Transitions](#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%EF%BC%88transitions%EF%BC%89)
-
-### インポート（Import）
-```jsx
-import Grow from '@mui/material/Grow';
-// or
-import { Grow } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-Growトランジションは、[Tooltip](https://mui.com/material-ui/react-tooltip/)と[Popover](https://mui.com/material-ui/react-popover/)のコンポーネントで使われています。
-
-### Props
-[Transition](https://reactcommunity.org/react-transition-group/transition/#Transition-props)コンポーネントのpropsも使えます。
-
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| children\* | element | \- | 子の中身となる単一の要素です。この要素は[refを保持できる必要があります](https://mui.com/material-ui/guides/composition/#caveat-with-refs)。 |
-| addEndListener | func | \- | トランジションの終了を判定する独自のトリガーを追加します。トランジションが終わったことの判定に独自のロジックが要るときに使います。注意：タイムアウトを指定している場合は、代わりの手段としてタイムアウトも引き続き使われます。シグネチャ:function(node: HTMLElement, done: Function) => void。node：トランジションしているDOMノードです。done：トランジションが終わったときにこれを呼び出します。 |
-| appear | bool | true | inもtrueの場合に、最初のマウントのときにenterのトランジションを行います。この動作を無効にするにはfalseにします。 |
-| disablePrefersReducedMotion | bool | false | trueの場合、トランジションはtheme.motion.reducedMotionを無視し、通常のタイミングを保ちます。 |
-| easing | { enter?: string, exit?: string }\| string | \- | トランジションのタイミング関数です。1つのイージングを指定することも、enterとexitの値を持つオブジェクトを指定することもできます。 |
-| in | bool | \- | trueの場合、コンポーネントはトランジションしながら表示されます。 |
-| timeout | 'auto'\| number\| { appear?: number, enter?: number, exit?: number } | 'auto' | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。'auto'にすると、高さからトランジションの時間を自動で計算します。 |
-
-`ref`はルート要素に渡されます。
-
-#### 継承（Inheritance）
-上には明記していませんが、Growでもreact-transition-groupの[Transition](https://reactcommunity.org/react-transition-group/transition/#Transition-props)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Grow/Grow.js)を見ることを検討してください。
-
-## NoSsr API
-
-ReactのNoSsrコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [No SSR](https://mui.com/material-ui/react-no-ssr/)
-
-### インポート（Import）
-```jsx
-import NoSsr from '@mui/material/NoSsr';
-// or
-import { NoSsr } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-NoSsrは、コンポーネントを意図してサーバーサイドレンダリング（SSR）の対象から外します。
-
-このコンポーネントは、いろいろな場面で役に立ちます。
-
-- SSRに対応していない壊れた依存関係を回避する手段として。
-- 画面の最初に見える部分（above the fold）だけをレンダーして、クライアントでの最初の描画までの時間（time-to-first paint）を短くする。
-- サーバーでのレンダーの時間を減らす。
-- サーバーの負荷が高すぎるときに、サービスの機能を落として運用する（service degradation）。
-
-### Props
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| children | node | \- | ノードを囲むことができます。 |
-| defer | bool | false | trueの場合、コンポーネントはサーバーサイドレンダリングを防ぐだけでなく、子要素のレンダーを別の画面のフレームまで遅らせます。 |
-| fallback | node | null | 表示する代わりの内容です。 |
-
-このコンポーネントはrefを保持できません。
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/NoSsr/NoSsr.tsx)を見ることを検討してください。
-
-## Popover API
-
-ReactのPopoverコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Menu](https://mui.com/material-ui/react-menu/)
-- [Popover](https://mui.com/material-ui/react-popover/)
-
-### インポート（Import）
-```jsx
-import Popover from '@mui/material/Popover';
-// or
-import { Popover } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-### Props
-[Modal](https://mui.com/material-ui/api/modal/)コンポーネントのpropsも使えます。
-
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| open\* | bool | \- | trueの場合、コンポーネントが表示されます。 |
-| action | ref | \- | 命令的な操作のためのrefです。今はupdatePosition()の操作にだけ対応しています。 |
-| anchorEl | HTML element\| func | \- | HTML要素、[PopoverVirtualElement](https://mui.com/material-ui/react-popover/#virtual-element)、またはそのどちらかを返す関数です。ポップオーバーの位置を決めるのに使います。 |
-| anchorOrigin | { horizontal: 'center'\| 'left'\| 'right'\| number, vertical: 'bottom'\| 'center'\| 'top'\| number } | { vertical: 'top', horizontal: 'left', } | アンカー上の、ポップオーバーのanchorElが付く点です。anchorReferenceが'anchorPosition'のときは使われません。選べる値: vertical: \[top, center, bottom\]; horizontal: \[left, center, right\]。 |
-| anchorPosition | { left: number, top: number } | \- | ポップオーバーの位置を設定するのに使える位置です。座標はアプリケーションのクライアント領域を基準にします。 |
-| anchorReference | 'anchorEl'\| 'anchorPosition'\| 'none' | 'anchorEl' | ポップオーバーの位置を決めるときに、どのアンカーのpropを参照するかを決めます。 |
-| children | node | \- | コンポーネントの中身です。 |
-| classes | object | \- | コンポーネントに適用されるスタイルを上書きまたは拡張します。詳細は下の[CSSクラスのAPI](#popover-api)を参照してください。 |
-| container | HTML element\| func | \- | HTML要素、コンポーネントのインスタンス、またはそのどちらかを返す関数です。containerはModalコンポーネントに渡されます。既定ではanchorElの最上位のdocumentオブジェクトのbodyを使うので、ほとんどの場合はdocument.bodyになります。 |
-| disableAutoFocus | bool | false | trueの場合、モーダルは開いたときに自動で自身にフォーカスを移さず、閉じたときに最後にフォーカスされていた要素へフォーカスを戻しません。disableAutoFocus propを持つモーダルの子とも正しく動きます。スクリーンリーダーなどの支援技術にとってモーダルが使いにくくなるため、通常はtrueにするべきではありません。 |
-| disableScrollLock | bool | false | スクロールのロックの動作を無効にします。 |
-| elevation | integer | 8 | ポップオーバーのエレベーションです。 |
-| marginThreshold | number | 16 | ポップオーバーがウィンドウの端にどこまで近づいて表示されてよいかを指定します。nullの場合、ポップオーバーの位置はウィンドウで制限されません。 |
-| onClose | func | \- | コンポーネントが閉じるよう求めたときに呼ばれるコールバックです。reason引数を使って、onCloseへの対応を変えることもできます。 |
-| slotProps | { backdrop?: func\| object, paper?: func\| object, root?: func\| object, transition?: func\| object } | {} | 内部の各スロットに使うpropsです。 |
-| slots | { backdrop?: elementType, paper?: elementType, root?: elementType, transition?: elementType } | {} | 内部の各スロットに使うコンポーネントです。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
-| transformOrigin | { horizontal: 'center'\| 'left'\| 'right'\| number, vertical: 'bottom'\| 'center'\| 'top'\| number } | { vertical: 'top', horizontal: 'left', } | ポップオーバー上の、アンカーの基準点に付く点です。選べる値: vertical: \[top, center, bottom, x(px)\]; horizontal: \[left, center, right, x(px)\]。 |
-| transitionDuration | 'auto'\| number\| { appear?: number, enter?: number, exit?: number } | 'auto' | 'auto'にすると、高さに応じてトランジションの時間を自動で計算します。 |
-
-`ref`はルート要素に渡されます。
-
-#### 継承（Inheritance）
-上には明記していませんが、Popoverでも[Modal](https://mui.com/material-ui/api/modal/)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
-
-### スロット（Slots）
-| スロット名 | クラス名 | 既定のコンポーネント | 説明 |
-|---|---|---|---|
-| root | .MuiPopover-root | Modal | rootスロットに使うコンポーネントです。 |
-| paper | .MuiPopover-paper | Paper | paperスロットに使うコンポーネントです。 |
-| transition |  | Grow | transitionスロットに使うコンポーネントです。 |
-| backdrop |  | Backdrop | backdropスロットに使うコンポーネントです。 |
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Popover/Popover.js)を見ることを検討してください。
-
-## Popper API
-
-ReactのPopperコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Autocomplete](https://mui.com/material-ui/react-autocomplete/)
-- [Menu](https://mui.com/material-ui/react-menu/)
-- [Popper](https://mui.com/material-ui/react-popper/)
-
-### インポート（Import）
-```jsx
-import Popper from '@mui/material/Popper';
-// or
-import { Popper } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-### Props
-ネイティブのコンポーネントのpropsも使えます。
-
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| open\* | bool | \- | trueの場合、コンポーネントが表示されます。 |
-| anchorEl | HTML element\| object\| func | \- | HTML要素、[virtualElement](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/virtual-elements.md)、またはそのどちらかを返す関数です。ポッパーの位置を決めるのに使います。戻り値はPopperのインスタンスの参照オブジェクトとして渡されます。 |
-| children | node\| func | \- | Popperのレンダー関数、またはノードです。 |
-| component | elementType | \- | ルートのノードに使うコンポーネントです。HTML要素を使う文字列か、コンポーネントのいずれかです。 |
-| container | HTML element\| func | \- | HTML要素、またはHTML要素を返す関数です。ポータルの子は、このコンテナに追加されます。コールバックを渡すこともでき、その場合はReactのレイアウトエフェクトの中で呼ばれます。これにより、refからコンテナを設定でき、サーバーサイドレンダリングも可能になります。既定ではトップレベルのdocumentオブジェクトのbodyを使うので、ほとんどの場合はdocument.bodyです。 |
-| disablePortal | bool | false | 子は、親のコンポーネントのDOMの階層の下に置かれます。 |
-| keepMounted | bool | false | 子要素を常にDOMに残します。このpropは、SEOが求められる場面や、Popperの応答性を最大にしたいときに役立ちます。 |
-| modifiers | Array<{ data?: object, effect?: func, enabled?: bool, fn?: func, name?: any, options?: object, phase?: 'afterMain'\| 'afterRead'\| 'afterWrite'\| 'beforeMain'\| 'beforeRead'\| 'beforeWrite'\| 'main'\| 'read'\| 'write', requires?: Array<string>, requiresIfExists?: Array<string> }> | \- | Popper.jsは「プラグインに似た」構成になっていて、機能のほとんどは完全に閉じた「modifier」になっています。modifierは、Popper.jsがポッパーの位置を計算するたびに呼ばれる関数です。そのため、処理が詰まらないよう、modifierはとても速く動く必要があります。modifierの作り方は、[modifierのドキュメントを読んでください](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/modifiers/index.md)。 |
-| placement | 'auto-end'\| 'auto-start'\| 'auto'\| 'bottom-end'\| 'bottom-start'\| 'bottom'\| 'left-end'\| 'left-start'\| 'left'\| 'right-end'\| 'right-start'\| 'right'\| 'top-end'\| 'top-start'\| 'top' | 'bottom' | Popperの配置です。 |
-| popperOptions | { modifiers?: array, onFirstUpdate?: func, placement?: 'auto-end'\| 'auto-start'\| 'auto'\| 'bottom-end'\| 'bottom-start'\| 'bottom'\| 'left-end'\| 'left-start'\| 'left'\| 'right-end'\| 'right-start'\| 'right'\| 'top-end'\| 'top-start'\| 'top', strategy?: 'absolute'\| 'fixed' } | {} | [Popper.js](https://github.com/floating-ui/popper-docs/blob/main/docs/v2/constructors.md#options)のインスタンスに渡すオプションです。 |
-| popperRef | ref | \- | 使われているpopperのインスタンスを指すrefです。 |
-| slotProps | { root?: func\| object } | {} | Popperの中の各スロットに使うpropsです。 |
-| slots | { root?: elementType } | {} | Popperの中の各スロットに使うコンポーネントです。HTML要素を使う場合は文字列を、そうでなければコンポーネントを渡します。 |
-| sx | Array<func\| object\| bool>\| func\| object | \- | システムの上書きと追加のCSSスタイルを定義できるシステムpropです。詳細は[sxのページ](https://mui.com/system/getting-started/the-sx-prop/)を参照してください。 |
-| transition | bool | false | react-transition-groupのTransitionコンポーネントへの対応を助けます。 |
-
-`ref`はルート要素に渡されます。
-
-### CSSクラス（CSS classes）
-これらのクラス名は、CSSでスタイルを当てるときに役立ちます。特定の状態になったときに、コンポーネントのスロットに適用されます。
-
-| クラス名 | ルール名 | 説明 |
-|---|---|---|
-| .MuiPopper-root | root | ルート要素に適用されるクラス名です。 |
-
-コンポーネントのスタイルは、次のカスタマイズの方法のいずれかで上書きできます。
-
-- [グローバルなクラス名](https://mui.com/material-ui/integrations/interoperability/#global-css)を使う。
-- カスタムテーマで、コンポーネントの[styleOverridesプロパティ](https://mui.com/material-ui/customization/theme-components/#theme-style-overrides)の一部としてルール名を使う。
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Popper/Popper.tsx)を見ることを検討してください。
-
-## Portal API
-
-ReactのPortalコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Portal](https://mui.com/material-ui/react-portal/)
-
-### インポート（Import）
-```jsx
-import Portal from '@mui/material/Portal';
-// or
-import { Portal } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-ポータルを使うと、親のコンポーネントのDOMの階層の外にあるDOMのノードに、正式な方法で子要素をレンダーできます。
-
-### Props
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| children | node | \- | コンテナーの中に描画するchildrenです。 |
-| container | HTML element\| func | \- | HTML要素、またはHTML要素を返す関数です。ポータルの子は、このコンテナに追加されます。コールバックを渡すこともでき、その場合はReactのレイアウトエフェクトの中で呼ばれます。これにより、refからコンテナを設定でき、サーバーサイドレンダリングも可能になります。既定ではトップレベルのdocumentオブジェクトのbodyを使うので、ほとんどの場合はdocument.bodyです。 |
-| disablePortal | bool | false | 子は、親のコンポーネントのDOMの階層の下に置かれます。 |
-
-このコンポーネントはrefを保持できません。
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Portal/Portal.tsx)を見ることを検討してください。
-
-## Slide API
-
-ReactのSlideコンポーネントのAPIリファレンスです。このエクスポートされたモジュールのprops、CSS、その他のAPIについて説明します。
-
-### デモ（Demos）
-このReactコンポーネントの使い方の例と詳細は、次のコンポーネントのデモのページを参照してください。
-
-- [Dialog](https://mui.com/material-ui/react-dialog/)
-- [Transitions](#%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B7%E3%83%A7%E3%83%B3%EF%BC%88transitions%EF%BC%89)
-
-### インポート（Import）
-```jsx
-import Slide from '@mui/material/Slide';
-// or
-import { Slide } from '@mui/material';
-```
-
-[バンドルサイズを小さくするためのガイド](https://mui.com/material-ui/guides/minimizing-bundle-size/)を読んで、違いを確かめてください。
-
-Slideトランジションは、[Drawer](https://mui.com/material-ui/react-drawer/)コンポーネントで使われています。
-
-### Props
-[Transition](https://reactcommunity.org/react-transition-group/transition/#Transition-props)コンポーネントのpropsも使えます。
-
-| 名前 | 型 | 既定値 | 説明 |
-|---|---|---|---|
-| children\* | element | \- | 子の中身となる単一の要素です。この要素は[refを保持できる必要があります](https://mui.com/material-ui/guides/composition/#caveat-with-refs)。 |
-| addEndListener | func | \- | トランジションの終了を判定する独自のトリガーを追加します。トランジションが終わったことの判定に独自のロジックが要るときに使います。注意：タイムアウトを指定している場合は、代わりの手段としてタイムアウトも引き続き使われます。シグネチャ:function(node: HTMLElement, done: Function) => void。node：トランジションしているDOMノードです。done：トランジションが終わったときにこれを呼び出します。 |
-| appear | bool | true | inもtrueの場合に、最初のマウントのときにenterのトランジションを行います。この動作を無効にするにはfalseにします。 |
-| container | HTML element\| func | \- | HTML要素、またはそれを返す関数です。Slideがどこから移動してくるかの基準となるコンテナを決めるのに使います。 |
-| direction | 'down'\| 'left'\| 'right'\| 'up' | 'down' | 子ノードが入ってくる方向です。 |
-| disablePrefersReducedMotion | bool | false | trueの場合、トランジションはtheme.motion.reducedMotionを無視し、通常のタイミングを保ちます。 |
-| easing | { enter?: string, exit?: string }\| string | { enter: theme.transitions.easing.easeOut, exit: theme.transitions.easing.sharp, } | トランジションのタイミング関数です。1つのイージングを指定することも、enterとexitの値を持つオブジェクトを指定することもできます。 |
-| in | bool | \- | trueの場合、コンポーネントはトランジションしながら表示されます。 |
-| timeout | number\| { appear?: number, enter?: number, exit?: number } | { enter: theme.transitions.duration.enteringScreen, exit: theme.transitions.duration.leavingScreen, } | トランジションの長さ（ミリ秒）です。すべてのトランジションに1つのタイムアウトを指定することも、オブジェクトで個別に指定することもできます。 |
-
-`ref`はルート要素に渡されます。
-
-#### 継承（Inheritance）
-上には明記していませんが、Slideでもreact-transition-groupの[Transition](https://reactcommunity.org/react-transition-group/transition/#Transition-props)コンポーネントのpropsを使えます。これを利用して[入れ子のコンポーネントを対象にできます](https://mui.com/material-ui/guides/api/#spread)。
-
-### ソースコード（Source code）
-このページで情報が見つからない場合は、詳細について[コンポーネントの実装](https://github.com/mui/material-ui/blob/v9.6.0/packages/mui-material/src/Slide/Slide.js)を見ることを検討してください。

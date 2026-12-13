@@ -1,5 +1,5 @@
 title: "MUI完全日本語マニュアル（1）入門・カスタマイズ・移行"
-summary: "MUI（Material UI）v9.6の公式ドキュメントを日本語に訳し、注釈を足したリファレンスの1冊めです。全体をつかむための早わかりの5章と、入門、カスタマイズ、ガイド、ほかのライブラリとの連携、実験的なAPI、バージョンの移行の訳を収めています。訳は原文のページを省かずに収め、デモは画面の見本とコードで載せています。MUI公式の翻訳ではなく、有志による非公式の翻訳です。"
+summary: "MUI（Material UI）v9.6の公式ドキュメントを日本語に訳し、注釈を足したリファレンスの1冊めです。全体をつかむための早わかりの5章と、入門、カスタマイズ、ガイド、ほかのライブラリとの連携、実験的なAPI、バージョンの移行の訳を収めています。v6より前からの移行は早見表にまとめ、原文へリンクしています。デモは画面の見本とコードで載せています。MUI公式の翻訳ではなく、有志による非公式の翻訳です。"
 topics: ["mui", "react", "typescript", "css", "frontend"]
 published: false
 price: 0
@@ -43,12 +43,5 @@ chapters:
   - ref-deprecated-apis-2
   - ref-deprecated-apis-3
   - ref-upgrade-v7
-  - ref-upgrade-v6
-  - ref-migrate-pigment
-  - ref-migration-v4
-  - ref-v5-style-changes
-  - ref-v5-component-changes
-  - ref-v5-component-changes-2
-  - ref-migrating-from-jss
-  - ref-migration-old
+  - migration-history
   - ref-discover

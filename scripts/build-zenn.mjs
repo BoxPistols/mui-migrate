@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { loadRules } from "../rules/rules.mjs";
 import { assignApi, referenceNote, renderReferenceUnits, resolveLinks, withoutMarks, zennId } from "./zenn-reference.mjs";
 import { IMAGES, imagesIn } from "./zenn-images.mjs";
-import { CHAPTER_MAX_CHARS, leadingHeading, pack } from "./zenn-split.mjs";
+import { CHAPTER_MAX_CHARS, leadingHeading, packBalanced } from "./zenn-split.mjs";
 import { expandTheme, readThemeChapter, resolveKeyLinks, themeIndex } from "./zenn-theme.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -143,6 +143,9 @@ const THEME = [
   "spacing", "shape", "shadows", "breakpoints", "z-index", "transitions", "mixins-direction", "functions",
   "sx-overview", "sx-spacing", "sx-color-border", "sx-sizing-display", "sx-typography",
 ];
+// v6より前からの移行の訳は、本には全文を載せず、早見表の章（zenn/chapters/migration-history.md）にまとめる。
+// 読者の多くはv7以降から上げるので、古い移行の訳が1冊めの約3割を占めていた。原文は早見表の各節からリンクする
+export const SUMMARIZED = ["upgrade-v6", "migrate-pigment", "migration-v4", "v5-style-changes", "v5-component-changes", "migrating-from-jss", "migration-old"].map((n) => `ref-${n}`);
 // どの本にも、最初に「この本について」と「ライセンスと原文の出どころ」を置く
 const HEAD = [
   { slug: "intro", from: "chapter" },
@@ -159,7 +162,7 @@ export const BOOKS = [
     slug: "mui-complete-manual",
     label: "（1）入門・カスタマイズ・移行",
     contents: "早わかりの5章と、公式ドキュメントの入門、カスタマイズ、ガイド、連携、実験的なAPI、移行の訳",
-    summary: `MUI（Material UI）v9.6の公式ドキュメントを日本語に訳し、注釈を足したリファレンスの1冊めです。全体をつかむための早わかりの5章と、入門、カスタマイズ、ガイド、ほかのライブラリとの連携、実験的なAPI、バージョンの移行の訳を収めています。訳は原文のページを省かずに収め、デモは画面の見本とコードで載せています。${UNOFFICIAL}`,
+    summary: `MUI（Material UI）v9.6の公式ドキュメントを日本語に訳し、注釈を足したリファレンスの1冊めです。全体をつかむための早わかりの5章と、入門、カスタマイズ、ガイド、ほかのライブラリとの連携、実験的なAPI、バージョンの移行の訳を収めています。v6より前からの移行は早見表にまとめ、原文へリンクしています。デモは画面の見本とコードで載せています。${UNOFFICIAL}`,
     chapters: [
       ...HEAD,
       { slug: "tour-start", from: "merge", title: "早わかり：インストールと部品の全体像", parts: ["getting-started", "components-overview"] },
@@ -172,7 +175,8 @@ export const BOOKS = [
       ...refs("api-composition", "typescript", "performance", "responsive-l10n"),
       ...refs("nextjs", "routing", "tailwind", "interoperability"),
       ...refs("experimental", "pigment-css"),
-      ...refs("upgrade-v9", "deprecated-apis", "upgrade-v7", "upgrade-v6", "migrate-pigment", "migration-v4", "v5-style-changes", "v5-component-changes", "migrating-from-jss", "migration-old"),
+      ...refs("upgrade-v9", "deprecated-apis", "upgrade-v7"),
+      { slug: "migration-history", from: "chapter" },
       ...refs("discover"),
     ],
   },
@@ -289,7 +293,7 @@ const NOTE_ROOM = 2500;
 // 1つの章を、上限に収まる章に分ける。分けた章の slug は、2つめから -2、-3 を付ける
 function divide(draft, limit) {
   const reference = draft.from === "reference";
-  const { parts } = pack(draft.units, limit - (reference ? NOTE_ROOM : 0));
+  const { parts } = packBalanced(draft.units, limit - (reference ? NOTE_ROOM : 0));
   return parts.map((units, i) => {
     const text = units.map((u) => u.text.trim()).join("\n\n");
     const lead = withoutMarks(leadingHeading(text));
