@@ -7,6 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { pluginFiles } from "../build-plugin.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
@@ -89,4 +90,23 @@ test("--helpは終了コード0で使い方を出し、知らないコマンド�
   const unknown = cli("nope");
   assert.equal(unknown.status, 1);
   assert.match(unknown.stderr, /知らないコマンドです: nope/);
+});
+
+test("プラグインの中身に、フックとスキルが${CLAUDE_PLUGIN_ROOT}から呼ぶファイルがすべて入っている", () => {
+  const set = new Set(pluginFiles());
+  for (const f of [".claude-plugin/plugin.json", "hooks/hooks.json", "package.json"]) assert.ok(set.has(f), f);
+  const missing = [];
+  for (const file of [...set].filter((f) => /^(skills|agents|hooks)\//.test(f) && /\.(md|json)$/.test(f))) {
+    for (const m of fs.readFileSync(path.join(ROOT, file), "utf8").matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+\.m?js)/g)) {
+      if (!set.has(m[1])) missing.push(`${file} → ${m[1]}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+  // 本・Storybook・検証の画面は配らない
+  assert.ok(![...set].some((f) => /^(zenn|storybook|visual-test|sandbox)\//.test(f)));
+});
+
+test("marketplaceは、プラグインの中身だけを置いたブランチを指す", () => {
+  const m = JSON.parse(fs.readFileSync(path.join(ROOT, ".claude-plugin/marketplace.json"), "utf8"));
+  assert.deepEqual(m.plugins[0].source, { source: "github", repo: "BoxPistols/mui-migrate", ref: "plugin" });
 });

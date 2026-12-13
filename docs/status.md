@@ -29,7 +29,7 @@
   - sxのある29ファイル（130か所）を`--all`で変換し、`tsc`と`next build`にかけた。変換の前と後を`next start`で起動し、9ページを幅1440pxと390pxで撮って、画像と全要素の計算後のスタイルを比べた（グラフの中は描くたびに乱数のidが変わるので外した）
   - 最初の実行で、変換後の組み立てが止まった。App Routerでは`'use client'`の無いファイルがサーバーコンポーネントになり、`styled()`を呼べないため（変換した28ファイルのうち18ファイル）。`'use client'`の無いファイルを変換しないように直した（Next.jsのApp Routerを見分けたとき。設定の`serverComponents`で変えられる）
   - 直したあとの結果: 10ファイルの49か所をstyledに移し、81か所を残した（サーバーコンポーネントになり得るファイルの76か所、変数を参照する3か所、外で定義したスタイルの2か所）。型の誤りは0件、`next build`は通り、18画面（要素2,780個）で画像とスタイルが元と一致した。変換後の余白を1つ変えて組み立て直すと、6画面で差が出ることも確かめた
-- marketplaceからの導入（2026-12-12）: 別の設定フォルダで、`claude plugin marketplace add BoxPistols/mui-migrate`と`claude plugin install mui-migrate@mui-migrate`が通った。入ったプラグインで、CLIの`init`・`audit`・`convert`と、2つのフックが動いた。プロジェクトにtypescriptが無くても、導入のときに入るtypescript 5.9.3で読む。導入の大きさは83MB（リポジトリをまるごと写すので、本の画像やStorybookも入る）
+- marketplaceからの導入（2026-12-12）: 別の設定フォルダで、`claude plugin marketplace add BoxPistols/mui-migrate`と`claude plugin install mui-migrate@mui-migrate`が通った。入ったプラグインで、CLIの`init`・`audit`・`convert`と、2つのフックが動いた。プロジェクトにtypescriptが無くても、導入のときに入るtypescript 5.9.3で読む。導入の大きさは83MB（リポジトリをまるごと写すので、本の画像やStorybookも入る）。2026-12-13に、marketplaceがプラグインの中身だけを置いたブランチ`plugin`を指す形にし、24MB（ほとんどがtypescript）になった。別の設定フォルダで導入し、プロジェクトにtypescriptが無くてもCLIが動くことを確かめた
 ## まだ確かめていないこと（実物で動かしていない）
 - `/mui-migrate:sx-migrate`（ファイル単位の集中移行）と`sx-refactorer`エージェントを、本物のClaudeに使わせたときの出来。`/mui-migrate:sx-fix`と`sx-change-reviewer`は上のとおり確かめた
 - ダークの配色での見た目の比較、MUI v5とv6のリポジトリでの実行
