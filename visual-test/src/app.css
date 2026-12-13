@@ -910,6 +910,31 @@ body {
   color: var(--ok);
 }
 
+/* 解説の図。本の見本と同じ部品を、この画面の配色のまま描く。枠と面は比較のコードと同じ線と面の色 */
+.rule-demo {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+/* 図はライトで描くので、中の面もライトの白にする。本の画像と同じ見た目 */
+.rule-demo-canvas {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.rule-demo figcaption {
+  margin-bottom: var(--space-3);
+  color: var(--ink-sub);
+  font-size: var(--font-s);
+  font-weight: 600;
+}
+
 .refs {
   display: flex;
   flex-wrap: wrap;

@@ -76,3 +76,26 @@ writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 writeFileSync(join(outDir, 'rules.json'), JSON.stringify(Object.values(rules).map(({ file, ...r }) => r), null, 2));
 // 英語の表示に使う解説（rules/en/*.md）。idと節の並びは日本語と同じ
 writeFileSync(join(outDir, 'rules.en.json'), JSON.stringify(Object.values(loadRules(join(root, 'rules/en'))).map(({ file, ...r }) => r), null, 2));
+
+// 解説の図。本の見本（zenn/embed/src/book/rule-*）を、本と同じ見出しの後ろに画面でも描く。
+// zenn/embedの中から読み込むと、MUIとReactが向こうのnode_modulesから2つめとして読まれるので、ここへ写して画面の側の部品で描く。
+// 英語の解説は節の並びが日本語と同じなので、見出しの名前でなく節の番号で結び付ける
+const bookDir = join(root, 'zenn/embed/src/book');
+const ruleDemos = JSON.parse(readFileSync(join(root, 'zenn/chapters/rule-demos.json'), 'utf8'));
+const JAPANESE = /[\u3040-\u30ff\u4e00-\u9fff]/;
+// 画面に出る文字が日本語の見本は、英語の画面では出さない（コメントの行とJSXのコメントは数えない）
+const showsJapanese = (code) => code.split('\n').some((line) => JAPANESE.test(line.replace(/\{\/\*.*?\*\/\}/g, '').replace(/\/\/.*$/, '')));
+const demoIndex = {};
+for (const [id, byHeading] of Object.entries(ruleDemos)) {
+  const sections = rules[id]?.sections ?? [];
+  demoIndex[id] = Object.entries(byHeading).map(([heading, demos]) => ({
+    index: sections.findIndex((section) => section.heading === heading),
+    demos: demos.map((demo) => {
+      const dir = demo.split('/')[0];
+      cpSync(join(bookDir, dir), join(outDir, 'book', dir), { recursive: true });
+      return { id: demo, japanese: showsJapanese(readFileSync(join(bookDir, `${demo}.tsx`), 'utf8')) };
+    }),
+  }));
+  for (const entry of demoIndex[id]) if (entry.index < 0) throw new Error(`zenn/chapters/rule-demos.json: ${id}の見出しが解説にありません`);
+}
+writeFileSync(join(outDir, 'rule-demos.json'), JSON.stringify(demoIndex, null, 2));

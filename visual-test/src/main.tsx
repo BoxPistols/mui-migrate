@@ -1,9 +1,10 @@
-import { Fragment, StrictMode, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { Fragment, StrictMode, Suspense, lazy, useEffect, useMemo, useRef, useState, type ComponentType, type LazyExoticComponent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
+import { CssBaseline, ThemeProvider, createTheme, type ThemeOptions } from '@mui/material';
 import manifest from './generated/manifest.json';
 import rulesData from './generated/rules.json';
 import rulesEnData from './generated/rules.en.json';
+import ruleDemoData from './generated/rule-demos.json';
 import logoData from './generated/logo.json';
 import { themeOptions } from './generated/theme';
 import './fonts';
@@ -12,6 +13,8 @@ import { highlightTsx, type TsxSegment } from '../../web/src/highlight.mjs';
 import { translateEngineMessage } from '../../web/src/engine-messages.mjs';
 import { getLang, locale, setLang, t, useLang, type Lang } from './i18n';
 import { ResetView } from './ResetView';
+// @ts-expect-error 型の宣言の無い.mjs（道具`mui-migrate modernize`のレシピ）
+import { RECIPES } from '../../modern/recipes.mjs';
 
 type DiffOp = { type: 'same' | 'add' | 'del'; text: string };
 type Action =
@@ -364,6 +367,55 @@ function RefLinks({ refs }: { refs: Rule['refs'] }) {
   );
 }
 
+// 解説の図。本の見本と同じ部品（prepare.mjsが写したもの）を、本と同じ見出しの後ろに描く
+type RuleDemoEntry = { index: number; demos: { id: string; japanese: boolean }[] };
+const RULE_DEMOS = ruleDemoData as Record<string, RuleDemoEntry[]>;
+const DEMO_MODULES = import.meta.glob<{ default: ComponentType }>('./generated/book/**/*.tsx');
+const lazyDemos = new Map<string, LazyExoticComponent<ComponentType>>();
+function demoComponent(id: string) {
+  const load = DEMO_MODULES[`./generated/book/${id}.tsx`];
+  if (!load) return null;
+  if (!lazyDemos.has(id)) lazyDemos.set(id, lazy(load));
+  return lazyDemos.get(id)!;
+}
+
+// 解説の画面はMUIのテーマの外にあるので、図を本の見本と同じテーマ（zenn/embed/src/main.tsxのbookTheme）で包む。
+// 見本には自分でcreateTheme()を入れ子にするもの（ライトになる）があるので、画面がダークでも図はライトで描き、
+// 本の画像と同じ見た目にそろえる。ダークを見せる見本は、自分でdata-theme="dark"を付けた中だけがダークになる
+// colorSchemeNodeをnullにして、MUIが<html>のdata-theme（この画面の配色）を書き換えないようにする。明暗は枠のdata-themeで決める
+const labelRecipe = (RECIPES as { id: string; build: () => ThemeOptions }[]).find((recipe) => recipe.id === 'label');
+const demoTheme = createTheme({
+  cssVariables: { colorSchemeSelector: 'data-theme' },
+  colorSchemes: { light: true, dark: true },
+  ...labelRecipe?.build(),
+});
+
+function RuleDemos({ ruleId, index }: { ruleId: string; index: number }) {
+  const lang = useLang();
+  const demos = (RULE_DEMOS[ruleId] ?? []).filter((entry) => entry.index === index).flatMap((entry) => entry.demos).filter((demo) => lang === 'ja' || !demo.japanese);
+  if (!demos.length) return null;
+  return (
+    <>
+      {demos.map((demo) => {
+        const Demo = demoComponent(demo.id);
+        if (!Demo) return null;
+        return (
+          <figure key={demo.id} className="rule-demo">
+            <figcaption>{t('描いた結果', 'Rendered result')}</figcaption>
+            <div className="rule-demo-canvas" data-theme="light">
+              <ThemeProvider theme={demoTheme} defaultMode="light" storageManager={null} colorSchemeNode={null}>
+                <Suspense fallback={null}>
+                  <Demo />
+                </Suspense>
+              </ThemeProvider>
+            </div>
+          </figure>
+        );
+      })}
+    </>
+  );
+}
+
 // 1つの解説を出す。compactは手順の横に出すとき（「確かめ方」を省き、全文へのリンクを付ける）。
 // 読む量を減らすため、アンチパターンと正解例のコードを先に見せ、説明の文は「説明を読む」で開いたときだけ出す。
 // 検索中は当たった語が畳んだ中にあっても見えるよう、開いておく（expanded）
@@ -377,6 +429,7 @@ function RuleArticle({ rule, compact, expanded }: { rule: Rule; compact?: boolea
     <section key={s.heading} className="rule-section">
       <h4>{s.heading}</h4>
       <Html html={s.html} />
+      <RuleDemos ruleId={rule.id} index={rule.sections.indexOf(s)} />
     </section>
   ));
   return (
@@ -395,6 +448,7 @@ function RuleArticle({ rule, compact, expanded }: { rule: Rule; compact?: boolea
           </section>
         </div>
       )}
+      {anti && good && <RuleDemos ruleId={rule.id} index={rule.sections.indexOf(good)} />}
       {anti && good ? (
         <details className="rule-more-text" open={expanded}>
           <summary>{t(`説明を読む（${prose.map((s) => s.heading).join('・')}）`, `Read more (${prose.map((s) => s.heading).join(', ')})`)}</summary>
@@ -680,6 +734,7 @@ function GuideView({ selected }: { selected?: string }) {
                     <span dangerouslySetInnerHTML={{ __html: s.headingHtml }} />
                   </summary>
                   <Html html={s.html} />
+                  <RuleDemos ruleId="qa" index={index} />
                 </details>
               ))}
             </div>
