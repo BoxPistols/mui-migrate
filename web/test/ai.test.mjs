@@ -1,7 +1,7 @@
 // AIの指示文と窓口の入口の検査。Claude APIは呼ばない
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { AI_LIMITS, buildAiPrompt, normalizeAiInput } from "../src/ai-prompts.mjs";
+import { AI_LIMITS, aiInputTooLarge, buildAiPrompt, normalizeAiInput } from "../src/ai-prompts.mjs";
 import handler from "../../netlify/functions/ai.mjs";
 
 test("知らない作業の種類では指示文を作らない", () => {
@@ -43,6 +43,20 @@ test("別のサイトからの呼び出しと、知らない作業は断る", as
     assert.equal(noOrigin.status, 403);
     const free = await handler(new Request("https://example.com/api/ai", { method: "POST", headers: { origin: "https://example.com" }, body: JSON.stringify({ task: "free", input: { prompt: "x" } }) }), {});
     assert.equal(free.status, 400);
+  } finally {
+    delete process.env.ANTHROPIC_API_KEY;
+  }
+});
+
+test("上限を超えた入力は切り詰めずに413で断る", async () => {
+  process.env.ANTHROPIC_API_KEY = "test-placeholder";
+  try {
+    const big = { opening: "<Box " + "a".repeat(AI_LIMITS.text) + " />" };
+    assert.equal(aiInputTooLarge("convert", big), true);
+    assert.equal(aiInputTooLarge("names", { items: Array.from({ length: AI_LIMITS.items + 1 }, () => ({})) }), true);
+    assert.equal(aiInputTooLarge("names", { items: Array.from({ length: AI_LIMITS.items }, () => ({})) }), false);
+    const res = await handler(new Request("https://example.com/api/ai", { method: "POST", headers: { origin: "https://example.com" }, body: JSON.stringify({ task: "convert", input: big }) }), {});
+    assert.equal(res.status, 413);
   } finally {
     delete process.env.ANTHROPIC_API_KEY;
   }

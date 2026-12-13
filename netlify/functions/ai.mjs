@@ -3,7 +3,7 @@
 // 費用の上限は2重にする。ここで1日の回数を数え、Claude Consoleのワークスペースの月の上限で止める。
 import Anthropic from "@anthropic-ai/sdk";
 import { getStore } from "@netlify/blobs";
-import { AI_SCHEMAS, buildAiPrompt } from "../../web/src/ai-prompts.mjs";
+import { AI_SCHEMAS, AI_STREAM_END, aiInputTooLarge, buildAiPrompt } from "../../web/src/ai-prompts.mjs";
 
 const MODEL = process.env.AI_MODEL || "claude-opus-5-5";
 const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 200);
@@ -57,6 +57,7 @@ export default async (req, context) => {
   try { body = await req.json(); } catch { return json(400, { code: "bad_request" }); }
   const task = body && body.task;
   const spec = TASKS[task];
+  if (spec && aiInputTooLarge(task, body.input)) return json(413, { code: "too_large" });
   const prompt = spec && buildAiPrompt(task, body.input);
   if (!prompt) return json(400, { code: "bad_request" });
 
@@ -81,16 +82,18 @@ export default async (req, context) => {
     const encoder = new TextEncoder();
     const out = new ReadableStream({
       async start(controller) {
+        let end = "done";
         try {
           for await (const event of stream) {
             if (event.type === "content_block_delta" && event.delta.type === "text_delta") controller.enqueue(encoder.encode(event.delta.text));
           }
           const final = await stream.finalMessage();
-          if (final.stop_reason === "refusal") controller.enqueue(encoder.encode("\n\n[refusal]"));
+          if (final.stop_reason === "refusal" || final.stop_reason === "max_tokens") end = final.stop_reason;
         } catch (e) {
-          if (!req.signal.aborted) controller.enqueue(encoder.encode("\n\n[error]"));
+          end = "error";
           console.error("review failed", e && e.status, e && e.message);
         }
+        if (!req.signal.aborted) controller.enqueue(encoder.encode(AI_STREAM_END + end));
         controller.close();
       },
       cancel() { stream.abort(); },

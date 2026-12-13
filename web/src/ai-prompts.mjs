@@ -12,7 +12,20 @@ export const AI_RULES = [
 ];
 
 // 窓口が受け取る値の上限。変換ページが送る量より少し大きくしてある
-export const AI_LIMITS = { text: 4000, diff: 14000, list: 120, items: 60, name: 80 };
+export const AI_LIMITS = { text: 8000, diff: 14000, list: 120, items: 60, name: 80 };
+
+// 差分の確認は文字を流して返すので、終わり方（done・max_tokens・refusal・error）を本文の後ろに区切りの文字で付ける
+export const AI_STREAM_END = "\u0000";
+
+// 上限を超えた入力は切り詰めずに断る。開始タグの後半が欠けると、属性の抜けた変換案が通ってしまうため
+export function aiInputTooLarge(task, input) {
+  const i = input && typeof input === "object" ? input : {};
+  const long = (v, max) => typeof v === "string" && v.length > max;
+  if (task === "convert") return long(i.opening, AI_LIMITS.text) || long(i.snippet, AI_LIMITS.text);
+  if (task === "names") return Array.isArray(i.items) && i.items.length > AI_LIMITS.items;
+  if (task === "review") return long(i.diff, AI_LIMITS.diff);
+  return false;
+}
 
 export const AI_SCHEMAS = {
   convert: {

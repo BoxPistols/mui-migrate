@@ -218,8 +218,9 @@
   function renderAi(site, ai) {
     const k = keyOf(site);
     const wrap = el("div", { class: "ai-box" });
-    if (!state.sample) {
-      wrap.append(el("p", { class: "muted", text: tr("いまはAIの変換案を使えません。", "AI proposals are not available right now.") }));
+    if (!state.sample && !(ai && ai.status === "done")) {
+      // 上限に達して使えなくなったときは、その理由を残す
+      wrap.append(el("p", { class: "muted", text: (ai && ai.error) || tr("いまはAIの変換案を使えません。", "AI proposals are not available right now.") }));
       return wrap;
     }
     if (!ai || ai.status === "idle" || ai.status === "error") {
@@ -238,7 +239,7 @@
       el("div", { class: "ai-head" }, use, el("label", { for: `ai-${site.id}`, text: tr(`AI の案を使う（${p.name}）`, `Use the AI proposal (${p.name})`) })),
       el("pre", { class: "ai-code" }, el("code", { text: `${p.definition}\n\n${p.opening}` })),
       p.notes ? el("p", { class: "ai-notes", text: p.notes }) : null,
-      el("button", { class: "link", type: "button", onclick: () => aiConvert(site), text: tr("作り直す", "Try again") }),
+      state.sample ? el("button", { class: "link", type: "button", onclick: () => aiConvert(site), text: tr("作り直す", "Try again") }) : null,
     );
     return wrap;
   }
@@ -261,6 +262,11 @@
       opening: state.source.slice(site.openingRange.start, site.openingRange.end),
       snippet: site.snippet,
     };
+    if (aiInputTooLarge("convert", input)) {
+      Object.assign(ai, { status: "error", error: tr("要素が長すぎるため、AI に送れません", "This element is too long to send to AI") });
+      renderList();
+      return;
+    }
     try {
       const out = await state.sample.json("convert", input, { signal: ai.controller.signal });
       const name = String(out.name || "").trim();
@@ -281,10 +287,10 @@
       const msg = code === "cancelled" ? tr("止めました", "Stopped")
         : code === "not_granted" ? tr("AI の利用が許可されませんでした", "AI use was not allowed")
         : code === "rate_limited" ? tr("混み合っています。少し待ってから作り直してください", "AI is busy. Wait a moment and try again")
-        : code === "daily_limit" ? tr("今日使える回数の上限に達しました。明日また使えます", "Today's limit has been reached. Try again tomorrow")
+        : code === "daily_limit" ? DAILY_LIMIT_TEXT()
         : code === "refusal" ? tr("この内容では変換案を作れませんでした", "A proposal could not be written for this code")
         : (e && e.message) || tr("変換案を作れませんでした", "Could not write a proposal");
-      if (code === "not_granted") { state.sample = null; }
+      if (code === "not_granted" || code === "daily_limit") { state.sample = null; updateAiVisibility(); }
       Object.assign(ai, { status: "error", error: msg });
     }
     renderList();
@@ -308,26 +314,29 @@
       code: s.snippet.split("\n").slice(0, 8).join("\n"),
     }));
     try {
-      const out = await state.sample.json("names", { reserved: [...reserved], items });
       let applied = 0, rejected = 0;
       const used = new Set(reserved);
-      for (const { id, name } of out.names || []) {
-        const site = targets.find((s) => keyOf(s) === id);
-        if (!site) continue;
-        if (!state.E.isValidName(String(name), used)) { rejected++; continue; }
-        used.add(name);
-        const o = state.overrides.get(id) || {};
-        o.name = name; o.validName = name;
-        state.overrides.set(id, o);
-        applied++;
+      // 窓口が1回に受け取る数に合わせて分けて送る。先に決めた名前は、後の組で使わないよう渡す
+      for (let at = 0; at < items.length; at += AI_LIMITS.items) {
+        const out = await state.sample.json("names", { reserved: [...used], items: items.slice(at, at + AI_LIMITS.items) });
+        for (const { id, name } of out.names || []) {
+          const site = targets.find((s) => keyOf(s) === id);
+          if (!site) continue;
+          if (!state.E.isValidName(String(name), used)) { rejected++; continue; }
+          used.add(name);
+          const o = state.overrides.get(id) || {};
+          o.name = name; o.validName = name;
+          state.overrides.set(id, o);
+          applied++;
+        }
       }
       $("#ai-status").textContent = tr(`${applied} か所の名前を変えました${rejected ? `（${rejected} か所は使えない名前だったため元のまま）` : ""}`,
         `Renamed ${applied}${rejected ? ` (${rejected} kept their original names because the suggestions were not valid)` : ""}`);
     } catch (e) {
       $("#ai-status").textContent = e && e.code === "not_granted" ? tr("AI の利用が許可されませんでした", "AI use was not allowed")
-        : e && e.code === "daily_limit" ? tr("今日使える回数の上限に達しました。明日また使えます", "Today's limit has been reached. Try again tomorrow")
+        : e && e.code === "daily_limit" ? DAILY_LIMIT_TEXT()
         : tr("名前を提案できませんでした", "Could not suggest names");
-      if (e && e.code === "not_granted") { state.sample = null; updateAiVisibility(); }
+      if (e && (e.code === "not_granted" || e.code === "daily_limit")) { state.sample = null; updateAiVisibility(); }
     }
     btn.disabled = false;
     btn.textContent = tr("名前を AI で提案", "Suggest names with AI");
@@ -340,6 +349,7 @@
     const out = $("#review");
     const btn = $("#ai-review");
     if (reviewController) { reviewController.abort(); return; }
+    if (!state.result || !state.sample) return;
     const ops = lineDiff(state.source.split("\n"), state.result.code.split("\n"));
     const diff = ops.filter((o) => o.type !== "same").map((o) => (o.type === "add" ? "+ " : "- ") + o.text).join("\n").slice(0, 14000);
     if (!diff) { out.hidden = false; out.textContent = tr("変更がありません", "No changes"); return; }
@@ -350,9 +360,14 @@
     try {
       await state.sample.text("review", { lang: I18N.lang, diff }, { signal: reviewController.signal, onText: ({ text }) => (out.textContent = text) });
     } catch (e) {
-      out.textContent = e && e.code === "cancelled" ? (e.text || tr("止めました", "Stopped"))
-        : e && e.code === "daily_limit" ? tr("今日使える回数の上限に達しました。明日また使えます", "Today's limit has been reached. Try again tomorrow")
+      const code = e && e.code;
+      const note = code === "cancelled" ? tr("止めました", "Stopped")
+        : code === "daily_limit" ? DAILY_LIMIT_TEXT()
+        : code === "max_tokens" ? tr("確認の途中で長さの上限に達しました。上の内容は途中までです", "The review hit its length limit. The text above is incomplete")
+        : code === "refusal" ? tr("この差分は確認できませんでした", "This diff could not be reviewed")
         : tr("確認できませんでした", "Could not review");
+      out.textContent = e && e.text ? `${e.text}\n\n${note}` : note;
+      if (code === "not_granted" || code === "daily_limit") { state.sample = null; updateAiVisibility(); }
     }
     reviewController = null;
     btn.textContent = tr("AI で差分を確認", "Review the diff with AI");
@@ -386,21 +401,27 @@
         const res = await post(task, input, opts.signal);
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
-        let text = "";
+        let raw = "";
+        const body = () => raw.split(AI_STREAM_END)[0];
         try {
           for (;;) {
             const { done, value } = await reader.read();
             if (done) break;
-            text += decoder.decode(value, { stream: true });
-            if (opts.onText) opts.onText({ text });
+            raw += decoder.decode(value, { stream: true });
+            if (opts.onText) opts.onText({ text: body() });
           }
         } catch {
-          throw { code: opts.signal && opts.signal.aborted ? "cancelled" : "network", text };
+          throw { code: opts.signal && opts.signal.aborted ? "cancelled" : "network", text: body() };
         }
-        return text;
+        // 終わりの印が無いのは、途中で切れたとき
+        const end = raw.includes(AI_STREAM_END) ? raw.split(AI_STREAM_END)[1] : "error";
+        if (end !== "done") throw { code: end, text: body() };
+        return body();
       },
     };
   }
+
+  const DAILY_LIMIT_TEXT = () => tr("今日使える回数の上限に達しました。明日また使えます", "Today's limit has been reached. Try again tomorrow");
 
   function updateAiVisibility() {
     const on = !!state.sample;
