@@ -331,6 +331,10 @@
   "width": 700,
   "height": 355
  },
+ "book/migration-history/WhereToStart": {
+  "width": 700,
+  "height": 288
+ },
  "book/practice-primitives/Blocks": {
   "width": 700,
   "height": 369
@@ -626,6 +630,10 @@
  "book/tour-theme-components/DefaultProps": {
   "width": 700,
   "height": 168
+ },
+ "book/tour-theme-typescript/PaletteDeclarations": {
+  "width": 700,
+  "height": 300
  },
  "book/tour-upgrade/UpgradePath": {
   "width": 700,
