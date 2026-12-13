@@ -109,6 +109,30 @@ export function pack(units, limit) {
   return { parts, dropped };
 }
 
+// pack と同じ詰め方で、最後の章だけが短く残らないように長さをそろえる。
+// 前から上限まで詰めると、2,500字ほどの切れ端が1章になることがあった（Toolbar APIだけの章など）。
+// 章の数と載せない見本が変わらない範囲で上限を下げて詰め直し、いちばん下げたものを使う
+const SHORT_TAIL = 0.3;
+const STEP = 1000;
+const partSize = (part) => part.reduce((sum, unit) => sum + unit.text.length + 2, 0);
+export function packBalanced(units, limit) {
+  const first = pack(units, limit);
+  const count = first.parts.length;
+  if (count < 2 || partSize(first.parts[count - 1]) >= limit * SHORT_TAIL) return first;
+  let best = first;
+  for (let next = limit - STEP; next >= limit / 2; next -= STEP) {
+    let tried;
+    try {
+      tried = pack(units, next);
+    } catch {
+      break;
+    }
+    if (tried.parts.length !== count || tried.dropped.length !== first.dropped.length) break;
+    best = tried;
+  }
+  return best;
+}
+
 // 章の最初の行が見出しなら、その文字を返す（分けた章の題に使う）
 export function leadingHeading(text) {
   const first = text.split("\n").find((line) => line.trim()) ?? "";

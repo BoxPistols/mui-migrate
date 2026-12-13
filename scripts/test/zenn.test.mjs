@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { build, BOOKS, keepPublished, publishTargets, REFERENCE } from "../build-zenn.mjs";
+import { build, BOOKS, keepPublished, publishTargets, REFERENCE, SUMMARIZED } from "../build-zenn.mjs";
 import { auditDir } from "../lib/audit.mjs";
 import { checkPage, loadPages } from "../mui-reference.mjs";
 import { IMAGES, IMAGE_MAX_BYTES, imagesIn } from "../zenn-images.mjs";
@@ -115,9 +115,9 @@ test("zenn/theme/chaptersの章は、すべてブックに入る", () => {
   assert.deepEqual(CHAPTERS.filter((c) => c.from === "theme").map((c) => c.slug).sort(), themeChapterSlugs());
 });
 
-test("訳の章は、どれもちょうど1冊に入る", () => {
+test("訳の章は、早見表にまとめたものを除き、どれもちょうど1冊に入る", () => {
   const used = CHAPTERS.filter((c) => c.from === "reference").map((c) => c.slug);
-  assert.deepEqual([...used].sort(), REFERENCE.map((c) => c.slug).sort());
+  assert.deepEqual([...used].sort(), REFERENCE.map((c) => c.slug).filter((s) => !SUMMARIZED.includes(s)).sort());
 });
 
 test("どの本にも、最初に「この本について」と「ライセンスと原文の出どころ」がある", () => {
@@ -165,7 +165,7 @@ test("訳の章に、MUIのドキュメントの記法と変換の印が残っ�
   const references = Object.entries(files).filter(([name]) => name.startsWith("ref-"));
   const apiTitles = loadPages().filter((p) => p.id.startsWith("api/")).map((p) => p.title);
   const whole = references.map(([, text]) => text).join("\n");
-  for (const c of REFERENCE) assert.ok(files[`${c.slug}.md`], `${c.slug}.md がある`);
+  for (const c of REFERENCE) if (!SUMMARIZED.includes(c.slug)) assert.ok(files[`${c.slug}.md`], `${c.slug}.md がある`);
   for (const [name, text] of references) {
     const c = { slug: name.replace(/\.md$/, "") };
     // コードのブロックの外だけを見る

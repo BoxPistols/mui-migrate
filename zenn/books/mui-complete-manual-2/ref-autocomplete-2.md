@@ -1,5 +1,5 @@
 ---
-title: "部品：Autocomplete（2/3）1つの値のレンダー（Single value rendering）"
+title: "部品：Autocomplete（2/3）無効な選択肢（Disabled options）"
 ---
 
 :::message
@@ -8,6 +8,335 @@ title: "部品：Autocomplete（2/3）1つの値のレンダー（Single value r
 
 デモには、公式のコードを既定のテーマで描いた画面の画像を載せています。画像は見た目を確かめるためのもので、押しても開いたり切り替わったりしません。写真は絵に置き換えています。動きは、各デモの「公式サイトで動きを見る」から確かめられます。
 :::
+
+## 無効な選択肢（Disabled options）
+
+デモ「DisabledOptions」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#disabled-options)）
+
+![デモ「DisabledOptions」の画面](/images/mui-complete-manual/components/autocomplete/DisabledOptions.png =700x)
+
+```tsx
+<Autocomplete
+  options={timeSlots}
+  getOptionDisabled={(option) =>
+    option === timeSlots[0] || option === timeSlots[2]
+  }
+  sx={{ width: 300 }}
+  renderInput={(params) => <TextField {...params} label="Disabled options" />}
+/>
+```
+
+:::details DisabledOptions.tsx（コードの全体、23行）
+```tsx:DisabledOptions.tsx
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+
+export default function DisabledOptions() {
+  return (
+    <Autocomplete
+      options={timeSlots}
+      getOptionDisabled={(option) =>
+        option === timeSlots[0] || option === timeSlots[2]
+      }
+      sx={{ width: 300 }}
+      renderInput={(params) => <TextField {...params} label="Disabled options" />}
+    />
+  );
+}
+
+// One time slot every 30 minutes.
+const timeSlots = Array.from(new Array(24 * 2)).map(
+  (_, index) =>
+    `${index < 20 ? '0' : ''}${Math.floor(index / 2)}:${
+      index % 2 === 0 ? '00' : '30'
+    }`,
+);
+```
+:::
+
+## `useAutocomplete`
+
+高度なカスタマイズのために、描画を伴わない（ヘッドレスの）`useAutocomplete()`フックを公開しています。このフックは、JSXのレンダーに関わるpropsを除いて、Autocompleteコンポーネントとほぼ同じオプションを受け取ります。Autocompleteコンポーネントはこのフックで作られています。
+
+```tsx
+import useAutocomplete from '@mui/material/useAutocomplete';
+```
+
+- [gzipで圧縮して4.6 kB](https://bundlephobia.com/package/@mui/material)です。
+
+デモ「UseAutocomplete」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#useautocomplete)）
+
+![デモ「UseAutocomplete」の画面](/images/mui-complete-manual/components/autocomplete/UseAutocomplete.png =700x)
+
+```tsx
+<div {...getRootProps()}>
+  <Label {...getInputLabelProps()}>useAutocomplete</Label>
+  <Input {...getInputProps()} />
+</div>
+{groupedOptions.length > 0 ? (
+  <Listbox {...getListboxProps()}>
+    {groupedOptions.map((option, index) => {
+      const { key, ...optionProps } = getOptionProps({ option, index });
+      return (
+        <li key={key} {...optionProps}>
+          {option.title}
+        </li>
+      );
+    })}
+  </Listbox>
+) : null}
+```
+
+:::details UseAutocomplete.tsx（コードの全体、85行）
+```tsx:UseAutocomplete.tsx
+import useAutocomplete from '@mui/material/useAutocomplete';
+import { styled } from '@mui/system';
+
+const Label = styled('label')({
+  display: 'block',
+});
+
+const Input = styled('input')(({ theme }) => ({
+  width: 200,
+  backgroundColor: '#fff',
+  color: '#000',
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#000',
+    color: '#fff',
+  }),
+}));
+
+const Listbox = styled('ul')(({ theme }) => ({
+  width: 200,
+  margin: 0,
+  padding: 0,
+  zIndex: 1,
+  position: 'absolute',
+  listStyle: 'none',
+  backgroundColor: '#fff',
+  overflow: 'auto',
+  maxHeight: 200,
+  border: '1px solid rgba(0,0,0,.25)',
+  '& li.Mui-focused': {
+    backgroundColor: '#4a8df6',
+    color: 'white',
+    cursor: 'pointer',
+  },
+  '& li:active': {
+    backgroundColor: '#2977f5',
+    color: 'white',
+  },
+  ...theme.applyStyles('dark', {
+    backgroundColor: '#000',
+  }),
+}));
+
+export default function UseAutocomplete() {
+  const {
+    getRootProps,
+    getInputLabelProps,
+    getInputProps,
+    getListboxProps,
+    getOptionProps,
+    groupedOptions,
+  } = useAutocomplete({
+    id: 'use-autocomplete-demo',
+    options: top100Films,
+    getOptionLabel: (option) => option.title,
+  });
+
+  return (
+    <div>
+      <div {...getRootProps()}>
+        <Label {...getInputLabelProps()}>useAutocomplete</Label>
+        <Input {...getInputProps()} />
+      </div>
+      {groupedOptions.length > 0 ? (
+        <Listbox {...getListboxProps()}>
+          {groupedOptions.map((option, index) => {
+            const { key, ...optionProps } = getOptionProps({ option, index });
+            return (
+              <li key={key} {...optionProps}>
+                {option.title}
+              </li>
+            );
+          })}
+        </Listbox>
+      ) : null}
+    </div>
+  );
+}
+
+// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
+const top100Films = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか97件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+### カスタマイズしたフック（Customized hook）
+
+デモ「CustomizedHook」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#customized-hook)）
+
+![デモ「CustomizedHook」の画面](/images/mui-complete-manual/components/autocomplete/CustomizedHook.png =700x)
+
+```tsx
+<CustomAutocomplete<FilmOptionType>
+  id="customized-hook-demo"
+  defaultValue={[top100Films[1]]}
+  options={top100Films}
+  getOptionLabel={(option) => option.title}
+/>
+```
+
+コードは243行あるので載せていません。[CustomizedHook.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/autocomplete/CustomizedHook.tsx)
+
+フックではなく`Autocomplete`コンポーネントを使う例は、[カスタマイズ](https://mui.com/material-ui/react-autocomplete/#customization)の節を参照してください。
+
+## 非同期のリクエスト（Asynchronous requests）
+
+このコンポーネントは、2つの異なる非同期の使い方に対応しています。
+
+- [開いたときに読み込む](#%E9%96%8B%E3%81%84%E3%81%9F%E3%81%A8%E3%81%8D%E3%81%AB%E8%AA%AD%E3%81%BF%E8%BE%BC%E3%82%80%EF%BC%88load-on-open%EF%BC%89)：コンポーネントが操作されるのを待ってから選択肢を読み込みます。
+- [入力しながら検索する](#%E5%85%A5%E5%8A%9B%E3%81%97%E3%81%AA%E3%81%8C%E3%82%89%E6%A4%9C%E7%B4%A2%E3%81%99%E3%82%8B%EF%BC%88search-as-you-type%EF%BC%89)：キーを押すたびに新しいリクエストを出します。
+
+### 開いたときに読み込む（Load on open）
+
+ネットワークのリクエストが終わるまで、読み込み中の状態を表示します。
+
+デモ「Asynchronous」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#load-on-open)）
+
+![デモ「Asynchronous」の画面](/images/mui-complete-manual/components/autocomplete/Asynchronous.png =700x)
+
+:::details Asynchronous.tsx（コード、78行）
+```tsx:Asynchronous.tsx
+import * as React from 'react';
+import TextField from '@mui/material/TextField';
+import Autocomplete from '@mui/material/Autocomplete';
+import CircularProgress from '@mui/material/CircularProgress';
+
+interface Film {
+  title: string;
+  year: number;
+}
+
+function sleep(duration: number): Promise<void> {
+  return new Promise<void>((resolve) => {
+    setTimeout(() => {
+      resolve();
+    }, duration);
+  });
+}
+
+export default function Asynchronous() {
+  const [open, setOpen] = React.useState(false);
+  const [options, setOptions] = React.useState<readonly Film[]>([]);
+  const [loading, setLoading] = React.useState(false);
+
+  const handleOpen = () => {
+    setOpen(true);
+    (async () => {
+      setLoading(true);
+      await sleep(1e3); // For demo purposes.
+      setLoading(false);
+
+      setOptions([...topFilms]);
+    })();
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setOptions([]);
+  };
+
+  return (
+    <Autocomplete
+      sx={{ width: 300 }}
+      open={open}
+      onOpen={handleOpen}
+      onClose={handleClose}
+      isOptionEqualToValue={(option, value) => option.title === value.title}
+      getOptionLabel={(option) => option.title}
+      options={options}
+      loading={loading}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          label="Asynchronous"
+          slotProps={{
+            ...params.slotProps,
+            input: {
+              ...params.slotProps.input,
+              endAdornment: (
+                <React.Fragment>
+                  {loading ? <CircularProgress color="inherit" size={20} /> : null}
+                  {params.slotProps.input.endAdornment}
+                </React.Fragment>
+              ),
+            },
+          }}
+        />
+      )}
+    />
+  );
+}
+
+// Top films as rated by IMDb users. http://www.imdb.com/chart/top
+const topFilms = [
+  { title: 'The Shawshank Redemption', year: 1994 },
+  { title: 'The Godfather', year: 1972 },
+  { title: 'The Godfather: Part II', year: 1974 },
+  // …ほか29件は省略しています。全体は公式のソースにあります
+];
+```
+:::
+
+### 入力しながら検索する（Search as you type）
+
+キーを押すたびに新しい選択肢を取得し、テキストボックスのいまの値でサーバー側で絞り込む仕組みなら、リクエストの間引き（スロットリング）を考えるとよいでしょう。
+
+あわせて、`filterOptions` propを上書きして、`Autocomplete`コンポーネントに組み込まれた絞り込みを無効にする必要があります。
+
+```jsx
+<Autocomplete filterOptions={(x) => x} />
+```
+
+### Google Mapsの場所（Google Maps place）
+
+Google Maps Places Autocompleteのための、カスタマイズしたUIです。このデモでは、[Google Maps JavaScript](https://developers.google.com/maps/documentation/javascript/overview)と[Google Places](https://developers.google.com/maps/documentation/places/web-service/overview)のAPIを読み込む必要があります。
+
+デモ「GoogleMaps」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#google-maps-place)）
+
+![デモ「GoogleMaps」の画面](/images/mui-complete-manual/components/autocomplete/GoogleMaps.png =700x)
+
+コードは351行あるので載せていません。[GoogleMaps.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/autocomplete/GoogleMaps.tsx)
+
+このデモは、[autosuggest-highlight](https://github.com/moroshko/autosuggest-highlight)を使っています。これは、autosuggestやautocompleteのコンポーネントの中の文字を強調するための、小さな（1 kB）ユーティリティです。
+
+:::message alert
+Google Maps JavaScript APIとPlaces APIを使い始める前に、自分の[APIキー](https://developers.google.com/maps/documentation/javascript/get-api-key)を取得する必要があります。
+
+このデモでは、APIへのリクエストの割り当て量が限られています。割り当て量を超えると、「Paris」に対する応答が表示されます。
+:::
+
+### 無限の読み込み（Infinite loading）
+
+このデモでは、`@tanstack/react-query`を使い、いまのリストの最後に達したときに新しいデータを取得して、既存の`options`に足していきます。リストは`@tanstack/react-virtual`で仮想化しています。
+
+デモ「InfiniteLoading」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#infinite-loading)）
+
+![デモ「InfiniteLoading」の画面](/images/mui-complete-manual/components/autocomplete/InfiniteLoading.png =700x)
+
+```tsx
+<QueryClientProvider client={queryClient}>
+  <InfiniteQueryAutocomplete />
+</QueryClientProvider>
+```
+
+コードは356行あるので載せていません。[InfiniteLoading.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/autocomplete/InfiniteLoading.tsx)
 
 ## 1つの値のレンダー（Single value rendering）
 
@@ -693,575 +1022,3 @@ const top100Films = [
 ];
 ```
 :::
-
-## カスタマイズ（Customization）
-
-### 独自の入力欄（Custom input）
-
-`renderInput` propを使うと、レンダーする入力欄をカスタマイズできます。その引数には、そのまま渡さなければならないpropsが入っています。特に、`params.slotProps.input`（その`ref`を含む）と`params.slotProps.htmlInput`に注意してください。
-
-Autocompleteは、選んだ値を`params.slotProps.input.startAdornment`を通してレンダーします。独自の先頭の装飾を足すときは、渡された装飾も残してください。
-
-```tsx
-const getInputSlotProps = (params) => ({
-  ...params.slotProps.input,
-  startAdornment: (
-    <>
-      {customStartAdornment}
-      {params.slotProps.input.startAdornment}
-    </>
-  ),
-});
-
-<Autocomplete
-  options={options}
-  renderInput={(params) => (
-    <TextField
-      {...params}
-      slotProps={{
-        ...params.slotProps,
-        input: getInputSlotProps(params),
-      }}
-    />
-  )}
-/>;
-```
-
-同じように、`params.slotProps.input.endAdornment`をカスタマイズするときも、渡されたものを残してください。ここにはAutocompleteに組み込まれた操作の部品が入っています。
-
-:::message alert
-Autocompleteの中で独自の入力のコンポーネントを使うときは、その下にあるDOM要素へrefを転送してください。
-:::
-
-デモ「CustomInputAutocomplete」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#custom-input)）
-
-![デモ「CustomInputAutocomplete」の画面](/images/mui-complete-manual/components/autocomplete/CustomInputAutocomplete.png =700x)
-
-```tsx:CustomInputAutocomplete.tsx
-import Autocomplete from '@mui/material/Autocomplete';
-
-const options = ['Option 1', 'Option 2'];
-
-export default function CustomInputAutocomplete() {
-  return (
-    <label>
-      Value:{' '}
-      <Autocomplete
-        sx={(theme) => ({
-          display: 'inline-block',
-          '& input': {
-            width: 200,
-            bgcolor: 'background.paper',
-            color: theme.palette.getContrastText(theme.palette.background.paper),
-          },
-        })}
-        id="custom-input-demo"
-        options={options}
-        renderInput={(params) => (
-          <div ref={params.slotProps.input.ref}>
-            <input type="text" {...params.slotProps.htmlInput} />
-          </div>
-        )}
-      />
-    </label>
-  );
-}
-```
-
-### `styled()`で包む（Wrapping with `styled()`）
-
-Autocompleteはジェネリックなコンポーネントです。TypeScriptは`options` propから選択肢の型を推論し、その型を`getOptionLabel`、`renderOption`、`onChange`などのpropsの型付けに使います。`styled()`ユーティリティで包むと、これらのジェネリックの型が失われ、選択肢の型は`unknown`になります。型を残すには、スタイルを当てたコンポーネントを`typeof Autocomplete`にキャストし直します。
-
-```tsx
-import Autocomplete from '@mui/material/Autocomplete';
-import TextField from '@mui/material/TextField';
-import { styled } from '@mui/material/styles';
-
-interface Film {
-  label: string;
-  year: number;
-}
-
-const StyledAutocomplete = styled(Autocomplete)({
-  // your custom styles go here
-}) as typeof Autocomplete;
-
-function FilmPicker({ films }: { films: Film[] }) {
-  return (
-    <StyledAutocomplete
-      options={films}
-      getOptionLabel={(option) => option.label} // option is typed as Film
-      renderInput={(params) => <TextField {...params} label="Film" />}
-    />
-  );
-}
-```
-
-### 選択肢をアプリ全体でカスタマイズする（Globally customized options）
-
-アプリのすべてのAutocompleteの選択肢をまとめてカスタマイズするには、[テーマの既定のprops](https://mui.com/material-ui/customization/theme-components/#theme-default-props)を使い、`defaultProps`のキーに`renderOption`のプロパティを設定します。`renderOption`のプロパティは、4つめの引数として`ownerState`を受け取ります。ここにはpropsとコンポーネントの内部の状態が入っています。ラベルを表示するには、`ownerState`の`getOptionLabel` propを使えます。この方法なら、選択肢のスタイルを揃えたまま、Autocompleteごとに違う選択肢を使えます。
-
-デモ「GloballyCustomizedOptions」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#globally-customized-options)）
-
-![デモ「GloballyCustomizedOptions」の画面](/images/mui-complete-manual/components/autocomplete/GloballyCustomizedOptions.png =700x)
-
-```tsx
-<ThemeProvider theme={customTheme(outerTheme)}>
-  <Stack spacing={5} sx={{ width: 300 }}>
-    <MovieSelect />
-    <CountrySelect />
-  </Stack>
-</ThemeProvider>
-```
-
-:::details GloballyCustomizedOptions.tsx（コードの全体、115行）
-```tsx:GloballyCustomizedOptions.tsx
-import Autocomplete, { autocompleteClasses } from '@mui/material/Autocomplete';
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import TextField from '@mui/material/TextField';
-import type { Theme } from '@mui/material/styles';
-import { createTheme, useTheme, ThemeProvider } from '@mui/material/styles';
-
-// Theme.ts
-const customTheme = (outerTheme: Theme) =>
-  createTheme({
-    cssVariables: {
-      colorSchemeSelector: 'class',
-    },
-    palette: {
-      mode: outerTheme.palette.mode,
-    },
-    components: {
-      MuiAutocomplete: {
-        defaultProps: {
-          renderOption: (props, option, state, ownerState) => {
-            const { key, ...optionProps } = props;
-            return (
-              <Box
-                key={key}
-                sx={{
-                  borderRadius: '8px',
-                  margin: '5px',
-                  [`&.${autocompleteClasses.option}`]: {
-                    padding: '8px',
-                  },
-                }}
-                component="li"
-                {...optionProps}
-              >
-                {ownerState.getOptionLabel(option)}
-              </Box>
-            );
-          },
-        },
-      },
-    },
-  });
-
-export default function GloballyCustomizedOptions() {
-  // useTheme is used to determine the dark or light mode of the docs to maintain the Autocomplete component default styles.
-  const outerTheme = useTheme();
-
-  return (
-    <ThemeProvider theme={customTheme(outerTheme)}>
-      <Stack spacing={5} sx={{ width: 300 }}>
-        <MovieSelect />
-        <CountrySelect />
-      </Stack>
-    </ThemeProvider>
-  );
-}
-
-function MovieSelect() {
-  return (
-    <Autocomplete
-      options={top100Films}
-      getOptionLabel={(option: FilmOptionType) => `${option.title} (${option.year})`}
-      id="movie-customized-option-demo"
-      disableCloseOnSelect
-      renderInput={(params) => (
-        <TextField {...params} label="Choose a movie" variant="standard" />
-      )}
-    />
-  );
-}
-
-function CountrySelect() {
-  return (
-    <Autocomplete
-      options={countries}
-      disableCloseOnSelect
-      getOptionLabel={(option: CountryType) =>
-        `${option.label} (${option.code}) +${option.phone}`
-      }
-      renderInput={(params) => <TextField {...params} label="Choose a country" />}
-    />
-  );
-}
-
-interface CountryType {
-  code: string;
-  label: string;
-  phone: string;
-  suggested?: boolean;
-}
-
-// From https://bitbucket.org/atlassian/atlaskit-mk-2/raw/4ad0e56649c3e6c973e226b7efaeb28cb240ccb0/packages/core/select/src/data/countries.js
-const countries: readonly CountryType[] = [
-  { code: 'AD', label: 'Andorra', phone: '376' },
-  {
-    code: 'AE',
-    label: 'United Arab Emirates',
-    phone: '971',
-  },
-  { code: 'AF', label: 'Afghanistan', phone: '93' },
-  // …ほか245件は省略しています。全体は公式のソースにあります
-];
-
-interface FilmOptionType {
-  title: string;
-  year: number;
-}
-
-// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
-const top100Films = [
-  { title: 'The Shawshank Redemption', year: 1994 },
-  { title: 'The Godfather', year: 1972 },
-  { title: 'The Godfather: Part II', year: 1974 },
-  // …ほか97件は省略しています。全体は公式のソースにあります
-];
-```
-:::
-
-### GitHubのピッカー（GitHub's picker）
-
-このデモは、GitHubのラベルのピッカーを再現しています。
-
-デモ「GitHubLabel」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#githubs-picker)）
-
-![デモ「GitHubLabel」の画面](/images/mui-complete-manual/components/autocomplete/GitHubLabel.png =700x)
-
-コードは321行あるので載せていません。[GitHubLabel.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/autocomplete/GitHubLabel.tsx)
-
-コンポーネントではなく`useAutocomplete`フックを使うカスタマイズの例は、[カスタマイズしたフック](https://mui.com/material-ui/react-autocomplete/#customized-hook)の節を参照してください。
-
-### ヒント（Hint）
-
-次のデモでは、Autocompleteにヒントの機能を足す方法を示します。
-
-デモ「AutocompleteHint」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#hint)）
-
-![デモ「AutocompleteHint」の画面](/images/mui-complete-manual/components/autocomplete/AutocompleteHint.png =700x)
-
-:::details AutocompleteHint.tsx（コード、78行）
-```tsx:AutocompleteHint.tsx
-import * as React from 'react';
-import TextField from '@mui/material/TextField';
-import Autocomplete from '@mui/material/Autocomplete';
-import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
-
-export default function AutocompleteHint() {
-  const hint = React.useRef('');
-  const [inputValue, setInputValue] = React.useState('');
-  return (
-    <Autocomplete
-      onKeyDown={(event) => {
-        if (event.key === 'Tab') {
-          if (hint.current) {
-            setInputValue(hint.current);
-            event.preventDefault();
-          }
-        }
-      }}
-      onClose={() => {
-        hint.current = '';
-      }}
-      onChange={(event, newValue) => {
-        setInputValue(newValue && newValue.label ? newValue.label : '');
-      }}
-      disablePortal
-      resetHighlightOnMouseLeave
-      inputValue={inputValue}
-      id="combo-box-hint-demo"
-      options={top100Films}
-      sx={{ width: 300 }}
-      renderInput={(params) => {
-        return (
-          <Box sx={{ position: 'relative' }}>
-            <Typography
-              sx={{
-                position: 'absolute',
-                opacity: 0.5,
-                left: 14,
-                top: 16,
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
-                width: 'calc(100% - 75px)', // Adjust based on padding of TextField
-              }}
-            >
-              {hint.current}
-            </Typography>
-            <TextField
-              {...params}
-              onChange={(event) => {
-                const newValue = event.target.value;
-                setInputValue(newValue);
-                const matchingOption = top100Films.find((option) =>
-                  option.label.startsWith(newValue),
-                );
-
-                if (newValue && matchingOption) {
-                  hint.current = matchingOption.label;
-                } else {
-                  hint.current = '';
-                }
-              }}
-              label="Movie"
-            />
-          </Box>
-        );
-      }}
-    />
-  );
-}
-
-// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
-const top100Films = [
-  { label: 'The Shawshank Redemption', year: 1994 },
-  { label: 'The Godfather', year: 1972 },
-  { label: 'The Godfather: Part II', year: 1974 },
-  // …ほか97件は省略しています。全体は公式のソースにあります
-];
-```
-:::
-
-## 強調表示（Highlights）
-
-次のデモは、[autosuggest-highlight](https://github.com/moroshko/autosuggest-highlight)を使っています。これは、autosuggestやautocompleteのコンポーネントの中の文字を強調するための、小さな（1 kB）ユーティリティです。
-
-デモ「Highlights」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#highlights)）
-
-![デモ「Highlights」の画面](/images/mui-complete-manual/components/autocomplete/Highlights.png =700x)
-
-```tsx:Highlights.tsx
-import TextField from '@mui/material/TextField';
-import Autocomplete from '@mui/material/Autocomplete';
-import parse from 'autosuggest-highlight/parse';
-import match from 'autosuggest-highlight/match';
-
-export default function Highlights() {
-  return (
-    <Autocomplete
-      sx={{ width: 300 }}
-      options={top100Films}
-      getOptionLabel={(option) => option.title}
-      renderInput={(params) => (
-        <TextField {...params} label="Highlights" margin="normal" />
-      )}
-      renderOption={(props, option, { inputValue }) => {
-        const { key, ...optionProps } = props;
-        const matches = match(option.title, inputValue, { insideWords: true });
-        const parts = parse(option.title, matches);
-
-        return (
-          <li key={key} {...optionProps}>
-            <div>
-              {parts.map((part, index) => (
-                <span
-                  key={index}
-                  style={{
-                    fontWeight: part.highlight ? 700 : 400,
-                  }}
-                >
-                  {part.text}
-                </span>
-              ))}
-            </div>
-          </li>
-        );
-      }}
-    />
-  );
-}
-
-// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
-const top100Films = [
-  { title: 'The Shawshank Redemption', year: 1994 },
-  { title: 'The Godfather', year: 1972 },
-  { title: 'The Godfather: Part II', year: 1974 },
-  // …ほか97件は省略しています。全体は公式のソースにあります
-];
-```
-
-## 独自の絞り込み（Custom filter）
-
-このコンポーネントは、`filterOptions` propに渡せる絞り込みの関数を作るファクトリーを公開しています。これを使って、選択肢の既定の絞り込みの動作を変えられます。
-
-```js
-import { createFilterOptions } from '@mui/material/Autocomplete';
-```
-
-### `createFilterOptions(config) => filterOptions`
-
-#### 引数（Arguments）
-
-1. `config`（object、任意）
-
-- `config.ignoreAccents`（bool、任意）：既定値は`true`です。発音区別符号を取り除きます。
-- `config.ignoreCase`（bool、任意）：既定値は`true`です。すべてを小文字にします。
-- `config.limit`（number、任意）：既定値はnullです。表示する候補の選択肢の数を制限します。たとえば`config.limit`が`100`なら、一致した選択肢のうち最初の`100`個だけを表示します。多くの選択肢が一致し、仮想化を設定していないときに役に立ちます。
-- `config.matchFrom`（'any' | 'start'、任意）：既定値は`'any'`です。
-- `config.stringify`（func、任意）：選択肢を文字列に変える方法を制御します。この文字列を入力した文字と照らし合わせます。
-- `config.trim`（bool、任意）：既定値は`false`です。末尾の空白を取り除きます。
-
-:::message
-【この本の注釈】補足：`config.trim`を`true`にすると、v9.6.0の実装では入力した文字の前後の空白を取り除いてから照らし合わせます。原文の「末尾の空白」だけではありません（根拠：MUI v9.6.0のuseAutocompleteの実装）。
-:::
-
-#### 戻り値（Returns）
-
-`filterOptions`：返された絞り込みの関数は、`Autocomplete`コンポーネントの`filterOptions` propか、フックの同じ名前の引数に、そのまま渡せます。
-
-次のデモでは、選択肢が入力した文字で始まっていなければなりません。
-
-```jsx
-const filterOptions = createFilterOptions({
-  matchFrom: 'start',
-  stringify: (option) => option.title,
-});
-
-<Autocomplete filterOptions={filterOptions} />;
-```
-
-デモ「Filter」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#createfilteroptions-config-filteroptions)）
-
-![デモ「Filter」の画面](/images/mui-complete-manual/components/autocomplete/Filter.png =700x)
-
-```tsx
-<Autocomplete
-  options={top100Films}
-  getOptionLabel={(option) => option.title}
-  filterOptions={filterOptions}
-  sx={{ width: 300 }}
-  renderInput={(params) => <TextField {...params} label="Custom filter" />}
-/>
-```
-
-:::details Filter.tsx（コードの全体、32行）
-```tsx:Filter.tsx
-import TextField from '@mui/material/TextField';
-import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete';
-
-const filterOptions = createFilterOptions({
-  matchFrom: 'start',
-  stringify: (option: FilmOptionType) => option.title,
-});
-
-export default function Filter() {
-  return (
-    <Autocomplete
-      options={top100Films}
-      getOptionLabel={(option) => option.title}
-      filterOptions={filterOptions}
-      sx={{ width: 300 }}
-      renderInput={(params) => <TextField {...params} label="Custom filter" />}
-    />
-  );
-}
-
-interface FilmOptionType {
-  title: string;
-  year: number;
-}
-
-// Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
-const top100Films = [
-  { title: 'The Shawshank Redemption', year: 1994 },
-  { title: 'The Godfather', year: 1972 },
-  { title: 'The Godfather: Part II', year: 1974 },
-  // …ほか97件は省略しています。全体は公式のソースにあります
-];
-```
-:::
-
-### 高度な絞り込み（Advanced）
-
-あいまい一致のような、より豊かな絞り込みの仕組みが必要なら、[match-sorter](https://github.com/kentcdodds/match-sorter)を検討することをお勧めします。たとえば次のとおりです。
-
-```jsx
-import { matchSorter } from 'match-sorter';
-
-const filterOptions = (options, { inputValue }) => matchSorter(options, inputValue);
-
-<Autocomplete filterOptions={filterOptions} />;
-```
-
-## 仮想化（Virtualization）
-
-ランダムに作った10,000個の選択肢の中から検索します。リストは[react-window](https://github.com/bvaughn/react-window)で仮想化しています。
-
-デモ「Virtualize」（[公式サイトで動きを見る](https://mui.com/material-ui/react-autocomplete/#virtualization)）
-
-![デモ「Virtualize」の画面](/images/mui-complete-manual/components/autocomplete/Virtualize.png =700x)
-
-コードは216行あるので載せていません。[Virtualize.tsxの全体（GitHub）](https://github.com/mui/material-ui/blob/v9.6.0/docs/data/material/components/autocomplete/Virtualize.tsx)
-
-## イベント（Events）
-
-キーの既定の処理を止めたいときは、イベントの`defaultMuiPrevented`プロパティを`true`にします。
-
-```jsx
-<Autocomplete
-  onKeyDown={(event) => {
-    if (event.key === 'Enter') {
-      // Prevent's default 'Enter' behavior.
-      event.defaultMuiPrevented = true;
-      // your handler code
-    }
-  }}
-/>
-```
-
-## 制限（Limitations）
-
-### 自動補完と自動入力（autocomplete/autofill）
-
-ブラウザには、利用者がフォームの入力欄を埋めるのを助ける経験則の仕組みがあります。ただし、これがこのコンポーネントの使い心地を損なうことがあります。
-
-既定では、このコンポーネントは`autoComplete="off"`属性で、入力欄の「autocomplete」の機能（ある欄に利用者が以前のセッションで入力したものを覚えておく機能）を無効にします。Google Chromeは、いまのところこの属性の設定に対応していません（[Issue 41239842](https://issues.chromium.org/issues/41239842)）。回避策として、`id`を取り除き、コンポーネントにランダムなidを作らせる方法があります。
-
-過去に入力した値を覚えるほかに、ブラウザは「autofill」の候補（保存したログイン、住所、支払いの情報）を出すこともあります。autofillを避けたいときは、次の方法を試せます。
-
-- ブラウザが使える情報が漏れない名前を入力欄に付けます。たとえば`id="country"`ではなく`id="field1"`にします。idを空にすると、コンポーネントはランダムなidを使います。
-- `autoComplete="new-password"`を設定します（この属性の設定がある入力欄には、強いパスワードを提案するブラウザもあります）。
-
-  ```jsx
-  <TextField
-    {...params}
-    slotProps={{
-      ...params.slotProps,
-      htmlInput: {
-        ...params.slotProps.htmlInput,
-        autoComplete: 'new-password',
-      },
-    }}
-  />
-  ```
-
-詳しくは[MDNのガイド](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Turning_off_form_autocompletion)を参照してください。
-
-### ListboxComponent
-
-独自の`ListboxComponent` propを渡すときは、スクロールさせたいコンテナーの`role`属性を`listbox`にしてください。こうすると、キーボードで移動するときなどに、スクロールが正しく動きます。
-
-:::message
-【この本の注釈】補足：`ListboxComponent` propはv9で取り除かれ、`slots.listbox`に置き換わりました。元のリストボックスのスタイルを残したまま部品だけを替えるときは、このページのVirtualizeのデモのように`slotProps.listbox.component`を使います（根拠：公式のUpgrade to v9のページと、Migrating from deprecated APIsのページ）。
-:::
-
-## アクセシビリティ（Accessibility）
-
-（WAI-ARIA：https://www.w3.org/WAI/ARIA/apg/patterns/combobox/）
-
-テキストボックスにはラベルを付けることをお勧めします。このコンポーネントは、WAI-ARIAのオーサリングプラクティスを実装しています。
