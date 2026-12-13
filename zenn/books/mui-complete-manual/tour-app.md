@@ -81,6 +81,92 @@ Roboto以外のフォントを使うときは、`next/font/google`の`variable`�
 
 ## サーバーの部品とクライアントの部品
 
+![見本「AppRouterFiles」の画面](/images/mui-complete-manual/book/tour-nextjs/AppRouterFiles.png =700x)
+
+:::details AppRouterFiles.tsx（コード、79行）
+```tsx:AppRouterFiles.tsx
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+import type { ReactNode } from 'react';
+
+// App Routerで、どのファイルがサーバーの部品で、どれに'use client'を書くか
+type Side = 'server' | 'client';
+
+const Layout = styled('div')(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(1),
+  width: '100%',
+}));
+
+const FileCard = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(1.25, 1.5),
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(0.5),
+}));
+
+const Nested = styled('div')(({ theme }) => ({
+  marginLeft: theme.spacing(3),
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(1),
+}));
+
+const Header = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+}));
+
+const FileName = styled('code')({ fontFamily: 'monospace', fontSize: 14, fontWeight: 700 });
+
+const Note = styled(Typography)(({ theme }) => ({ fontSize: 13, color: theme.palette.text.secondary }));
+
+function SideChip({ side }: { side: Side }) {
+  return side === 'client' ? (
+    <Chip label="'use client'" size="small" color="primary" />
+  ) : (
+    <Chip label="サーバーの部品" size="small" variant="outlined" />
+  );
+}
+
+function File({ name, side, note, children }: { name: string; side: Side; note: string; children?: ReactNode }) {
+  return (
+    <>
+      <FileCard variant="outlined">
+        <Header>
+          <FileName>{name}</FileName>
+          <SideChip side={side} />
+        </Header>
+        <Note>{note}</Note>
+      </FileCard>
+      {children ? <Nested>{children}</Nested> : null}
+    </>
+  );
+}
+
+export default function AppRouterFiles() {
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Layout>
+        <File name="src/app/layout.tsx" side="server" note="<body>の中をAppRouterCacheProviderで包み、ThemeProviderにテーマを渡す">
+          <File name="src/theme.ts" side="client" note="createThemeでテーマを作る。layout.tsxから読み込む" />
+          <File name="src/app/tasks/page.tsx" side="server" note="できるだけサーバーの部品のままにする">
+            <File name="src/app/tasks/TaskToolbar.tsx" side="client" note="useSearchParams()で条件を読む。page.tsxの側で<Suspense>に包む" />
+          </File>
+          <File name="src/components/Link.tsx" side="client" note="next/linkを読み込んでそのまま書き出す。Buttonのcomponentにはこちらを渡す" />
+        </File>
+      </Layout>
+    </Box>
+  );
+}
+```
+:::
+
 公式のページに書かれているのは次の3点です。
 
 - テーマを作るファイルには`'use client'`を書きます
@@ -242,6 +328,86 @@ MUI Systemの「Usage」の「Performance tradeoffs」は、CSS-in-JSを使う�
 | b. 部品を1,000個 | `<Div>` | 112ms |
 | c. styledの部品を1,000個 | `<StyledDiv>` | 181ms |
 | d. `Box`を1,000個 | `<Box sx={…}>` | 296ms |
+
+![見本「RenderTimes」の画面](/images/mui-complete-manual/book/tour-bundle-and-performance/RenderTimes.png =700x)
+
+:::details RenderTimes.tsx（コード、73行）
+```tsx:RenderTimes.tsx
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// MUI Systemの「Performance tradeoffs」の表の「Time normalized」の値。素の要素を1,000個描く行が100ms
+type Row = { label: string; code: string; ms: number };
+
+const rows: Row[] = [
+  { label: 'a. 素の要素', code: '<div className="…">', ms: 100 },
+  { label: 'b. 部品', code: '<Div>', ms: 112 },
+  { label: 'c. styledの部品', code: '<StyledDiv>', ms: 181 },
+  { label: 'd. Box', code: '<Box sx={…}>', ms: 296 },
+];
+
+const MAX = 300;
+
+const Chart = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: '180px 1fr',
+  alignItems: 'center',
+  columnGap: theme.spacing(1.5),
+  rowGap: theme.spacing(1.25),
+  width: '100%',
+}));
+
+const Name = styled('div')({ display: 'flex', flexDirection: 'column' });
+
+const NameText = styled(Typography)({ fontSize: 14, fontWeight: 700 });
+
+const Code = styled('code')(({ theme }) => ({ fontFamily: 'monospace', fontSize: 12, color: theme.palette.text.secondary }));
+
+const Track = styled('div')({ display: 'flex', alignItems: 'center' });
+
+// 棒の長さは値に比例させる。幅はCSS変数で渡す
+const Bar = styled('div')(({ theme }) => ({
+  height: 20,
+  width: 'calc(var(--ratio) * 85%)',
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.palette.primary.main,
+}));
+
+const Value = styled(Typography)(({ theme }) => ({ fontSize: 13, marginLeft: theme.spacing(1), fontVariantNumeric: 'tabular-nums' }));
+
+const Caption = styled(Typography)(({ theme }) => ({ fontSize: 12, color: theme.palette.text.secondary, marginTop: theme.spacing(1.5) }));
+
+// 同じ見た目の要素を1,000個描いたときの時間（公式の表の値）
+export default function RenderTimes() {
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Chart>
+        {rows.map((row) => (
+          <Row key={row.label} row={row} />
+        ))}
+      </Chart>
+      <Caption>要素を1,000個描いたときの時間。素の要素を100msにそろえた値（MUI System「Performance tradeoffs」の表）</Caption>
+    </Box>
+  );
+}
+
+function Row({ row }: { row: Row }) {
+  return (
+    <>
+      <Name>
+        <NameText>{row.label}</NameText>
+        <Code>{row.code}</Code>
+      </Name>
+      <Track>
+        <Bar style={{ '--ratio': row.ms / MAX } as React.CSSProperties} />
+        <Value>{row.ms}ms</Value>
+      </Track>
+    </>
+  );
+}
+```
+:::
 
 公式は、たいていの場合はこれで十分速いとしたうえで、速さが問題になるときの回避策を挙げています。項目の多い一覧では、外側の1つの要素（表のd）に子のセレクタで見た目を書き、各項目は素の要素（表のa）にします。CSSを差し込む場所が1か所になります。
 
@@ -726,6 +892,117 @@ Material UIをv5から最新のv9まで上げるときに、各段階で何が�
 ## 各段階で変わること
 
 公式の手引きに書かれている主なものを、段階ごとに並べます。すべての変更は各手引きにあります。
+
+![見本「UpgradePath」の画面](/images/mui-complete-manual/book/tour-upgrade/UpgradePath.png =700x)
+
+:::details UpgradePath.tsx（コード、104行）
+```tsx:UpgradePath.tsx
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// 公式の移行の手引きは段階ごとに分かれていて、1段ずつ上げる。v8は無い
+type Step = { from: string; to: string; changes: string[]; codemods: string[] };
+
+const steps: Step[] = [
+  {
+    from: 'v5',
+    to: 'v6',
+    changes: ['UMDのバンドルの削除', 'Grid2の大きさがsizeとoffsetに', 'ListItemのbuttonの削除'],
+    codemods: ['v6.0.0/grid-v2-props', 'v6.0.0/theme-v6'],
+  },
+  {
+    from: 'v6',
+    to: 'v7',
+    changes: ['2段以上の深さのimportを禁止', 'GridがGridLegacyに、Grid2がGridに', 'labの一部の部品がmaterialへ'],
+    codemods: ['v7.0.0/grid-props', 'v7.0.0/lab-removed-components'],
+  },
+  {
+    from: 'v7',
+    to: 'v9',
+    changes: ['system propsの削除', 'GridLegacyの削除', '既定の対象のブラウザが上がる'],
+    codemods: ['deprecations/<名前>', 'v9.0.0/system-props'],
+  },
+];
+
+const Row = styled('div')(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, 1fr)',
+  gap: theme.spacing(1.5),
+  width: '100%',
+}));
+
+const StepCard = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(1.5),
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(1),
+}));
+
+const Versions = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+}));
+
+const Arrow = styled('span')(({ theme }) => ({
+  color: theme.palette.text.secondary,
+  fontSize: 16,
+}));
+
+const Label = styled(Typography)(({ theme }) => ({
+  fontSize: 12,
+  fontWeight: 700,
+  color: theme.palette.text.secondary,
+}));
+
+const Item = styled(Typography)({ fontSize: 13, lineHeight: 1.5 });
+
+const Command = styled('code')(({ theme }) => ({
+  fontFamily: 'monospace',
+  fontSize: 12,
+  padding: theme.spacing(0.25, 0.75),
+  borderRadius: theme.shape.borderRadius,
+  backgroundColor: theme.palette.action.hover,
+  alignSelf: 'flex-start',
+}));
+
+function StepColumn({ step }: { step: Step }) {
+  return (
+    <StepCard variant="outlined">
+      <Versions>
+        <Chip label={step.from} size="small" />
+        <Arrow aria-hidden>→</Arrow>
+        <Chip label={step.to} size="small" color="primary" />
+      </Versions>
+      <Label>主な壊れる変更</Label>
+      {step.changes.map((change) => (
+        <Item key={change}>{change}</Item>
+      ))}
+      <Label>codemod</Label>
+      {step.codemods.map((codemod) => (
+        <Command key={codemod}>{codemod}</Command>
+      ))}
+    </StepCard>
+  );
+}
+
+// v5から最新のv9まで、1段ずつ上げる順番と、各段の主な変更
+export default function UpgradePath() {
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Row>
+        {steps.map((step) => (
+          <StepColumn key={step.to} step={step} />
+        ))}
+      </Row>
+    </Box>
+  );
+}
+```
+:::
 
 ### v5からv6
 

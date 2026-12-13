@@ -527,9 +527,17 @@
   "width": 700,
   "height": 204
  },
+ "book/tour-bundle-and-performance/RenderTimes": {
+  "width": 700,
+  "height": 264
+ },
  "book/tour-components-overview/AlertInSnackbar": {
   "width": 700,
   "height": 232
+ },
+ "book/tour-composition/SlotMap": {
+  "width": 700,
+  "height": 302
  },
  "book/tour-dark-mode-css-variables/LightAndDark": {
   "width": 700,
@@ -587,6 +595,10 @@
   "width": 700,
   "height": 236
  },
+ "book/tour-nextjs/AppRouterFiles": {
+  "width": 700,
+  "height": 428
+ },
  "book/tour-overlays/ConfirmAndNotice": {
   "width": 700,
   "height": 376
@@ -614,6 +626,10 @@
  "book/tour-theme-components/DefaultProps": {
   "width": 700,
   "height": 168
+ },
+ "book/tour-upgrade/UpgradePath": {
+  "width": 700,
+  "height": 330
  },
  "components/accordion/AccordionExpandDefault": {
   "width": 700,

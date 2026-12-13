@@ -79,6 +79,8 @@ Roboto以外のフォントを使うときは、`next/font/google`の`variable`�
 
 ## サーバーの部品とクライアントの部品
 
+{{demo tour-nextjs/AppRouterFiles}}
+
 公式のページに書かれているのは次の3点です。
 
 - テーマを作るファイルには`'use client'`を書きます
