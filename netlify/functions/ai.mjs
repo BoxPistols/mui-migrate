@@ -6,8 +6,8 @@ import { getStore } from "@netlify/blobs";
 import { AI_SCHEMAS, AI_STREAM_END, aiInputTooLarge, buildAiPrompt } from "../../web/src/ai-prompts.mjs";
 
 const MODEL = process.env.AI_MODEL || "claude-opus-5-5";
-const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 200);
-const IP_DAILY_LIMIT = Number(process.env.AI_IP_DAILY_LIMIT || 20);
+const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 50);
+const IP_DAILY_LIMIT = Number(process.env.AI_IP_DAILY_LIMIT || 10);
 // 作業ごとの考える量と出力の上限。公開の窓口なので、1回の費用に上限を置く
 const TASKS = {
   convert: { effort: "medium", max_tokens: 8000, schema: AI_SCHEMAS.convert },
