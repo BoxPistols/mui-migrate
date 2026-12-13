@@ -32,6 +32,8 @@ MUIの型は、TypeScript 5以降で動きます。公式は`tsconfig.json`で�
 
 ### paletteに色を足し、Buttonの`color`で使う
 
+{{demo tour-theme-typescript/PaletteDeclarations}}
+
 完了を表す色`done`を足し、`<Button color="done">`で使えるようにします。自分で足した色は、`light`、`dark`、`contrastText`が自動では作られません。すべて書くか、`augmentColor`で`main`から作ります。
 
 ```tsx
