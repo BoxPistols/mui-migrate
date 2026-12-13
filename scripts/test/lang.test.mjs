@@ -128,3 +128,21 @@ test("ESLintの指摘は、設定のlangで英語になり、無ければ日本�
     if (saved !== undefined) process.env.MUI_MIGRATE_LANG = saved;
   }
 });
+
+test("similar・upgrade-checkが英語になる（--lang enの位置を問わない）", () => {
+  const dir = project();
+  fs.writeFileSync(path.join(dir, "src", "Other.tsx"), SOURCE.replace("List", "Other"));
+  for (const args of [["similar", "src", "--lang", "en"], ["upgrade-check", "--lang", "en", "src"], ["similar", "src", "--propose", "--lang", "en"]]) {
+    const r = cli(dir, args);
+    assert.equal(r.status, 0, `${args.join(" ")}: ${r.stderr}`);
+    assert.doesNotMatch(r.stdout, JA, args.join(" "));
+  }
+  assert.match(cli(dir, ["upgrade-check", "src", "--lang", "en"]).stdout, /Elements \(Box\): 4 \(2 files\)/);
+  assert.match(cli(dir, ["similar", "src", "--lang", "en"]).stdout, /2 places/);
+});
+
+test("compare-storybookの使い方の誤りが英語になる", () => {
+  const r = cli(project(), ["compare-storybook", "--lang", "en"]);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /^Usage: mui-migrate compare-storybook/);
+});

@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
+import { t } from "./lang.mjs";
 
 const HOST = "http://storybook.test";
 const TYPES = {
@@ -25,13 +26,13 @@ export async function loadPlaywright(projectDir) {
       // 次の名前を試す
     }
   }
-  throw new Error("Playwrightが見つかりません。対象のプロジェクトでnpm install -D playwrightとnpx playwright install chromiumを実行してください");
+  throw new Error(t("Playwrightが見つかりません。対象のプロジェクトでnpm install -D playwrightとnpx playwright install chromiumを実行してください", "Playwright was not found. Run npm install -D playwright and npx playwright install chromium in this project"));
 }
 
 // index.json（Storybook 7以降）からストーリーのidを読む。Docsのページは比べない
 export function storyIds(dir) {
   const file = path.join(dir, "index.json");
-  if (!fs.existsSync(file)) throw new Error(`${file}がありません。build-storybookで組み立てたフォルダを指定してください`);
+  if (!fs.existsSync(file)) throw new Error(t(`${file}がありません。build-storybookで組み立てたフォルダを指定してください`, `${file} is missing. Pass a folder built with build-storybook`));
   const index = JSON.parse(fs.readFileSync(file, "utf8"));
   return Object.values(index.entries ?? index.stories ?? {}).filter((e) => (e.type ?? "story") === "story").map((e) => e.id);
 }
