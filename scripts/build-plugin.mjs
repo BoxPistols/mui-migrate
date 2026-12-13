@@ -12,7 +12,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // CLIとESLintプラグインの中身（package.jsonのfiles）に、プラグインだけが使うものを足す
 export function pluginFiles() {
   const r = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: ROOT, encoding: "utf8" });
-  if (r.status !== 0) throw new Error(r.stderr);
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(r.stderr || r.stdout);
   const files = JSON.parse(r.stdout)[0].files.map((f) => f.path);
   const walk = (dir) =>
     fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
@@ -43,7 +44,8 @@ function main() {
   delete pkg.scripts;
   fs.writeFileSync(path.join(dest, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
   const lock = spawnSync("npm", ["install", "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd: dest, encoding: "utf8" });
-  if (lock.status !== 0) throw new Error(lock.stderr);
+  if (lock.error) throw lock.error;
+  if (lock.status !== 0) throw new Error(lock.stderr || lock.stdout);
   console.log(`${files.length}ファイルを書き出しました: ${dest}`);
 }
 
