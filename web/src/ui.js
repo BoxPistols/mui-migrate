@@ -218,8 +218,9 @@
   function renderAi(site, ai) {
     const k = keyOf(site);
     const wrap = el("div", { class: "ai-box" });
-    if (!state.sample) {
-      wrap.append(el("p", { class: "muted", text: tr("AI の変換案は、Claude の画面でこのページを開いたときに使えます。", "AI proposals work when this page is opened inside Claude.") }));
+    if (!state.sample && !(ai && ai.status === "done")) {
+      // 上限に達して使えなくなったときは、その理由を残す
+      wrap.append(el("p", { class: "muted", text: (ai && ai.error) || tr("いまはAIの変換案を使えません。", "AI proposals are not available right now.") }));
       return wrap;
     }
     if (!ai || ai.status === "idle" || ai.status === "error") {
@@ -238,19 +239,10 @@
       el("div", { class: "ai-head" }, use, el("label", { for: `ai-${site.id}`, text: tr(`AI の案を使う（${p.name}）`, `Use the AI proposal (${p.name})`) })),
       el("pre", { class: "ai-code" }, el("code", { text: `${p.definition}\n\n${p.opening}` })),
       p.notes ? el("p", { class: "ai-notes", text: p.notes }) : null,
-      el("button", { class: "link", type: "button", onclick: () => aiConvert(site), text: tr("作り直す", "Try again") }),
+      state.sample ? el("button", { class: "link", type: "button", onclick: () => aiConvert(site), text: tr("作り直す", "Try again") }) : null,
     );
     return wrap;
   }
-
-  const RULES = [
-    "数値の余白（m, p, mt, px, gap など）は theme.spacing(n)。mx/my/px/py は左右・上下の2つに分ける",
-    "bgcolor は backgroundColor。'primary.main' などの文字列パスは {PAL}.primary.main、'divider' は {PAL}.divider",
-    "width などの 0〜1 の数値は割合（1 は '100%'）。borderRadius: nはtheme.shape.borderRadiusのn倍（文字列のテーマではcalc）。border: 1 は '1px solid'",
-    "{ xs, md } などのレスポンシブ指定は、基本値 + [theme.breakpoints.up('md')] にする",
-    "props で変わる見た目は、styled の型引数で props を受け、variants で分岐する。DOM に渡さない props は shouldForwardProp で止める",
-    "直書きの色（#fff など）は、明らかに対応するテーマの値があるときだけ置き換え、なければそのまま残して notes に書く",
-  ];
 
   async function aiConvert(site) {
     const k = keyOf(site);
@@ -260,31 +252,23 @@
     const taken = new Set(state.analysis.usedNames);
     state.analysis.sites.forEach((s) => s.status !== "skip" && taken.add(currentName(s)));
     const selfClosing = /\/>\s*$/.test(state.source.slice(site.openingRange.start, site.openingRange.end));
-    const pal = state.useVars ? "theme.vars.palette" : "theme.palette";
-    const prompt = [
-      "MUI の sx を styled に書き換える作業です。下の要素について、styled の定義と、置き換え後の開始タグを作ってください。",
-      "",
-      "守ること:",
-      ...RULES.map((r) => "- " + r.replace(/\{PAL\}/g, pal)),
-      "- 見た目を変えない。ロジック、他の props、子要素は変えない",
-      `- 名前は役割が分かる英語の PascalCase。次の名前は使えない: ${[...taken].filter((n) => /^[A-Z]/.test(n)).slice(0, 60).join(", ")}`,
-      `- opening は元の開始タグ全体（< から >）の置き換え。sx を取り除き、必要な props を足す。${selfClosing ? "元は自己終了タグなので /> で終える" : "元は子要素を持つので > で終える（閉じタグは不要）"}`,
-      "- definition は `const 名前 = styled(...)...;` の1文だけ。import は書かない",
-      "",
-      `自動で変換できなかった理由: ${site.reasons.join(" / ")}`,
-      `コンポーネント: ${site.component || "不明"}`,
-      "",
-      "元の開始タグ:",
-      state.source.slice(site.openingRange.start, site.openingRange.end),
-      "",
-      "要素のまわり:",
-      site.snippet,
-      "",
-      // notesは画面にそのまま出すので、表示している言語で書いてもらう
-      `次の JSON だけを返してください: {"name": "...", "definition": "...", "opening": "...", "notes": "${tr("日本語で1〜2文。何を変えたか、確認が必要な点", "1-2 sentences in English: what changed and what needs checking")}"}`,
-    ].join("\n");
+    const input = {
+      lang: I18N.lang,
+      useVars: !!state.useVars,
+      selfClosing,
+      taken: [...taken],
+      reasons: site.reasons || [],
+      component: site.component || "",
+      opening: state.source.slice(site.openingRange.start, site.openingRange.end),
+      snippet: site.snippet,
+    };
+    if (aiInputTooLarge("convert", input)) {
+      Object.assign(ai, { status: "error", error: tr("要素が長すぎるため、AI に送れません", "This element is too long to send to AI") });
+      renderList();
+      return;
+    }
     try {
-      const out = await state.sample.json(prompt, { signal: ai.controller.signal, modelTier: "default" });
+      const out = await state.sample.json("convert", input, { signal: ai.controller.signal });
       const name = String(out.name || "").trim();
       const definition = String(out.definition || "").trim();
       const opening = String(out.opening || "").trim();
@@ -303,8 +287,10 @@
       const msg = code === "cancelled" ? tr("止めました", "Stopped")
         : code === "not_granted" ? tr("AI の利用が許可されませんでした", "AI use was not allowed")
         : code === "rate_limited" ? tr("混み合っています。少し待ってから作り直してください", "AI is busy. Wait a moment and try again")
+        : code === "daily_limit" ? DAILY_LIMIT_TEXT()
+        : code === "refusal" ? tr("この内容では変換案を作れませんでした", "A proposal could not be written for this code")
         : (e && e.message) || tr("変換案を作れませんでした", "Could not write a proposal");
-      if (code === "not_granted") { state.sample = null; }
+      if (code === "not_granted" || code === "daily_limit") { state.sample = null; updateAiVisibility(); }
       Object.assign(ai, { status: "error", error: msg });
     }
     renderList();
@@ -327,36 +313,30 @@
       current: currentName(s),
       code: s.snippet.split("\n").slice(0, 8).join("\n"),
     }));
-    const prompt = [
-      "MUI の styled コンポーネントの名前を付けてください。",
-      "- 要素の役割が分かる英語の PascalCase（例: TaskRow, ProgressBadge, PanelHeader）",
-      "- 要素名だけ（StyledBox）や、コンポーネント名 + 要素名の機械的な名前は避ける",
-      "- すべて互いに異なる名前にする",
-      `- 次の名前は既に使われているので使わない: ${[...reserved].filter((n) => /^[A-Z]/.test(n)).slice(0, 80).join(", ")}`,
-      "",
-      JSON.stringify(items),
-      "",
-      '次の JSON だけを返してください: {"names": [{"id": "...", "name": "..."}]}',
-    ].join("\n");
     try {
-      const out = await state.sample.json(prompt, { modelTier: "quick" });
       let applied = 0, rejected = 0;
       const used = new Set(reserved);
-      for (const { id, name } of out.names || []) {
-        const site = targets.find((s) => keyOf(s) === id);
-        if (!site) continue;
-        if (!state.E.isValidName(String(name), used)) { rejected++; continue; }
-        used.add(name);
-        const o = state.overrides.get(id) || {};
-        o.name = name; o.validName = name;
-        state.overrides.set(id, o);
-        applied++;
+      // 窓口が1回に受け取る数に合わせて分けて送る。先に決めた名前は、後の組で使わないよう渡す
+      for (let at = 0; at < items.length; at += AI_LIMITS.items) {
+        const out = await state.sample.json("names", { reserved: [...used], items: items.slice(at, at + AI_LIMITS.items) });
+        for (const { id, name } of out.names || []) {
+          const site = targets.find((s) => keyOf(s) === id);
+          if (!site) continue;
+          if (!state.E.isValidName(String(name), used)) { rejected++; continue; }
+          used.add(name);
+          const o = state.overrides.get(id) || {};
+          o.name = name; o.validName = name;
+          state.overrides.set(id, o);
+          applied++;
+        }
       }
       $("#ai-status").textContent = tr(`${applied} か所の名前を変えました${rejected ? `（${rejected} か所は使えない名前だったため元のまま）` : ""}`,
         `Renamed ${applied}${rejected ? ` (${rejected} kept their original names because the suggestions were not valid)` : ""}`);
     } catch (e) {
-      $("#ai-status").textContent = e && e.code === "not_granted" ? tr("AI の利用が許可されませんでした", "AI use was not allowed") : tr("名前を提案できませんでした", "Could not suggest names");
-      if (e && e.code === "not_granted") { state.sample = null; updateAiVisibility(); }
+      $("#ai-status").textContent = e && e.code === "not_granted" ? tr("AI の利用が許可されませんでした", "AI use was not allowed")
+        : e && e.code === "daily_limit" ? DAILY_LIMIT_TEXT()
+        : tr("名前を提案できませんでした", "Could not suggest names");
+      if (e && (e.code === "not_granted" || e.code === "daily_limit")) { state.sample = null; updateAiVisibility(); }
     }
     btn.disabled = false;
     btn.textContent = tr("名前を AI で提案", "Suggest names with AI");
@@ -369,6 +349,7 @@
     const out = $("#review");
     const btn = $("#ai-review");
     if (reviewController) { reviewController.abort(); return; }
+    if (!state.result || !state.sample) return;
     const ops = lineDiff(state.source.split("\n"), state.result.code.split("\n"));
     const diff = ops.filter((o) => o.type !== "same").map((o) => (o.type === "add" ? "+ " : "- ") + o.text).join("\n").slice(0, 14000);
     if (!diff) { out.hidden = false; out.textContent = tr("変更がありません", "No changes"); return; }
@@ -376,23 +357,71 @@
     btn.textContent = tr("確認を止める", "Stop review");
     out.hidden = false;
     out.textContent = tr("差分を確認しています…", "Reviewing the diff…");
-    const prompt = [
-      "MUI の sx を styled に変換した差分です。見た目が変わってしまう変換ミスだけを探してください。",
-      "特に: spacing の数値が px のまま、palette の文字列パスが文字列のまま、割合の幅、borderRadius の倍数、レスポンシブ指定、入れ子セレクタの中の値、DOM に不要な props が渡る、ダーク用の分岐。",
-      // 結果は画面にそのまま出すので、表示している言語で書いてもらう
-      tr("問題があれば、該当する行と直し方を日本語で短く箇条書きにしてください。無ければ「見た目が変わる変換は見つかりませんでした」とだけ書いてください。",
-        "If there are problems, list each affected line and how to fix it as short bullet points in English. If there are none, write only \"No conversion that changes the appearance was found.\""),
-      "",
-      diff,
-    ].join("\n");
     try {
-      await state.sample(prompt, { signal: reviewController.signal, onText: ({ text }) => (out.textContent = text) });
+      await state.sample.text("review", { lang: I18N.lang, diff }, { signal: reviewController.signal, onText: ({ text }) => (out.textContent = text) });
     } catch (e) {
-      out.textContent = e && e.code === "cancelled" ? (e.text || tr("止めました", "Stopped")) : tr("確認できませんでした", "Could not review");
+      const code = e && e.code;
+      const note = code === "cancelled" ? tr("止めました", "Stopped")
+        : code === "daily_limit" ? DAILY_LIMIT_TEXT()
+        : code === "max_tokens" ? tr("確認の途中で長さの上限に達しました。上の内容は途中までです", "The review hit its length limit. The text above is incomplete")
+        : code === "refusal" ? tr("この差分は確認できませんでした", "This diff could not be reviewed")
+        : tr("確認できませんでした", "Could not review");
+      out.textContent = e && e.text ? `${e.text}\n\n${note}` : note;
+      if (code === "not_granted" || code === "daily_limit") { state.sample = null; updateAiVisibility(); }
     }
     reviewController = null;
     btn.textContent = tr("AI で差分を確認", "Review the diff with AI");
   }
+
+  // AIの呼び出し口。Claudeの画面ではwindow.claudeを、公開サイトではNetlifyの窓口を使う。指示文はどちらもai-prompts.mjsで作る
+  function claudeBackend(sample) {
+    return {
+      json: (task, input, opts = {}) => sample.json(buildAiPrompt(task, input), { signal: opts.signal, modelTier: task === "names" ? "quick" : "default" }),
+      text: (task, input, opts = {}) => sample(buildAiPrompt(task, input), opts),
+    };
+  }
+
+  function serverBackend() {
+    async function post(task, input, signal) {
+      let res;
+      try {
+        res = await fetch("/api/ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ task, input }), signal });
+      } catch {
+        throw { code: signal && signal.aborted ? "cancelled" : "network" };
+      }
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw { code: body.code || "upstream" };
+      }
+      return res;
+    }
+    return {
+      json: async (task, input, opts = {}) => (await (await post(task, input, opts.signal)).json()).result,
+      text: async (task, input, opts = {}) => {
+        const res = await post(task, input, opts.signal);
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let raw = "";
+        const body = () => raw.split(AI_STREAM_END)[0];
+        try {
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            raw += decoder.decode(value, { stream: true });
+            if (opts.onText) opts.onText({ text: body() });
+          }
+        } catch {
+          throw { code: opts.signal && opts.signal.aborted ? "cancelled" : "network", text: body() };
+        }
+        // 終わりの印が無いのは、途中で切れたとき
+        const end = raw.includes(AI_STREAM_END) ? raw.split(AI_STREAM_END)[1] : "error";
+        if (end !== "done") throw { code: end, text: body() };
+        return body();
+      },
+    };
+  }
+
+  const DAILY_LIMIT_TEXT = () => tr("今日使える回数の上限に達しました。明日また使えます", "Today's limit has been reached. Try again tomorrow");
 
   function updateAiVisibility() {
     const on = !!state.sample;
@@ -872,7 +901,13 @@
     else window.addEventListener("load", ready, { once: true });
 
     if (window.claude && typeof window.claude.use === "function") {
-      window.claude.use("sample").then((s) => { state.sample = s; updateAiVisibility(); }).catch(() => {});
+      window.claude.use("sample").then((s) => { state.sample = claudeBackend(s); updateAiVisibility(); }).catch(() => {});
+    } else if (/^https?:$/.test(location.protocol)) {
+      // 公開サイトでは、Netlifyの窓口が使えるとき（APIキーがあり、今日の回数が残っている）だけ出す
+      fetch("/api/ai", { headers: { accept: "application/json" } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((info) => { if (info && info.available && info.remaining > 0) { state.sample = serverBackend(); updateAiVisibility(); } })
+        .catch(() => {});
     }
   }
 

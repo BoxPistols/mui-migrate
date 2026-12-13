@@ -14,6 +14,8 @@ html = html.replace("/*ENGINE*/", read("../engine/engine.js"));
 // 変換の処理の文言を英語で出すための表と、画面の言語の切り替え
 html = html.replace("/*ENGINE_MESSAGES*/", () => read("./src/engine-messages.mjs").replace(/^export /gm, ""));
 html = html.replace("/*I18N*/", () => read("./src/i18n.js"));
+// AIの指示文は、Netlifyの窓口と同じものを使う
+html = html.replace("/*AI_PROMPTS*/", () => read("./src/ai-prompts.mjs").replace(/^export /gm, ""));
 html = html.replace("/*UI*/", read("./src/ui.js"));
 fs.writeFileSync(new URL("./sx-to-styled-converter.html", import.meta.url), html);
 console.log("sx-to-styled-converter.html を作りました");
