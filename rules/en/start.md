@@ -47,7 +47,7 @@ When in doubt, use these defaults.
 
 ## Installing
 
-mui-migrate is not published on npm. Install it from the GitHub repository. You need read access to the repository.
+mui-migrate is not published on the npm registry. Install it from the GitHub repository and its Releases.
 
 To install it as a Claude Code plugin, run these two lines inside Claude Code.
 
@@ -58,50 +58,54 @@ To install it as a Claude Code plugin, run these two lines inside Claude Code.
 
 Next, add the few lines in the repository's `docs/CLAUDE.md.append` to your project's `CLAUDE.md`. The AI will then read the rules before writing styles.
 
-To use only the CLI, clone the repository locally.
+You can try the CLI without installing it. Run this in the top-level folder of your project to get the list. No files change.
 
 ```bash
-git clone https://github.com/<owner>/mui-migrate.git
-cd mui-migrate
-npm ci
+npx github:BoxPistols/mui-migrate audit src
 ```
 
-The CLI reads code using the `typescript` installed in the target project. `npm install` must have been run in the target project.
+To keep using it, add the Release file to your project. This installs the CLI and the ESLint plugin together.
+
+```bash
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.3.1/mui-migrate-0.3.1.tgz
+```
+
+The CLI reads code with the `typescript` (5 or 6) installed in the target project. If there is none, or its version is not supported, it uses the bundled `typescript`.
 
 Run `init` once in the top-level folder of your project. It creates the settings file (`.claude/mui-migrate/config.json`) and prints the lines to add for ESLint and a pre-commit check, ready to paste.
 
 ```bash
-node <path-to-mui-migrate>/cli/mui-migrate.mjs init
+npx mui-migrate init
 ```
 
 Add the two printed lines to `eslint.config.js`. ESLint then reports the issues, and `eslint --fix` (or your editor's fix-on-save) fixes them. Only changes that keep the same look are made. `sx` inside a loop becomes a `styled` component, and colors and spacing that the `tokens` setting maps become theme values. Places a person has to decide, such as `sx` that references a loop variable, are reported and left alone.
 
 ## Running
 
-Run the commands from the top-level folder of your project (where `package.json` is). `<path-to-mui-migrate>` is the folder you cloned above.
+Run the commands from the top-level folder of your project (where `package.json` is).
 
 First, list the issues. No files are changed.
 
 ```bash
-node <path-to-mui-migrate>/cli/mui-migrate.mjs audit src
+npx mui-migrate audit src
 ```
 
 Pick one file marked `HIGH` in the list and look at the diff of the rewrite. This does not change any files either.
 
 ```bash
-node <path-to-mui-migrate>/cli/mui-migrate.mjs convert src/components/TaskList.tsx
+npx mui-migrate convert src/components/TaskList.tsx
 ```
 
 If the diff looks fine, add `--write` to rewrite the file. After rewriting one file, check its appearance on screen, commit, and then move on to the next file. Do not mix it into the same commit as functional changes.
 
 ```bash
-node <path-to-mui-migrate>/cli/mui-migrate.mjs convert src/components/TaskList.tsx --write
+npx mui-migrate convert src/components/TaskList.tsx --write
 ```
 
 To check only the lines you changed, use `check`. If there are no problems, it prints nothing.
 
 ```bash
-node <path-to-mui-migrate>/cli/mui-migrate.mjs check
+npx mui-migrate check
 ```
 
 ## Reading the output
@@ -145,7 +149,7 @@ TaskList.tsx: 2 moved to styled, 1 fixed in sx (dry run; add --write to write)
 
 In your own project, open the screens that use the rewritten file and check, in both light and dark mode, that they look the same as before the conversion. Also check the colors on mouse hover (`&:hover`).
 
-There is also a UI that checks, using the bundled samples, that the appearance does not change at any step of the conversion. Run the following in the mui-migrate folder and open http://localhost:5180/#process.
+The results of checking, with the bundled samples, that the appearance does not change at any step of the conversion are on the public site at https://mui-migrate.netlify.app/#process. To capture them again locally, clone the repository with `git clone https://github.com/BoxPistols/mui-migrate.git`, run the following in that folder, and open http://localhost:5180/#process.
 
 ```bash
 cd visual-test
@@ -180,7 +184,7 @@ When you get the AI's answer, check that the diff is not larger than expected (t
 ## Glossary
 
 - Samples: the three files in `sandbox/src/components`, bundled with mui-migrate. `TaskList.tsx` shows `sx` inside a loop, `StatusPanel.tsx` shows a `palette.mode` branch, and `SummaryCard.tsx` shows a `Box` whose `sx` hard-codes colors and spacing. They let you try the tool without touching your own project
-- Comparison UI: the comparison screens (`visual-test`, http://localhost:5180/). It has the pages "MUI reset", "Conversion steps", "Guides and Q&A", and "Performance"
+- Comparison UI: the comparison screens (`visual-test`; on the public site at https://mui-migrate.netlify.app/, locally at http://localhost:5180/). It has the pages "MUI reset", "Conversion steps", "Guides and Q&A", and "Performance"
 - Token: the name of a value registered in the theme (`text.primary`, `divider`, and so on). Used instead of hardcoded values
 - variant (Typography prop): a prop that selects a combination of text size and weight (`<Typography variant="h6">`)
 - variants (inside styled): a setting that switches styles based on prop values (`variants: [{ props: { status: 'late' }, style: { ... } }]`)
