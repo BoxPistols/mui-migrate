@@ -84,6 +84,8 @@ MUI Systemの「Usage」の「Performance tradeoffs」は、CSS-in-JSを使う�
 | c. styledの部品を1,000個 | `<StyledDiv>` | 181ms |
 | d. `Box`を1,000個 | `<Box sx={…}>` | 296ms |
 
+{{demo tour-bundle-and-performance/RenderTimes}}
+
 公式は、たいていの場合はこれで十分速いとしたうえで、速さが問題になるときの回避策を挙げています。項目の多い一覧では、外側の1つの要素（表のd）に子のセレクタで見た目を書き、各項目は素の要素（表のa）にします。CSSを差し込む場所が1か所になります。
 
 ```tsx

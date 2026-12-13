@@ -10,6 +10,8 @@ Material UIをv5から最新のv9まで上げるときに、各段階で何が�
 
 公式の手引きに書かれている主なものを、段階ごとに並べます。すべての変更は各手引きにあります。
 
+{{demo tour-upgrade/UpgradePath}}
+
 ### v5からv6
 
 - 必要な条件: React 17以上（v5と同じ）。TypeScript 4.7以上。Node.js 14以上。IE 11は対象外

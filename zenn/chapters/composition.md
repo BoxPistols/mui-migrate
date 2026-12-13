@@ -47,6 +47,8 @@ TypeScriptで、自分の部品のpropsに`component`を含めたいときは、
 - `slots`は内側のslotとrootを替えます
 - `slotProps`は各slotにpropsを渡します
 
+{{demo tour-composition/SlotMap}}
+
 ```tsx
 import Autocomplete from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
