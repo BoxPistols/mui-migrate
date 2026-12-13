@@ -161,11 +161,10 @@ function Code({ code }: { code: string }) {
 
 // 7の段のあとに出す、次の行き先。コマンドの書き方はREADMEの「最初にやること」と同じ
 function NextSteps() {
-  const place = t('<mui-migrateの場所>', '<path-to-mui-migrate>');
   const commands = [
-    `node ${place}/cli/mui-migrate.mjs modernize --list                      # ${t('レシピの一覧', 'show the recipes')}`,
-    `node ${place}/cli/mui-migrate.mjs modernize                             # ${t('テーマのファイルの中身を表示する（書き込まない）', 'print the theme file (nothing is written)')}`,
-    `node ${place}/cli/mui-migrate.mjs modernize --out src/theme/modern.ts   # ${t('ファイルに書く', 'write it')}`,
+    `npx mui-migrate modernize --list                      # ${t('レシピの一覧', 'show the recipes')}`,
+    `npx mui-migrate modernize                             # ${t('テーマのファイルの中身を表示する（書き込まない）', 'print the theme file (nothing is written)')}`,
+    `npx mui-migrate modernize --out src/theme/modern.ts   # ${t('ファイルに書く', 'write it')}`,
   ].join('\n');
   const usage = [
     "import { createModernTheme } from './theme/modern';",
