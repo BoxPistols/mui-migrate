@@ -1,5 +1,5 @@
 {
-  "start": { "使い分けの表": ["rule-start/ThreePlaces"], "実行する": ["rule-start/Workflow"] },
+  "start": { "使い分けの表": ["rule-start/ChooseByCount", "rule-start/ThreePlaces"], "実行する": ["rule-start/Workflow"] },
   "one-off-sx": { "正解例": ["rule-one-off-sx/OneOff"] },
   "loop-sx-to-styled": { "正解例": ["rule-loop-sx-to-styled/TaskRows"] },
   "dynamic-sx-in-loop": { "正解例": ["rule-dynamic-sx-in-loop/ProgressChips"] },

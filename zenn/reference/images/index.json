@@ -515,6 +515,10 @@
   "width": 700,
   "height": 135
  },
+ "book/rule-start/ChooseByCount": {
+  "width": 700,
+  "height": 397
+ },
  "book/rule-start/ThreePlaces": {
   "width": 700,
   "height": 299
