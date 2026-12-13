@@ -503,6 +503,10 @@
   "width": 700,
   "height": 164
  },
+ "book/rule-qa/RowRerender": {
+  "width": 700,
+  "height": 233
+ },
  "book/rule-raw-color-token/HoverColor": {
   "width": 700,
   "height": 412
@@ -514,6 +518,10 @@
  "book/rule-start/ThreePlaces": {
   "width": 700,
   "height": 299
+ },
+ "book/rule-start/Workflow": {
+  "width": 700,
+  "height": 233
  },
  "book/rule-theme-variants/ChipTheme": {
   "width": 700,

@@ -121,3 +121,16 @@ test("書き出したプラグインは、それだけでmarketplaceとして足
   assert.deepEqual(Object.keys(lock.packages).filter(Boolean), ["node_modules/typescript"]);
   for (const f of ["README.md", "README.ja.md"]) assert.match(fs.readFileSync(path.join(ROOT, f), "utf8"), /\/plugin marketplace add BoxPistols\/mui-migrate@plugin\n/);
 });
+
+// バージョンを上げたときに、READMEと解説の中のリリースのURLが古いまま残らないようにする
+test("READMEと解説のリリースのURLは、package.jsonのバージョンを指す", () => {
+  const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+  const files = ["README.md", "README.ja.md", ...["rules", "rules/en"].flatMap((dir) => fs.readdirSync(path.join(ROOT, dir)).filter((name) => name.endsWith(".md")).map((name) => `${dir}/${name}`))];
+  const stale = [];
+  for (const file of files) {
+    for (const match of fs.readFileSync(path.join(ROOT, file), "utf8").matchAll(/releases\/download\/v([0-9.]+)\/[a-z-]+-([0-9.]+)\.tgz/g)) {
+      if (match[1] !== version || match[2] !== version) stale.push(`${file}: ${match[0]}`);
+    }
+  }
+  assert.deepEqual(stale, []);
+});

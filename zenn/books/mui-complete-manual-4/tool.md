@@ -8,7 +8,7 @@ title: "mui-migrateで直す"
 
 ## 道具を入れる
 
-mui-migrateはnpmには公開していません。GitHubのリポジトリから入れます。リポジトリを読める権限が要ります。
+mui-migrateはnpmのレジストリには公開していません。GitHubのリポジトリとリリースから入れます。
 
 Claude Codeのプラグインとして入れるときは、Claude Codeの中で次の2行を実行します。
 
@@ -19,51 +19,129 @@ Claude Codeのプラグインとして入れるときは、Claude Codeの中で�
 
 続けて、リポジトリの`docs/CLAUDE.md.append`の数行を、自分のプロジェクトの`CLAUDE.md`に足します。AIがスタイルを書く前に決まりを読むようになります。
 
-CLIだけを使うときは、リポジトリを手元に置きます。
+CLIは入れずに試せます。自分のプロジェクトの一番上のフォルダで次を実行すると、一覧が出ます。ファイルは変わりません。
 
 ```bash
-git clone https://github.com/<owner>/mui-migrate.git
-cd mui-migrate
-npm ci
+npx github:BoxPistols/mui-migrate audit src
 ```
 
-CLIは、対象のプロジェクトに入っている`typescript`を使ってコードを読みます。対象のプロジェクトで`npm install`が済んでいる必要があります。
+続けて使うときは、リリースのファイルをプロジェクトに入れます。CLIとESLintのプラグインが一緒に入ります。
+
+```bash
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.3.1/mui-migrate-0.3.1.tgz
+```
+
+CLIは、対象のプロジェクトに入っている`typescript`（5か6）でコードを読みます。入っていないときや対応していないときは、同梱の`typescript`を使います。
 
 自分のプロジェクトの一番上のフォルダで`init`を1回実行すると、設定のファイル（`.claude/mui-migrate/config.json`）ができ、ESLintとコミット前の検査に足す行が、そのまま貼れる形で表示されます。
 
 ```bash
-node <mui-migrateの場所>/cli/mui-migrate.mjs init
+npx mui-migrate init
 ```
 
 表示されたとおりに`eslint.config.js`へ2行を足すと、ESLintが検知し、`eslint --fix`（エディタの保存時の修正でも同じ）が直します。直すのは、同じ見た目のまま移せるものだけです。ループの中の`sx`は`styled`の部品になり、設定の`tokens`に対応を書いた色と余白はテーマの値になります。ループの変数を参照する`sx`のように人が決める箇所は、直さずに知らせます。
 
 ## 実行する
 
-自分のプロジェクトの一番上のフォルダ（`package.json`のある場所）で実行します。`<mui-migrateの場所>`は、上でcloneしたフォルダです。
+自分のプロジェクトの一番上のフォルダ（`package.json`のある場所）で実行します。
 
 まず一覧を出します。ファイルは変わりません。
 
 ```bash
-node <mui-migrateの場所>/cli/mui-migrate.mjs audit src
+npx mui-migrate audit src
 ```
 
 一覧で`HIGH`の付いたファイルを1つ選び、書き換えの差分を見ます。これもファイルは変わりません。
 
 ```bash
-node <mui-migrateの場所>/cli/mui-migrate.mjs convert src/components/TaskList.tsx
+npx mui-migrate convert src/components/TaskList.tsx
 ```
 
 差分を読んで問題が無ければ、`--write`を付けて書き換えます。1つのファイルを書き換えたら、画面で見た目を確かめてからコミットし、次のファイルに進みます。機能の変更と同じコミットに混ぜないでください。
 
 ```bash
-node <mui-migrateの場所>/cli/mui-migrate.mjs convert src/components/TaskList.tsx --write
+npx mui-migrate convert src/components/TaskList.tsx --write
 ```
 
 自分の変更した行だけを検査するときは`check`を使います。問題が無ければ何も出ません。
 
 ```bash
-node <mui-migrateの場所>/cli/mui-migrate.mjs check
+npx mui-migrate check
 ```
+
+![見本「Workflow」の画面](/images/mui-complete-manual/book/rule-start/Workflow.png =700x)
+
+:::details Workflow.tsx（コード、67行）
+```tsx:Workflow.tsx
+import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+
+// 1つのファイルずつ、一覧→差分→書き換え→確かめる、を繰り返す。ファイルが変わるのは3つめだけ
+type Step = { command: string; what: string; writes: boolean };
+
+const steps: Step[] = [
+  { command: 'npx mui-migrate audit src', what: 'sxの一覧を出し、HIGHのファイルを1つ選ぶ', writes: false },
+  { command: 'npx mui-migrate convert <ファイル>', what: '書き換えの差分を読む', writes: false },
+  { command: 'npx mui-migrate convert <ファイル> --write', what: '書き換える', writes: true },
+  { command: '画面をライトとダークで開く', what: '見た目が変わっていないか確かめ、コミットする', writes: false },
+];
+
+const Flow = styled('ol')(({ theme }) => ({
+  listStyle: 'none',
+  margin: 0,
+  padding: 0,
+  display: 'grid',
+  gridTemplateColumns: 'repeat(4, 1fr)',
+  gap: theme.spacing(1),
+  width: '100%',
+}));
+
+const StepCard = styled(Paper)(({ theme }) => ({
+  padding: theme.spacing(1.25),
+  height: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(0.75),
+}));
+
+const StepNumber = styled(Typography)(({ theme }) => ({ fontSize: 12, fontWeight: 700, color: theme.palette.text.secondary }));
+
+const Command = styled('code')({ fontFamily: 'monospace', fontSize: 12, overflowWrap: 'anywhere' });
+
+const What = styled(Typography)({ fontSize: 13, lineHeight: 1.5 });
+
+const Loop = styled(Typography)(({ theme }) => ({ fontSize: 12, color: theme.palette.text.secondary, marginTop: theme.spacing(1.25) }));
+
+function StepItem({ step, index }: { step: Step; index: number }) {
+  return (
+    <li>
+      <StepCard variant="outlined">
+        <StepNumber>{index + 1}</StepNumber>
+        <Command>{step.command}</Command>
+        <What>{step.what}</What>
+        {step.writes ? <Chip label="ファイルが変わる" size="small" color="primary" /> : <Chip label="ファイルは変わらない" size="small" variant="outlined" />}
+      </StepCard>
+    </li>
+  );
+}
+
+export default function Workflow() {
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Flow>
+        {steps.map((step, index) => (
+          <StepItem key={step.command} step={step} index={index} />
+        ))}
+      </Flow>
+      <Loop>1つのファイルを書き換えたら1に戻り、次のファイルに進む。機能の変更と同じコミットに混ぜない</Loop>
+    </Box>
+  );
+}
+```
+:::
 
 ## 出力の読み方
 
@@ -106,7 +184,7 @@ TaskList.tsx: styledにした2か所、sxのまま直した1か所（ドライ�
 
 自分のプロジェクトでは、書き換えたファイルを使っている画面を開き、ライトとダークの両方で、変換前と同じに見えるかを確かめます。マウスを載せたときの色（`&:hover`）も見ます。
 
-同梱の見本で、変換の手順ごとに見た目が変わらないことを確かめる画面もあります。mui-migrateのフォルダで次を実行し、http://localhost:5180/#process を開きます。
+同梱の見本で、変換の手順ごとに見た目が変わらないことを確かめた結果は、公開サイトの https://mui-migrate.netlify.app/#process で見られます。手元で撮り直すときは、リポジトリを`git clone https://github.com/BoxPistols/mui-migrate.git`で手元に置き、そのフォルダで次を実行して、http://localhost:5180/#process を開きます。
 
 ```bash
 cd visual-test
