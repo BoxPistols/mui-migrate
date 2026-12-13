@@ -10,8 +10,8 @@ It depends on the kind of element. Within what mui-migrate measured, the results
 
 - Comparing rows of `Box` with `sx` against rows of `styled('div')`, styled was faster. This is the same direction as the table in MUI's "Performance tradeoffs" documentation, but the difference was smaller than the table suggests
 - The workaround the documentation suggests, "write a single `sx` on the parent with child selectors and make each row a plain `div`", was the fastest of all the approaches measured. Re-rendering 3,000 rows took about half the time of a `Box` with `sx` per row
-- For rows made of MUI components such as `ListItem` or `Typography`, the difference between sx and styled was about the same as the variation between runs, so neither can be called faster. The time spent rendering the components themselves is larger
-- Converting the sample `TaskList` made no difference in speed
+- For rows made of MUI components such as `ListItem` or `Typography`, the difference in the time of the first render was about the same as the variation between runs. The time spent rendering the components themselves is larger. Re-rendering the rows, however, took longer with styled in all three runs (6–8% with 3,000 rows)
+- The sample `TaskList` showed the same pattern. The first render took the same time before and after the conversion, and re-rendering took about 3% longer after the conversion in all three runs
 
 For this reason, mui-migrate does not use speed as its main reason. It turns sx inside loops into styled to give reused styles a name, so that the row's structure and its style can be read separately. The numbers are shown under "Performance" in the comparison UI. Results may differ on devices other than the one used for measurement.
 
