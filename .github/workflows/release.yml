@@ -22,6 +22,17 @@ jobs:
       - run: mkdir -p dist && cd eslint-plugin && npm pack --pack-destination ../dist
       # CLIとESLintプラグインを1つにしたtarball（npx mui-migrateで使う）
       - run: npm pack --pack-destination dist
+      # Claude Codeのプラグインの中身だけを、ブランチpluginに置き直す（marketplaceはこのブランチを指す）。
+      # 毎回1つのコミットにして、導入のときに取得する量を小さく保つ
+      - run: |
+          node scripts/build-plugin.mjs "$RUNNER_TEMP/plugin"
+          cd "$RUNNER_TEMP/plugin"
+          git init -q -b plugin
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "プラグインの配布物 $GITHUB_REF_NAME"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" plugin
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*.tgz

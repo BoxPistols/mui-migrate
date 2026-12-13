@@ -4,11 +4,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 claude plugin validate "$ROOT" --strict
+# プラグインの中身は、配布と同じくscripts/build-plugin.mjsで書き出したものを検証する
 TMP="$(mktemp -d)"
-mkdir -p "$TMP/.claude-plugin"
-cp "$ROOT/.claude-plugin/plugin.json" "$ROOT/.claude-plugin/icon.png" "$TMP/.claude-plugin/"
-# 一覧への提出の検査は README を読むので、これも写す
-cp "$ROOT/README.md" "$TMP/"
-cp -r "$ROOT/skills" "$ROOT/agents" "$ROOT/hooks" "$TMP/"
-claude plugin validate "$TMP" --strict
+node "$ROOT/scripts/build-plugin.mjs" "$TMP/plugin" >/dev/null
+claude plugin validate "$TMP/plugin" --strict
 rm -rf "$TMP"

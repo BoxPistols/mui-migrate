@@ -6,7 +6,11 @@
   "plugins": [
     {
       "name": "mui-migrate",
-      "source": "./",
+      "source": {
+        "source": "github",
+        "repo": "BoxPistols/mui-migrate",
+        "ref": "plugin"
+      },
       "description": "Checks only changed lines and migrates existing code file by file / 変更した行だけを検査し、既存コードはファイル単位で移行する"
     }
   ],
