@@ -113,11 +113,11 @@ claude --plugin-dir ..
 ### Install
 
 ```
-/plugin marketplace add BoxPistols/mui-migrate
+/plugin marketplace add BoxPistols/mui-migrate@plugin
 /plugin install mui-migrate@mui-migrate
 ```
 
-Update with `/plugin update`. All commands are namespaced as `/mui-migrate:<name>`.
+`@plugin` adds the marketplace from the branch that holds only the plugin (about 1MB). Without it, the whole repository, including the book images, is downloaded. Update with `/plugin update`. All commands are namespaced as `/mui-migrate:<name>`.
 
 Also add the lines in [docs/CLAUDE.md.append](docs/CLAUDE.md.append) to your project's `CLAUDE.md`.
 

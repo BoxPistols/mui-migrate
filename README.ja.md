@@ -114,9 +114,11 @@ claude --plugin-dir ..
 ### 導入
 
 ```
-/plugin marketplace add BoxPistols/mui-migrate
+/plugin marketplace add BoxPistols/mui-migrate@plugin
 /plugin install mui-migrate@mui-migrate
 ```
+
+`@plugin`は、プラグインの中身だけを置いたブランチからmarketplaceを足す指定です（約1MB）。付けないと、本の画像を含むリポジトリ全体を取得します。
 
 更新は `/plugin update` です。コマンドにはすべて `/mui-migrate:<名前>` の名前空間が付きます。
 

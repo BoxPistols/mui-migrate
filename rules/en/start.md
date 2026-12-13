@@ -52,7 +52,7 @@ mui-migrate is not published on npm. Install it from the GitHub repository. You 
 To install it as a Claude Code plugin, run these two lines inside Claude Code.
 
 ```
-/plugin marketplace add <owner>/mui-migrate
+/plugin marketplace add BoxPistols/mui-migrate@plugin
 /plugin install mui-migrate@mui-migrate
 ```
 

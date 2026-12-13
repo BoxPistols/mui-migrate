@@ -52,7 +52,7 @@ mui-migrateはnpmには公開していません。GitHubのリポジトリから
 Claude Codeのプラグインとして入れるときは、Claude Codeの中で次の2行を実行します。
 
 ```
-/plugin marketplace add <owner>/mui-migrate
+/plugin marketplace add BoxPistols/mui-migrate@plugin
 /plugin install mui-migrate@mui-migrate
 ```
 

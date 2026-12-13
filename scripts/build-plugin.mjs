@@ -37,6 +37,11 @@ function main() {
     fs.mkdirSync(path.dirname(path.join(dest, file)), { recursive: true });
     fs.copyFileSync(path.join(ROOT, file), path.join(dest, file));
   }
+  // このブランチだけでmarketplaceとして足せるようにする（/plugin marketplace add BoxPistols/mui-migrate@plugin）。
+  // mainのmarketplaceを足すと、リポジトリ全体（本の画像を含む）を取得するため
+  const market = JSON.parse(fs.readFileSync(path.join(ROOT, ".claude-plugin", "marketplace.json"), "utf8"));
+  market.plugins = market.plugins.map((p) => ({ ...p, source: "./" }));
+  fs.writeFileSync(path.join(dest, ".claude-plugin", "marketplace.json"), JSON.stringify(market, null, 2) + "\n");
   // Claude Codeは、ロックファイルがあるとプラグインの依存を入れる。開発用の道具まで入らないように、
   // 実行に要るもの（typescript）だけのpackage.jsonとロックファイルにする
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
