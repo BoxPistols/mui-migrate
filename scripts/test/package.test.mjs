@@ -110,3 +110,14 @@ test("marketplaceは、プラグインの中身だけを置いたブランチを
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, ".claude-plugin/marketplace.json"), "utf8"));
   assert.deepEqual(m.plugins[0].source, { source: "github", repo: "BoxPistols/mui-migrate", ref: "plugin" });
 });
+
+test("書き出したプラグインは、それだけでmarketplaceとして足せる", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-plugin-"));
+  const r = spawnSync(process.execPath, [path.join(ROOT, "scripts/build-plugin.mjs"), path.join(dir, "out")], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  const market = JSON.parse(fs.readFileSync(path.join(dir, "out/.claude-plugin/marketplace.json"), "utf8"));
+  assert.equal(market.plugins[0].source, "./");
+  const lock = JSON.parse(fs.readFileSync(path.join(dir, "out/package-lock.json"), "utf8"));
+  assert.deepEqual(Object.keys(lock.packages).filter(Boolean), ["node_modules/typescript"]);
+  for (const f of ["README.md", "README.ja.md"]) assert.match(fs.readFileSync(path.join(ROOT, f), "utf8"), /\/plugin marketplace add BoxPistols\/mui-migrate@plugin\n/);
+});
