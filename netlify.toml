@@ -2,3 +2,8 @@
 [build]
   publish = "dist/site"
   command = "echo 'npm run site:buildを手元で実行してから netlify deploy で上げる' && exit 1"
+
+# 変換ページのAIの窓口（/api/ai）。netlify deployが、組み立て済みのdist/siteと一緒にここの関数を上げる
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

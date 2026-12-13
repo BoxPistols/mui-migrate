@@ -132,7 +132,7 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
         <button class="btn btn-ai" type="button" id="ai-review">AIで差分を確認</button>
       </div>
       <p id="ai-status" role="status"></p>
-      <p id="ai-off">AIの機能は、Claudeの画面でこのページを開いたときに使えます。<button class="link" type="button" data-open-help="ai">詳しく</button></p>
+      <p id="ai-off">いまはAIの機能を使えません。<button class="link" type="button" data-open-help="ai">詳しく</button></p>
       <div id="review" hidden></div>
     </div>
     <div id="sites"></div>
@@ -181,7 +181,7 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
     </dl>
 
     <h3 id="help-ai">AIの機能</h3>
-    <p>名前の提案、自動では書き換えない箇所の変換案、差分の確認は、Claudeの画面でこのページを開いたときに使えます。このサイトを直接開いたときは使えません。</p>
+    <p>名前の提案、自動では書き換えない箇所の変換案、差分の確認は、公開サイト（https://mui-migrate.netlify.app/converter/ ）とClaudeの画面で使えます。公開サイトでは、1日に使える回数に上限があります。送ったコードはAnthropicのClaude APIで処理され、このサイトには保存しません。手元に保存したHTMLでは使えません。</p>
 
     <h3>キーボード</h3>
     <ul>
@@ -224,7 +224,7 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
     </dl>
 
     <h3 id="help-ai-en">AI features</h3>
-    <p>Name suggestions, proposals for places that are not converted automatically, and diff reviews work when this page is opened inside Claude. They are not available when you open this site directly.</p>
+    <p>Name suggestions, proposals for places that are not converted automatically, and diff reviews work on the public site (https://mui-migrate.netlify.app/converter/) and inside Claude. The public site limits how many requests can be made each day. The code you send is processed by Anthropic's Claude API and is not stored on this site. They do not work in a copy of this page saved on your computer.</p>
 
     <h3>Keyboard</h3>
     <ul>
@@ -246,6 +246,9 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
 </script>
 <script>
 /*I18N*/
+</script>
+<script>
+/*AI_PROMPTS*/
 </script>
 <script>
 /*UI*/

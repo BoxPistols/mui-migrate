@@ -78,7 +78,7 @@
     "解析の準備をしています…": "Preparing the analyzer…",
     "名前をAIで提案": "Suggest names with AI",
     "AIで差分を確認": "Review the diff with AI",
-    "AIの機能は、Claudeの画面でこのページを開いたときに使えます。": "AI features work when this page is opened inside Claude. ",
+    "いまはAIの機能を使えません。": "AI features are not available right now. ",
     "詳しく": "Details",
     "閉じる": "Close",
     "変換ツールの使い方": "How to use the converter",
