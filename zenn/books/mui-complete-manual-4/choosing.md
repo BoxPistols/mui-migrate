@@ -32,6 +32,7 @@ mui-migrateは、`sx`で書かれた見た目のうち、場所が合ってい�
 | 文字の大きさ | Typographyの`variant`属性 | 見出しの大きさ | 「文字の大きさはsxで上書きせず、Typographyのvariantで指定する」の章 |
 | 色・余白の値 | テーマの値（色の名前、間隔の数） | `'#333'`ではなく`'text.primary'` | 「直書きの色はテーマの色にする」の章、「余白は'16px'でなく、テーマの間隔の倍数で書く」の章 |
 | ダークのときだけ変える | `theme.applyStyles('dark', ...)` | ダークで背景を暗くする | 「ダークの見た目はpalette.modeの分岐でなく、theme.applyStylesで書く」の章 |
+| アイコン | Material Iconsをパスから読み込み、無いものだけ`createSvgIcon` | 削除のボタンのアイコン、一覧に無い独自のアイコン | 「アイコンはMaterial Iconsから選び、無いものだけcreateSvgIconで作る」の章 |
 
 迷ったときの既定の手は次のとおりです。
 

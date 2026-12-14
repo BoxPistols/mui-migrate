@@ -214,6 +214,7 @@ export const BOOKS = [
       { slug: "raw-color-token", from: "rule" },
       { slug: "raw-length-spacing", from: "rule" },
       { slug: "palette-mode-apply-styles", from: "rule" },
+      { slug: "icons", from: "rule" },
       // 手で直すチュートリアル。道具の章の前に置き、道具が何を代わりにやるのかが分かるようにする
       { slug: "sx-tutorial", from: "theme" },
       {

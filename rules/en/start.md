@@ -39,6 +39,7 @@ Choose a styling method by where and how many times the same style is used. Each
 | Text size | Typography `variant` prop | Heading size | [Set text size with the Typography variant, not by overriding it in sx](typography-variant.md) |
 | Color and spacing values | Theme values (color names, spacing numbers) | `'text.primary'` instead of `'#333'` | [Hardcoded colors](raw-color-token.md), [spacing](raw-length-spacing.md) |
 | Changes only in dark mode | `theme.applyStyles('dark', ...)` | Darken the background in dark mode | [Write dark-mode styles with theme.applyStyles](palette-mode-apply-styles.md) |
+| Icons | Material Icons imported by path, and `createSvgIcon` only for missing ones | A delete button icon, a custom icon the set lacks | [Pick icons from Material Icons, and build only the missing ones with createSvgIcon](icons.md) |
 
 When in doubt, use these defaults.
 

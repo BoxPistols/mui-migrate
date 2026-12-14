@@ -61,6 +61,7 @@ chapters:
   - raw-color-token
   - raw-length-spacing
   - palette-mode-apply-styles
+  - icons
   - sx-tutorial
   - tool
   - qa

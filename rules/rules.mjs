@@ -144,6 +144,7 @@ const RULE_ORDER = [
   "raw-color-token",
   "raw-length-spacing",
   "theme-variants",
+  "icons",
   "qa",
 ];
 
