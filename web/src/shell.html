@@ -146,91 +146,159 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
     <h2 id="help-title">変換ツールの使い方</h2>
     <button class="icon-btn" type="button" id="close-help" aria-label="閉じる"><span aria-hidden="true">×</span></button>
   </div>
+  <svg width="0" height="0" class="help-sprite" aria-hidden="true">
+    <symbol id="hi-steps" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2"/></symbol>
+    <symbol id="hi-kinds" viewBox="0 0 24 24"><path d="M12 3l8 4.5-8 4.5-8-4.5zM4 12l8 4.5 8-4.5M4 16.5L12 21l8-4.5"/></symbol>
+    <symbol id="hi-jump" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="hi-settings" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="hi-ai" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></symbol>
+    <symbol id="hi-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="hi-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="hi-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol>
+  </svg>
   <div class="help-body" data-lang="ja">
-    <p>MUIの<code>sx</code>を、<code>styled</code>とテーマの値に書き換えた結果を表示します。貼り付けたコードはこのブラウザの中だけで変換し、どこにも送りません。元のファイルも変わりません。</p>
-
-    <h3>手順</h3>
-    <ol>
-      <li>「変換前」に、<code>sx</code>を含む<code>.tsx</code>のコードを貼り付けます。日本語の入力中は、確定してから変換します</li>
-      <li>右の一覧で、変換する箇所にチェックを入れ、<code>styled</code>の名前を決めます</li>
-      <li>「変換後」の「コピー」で、変換後のコード全体をクリップボードに入れ、元のファイルに貼り戻します</li>
-    </ol>
-
-    <h3>一覧の区分</h3>
-    <dl>
-      <dt><span class="status st-ok">変換できる</span></dt><dd>見た目を変えずに機械的に書き換えられます</dd>
-      <dt><span class="status st-warn">注意あり</span></dt><dd>書き換えますが、直書きの色など、人が確かめる点があります。理由を一覧に表示します</dd>
-      <dt><span class="status st-skip">手作業かAI</span></dt><dd>ループの変数を参照しているなど、自動では書き換えません。propsやvariantsで渡す形に直します</dd>
-    </dl>
-
-    <h3>コードの色付けと移動</h3>
-    <ul>
-      <li>一覧の項目か「◯行目」を押すと、変換前の開始タグと、変換後の置き換えたタグを濃く色付けし、その行まで送ります</li>
-      <li>閉じタグと<code>styled</code>の定義は薄く色付けします</li>
-      <li>「定義へ」を押すと、変換後のコードで<code>styled</code>の定義まで送ります。変換後のコードで名前を押しても、使っている箇所と定義の間を行き来できます</li>
+    <p class="help-lead">MUIの<code>sx</code>を、<code>styled</code>とテーマの値に書き換えた結果を表示します。</p>
+    <ul class="help-facts">
+      <li><svg class="help-ico" aria-hidden="true"><use href="#hi-lock"/></svg>変換はこのブラウザの中だけで行い、コードをどこにも送りません</li>
+      <li><svg class="help-ico" aria-hidden="true"><use href="#hi-file"/></svg>元のファイルは変わりません</li>
     </ul>
+    <nav class="help-toc" aria-label="この説明の目次">
+      <button type="button" data-help-jump="steps">手順</button>
+      <button type="button" data-help-jump="kinds">一覧の区分</button>
+      <button type="button" data-help-jump="jump">色付けと移動</button>
+      <button type="button" data-help-jump="settings">設定</button>
+      <button type="button" data-help-jump="ai">AIの機能</button>
+      <button type="button" data-help-jump="keys">キーボード</button>
+    </nav>
 
-    <h3>設定</h3>
-    <dl>
-      <dt>theme.vars</dt><dd>色などを<code>theme.vars.palette</code>経由で参照します。テーマを<code>cssVariables: true</code>で作っているときに選びます</dd>
-      <dt>変わる値も移す</dt><dd>ループの変数など、部品の中の変数で変わる値も<code>styled</code>に移します。条件で切り替わる値（<code>task.done ? … : …</code>）は真偽値のpropsと<code>variants</code>に、文字列だと分かる値は<code>style</code>で渡すCSS変数にします。propsの名前は条件から機械的に決めるので、変換のあとに確かめてください。数値かもしれない値（余白や色名）は移さず、理由を一覧に出します</dd>
-      <dt>定義</dt><dd>「ファイルの末尾」と「importの直後」のどちらでも、描画のときには定義が済んでいるので動きは同じです。ただし、定義がファイル内の定数を参照しているときは、その定数より前に置くと読み込みの時点で参照できずに止まるため、常に末尾に置きます</dd>
-      <dt>最初に選ぶ</dt><dd>貼り付けたときに、最初からチェックを入れておく箇所です。繰り返し描画（<code>.map()</code>の中）は、毎回の描画で<code>sx</code>を解釈する分の負荷が大きいので、そこだけを先に変換するときに使います</dd>
-      <dt>表示するパネル</dt><dd>「変換前」「変換後」「一覧」を隠すと、残りのパネルが広がります。広い画面では、パネルの間の線をドラッグして幅を変えられます。幅は保存し、「幅を戻す」で最初の状態に戻ります</dd>
-      <dt>コード・差分・左右</dt><dd>変換後のコードだけ、変換前との差分を1列で、変換前と変換後を左右に並べて、のどれかで表示します</dd>
-    </dl>
+    <section id="help-steps">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-steps"/></svg>手順</h3>
+      <ol class="help-steps">
+        <li><strong>貼り付ける</strong><span>「変換前」に、<code>sx</code>を含む<code>.tsx</code>のコードを貼り付けます。日本語の入力中は、確定してから変換します</span></li>
+        <li><strong>選んで名前を決める</strong><span>右の一覧で、変換する箇所にチェックを入れ、<code>styled</code>の名前を決めます</span></li>
+        <li><strong>コピーして貼り戻す</strong><span>「変換後」の「コピー」で、変換後のコード全体をクリップボードに入れ、元のファイルに貼り戻します</span></li>
+      </ol>
+    </section>
 
-    <h3 id="help-ai">AIの機能</h3>
-    <p>名前の提案、自動では書き換えない箇所の変換案、差分の確認は、公開サイト（https://mui-migrate.netlify.app/converter/ ）とClaudeの画面で使えます。公開サイトでは、1日に使える回数に上限があります。送ったコードはAnthropicのClaude APIで処理され、このサイトには保存しません。手元に保存したHTMLでは使えません。</p>
+    <section id="help-kinds">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-kinds"/></svg>一覧の区分</h3>
+      <dl class="help-rows">
+        <dt><span class="status st-ok">変換できる</span></dt><dd>見た目を変えずに機械的に書き換えられます</dd>
+        <dt><span class="status st-warn">注意あり</span></dt><dd>書き換えますが、直書きの色など、人が確かめる点があります。理由を一覧に表示します</dd>
+        <dt><span class="status st-skip">手作業かAI</span></dt><dd>ループの変数を参照しているなど、自動では書き換えません。propsやvariantsで渡す形に直します</dd>
+      </dl>
+    </section>
 
-    <h3>キーボード</h3>
-    <ul>
-      <li>パネルの間の線にフォーカスして、左右の矢印キーで幅を変えられます</li>
-      <li><kbd>Esc</kbd>でこの説明を閉じます</li>
-    </ul>
+    <section id="help-jump">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-jump"/></svg>コードの色付けと移動</h3>
+      <dl class="help-rows">
+        <dt>一覧の項目か「◯行目」を押す</dt><dd><p>変換前の開始タグと、変換後の置き換えたタグを濃く色付けし、その行まで送ります</p><p class="sub">閉じタグと<code>styled</code>の定義は薄く色付けします</p></dd>
+        <dt>「定義へ」を押す</dt><dd>変換後のコードで<code>styled</code>の定義まで送ります</dd>
+        <dt>変換後のコードで名前を押す</dt><dd>使っている箇所と定義の間を行き来できます</dd>
+      </dl>
+    </section>
+
+    <section id="help-settings">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-settings"/></svg>設定</h3>
+      <dl class="help-rows">
+        <dt class="mono">theme.vars</dt><dd><p>色などを<code>theme.vars.palette</code>経由で参照します</p><p class="sub">テーマを<code>cssVariables: true</code>で作っているときに選びます</p></dd>
+        <dt>変わる値も移す</dt><dd><p>ループの変数など、部品の中の変数で変わる値も<code>styled</code>に移します</p><p class="sub">条件で切り替わる値（<code>task.done ? … : …</code>）は真偽値のpropsと<code>variants</code>に、文字列だと分かる値は<code>style</code>で渡すCSS変数にします。propsの名前は条件から機械的に決めるので、変換のあとに確かめてください。数値かもしれない値（余白や色名）は移さず、理由を一覧に出します</p></dd>
+        <dt>定義</dt><dd><p>「ファイルの末尾」と「importの直後」のどちらでも、動きは同じです</p><p class="sub">描画のときには定義が済んでいるためです。ただし、定義がファイル内の定数を参照しているときは、その定数より前に置くと読み込みの時点で参照できずに止まるため、常に末尾に置きます</p></dd>
+        <dt>最初に選ぶ</dt><dd><p>貼り付けたときに、最初からチェックを入れておく箇所です</p><p class="sub">繰り返し描画（<code>.map()</code>の中）は、毎回の描画で<code>sx</code>を解釈する分の負荷が大きいので、そこだけを先に変換するときに使います</p></dd>
+        <dt>表示するパネル</dt><dd><p>「変換前」「変換後」「一覧」を隠すと、残りのパネルが広がります</p><p class="sub">広い画面では、パネルの間の線をドラッグして幅を変えられます。幅は保存し、「幅を戻す」で最初の状態に戻ります</p></dd>
+        <dt>コード・差分・左右</dt><dd>変換後のコードだけ、変換前との差分を1列で、変換前と変換後を左右に並べて、のどれかで表示します</dd>
+      </dl>
+    </section>
+
+    <section id="help-ai">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-ai"/></svg>AIの機能</h3>
+      <p>名前の提案、自動では書き換えない箇所の変換案、差分の確認の3つです。</p>
+      <dl class="help-rows">
+        <dt>使える場所</dt><dd>公開サイト（https://mui-migrate.netlify.app/converter/ ）とClaudeの画面。手元に保存したHTMLでは使えません</dd>
+        <dt>回数</dt><dd>公開サイトでは、1日に使える回数に上限があります</dd>
+        <dt>送ったコード</dt><dd>AnthropicのClaude APIで処理され、このサイトには保存しません</dd>
+      </dl>
+    </section>
+
+    <section id="help-keys">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-keys"/></svg>キーボード</h3>
+      <dl class="help-rows">
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>パネルの間の線にフォーカスしているとき、幅を変えます</dd>
+        <dt><kbd>Esc</kbd></dt><dd>この説明を閉じます</dd>
+      </dl>
+    </section>
   </div>
   <div class="help-body" data-lang="en" lang="en" hidden>
-    <p>Shows the result of rewriting MUI <code>sx</code> props as <code>styled</code> components and theme values. The code you paste is converted only inside this browser and is not sent anywhere. Your original files do not change.</p>
-
-    <h3>Steps</h3>
-    <ol>
-      <li>Paste <code>.tsx</code> code that uses <code>sx</code> into “Before”. While you are typing with an input method, conversion waits until the text is committed</li>
-      <li>In the list on the right, check the places to convert and choose a name for each <code>styled</code> component</li>
-      <li>Use “Copy” in “After” to put the whole converted code on the clipboard, then paste it back into your file</li>
-    </ol>
-
-    <h3>List categories</h3>
-    <dl>
-      <dt><span class="status st-ok">Convertible</span></dt><dd>Can be rewritten mechanically without changing how it looks</dd>
-      <dt><span class="status st-warn">Check</span></dt><dd>Rewritten, but something needs a person to check it, such as a hard-coded color. The reason is shown in the list</dd>
-      <dt><span class="status st-skip">Manual or AI</span></dt><dd>Not rewritten automatically, for example because it references a loop variable. Rewrite it to pass the value through props and variants</dd>
-    </dl>
-
-    <h3>Highlighting and jumping</h3>
-    <ul>
-      <li>Click an item in the list or its “Line n” link to highlight the opening tag in Before and the replaced tag in After, and scroll to that line</li>
-      <li>Closing tags and the <code>styled</code> definition get a lighter highlight</li>
-      <li>“Definition” scrolls After to the <code>styled</code> definition. Clicking a name in the converted code also moves between where it is used and where it is defined</li>
+    <p class="help-lead">Shows the result of rewriting MUI <code>sx</code> props as <code>styled</code> components and theme values.</p>
+    <ul class="help-facts">
+      <li><svg class="help-ico" aria-hidden="true"><use href="#hi-lock"/></svg>Conversion runs only inside this browser, and your code is not sent anywhere</li>
+      <li><svg class="help-ico" aria-hidden="true"><use href="#hi-file"/></svg>Your original files do not change</li>
     </ul>
+    <nav class="help-toc" aria-label="Contents of this help">
+      <button type="button" data-help-jump="steps">Steps</button>
+      <button type="button" data-help-jump="kinds">List categories</button>
+      <button type="button" data-help-jump="jump">Highlighting</button>
+      <button type="button" data-help-jump="settings">Settings</button>
+      <button type="button" data-help-jump="ai">AI features</button>
+      <button type="button" data-help-jump="keys">Keyboard</button>
+    </nav>
 
-    <h3>Settings</h3>
-    <dl>
-      <dt>theme.vars</dt><dd>References colors and other values through <code>theme.vars.palette</code>. Choose it when your theme is created with <code>cssVariables: true</code></dd>
-      <dt>Move dynamic values</dt><dd>Also moves values that depend on loop variables and other variables inside the component into <code>styled</code>. Values switched by a condition (<code>task.done ? … : …</code>) become boolean props and <code>variants</code>; values known to be strings become CSS variables passed through <code>style</code>. Prop names are derived mechanically from the condition, so check them after converting. Values that may be numbers (spacing or palette names) are not moved, and the list shows the reason</dd>
-      <dt>Definitions</dt><dd>“End of file” and “After imports” behave the same, because the definitions exist by the time the component renders. When a definition references a constant in the file, placing it before that constant fails when the module loads, so in that case the definitions always go at the end</dd>
-      <dt>Preselect</dt><dd>Which places are checked when you paste code. Repeated renders (inside <code>.map()</code>) pay the cost of resolving <code>sx</code> on every render, so use this to convert only those first</dd>
-      <dt>Panels to show</dt><dd>Hiding “Before”, “After” or “List” gives the remaining panels more room. On wide screens, drag the line between panels to change their widths. Widths are saved; “Reset widths” restores the defaults</dd>
-      <dt>Code, Diff, Side by side</dt><dd>Shows only the converted code, the diff against the original in one column, or Before and After side by side</dd>
-    </dl>
+    <section id="help-steps-en">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-steps"/></svg>Steps</h3>
+      <ol class="help-steps">
+        <li><strong>Paste</strong><span>Paste <code>.tsx</code> code that uses <code>sx</code> into “Before”. While you are typing with an input method, conversion waits until the text is committed</span></li>
+        <li><strong>Select and name</strong><span>In the list on the right, check the places to convert and choose a name for each <code>styled</code> component</span></li>
+        <li><strong>Copy and paste back</strong><span>Use “Copy” in “After” to put the whole converted code on the clipboard, then paste it back into your file</span></li>
+      </ol>
+    </section>
 
-    <h3 id="help-ai-en">AI features</h3>
-    <p>Name suggestions, proposals for places that are not converted automatically, and diff reviews work on the public site (https://mui-migrate.netlify.app/converter/) and inside Claude. The public site limits how many requests can be made each day. The code you send is processed by Anthropic's Claude API and is not stored on this site. They do not work in a copy of this page saved on your computer.</p>
+    <section id="help-kinds-en">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-kinds"/></svg>List categories</h3>
+      <dl class="help-rows">
+        <dt><span class="status st-ok">Convertible</span></dt><dd>Can be rewritten mechanically without changing how it looks</dd>
+        <dt><span class="status st-warn">Check</span></dt><dd>Rewritten, but something needs a person to check it, such as a hard-coded color. The reason is shown in the list</dd>
+        <dt><span class="status st-skip">Manual or AI</span></dt><dd>Not rewritten automatically, for example because it references a loop variable. Rewrite it to pass the value through props and variants</dd>
+      </dl>
+    </section>
 
-    <h3>Keyboard</h3>
-    <ul>
-      <li>Focus the line between panels and use the left and right arrow keys to change widths</li>
-      <li><kbd>Esc</kbd> closes this help</li>
-    </ul>
+    <section id="help-jump-en">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-jump"/></svg>Highlighting and jumping</h3>
+      <dl class="help-rows">
+        <dt>Click a list item or “Line n”</dt><dd><p>Highlights the opening tag in Before and the replaced tag in After, and scrolls to that line</p><p class="sub">Closing tags and the <code>styled</code> definition get a lighter highlight</p></dd>
+        <dt>Click “Definition”</dt><dd>Scrolls After to the <code>styled</code> definition</dd>
+        <dt>Click a name in After</dt><dd>Moves between where it is used and where it is defined</dd>
+      </dl>
+    </section>
+
+    <section id="help-settings-en">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-settings"/></svg>Settings</h3>
+      <dl class="help-rows">
+        <dt class="mono">theme.vars</dt><dd><p>References colors and other values through <code>theme.vars.palette</code></p><p class="sub">Choose it when your theme is created with <code>cssVariables: true</code></p></dd>
+        <dt>Move dynamic values</dt><dd><p>Also moves values that depend on loop variables and other variables inside the component into <code>styled</code></p><p class="sub">Values switched by a condition (<code>task.done ? … : …</code>) become boolean props and <code>variants</code>; values known to be strings become CSS variables passed through <code>style</code>. Prop names are derived mechanically from the condition, so check them after converting. Values that may be numbers (spacing or palette names) are not moved, and the list shows the reason</p></dd>
+        <dt>Definitions</dt><dd><p>“End of file” and “After imports” behave the same</p><p class="sub">The definitions exist by the time the component renders. When a definition references a constant in the file, placing it before that constant fails when the module loads, so in that case the definitions always go at the end</p></dd>
+        <dt>Preselect</dt><dd><p>Which places are checked when you paste code</p><p class="sub">Repeated renders (inside <code>.map()</code>) pay the cost of resolving <code>sx</code> on every render, so use this to convert only those first</p></dd>
+        <dt>Panels to show</dt><dd><p>Hiding “Before”, “After” or “List” gives the remaining panels more room</p><p class="sub">On wide screens, drag the line between panels to change their widths. Widths are saved; “Reset widths” restores the defaults</p></dd>
+        <dt>Code, Diff, Side by side</dt><dd>Shows only the converted code, the diff against the original in one column, or Before and After side by side</dd>
+      </dl>
+    </section>
+
+    <section id="help-ai-en">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-ai"/></svg>AI features</h3>
+      <p>There are three: name suggestions, proposals for places that are not converted automatically, and diff reviews.</p>
+      <dl class="help-rows">
+        <dt>Where they work</dt><dd>On the public site (https://mui-migrate.netlify.app/converter/) and inside Claude. They do not work in a copy of this page saved on your computer</dd>
+        <dt>Limit</dt><dd>The public site limits how many requests can be made each day</dd>
+        <dt>Code you send</dt><dd>Processed by Anthropic's Claude API and not stored on this site</dd>
+      </dl>
+    </section>
+
+    <section id="help-keys-en">
+      <h3><svg class="help-ico" aria-hidden="true"><use href="#hi-keys"/></svg>Keyboard</h3>
+      <dl class="help-rows">
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Change widths while the line between panels has focus</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Closes this help</dd>
+      </dl>
+    </section>
   </div>
 </dialog>
 

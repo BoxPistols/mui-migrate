@@ -817,6 +817,12 @@
       const b = e.target.closest("[data-open-help]");
       if (b) open(b.dataset.openHelp);
     });
+    // 目次のボタンは、同じ言語の節まで送る（URLのhashは変えない）
+    dlg.addEventListener("click", (e) => {
+      const j = e.target.closest("[data-help-jump]");
+      const target = j && $(`#help-${j.dataset.helpJump}${I18N.lang === "en" ? "-en" : ""}`);
+      if (target) target.scrollIntoView({ block: "start" });
+    });
     $("#close-help").addEventListener("click", () => dlg.close());
     // 枠の外（背景）を押したら閉じる
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
