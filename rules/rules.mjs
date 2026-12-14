@@ -52,15 +52,16 @@ function renderTable(rows) {
   return `<div class="table-scroll"><table><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
 }
 
-// 解説で使う書き方（段落・箇条書き・コード・小見出し・リンク・表）だけをHTMLにする
+// 解説で使う書き方（段落・箇条書き・番号つきの並び・コード・小見出し・リンク・表）だけをHTMLにする
 export function renderMarkdown(md) {
   const out = [];
   const lines = md.split("\n");
   let para = [];
   let list = [];
+  let ordered = false;
   const flush = () => {
     if (para.length) out.push(`<p>${inline(para.join(""))}</p>`);
-    if (list.length) out.push(`<ul>${list.map((li) => `<li>${inline(li)}</li>`).join("")}</ul>`);
+    if (list.length) out.push(`<${ordered ? "ol" : "ul"}>${list.map((li) => `<li>${inline(li)}</li>`).join("")}</${ordered ? "ol" : "ul"}>`);
     para = [];
     list = [];
   };
@@ -88,10 +89,11 @@ export function renderMarkdown(md) {
       out.push(`<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`);
       continue;
     }
-    const li = line.match(/^- (.*)$/);
+    const li = line.match(/^(?:- |(\d+)\. )(.*)$/);
     if (li) {
-      if (para.length) flush();
-      list.push(li[1]);
+      if (para.length || (list.length && ordered !== !!li[1])) flush();
+      ordered = !!li[1];
+      list.push(li[2]);
       continue;
     }
     if (line.trim() === "") {
@@ -144,6 +146,7 @@ const RULE_ORDER = [
   "raw-color-token",
   "raw-length-spacing",
   "theme-variants",
+  "icons",
   "qa",
 ];
 
