@@ -48,6 +48,19 @@
   color-scheme: light;
 }
 
+/* 文字の大きさの切り替え。中（既定）は上の値。小でも12pxを下回らない */
+:root[data-text-size='s'] {
+  --font-s: 13px;
+  --font-m: 14px;
+  --font-l: 16px;
+}
+
+:root[data-text-size='l'] {
+  --font-s: 16px;
+  --font-m: 18px;
+  --font-l: 20px;
+}
+
 /* 画面の配色は上のバーの切り替えに従う（プレビューの見本と同じ配色にする） */
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -329,6 +342,10 @@ body {
 
 /* ---- 上のバー ---- */
 .toolbar {
+  /* 文字の大きさを切り替えても、押したボタンの位置が動かないよう、バーの中は中の大きさに固定する */
+  --font-s: 14px;
+  --font-m: 16px;
+  --font-l: 18px;
   position: sticky;
   top: 0;
   z-index: 1;

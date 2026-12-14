@@ -47,6 +47,37 @@ function savedPalette(): Palette {
   }
   return 'dark';
 }
+// 文字の大きさ。解説を長く読む人が自分で選べるようにする。中がこれまでの大きさ
+type TextSize = 's' | 'm' | 'l';
+const TEXT_SIZES: TextSize[] = ['s', 'm', 'l'];
+const TEXT_SIZE_KEY = 'sx2styled:text-size';
+
+function savedTextSize(): TextSize {
+  try {
+    const v = localStorage.getItem(TEXT_SIZE_KEY) as TextSize | null;
+    if (v && TEXT_SIZES.includes(v)) return v;
+  } catch {
+    // 保存が使えない環境では、中にする
+  }
+  return 'm';
+}
+
+// 選んだ大きさを<html>に書き、CSSの変数（--font-s・--font-m・--font-l）を切り替える
+function useTextSize(): [TextSize, (size: TextSize) => void] {
+  const [size, setSize] = useState<TextSize>(savedTextSize);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (size === 'm') delete root.dataset.textSize;
+    else root.dataset.textSize = size;
+    try {
+      localStorage.setItem(TEXT_SIZE_KEY, size);
+    } catch {
+      // 保存できなくても、今の表示は切り替える
+    }
+  }, [size]);
+  return [size, setSize];
+}
+
 type CaseResult = { scheme: Scheme; width: number; state: 'normal' | 'hover'; diffPixels: number; diffImage: string; expected?: boolean };
 type Report = { generatedAt: string; results: Record<string, Record<string, CaseResult[]>> };
 
@@ -233,6 +264,21 @@ function Segmented<T extends string | number>({
         </button>
       ))}
     </div>
+  );
+}
+
+function TextSizeSwitch({ value, onChange }: { value: TextSize; onChange: (size: TextSize) => void }) {
+  return (
+    <Segmented<TextSize>
+      label={t('文字の大きさ', 'Text size')}
+      value={value}
+      options={[
+        { value: 's', label: t('小', 'S') },
+        { value: 'm', label: t('中', 'M') },
+        { value: 'l', label: t('大', 'L') },
+      ]}
+      onChange={onChange}
+    />
   );
 }
 
@@ -977,7 +1023,17 @@ function Spotlight({
   );
 }
 
-function ProcessView({ palette, setPalette }: { palette: Palette; setPalette: (p: Palette) => void }) {
+function ProcessView({
+  palette,
+  setPalette,
+  textSize,
+  setTextSize,
+}: {
+  palette: Palette;
+  setPalette: (p: Palette) => void;
+  textSize: TextSize;
+  setTextSize: (size: TextSize) => void;
+}) {
   const scheme = schemeOf(palette);
   const setScheme: (s: Scheme) => void = setPalette;
   const [componentIndex, setComponentIndex] = useState(0);
@@ -1035,6 +1091,7 @@ function ProcessView({ palette, setPalette }: { palette: Palette; setPalette: (p
           }}
         />
         <PaletteSwitch value={palette} onChange={setPalette} />
+        <TextSizeSwitch value={textSize} onChange={setTextSize} />
         <Segmented<number>
           label={t('画面の幅', 'Screen width')}
           value={width}
@@ -1224,6 +1281,7 @@ function GithubLink() {
 function App() {
   const [view, selected] = useHashRoute();
   const [palette, setPalette] = useState<Palette>(savedPalette);
+  const [textSize, setTextSize] = useTextSize();
   // 言語が変わったら全体を描き直す（文言はt()が描くたびに今の言語で返す）
   const lang = useLang();
   useEffect(() => {
@@ -1250,7 +1308,7 @@ function App() {
     document.documentElement.lang = lang;
     document.title = t('mui-migrate 変換前と変換後の比較', 'mui-migrate: before and after conversion');
   }, [lang]);
-  if (view === 'process') return <ProcessView palette={palette} setPalette={setPalette} />;
+  if (view === 'process') return <ProcessView palette={palette} setPalette={setPalette} textSize={textSize} setTextSize={setTextSize} />;
   return (
     <div className="app">
       <header className="toolbar">
@@ -1259,6 +1317,7 @@ function App() {
         <LangSwitch />
         <GithubLink />
         <PaletteSwitch value={palette} onChange={setPalette} />
+        <TextSizeSwitch value={textSize} onChange={setTextSize} />
       </header>
       {view === 'reset' ? <ResetView step={selected} mode={schemeOf(palette)} /> : view === 'guide' ? <GuideView key={lang} selected={selected} /> : <BenchView />}
     </div>
