@@ -79,7 +79,7 @@ import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 
 // 一覧に無いものだけ作る。内側の20×20に描き、中を抜いてOutlinedに合わせ、色は書かない
 const TaskStackIcon = createSvgIcon(
-  <path d="M4 4h12v12H4zm2 2v8h8V6zM18 8h2v12H8v-2h10z" />,
+  <path d="M2 2h16v16H2zm2 2v12h12V4zM20 6h2v16H6v-2h14z" />,
   'TaskStack',
 );
 
@@ -98,7 +98,7 @@ export default function TaskToolbar() {
 
 ## 確かめ方
 
-- まとめての読み込みと、ほかのセットの読み込みが無いこと：`grep -rnE "from '@mui/icons-material'|from 'lucide-react'" src`が何も出さない
-- 系統がそろっていること：`grep -rhoE "@mui/icons-material/[A-Za-z]+" src | sort -u`の名前の後ろ（`Outlined`など）が1種類になっている
+- まとめての読み込みと、ほかのセットの読み込みが無いこと：`grep -rnE "from ['\"](@mui/icons-material|lucide-react|react-icons[^'\"]*)['\"]" src`が何も出さない
+- 系統がそろっていること：`grep -rhoE "@mui/icons-material/[A-Za-z0-9]+" src | sort -u`の名前の後ろ（`Outlined`など）が1種類になっている
 - アイコンの名前が実在すること：`tsc`が通る。無い名前は、パスからの読み込みがモジュールの見つからない誤りになります
 - 自作のアイコンに色の値が無いこと：`fill="#`や`stroke="#`が無い。画面をダークに切り替え、周りの文字と同じ色に変わることを見る

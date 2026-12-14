@@ -79,7 +79,7 @@ import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 
 // Build only what the set lacks. Draw inside 20×20, hollow for Outlined, no color
 const TaskStackIcon = createSvgIcon(
-  <path d="M4 4h12v12H4zm2 2v8h8V6zM18 8h2v12H8v-2h10z" />,
+  <path d="M2 2h16v16H2zm2 2v12h12V4zM20 6h2v16H6v-2h14z" />,
   'TaskStack',
 );
 
@@ -98,7 +98,7 @@ export default function TaskToolbar() {
 
 ## How to verify
 
-- No barrel imports and no other sets: `grep -rnE "from '@mui/icons-material'|from 'lucide-react'" src` prints nothing
-- One icon theme: in `grep -rhoE "@mui/icons-material/[A-Za-z]+" src | sort -u`, the suffixes (`Outlined` and so on) are all the same
+- No barrel imports and no other sets: `grep -rnE "from ['\"](@mui/icons-material|lucide-react|react-icons[^'\"]*)['\"]" src` prints nothing
+- One icon theme: in `grep -rhoE "@mui/icons-material/[A-Za-z0-9]+" src | sort -u`, the suffixes (`Outlined` and so on) are all the same
 - The icon names exist: `tsc` passes. A missing name fails as a module that cannot be found
 - No color values in hand-made icons: there is no `fill="#` or `stroke="#`. Switch the screen to dark and check that the icon changes with the surrounding text

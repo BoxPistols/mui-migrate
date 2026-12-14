@@ -70,6 +70,11 @@ test("Markdownの表と、解説どうしのリンクをHTMLにする", async ()
   );
 });
 
+test("番号つきの並びは、順番のある並びのHTMLにする", async () => {
+  const { renderMarkdown } = await import("./rules.mjs");
+  assert.equal(renderMarkdown("次の順で選びます。\n\n1. 探す\n2. 作る\n\n- 別の話"), "<p>次の順で選びます。</p>\n<ol><li>探す</li><li>作る</li></ol>\n<ul><li>別の話</li></ul>");
+});
+
 test("英語の解説は、日本語と同じidと節の数を持ち、決まった見出しで書かれている", () => {
   const en = loadRules(new URL("./en", import.meta.url).pathname);
   assert.deepEqual(Object.keys(en).sort(), Object.keys(rules).sort());
