@@ -53,7 +53,8 @@ function renderTable(rows) {
 }
 
 // 解説で使う書き方（段落・箇条書き・番号つきの並び・コード・小見出し・リンク・表）だけをHTMLにする
-export function renderMarkdown(md) {
+// highlightを渡すと、コードの囲みの中身をその関数が返すHTMLにする（検査の画面の色付け用）。nullを返した囲みはそのまま出す
+export function renderMarkdown(md, { highlight } = {}) {
   const out = [];
   const lines = md.split("\n");
   let para = [];
@@ -72,7 +73,8 @@ export function renderMarkdown(md) {
       flush();
       const code = [];
       for (i++; i < lines.length && !lines[i].startsWith("```"); i++) code.push(lines[i]);
-      out.push(`<pre class="snippet"><code>${escapeHtml(code.join("\n"))}</code></pre>`);
+      const colored = highlight ? highlight(code.join("\n"), fence[1]) : null;
+      out.push(`<pre class="snippet"><code>${colored ?? escapeHtml(code.join("\n"))}</code></pre>`);
       continue;
     }
     if (line.startsWith("|")) {
@@ -108,7 +110,7 @@ export function renderMarkdown(md) {
 }
 
 // 「## 見出し」で区切った節に分ける
-function sections(body) {
+function sections(body, opts) {
   const parts = [];
   let current = null;
   for (const line of body.split("\n")) {
@@ -120,15 +122,15 @@ function sections(body) {
       current.markdown += line + "\n";
     }
   }
-  return parts.map((p) => ({ ...p, headingHtml: inline(p.heading), markdown: p.markdown.trim(), html: renderMarkdown(p.markdown) }));
+  return parts.map((p) => ({ ...p, headingHtml: inline(p.heading), markdown: p.markdown.trim(), html: renderMarkdown(p.markdown, opts) }));
 }
 
-export function loadRules(dir = RULES_DIR) {
+export function loadRules(dir = RULES_DIR, opts = {}) {
   const rules = {};
   for (const f of readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "README.md")) {
     const { meta, body } = parseFrontMatter(readFileSync(join(dir, f), "utf8"));
     if (!meta.id) continue;
-    rules[meta.id] = { id: meta.id, title: meta.title, summary: meta.summary, visible: meta.visible, refs: meta.refs ?? [], file: join(dir, f), sections: sections(body) };
+    rules[meta.id] = { id: meta.id, title: meta.title, summary: meta.summary, visible: meta.visible, refs: meta.refs ?? [], file: join(dir, f), sections: sections(body, opts) };
   }
   // 読む順（sx を残すか → styled にするか → 値の直し → テーマ）。一覧に無いものは末尾
   const ordered = {};

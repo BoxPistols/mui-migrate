@@ -324,6 +324,16 @@ function useHashRoute(): [View, string | undefined] {
   return route;
 }
 
+// ロゴは入口のページへのリンクにする。入口にいるときは、押すと読み込み直す
+function Brand() {
+  return (
+    <a className="brand" href="/" aria-label={t('mui-migrateのトップへ', 'Go to the mui-migrate home page')}>
+      <Logo />
+      <span className="brand-name">mui-migrate</span>
+    </a>
+  );
+}
+
 function TopNav({ view }: { view: View }) {
   const items: { view: View; href: string; label: string }[] = [
     { view: 'reset', href: '#reset', label: t('MUIリセット', 'MUI reset') },
@@ -991,10 +1001,7 @@ function ProcessView({ palette, setPalette }: { palette: Palette; setPalette: (p
   return (
     <div className="app">
       <header className="toolbar">
-        <div className="brand">
-          <Logo />
-          <span className="brand-name">mui-migrate</span>
-        </div>
+        <Brand />
         <TopNav view="process" />
         <LangSwitch />
         <GithubLink />
@@ -1228,10 +1235,7 @@ function App() {
   return (
     <div className="app">
       <header className="toolbar">
-        <div className="brand">
-          <Logo />
-          <span className="brand-name">mui-migrate</span>
-        </div>
+        <Brand />
         <TopNav view={view} />
         <LangSwitch />
         <GithubLink />
