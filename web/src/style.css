@@ -272,14 +272,35 @@ dialog.help {
 dialog.help::backdrop { background: rgba(0, 0, 0, 0.35); }
 .help-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); background: inherit; }
 .help-head h2 { margin: 0; font-size: 16px; }
-.help-body { padding: 4px 20px 20px; overflow: auto; }
-.help-body h3 { margin: 20px 0 6px; font-size: 14px; }
+.help-body { padding: 16px 20px 24px; overflow: auto; }
 .help-body p, .help-body li, .help-body dd { line-height: 1.75; }
-.help-body ol, .help-body ul { margin: 0; padding-left: 20px; }
-.help-body dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
-.help-body dt { font-weight: 600; font-family: var(--code); font-size: 13px; }
-.help-body dd { margin: 0; }
+.help-body p { margin: 0; }
+.help-lead { font-size: 15px; }
+.help-ico { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); }
+.help-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; padding: 0; list-style: none; }
+.help-facts li { display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 8px; background: var(--info-bg); font-size: 13px; line-height: 1.6; }
+.help-facts .help-ico { width: 16px; height: 16px; }
+.help-toc { display: flex; flex-wrap: wrap; gap: 6px; }
+.help-toc button { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.help-toc button:hover { border-color: var(--accent); }
+/* 見出しを本文より2段大きくし、節の間を線と余白で分けて、拾い読みできるようにする */
+.help-body section { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.help-body h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 17px; line-height: 1.4; }
+.help-body h3 + p { margin-bottom: 10px; }
+.help-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: help-step; }
+.help-steps li { display: grid; align-content: start; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); counter-increment: help-step; }
+.help-steps li::before { content: counter(help-step); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 700; line-height: 1; }
+.help-steps strong { font-size: 15px; }
+.help-steps span { font-size: 13px; line-height: 1.7; }
+.help-rows { display: grid; grid-template-columns: fit-content(12em) minmax(0, 1fr); margin: 0; }
+.help-rows dt, .help-rows dd { margin: 0; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.help-rows dt { padding-right: 18px; font-weight: 600; line-height: 1.75; }
+.help-rows dt.mono { font-family: var(--code); font-size: 13px; }
+.help-rows > :nth-last-child(-n+2) { border-bottom: 0; }
+.help-rows .sub { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .help-body code, .help-body kbd { background: var(--surface-2); border-radius: 4px; padding: 0 4px; }
+.help-body kbd { border: 1px solid var(--line); font-family: var(--code); font-size: 13px; }
+.help-steps code { background: var(--surface); }
 
 /* 1180px以下はページ全体を縦に送る。コードの枠は高さを決め、一覧は中身の高さで下に続ける。
    一覧を下の行に置いたまま高さを割合で抑えると、一覧が伸びてコードの枠が高さ0に潰れる。ここではドラッグした幅は使わない */
@@ -297,7 +318,10 @@ dialog.help::backdrop { background: rgba(0, 0, 0, 0.35); }
   .editor, #output { height: max(320px, 55vh); }
   .top-actions .label { display: none; }
   .site-nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
-  .help-body dl { grid-template-columns: 1fr; }
-  .help-body dd { margin-bottom: 8px; }
+  .help-steps { grid-template-columns: 1fr; }
+  .help-rows { grid-template-columns: 1fr; }
+  .help-rows dt { padding: 10px 0 0; border-bottom: 0; }
+  .help-rows dd { padding-top: 2px; }
+  .help-rows > :nth-last-child(2) { border-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } .ln.flash { animation: none; } }
