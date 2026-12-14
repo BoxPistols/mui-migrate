@@ -531,13 +531,32 @@ function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms:
     }
     const ranges: Range[] = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    // コードの例は色分けで文字が細かい要素に分かれるので、1つの囲みの文字をつないでから探す
+    const groups: { nodes: Node[]; pre: Element | null }[] = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const text = node.textContent?.toLowerCase() ?? '';
+      const pre = node.parentElement?.closest('pre') ?? null;
+      const last = groups[groups.length - 1];
+      if (pre && last && last.pre === pre) last.nodes.push(node);
+      else groups.push({ nodes: [node], pre });
+    }
+    for (const { nodes } of groups) {
+      const starts: number[] = [];
+      let text = '';
+      for (const n of nodes) {
+        starts.push(text.length);
+        text += n.textContent?.toLowerCase() ?? '';
+      }
+      // つないだ文字の位置を、元のノードとその中の位置に戻す
+      const locate = (pos: number, isEnd: boolean): [Node, number] => {
+        let k = nodes.length - 1;
+        while (k > 0 && (isEnd ? starts[k] >= pos : starts[k] > pos)) k--;
+        return [nodes[k], pos - starts[k]];
+      };
       for (const term of terms) {
         for (let i = text.indexOf(term); i !== -1; i = text.indexOf(term, i + term.length)) {
           const range = new Range();
-          range.setStart(node, i);
-          range.setEnd(node, i + term.length);
+          range.setStart(...locate(i, false));
+          range.setEnd(...locate(i + term.length, true));
           ranges.push(range);
         }
       }
