@@ -47,6 +47,37 @@ function savedPalette(): Palette {
   }
   return 'dark';
 }
+// 文字の大きさ。解説を長く読む人が自分で選べるようにする。中がこれまでの大きさ
+type TextSize = 's' | 'm' | 'l';
+const TEXT_SIZES: TextSize[] = ['s', 'm', 'l'];
+const TEXT_SIZE_KEY = 'sx2styled:text-size';
+
+function savedTextSize(): TextSize {
+  try {
+    const v = localStorage.getItem(TEXT_SIZE_KEY) as TextSize | null;
+    if (v && TEXT_SIZES.includes(v)) return v;
+  } catch {
+    // 保存が使えない環境では、中にする
+  }
+  return 'm';
+}
+
+// 選んだ大きさを<html>に書き、CSSの変数（--font-s・--font-m・--font-l）を切り替える
+function useTextSize(): [TextSize, (size: TextSize) => void] {
+  const [size, setSize] = useState<TextSize>(savedTextSize);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (size === 'm') delete root.dataset.textSize;
+    else root.dataset.textSize = size;
+    try {
+      localStorage.setItem(TEXT_SIZE_KEY, size);
+    } catch {
+      // 保存できなくても、今の表示は切り替える
+    }
+  }, [size]);
+  return [size, setSize];
+}
+
 type CaseResult = { scheme: Scheme; width: number; state: 'normal' | 'hover'; diffPixels: number; diffImage: string; expected?: boolean };
 type Report = { generatedAt: string; results: Record<string, Record<string, CaseResult[]>> };
 
@@ -236,6 +267,21 @@ function Segmented<T extends string | number>({
   );
 }
 
+function TextSizeSwitch({ value, onChange }: { value: TextSize; onChange: (size: TextSize) => void }) {
+  return (
+    <Segmented<TextSize>
+      label={t('文字の大きさ', 'Text size')}
+      value={value}
+      options={[
+        { value: 's', label: t('小', 'S') },
+        { value: 'm', label: t('中', 'M') },
+        { value: 'l', label: t('大', 'L') },
+      ]}
+      onChange={onChange}
+    />
+  );
+}
+
 // 配色の名前のうち、DraculaとMonokaiは固有の名前なので訳さない
 function PaletteSwitch({ value, onChange }: { value: Palette; onChange: (palette: Palette) => void }) {
   return (
@@ -322,6 +368,16 @@ function useHashRoute(): [View, string | undefined] {
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
   return route;
+}
+
+// ロゴは入口のページへのリンクにする。入口にいるときは、押すと読み込み直す
+function Brand() {
+  return (
+    <a className="brand" href="/" aria-label={t('mui-migrateのトップへ', 'Go to the mui-migrate home page')}>
+      <Logo />
+      <span className="brand-name">mui-migrate</span>
+    </a>
+  );
 }
 
 function TopNav({ view }: { view: View }) {
@@ -521,13 +577,32 @@ function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms:
     }
     const ranges: Range[] = [];
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    // コードの例は色分けで文字が細かい要素に分かれるので、1つの囲みの文字をつないでから探す
+    const groups: { nodes: Node[]; pre: Element | null }[] = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const text = node.textContent?.toLowerCase() ?? '';
+      const pre = node.parentElement?.closest('pre') ?? null;
+      const last = groups[groups.length - 1];
+      if (pre && last && last.pre === pre) last.nodes.push(node);
+      else groups.push({ nodes: [node], pre });
+    }
+    for (const { nodes } of groups) {
+      const starts: number[] = [];
+      let text = '';
+      for (const n of nodes) {
+        starts.push(text.length);
+        text += n.textContent?.toLowerCase() ?? '';
+      }
+      // つないだ文字の位置を、元のノードとその中の位置に戻す
+      const locate = (pos: number, isEnd: boolean): [Node, number] => {
+        let k = nodes.length - 1;
+        while (k > 0 && (isEnd ? starts[k] >= pos : starts[k] > pos)) k--;
+        return [nodes[k], pos - starts[k]];
+      };
       for (const term of terms) {
         for (let i = text.indexOf(term); i !== -1; i = text.indexOf(term, i + term.length)) {
           const range = new Range();
-          range.setStart(node, i);
-          range.setEnd(node, i + term.length);
+          range.setStart(...locate(i, false));
+          range.setEnd(...locate(i + term.length, true));
           ranges.push(range);
         }
       }
@@ -948,7 +1023,17 @@ function Spotlight({
   );
 }
 
-function ProcessView({ palette, setPalette }: { palette: Palette; setPalette: (p: Palette) => void }) {
+function ProcessView({
+  palette,
+  setPalette,
+  textSize,
+  setTextSize,
+}: {
+  palette: Palette;
+  setPalette: (p: Palette) => void;
+  textSize: TextSize;
+  setTextSize: (size: TextSize) => void;
+}) {
   const scheme = schemeOf(palette);
   const setScheme: (s: Scheme) => void = setPalette;
   const [componentIndex, setComponentIndex] = useState(0);
@@ -991,10 +1076,7 @@ function ProcessView({ palette, setPalette }: { palette: Palette; setPalette: (p
   return (
     <div className="app">
       <header className="toolbar">
-        <div className="brand">
-          <Logo />
-          <span className="brand-name">mui-migrate</span>
-        </div>
+        <Brand />
         <TopNav view="process" />
         <LangSwitch />
         <GithubLink />
@@ -1009,6 +1091,7 @@ function ProcessView({ palette, setPalette }: { palette: Palette; setPalette: (p
           }}
         />
         <PaletteSwitch value={palette} onChange={setPalette} />
+        <TextSizeSwitch value={textSize} onChange={setTextSize} />
         <Segmented<number>
           label={t('画面の幅', 'Screen width')}
           value={width}
@@ -1198,6 +1281,7 @@ function GithubLink() {
 function App() {
   const [view, selected] = useHashRoute();
   const [palette, setPalette] = useState<Palette>(savedPalette);
+  const [textSize, setTextSize] = useTextSize();
   // 言語が変わったら全体を描き直す（文言はt()が描くたびに今の言語で返す）
   const lang = useLang();
   useEffect(() => {
@@ -1224,18 +1308,16 @@ function App() {
     document.documentElement.lang = lang;
     document.title = t('mui-migrate 変換前と変換後の比較', 'mui-migrate: before and after conversion');
   }, [lang]);
-  if (view === 'process') return <ProcessView palette={palette} setPalette={setPalette} />;
+  if (view === 'process') return <ProcessView palette={palette} setPalette={setPalette} textSize={textSize} setTextSize={setTextSize} />;
   return (
     <div className="app">
       <header className="toolbar">
-        <div className="brand">
-          <Logo />
-          <span className="brand-name">mui-migrate</span>
-        </div>
+        <Brand />
         <TopNav view={view} />
         <LangSwitch />
         <GithubLink />
         <PaletteSwitch value={palette} onChange={setPalette} />
+        <TextSizeSwitch value={textSize} onChange={setTextSize} />
       </header>
       {view === 'reset' ? <ResetView step={selected} mode={schemeOf(palette)} /> : view === 'guide' ? <GuideView key={lang} selected={selected} /> : <BenchView />}
     </div>

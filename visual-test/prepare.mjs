@@ -19,7 +19,14 @@ const tokens = {
 const opts = { useVars: true, placement: 'bottom', scope: 'loop', tokens };
 // 解説（rules/*.md）は画面でもCLIと同じものを出す
 const { loadRules, ruleForChange, ruleForStep, ruleForSkipReason } = await import(join(root, 'rules/rules.mjs'));
-const rules = loadRules();
+const { highlightTsx } = await import(join(root, 'web/src/highlight.mjs'));
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// 解説のコードの例を、変換の過程の画面と同じ色分けで出す。シェルやJSONの囲みは色を付けない
+const highlight = (code, lang) =>
+  /^(tsx?|jsx?)$/.test(lang)
+    ? highlightTsx(code).map((line) => line.map((g) => (g.cls ? `<span class="tk-${g.cls}">${escapeHtml(g.text)}</span>` : escapeHtml(g.text))).join('')).join('\n')
+    : null;
+const rules = loadRules(undefined, { highlight });
 const unique = (ids) => [...new Set(ids.filter(Boolean))];
 // styledにする手順でも、設定の対応で直書きをテーマの値に置き換えたら、その解説も付ける
 const rulesOfAction = (a) => (a.kind === 'styled' ? unique([ruleForStep(a), ...a.changes.map(ruleForChange)]) : unique([...a.changes, ...a.notes].map(ruleForChange)));
@@ -75,7 +82,7 @@ writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
 // ファイルの場所は手元の絶対パスなので、画面には出さない
 writeFileSync(join(outDir, 'rules.json'), JSON.stringify(Object.values(rules).map(({ file, ...r }) => r), null, 2));
 // 英語の表示に使う解説（rules/en/*.md）。idと節の並びは日本語と同じ
-writeFileSync(join(outDir, 'rules.en.json'), JSON.stringify(Object.values(loadRules(join(root, 'rules/en'))).map(({ file, ...r }) => r), null, 2));
+writeFileSync(join(outDir, 'rules.en.json'), JSON.stringify(Object.values(loadRules(join(root, 'rules/en'), { highlight })).map(({ file, ...r }) => r), null, 2));
 
 // 解説の図。本の見本（zenn/embed/src/book/rule-*）を、本と同じ見出しの後ろに画面でも描く。
 // zenn/embedの中から読み込むと、MUIとReactが向こうのnode_modulesから2つめとして読まれるので、ここへ写して画面の側の部品で描く。
