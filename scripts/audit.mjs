@@ -5,6 +5,7 @@ import path from "node:path";
 import { loadConfig, projectDir } from "./lib/config.mjs";
 import { auditDir } from "./lib/audit.mjs";
 import { t } from "./lib/lang.mjs";
+import { finish } from "./lib/output.mjs";
 
 const cfg = loadConfig();
 const asJson = process.argv.includes("--json");
@@ -16,10 +17,7 @@ const outPath = path.join(".claude", "tmp", "sx-audit.json");
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, JSON.stringify(result, null, 2));
 
-if (asJson) {
-  console.log(JSON.stringify(result, null, 2));
-  process.exit(0);
-}
+if (asJson) await finish(0, JSON.stringify(result, null, 2));
 const count = (p) => result.sites.filter((s) => s.priority === p).length;
 const files = new Set(result.sites.map((s) => s.file)).size;
 const levels = `HIGH ${count("HIGH")} / MEDIUM ${count("MEDIUM")} / LOW ${count("LOW")}`;

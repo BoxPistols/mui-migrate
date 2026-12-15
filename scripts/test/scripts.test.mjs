@@ -276,3 +276,18 @@ test("モノレポでは、ファイルに近い package.json の場所で App R
   assert.equal(serverComponentsFor(dir, {}), false);
   assert.equal(serverComponentsFor(dir, { serverComponents: false }, "apps/web/src/app/tasks/page.tsx"), false);
 });
+
+test("audit --jsonとcheck --jsonは、パイプに出した大きい結果を最後まで書く", () => {
+  const dir = makeRepo();
+  // パイプの1回ぶん（64KB）を大きく超える結果にする
+  for (let i = 0; i < 150; i++) fs.writeFileSync(path.join(dir, `src/components/Copy${i}.tsx`), FIXTURE);
+  const audit = cli(dir, "audit", "src", "--json");
+  assert.equal(audit.status, 0, audit.stderr);
+  assert.ok(audit.stdout.length > 100_000, `出力は${audit.stdout.length}文字`);
+  assert.equal(JSON.parse(audit.stdout).sites.length, JSON.parse(fs.readFileSync(path.join(dir, ".claude/tmp/sx-audit.json"), "utf8")).sites.length);
+
+  const checked = check(dir, "--json");
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.ok(checked.stdout.length > 100_000, `出力は${checked.stdout.length}文字`);
+  assert.equal(JSON.parse(checked.stdout).results.length, 150);
+});
