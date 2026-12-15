@@ -9,6 +9,7 @@ import { loadConfig, projectDir, MODE_LABELS, MODE_LABELS_EN } from "./lib/confi
 import { t } from "./lib/lang.mjs";
 import { changedFiles } from "./lib/diff.mjs";
 import { checkFile, formatViolations } from "./lib/check.mjs";
+import { finish } from "./lib/output.mjs";
 
 const staged = process.argv.includes("--staged");
 const rangeIdx = process.argv.indexOf("--range");
@@ -22,10 +23,7 @@ if (cfg.mode === "off" && !asJson) process.exit(0);
 const results = changedFiles({ staged, range }).map((f) => checkFile(f, cfg, { staged, range })).filter(Boolean);
 const withViolations = results.filter((r) => r.violations.length > 0);
 
-if (asJson) {
-  console.log(JSON.stringify({ mode: cfg.mode, staged, results: withViolations }, null, 2));
-  process.exit(0);
-}
+if (asJson) await finish(0, JSON.stringify({ mode: cfg.mode, staged, results: withViolations }, null, 2));
 
 if (withViolations.length === 0) process.exit(0);
 
@@ -40,9 +38,5 @@ if (withViolations.some((r) => !r.lintAvailable)) {
   lines.push(t("（リンターを呼べなかったため、直書きの検知は簡易版で行いました）", "(The linter could not be run, so hard-coded values were detected with the built-in check)"));
 }
 
-if (cfg.mode === "warn") {
-  console.log(lines.join("\n"));
-  process.exit(0);
-}
-console.error(lines.join("\n"));
-process.exit(1);
+if (cfg.mode === "warn") await finish(0, lines.join("\n"));
+await finish(1, lines.join("\n"), process.stderr);
