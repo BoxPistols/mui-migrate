@@ -48,6 +48,21 @@ test("クラスの重ね書き（&& と同じクラスの連続）を見つけ�
   assert.deepEqual(kinds(src), ["1:doubled", "2:doubled", "3:doubled", "5:doubled"]);
 });
 
+test("セレクターを書く位置に無い && と同じ文字の連続は数えない（シェルの連結、演算子の文字、URL）", () => {
+  const src = [
+    'const a = steps.join(" && ");',
+    'execSync("cd web && ./build.sh");',
+    'if (op === "&&") {}',
+    "run(`pnpm i && ${cmd}`);",
+    'const e = "x > 1 && .5 < y";',
+    'const u = "https://a.example.co.co/x";',
+    "const s = ['&&', '& .MuiChip-label'];",
+    "const t = cond ? '&&' : `&& .MuiChip-label`;",
+  ].join("\n");
+  assert.deepEqual(kinds(src), []);
+  assert.deepEqual(kinds(src, "a.mjs"), []);
+});
+
 test("ほかの部品のクラスへの指定を見つけ、自分の状態のクラスは数えない", () => {
   const src = [
     "const A = styled(TextField)({ '& .MuiOutlinedInput-notchedOutline': { borderWidth: 2 } });",

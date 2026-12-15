@@ -4,6 +4,7 @@
 //   reach      ほかの部品の内側のクラスへ外から指定する（`& .MuiOutlinedInput-notchedOutline`）
 // importantとdoubledは検査で止める対象、reachは一覧に出すだけ（公式も案内している書き方で、テーマに移す候補として見る）。
 // sxの解析（engine）とは別に、文字列とテンプレートの中だけを読む。コメントや識別子は読まない。
+// doubledとreachは、セレクターを書く位置（オブジェクトのキー、styledやcssのテンプレート）にあるものだけを数える。
 
 const IMPORTANT = /!\s*important\b/g;
 // `&&`は、後ろがセレクターの続きか文字列の終わりのときだけ数える（画面の文言の"a && b"を数えない）
@@ -41,6 +42,15 @@ export function findOverrides(ts, src, file = "file.tsx") {
     found.push({ line, kind, text, allowed });
   };
   const K = ts.SyntaxKind;
+  // セレクターを書く位置か: オブジェクトのキー（'&&': {…}、[`& .${classes.root}`]: {…}）か、styled・css・keyframes などのテンプレートの中
+  const inSelectorPosition = (node) => {
+    const piece = node.kind === K.TemplateHead ? node.parent : node.kind === K.TemplateMiddle || node.kind === K.TemplateTail ? node.parent.parent : node;
+    const p = piece.parent;
+    if (!p) return false;
+    if (ts.isPropertyAssignment(p) && p.name === piece) return true;
+    if (ts.isComputedPropertyName(p)) return true;
+    return ts.isTaggedTemplateExpression(p) && p.template === piece && /\b(styled|css|keyframes|createGlobalStyle|injectGlobal)\b/.test(p.tag.getText(sf));
+  };
   const visit = (node) => {
     const literal = node.kind === K.StringLiteral || node.kind === K.NoSubstitutionTemplateLiteral || node.kind === K.TemplateHead || node.kind === K.TemplateMiddle || node.kind === K.TemplateTail;
     // importとexportの読み込み元は見ない
@@ -49,8 +59,10 @@ export function findOverrides(ts, src, file = "file.tsx") {
       const start = node.getStart(sf);
       const raw = src.slice(start, node.end);
       for (const m of raw.matchAll(IMPORTANT)) add(start + m.index, "important", "!important");
-      for (const m of raw.matchAll(DOUBLED)) add(start + m.index, "doubled", m[0]);
-      if (!inTheme) {
+      // 重ね書きとほかの部品のクラスは、セレクターを書く位置だけで数える（シェルの "a && b" や URL を数えない）
+      const selector = inSelectorPosition(node);
+      if (selector) for (const m of raw.matchAll(DOUBLED)) add(start + m.index, "doubled", m[0]);
+      if (selector && !inTheme) {
         for (const m of raw.matchAll(REACH)) add(start + m.index + 1, "reach", `.${m[1]}`);
         if ((node.kind === K.TemplateHead || node.kind === K.TemplateMiddle) && REACH_BEFORE_EXPR.test(raw)) {
           const span = node.kind === K.TemplateHead ? node.parent.templateSpans[0] : node.parent.parent.templateSpans[node.parent.parent.templateSpans.indexOf(node.parent) + 1];
