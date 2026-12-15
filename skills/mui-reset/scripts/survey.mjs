@@ -151,8 +151,11 @@ function matches(text, re) {
   return [...text.matchAll(g)].map((m) => ({ line: lineOf(text, m.index), text: text.split("\n")[lineOf(text, m.index) - 1].trim().slice(0, 140) }));
 }
 
-const NAME_ONLY = /^(import\b|export\s+[*{][^=]*\bfrom\b|[}\])]*\s*satisfies\b|\w+,?$)/;
+// 同じ行に設定も書いてある行（`import …; createTheme({ … })`）は除かない
+const NAME_ONLY = /^(import\b[^;]*;?$|export\s+[*{][^=;]*\bfrom\b[^;]*;?$|[}\])]*\s*satisfies\b|\w+,?$)/;
 // 幅ごとの値（sxやGridの`{ xs: …, md: … }`）。値に書いた幅の名前（maxWidth="xs"）は数えない
+// テーマの幅の定義（`breakpoints: { values: { xs: 0, … } }`）は、幅ごとの値ではないので先に除く
+const BREAKPOINT_VALUES = /\bvalues\s*:\s*\{[^}]*\}/g;
 const RESPONSIVE = /useMediaQuery|breakpoints\.(down|up|between|only|not)\(|pointer:\s*coarse|[{,]\s*(xs|sm|md|lg|xl)\s*:/;
 
 export function survey(root, srcDir) {
@@ -192,7 +195,7 @@ export function survey(root, srcDir) {
     files: { scanned: files.length, usingMui: usesMui.length },
     themes: themes.map((f) => f.rel),
     dark: themes.some((f) => /colorSchemes|mode:\s*['"]dark['"]|palette\.mode/.test(f.text)),
-    touch: usesMui.some((f) => RESPONSIVE.test(f.text)),
+    touch: usesMui.some((f) => RESPONSIVE.test(f.text.replace(BREAKPOINT_VALUES, ""))),
     checks: checks(base),
     recipes,
   };

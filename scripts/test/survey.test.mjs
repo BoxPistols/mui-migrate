@@ -111,6 +111,8 @@ test("画面の幅での切り替えは、sxやGridの幅ごとの値でも見�
   // 拾わないもの: 幅の名前を値に書いただけ、MUIを使わないファイルの同じ名前のキー
   assert.equal(touch({ "src/Page.tsx": "import Container from '@mui/material/Container';\nexport const Page = () => <Container maxWidth=\"xs\" sx={{ maxWidth: 'md' }} />;\n" }), false);
   assert.equal(touch({ "src/sizes.ts": "export const sizes = { xs: 1, lg: 4 };\n" }), false);
+  // テーマの幅の定義だけでは、切り替えがあるとは言えない
+  assert.equal(touch({ "src/theme/breakpoints.ts": "import { createTheme } from '@mui/material/styles';\nexport const t = createTheme({ breakpoints: { values: { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 } } });\n" }), false);
 });
 
 test("テーマが決めていることに、importの行・satisfiesの行・名前を並べただけの行を数えない", () => {
@@ -124,4 +126,10 @@ test("テーマが決めていることに、importの行・satisfiesの行・�
   // overlineの大文字は、ボタンの大文字のレシピが決めることではない
   assert.equal(byId(result, "text").state, "default");
   assert.equal(byId(result, "text").decided.length, 0);
+  // importと設定を同じ行に書いたものは、設定として数える
+  const oneLine = survey(project({
+    "src/theme/index.ts": "import { createTheme } from '@mui/material/styles'; export const theme = createTheme({ components: { MuiCard: { styleOverrides: { root: { boxShadow: 'none' } } } } });\n",
+    "src/App.tsx": "import { Card } from '@mui/material';\nexport const App = () => <Card />;\n",
+  }));
+  assert.equal(byId(oneLine, "flat").state, "partly");
 });
