@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
 const SKIP_DIRS = new Set(["node_modules", "dist", "build", "out", "coverage", ".next", ".git", "storybook-static", ".turbo", ".cache"]);
 const SOURCE = /\.(tsx?|jsx?|mjs|cjs)$/;
@@ -226,7 +227,7 @@ function print(result) {
 }
 
 // シンボリックリンク越しに呼ばれても動くように、実体のパスで比べる
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
   const args = process.argv.slice(2);
   const srcAt = args.indexOf("--src");
   const srcDir = srcAt >= 0 ? args[srcAt + 1] : undefined;
