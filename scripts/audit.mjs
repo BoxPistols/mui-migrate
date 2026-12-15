@@ -28,6 +28,7 @@ console.log(t("| 優先度 | 場所 | 要素 | ループ | キー数 | 直書き
 for (const s of result.sites.slice(0, 30)) {
   console.log(`| ${s.priority} | ${s.file}:${s.line} | ${s.element} | ${s.loopDepth} | ${s.keyCount} | ${s.rawCount} |`);
 }
+if (result.sites.length > 30) console.log(t(`ほか${result.sites.length - 30}件は${outPath}にあります`, `${result.sites.length - 30} more in ${outPath}`));
 
 // テーマを打ち消す書き方。sx・styled・CSSの文字のどこに書いてあっても数える（見本と.tsも対象）
 const KINDS = {

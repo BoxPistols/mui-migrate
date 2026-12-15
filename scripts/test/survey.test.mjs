@@ -99,3 +99,29 @@ test("確かめる手段を、package.jsonとフォルダから読む", () => {
   assert.deepEqual(checks.unitTest, ["vitest"]);
   assert.equal(checks.typecheck, "typecheck");
 });
+
+test("画面の幅での切り替えは、sxやGridの幅ごとの値でも見つける", () => {
+  const theme = "import { createTheme } from '@mui/material/styles';\nexport const theme = createTheme({});\n";
+  const touch = (files) => survey(project({ "src/theme/index.ts": theme, ...files })).touch;
+  // 拾うもの
+  assert.equal(touch({ "src/Nav.tsx": "import Box from '@mui/material/Box';\nexport const Nav = () => <Box sx={{ display: { xs: 'none', lg: 'flex' } }} />;\n" }), true);
+  assert.equal(touch({ "src/Page.tsx": "import Grid from '@mui/material/Grid';\nexport const Page = () => <Grid size={{ md: 6, xs: 12 }} />;\n" }), true);
+  assert.equal(touch({ "src/Nav.tsx": "import { useMediaQuery } from '@mui/material';\nexport const useWide = () => useMediaQuery('(min-width:600px)');\n" }), true);
+  assert.equal(touch({ "src/Nav.tsx": "import { styled } from '@mui/material/styles';\nexport const Nav = styled('nav')(({ theme }) => ({ [theme.breakpoints.up('md')]: { width: 240 } }));\n" }), true);
+  // 拾わないもの: 幅の名前を値に書いただけ、MUIを使わないファイルの同じ名前のキー
+  assert.equal(touch({ "src/Page.tsx": "import Container from '@mui/material/Container';\nexport const Page = () => <Container maxWidth=\"xs\" sx={{ maxWidth: 'md' }} />;\n" }), false);
+  assert.equal(touch({ "src/sizes.ts": "export const sizes = { xs: 1, lg: 4 };\n" }), false);
+});
+
+test("テーマが決めていることに、importの行・satisfiesの行・名前を並べただけの行を数えない", () => {
+  const root = project({
+    "src/theme/index.ts": "import { createTheme } from '@mui/material/styles';\nimport { MuiCard } from './card';\nexport const theme = createTheme({\n  components: {\n    MuiCard,\n  },\n  typography: { overline: { textTransform: 'uppercase' } },\n});\n",
+    "src/theme/card.ts": "import type { Components, Theme } from '@mui/material/styles';\nexport const MuiCard = {\n  styleOverrides: { root: { boxShadow: 'none' } },\n} satisfies Components<Theme>['MuiCard'];\n",
+    "src/App.tsx": "import { Button, Card } from '@mui/material';\nexport const App = () => <Card><Button>Save</Button></Card>;\n",
+  });
+  const result = survey(root);
+  assert.deepEqual(byId(result, "flat").decided.map((d) => `${d.file}:${d.line}`), ["src/theme/card.ts:2"]);
+  // overlineの大文字は、ボタンの大文字のレシピが決めることではない
+  assert.equal(byId(result, "text").state, "default");
+  assert.equal(byId(result, "text").decided.length, 0);
+});

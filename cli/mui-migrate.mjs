@@ -94,7 +94,13 @@ function prettierBin() {
 
 function convert(files) {
   if (flags.has("--json")) { console.error(t("--json は audit だけで使えます", "--json works only with audit")); process.exit(1); }
-  if (!files.length) { console.error(t("変換するファイルを指定してください", "Specify the files to convert")); process.exit(1); }
+  if (!files.length) {
+    console.error(t(
+      "変換するファイルを指定してください（フォルダは渡せません）。sxのあるファイルは`mui-migrate audit`の表で分かります。\n--allは、ループの外のsxもstyledに移す指定です（全ファイルの意味ではありません）",
+      "Specify the files to convert (a folder is not accepted). `mui-migrate audit` lists the files that have sx.\n--all also moves sx outside loops to styled; it does not mean every file",
+    ));
+    process.exit(1);
+  }
   const write = flags.has("--write");
   const prettier = write && !flags.has("--no-format") ? prettierBin() : null;
   let changed = 0;
@@ -117,9 +123,13 @@ function convert(files) {
       ? [styledCount && `${styledCount} moved to styled`, refineCount && `${refineCount} fixed in sx`].filter(Boolean).join(", ")
       : [styledCount && `styledにした${styledCount}か所`, refineCount && `sxのまま直した${refineCount}か所`].filter(Boolean).join("、");
     if (write) {
+      // 元のファイルが設定どおりに整形されていないと、整形がファイル全体を書き換えて変換の差分が読めなくなる
+      const wasFormatted = prettier ? spawnSync(prettier, ["--check", file], { encoding: "utf8" }).status === 0 : false;
       fs.writeFileSync(file, r.code);
       let formatted = "";
-      if (prettier) {
+      if (prettier && !wasFormatted) {
+        formatted = t("（変換の前からprettierの設定どおりでないので、整形していません）", " (not formatted: the file did not match the prettier config before the conversion)");
+      } else if (prettier) {
         const p = spawnSync(prettier, ["--write", file], { encoding: "utf8" });
         formatted = p.status === 0 ? t("、prettier で整形しました", ", formatted with prettier") : t("（prettier の整形に失敗）", " (prettier failed to format)");
       }
@@ -306,7 +316,7 @@ else {
     ...rows.map(([name, ja, en]) => `  ${name.padEnd(width)}  ${t(ja, en)}`),
     "",
     t("後ろに`--lang en`を付けると、この表示とconvertの結果を英語にします。`--version`でバージョンを表示します。", "Append --lang en to print this help and the convert output in English. --version prints the version."),
-    t("既にあるコードを書き換えるのは、`convert --write`だけです。", "Only convert --write rewrites existing code."),
+    t("既にあるコードを書き換えるのは、`convert --write`だけです。auditは、詳細を`.claude/tmp/sx-audit.json`に書きます。", "Only convert --write rewrites existing code. audit writes its details to `.claude/tmp/sx-audit.json`."),
     "https://github.com/BoxPistols/mui-migrate#cli",
   ].join("\n");
   (known ? console.log : console.error)(out);

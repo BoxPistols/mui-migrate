@@ -1403,9 +1403,18 @@
     // import の調整
     let sf = parse(code);
     const block = defs.filter((d) => !early.includes(d)).map((d) => d.text).join("\n\n");
-    const lastImport = [...sf.statements].filter(ts.isImportDeclaration).pop();
     const hasStyled = topLevelNames(sf).has("styled");
-    const importLine = hasStyled ? "" : "import { styled } from '@mui/material/styles';\n";
+    // 同じ場所からのimportが既にあれば、行を足さずにその波かっこへ足す（2行になるとimport/no-duplicatesに当たる）
+    const stylesImport = hasStyled ? null : sf.statements.find((s) =>
+      ts.isImportDeclaration(s) && s.moduleSpecifier.text === "@mui/material/styles" && s.importClause && !s.importClause.isTypeOnly &&
+      s.importClause.namedBindings && ts.isNamedImports(s.importClause.namedBindings) && s.importClause.namedBindings.elements.length > 0);
+    if (stylesImport) {
+      const end = stylesImport.importClause.namedBindings.elements.at(-1).getEnd();
+      code = code.slice(0, end) + ", styled" + code.slice(end);
+      sf = parse(code);
+    }
+    const lastImport = [...sf.statements].filter(ts.isImportDeclaration).pop();
+    const importLine = hasStyled || stylesImport ? "" : "import { styled } from '@mui/material/styles';\n";
     if (placement === "afterImports" && lastImport) {
       const pos = lastImport.getEnd();
       code = code.slice(0, pos) + "\n" + importLine + "\n" + block + "\n" + code.slice(pos);

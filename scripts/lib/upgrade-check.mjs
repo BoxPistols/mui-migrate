@@ -161,7 +161,10 @@ export function countUpgrade(ts, root) {
   }
   let muiVersion = null;
   try {
-    const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+    // srcのような下のフォルダを渡されても読めるように、近いpackage.jsonを上へ探す
+    let dir = path.resolve(root);
+    while (!fs.existsSync(path.join(dir, "package.json")) && path.dirname(dir) !== dir) dir = path.dirname(dir);
+    const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
     muiVersion = pkg.dependencies?.["@mui/material"] ?? pkg.devDependencies?.["@mui/material"] ?? null;
   } catch {
     // package.jsonが無いフォルダでも数える

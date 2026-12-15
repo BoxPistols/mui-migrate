@@ -1,6 +1,8 @@
 // upgrade-checkの数え方の検査。見本はscripts/test/fixtures/upgrade/Sample.tsx
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -33,4 +35,14 @@ test("v9で消えたprops・アイコン・Gridの書き方・テーマのキー
 
 test("importの別名を元の部品の名前に引き直す", () => {
   assert.equal(count["要素の数（Typography）"], 5); // Sample.tsxのTypography as Tが2つと、Extra.tsxの3つ
+});
+
+test("srcのようにpackage.jsonの下のフォルダを渡しても、上の階層のpackage.jsonからMUIのバージョンを読む", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "mui-upgrade-"));
+  fs.mkdirSync(path.join(root, "src/components"), { recursive: true });
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ dependencies: { "@mui/material": "7.1.1" } }));
+  fs.writeFileSync(path.join(root, "src/components/A.tsx"), "import Box from '@mui/material/Box';\nexport const A = () => <Box mt={1} />;\n");
+  assert.equal(countUpgrade(ts, path.join(root, "src")).muiVersion, "7.1.1");
+  assert.equal(countUpgrade(ts, path.join(root, "src/components")).muiVersion, "7.1.1");
+  assert.equal(countUpgrade(ts, root).muiVersion, "7.1.1");
 });

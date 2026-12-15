@@ -291,3 +291,59 @@ test("audit --jsonとcheck --jsonは、パイプに出した大きい結果を�
   assert.ok(checked.stdout.length > 100_000, `出力は${checked.stdout.length}文字`);
   assert.equal(JSON.parse(checked.stdout).results.length, 150);
 });
+
+test("auditの表は30行で切り、残りの件数と詳細の場所を出す", () => {
+  const dir = makeRepo();
+  const rows = Array.from({ length: 35 }, (_, i) => `    <Box sx={{ p: '${i + 1}px', mt: '4px' }} />`).join("\n");
+  fs.writeFileSync(path.join(dir, "src/components/Many.tsx"), `import { Box } from '@mui/material';\nexport const Many = () => (\n  <>\n${rows}\n  </>\n);\n`);
+  const r = cli(dir, "audit", "src");
+  assert.equal(r.status, 0, r.stderr);
+  const total = Number(/sx: (\d+) か所/.exec(r.stdout)[1]);
+  assert.ok(total > 30, r.stdout);
+  assert.match(r.stdout, new RegExp(`ほか${total - 30}件は\\.claude/tmp/sx-audit\\.jsonにあります`));
+  const en = cli(dir, "audit", "src", "--lang", "en");
+  assert.match(en.stdout, new RegExp(`${total - 30} more in \\.claude/tmp/sx-audit\\.json`));
+});
+
+test("convertにファイルを渡さないと、auditで場所を調べてから渡す手順を出す。ヘルプはauditが書くファイルを伝える", () => {
+  const dir = makeRepo();
+  const r = cli(dir, "convert", "--all");
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /変換するファイルを指定してください/);
+  assert.match(r.stderr, /mui-migrate audit/);
+  assert.match(r.stderr, /--allは、ループの外のsxもstyledに移す指定です/);
+  assert.match(cli(dir, "convert", "--all", "--lang", "en").stderr, /mui-migrate audit/);
+  assert.match(cli(dir, "--help").stdout, /auditは、詳細を`\.claude\/tmp\/sx-audit\.json`に書きます/);
+});
+
+test("convert --allでループの外のsxを移したときは、ループの解説でなく1か所だけの調整の解説を出す", () => {
+  const dir = makeRepo();
+  fs.writeFileSync(path.join(dir, "src/components/Panel.tsx"), "import { Box } from '@mui/material';\nexport const Panel = () => <Box sx={{ display: 'flex', gap: 2 }} />;\n");
+  const r = cli(dir, "convert", "src/components/Panel.tsx", "--all");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /styledにした1か所/);
+  assert.doesNotMatch(r.stdout, /loop-sx-to-styled\.md/);
+  assert.match(r.stdout, /one-off-sx\.md/);
+  // ループの中のsxは、これまでどおりループの解説
+  assert.match(cli(dir, "convert", "src/components/TaskList.tsx").stdout, /loop-sx-to-styled\.md/);
+});
+
+test("convert --writeは、変換の前からprettierの設定どおりでないファイルを整形しない", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-fmt-"));
+  fs.mkdirSync(path.join(dir, "src"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "node_modules/.bin"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "package.json"), "{}");
+  fs.symlinkSync(path.join(ROOT, "node_modules/typescript"), path.join(dir, "node_modules/typescript"));
+  // 偽のprettier: 「// unformatted」のあるファイルを整形前と見なし、--writeは先頭に印を足す
+  const fake = "#!/usr/bin/env node\nconst fs = require('fs');\nconst [mode, file] = process.argv.slice(2);\nconst text = fs.readFileSync(file, 'utf8');\nif (mode === '--check') process.exit(text.includes('// unformatted') ? 1 : 0);\nfs.writeFileSync(file, '// formatted\\n' + text);\n";
+  fs.writeFileSync(path.join(dir, "node_modules/.bin/prettier"), fake, { mode: 0o755 });
+  const body = "import { Box } from '@mui/material';\nexport const List = ({ items }: { items: string[] }) => items.map((i) => <Box key={i} sx={{ p: 2, display: 'flex' }} />);\n";
+  fs.writeFileSync(path.join(dir, "src/Clean.tsx"), body);
+  fs.writeFileSync(path.join(dir, "src/Dirty.tsx"), `// unformatted\n${body}`);
+  const r = cli(dir, "convert", "src/Clean.tsx", "src/Dirty.tsx", "--write");
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(fs.readFileSync(path.join(dir, "src/Clean.tsx"), "utf8"), /^\/\/ formatted\n/);
+  assert.doesNotMatch(fs.readFileSync(path.join(dir, "src/Dirty.tsx"), "utf8"), /\/\/ formatted/);
+  assert.match(r.stdout, /src\/Clean\.tsx: .*prettier で整形しました/);
+  assert.match(r.stdout, /src\/Dirty\.tsx: .*変換の前からprettierの設定どおりでないので、整形していません/);
+});

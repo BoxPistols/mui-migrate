@@ -54,3 +54,22 @@ test("名前だけ同じで中身が違う定義は、片方を捨てない", ()
   const out = engine.apply(src, engine.analyze(src, {}).sites.map((site) => ({ site, name: "PanelContainer" })), {});
   assert.equal(out.code.match(/const PanelContainer\b/g).length, 2);
 });
+
+test("@mui/material/stylesからのimportが既にあれば、styledを同じ行に足し、行を増やさない", () => {
+  const body = "\nexport const List = ({ items }) => items.map((i) => <Box key={i} sx={{ display: 'flex', gap: 2 }} />);\n";
+  const count = (code) => code.match(/from '@mui\/material\/styles'/g).length;
+  for (const placement of ["bottom", "afterImports"]) {
+    // 値のimportがある: その波かっこへ足す
+    const a = engine.migrate(`import Box from '@mui/material/Box';\nimport { alpha, useTheme } from '@mui/material/styles';\nimport type { SxProps } from '@mui/material/styles';${body}`, { placement });
+    assert.match(a.code, /import \{ alpha, useTheme, styled \} from '@mui\/material\/styles';/, placement);
+    assert.equal(count(a.code), 2, placement);
+    // 型だけのimportしか無い: 型のimportには足さず、行を足す
+    const b = engine.migrate(`import Box from '@mui/material/Box';\nimport type { SxProps } from '@mui/material/styles';${body}`, { placement });
+    assert.match(b.code, /import type \{ SxProps \} from '@mui\/material\/styles';/, placement);
+    assert.match(b.code, /import \{ styled \} from '@mui\/material\/styles';/, placement);
+    // styledが既にある: 何も足さない
+    const c = engine.migrate(`import Box from '@mui/material/Box';\nimport { styled } from '@mui/material/styles';${body}`, { placement });
+    assert.equal(count(c.code), 1, placement);
+    assert.doesNotMatch(c.code, /styled, styled/, placement);
+  }
+});
