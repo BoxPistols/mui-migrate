@@ -41,3 +41,5 @@ const TaskListTitle = styled(Typography)(({ theme }) => ({
 ## How to verify
 
 After running `convert`, check in the diff that no new styled components were created for elements outside loops.
+
+With `convert --all`, sx outside loops is moved to styled as well. In that case, look in the diff for components that are used in only one place, and decide whether to put them back into sx. `mui-migrate similar` shows whether the same look exists in two or more files.

@@ -189,7 +189,7 @@ npx mui-migrate --help        # コマンドの一覧
 | `upgrade-check [dir] [--files] [--json]` | MUIをv9へ上げるときに書き換えが要る箇所（消えたSystem props・props・アイコン、Gridの書き方、テーマのキー）を種類ごとに数える。出力は件数とファイル数だけで、`--files`のときだけ場所も出す |
 | `compare-storybook <前> <後> [--out <dir>] [--only <文字>] [--workers <数>]` | 変換や更新の前と後に`build-storybook`で組み立てたフォルダを、全ストーリーで撮って比べる（画像と計算後のスタイル）。前は2回撮り、描くたびに変わるストーリーは比べない。値を1px変えた後でも差が出ることを毎回確かめる。対象のプロジェクトのPlaywrightを使う |
 | `convert <file...>` | 変換を差分で表示する。書き込まない |
-| `convert <file...> --write` | ファイルを書き換え、プロジェクトに Prettier があれば整形する |
+| `convert <file...> --write` | ファイルを書き換え、プロジェクトにPrettierがあれば整形する（変換の前からPrettierの設定どおりでないファイルは、差分を小さく保つために整形しない） |
 | `<コマンド> --lang en` | 出力を英語にする。チーム全体とESLintの指摘も英語にするときは、設定のファイルに`"lang": "en"`を書く（設定のファイルを新しく作るときは`init --lang en`が書く。既にあるファイルには自分で足す）。環境変数`MUI_MIGRATE_LANG=en`か`ja`は設定より優先する。`compare-storybook`の要素ごとのスタイルの差だけは日本語のまま |
 | `check` | コミットしていない変更行だけを検査する |
 | `check --staged` | ステージした行だけを検査する（pre-commit 用） |

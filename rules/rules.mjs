@@ -163,7 +163,9 @@ export function ruleForChange(text) {
 }
 
 export function ruleForStep(step) {
-  return step.kind === "styled" ? "loop-sx-to-styled" : null;
+  if (step.kind !== "styled") return null;
+  // ループの外のsxをstyledにするのは、利用者が--all（scope: "all"）で選んだとき。ループの解説は当たらない
+  return step.loopDepth === 0 ? "one-off-sx" : "loop-sx-to-styled";
 }
 
 export function ruleForSkipReason(text) {

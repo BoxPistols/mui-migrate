@@ -185,7 +185,7 @@ npx mui-migrate --help        # the list of commands; add --lang en for English
 | `upgrade-check [dir] [--files] [--json]` | Count what needs changing to upgrade MUI to v9 (removed system props, props and icons, Grid usage, theme keys), by kind. It prints only counts and file counts; `--files` also prints the places |
 | `compare-storybook <before> <after> [--out <dir>] [--only <text>] [--workers <n>]` | Shoot every story of two `build-storybook` outputs (before and after a conversion or upgrade) and compare images and computed styles. The before side is shot twice, and stories that change on every render are skipped. Each run also checks that a 1px change is detected. Uses your project's Playwright |
 | `convert <file...>` | Show the conversion as a diff. Nothing is written |
-| `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists |
+| `convert <file...> --write` | Rewrite the files, then run your project's Prettier if it exists (a file that did not match the Prettier config before the conversion is left unformatted, to keep the diff small) |
 | `<command> --lang en` | Print the output in English. To make English the default for the whole team, including ESLint messages, set `"lang": "en"` in the settings file (`init --lang en` writes it when it creates the file; for an existing file, add it yourself). `MUI_MIGRATE_LANG=en` or `ja` overrides the setting. The per-element style differences in `compare-storybook` stay in Japanese |
 | `check` | Check only uncommitted changed lines |
 | `check --staged` | Check only staged lines (for pre-commit) |

@@ -111,6 +111,8 @@ export default function OneOff() {
 
 `convert`のあとで、ループの外の要素に新しいstyledの部品ができていないことを差分で確かめます。
 
+`convert --all`を付けたときは、ループの外のsxもstyledに移します。このときは、できた部品のうち1か所でしか使わないものを差分で確かめ、sxに戻すかを決めます。同じ見た目が2つ以上のファイルにあるかは、`mui-migrate similar`で分かります。
+
 ## MUI公式のページ
 
 - [How to customize: The sx prop](https://mui.com/material-ui/customization/how-to-customize/#the-sx-prop)

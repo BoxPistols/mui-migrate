@@ -58,7 +58,7 @@ export const RECIPES = [
     id: "text",
     title: "文字を読みやすくする",
     layout: "small",
-    decided: [/textTransform/, /MuiTooltip/],
+    decided: [/textTransform:\s*['"]none['"]/, /MuiTooltip/],
     components: ["Button", "Tab", "Tooltip", "ToggleButton"],
     inCode: [/textTransform:\s*['"]uppercase['"]/],
     fragile: [/\.MuiTooltip-/],
@@ -151,6 +151,13 @@ function matches(text, re) {
   return [...text.matchAll(g)].map((m) => ({ line: lineOf(text, m.index), text: text.split("\n")[lineOf(text, m.index) - 1].trim().slice(0, 140) }));
 }
 
+// 同じ行に設定も書いてある行（`import …; createTheme({ … })`）は除かない
+const NAME_ONLY = /^(import\b[^;]*;?$|export\s+[*{][^=;]*\bfrom\b[^;]*;?$|[}\])]*\s*satisfies\b|\w+,?$)/;
+// 幅ごとの値（sxやGridの`{ xs: …, md: … }`）。値に書いた幅の名前（maxWidth="xs"）は数えない
+// テーマの幅の定義（`breakpoints: { values: { xs: 0, … } }`）は、幅ごとの値ではないので先に除く
+const BREAKPOINT_VALUES = /\bvalues\s*:\s*\{[^}]*\}/g;
+const RESPONSIVE = /useMediaQuery|breakpoints\.(down|up|between|only|not)\(|pointer:\s*coarse|[{,]\s*(xs|sm|md|lg|xl)\s*:/;
+
 export function survey(root, srcDir) {
   const base = path.resolve(root);
   const src = srcDir ? path.resolve(base, srcDir) : fs.existsSync(path.join(base, "src")) ? path.join(base, "src") : base;
@@ -165,7 +172,8 @@ export function survey(root, srcDir) {
 
   const recipes = RECIPES.map((r) => {
     const hits = (list, patterns) => unique(list.flatMap((f) => patterns.flatMap((re) => matches(f.text, re).map((m) => ({ file: f.rel, ...m })))));
-    const decided = hits(themes, r.decided);
+    // importの行、satisfiesの行、名前を並べただけの行は、部品の名前が出てくるだけで何も決めていない
+    const decided = hits(themes, r.decided).filter((d) => !NAME_ONLY.test(d.text));
     const usage = Object.fromEntries(
       r.components
         // 使っている数は、テーマを作るファイルの中のJSXも数える（小さなプロジェクトでは、App.tsxがテーマも画面も持つ）
@@ -187,7 +195,7 @@ export function survey(root, srcDir) {
     files: { scanned: files.length, usingMui: usesMui.length },
     themes: themes.map((f) => f.rel),
     dark: themes.some((f) => /colorSchemes|mode:\s*['"]dark['"]|palette\.mode/.test(f.text)),
-    touch: files.some((f) => /useMediaQuery|breakpoints\.(down|up|between)\(|pointer:\s*coarse/.test(f.text)),
+    touch: usesMui.some((f) => RESPONSIVE.test(f.text.replace(BREAKPOINT_VALUES, ""))),
     checks: checks(base),
     recipes,
   };
