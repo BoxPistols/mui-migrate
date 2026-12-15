@@ -57,3 +57,21 @@ test("残した部品のsxは、変換後のコードにそのまま残る", () 
   assert.equal(out.code, src);
   assert.equal(out.skipped.length, 1);
 });
+
+test("関数の中で作った部品と、引数で受け取った部品は、ファイルの直下のstyledから参照できないので残す", () => {
+  const inside = {
+    矢印関数: "const Row = ({ sx }) => <Avatar sx={sx} />;",
+    関数宣言: "function Row({ sx }) { return <Avatar sx={sx} />; }",
+    styledで作った部品: "const Row = styled(Avatar)({ margin: 0 });",
+  };
+  for (const [name, def] of Object.entries(inside)) {
+    const src = `import Avatar from '@mui/material/Avatar';\nimport { styled } from '@mui/material/styles';\nexport function TaskList({ items }) {\n  ${def}\n  return items.map((i) => <Row key={i} sx={{ mt: 1 }} />);\n}\n`;
+    for (const scope of ["loop", "all"]) {
+      const site = engine.analyze(src, { scope }).sites.find((s) => s.tag === "Row");
+      assert.equal(site.status, "skip", `${name}（${scope}）`);
+      assert.match(site.reasons.join(""), /関数の中で作った変数/, `${name}（${scope}）`);
+    }
+  }
+  const param = "export function TaskList({ items, Item }) {\n  return items.map((i) => <Item key={i} sx={{ mt: 1 }} />);\n}\n";
+  assert.equal(engine.analyze(param, { scope: "all" }).sites[0].status, "skip");
+});
