@@ -148,6 +148,7 @@ const RULE_ORDER = [
   "raw-color-token",
   "raw-length-spacing",
   "theme-variants",
+  "theme-override",
   "icons",
   "qa",
 ];
@@ -178,6 +179,7 @@ export function ruleForViolation(kind, detail = "") {
     // 色の値（#、rgb、hsl、色の名前）でなければ長さとみなす
     return /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|color|bgcolor|border.*Color|fill|stroke/i.test(detail) ? "raw-color-token" : "raw-length-spacing";
   }
+  if (kind === "theme-override") return "theme-override";
   return null;
 }
 
