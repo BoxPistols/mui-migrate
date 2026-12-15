@@ -371,6 +371,16 @@ function useHashRoute(): [View, string | undefined] {
 }
 
 // ロゴは入口のページへのリンクにする。入口にいるときは、押すと読み込み直す
+// 狭い幅では、表示の設定（言語・見本・配色・文字の大きさ・画面の幅）をボタン1つにたたむ。
+// 広い幅では、ボタンを出さず、設定はこれまでどおりバーに並ぶ（.toolbar-settingsはdisplay: contents）
+function SettingsToggle({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  return (
+    <button className="toolbar-toggle" aria-expanded={open} onClick={onToggle}>
+      {t('設定', 'Settings')}
+    </button>
+  );
+}
+
 function Brand() {
   return (
     <a className="brand" href="/" aria-label={t('mui-migrateのトップへ', 'Go to the mui-migrate home page')}>
@@ -387,8 +397,21 @@ function TopNav({ view }: { view: View }) {
     { view: 'guide', href: '#guide', label: t('解説とQ&A', 'Guide & Q&A') },
     { view: 'bench', href: '#bench', label: t('速さの測定', 'Benchmarks') },
   ];
+  // 狭い幅ではナビを横に送る形にするので、選択中の項目が隠れていたら見える位置へ送る
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !current || nav.scrollWidth <= nav.clientWidth) return;
+    // 隣の項目が少し見える位置で止め、続きがあると分かるようにする
+    const PEEK = 24;
+    const left = current.offsetLeft - nav.offsetLeft;
+    const right = left + current.offsetWidth;
+    if (right > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = right - nav.clientWidth + PEEK;
+    else if (left < nav.scrollLeft) nav.scrollLeft = Math.max(0, left - PEEK);
+  }, [view]);
   return (
-    <nav className="segmented" aria-label={t('ページ', 'Pages')}>
+    <nav className="segmented top-nav" ref={navRef} aria-label={t('ページ', 'Pages')}>
       {items.map((i) => (
         <a key={i.view} href={i.href} aria-current={i.view === view ? 'page' : undefined}>
           {i.label}
@@ -1040,6 +1063,7 @@ function ProcessView({
   const [stepIndex, setStepIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [width, setWidth] = useState(1280);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [report, setReport] = useState<Report | null>(null);
 
   const entry = ENTRIES[componentIndex];
@@ -1078,8 +1102,12 @@ function ProcessView({
       <header className="toolbar">
         <Brand />
         <TopNav view="process" />
-        <LangSwitch />
+        <SettingsToggle open={settingsOpen} onToggle={() => setSettingsOpen((v) => !v)} />
+        <div className="toolbar-settings" data-open={settingsOpen}>
+          <LangSwitch />
+        </div>
         <GithubLink />
+        <div className="toolbar-settings" data-open={settingsOpen}>
         <Segmented
           label={t('見本', 'Sample')}
           value={componentIndex}
@@ -1101,6 +1129,7 @@ function ProcessView({
           ]}
           onChange={setWidth}
         />
+        </div>
         <div className="summary" title={report ? `${t('検査', 'Checked')}: ${new Date(report.generatedAt).toLocaleString(locale())}` : undefined}>
           {report ? (
             <>
@@ -1282,6 +1311,7 @@ function App() {
   const [view, selected] = useHashRoute();
   const [palette, setPalette] = useState<Palette>(savedPalette);
   const [textSize, setTextSize] = useTextSize();
+  const [settingsOpen, setSettingsOpen] = useState(false);
   // 言語が変わったら全体を描き直す（文言はt()が描くたびに今の言語で返す）
   const lang = useLang();
   useEffect(() => {
@@ -1314,10 +1344,15 @@ function App() {
       <header className="toolbar">
         <Brand />
         <TopNav view={view} />
-        <LangSwitch />
+        <SettingsToggle open={settingsOpen} onToggle={() => setSettingsOpen((v) => !v)} />
+        <div className="toolbar-settings" data-open={settingsOpen}>
+          <LangSwitch />
+        </div>
         <GithubLink />
-        <PaletteSwitch value={palette} onChange={setPalette} />
-        <TextSizeSwitch value={textSize} onChange={setTextSize} />
+        <div className="toolbar-settings" data-open={settingsOpen}>
+          <PaletteSwitch value={palette} onChange={setPalette} />
+          <TextSizeSwitch value={textSize} onChange={setTextSize} />
+        </div>
       </header>
       {view === 'reset' ? <ResetView step={selected} mode={schemeOf(palette)} /> : view === 'guide' ? <GuideView key={lang} selected={selected} /> : <BenchView />}
     </div>
