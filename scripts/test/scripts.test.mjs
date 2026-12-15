@@ -305,11 +305,11 @@ test("auditの表は30行で切り、残りの件数と詳細の場所を出す"
   assert.match(en.stdout, new RegExp(`${total - 30} more in \\.claude/tmp/sx-audit\\.json`));
 });
 
-test("convertにファイルを渡さないと、auditで場所を調べてから渡す手順を出す。ヘルプはauditが書くファイルを伝える", () => {
+test("convertに何も渡さないと、フォルダを渡せることとauditで場所が分かることを出す。ヘルプはauditが書くファイルを伝える", () => {
   const dir = makeRepo();
   const r = cli(dir, "convert", "--all");
   assert.equal(r.status, 1);
-  assert.match(r.stderr, /変換するファイルを指定してください/);
+  assert.match(r.stderr, /変換するファイルかフォルダを指定してください（例: mui-migrate convert src）/);
   assert.match(r.stderr, /mui-migrate audit/);
   assert.match(r.stderr, /--allは、ループの外のsxもstyledに移す指定です/);
   assert.match(cli(dir, "convert", "--all", "--lang", "en").stderr, /mui-migrate audit/);
