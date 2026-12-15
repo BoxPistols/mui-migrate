@@ -1142,6 +1142,36 @@
     return false;
   }
 
+  // 要素の名前がどこから来たか。styled(部品)は指定をclassNameで渡すので、classNameを受け取ると言える部品だけを移す。
+  // 返す値: null（@muiの部品、同じファイルのstyled、どこから来たか分からない名前）か、MUI以外の部品の出どころを表す文字
+  const SAME_FILE = "このファイル";
+  function foreignOrigin(sf, name) {
+    const isStyledCall = (e) => {
+      while (e && (ts.isAsExpression(e) || ts.isParenthesizedExpression(e) || ts.isSatisfiesExpression?.(e) || ts.isNonNullExpression(e))) e = e.expression;
+      while (e && (ts.isCallExpression(e) || ts.isTaggedTemplateExpression(e))) e = ts.isCallExpression(e) ? e.expression : e.tag;
+      if (e && ts.isPropertyAccessExpression(e)) e = e.expression;
+      return !!e && ts.isIdentifier(e) && e.text === "styled";
+    };
+    for (const st of sf.statements) {
+      if (ts.isImportDeclaration(st) && st.importClause) {
+        const c = st.importClause;
+        const names = [];
+        if (c.name) names.push(c.name.text);
+        if (c.namedBindings) {
+          if (ts.isNamespaceImport(c.namedBindings)) names.push(c.namedBindings.name.text);
+          else c.namedBindings.elements.forEach((e) => names.push(e.name.text));
+        }
+        if (names.includes(name)) return /^@mui\//.test(st.moduleSpecifier.text) ? null : `'${st.moduleSpecifier.text}'`;
+      } else if (ts.isVariableStatement(st)) {
+        const d = st.declarationList.declarations.find((x) => ts.isIdentifier(x.name) && x.name.text === name);
+        if (d) return d.initializer && isStyledCall(d.initializer) ? null : SAME_FILE;
+      } else if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name && st.name.text === name) {
+        return SAME_FILE;
+      }
+    }
+    return null;
+  }
+
   function analyzeSite(attr, sf, opts, allowed) {
     const opening = attr.parent.parent; // JsxOpeningElement | JsxSelfClosingElement
     if (!opening || !opening.tagName) return null;
@@ -1185,6 +1215,13 @@
       site.htmlElement = true;
       site.status = "skip";
       site.reasons.push(`<${tag}> は HTML 要素なので sx が効いていません。削除するか MUI の要素に直してください`);
+      return site;
+    }
+    const origin = (opts.styledTargets ?? []).includes(tag) ? null : foreignOrigin(sf, tag.split(".")[0]);
+    if (origin) {
+      site.foreign = true;
+      site.status = "skip";
+      site.reasons.push(`<${tag}>はMUI以外の部品です（${origin}で定義）。styledは指定をclassNameで渡すので、classNameを受け取らない部品では指定が届かなくなります。受け取る部品なら、設定のstyledTargetsに名前を書くと移します`);
       return site;
     }
     const init = attr.initializer;

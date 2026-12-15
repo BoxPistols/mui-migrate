@@ -78,6 +78,12 @@ export const useVarsFor = (cwd, option) => option ?? sharedConfig(cwd).useVars ?
 // 変数で変わる値を props と variants、CSS 変数に移すか。props の名前を機械的に決めるので、明示されたときだけ有効にする
 export const dynamicPropsFor = (cwd, option) => (option ?? sharedConfig(cwd).dynamicProps) === true;
 
+// MUI以外の部品のうち、classNameを受け取ると確かめたものの名前。ここに無いMUI以外の部品のsxは移さない
+export const styledTargetsFor = (cwd, option) => {
+  const value = option ?? sharedConfig(cwd).styledTargets;
+  return Array.isArray(value) ? value : [];
+};
+
 // サーバーコンポーネントでは styled() を呼べないので、'use client' の無いファイルを styled に移さない。
 // 設定に書かなければ、Next.js の App Router（package.json に next があり、app か src/app のフォルダがある）のときだけ有効にする
 // file を渡すと、そのファイルから上へたどって最初に見つかった package.json の場所で判定する（モノレポの子のアプリ）

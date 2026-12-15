@@ -118,10 +118,13 @@ const TAKEN = new Set(["Box", "Container", "Grid", "Stack", "Paper", "Card", "Li
  * 候補の組から、共通の部品の案を作る。変換はengineに任せ（sxの変換と同じ書き方と名前になる）、
  * ファイルは書き換えない。返すのは、共通の場所に置くコードと、どの組がどの名前になったか
  */
-export function proposeShared(engine, groups) {
+// styledTargets: MUI以外の部品のうち、classNameを受け取ると確かめたものの名前。ここに無いMUI以外の部品の組は案にしない
+export function proposeShared(engine, groups, { styledTargets = [] } = {}) {
   const usable = groups.filter((g) => g.how === "sx" && (/^[a-z][a-z0-9]*$/.test(g.element) || g.source));
   // 名前 → importの行。HTMLの要素はMUIのBoxのcomponentで変換する
   const imports = new Map([["Box", { ref: "@mui/material#Box", line: 'import Box from "@mui/material/Box";' }]]);
+  // 読み込むときに名前を変えた部品も、元の名前で設定に書いてあれば移す
+  const targets = [];
   const lines = usable.map((g) => {
     if (/^[a-z]/.test(g.element)) return `<Box component="${g.element}" sx={${g.style}} />`;
     const [first, ...rest] = g.element.split(".");
@@ -137,12 +140,13 @@ export function proposeShared(engine, groups) {
     }
     const { from, imported } = g.source;
     if (!imports.has(local)) imports.set(local, { ref, line: imported === "default" ? `import ${local} from "${from}";` : `import { ${imported === local ? local : `${imported} as ${local}`} } from "${from}";` });
+    if (styledTargets.includes(g.element)) targets.push([local, ...rest].join("."));
     return `<${[local, ...rest].join(".")} sx={${g.style}} />`;
   });
   if (!lines.length) return { code: "", items: [], skipped: groups };
   const head = [...imports.values()].map((i) => i.line);
   const src = `${head.join("\n")}\nexport function Shared() {\n  return <>\n${lines.map((l) => `    ${l}`).join("\n")}\n  </>;\n}\n`;
-  const r = engine.migrate(src, { scope: "all", dedupe: false, useVars: "fallback", typescript: true });
+  const r = engine.migrate(src, { scope: "all", dedupe: false, useVars: "fallback", typescript: true, styledTargets: targets });
   const first = head.length + 3; // 1つめの要素の行（importの後に、関数の行とreturnの行がある）
   const byLine = new Map(r.steps.filter((st) => st.kind === "styled").map((st) => [st.line, st.name]));
   const rename = (n) => {

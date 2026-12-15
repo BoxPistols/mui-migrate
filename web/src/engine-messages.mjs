@@ -17,6 +17,7 @@ const ENGINE_MESSAGES_EN = [
   [/^(.+) の値（([\s\S]*)）をテーマがどう解釈するかを決められないため、同じ見た目のまま styled に移せません$/, (m) => `Cannot tell how the theme resolves ${m[1]} (${m[2]}), so it cannot be moved to styled with the same look`],
   [/^(.+) の値が式（([\s\S]*)）のため、テーマの解釈を確認してください$/, (m) => `${m[1]} is an expression (${m[2]}); check how the theme resolves it`],
   [/^<(.+)> は HTML 要素なので sx が効いていません。削除するか MUI の要素に直してください$/, (m) => `<${m[1]}> is an HTML element, so sx has no effect. Remove it or use an MUI component`],
+  [/^<(.+)>はMUI以外の部品です（(.+)で定義）。styledは指定をclassNameで渡すので、classNameを受け取らない部品では指定が届かなくなります。受け取る部品なら、設定のstyledTargetsに名前を書くと移します$/, (m) => `<${m[1]}> is not an MUI component (defined in ${m[2] === "このファイル" ? "this file" : m[2]}). styled passes styles through className, so they are lost on a component that does not accept className. If it does, list its name in the styledTargets setting to convert it`],
   [/^sx の値を読み取れません$/, () => "Cannot read the sx value"],
   [/^引数を分割代入している関数（\(\{ palette \}\) => \.\.\.）は自動では変換しません$/, () => "Functions that destructure their argument (({ palette }) => ...) are not converted automatically"],
   [/^本体がブロックの関数は自動では変換しません$/, () => "Functions with a block body are not converted automatically"],

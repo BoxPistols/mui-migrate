@@ -1,4 +1,5 @@
 // sx の使用箇所を調べる。解析そのものは engine に任せ、ここではファイルの走査と集計だけを行う。
+import { IGNORE_DIRS } from "./ignore.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -16,8 +17,6 @@ try {
   process.exit(2);
 }
 const engine = createRequire(import.meta.url)("../../engine/engine.js")(ts);
-
-const IGNORE_DIRS = new Set(["node_modules", ".next", "dist", "build", "storybook-static", ".git", ".claude"]);
 
 /** sxを調べる対象か。storiesをtrueにすると、Storybookの見本（*.stories.*）も対象にする */
 export function isTarget(file, { stories = false } = {}) {

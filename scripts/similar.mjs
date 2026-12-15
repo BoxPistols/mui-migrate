@@ -33,7 +33,7 @@ try {
 const groups = findSimilar(ts, root);
 if (propose) {
   const engine = createRequire(import.meta.url)("../engine/engine.js")(ts);
-  const r = proposeShared(engine, groups);
+  const r = proposeShared(engine, groups, { styledTargets: Array.isArray(cfg.styledTargets) ? cfg.styledTargets : [] });
   // process.exitは標準出力を書き終える前に止めることがあるので、出し終えたら自然に終わらせる
   if (asJson) console.log(JSON.stringify(r, null, 2));
   else if (!r.items.length) console.log(t("共通の部品にできるsxの組は見つかりませんでした", "No sx groups were found that can become shared components"));

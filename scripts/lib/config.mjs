@@ -44,6 +44,9 @@ const DEFAULTS = {
   // true にすると、'use client' の無いファイルを styled に移さない（サーバーコンポーネントでは styled を呼べないため）。
   // 書かなければ、Next.js の App Router（package.json に next があり、app か src/app のフォルダがある）のときだけ true になる
   serverComponents: null,
+  // MUI以外の部品（ライブラリの部品、自作の部品）のうち、classNameを受け取ると確かめたものの名前（例: ["TextField", "DataTable.Col"]）。
+  // styled(部品)は指定をclassNameで渡すので、既定ではMUI以外の部品のsxを移さず、ここに書いた名前だけ移す
+  styledTargets: [],
 };
 
 /**

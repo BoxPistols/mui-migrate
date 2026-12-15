@@ -53,6 +53,8 @@ mui-migrate treats them as follows.
 
 Wrapping a MUI component with `styled` and rewriting its default look or states (`&.Mui-disabled` inside `styled(Button)`, for example) is not blocked either. A component made for one screen can stay as it is. When the same rewrite of the same component appears in two or more files, it is a candidate to move into the theme's `styleOverrides` or `variants`. `mui-migrate similar` lists the groups of identical declarations on the same element. How to move them is in [Move styles that repeat across screens into theme variants](theme-variants.md).
 
+`!important` written inside a theme file is counted too. Inside the theme as well, try matching the selector specificity and cascade layers before reaching for `!important`. Declarations on your own component's classes (a class list defined in the same file) are not counted as reaching into another component.
+
 For how this compares with the other patterns, see the "Decision table" in [Getting started](start.md).
 
 ## Anti-pattern

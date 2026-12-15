@@ -196,6 +196,8 @@ npx mui-migrate --help        # コマンドの一覧
 | `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |
 | `modernize [--out <file>] [--list]` | MUIの既定の見た目（影、リップル、大きさ、角、文字、ラベル、動き）を直すテーマのファイルを作る。[最初にやること](#最初にやること既定の見た目を直す)を参照 |
 
+`audit`・`similar`・`upgrade-check`は、次のフォルダを調べません: `node_modules`、`dist`、`build`、`out`、`coverage`、`.next`、`.git`、`.claude`、`storybook-static`、`.turbo`、`.cache`、`__testfixtures__`、`__fixtures__`、`__mocks__`（入れた依存、組み立てた結果、道具の作業用のフォルダ、テストの入力と出力の見本）。
+
 `convert`は、既定ではループ内の`sx`だけを`styled`にし、ほかの`sx`は`sx`のまま値を直します（`typography`の上書きを`variant`に、`palette.mode`の分岐を`theme.applyStyles`に、設定の`tokens`に書いた色と余白をテーマの値に）。中身が同じ`styled`の定義は1つにまとめます。`convert`のオプション: `--all`（ループの外の`sx`も`styled`にする）、`--props`（ループの変数などで変わる値も`styled`に移す。条件で切り替わる値は真偽値のpropsと`variants`に、文字列の値はCSS変数にする。設定の`dynamicProps: true`でも同じ）、`--vars`（色を`theme.vars.palette`で書く）、`--no-vars`（`theme.palette`で書く）、`--after-imports`（定義をファイル末尾ではなくimportの直後に置く）、`--no-format`（Prettierを使わない）。`--vars`も`--no-vars`も付けなければ設定の`useVars`に従い、既定では`(theme.vars || theme).palette`と書きます。
 
 例: husky でコミット前チェックを足す
@@ -322,6 +324,7 @@ Action は tag か commit SHA で固定してください。
 | `stories` | `true`にすると、Storybookの見本（`*.stories.*`）の`sx`も`audit`と変更行の検査の対象にする。見本を書き方の手本にしたいプロジェクト向け。既定は`false`で、`audit`の`--stories`と同じ |
 | `lang` | `"en"`にすると、CLI・変更行の検査・ESLintの指摘を英語で出す。既定は日本語 |
 | `serverComponents` | `true`にすると、`'use client'`の無いファイルを`styled`に移さない（サーバーコンポーネントでは`styled()`を呼べないため）。書かなければ、変換するファイルから上へたどって最初に見つかった`package.json`の場所で判定し、Next.jsのApp Router（その`package.json`に`next`があり、同じ場所に`app`か`src/app`のフォルダがある）のときだけ`true`になる。モノレポで子のアプリの外にファイルを置いているなど、この判定に当たらないときは`true`を書く。CLI・`eslint --fix`・変更した行の検査が使う |
+| `styledTargets` | MUI以外の部品（ライブラリの部品、自作の部品）のうち、`className`を受け取ると確かめたものの名前の並び（例: `["TextField", "DataTable.Col"]`）。`styled(部品)`は指定を`className`で渡すので、`sx`だけを受け取る部品に使うと指定が届かなくなる（型の検査は通る）。このため既定ではMUI以外の部品の`sx`を移さず、理由を出して残す。ここに書いた名前だけ移す。`@mui/`で始まるパッケージの部品（別名で読み込んだものも）と、同じファイルで`styled`で作った部品は、書かなくても移す。CLI・`eslint --fix`・`similar --propose`が使う |
 | `tokens.colors` | 直書きの色と、paletteのパスの対応（例: `{ "#1976d2": "primary.main" }`）。書いた色だけを自動で置き換える。大文字と小文字、3桁と6桁の違いは同じ色として扱う |
 | `tokens.spacingUnit` | `theme.spacing(1)`のpx（MUIの既定は8）。書くと、余白の`'16px'`を`2`に置き換える。0.5刻みに収まらない値（`'13px'`）は置き換えない |
 | `tokens.common` | `true`にすると`#fff`と`#000`を`common.white`と`common.black`に置き換える。テーマが`palette.common`を変えていないときだけ`true`にする |

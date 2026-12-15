@@ -4,6 +4,7 @@
 // テーマとCSSのキーは文字列で探す目安で、MUIの部品以外の同じ名前にも当たることがある
 import fs from "node:fs";
 import path from "node:path";
+import { IGNORE_DIRS } from "./ignore.mjs";
 
 // @mui/system 9.6.0のunstable_defaultSxConfigのキー（System propsとして受け付けていた名前）
 const SYSTEM_PROPS = new Set("border borderTop borderRight borderBottom borderLeft borderColor borderTopColor borderRightColor borderBottomColor borderLeftColor outline outlineColor borderRadius color bgcolor backgroundColor p pt pr pb pl px py padding paddingTop paddingRight paddingBottom paddingLeft paddingX paddingY paddingInline paddingInlineStart paddingInlineEnd paddingBlock paddingBlockStart paddingBlockEnd m mt mr mb ml mx my margin marginTop marginRight marginBottom marginLeft marginX marginY marginInline marginInlineStart marginInlineEnd marginBlock marginBlockStart marginBlockEnd displayPrint display overflow textOverflow visibility whiteSpace flexBasis flexDirection flexWrap justifyContent alignItems alignContent order flex flexGrow flexShrink alignSelf justifyItems justifySelf gap rowGap columnGap gridColumn gridRow gridAutoFlow gridAutoColumns gridAutoRows gridTemplateColumns gridTemplateRows gridTemplateAreas gridArea position zIndex top right bottom left boxShadow width maxWidth minWidth height maxHeight minHeight boxSizing font fontFamily fontSize fontStyle fontWeight letterSpacing textTransform lineHeight textAlign typography".split(" "));
@@ -57,7 +58,7 @@ const REMOVED_THEME_KEYS = ["MuiTouchRipple", "MuiGridLegacy", "paperScrollPaper
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === "node_modules" || e.name.startsWith(".") || e.name === "dist" || e.name === "build" || e.name === "coverage") continue;
+    if (IGNORE_DIRS.has(e.name) || e.name.startsWith(".")) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);
     // CSSは、消えたクラス名を文字で探すためだけに読む

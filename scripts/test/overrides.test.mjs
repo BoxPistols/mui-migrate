@@ -216,3 +216,40 @@ test("見本（*.stories.*）のsxは、既定では対象外。--storiesか設�
   assert.equal(r.status, 1);
   assert.match(r.stderr, /Rows\.stories\.tsx:2 \[loop-sx\]/);
 });
+
+test("このファイルで定義したクラスの一覧への指定は、ほかの部品への指定に数えない", () => {
+  const own = [
+    "const classes = { content: 'TaskPanel-content' };",
+    "const Root = styled('div')({ [`& .${classes.content}`]: { width: '100%' } });",
+    "export const TaskPanelClasses = { title: 'TaskPanel-title' };",
+    "const Other = styled('div')({ [`& .${TaskPanelClasses.title}`]: { fontWeight: 700 } });",
+  ].join("\n");
+  assert.deepEqual(kinds(own), []);
+  // 読み込んだクラスの一覧（MUIの部品、ほかのファイルの部品）への指定は数える
+  const imported = [
+    "import { outlinedInputClasses } from '@mui/material/OutlinedInput';",
+    "import { TaskPanelClasses } from './TaskPanel';",
+    "const A = styled(TextField)(() => ({ [`& .${outlinedInputClasses.notchedOutline}`]: { borderWidth: 2 } }));",
+    "const B = styled('div')({ [`& .${TaskPanelClasses.title}`]: { fontWeight: 700 } });",
+  ].join("\n");
+  assert.deepEqual(kinds(imported), ["3:reach", "4:reach"]);
+});
+
+test("テストの入力と出力の見本のフォルダ（__testfixtures__など）は、auditの対象にしない", async () => {
+  const { IGNORE_DIRS } = await import("../lib/ignore.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-ignore-"));
+  const body = "import Box from '@mui/material/Box';\nexport const A = () => <Box sx={{ p: 1 }} />;\n";
+  for (const name of ["src/A.tsx", ...[...IGNORE_DIRS].map((d) => `src/${d}/B.tsx`)]) {
+    fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+    fs.writeFileSync(path.join(dir, name), body);
+  }
+  const json = JSON.parse(run(process.execPath, [path.join(ROOT, "scripts/audit.mjs"), "src", "--json"], dir).stdout);
+  assert.deepEqual([...new Set(json.sites.map((s) => s.file))], ["src/A.tsx"]);
+});
+
+test("mui-resetの調べるスクリプトは、同じフォルダを外す", async () => {
+  const { IGNORE_DIRS } = await import("../lib/ignore.mjs");
+  const text = fs.readFileSync(path.join(ROOT, "skills/mui-reset/scripts/survey.mjs"), "utf8");
+  const own = JSON.parse(text.match(/const SKIP_DIRS = new Set\((\[[^\]]*\])\)/)[1]);
+  assert.deepEqual(own, [...IGNORE_DIRS]);
+});
