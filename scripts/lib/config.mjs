@@ -38,6 +38,9 @@ const DEFAULTS = {
   // true にすると、ループの変数などで変わる値も styled に移す（条件で切り替わる値は真偽値の props と variants、
   // 文字列の値は CSS 変数）。props の名前は条件から機械的に決めるので、既定では移さず、変換しない理由として知らせる
   dynamicProps: false,
+  // trueにすると、Storybookの見本（*.stories.*）のsxもauditと検査の対象にする。
+  // 見本は「こう書く」の手本として写されるので、手本にしたいプロジェクトで有効にする
+  stories: false,
   // true にすると、'use client' の無いファイルを styled に移さない（サーバーコンポーネントでは styled を呼べないため）。
   // 書かなければ、Next.js の App Router（package.json に next があり、app か src/app のフォルダがある）のときだけ true になる
   serverComponents: null,

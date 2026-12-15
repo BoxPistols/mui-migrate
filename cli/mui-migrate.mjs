@@ -292,7 +292,7 @@ else {
   const rows = [
     ["init", "設定を作り、ESLintとコミット前の検査の足し方を表示する", "Create the settings file and print how to add ESLint and a pre-commit check"],
     ["modernize [--out <file>] [--list]", "MUIの既定の見た目を直すテーマのファイルを作る", "Create a theme file that resets MUI's default look"],
-    ["audit [dir] [--json]", "sxの箇所を優先度つきで一覧にする", "List every sx with a priority"],
+    ["audit [dir] [--json] [--stories]", "sxの箇所を優先度つきで一覧にし、テーマを打ち消す書き方を数える", "List every sx with a priority and count styles that override the theme by force"],
     ["convert <file...> [--write] [--all] [--props]", "変換を差分で表示する。--writeで書き込む", "Show the conversion as a diff; --write rewrites the files"],
     ["check [--staged | --range <ref>]", "変更した行だけを検査する", "Check only the changed lines"],
     ["similar [dir] [--propose [--out <file>]]", "2つ以上のファイルにある同じ指定を、共通の部品の候補に出す", "List styles repeated across files as shared component candidates"],

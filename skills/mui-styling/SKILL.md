@@ -7,6 +7,25 @@ description: Rules for styling MUI components: when sx is acceptable and when to
 
 このリポジトリでは、新しく書くコードを最初から正しい形で書くことを優先する。後から変換するより間違いが起きにくいため。
 
+## 書く前にテーマを読む
+
+スタイルを書く前に、プロジェクトのテーマを1回読む。読まずに書くと、テーマがすでに決めている見た目を画面の側でもう一度書いたり、打ち消したりすることになる。
+
+- テーマのファイルを探す（`createTheme(`、`ThemeOptions`、`theme`や`themes`のフォルダ）。見つからなければ、`ThemeProvider`に渡しているものをたどる
+- 読むのは、`palette`（使える色の名前）、`spacing`（1の大きさ）、`typography`（`variant`ごとの大きさ）、`shape`、`components`（部品ごとの`defaultProps`・`styleOverrides`・`variants`）
+- 書こうとしている見た目が、テーマの`variants`や`defaultProps`にすでにあるなら、それを使う（propsを渡すだけにする）
+- 同じセッションで読んであれば、読み直さない
+
+## テーマを打ち消さない
+
+テーマや部品の指定を、強さで上書きしない。あとからテーマを変えても、そこだけ効かなくなる。
+
+- `!important`を書かない
+- クラスを重ねて強さを上げない（`&&`、`.MuiChip-root.MuiChip-root`）
+- ほかの部品の内側のクラスへ外から指定する書き方（`& .MuiOutlinedInput-notchedOutline`）は、1か所だけの調整に限る。2か所以上で同じものを書くなら、テーマの`styleOverrides`か`variants`に移す
+- 上の2つは、変更した行にあるとフックと`check`が止める。外のライブラリーが`style`属性で書く値に勝つ必要があるなど、理由があって残すときは、同じ行か前の行のコメントに`mui-migrate-allow: 理由`と書く。理由を書けないものは残さない
+- すでにある箇所の数は`node "${CLAUDE_PLUGIN_ROOT}/cli/mui-migrate.mjs" audit`で見る
+
 ## sx と styled の使い分け
 
 MUIの公式の使い分け（1か所だけの調整はsx、使い回す見た目はstyled、全体はテーマ）に合わせる。

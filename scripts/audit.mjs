@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// リポジトリ全体の sx を調べる。使い方: node scripts/audit.mjs [対象ディレクトリ] [--json]
+// リポジトリ全体のsxと、テーマを打ち消す書き方を調べる。使い方: node scripts/audit.mjs [対象ディレクトリ] [--json] [--stories]
 import fs from "node:fs";
 import path from "node:path";
 import { loadConfig, projectDir } from "./lib/config.mjs";
@@ -10,7 +10,8 @@ const cfg = loadConfig();
 const asJson = process.argv.includes("--json");
 const root = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? cfg.srcDir;
 process.chdir(projectDir());
-const result = auditDir(root);
+const stories = process.argv.includes("--stories") || cfg.stories === true;
+const result = auditDir(root, { stories });
 const outPath = path.join(".claude", "tmp", "sx-audit.json");
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, JSON.stringify(result, null, 2));
@@ -28,4 +29,26 @@ console.log(t(`詳細: ${outPath}\n`, `Details: ${outPath}\n`));
 console.log(t("| 優先度 | 場所 | 要素 | ループ | キー数 | 直書き |", "| Priority | Place | Element | Loop depth | Keys | Hard-coded |") + "\n|---|---|---|---|---|---|");
 for (const s of result.sites.slice(0, 30)) {
   console.log(`| ${s.priority} | ${s.file}:${s.line} | ${s.element} | ${s.loopDepth} | ${s.keyCount} | ${s.rawCount} |`);
+}
+
+// テーマを打ち消す書き方。sx・styled・CSSの文字のどこに書いてあっても数える（見本と.tsも対象）
+const KINDS = {
+  important: ["!important", "!important"],
+  doubled: ["クラスの重ね書き", "doubled class"],
+  reach: ["ほかの部品のクラスへの指定", "another component's class"],
+};
+const active = result.overrides.filter((o) => !o.allowed);
+const kindCount = (k) => active.filter((o) => o.kind === k).length;
+const allowed = result.overrides.length - active.length;
+console.log(
+  t(
+    `\nテーマを打ち消す書き方: !important ${kindCount("important")} / クラスの重ね書き ${kindCount("doubled")} / ほかの部品のクラスへの指定 ${kindCount("reach")}${allowed ? `（理由を書いて残したもの ${allowed}）` : ""}`,
+    `\nStyles that override the theme by force: !important ${kindCount("important")} / doubled classes ${kindCount("doubled")} / another component's class ${kindCount("reach")}${allowed ? ` (kept with a reason: ${allowed})` : ""}`,
+  ),
+);
+const strong = active.filter((o) => o.kind !== "reach");
+if (strong.length) {
+  console.log(t("\n| 種類 | 場所 | 書いてある文字 |", "\n| Kind | Place | Text |") + "\n|---|---|---|");
+  for (const o of strong.slice(0, 30)) console.log(`| ${t(...KINDS[o.kind])} | ${o.file}:${o.line} | \`${o.text}\` |`);
+  if (strong.length > 30) console.log(t(`ほか${strong.length - 30}件は${outPath}にあります`, `${strong.length - 30} more in ${outPath}`));
 }

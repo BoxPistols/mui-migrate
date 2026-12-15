@@ -22,6 +22,7 @@ argument-hint: "[--staged]"
 
 2. 指摘の種類ごとに直す。
    - `loop-sx`（繰り返し描画の sx）: sx-to-styled の変換表に従って styled にする
+   - `theme-override`（`!important`、クラスの重ね書き）: 強さを上げずに書き直す。打ち消そうとしている相手がテーマなら、テーマの`styleOverrides`か`variants`を直す案を出す（テーマの変更は範囲が広いので、書き換える前にユーザーに確認する）。外のライブラリーの`style`属性に勝つためなど、外せない理由があるものは、ユーザーに確認してから`mui-migrate-allow: 理由`のコメントを添えて残す
    - それ以外（直書きの値）: theme-token-mapping に従ってテーマの値にする
    - テーマに合う値が無いものは直さず、一覧にしてユーザーに確認する
 

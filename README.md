@@ -128,6 +128,7 @@ Also add the lines in [docs/CLAUDE.md.append](docs/CLAUDE.md.append) to your pro
 | Skill (automatic) | `mui-styling` | Rules for writing new MUI styles: when `sx` is acceptable and when to use `styled` |
 | Skill (automatic) | `sx-to-styled` | The conversion table used whenever `sx` is moved to `styled` |
 | Skill (automatic) | `theme-token-mapping` | Replacing hard-coded values with theme values, including dark mode |
+| Skill (automatic) | `mui-reset` | For an existing product: surveys where MUI's default look remains, proposes fixes one at a time, and layers only the chosen ones onto the theme (written in Japanese) |
 | Skill (automatic) | `jev-sx-triage` | Bulk classification of hard-coded colours (with Jev if you have a key, otherwise by Claude) |
 | Command | `/mui-migrate:sx-fix [--staged]` | Fix problems only in the lines you changed |
 | Command | `/mui-migrate:sx-migrate [n \| file \| status]` | File-by-file migration of existing code, with progress tracking |
@@ -147,6 +148,8 @@ The mode controls how strict the checks are. Change it with `/mui-migrate:sx-mod
 | `warn` | Reports problems in changed lines, does not fix them | Reports, does not fail | Right after adoption, before a release |
 | `new` (default) | Sends problems in changed lines back to Claude to fix | Fails on problems in changed lines | Everyday work |
 | `touched` | As `new`, and suggests converting existing loop `sx` in the same file as a separate commit | As `new` | Gradual migration |
+
+Besides `sx` problems, the changed-line check reports `!important` and doubled classes (`&&`, `.MuiChip-root.MuiChip-root`) that you add, in `styled` and CSS strings, `.ts` files and Storybook stories too. These override the theme or the component by force, so a later theme change does not reach them. To keep one for a reason, write `mui-migrate-allow: <reason>` in a comment on the same or the previous line. Selectors that reach into another component's classes (`& .MuiOutlinedInput-notchedOutline`) are not blocked; `audit` counts them.
 
 Existing code is never bulk-converted by a mode. Use `/mui-migrate:sx-migrate` for that.
 
@@ -176,7 +179,7 @@ npx mui-migrate --help        # the list of commands; add --lang en for English
 | Command | Description |
 |---|---|
 | `init` | Create the settings file (`.claude/mui-migrate/config.json`) and print the lines to add for ESLint and a pre-commit check, ready to paste. Existing settings are not overwritten |
-| `audit [dir] [--json]` | List every `sx` with a priority (HIGH = inside a loop) and count hard-coded values |
+| `audit [dir] [--json] [--stories]` | List every `sx` with a priority (HIGH = inside a loop) and count hard-coded values. Also counts styles that override the theme by force (`!important`, doubled classes such as `&&`, and selectors that reach into another component's classes). `--stories` includes `sx` in Storybook stories |
 | `similar [dir] [--json]` | List styles that the same element gets in two or more files (`sx` objects and `styled(...)({...})`), as candidates for a shared component. Nothing is written |
 | `similar [dir] --propose [--out <file>]` | Turn the `sx` groups into named `styled` components and print the code. `--out` writes it to a new file (an existing file is never overwritten). Your files are not changed |
 | `upgrade-check [dir] [--files] [--json]` | Count what needs changing to upgrade MUI to v9 (removed system props, props and icons, Grid usage, theme keys), by kind. It prints only counts and file counts; `--files` also prints the places |
@@ -301,6 +304,7 @@ Settings are read from, in order of priority:
 | `vrtCommand` | Visual regression test command (for example `npx test-storybook`). If empty, migration stops at `converted` |
 | `useVars` | How colours are written in `styled`. `"fallback"` writes `(theme.vars || theme).palette` (works with and without a CSS variables theme), `true` writes `theme.vars.palette` (assumes a CSS variables theme and the `themeCssVarsAugmentation` types), `false` writes `theme.palette` |
 | `dynamicProps` | When `true`, values that depend on loop variables and other local variables also move into `styled` (values switched by a condition become boolean props and `variants`; string values become CSS variables). Prop names are derived mechanically from the condition, so check them after converting. Defaults to `false`; same as `--props` for `convert` |
+| `stories` | When `true`, `sx` in Storybook stories (`*.stories.*`) is also covered by `audit` and the changed-line check, for projects that treat stories as the reference for how to write styles. Defaults to `false`; same as `--stories` for `audit` |
 | `lang` | `"en"` prints the CLI, the changed-line check and ESLint messages in English. Defaults to Japanese |
 | `serverComponents` | When `true`, files without `'use client'` are not moved to `styled`, because `styled()` cannot be called in a server component. If unset, the nearest `package.json` above each file decides: it is `true` only for a Next.js App Router app (`next` in that `package.json` and an `app` or `src/app` folder next to it). Set `true` when this check does not fit, for example in a monorepo where the files live outside the app folder. Used by the CLI, `eslint --fix` and the changed-line check |
 | `tokens.colors` | Map of hard-coded colours to palette paths (for example `{ "#1976d2": "primary.main" }`). Only the listed colours are replaced. Letter case and 3-digit versus 6-digit hex are treated as the same colour |
