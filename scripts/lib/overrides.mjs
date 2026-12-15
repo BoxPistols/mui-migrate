@@ -105,7 +105,8 @@ export function findOverrides(ts, src, file = "file.tsx") {
     const literal = node.kind === K.StringLiteral || node.kind === K.NoSubstitutionTemplateLiteral || node.kind === K.TemplateHead || node.kind === K.TemplateMiddle || node.kind === K.TemplateTail;
     if (literal) {
       const whole = wholeOf(node);
-      const key = isKey(whole);
+      // キーは、セレクターの書き出し（&、.、>、:、[ など）で始まるものだけを読む（{ "build && test": 1 }のようなキーを数えない）
+      const key = isKey(whole) && (node !== whole || /^\s*[&.>+~:#[*@]/.test(src.slice(node.getStart(sf) + 1, node.end - 1)));
       const css = !key && isCssTemplate(whole);
       if (key || css || isValue(whole)) {
         // 引用符と`${`・`}`を除いた中身と、その位置

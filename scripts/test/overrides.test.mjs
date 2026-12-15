@@ -62,6 +62,7 @@ test("セレクターを書く位置に無い && と同じ文字の連続は数�
     'const u = "https://a.example.co.co/x";',
     "const s = ['&&', '& .MuiChip-label'];",
     "const t = cond ? '&&' : `&& .MuiChip-label`;",
+    'const scripts = { "build && test": 1, "a.b.b": 2 };',
   ].join("\n");
   assert.deepEqual(kinds(src), []);
   assert.deepEqual(kinds(src, "a.mjs"), []);
