@@ -99,6 +99,49 @@ test("同じ行か前の行のコメントに理由を書いたものは、allow
   assert.deepEqual(kinds(src), ["3:important:allowed", "4:important:allowed", "5:important"]);
 });
 
+test("後ろに要素の名前や&が続く && も、セレクターの位置なら数える", () => {
+  const src = ["const A = styled(Box)({ '&& button': { color: 'inherit' }, '&& &': { margin: 0 }, '&& > button': {} });"].join("\n");
+  assert.equal(findOverrides(ts, src).filter((o) => o.kind === "doubled").length, 3);
+});
+
+test("スタイルを書く場所に無い!importantは数えない（文言、配列、関数の引数）", () => {
+  const src = [
+    "export const message = 'Do not use !important';",
+    "warn('avoid !important here');",
+    "const list = ['!important'];",
+    "const ok = { color: on ? 'red !important' : 'blue' };",
+  ].join("\n");
+  assert.deepEqual(kinds(src, "a.ts"), ["4:important"]);
+});
+
+test("CSSのテンプレートでは、宣言の値・引用符の中・コメントの中を数えない", () => {
+  const src = [
+    "const A = styled(Box)`",
+    "  /* && は使わない。!important も使わない */",
+    "  &::before { content: '&&'; }",
+    "  &::after { content: \"!important\"; }",
+    "  & .MuiChip-label { padding: 0; }",
+    "  && { margin: 0 !important; }",
+    "`;",
+  ].join("\n");
+  assert.deepEqual(kinds(src), ["5:reach", "6:doubled", "6:important"]);
+});
+
+test("テーマのファイルかは、コードの名前で決める。コメントの中の語では決めない", () => {
+  const src = ["// TODO: move to styleOverrides (createTheme)", "const A = styled(TextField)({ '& .MuiOutlinedInput-notchedOutline': { borderWidth: 2 } });"].join("\n");
+  assert.deepEqual(kinds(src), ["2:reach"]);
+});
+
+test("残す印は、コメントの中に理由つきで書いたものだけを受け取る", () => {
+  const src = [
+    "const note = 'mui-migrate-allow: x'; const a = { color: 'red !important' };",
+    "const b = { color: 'red !important' }; // mui-migrate-allow",
+    "const c = { color: 'red !important' }; // mui-migrate-allow: 外の部品のstyle属性に勝つため",
+    "const d = { color: 'red !important' }; /* mui-migrate-allow: 同じ理由 */",
+  ].join("\n");
+  assert.deepEqual(kinds(src), ["1:important", "2:important", "3:important:allowed", "4:important:allowed"]);
+});
+
 test("対象は.ts・.tsx・.js・.jsxと見本。テストと型の宣言は見ない", () => {
   for (const f of ["a.ts", "a.tsx", "a.jsx", "a.js", "A.stories.tsx"]) assert.ok(isOverrideTarget(f), f);
   for (const f of ["a.test.tsx", "a.spec.ts", "a.d.ts", "a.css", "a.md"]) assert.ok(!isOverrideTarget(f), f);

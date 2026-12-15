@@ -1,4 +1,4 @@
-// node --test skills/mui-reset/scripts/survey.test.mjs
+// node --test scripts/test/survey.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -18,11 +18,20 @@ function project(files) {
 const byId = (result, id) => result.recipes.find((r) => r.id === id);
 
 test("レシピは8つで、寸法の変わらないものから並ぶ", () => {
-  assert.deepEqual(RECIPES.map((r) => r.id), ["ripple", "motion", "flat", "corners", "text", "spacing", "compact", "label"]);
+  assert.deepEqual(RECIPES.map((r) => r.id), ["ripple", "motion", "corners", "flat", "text", "spacing", "compact", "label"]);
   const order = { none: 0, small: 1, large: 2 };
-  const last = RECIPES.at(-1);
-  assert.equal(last.layout, "large");
-  assert.ok(RECIPES.slice(-2).every((r) => order[r.layout] === 2));
+  const ranks = RECIPES.map((r) => order[r.layout]);
+  assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b));
+  assert.equal(RECIPES.at(-1).layout, "large");
+});
+
+test("テーマを作るファイルの中で使っている部品も、使っている数に入る", () => {
+  const root = project({
+    "src/App.tsx": "import { createTheme, ThemeProvider } from '@mui/material/styles';\nimport { Button } from '@mui/material';\nconst theme = createTheme({});\nexport const App = () => <ThemeProvider theme={theme}><Button>Save</Button></ThemeProvider>;\n",
+  });
+  const ripple = byId(survey(root), "ripple");
+  assert.equal(ripple.state, "default");
+  assert.equal(ripple.usage.Button, 1);
 });
 
 test("テーマが何も決めていない部品は、既定のままと出る", () => {

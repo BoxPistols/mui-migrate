@@ -82,13 +82,22 @@ const base: Options = { /* palette、typography、components、shadows、shape �
 const { transitions, ...reset } = modernThemeOptions;
 
 // プロジェクトが決めていることを、レシピより後ろに置いて優先する
+// 値が無いキーは書かない（components: undefinedを渡すと、レシピのcomponentsが消える）
 const projectWins: Options = {
-  components: base.components,
-  // レシピと同じキーをプロジェクトが持っていれば、ここに足す: shadows、shape、typography
+  ...(base.components && { components: base.components }),
+  // レシピと同じキーをプロジェクトが持っていれば、同じ形でここに足す: shadows、shape、typography
+};
+
+// 動きの長さと緩急は、キーごとに重ねる。プロジェクトが決めているキーはそのまま、決めていないキーだけレシピで埋める
+const mergedTransitions = {
+  ...transitions,
+  ...base.transitions,
+  duration: { ...transitions?.duration, ...base.transitions?.duration },
+  easing: { ...transitions?.easing, ...base.transitions?.easing },
 };
 
 export const theme = createTheme(
-  { ...base, transitions: { ...base.transitions, ...transitions } },
+  { ...base, transitions: mergedTransitions },
   reset,
   projectWins,
 );
@@ -99,6 +108,7 @@ export const theme = createTheme(
 - 後ろの引数が勝つ。オブジェクトはキーごとに重なる。プロジェクトが`MuiButtonBase.defaultProps.disableRipple: false`と書いていれば、それが残る。
 - 配列（`shadows`）と関数（`styleOverrides`の`({ theme }) => …`）は、丸ごと置き換わる。プロジェクトが同じスロットに関数を書いていれば、プロジェクトの関数だけが残り、レシピのそのスロットの指定は効かない。効かせたいときは、プロジェクトの関数の中に手で書き足す案を出す。
 - プロジェクトが書いていないキーは、レシピが埋める。たとえば、プロジェクトが`MuiCard.styleOverrides`だけを書いていれば、flatの`MuiCard.defaultProps.variant: 'outlined'`は入る。
+- 3つめの引数に`components: undefined`のような値の無いキーを渡すと、開発時は`createTheme`が例外を出す（MUI 9.6.0で実行して確かめた）。値があるキーだけを書く。
 - `transitions`を2つめ以降に渡すと、値は変わっても`transitions.create()`の既定の長さが変わらず、Paperの影やChipの色の変化が元の長さのまま残る。
 - `ThemeOptions`の型は、プロジェクトが型を広げていると合わないことがある（`colorSchemes`が無いと言われる）。上の`Options`の書き方なら通る。
 
@@ -191,7 +201,7 @@ const projectWins: Options = {
 
 ## 確かめたこと・確かめていないこと
 
-- 確かめた: 調べるスクリプトの検査（リポジトリの`scripts/test/survey.test.mjs`、5件）。公開されているダッシュボード（MUI 7.1.1、Next.js）の複製で、調べるスクリプトの出力、ripple・motion・flatを書き出して上の形で重ねたときの型の検査、3つめの引数でプロジェクトの設定が残ること（実行して値を読んだ）。
+- 確かめた: 調べるスクリプトの検査（リポジトリの`scripts/test/survey.test.mjs`、6件）。公開されているダッシュボード（MUI 7.1.1、Next.js）の複製で、調べるスクリプトの出力、ripple・motion・flatを書き出して上の形で重ねたときの型の検査、3つめの引数でプロジェクトの設定が残ること（実行して値を読んだ）。
 - 確かめていない: この手順を、実際のプロダクトで最後まで通すこと。v5・v6のMUIでの書き出し。Storybookの無いプロジェクトでの撮影の手間。
 
 くわしい根拠（レシピごとの値と理由、部品ごとの寸法）は、本「MUI完全マニュアル」の4冊めの「MUIリセット」の章（https://github.com/BoxPistols/mui-migrate の`zenn/theme/chapters/reset-*.md`）にある。

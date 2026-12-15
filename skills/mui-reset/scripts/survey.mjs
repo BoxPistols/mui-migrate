@@ -37,15 +37,6 @@ export const RECIPES = [
     fragile: [/setTimeout\([^)]*,\s*(195|225|300|375)\s*\)/],
   },
   {
-    id: "flat",
-    title: "影を輪郭に替える",
-    layout: "small",
-    decided: [/\bshadows\s*:/, /MuiPaper/, /MuiCard\b/, /disableElevation/, /MuiAppBar/],
-    components: ["Paper", "Card", "AppBar", "Button", "ButtonGroup", "Menu", "Dialog", "Popover"],
-    inCode: [/elevation=\{/, /boxShadow:\s*['"`]/, /\braised\b/, /disableElevation=\{false\}/, /variant=["']elevation["']/],
-    fragile: [/\.MuiPaper-elevation/, /theme\.shadows\[/],
-  },
-  {
     id: "corners",
     title: "角の丸みをそろえる",
     layout: "none",
@@ -53,6 +44,15 @@ export const RECIPES = [
     components: ["Chip"],
     inCode: [/<Chip[^>]*borderRadius/],
     fragile: [/\.MuiChip-/],
+  },
+  {
+    id: "flat",
+    title: "影を輪郭に替える",
+    layout: "small",
+    decided: [/\bshadows\s*:/, /MuiPaper/, /MuiCard\b/, /disableElevation/, /MuiAppBar/],
+    components: ["Paper", "Card", "AppBar", "Button", "ButtonGroup", "Menu", "Dialog", "Popover"],
+    inCode: [/elevation=\{/, /boxShadow:\s*['"`]/, /\braised\b/, /disableElevation=\{false\}/, /variant=["']elevation["']/],
+    fragile: [/\.MuiPaper-elevation/, /theme\.shadows\[/],
   },
   {
     id: "text",
@@ -168,7 +168,8 @@ export function survey(root, srcDir) {
     const decided = hits(themes, r.decided);
     const usage = Object.fromEntries(
       r.components
-        .map((name) => [name, screens.reduce((n, f) => n + (f.text.match(new RegExp(`<${name}[\\s/>]`, "g"))?.length ?? 0), 0)])
+        // 使っている数は、テーマを作るファイルの中のJSXも数える（小さなプロジェクトでは、App.tsxがテーマも画面も持つ）
+        .map((name) => [name, usesMui.reduce((n, f) => n + (f.text.match(new RegExp(`<${name}[\\s/>]`, "g"))?.length ?? 0), 0)])
         .filter(([, n]) => n > 0),
     );
     const inCode = hits(screens, r.inCode);
