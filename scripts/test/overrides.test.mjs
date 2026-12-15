@@ -44,8 +44,12 @@ test("クラスの重ね書き（&& と同じクラスの連続）を見つけ�
     "  && { height: 20px; }",
     "`;",
     "const E = styled(Chip)({ '&.Mui-selected': { color: 'inherit' }, '&:hover': {} });",
+    "const F = styled(Box)(({ theme }) => `",
+    "  && { margin: ${theme.spacing(1)}; }",
+    "`);",
+    "const G = run(() => `cd web && ./build.sh`);",
   ].join("\n");
-  assert.deepEqual(kinds(src), ["1:doubled", "2:doubled", "3:doubled", "5:doubled"]);
+  assert.deepEqual(kinds(src), ["1:doubled", "2:doubled", "3:doubled", "5:doubled", "9:doubled"]);
 });
 
 test("セレクターを書く位置に無い && と同じ文字の連続は数えない（シェルの連結、演算子の文字、URL）", () => {

@@ -13,6 +13,7 @@ const DOUBLED = /&&+(?=\s*(?:[.:[>~+,{*#]|['"`]|\$\{|$))|(\.[A-Za-z_][\w-]*)\1+(
 const REACH = /(?:^.|[\s>+~,])\.(Mui[A-Z]\w*-\w+)/g;
 // テンプレートの`& .${outlinedInputClasses.notchedOutline}`の形
 const REACH_BEFORE_EXPR = /(?:^.|[\s>+~,}])\.\$\{$/;
+const STYLE_TAG = /^(styled|css|keyframes|createGlobalStyle|injectGlobal)\b/;
 const ALLOW = /mui-migrate-allow\b/;
 // テーマのファイルでは、ほかの部品のクラスへの指定を数えない（テーマがその置き場所のため）
 const THEME_FILE = /\bcreateTheme\s*\(|\bstyleOverrides\b|\bThemeOptions\b|\bComponents</;
@@ -49,7 +50,12 @@ export function findOverrides(ts, src, file = "file.tsx") {
     if (!p) return false;
     if (ts.isPropertyAssignment(p) && p.name === piece) return true;
     if (ts.isComputedPropertyName(p)) return true;
-    return ts.isTaggedTemplateExpression(p) && p.template === piece && /\b(styled|css|keyframes|createGlobalStyle|injectGlobal)\b/.test(p.tag.getText(sf));
+    if (ts.isTaggedTemplateExpression(p) && p.template === piece) return STYLE_TAG.test(p.tag.getText(sf));
+    // styled(Box)(({ theme }) => `&& { margin: 0; }`) のように、styledに渡した関数が返すテンプレート
+    if (!ts.isTemplateLiteral(piece)) return false;
+    let up = p;
+    while (up && (ts.isArrowFunction(up) || ts.isFunctionExpression(up) || ts.isBlock(up) || ts.isReturnStatement(up) || ts.isParenthesizedExpression(up) || ts.isConditionalExpression(up))) up = up.parent;
+    return Boolean(up) && ts.isCallExpression(up) && STYLE_TAG.test(up.expression.getText(sf));
   };
   const visit = (node) => {
     const literal = node.kind === K.StringLiteral || node.kind === K.NoSubstitutionTemplateLiteral || node.kind === K.TemplateHead || node.kind === K.TemplateMiddle || node.kind === K.TemplateTail;
