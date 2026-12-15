@@ -4,6 +4,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { projectDir } from "./config.mjs";
 import { loadTypescript } from "./typescript.mjs";
+import { findOverrides, isOverrideTarget } from "./overrides.mjs";
 
 // typescript は対象プロジェクトのもの（対応していなければこのプラグインのもの）、engine はこのプラグインのものを使う
 // 使えるtypescriptが無いときは、スタックではなく何を入れればよいかの文言を出して止める
@@ -18,19 +19,26 @@ const engine = createRequire(import.meta.url)("../../engine/engine.js")(ts);
 
 const IGNORE_DIRS = new Set(["node_modules", ".next", "dist", "build", "storybook-static", ".git", ".claude"]);
 
-export function isTarget(file) {
-  return /\.(tsx|jsx)$/.test(file) && !/\.(stories|test|spec)\./.test(file);
+/** sxを調べる対象か。storiesをtrueにすると、Storybookの見本（*.stories.*）も対象にする */
+export function isTarget(file, { stories = false } = {}) {
+  return /\.(tsx|jsx)$/.test(file) && !/\.(test|spec)\./.test(file) && (stories || !/\.stories\./.test(file));
 }
 
-export function walk(dir, files = []) {
+export function walk(dir, files = [], accept = isTarget) {
   if (!fs.existsSync(dir)) return files;
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     if (IGNORE_DIRS.has(ent.name)) continue;
     const p = path.join(dir, ent.name);
-    if (ent.isDirectory()) walk(p, files);
-    else if (isTarget(p)) files.push(p);
+    if (ent.isDirectory()) walk(p, files, accept);
+    else if (accept(p)) files.push(p);
   }
   return files;
+}
+
+/** テーマを打ち消す書き方を1ファイルで探す（scripts/lib/overrides.mjs）。見本と.tsも対象 */
+export function overridesSource(file, src = fs.readFileSync(file, "utf8")) {
+  if (!isOverrideTarget(file)) return [];
+  return findOverrides(ts, src, file).map((o) => ({ file, ...o }));
 }
 
 function priorityOf(site) {
@@ -59,9 +67,10 @@ export function auditSource(file, src = fs.readFileSync(file, "utf8")) {
 }
 
 /** ディレクトリ全体を調べる */
-export function auditDir(root) {
-  const result = { root, generatedAt: new Date().toISOString(), sites: [], rawColors: [], rawLengths: [] };
-  for (const file of walk(root)) {
+export function auditDir(root, { stories = false } = {}) {
+  const result = { root, generatedAt: new Date().toISOString(), sites: [], rawColors: [], rawLengths: [], overrides: [] };
+  for (const file of walk(root, [], isOverrideTarget)) result.overrides.push(...overridesSource(file));
+  for (const file of walk(root, [], (f) => isTarget(f, { stories }))) {
     const r = auditSource(file);
     result.sites.push(...r.sites);
     result.rawColors.push(...r.rawColors);

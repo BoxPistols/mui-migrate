@@ -132,6 +132,7 @@ claude --plugin-dir ..
 | Skill（自動） | `sx-to-styled` | `sx` を `styled` に移すときの変換表 |
 | Skill（自動） | `theme-token-mapping` | 直書きの値をテーマの値に置き換える（ダークモードを含む） |
 | Skill（自動） | `sx-explain` | 直した理由を、解説（`rules/`）とMUI公式のページを引いて説明する |
+| Skill（自動） | `mui-reset` | すでに動いているプロダクトで、MUIの既定の見た目が残っている箇所を調べ、直す案を1つずつ提案して、選ばれたものだけをテーマに重ねる |
 | Skill（自動） | `jev-sx-triage` | 直書きの色の一括仕分け（キーがあれば Jev、無ければ Claude） |
 | コマンド | `/mui-migrate:sx-fix [--staged]` | 変更した行の問題だけを直す |
 | コマンド | `/mui-migrate:sx-migrate [件数 \| ファイル \| status]` | 既存コードのファイル単位の移行と、進み具合の記録 |
@@ -151,6 +152,8 @@ claude --plugin-dir ..
 | `warn` | 変更行の問題を知らせる（直さない） | 知らせる（止めない） | 導入直後、リリース前 |
 | `new`（既定） | 変更行の問題を Claude に差し戻して直させる | 変更行に問題があれば止める | 普段 |
 | `touched` | `new` に加え、同じファイルの既存のループ内 `sx` を別コミットで直す提案をする | `new` と同じ | 少しずつ移行したい時期 |
+
+変更行の検査は、`sx`の問題のほかに、足した`!important`とクラスの重ね書き（`&&`、`.MuiChip-root.MuiChip-root`）も指摘します（`styled`やCSSの文字の中、`.ts`のファイル、Storybookの見本も対象）。テーマや部品の指定を強さで打ち消す書き方で、あとからテーマを変えても効かない箇所になるためです。理由があって残すときは、同じ行か前の行のコメントに`mui-migrate-allow: 理由`と書きます。ほかの部品のクラスへの指定（`& .MuiOutlinedInput-notchedOutline`）は止めず、`audit`の数に出します。
 
 どのモードでも、既存のコードをまとめて変換することはありません。それは `/mui-migrate:sx-migrate` で行います。
 
@@ -180,7 +183,7 @@ npx mui-migrate --help        # コマンドの一覧
 | コマンド | 内容 |
 |---|---|
 | `init` | 設定（`.claude/mui-migrate/config.json`）を作り、ESLintとコミット前チェックに足す行を、そのまま貼れる形で表示する。すでにある設定は書き換えない |
-| `audit [dir] [--json]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える |
+| `audit [dir] [--json] [--stories]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える。テーマを打ち消す書き方（`!important`、`&&`などのクラスの重ね書き、ほかの部品のクラスへの指定）も数える。`--stories`でStorybookの見本の`sx`も対象にする |
 | `similar [dir] [--json]` | 同じ要素への同じ指定（`sx`のオブジェクトと`styled(...)({...})`）が2つ以上のファイルにあるものを、共通の部品にまとめる候補として出す。書き換えない |
 | `similar [dir] --propose [--out <file>]` | `sx`の組を、名前の付いた`styled`の部品にしたコードの案を出す。`--out`でそのファイルに書く（既にあるファイルには書かない）。元のファイルは書き換えない |
 | `upgrade-check [dir] [--files] [--json]` | MUIをv9へ上げるときに書き換えが要る箇所（消えたSystem props・props・アイコン、Gridの書き方、テーマのキー）を種類ごとに数える。出力は件数とファイル数だけで、`--files`のときだけ場所も出す |
@@ -316,6 +319,7 @@ Action は tag か commit SHA で固定してください。
 | `vrtCommand` | 見た目の差分テストのコマンド（例: `npx test-storybook`）。空なら移行は「変換済み・未確認」で止まる |
 | `useVars` | `styled`に移した色の書き方。`"fallback"`は`(theme.vars || theme).palette`（CSS変数のテーマでもそうでないテーマでも動く）、`true`は`theme.vars.palette`（CSS変数のテーマで、`themeCssVarsAugmentation`の型を入れている前提）、`false`は`theme.palette` |
 | `dynamicProps` | `true`にすると、ループの変数などで変わる値も`styled`に移す（条件で切り替わる値は真偽値のpropsと`variants`、文字列の値はCSS変数）。propsの名前は条件から機械的に決めるので、変換のあとに確かめる。既定は`false`で、`convert`の`--props`と同じ |
+| `stories` | `true`にすると、Storybookの見本（`*.stories.*`）の`sx`も`audit`と変更行の検査の対象にする。見本を書き方の手本にしたいプロジェクト向け。既定は`false`で、`audit`の`--stories`と同じ |
 | `lang` | `"en"`にすると、CLI・変更行の検査・ESLintの指摘を英語で出す。既定は日本語 |
 | `serverComponents` | `true`にすると、`'use client'`の無いファイルを`styled`に移さない（サーバーコンポーネントでは`styled()`を呼べないため）。書かなければ、変換するファイルから上へたどって最初に見つかった`package.json`の場所で判定し、Next.jsのApp Router（その`package.json`に`next`があり、同じ場所に`app`か`src/app`のフォルダがある）のときだけ`true`になる。モノレポで子のアプリの外にファイルを置いているなど、この判定に当たらないときは`true`を書く。CLI・`eslint --fix`・変更した行の検査が使う |
 | `tokens.colors` | 直書きの色と、paletteのパスの対応（例: `{ "#1976d2": "primary.main" }`）。書いた色だけを自動で置き換える。大文字と小文字、3桁と6桁の違いは同じ色として扱う |

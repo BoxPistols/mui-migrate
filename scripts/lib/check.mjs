@@ -1,6 +1,7 @@
 // 1ファイルについて「変更した行の違反」と「変更していない既存のループ内 sx」を分けて返す。
 import fs from "node:fs";
-import { auditSource, isTarget } from "./audit.mjs";
+import { auditSource, isTarget, overridesSource } from "./audit.mjs";
+import { isOverrideTarget } from "./overrides.mjs";
 import { projectDir, serverComponentsFor, hasUseClient } from "./config.mjs";
 import { EN, t } from "./lang.mjs";
 import { fileURLToPath } from "node:url";
@@ -14,13 +15,26 @@ const overlaps = (site, changed) =>
   changed.all || changed.ranges.some(([a, b]) => site.line <= b && site.endLine >= a);
 
 export function checkFile(file, cfg, { staged = false, range = null } = {}) {
-  if (!isTarget(file) || !fs.existsSync(file)) return null;
+  // sxの検査は.tsxと.jsxだけ（設定のstoriesがtrueなら見本も）。テーマを打ち消す書き方は.tsと見本でも見る
+  const sx = isTarget(file, { stories: cfg.stories === true });
+  if ((!sx && !isOverrideTarget(file)) || !fs.existsSync(file)) return null;
   const changed = changedLines(file, { staged, range });
   if (!changed.all && changed.ranges.length === 0) return null;
 
-  const audit = auditSource(file);
-  const lint = lintFile(file, cfg);
+  const audit = sx ? auditSource(file) : { sites: [], rawColors: [], rawLengths: [] };
+  const lint = sx ? lintFile(file, cfg) : { available: true, messages: [] };
   const violations = [];
+
+  // ほかの部品のクラスへの指定（reach）は公式も案内している書き方なので、ここでは止めない（auditの一覧に出す）
+  const allow = t("理由があって残すときは、同じ行か前の行のコメントに`mui-migrate-allow: 理由`と書きます", "To keep it for a reason, write mui-migrate-allow: <reason> in a comment on the same or the previous line");
+  for (const o of overridesSource(file)) {
+    if (o.allowed || o.kind === "reach" || !inChanged(o.line, changed)) continue;
+    const detail =
+      o.kind === "important"
+        ? t(`!importantで、テーマや部品の指定を打ち消しています。テーマのstyleOverridesかvariantsに移すか、強さを上げずに書いてください。${allow}`, `!important overrides the theme or the component by force. Move the style to the theme's styleOverrides or variants, or write it without raising its strength. ${allow}`)
+        : t(`同じクラスを重ねて（${o.text}）、指定の強さを上げています。テーマのstyleOverridesかvariantsに移すか、強さを上げずに書いてください。${allow}`, `The class is doubled (${o.text}) to raise specificity. Move the style to the theme's styleOverrides or variants, or write it without raising its strength. ${allow}`);
+    violations.push({ line: o.line, kind: "theme-override", detail });
+  }
 
   // サーバーコンポーネントでは styled() を呼べない。そのまま styled にすると組み立てが止まるので、先に分ける形を案内する
   const server = serverComponentsFor(projectDir(), cfg, file) && !hasUseClient(fs.readFileSync(file, "utf8"));
