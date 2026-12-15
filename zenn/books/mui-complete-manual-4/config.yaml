@@ -57,6 +57,7 @@ chapters:
   - loop-sx-to-styled
   - dynamic-sx-in-loop
   - theme-variants
+  - theme-override
   - typography-variant
   - raw-color-token
   - raw-length-spacing

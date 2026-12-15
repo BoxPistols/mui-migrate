@@ -210,6 +210,7 @@ export const BOOKS = [
       { slug: "loop-sx-to-styled", from: "rule" },
       { slug: "dynamic-sx-in-loop", from: "rule" },
       { slug: "theme-variants", from: "rule" },
+      { slug: "theme-override", from: "rule" },
       { slug: "typography-variant", from: "rule" },
       { slug: "raw-color-token", from: "rule" },
       { slug: "raw-length-spacing", from: "rule" },

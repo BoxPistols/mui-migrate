@@ -179,6 +179,7 @@ test("変更行の検査は、足した!importantと重ね書きを.tsでも止�
   assert.equal(r.status, 1);
   assert.match(r.stderr, /Tag\.ts:4 \[theme-override\] !important/);
   assert.match(r.stderr, /Tag\.ts:5 \[theme-override\] 同じクラスを重ねて/);
+  assert.match(r.stderr, /解説: テーマを強さで打ち消さず、テーマの側を直す（.*theme-override\.md）  公式: https:\/\/mui\.com\/material-ui\/customization\/how-to-customize\//);
   assert.doesNotMatch(r.stderr, /Tag\.ts:6 /); // ほかの部品のクラスへの指定は止めない
   assert.doesNotMatch(r.stderr, /Old\.tsx/);
   assert.match(run(process.execPath, [path.join(ROOT, "scripts/check-changes.mjs")], dir, { MUI_MIGRATE_LANG: "en" }).stderr, /\[theme-override\] !important overrides the theme/);

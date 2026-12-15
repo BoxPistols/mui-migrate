@@ -22,6 +22,7 @@ description: Explain why an MUI styling change was made (or should be made), cit
 | `raw-color-token.md` | 直書きの色をテーマの色にする |
 | `raw-length-spacing.md` | 余白をテーマの間隔の倍数で書く |
 | `theme-variants.md` | 何度も出てくる見た目をテーマにまとめる |
+| `theme-override.md` | テーマを強さで打ち消さず、テーマの側を直す（`!important`、クラスの重ね書き、ほかの部品のクラスへの指定） |
 | `qa.md` | よくある疑問とその答え |
 
 どの書き方を選ぶかの説明は、`start.md`の「使い分けの表」を基準にする。ユーザーがmui-migrateの入れ方や動かし方を知らないときは、`start.md`の該当する節を示す。

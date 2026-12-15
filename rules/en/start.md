@@ -36,6 +36,7 @@ Choose a styling method by where and how many times the same style is used. Each
 | Element rendered once per item by `.map()` | Named `styled` component | Each row of a task list | [Turn sx inside a loop into a named styled component](loop-sx-to-styled.md) |
 | Style depends on the row's data | props and variants for states, CSS variables for continuous values | A Chip whose color depends on progress, a bar whose width depends on a ratio | [Pass styles that depend on loop variables through props or CSS variables](dynamic-sx-in-loop.md) |
 | Same style on several screens | Theme `styleOverrides` or `variants` | A Chip with the same corner radius on every screen | [Move styles that repeat across screens into theme variants](theme-variants.md) |
+| You want to beat the theme or a component style | Fix the theme `styleOverrides` or `variants`. No `!important`, no doubled classes | Changing the Chip radius the theme decided on some screens | [Fix the theme instead of overriding it by force](theme-override.md) |
 | Text size | Typography `variant` prop | Heading size | [Set text size with the Typography variant, not by overriding it in sx](typography-variant.md) |
 | Color and spacing values | Theme values (color names, spacing numbers) | `'text.primary'` instead of `'#333'` | [Hardcoded colors](raw-color-token.md), [spacing](raw-length-spacing.md) |
 | Changes only in dark mode | `theme.applyStyles('dark', ...)` | Darken the background in dark mode | [Write dark-mode styles with theme.applyStyles](palette-mode-apply-styles.md) |
