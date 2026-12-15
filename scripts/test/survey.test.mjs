@@ -100,6 +100,42 @@ test("確かめる手段を、package.jsonとフォルダから読む", () => {
   assert.equal(checks.typecheck, "typecheck");
 });
 
+test("モノレポでは、リポジトリの直下にあるStorybookとテストの道具も、確かめる手段に数える", () => {
+  const root = project({
+    ".git/HEAD": "ref: refs/heads/main\n",
+    "package.json": JSON.stringify({ scripts: { "build-storybook": "storybook build" }, devDependencies: { jest: "^29.0.0", typescript: "^5.0.0" } }),
+    ".storybook/main.ts": "export default {};\n",
+    "packages/ui/package.json": JSON.stringify({ scripts: { build: "tsc" }, dependencies: { "@mui/material": "^7.1.0" } }),
+    "packages/ui/src/App.tsx": "export const App = () => null;\n",
+  });
+  const { checks } = survey(path.join(root, "packages/ui"));
+  assert.equal(checks.storybook, "build-storybook");
+  assert.deepEqual(checks.unitTest, ["jest"]);
+  // 近いフォルダのscriptを優先する
+  assert.equal(checks.typecheck, "build");
+});
+
+test(".gitが見つからないときは、渡されたフォルダのpackage.jsonだけを読む", () => {
+  const root = project({
+    "package.json": JSON.stringify({ devDependencies: { jest: "^29.0.0" } }),
+    "packages/ui/package.json": JSON.stringify({ dependencies: { "@mui/material": "^7.1.0" } }),
+    "packages/ui/src/App.tsx": "export const App = () => null;\n",
+  });
+  assert.deepEqual(survey(path.join(root, "packages/ui")).checks.unitTest, []);
+});
+
+test("見本とテストのファイルは、createThemeを呼んでいてもテーマのファイルに数えない", () => {
+  const theme = "import { createTheme } from '@mui/material/styles';\nexport const theme = createTheme({ shape: { borderRadius: 4 } });\n";
+  const root = project({
+    "src/theme.ts": theme,
+    "src/Button.stories.tsx": theme,
+    "src/Button.spec.tsx": theme,
+    "src/Button.test.tsx": theme,
+    "src/__tests__/setup.tsx": theme,
+  });
+  assert.deepEqual(survey(root).themes, ["src/theme.ts"]);
+});
+
 test("画面の幅での切り替えは、sxやGridの幅ごとの値でも見つける", () => {
   const theme = "import { createTheme } from '@mui/material/styles';\nexport const theme = createTheme({});\n";
   const touch = (files) => survey(project({ "src/theme/index.ts": theme, ...files })).touch;

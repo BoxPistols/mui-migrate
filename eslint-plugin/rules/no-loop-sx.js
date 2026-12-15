@@ -1,6 +1,6 @@
 // .map() / .flatMap() のコールバック内にある sx を検知する。件数ぶんスタイル計算が走るため styled にする。
 // 自動修正は engine の変換をそのまま使う（CLI の convert と同じ結果になる）。
-import { engineFor, tokensFor, useVarsFor, dynamicPropsFor, serverComponentsFor, englishFor, TOKENS_SCHEMA } from "../lib/engine.js";
+import { engineFor, tokensFor, useVarsFor, dynamicPropsFor, styledTargetsFor, serverComponentsFor, englishFor, TOKENS_SCHEMA } from "../lib/engine.js";
 
 const LOOP_METHODS = new Set(["map", "flatMap"]);
 
@@ -31,6 +31,8 @@ export default {
           // true: 繰り返しの変数などで変わる値も直す（条件で切り替わる値は props と variants、文字列の値は CSS 変数）。既定は false
           dynamicProps: { type: "boolean" },
           serverComponents: { type: "boolean" },
+          // MUI以外の部品のうち、classNameを受け取ると確かめたものの名前。書いた名前だけstyledに移す
+          styledTargets: { type: "array", items: { type: "string" } },
           tokens: TOKENS_SCHEMA,
         },
         additionalProperties: false,
@@ -67,6 +69,7 @@ export default {
           placement: option.placement ?? "bottom",
           tokens: tokensFor(cwd, option.tokens),
           dynamicProps: dynamicPropsFor(cwd, option.dynamicProps),
+          styledTargets: styledTargetsFor(cwd, option.styledTargets),
           serverComponents: serverComponentsFor(cwd, option.serverComponents, context.filename ?? context.getFilename()),
           dedupe: true,
           // .jsx / .js には型の指定（as typeof ...）を書けない

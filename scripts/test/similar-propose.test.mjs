@@ -20,10 +20,16 @@ test("自作のBoxは、HTMLの要素の変換に使うMUIのBoxと名前を分�
   const r = proposeShared(engine, [
     group("li", '{ display: "flex", gap: 1 }', null),
     group("Box", "{ m: 1, p: 2 }", { from: "../ui/Box", imported: "Box" }),
-  ]);
+  ], { styledTargets: ["Box"] });
   assert.match(r.code, /import \{ Box as UiBox \} from "\.\.\/ui\/Box";/);
   assert.match(r.code, /styled\(UiBox\)/);
   assert.doesNotMatch(r.code, /import Box from "@mui\/material\/Box"/); // HTMLの要素はstyled('li')になり、MUIのBoxは使わない
+});
+
+test("MUI以外の部品の組は、設定のstyledTargetsに名前が無ければ案にしない", () => {
+  const groups = [group("Box", "{ m: 1, p: 2 }", { from: "../ui/Box", imported: "Box" })];
+  const r = proposeShared(engine, groups);
+  assert.deepEqual([r.code, r.items, r.skipped.length], ["", [], 1]);
 });
 
 test("名前を変えるのは定義だけで、CSSの値の文字は変えない。$で始まる名前も扱える", () => {

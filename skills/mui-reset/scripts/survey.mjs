@@ -12,7 +12,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
-const SKIP_DIRS = new Set(["node_modules", "dist", "build", "out", "coverage", ".next", ".git", "storybook-static", ".turbo", ".cache"]);
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", "out", "coverage", ".next", ".git", ".claude", "storybook-static", ".turbo", ".cache", "__testfixtures__", "__fixtures__", "__mocks__"]);
 const SOURCE = /\.(tsx?|jsx?|mjs|cjs)$/;
 
 // 寸法: 入れたときに、部品の大きさや位置がどれだけ変わるか。提案はこの小さい順に出す
@@ -124,17 +124,34 @@ function muiVersion(root) {
 }
 
 // 確かめる手段。見た目の検査が無いプロジェクトでは、寸法の変わるレシピを勧めない
+// モノレポでは、Storybookやテストの道具がリポジトリの直下にあることが多い。渡されたフォルダから、.gitのあるフォルダまで上へたどって見る
+function checkDirs(root) {
+  const dirs = [path.resolve(root)];
+  for (let i = 0; i < 6; i++) {
+    const dir = dirs.at(-1);
+    if (fs.existsSync(path.join(dir, ".git"))) return dirs;
+    if (path.dirname(dir) === dir) break;
+    dirs.push(path.dirname(dir));
+  }
+  // .gitが見つからなければ、渡されたフォルダだけを見る
+  return [dirs[0]];
+}
+
 function checks(root) {
   let scripts = {};
   let deps = {};
-  try {
-    const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-    scripts = pkg.scripts ?? {};
-    deps = { ...pkg.dependencies, ...pkg.devDependencies };
-  } catch {}
+  const dirs = checkDirs(root);
+  // 近いフォルダの指定を優先する
+  for (const dir of [...dirs].reverse()) {
+    try {
+      const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
+      scripts = { ...scripts, ...pkg.scripts };
+      deps = { ...deps, ...pkg.dependencies, ...pkg.devDependencies };
+    } catch {}
+  }
   const script = (re) => Object.keys(scripts).find((k) => re.test(k) || re.test(scripts[k])) ?? null;
   return {
-    storybook: fs.existsSync(path.join(root, ".storybook")) ? (script(/build-storybook|storybook build/) ?? "(.storybookあり。組み立てのscriptは見つからない)") : null,
+    storybook: dirs.some((dir) => fs.existsSync(path.join(dir, ".storybook"))) ? (script(/build-storybook|storybook build/) ?? "(.storybookあり。組み立てのscriptは見つからない)") : null,
     visualTest: ["@playwright/test", "playwright", "chromatic", "reg-suit", "storycap", "loki", "@storybook/test-runner"].filter((d) => deps[d]),
     unitTest: ["vitest", "jest"].filter((d) => deps[d]),
     typecheck: script(/tsc\b/) ?? (deps.typescript ? "npx tsc --noEmit" : null),
@@ -166,7 +183,9 @@ export function survey(root, srcDir) {
   // テーマを作っているファイル。createThemeを呼ぶか、ThemeOptionsを書いているもの
   // themeというフォルダに分けて置いた設定（typography.tsなど）も、テーマの側として数える
   const inThemeDir = (rel) => rel.split(path.sep).slice(0, -1).some((d) => /^themes?$/i.test(d));
-  const themes = files.filter((f) => /\b(createTheme|extendTheme|experimental_extendTheme)\s*\(/.test(f.text) || /:\s*ThemeOptions\b/.test(f.text) || /\bComponents<[^>]*Theme/.test(f.text) || inThemeDir(f.rel));
+  // 見本とテストはcreateThemeを呼ぶことが多いが、プロダクトのテーマを決めている場所ではない
+  const isExample = (rel) => /\.(stories|spec|test)\./.test(rel) || rel.split(path.sep).includes("__tests__");
+  const themes = files.filter((f) => !isExample(f.rel)).filter((f) => /\b(createTheme|extendTheme|experimental_extendTheme)\s*\(/.test(f.text) || /:\s*ThemeOptions\b/.test(f.text) || /\bComponents<[^>]*Theme/.test(f.text) || inThemeDir(f.rel));
   const themeSet = new Set(themes.map((f) => f.rel));
   const screens = usesMui.filter((f) => !themeSet.has(f.rel));
 

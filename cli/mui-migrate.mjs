@@ -59,6 +59,7 @@ const opts = {
   tokens: config.tokens,
   dedupe: true,
   dynamicProps: flags.has("--props") || config.dynamicProps === true,
+  styledTargets: Array.isArray(config.styledTargets) ? config.styledTargets : [],
 };
 
 // engine の文言のうち、--props で移した値の知らせと、--props で移せるかもしれない「残した理由」
@@ -317,6 +318,7 @@ else {
     "",
     t("後ろに`--lang en`を付けると、この表示とconvertの結果を英語にします。`--version`でバージョンを表示します。", "Append --lang en to print this help and the convert output in English. --version prints the version."),
     t("既にあるコードを書き換えるのは、`convert --write`だけです。auditは、詳細を`.claude/tmp/sx-audit.json`に書きます。", "Only convert --write rewrites existing code. audit writes its details to `.claude/tmp/sx-audit.json`."),
+    t("調べる対象から外すフォルダ: node_modules、dist、build、out、coverage、.next、.git、.claude、storybook-static、.turbo、.cache、__testfixtures__、__fixtures__、__mocks__。", "Folders that are never scanned: node_modules, dist, build, out, coverage, .next, .git, .claude, storybook-static, .turbo, .cache, __testfixtures__, __fixtures__, __mocks__."),
     "https://github.com/BoxPistols/mui-migrate#cli",
   ].join("\n");
   (known ? console.log : console.error)(out);

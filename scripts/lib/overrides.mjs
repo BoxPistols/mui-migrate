@@ -100,6 +100,17 @@ export function findOverrides(ts, src, file = "file.tsx") {
     return null;
   };
 
+  // このファイルの直下で定義した名前。自分の部品のクラスの一覧（const classes = { … }）への指定は、ほかの部品への指定ではない
+  const ownNames = new Set();
+  for (const st of sf.statements) {
+    if (st.kind === K.VariableStatement) for (const d of st.declarationList.declarations) if (d.name.kind === K.Identifier) ownNames.add(d.name.text);
+  }
+  const rootName = (expr) => {
+    let e = expr;
+    while (e.expression) e = e.expression;
+    return e.kind === K.Identifier ? e.text : "";
+  };
+
   const visit = (node) => {
     if (node.kind === K.Identifier && THEME_NAMES.has(node.text)) inTheme = true;
     const literal = node.kind === K.StringLiteral || node.kind === K.NoSubstitutionTemplateLiteral || node.kind === K.TemplateHead || node.kind === K.TemplateMiddle || node.kind === K.TemplateTail;
@@ -121,7 +132,7 @@ export function findOverrides(ts, src, file = "file.tsx") {
             for (const m of seg.text.matchAll(DOUBLED)) add(start + seg.offset + m.index, "doubled", m[0]);
             for (const m of seg.text.matchAll(REACH)) add(start + seg.offset + m.index, "reach", `.${m[1]}`);
             const last = seg.offset + seg.text.length === text.length;
-            if (expr && last && REACH_BEFORE_EXPR.test(seg.text) && /classes\b/i.test(expr.getText(sf))) add(start + text.length, "reach", `.\${${expr.getText(sf)}}`);
+            if (expr && last && REACH_BEFORE_EXPR.test(seg.text) && /classes\b/i.test(expr.getText(sf)) && !ownNames.has(rootName(expr))) add(start + text.length, "reach", `.\${${expr.getText(sf)}}`);
           }
         }
       }
