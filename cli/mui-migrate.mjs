@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // mui-migrate: sx の監査と変換。書き込みは --write を付けたときだけ行う（既定はドライラン）。
 //   mui-migrate audit [dir]                       sx の箇所を優先度付きで一覧にする
-//   mui-migrate convert <file...> [--write]       変換結果を差分で表示する。--write でファイルを書き換える
+//   mui-migrate convert <file|dir...> [--write]   変換結果を差分で表示する。--write でファイルを書き換える
 //   mui-migrate check [--staged | --range <ref>]  変更した行だけを検査する（pre-commit / CI 用）
 //   mui-migrate init                              対象のプロジェクトに設定を作り、残りの手順を表示する
 //   mui-migrate upgrade-check [dir]               MUIをv9へ上げるときに書き換えが要る箇所を種類ごとに数える（scripts/upgrade-check.mjs）
@@ -93,22 +93,78 @@ function prettierBin() {
   return fs.existsSync(p) ? p : null;
 }
 
-function convert(files) {
+// gitで戻せないファイル（追跡されていない、変更やステージがコミットされていない）を返す。gitの管理下でなければnull
+function unrevertable(files) {
+  const top = spawnSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" });
+  if (top.status !== 0) return null;
+  const tracked = new Set(spawnSync("git", ["ls-files", "-z", "--", ...files], { encoding: "utf8" }).stdout.split("\0").filter(Boolean).map((f) => path.resolve(f)));
+  const changed = new Set(spawnSync("git", ["status", "--porcelain=v1", "-z", "--untracked-files=all", "--", ...files], { encoding: "utf8" }).stdout.split("\0").filter(Boolean).map((e) => path.resolve(top.stdout.trim(), e.slice(3))));
+  return files.filter((f) => !tracked.has(path.resolve(f)) || changed.has(path.resolve(f)));
+}
+
+// 渡された場所をファイルの一覧にする。フォルダは、auditと同じ決まり（scripts/lib/ignore.mjsのフォルダを外す。見本は設定のstoriesのときだけ）で
+// 中を集め、sxを書いているファイルだけを残す。渡したフォルダ自身は外すフォルダの名前でも読む（auditと同じ）
+async function convertTargets(paths) {
+  const missing = paths.filter((p) => !fs.existsSync(p));
+  if (missing.length) {
+    console.error(missing.map((p) => t(`見つかりません: ${p}`, `Not found: ${p}`)).join("\n"));
+    process.exit(1);
+  }
+  const dirs = paths.filter((p) => fs.statSync(p).isDirectory());
+  if (!dirs.length) return { files: paths, dirs };
+  const { walk, isTarget } = await import("../scripts/lib/audit.mjs");
+  const stories = flags.has("--stories") || config.stories === true;
+  const files = [];
+  for (const p of paths) {
+    if (!dirs.includes(p)) { files.push(p); continue; }
+    const found = walk(p, [], (f) => isTarget(f, { stories })).filter((f) => /\bsx\s*=/.test(fs.readFileSync(f, "utf8"))).sort();
+    if (!found.length) console.log(t(`sxのあるファイルは見つかりませんでした: ${p}`, `No files with sx were found in ${p}`));
+    files.push(...found);
+  }
+  if (files.length) console.log(t(`sxのあるファイル${files.length}個を変換します`, `Converting ${files.length} files that have sx`) + "\n");
+  return { files, dirs };
+}
+
+async function convert(paths) {
   if (flags.has("--json")) { console.error(t("--json は audit だけで使えます", "--json works only with audit")); process.exit(1); }
-  if (!files.length) {
+  if (!paths.length) {
     console.error(t(
-      "変換するファイルを指定してください（フォルダは渡せません）。sxのあるファイルは`mui-migrate audit`の表で分かります。\n--allは、ループの外のsxもstyledに移す指定です（全ファイルの意味ではありません）",
-      "Specify the files to convert (a folder is not accepted). `mui-migrate audit` lists the files that have sx.\n--all also moves sx outside loops to styled; it does not mean every file",
+      "変換するファイルかフォルダを指定してください（例: mui-migrate convert src）。sxのあるファイルは`mui-migrate audit`の表で分かります。\n--allは、ループの外のsxもstyledに移す指定です（全ファイルの意味ではありません）",
+      "Specify the files or folders to convert (for example: mui-migrate convert src). `mui-migrate audit` lists the files that have sx.\n--all also moves sx outside loops to styled; it does not mean every file",
     ));
     process.exit(1);
   }
+  const { files, dirs } = await convertTargets(paths);
   const write = flags.has("--write");
+  // フォルダをまとめて書き換えるときは、gitで元に戻せるファイルだけを対象にする。1つでも戻せないものがあれば1つも書かない
+  if (write && dirs.length && files.length) {
+    const blocked = unrevertable(files);
+    if (blocked === null) {
+      console.error(t("フォルダを渡して--writeで書き込むのは、gitの管理下だけです（書き換えを元に戻せるように）。1つも書き込んでいません。ファイルを1つずつ渡すと書き込めます", "Writing a folder with --write works only inside a git repository, so the changes can be reverted. Nothing was written. Pass files one by one to write them"));
+      process.exit(1);
+    }
+    if (blocked.length) {
+      console.error([
+        t("次のファイルは、gitに追跡されていないか、コミットしていない変更があるので、書き換えると元に戻せません。1つも書き込んでいません。コミットしてから実行してください:", "These files are untracked or have uncommitted changes, so a rewrite could not be reverted. Nothing was written. Commit them first:"),
+        ...blocked.map((f) => `  ${f}`),
+      ].join("\n"));
+      process.exit(1);
+    }
+  }
   const prettier = write && !flags.has("--no-format") ? prettierBin() : null;
   let changed = 0;
+  const failed = [];
   for (const file of files) {
-    const src = fs.readFileSync(file, "utf8");
-    // .jsx / .js には型の指定（as typeof ...）を書けない
-    const r = engineOf().migrate(src, { ...opts, serverComponents: serverComponentsFor(projectDir(), config, file), typescript: /\.[cm]?tsx?$/.test(file) });
+    let src;
+    let r;
+    try {
+      src = fs.readFileSync(file, "utf8");
+      // .jsx / .js には型の指定（as typeof ...）を書けない
+      r = engineOf().migrate(src, { ...opts, serverComponents: serverComponentsFor(projectDir(), config, file), typescript: /\.[cm]?tsx?$/.test(file) });
+    } catch (e) {
+      failed.push([file, e.code ?? e.message]);
+      continue;
+    }
     if (!r.changed) {
       console.log(`${file}: ${t("変換する箇所がありません", "nothing to convert")}`);
       // 変換しなかった理由が同じなら1行にまとめる（サーバーコンポーネントのファイルでは全部の箇所が同じ理由になる）
@@ -174,6 +230,11 @@ function convert(files) {
     console.log("");
   }
   if (!write && changed) console.log(t("ファイルは変更していません。内容を確認したら --write を付けて実行してください。", "No files were changed. Review the output, then run again with --write."));
+  // 変換できなかったファイルがあっても、ほかのファイルは変換する（書き込みの前に読めないことが分かるので、そのファイルは変わらない）
+  if (failed.length) {
+    for (const [f, why] of failed) console.error(t(`変換できなかったファイル: ${f}（${why}）`, `Could not convert: ${f} (${why})`));
+    process.exitCode = 1;
+  }
 }
 
 function ruleLineEn(id) {
@@ -290,7 +351,7 @@ const delegate = (script) => {
 
 if (cmd === "audit") delegate("audit.mjs");
 else if (cmd === "similar") delegate("similar.mjs");
-else if (cmd === "convert") convert(positional);
+else if (cmd === "convert") await convert(positional);
 else if (cmd === "check") delegate("check-changes.mjs");
 else if (cmd === "init") init();
 else if (cmd === "modernize") delegate("modernize.mjs");
@@ -304,7 +365,7 @@ else {
     ["init", "設定を作り、ESLintとコミット前の検査の足し方を表示する", "Create the settings file and print how to add ESLint and a pre-commit check"],
     ["modernize [--out <file>] [--list]", "MUIの既定の見た目を直すテーマのファイルを作る", "Create a theme file that resets MUI's default look"],
     ["audit [dir] [--json] [--stories]", "sxの箇所を優先度つきで一覧にし、テーマを打ち消す書き方を数える", "List every sx with a priority and count styles that override the theme by force"],
-    ["convert <file...> [--write] [--all] [--props]", "変換を差分で表示する。--writeで書き込む", "Show the conversion as a diff; --write rewrites the files"],
+    ["convert <file|dir...> [--write] [--all] [--props]", "変換を差分で表示する。--writeで書き込む", "Show the conversion as a diff; --write rewrites the files"],
     ["check [--staged | --range <ref>]", "変更した行だけを検査する", "Check only the changed lines"],
     ["similar [dir] [--propose [--out <file>]]", "2つ以上のファイルにある同じ指定を、共通の部品の候補に出す", "List styles repeated across files as shared component candidates"],
     ["upgrade-check [dir] [--files] [--json]", "MUIをv9へ上げるときに書き換えが要る箇所を数える", "Count what needs changing to upgrade MUI to v9"],
@@ -318,6 +379,7 @@ else {
     "",
     t("後ろに`--lang en`を付けると、この表示とconvertの結果を英語にします。`--version`でバージョンを表示します。", "Append --lang en to print this help and the convert output in English. --version prints the version."),
     t("既にあるコードを書き換えるのは、`convert --write`だけです。auditは、詳細を`.claude/tmp/sx-audit.json`に書きます。", "Only convert --write rewrites existing code. audit writes its details to `.claude/tmp/sx-audit.json`."),
+    t("convertにフォルダを渡すと、auditと同じ決まりでsxのあるファイルを集めます。フォルダと--writeを組み合わせたときは、どのファイルもgitに追跡されていてコミットしていない変更が無いときだけ書き込み、1つでも当たれば1つも書きません。読めないファイルがあっても、ほかのファイルは変換し、終了コードを1にします。", "convert accepts folders and collects the files with sx by the same rules as audit. With a folder and --write, it writes only when every file is tracked by git and has no uncommitted changes; otherwise it writes nothing. If a file cannot be read, the other files are still converted and the exit code is 1."),
     t("調べる対象から外すフォルダ: node_modules、dist、build、out、coverage、.next、.git、.claude、storybook-static、.turbo、.cache、__testfixtures__、__fixtures__、__mocks__。", "Folders that are never scanned: node_modules, dist, build, out, coverage, .next, .git, .claude, storybook-static, .turbo, .cache, __testfixtures__, __fixtures__, __mocks__."),
     "https://github.com/BoxPistols/mui-migrate#cli",
   ].join("\n");

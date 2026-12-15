@@ -3,8 +3,7 @@ import { styled } from '@mui/material/styles';
 
 // コメントが変換後も残ることを確かめる
 export const Legend = ({ items }: { items: string[] }) => (
-  <LegendStack
-  >
+  <LegendStack>
     {items.map((i) => (
       <LegendItemContainer key={i}>
         {i}
