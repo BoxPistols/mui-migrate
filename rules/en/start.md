@@ -68,7 +68,7 @@ npx github:BoxPistols/mui-migrate audit src
 To keep using it, add the Release file to your project. This installs the CLI and the ESLint plugin together.
 
 ```bash
-npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.3.1/mui-migrate-0.3.1.tgz
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.4.0/mui-migrate-0.4.0.tgz
 ```
 
 The CLI reads code with the `typescript` (5 or 6) installed in the target project. If there is none, or its version is not supported, it uses the bundled `typescript`.
