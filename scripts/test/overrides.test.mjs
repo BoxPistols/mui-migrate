@@ -250,6 +250,7 @@ test("テストの入力と出力の見本のフォルダ（__testfixtures__な�
 test("mui-resetの調べるスクリプトは、同じフォルダを外す", async () => {
   const { IGNORE_DIRS } = await import("../lib/ignore.mjs");
   const text = fs.readFileSync(path.join(ROOT, "skills/mui-reset/scripts/survey.mjs"), "utf8");
-  const own = JSON.parse(text.match(/const SKIP_DIRS = new Set\((\[[^\]]*\])\)/)[1]);
-  assert.deepEqual(own, [...IGNORE_DIRS]);
+  const m = text.match(/const SKIP_DIRS = new Set\((\[[^\]]*\])\)/);
+  assert.ok(m, "survey.mjsのSKIP_DIRSの書き方が変わりました。このテストの読み方も合わせてください");
+  assert.deepEqual(JSON.parse(m[1]), [...IGNORE_DIRS]);
 });
