@@ -609,9 +609,10 @@
     const nest = (group) => group.path.reduceRight((inner, key) => [[key, { nested: inner }]], group.entries);
     const items = variants.map((v) => {
       const style = v.groups.flatMap(nest);
-      return `    {\n      props: { ${v.name}: ${v.when} },\n      style: {\n${render(style, 4)}\n      },\n    },`;
+      const [i2, i3] = [INDENT.repeat(2), INDENT.repeat(3)];
+      return `${i2}{\n${i3}props: { ${v.name}: ${v.when} },\n${i3}style: {\n${render(style, 4)}\n${i3}},\n${i2}},`;
     });
-    return `  variants: [\n${items.join("\n")}\n  ],`;
+    return `${INDENT}variants: [\n${items.join("\n")}\n${INDENT}],`;
   }
 
   // 式を元のテキストのまま出す。sx の引数名（t など）は theme に置き換える
@@ -1022,8 +1023,20 @@
     return out;
   }
 
+  // 足す定義の字下げの単位。analyzeの入口で、変換するファイルの字下げに合わせる（Prettierの無いプロジェクトでも書き方がそろうように）
+  let INDENT = "  ";
+  // ファイルで最初に字下げしている行の字下げを単位にする。コメントの「 * 」の行は数えない。見つからなければ2文字
+  function detectIndent(source) {
+    for (const line of source.split("\n")) {
+      const m = line.match(/^(\t+| +)(\S)/);
+      if (!m || m[2] === "*") continue;
+      return m[1][0] === "\t" ? "\t" : " ".repeat(Math.min(m[1].length, 8));
+    }
+    return "  ";
+  }
+
   function render(entries, indent) {
-    const pad = "  ".repeat(indent);
+    const pad = INDENT.repeat(indent);
     return entries
       .map(([k, v, c]) => {
         const lead = c && c.lead.length ? c.lead.map((l) => `${pad}${l}`).join("\n") + "\n" : "";
@@ -1038,6 +1051,7 @@
   // ---- 解析 ---------------------------------------------------------------
 
   function analyze(source, opts = {}) {
+    INDENT = detectIndent(source);
     opts = { useVars: true, ...opts };
     const sf = parse(source);
     const allowed = topLevelNames(sf);
@@ -1196,6 +1210,15 @@
     };
 
     site.attrRange = { start: attr.getFullStart(), end: attr.getEnd() };
+    // sxを外して属性が1つも残らないときに詰める、最後の属性から閉じの記号（> か />）までの空白
+    {
+      const attrs = opening.attributes;
+      const selfClosing = ts.isJsxSelfClosingElement(opening);
+      const close = opening.getEnd() - (selfClosing ? 2 : 1);
+      if (/^\s+$/.test(sf.text.slice(attrs.getEnd(), close)) || attrs.getEnd() === close) {
+        site.closeGap = { start: attrs.getEnd(), end: close, text: selfClosing ? " " : "", count: attrs.properties.length };
+      }
+    }
     site.tagRanges = [{ start: opening.tagName.getStart(sf), end: opening.tagName.getEnd() }];
     if (ts.isJsxOpeningElement(opening)) {
       const closing = opening.parent.closingElement;
@@ -1406,6 +1429,9 @@
         for (const r of site.tagRanges) edits.push({ ...r, text: use });
         edits.push({ ...site.attrRange, text: site.dynamic ? dynamicAttrs(site, use).map((a) => site.attrLead + a).join("") : "" });
         if (site.dropComponentAttr) edits.push({ ...site.dropComponentAttr, text: "" });
+        // 外した属性で開きタグが空になったら、名前の直後に閉じの記号を詰める（行だけの > を残さない）
+        const removed = 1 + (site.dropComponentAttr ? 1 : 0);
+        if (site.closeGap && !site.dynamic && removed === site.closeGap.count && site.closeGap.end > site.closeGap.start) edits.push({ start: site.closeGap.start, end: site.closeGap.end, text: site.closeGap.text });
         // 中身が同じ定義は、解析の時点で同じ名前になっている。定義は1つだけ書く（名前だけ同じで中身が違うなら、両方書いて重なりを型の検査で見せる）
         if (use === name && !defs.some((d) => d.name === name && d.text === definitionText(site, name))) defs.push({ name, text: definitionText(site, name), at: null });
         if (!sameDefs.has(body)) sameDefs.set(body, name);
