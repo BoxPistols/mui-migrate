@@ -38,7 +38,14 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
 
   // サーバーコンポーネントでは styled() を呼べない。そのまま styled にすると組み立てが止まるので、先に分ける形を案内する
   const server = serverComponentsFor(projectDir(), cfg, file) && !hasUseClient(fs.readFileSync(file, "utf8"));
+  // sxの始まりの行が変わっていない既存のループ内sxは、中の値を変えただけなので止めない。
+  // 止めると、頼まれた変更のついでに要素ごとstyledへ書き換えることになり、依頼の範囲を超える
+  const editedExisting = [];
   for (const s of audit.sites) {
+    if (s.loopDepth > 0 && overlaps(s, changed) && !inChanged(s.line, changed)) {
+      editedExisting.push(s);
+      continue;
+    }
     if (s.loopDepth > 0 && overlaps(s, changed)) {
       const detail = server
         ? t(
@@ -62,7 +69,7 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
 
   const legacyHigh = audit.sites.filter((s) => s.loopDepth > 0 && !overlaps(s, changed));
   violations.sort((a, b) => a.line - b.line);
-  return { file, changedAll: changed.all, violations, legacyHigh, lintAvailable: lint.available, lintError: lint.error };
+  return { file, changedAll: changed.all, violations, legacyHigh, editedExisting, lintAvailable: lint.available, lintError: lint.error };
 }
 
 // 違反ごとに、当たる解説とMUI公式のページを1行添える（直す側が理由を知らずに直さないように）

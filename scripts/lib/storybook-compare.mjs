@@ -15,18 +15,39 @@ const TYPES = {
 };
 
 // 対象のプロジェクトのPlaywrightを使う（mui-migrateはPlaywrightを同梱しない）
-export async function loadPlaywright(projectDir) {
-  for (const name of ["playwright", "@playwright/test", "playwright-core"]) {
-    try {
-      const file = createRequire(path.join(projectDir, "package.json")).resolve(name);
-      const mod = await import(pathToFileURL(file).href);
-      const chromium = mod.chromium ?? mod.default?.chromium;
-      if (chromium) return chromium;
-    } catch {
-      // 次の名前を試す
+// Playwrightを探す場所。--playwrightで渡した場所、プロジェクト、実行した場所、比べるbuildのある場所の順。
+// 実行した場所にだけPlaywrightがあるとは限らない（buildを置いた別のプロジェクトにある、など）ので、buildの側からも上へたどる
+export function playwrightDirs({ explicit, projectDir, cwd = process.cwd(), builds = [] }) {
+  if (explicit) return [path.resolve(explicit)];
+  const dirs = [projectDir, cwd];
+  for (const b of builds) {
+    let d = path.resolve(b);
+    while (true) {
+      dirs.push(d);
+      const up = path.dirname(d);
+      if (up === d) break;
+      d = up;
     }
   }
-  throw new Error(t("Playwrightが見つかりません。対象のプロジェクトでnpm install -D playwrightとnpx playwright install chromiumを実行してください", "Playwright was not found. Run npm install -D playwright and npx playwright install chromium in this project"));
+  return [...new Set(dirs.filter(Boolean).map((d) => path.resolve(d)))];
+}
+
+export async function loadPlaywright(dirs) {
+  for (const dir of [].concat(dirs)) {
+    // パッケージのフォルダそのもの（node_modules/playwright）を渡されたときは、そのまま読む
+    const own = fs.existsSync(path.join(dir, "package.json")) && /^(playwright|@playwright\/test|playwright-core)$/.test(JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8")).name ?? "");
+    for (const name of own ? [dir] : ["playwright", "@playwright/test", "playwright-core"]) {
+      try {
+        const file = createRequire(path.join(own ? path.dirname(dir) : dir, "package.json")).resolve(name);
+        const mod = await import(pathToFileURL(file).href);
+        const chromium = mod.chromium ?? mod.default?.chromium;
+        if (chromium) return chromium;
+      } catch {
+        // 次の名前を試す
+      }
+    }
+  }
+  throw new Error(t("Playwrightが見つかりません。対象のプロジェクトでnpm install -D playwrightとnpx playwright install chromiumを実行するか、--playwright <Playwrightのあるプロジェクトのフォルダ>で場所を渡してください", "Playwright was not found. Run npm install -D playwright and npx playwright install chromium in this project, or pass --playwright <a project folder that has Playwright>"));
 }
 
 // index.json（Storybook 7以降）からストーリーのidを読む。Docsのページは比べない

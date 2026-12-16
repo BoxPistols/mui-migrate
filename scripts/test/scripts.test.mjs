@@ -94,6 +94,28 @@ test("編集後のフックは変更行の違反を exit 2 で差し戻す", () 
   assert.match(w.stdout, /additionalContext/);
 });
 
+test("既存のループ内sxの値を変えただけなら差し戻さず、範囲外なら残して報告するよう伝える", () => {
+  const dir = makeRepo();
+  const rel = "src/components/TaskList.tsx";
+  const f = path.join(dir, rel);
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("py: 1.5,", "py: 2,"));
+  const r = hook(dir, rel);
+  assert.equal(r.status, 0, r.stderr);
+  assert.doesNotMatch(r.stderr, /loop-sx/);
+  assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /13行目 <ListItem>.*依頼の範囲の外なら/s);
+  assert.equal(check(dir).status, 0);
+});
+
+test("既存のループの中に新しく足したsxは、これまでどおり差し戻す", () => {
+  const dir = makeRepo();
+  const rel = "src/components/TaskList.tsx";
+  const f = path.join(dir, rel);
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("{t.name}</Typography>\n", "{t.name}</Typography>\n            <Box sx={{ p: 1 }} />\n"));
+  const r = hook(dir, rel);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /TaskList\.tsx:22 \[loop-sx\]/);
+});
+
 test("集中移行の状態: sync → next → set。ループ内 sx が残るファイルは確認済みにできない", () => {
   const dir = makeRepo();
   assert.equal(migration(dir, "sync").status, 0);
