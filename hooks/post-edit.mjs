@@ -55,9 +55,18 @@ if (cfg.mode === "touched" && result.legacyHigh.length > 0) {
   }
 }
 
+// 既存のループ内sxの値を変えただけのときは止めず、依頼の範囲を守るよう伝える
+const editedNote = (result.editedExisting ?? []).length
+  ? [
+      `[sx] 既存の繰り返し描画のsx（${result.editedExisting.map((s) => `${s.line}行目 <${s.element}>`).join("、")}）の中を変更しました。`,
+      "依頼の範囲の外なら、styledへ書き換えずにこのまま残す。作業の報告で、この要素はstyledに移せることを一言伝える。",
+    ].join("\n")
+  : "";
+
 if (result.violations.length === 0) {
-  if (legacyNote) {
-    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: legacyNote } }));
+  const note = [editedNote, legacyNote].filter(Boolean).join("\n");
+  if (note) {
+    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: note } }));
   }
   process.exit(0);
 }
@@ -69,7 +78,10 @@ if (cfg.mode === "warn") {
     `[sx] 変更した行に ${result.violations.length} 件の指摘があります（検知のみのモード）。`,
     body,
     "このモードでは直さない。作業の報告の最後に、件数と /mui-migrate:sx-fix で直せることをユーザーに一言伝える。",
-  ].join("\n");
+    editedNote,
+  ]
+    .filter(Boolean)
+    .join("\n");
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: note } }));
   process.exit(0);
 }
@@ -80,6 +92,7 @@ console.error(
     body,
     "直し方: 繰り返し描画の sx は sx-to-styled、直書きの値は theme-token-mapping に従う。",
     "テーマに合う値が無いときは新しい値を作らず、ユーザーに確認する。変更していない行は直さない。",
+    editedNote,
     legacyNote,
   ]
     .filter(Boolean)

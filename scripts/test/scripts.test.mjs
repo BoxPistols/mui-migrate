@@ -94,6 +94,88 @@ test("編集後のフックは変更行の違反を exit 2 で差し戻す", () 
   assert.match(w.stdout, /additionalContext/);
 });
 
+test("既存のループ内sxの値を変えただけなら差し戻さず、範囲外なら残して報告するよう伝える", () => {
+  const dir = makeRepo();
+  const rel = "src/components/TaskList.tsx";
+  const f = path.join(dir, rel);
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("py: 1.5,", "py: 2,"));
+  const r = hook(dir, rel);
+  assert.equal(r.status, 0, r.stderr);
+  assert.doesNotMatch(r.stderr, /loop-sx/);
+  assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /13行目 <ListItem>.*依頼の範囲の外なら/s);
+  assert.equal(check(dir).status, 0);
+});
+
+test("既存のループの中に新しく足したsxは、これまでどおり差し戻す", () => {
+  const dir = makeRepo();
+  const rel = "src/components/TaskList.tsx";
+  const f = path.join(dir, rel);
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("{t.name}</Typography>\n", "{t.name}</Typography>\n            <Box sx={{ p: 1 }} />\n"));
+  const r = hook(dir, rel);
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /TaskList\.tsx:22 \[loop-sx\]/);
+});
+
+// 1行で書いた既存のループ内sx（21行目の<Typography>）を変えたとき。フック・--staged・--rangeで同じ結果になること
+const LINE21 = "<Typography sx={{ flex: 1, fontWeight: 'medium' }}>{t.name}</Typography>";
+function judgeAll(dir, rel) {
+  const hookResult = hook(dir, rel);
+  run("git", ["add", "-A"], dir);
+  const stagedResult = check(dir, "--staged");
+  run("git", ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "edit"], dir);
+  const rangeResult = check(dir, "--range", "HEAD~1");
+  return [hookResult, stagedResult, rangeResult];
+}
+
+for (const [name, after] of [
+  ["値を変えた", "<Typography sx={{ flex: 1, fontWeight: 'bold' }}>{t.name}</Typography>"],
+  ["同じ行の別の部分だけを変えた", "<Typography sx={{ flex: 1, fontWeight: 'medium' }}>{t.id}</Typography>"],
+]) {
+  test(`1行で書いた既存のループ内sxで、${name}だけなら差し戻さない（フック・--staged・--range）`, () => {
+    const dir = makeRepo();
+    const rel = "src/components/TaskList.tsx";
+    const f = path.join(dir, rel);
+    fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(LINE21, after));
+    const [h, st, rg] = judgeAll(dir, rel);
+    assert.equal(h.status, 0, h.stderr);
+    assert.match(JSON.parse(h.stdout).hookSpecificOutput.additionalContext, /21行目 <Typography>/);
+    assert.equal(st.status, 0, st.stderr);
+    assert.equal(rg.status, 0, rg.stderr);
+  });
+}
+
+test("既存のループ内sxと同じ行に新しく足したsxは、新しいほうだけを差し戻す（フック・--staged・--range）", () => {
+  const dir = makeRepo();
+  const rel = "src/components/TaskList.tsx";
+  const f = path.join(dir, rel);
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(LINE21, `${LINE21}<Box sx={{ p: 1 }} />`));
+  for (const r of judgeAll(dir, rel)) {
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /TaskList\.tsx:21 \[loop-sx\] 繰り返し描画される <Box>/);
+    assert.doesNotMatch(r.stderr, /\[loop-sx\] 繰り返し描画される <Typography>/);
+  }
+});
+
+// 既存のループ内sxの隣の行に、同じ要素を新しく足す。変わっていない隣の要素を、足した要素の相手に選ばないこと
+const NEW_TYPO = "<Typography sx={{ p: 1 }}>x</Typography>";
+for (const [name, edit, line] of [
+  ["次の行に足す", (src) => src.replace(LINE21, `${LINE21}\n            ${NEW_TYPO}`), 22],
+  ["前の行に足す", (src) => src.replace(LINE21, `${NEW_TYPO}\n            ${LINE21}`), 21],
+  ["離れた2か所を同時に変える", (src) => src.replace(LINE21, LINE21.replace("'medium'", "'bold'")).replace("color: '#fff' }}\n            />", `color: '#fff' }}\n            />\n            ${NEW_TYPO}`), 26],
+]) {
+  test(`既存のループ内sxの隣に同じ要素を足したら、足したほうを差し戻す: ${name}（フック・--staged・--range）`, () => {
+    const dir = makeRepo();
+    const rel = "src/components/TaskList.tsx";
+    const f = path.join(dir, rel);
+    fs.writeFileSync(f, edit(fs.readFileSync(f, "utf8")));
+    for (const r of judgeAll(dir, rel)) {
+      assert.notEqual(r.status, 0);
+      const flagged = [...r.stderr.matchAll(/TaskList\.tsx:(\d+) \[loop-sx\]/g)].map((m) => Number(m[1]));
+      assert.deepEqual(flagged, [line], r.stderr);
+    }
+  });
+}
+
 test("集中移行の状態: sync → next → set。ループ内 sx が残るファイルは確認済みにできない", () => {
   const dir = makeRepo();
   assert.equal(migration(dir, "sync").status, 0);
