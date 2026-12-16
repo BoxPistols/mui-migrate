@@ -116,6 +116,46 @@ test("既存のループの中に新しく足したsxは、これまでどおり
   assert.match(r.stderr, /TaskList\.tsx:22 \[loop-sx\]/);
 });
 
+// 1行で書いた既存のループ内sx（21行目の<Typography>）を変えたとき。フック・--staged・--rangeで同じ結果になること
+const LINE21 = "<Typography sx={{ flex: 1, fontWeight: 'medium' }}>{t.name}</Typography>";
+function judgeAll(dir, rel) {
+  const hookResult = hook(dir, rel);
+  run("git", ["add", "-A"], dir);
+  const stagedResult = check(dir, "--staged");
+  run("git", ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "edit"], dir);
+  const rangeResult = check(dir, "--range", "HEAD~1");
+  return [hookResult, stagedResult, rangeResult];
+}
+
+for (const [name, after] of [
+  ["値を変えた", "<Typography sx={{ flex: 1, fontWeight: 'bold' }}>{t.name}</Typography>"],
+  ["同じ行の別の部分だけを変えた", "<Typography sx={{ flex: 1, fontWeight: 'medium' }}>{t.id}</Typography>"],
+]) {
+  test(`1行で書いた既存のループ内sxで、${name}だけなら差し戻さない（フック・--staged・--range）`, () => {
+    const dir = makeRepo();
+    const rel = "src/components/TaskList.tsx";
+    const f = path.join(dir, rel);
+    fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(LINE21, after));
+    const [h, st, rg] = judgeAll(dir, rel);
+    assert.equal(h.status, 0, h.stderr);
+    assert.match(JSON.parse(h.stdout).hookSpecificOutput.additionalContext, /21行目 <Typography>/);
+    assert.equal(st.status, 0, st.stderr);
+    assert.equal(rg.status, 0, rg.stderr);
+  });
+}
+
+test("既存のループ内sxと同じ行に新しく足したsxは、新しいほうだけを差し戻す（フック・--staged・--range）", () => {
+  const dir = makeRepo();
+  const rel = "src/components/TaskList.tsx";
+  const f = path.join(dir, rel);
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(LINE21, `${LINE21}<Box sx={{ p: 1 }} />`));
+  for (const r of judgeAll(dir, rel)) {
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /TaskList\.tsx:21 \[loop-sx\] 繰り返し描画される <Box>/);
+    assert.doesNotMatch(r.stderr, /\[loop-sx\] 繰り返し描画される <Typography>/);
+  }
+});
+
 test("集中移行の状態: sync → next → set。ループ内 sx が残るファイルは確認済みにできない", () => {
   const dir = makeRepo();
   assert.equal(migration(dir, "sync").status, 0);

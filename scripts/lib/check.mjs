@@ -7,12 +7,42 @@ import { EN, t } from "./lang.mjs";
 import { fileURLToPath } from "node:url";
 
 const RULES_EN_DIR = fileURLToPath(new URL("../../rules/en/", import.meta.url));
-import { changedLines, inChanged } from "./diff.mjs";
+import { changedLines, inChanged, previousSource } from "./diff.mjs";
 import { lintFile } from "./lint.mjs";
 import { loadRules, ruleForViolation, ruleLine } from "../../rules/rules.mjs";
 
 const overlaps = (site, changed) =>
   changed.all || changed.ranges.some(([a, b]) => site.line <= b && site.endLine >= a);
+const touches = (site, [a, b]) => site.line <= b && site.endLine >= a;
+
+// 変更したループ内sxのうち、変更の前にもあったもの（中の値やまわりを変えただけ）を返す。
+// かたまりごとに、前と後で同じ要素のループ内sxを突き合わせ、前に無い数ぶんを新しく足したものとする。
+// 同じ要素が並ぶときは、sxの行の文字が前と同じものを先に既存とみなす
+function existingLoopSites(file, changed, sites) {
+  if (changed.all || !changed.hunks) return new Set();
+  const prev = previousSource(changed);
+  if (prev == null) return new Set();
+  let before;
+  try {
+    before = auditSource(file, prev).sites.filter((s) => s.loopDepth > 0);
+  } catch {
+    return new Set();
+  }
+  const prevLines = prev.split("\n");
+  const nowLines = fs.readFileSync(file, "utf8").split("\n");
+  const text = (lines, s) => (lines[s.line - 1] ?? "").trim();
+  const used = new Set();
+  const existing = new Set();
+  for (const s of sites) {
+    const hunks = changed.hunks.filter((h) => touches(s, h.new));
+    const candidates = before.filter((o) => !used.has(o) && o.element === s.element && hunks.some((h) => touches(o, h.old)));
+    const match = candidates.find((o) => text(prevLines, o) === text(nowLines, s)) ?? candidates[0];
+    if (!match) continue;
+    used.add(match);
+    existing.add(s);
+  }
+  return existing;
+}
 
 export function checkFile(file, cfg, { staged = false, range = null } = {}) {
   // sxの検査は.tsxと.jsxだけ（設定のstoriesがtrueなら見本も）。テーマを打ち消す書き方は.tsと見本でも見る
@@ -38,15 +68,13 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
 
   // サーバーコンポーネントでは styled() を呼べない。そのまま styled にすると組み立てが止まるので、先に分ける形を案内する
   const server = serverComponentsFor(projectDir(), cfg, file) && !hasUseClient(fs.readFileSync(file, "utf8"));
-  // sxの始まりの行が変わっていない既存のループ内sxは、中の値を変えただけなので止めない。
+  // 変更の前からあったループ内sxは、中の値やまわりを変えただけなので止めない。
   // 止めると、頼まれた変更のついでに要素ごとstyledへ書き換えることになり、依頼の範囲を超える
-  const editedExisting = [];
-  for (const s of audit.sites) {
-    if (s.loopDepth > 0 && overlaps(s, changed) && !inChanged(s.line, changed)) {
-      editedExisting.push(s);
-      continue;
-    }
-    if (s.loopDepth > 0 && overlaps(s, changed)) {
+  const touched = audit.sites.filter((s) => s.loopDepth > 0 && overlaps(s, changed));
+  const existing = existingLoopSites(file, changed, touched);
+  const editedExisting = touched.filter((s) => existing.has(s));
+  for (const s of touched) {
+    if (!existing.has(s)) {
       const detail = server
         ? t(
             `繰り返し描画される <${s.element}> に sx があります。このファイルには 'use client' が無く、サーバーコンポーネントでは styled を呼べません。繰り返す部分を 'use client' のファイルの部品に分けてから styled にしてください`,
@@ -57,7 +85,8 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
     }
   }
 
-  const linted = lint.available ? lint.messages.filter((m) => inChanged(m.line, changed)) : [];
+  // ループ内sxは上で前と後を突き合わせて判定したので、ESLintのno-loop-sx（変更した行にあるだけで指摘する）は使わない
+  const linted = lint.available ? lint.messages.filter((m) => inChanged(m.line, changed) && !/(^|\/)no-loop-sx$/.test(m.ruleId ?? "")) : [];
   for (const m of linted) violations.push({ line: m.line, kind: m.ruleId, detail: m.message });
   // リンターが使えないとき、またはプロジェクトの ESLint に mui-migrate のルールが入っていないときも直書きを見逃さないように、
   // 監査の直書き検知で補う。リンターが同じ行の同じ値をすでに指摘していれば足さない
