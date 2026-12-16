@@ -117,6 +117,40 @@ for (const sx of ["(theme: any) => ({ px: 0.5, ...theme.mixins.gutters, pr: 6 })
   });
 }
 
+test("refで残した要素も、raw[]とkeyCountはrefの無いときと同じに集める", () => {
+  const el = (ref) => `import Box from '@mui/material/Box';\nexport function TaskList({ r }: any) {\n  return <Box${ref} sx={{ width: '13px', color: '#123456' }} />;\n}\n`;
+  const withRef = engine.analyze(el(" ref={r}"), { typescript: true }).sites[0];
+  const without = engine.analyze(el(""), { typescript: true }).sites[0];
+  assert.equal(withRef.status, "skip");
+  assert.equal(without.raw.length, 2);
+  for (const k of ["line", "endLine", "tag", "loopDepth", "keyCount", "raw"]) assert.deepEqual(withRef[k], without[k], k);
+});
+
+test("プロパティ名やJSXの属性名と同じ名前の、元から使っていない定数は残す", () => {
+  const src = "import Box from '@mui/material/Box';\nconst px = 123;\nconst p = 4;\nexport function TaskList({ t }: any) {\n  return <Box sx={{ px: 1 }} p={t.p}>a</Box>;\n}\n";
+  const out = convert(src).code;
+  assert.match(out, /const px = 123;/);
+  assert.match(out, /const p = 4;/);
+});
+
+test("省略記法で使っている定数は、参照として数えて残す", () => {
+  const out = convert(twoTitles("const fontSize = 14;\nconst LEAD_SX = { fontSize: 13, mb: 2 } as const;\nexport const keep = { fontSize };", "LEAD_SX")).code;
+  assert.match(out, /const fontSize = 14;/);
+  assert.doesNotMatch(out, /LEAD_SX/);
+});
+
+test("初期値に副作用がありうる定数は、書き写さずに残す", () => {
+  const out = convert(twoTitles("let n = 0;\nconst LEAD_SX = { opacity: n++ } as const;\nexport const after = n;", "LEAD_SX")).code;
+  assert.match(out, /const LEAD_SX = \{ opacity: n\+\+ \} as const;/);
+  assert.equal(out.match(/n\+\+/g).length, 1);
+});
+
+test("文字・数・真偽値・null・配列・constの参照とスプレッド・satisfiesだけの定数は消す", () => {
+  const out = convert(twoTitles("const EDGE_SX = { mt: 1 } as const;\nconst BASE_SX = { ...EDGE_SX, fontFamily: 'serif', zIndex: -1, mx: [1, 2], fontStyle: null } satisfies object;\nconst LEAD_SX = { ...BASE_SX, mb: 2 } as const;", "LEAD_SX")).code;
+  assert.doesNotMatch(out, /EDGE_SX|BASE_SX|LEAD_SX/);
+  assert.match(out, /fontFamily: 'serif'/);
+});
+
 test("TypeScriptのファイルでrefを渡す要素は、理由を出して残す", () => {
   const src = `import Box from '@mui/material/Box';
 import { useRef } from 'react';

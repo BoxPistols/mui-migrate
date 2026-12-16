@@ -336,7 +336,7 @@
       sf, opts, allowed, renameFrom, imports: importNames(sf), localRefs: new Set(),
       // "fallback" は CSS 変数のテーマでもそうでないテーマでも動き、型の追加の設定も要らない（MUI の部品自身が使う書き方）
       pal: opts.useVars === "fallback" ? "(theme.vars || theme).palette" : opts.useVars ? "theme.vars.palette" : "theme.palette",
-      errors: [], warnings: [], raw: [], replaced: [], usesTheme: false,
+      errors: [], warnings: [], raw: [], replaced: [], usesTheme: false, inlined: new Set(),
       // opts.dynamicProps: ループの変数などで変わる値を、props と variants、CSS 変数に移す（既定では移さず、変換しない理由として知らせる）
       dyn: opts.dynamicProps ? { props: [], vars: [], variants: [], moved: [], attrNames: new Set() } : null,
       selectorKeys: [],
@@ -801,7 +801,8 @@
         // styled はスプレッドの中身を CSS として読む。sx の書き方（bgcolor、pt、boxShadow: 24 など）のままでは効かないので、
         // 中身が分かる定数は、sx と同じ解釈で定義の中に書き写す
         const spread = (ctx.spreadDepth || 0) < 4 ? constObject(prop.expression, ctx.sf) : null;
-        if (spread) {
+        if (spread && pureInit(spread)) {
+          if (ts.isIdentifier(rootOf(prop.expression))) ctx.inlined.add(rootOf(prop.expression).text);
           ctx.spreadDepth = (ctx.spreadDepth || 0) + 1;
           const inner = convObject(spread, ctx);
           ctx.spreadDepth -= 1;
@@ -1119,6 +1120,27 @@
   }
 
   // 式が、同じファイルの直下の const に入れたオブジェクトのリテラルを指していれば、それを返す（style、styles.card の形）
+  // 初期値が、評価しても何も起きない形か。文字・数・真偽値・null、それだけで出来たオブジェクトと配列、
+  // ほかの定数の参照とスプレッド、as const・satisfies・括弧。これ以外（呼び出し、n++、代入、getterのありうる.の参照など）は残す
+  function pureInit(n) {
+    while (ts.isParenthesizedExpression(n) || ts.isAsExpression(n) || (ts.isSatisfiesExpression && ts.isSatisfiesExpression(n))) n = n.expression;
+    if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isNumericLiteral(n) || ts.isIdentifier(n)) return true;
+    const k = n.kind;
+    if (k === ts.SyntaxKind.TrueKeyword || k === ts.SyntaxKind.FalseKeyword || k === ts.SyntaxKind.NullKeyword) return true;
+    if (ts.isPrefixUnaryExpression(n)) return (n.operator === ts.SyntaxKind.MinusToken || n.operator === ts.SyntaxKind.PlusToken) && ts.isNumericLiteral(n.operand);
+    if (ts.isArrayLiteralExpression(n)) return n.elements.every((e) => (ts.isSpreadElement(e) ? ts.isIdentifier(e.expression) : pureInit(e)));
+    if (ts.isObjectLiteralExpression(n)) {
+      return n.properties.every((p) => {
+        if (ts.isSpreadAssignment(p)) return ts.isIdentifier(p.expression);
+        if (ts.isShorthandPropertyAssignment(p)) return true;
+        if (!ts.isPropertyAssignment(p) || ts.isComputedPropertyName(p.name)) return false;
+        return pureInit(p.initializer);
+      });
+    }
+    return false;
+  }
+  const rootOf = (n) => (ts.isPropertyAccessExpression(n) ? rootOf(n.expression) : n);
+
   function constObject(expr, sf) {
     const unwrap = (n) => {
       while (n && (ts.isParenthesizedExpression(n) || ts.isAsExpression(n) || (ts.isSatisfiesExpression && ts.isSatisfiesExpression(n)))) n = n.expression;
@@ -1293,12 +1315,9 @@
       site.reasons.push(`<${tag}>はMUI以外の部品です（${origin}で定義）。styledは指定をclassNameで渡すので、classNameを受け取らない部品では指定が届かなくなります。受け取る部品なら、設定のstyledTargetsに名前を書くと移します`);
       return site;
     }
-    // styled()で作った要素のrefの型は元の部品と違い、React 18の型ではRefObject<T | null>を受け取らないことがある
-    if (opts.typescript !== false && opening.attributes.properties.some((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "ref")) {
-      site.status = "skip";
-      site.reasons.push(REF_REASON);
-      return site;
-    }
+    // styled()で作った要素のrefの型は元の部品と違い、React 18の型ではRefObject<T | null>を受け取らないことがある。
+    // raw[]などはほかの要素と同じに集めてから残す（直書きの検知が使う）
+    const hasRef = opts.typescript !== false && opening.attributes.properties.some((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "ref");
     const init = attr.initializer;
     if (!init || !ts.isJsxExpression(init) || !init.expression) {
       site.status = "skip";
@@ -1374,6 +1393,7 @@
     site.outerTheme = Boolean(ctx.outerTheme);
     site.raw = ctx.raw;
     site.localRefs = [...ctx.localRefs];
+    site.inlined = [...ctx.inlined];
     const split = dupAcrossSpread(flatten(converted));
     if (split) ctx.errors.push(SPREAD_DUP_REASON(split));
     site.body = render(flatten(converted), 1);
@@ -1428,6 +1448,7 @@
     if (runsAtLoad(attr)) site.hostStart = hostStatementStart(attr, sf);
     site.nameHints = nameHints(attr, opening, element, sf);
 
+    if (hasRef) ctx.errors.push(REF_REASON);
     site.errors = ctx.errors;
     site.replaced = ctx.replaced;
     site.warnings.push(...ctx.warnings);
@@ -1599,33 +1620,49 @@
         removals.push({ start: nb.getStart(sf), end: nb.getEnd(), text: `{ ${keep.map((e) => e.getText(sf)).join(", ")} }` });
       }
     }
-    // スプレッドの中身を書き写して参照が0になった、ファイル直下のconstを消す。変換の前から使っていないもの、
-    // exportしているもの、初期値に関数の呼び出しを含むもの（呼び出しに副作用があるかもしれない）は残す
-    const before = {};
-    const countBefore = (n) => {
-      if (ts.isIdentifier(n)) before[n.text] = (before[n.text] || 0) + 1;
-      ts.forEachChild(n, countBefore);
+    // スプレッドの中身を書き写した定数と、それを消したことで使われなくなった定数を消す。数えるのは本当の参照だけ
+    // （プロパティ名・JSXの属性名・.の右側・宣言の名前は数えない。省略記法の{ px }は数える）。
+    // exportしているもの、初期値が副作用の無い形でないもの（pureInit）は残す
+    const isRef = (n) => {
+      const p = n.parent;
+      if (!p) return true;
+      if ((ts.isPropertyAssignment(p) || ts.isPropertyAccessExpression(p) || ts.isJsxAttribute(p) || ts.isMethodDeclaration(p) || ts.isPropertySignature(p)) && p.name === n) return false;
+      if ((ts.isVariableDeclaration(p) || ts.isFunctionDeclaration(p) || ts.isParameter(p) || ts.isBindingElement(p) || ts.isImportSpecifier(p) || ts.isImportClause(p)) && p.name === n) return false;
+      if (ts.isQualifiedName(p) && p.right === n) return false;
+      return true;
     };
-    countBefore(parse(source));
-    const calls = (n) => ts.isCallExpression(n) || ts.isNewExpression(n) || ts.isTaggedTemplateExpression(n) || !!ts.forEachChild(n, calls);
-    // 消した定数だけが使っていた定数も参照が0になるので、消すものが無くなるまで繰り返す
+    const refs = {};
+    const countRefs = (n) => {
+      if (ts.isIdentifier(n) && isRef(n)) refs[n.text] = (refs[n.text] || 0) + 1;
+      ts.forEachChild(n, countRefs);
+    };
+    countRefs(sf);
+    const candidates = new Set(all.flatMap((s) => s.site.inlined || []));
+    const constDecl = new Map();
+    for (const st of sf.statements) {
+      if (!ts.isVariableStatement(st) || !(st.declarationList.flags & ts.NodeFlags.Const)) continue;
+      if (st.modifiers && st.modifiers.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+      const decls = st.declarationList.declarations;
+      if (decls.length !== 1 || !ts.isIdentifier(decls[0].name) || !decls[0].initializer) continue;
+      constDecl.set(decls[0].name.text, st);
+    }
     const removedConsts = new Set();
     for (let again = true; again; ) {
       again = false;
-      for (const st of sf.statements) {
-        if (removedConsts.has(st) || !ts.isVariableStatement(st) || !(st.declarationList.flags & ts.NodeFlags.Const)) continue;
-        if (st.modifiers && st.modifiers.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
-        const decls = st.declarationList.declarations;
-        if (decls.length !== 1 || !ts.isIdentifier(decls[0].name) || !decls[0].initializer) continue;
-        const name = decls[0].name.text;
-        if ((before[name] || 0) < 2 || counts[name] !== 1 || calls(decls[0].initializer)) continue;
+      for (const name of [...candidates]) {
+        const st = constDecl.get(name);
+        if (!st || removedConsts.has(st) || refs[name] || !pureInit(st.declarationList.declarations[0].initializer)) continue;
         removedConsts.add(st);
         again = true;
+        // 消した定数の中で参照していた名前は、参照が1つ減り、消す候補になる
         const uncount = (n) => {
-          if (ts.isIdentifier(n)) counts[n.text]--;
+          if (ts.isIdentifier(n) && isRef(n)) {
+            refs[n.text]--;
+            candidates.add(n.text);
+          }
           ts.forEachChild(n, uncount);
         };
-        uncount(decls[0].initializer);
+        uncount(st.declarationList.declarations[0].initializer);
         removals.push(constRange(st, code));
       }
     }
