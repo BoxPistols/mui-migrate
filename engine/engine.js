@@ -801,7 +801,14 @@
         // styled はスプレッドの中身を CSS として読む。sx の書き方（bgcolor、pt、boxShadow: 24 など）のままでは効かないので、
         // 中身が分かる定数は、sx と同じ解釈で定義の中に書き写す
         const spread = (ctx.spreadDepth || 0) < 4 ? constObject(prop.expression, ctx.sf) : null;
-        if (spread && pureInit(spread)) {
+        // 書き写すと評価の回数が変わり、値がずれるもの（n++、代入など）は、書き写さずにsxごと残す。
+        // styledの中に...のまま出すと、sxの書き方の値（mbなど）が効かなくなるので、その形にもしない
+        if (spread && changesState(spread)) {
+          ctx.errors.push(`${prop.expression.getText(ctx.sf)}の初期値に、評価するたびに値が変わる式（++、--、代入など）があります。中身を書き写すと評価の回数が変わるので、残しました`);
+          continue;
+        }
+        if (spread) {
+          // 書き写した定数は、使われなくなったら消す候補にする（消すかは、初期値がpureInitの形かで決める）
           if (ts.isIdentifier(rootOf(prop.expression))) ctx.inlined.add(rootOf(prop.expression).text);
           ctx.spreadDepth = (ctx.spreadDepth || 0) + 1;
           const inner = convObject(spread, ctx);
@@ -1138,6 +1145,13 @@
       });
     }
     return false;
+  }
+  // 評価すると状態を変える式（++、--、代入、delete、await、yield）を含むか
+  function changesState(n) {
+    if ((ts.isPostfixUnaryExpression(n) || ts.isPrefixUnaryExpression(n)) && (n.operator === ts.SyntaxKind.PlusPlusToken || n.operator === ts.SyntaxKind.MinusMinusToken)) return true;
+    if (ts.isBinaryExpression(n) && n.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && n.operatorToken.kind <= ts.SyntaxKind.LastAssignment) return true;
+    if (ts.isDeleteExpression(n) || ts.isAwaitExpression(n) || ts.isYieldExpression(n)) return true;
+    return !!ts.forEachChild(n, changesState);
   }
   const rootOf = (n) => (ts.isPropertyAccessExpression(n) ? rootOf(n.expression) : n);
 

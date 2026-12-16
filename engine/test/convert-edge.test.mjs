@@ -139,11 +139,38 @@ test("省略記法で使っている定数は、参照として数えて残す",
   assert.doesNotMatch(out, /LEAD_SX/);
 });
 
-test("初期値に副作用がありうる定数は、書き写さずに残す", () => {
-  const out = convert(twoTitles("let n = 0;\nconst LEAD_SX = { opacity: n++ } as const;\nexport const after = n;", "LEAD_SX")).code;
-  assert.match(out, /const LEAD_SX = \{ opacity: n\+\+ \} as const;/);
-  assert.equal(out.match(/n\+\+/g).length, 1);
+test("評価の回数で値が変わる初期値（n++）の定数をスプレッドしたsxは、理由を出して残す", () => {
+  const src = twoTitles("let n = 0;\nconst LEAD_SX = { opacity: n++ } as const;\nexport const after = n;", "LEAD_SX");
+  const sites = engine.analyze(src, { typescript: true }).sites;
+  assert.ok(sites.every((s) => s.status === "skip"));
+  assert.match(sites[0].reasons.join(), /LEAD_SX/);
+  assert.equal(convert(src).code, src);
 });
+
+// 呼び出しや.・[]の参照を含む定数は、mainと同じく書き写す。定数は消さない
+const withHelpers = (init) => `import Box from '@mui/material/Box';
+function pick(v: string) { return v; }
+const fonts = { main: 'serif' } as const;
+const S = ${init} as const;
+export function TaskList() {
+  return <Box sx={{ ...S, mt: 1 }}>a</Box>;
+}
+`;
+// colorは、パレットの色名かを決められない値だとmainでも残すので、パレットと関係の無いfontFamilyで確かめる
+for (const init of ["{ mb: 2, fontFamily: pick('serif') }", "{ mb: 2, fontFamily: fonts.main }", "{ mb: 2, fontFamily: fonts['main'] }"]) {
+  test(`呼び出しや参照を含む定数も書き写し、定数は残す: ${init}`, () => {
+    const out = convert(withHelpers(init)).code;
+    assert.match(out, /marginBottom: theme\.spacing\(2\)/);
+    assert.doesNotMatch(out, /\.\.\.S\b/);
+    assert.match(out, /const S = /);
+  });
+  test(`呼び出しや参照を含む定数を書き写しても、描いた結果が変わらない: ${init}`, { skip: !installed && "visual-test/node_modulesがありません" }, () => {
+    const src = withHelpers(init);
+    const before = renderedCss(src);
+    assert.match(before, /margin-bottom:16px/);
+    assert.equal(renderedCss(convert(src).code), before);
+  });
+}
 
 test("文字・数・真偽値・null・配列・constの参照とスプレッド・satisfiesだけの定数は消す", () => {
   const out = convert(twoTitles("const EDGE_SX = { mt: 1 } as const;\nconst BASE_SX = { ...EDGE_SX, fontFamily: 'serif', zIndex: -1, mx: [1, 2], fontStyle: null } satisfies object;\nconst LEAD_SX = { ...BASE_SX, mb: 2 } as const;", "LEAD_SX")).code;
