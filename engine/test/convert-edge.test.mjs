@@ -79,6 +79,44 @@ for (const sx of ["{ px: 0.5, pr: 6 }", "{ px: 1, p: 2, pr: 6 }", "{ pr: 6, px: 
   });
 }
 
+test("空行をはさんだ上のコメントは残し、すぐ上のコメントだけを定数と一緒に消す", () => {
+  const decl = "// タスク一覧の部品\n\n// ---- 画面の部品 ----\n\n// 題の余白\nconst LEAD_SX = { mb: 2 } as const;\nconst KEEP = 1; // 前の行の注\n// 説明の余白\nconst NOTE_SX = { mt: 1 } as const;\nexport const keep = KEEP;";
+  const src = twoTitles(decl, "LEAD_SX").replace("<Typography sx={{ ...LEAD_SX, mt: 2 }}>b</Typography>", "<Typography sx={{ ...NOTE_SX, mt: 2 }}>b</Typography>");
+  const out = convert(src).code;
+  assert.match(out, /\/\/ タスク一覧の部品\n\n\/\/ ---- 画面の部品 ----\n\nconst KEEP = 1; \/\/ 前の行の注\nexport const keep/);
+  assert.doesNotMatch(out, /題の余白|説明の余白|LEAD_SX|NOTE_SX/);
+});
+
+test("消した定数だけが使っていた定数も、続けて消す", () => {
+  const out = convert(twoTitles("const BASE_SX = { fontSize: 14 } as const;\nconst LEAD_SX = { ...BASE_SX, mb: 2 } as const;", "LEAD_SX")).code;
+  assert.doesNotMatch(out, /BASE_SX|LEAD_SX/);
+  assert.match(out, /fontSize: 14/);
+});
+
+test("展開できないスプレッドの前と後に同じキーがあるsxは、理由を出して残す", () => {
+  const src = "import Box from '@mui/material/Box';\nexport function TaskList() {\n  return <Box sx={(theme: any) => ({ px: 0.5, ...theme.mixins.gutters, pr: 6 })}>a</Box>;\n}\n";
+  const site = engine.analyze(src, { typescript: true }).sites[0];
+  assert.equal(site.status, "skip");
+  assert.match(site.reasons.join(), /paddingRight/);
+});
+
+const gutters = (sx) => `import Box from '@mui/material/Box';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+const gutterTheme = createTheme({ mixins: { gutters: { paddingLeft: '40px', paddingRight: '40px' } } } as any);
+export function TaskList() {
+  return <ThemeProvider theme={gutterTheme}><Box sx={${sx}}>a</Box></ThemeProvider>;
+}
+`;
+// mixinsの値は文字で書く。数で書くと、sxは余白の段（×8）として読み、styledはpxとして読むので、スプレッドの扱いとは別の差が出る
+for (const sx of ["(theme: any) => ({ px: 0.5, ...theme.mixins.gutters, pr: 6 })", "(theme: any) => ({ px: 0.5, ...theme.mixins.gutters, mt: 6 })"]) {
+  test(`paddingRightを持つmixinsをはさんでも、描いた結果が変わらない: ${sx}`, { skip: !installed && "visual-test/node_modulesがありません" }, () => {
+    const src = gutters(sx);
+    const before = renderedCss(src);
+    assert.match(before, /padding/);
+    assert.equal(renderedCss(convert(src).code), before);
+  });
+}
+
 test("TypeScriptのファイルでrefを渡す要素は、理由を出して残す", () => {
   const src = `import Box from '@mui/material/Box';
 import { useRef } from 'react';

@@ -1057,6 +1057,28 @@
     return out;
   }
 
+  // 展開できないスプレッドをはさんで同じキーが2回出る組を探す。sxではスプレッドの中身しだいで勝つ値が変わり、
+  // 1つにまとめると結果が変わることがある。まとめずに2つ書くと型の検査が通らない（TS1117）ので、変換しない
+  function dupAcrossSpread(entries) {
+    const seen = new Map();
+    let spreads = 0;
+    for (const [k, v] of entries) {
+      if (k === "...") {
+        spreads++;
+        continue;
+      }
+      if (typeof v === "object") {
+        const inner = dupAcrossSpread(v.nested);
+        if (inner) return inner;
+        continue;
+      }
+      if (seen.has(k) && seen.get(k) < spreads) return k;
+      if (!seen.has(k)) seen.set(k, spreads);
+    }
+    return null;
+  }
+  const SPREAD_DUP_REASON = (k) => `${k}が、展開できないスプレッドの前と後の両方に出ます。スプレッドの中身しだいで勝つ値が変わるので、残しました`;
+
   function render(entries, indent) {
     const pad = INDENT.repeat(indent);
     return mergeDuplicates(entries)
@@ -1352,6 +1374,8 @@
     site.outerTheme = Boolean(ctx.outerTheme);
     site.raw = ctx.raw;
     site.localRefs = [...ctx.localRefs];
+    const split = dupAcrossSpread(flatten(converted));
+    if (split) ctx.errors.push(SPREAD_DUP_REASON(split));
     site.body = render(flatten(converted), 1);
     if (ctx.dyn && (ctx.dyn.props.length || ctx.dyn.vars.length)) {
       const d = ctx.dyn;
@@ -1584,14 +1608,26 @@
     };
     countBefore(parse(source));
     const calls = (n) => ts.isCallExpression(n) || ts.isNewExpression(n) || ts.isTaggedTemplateExpression(n) || !!ts.forEachChild(n, calls);
-    for (const st of sf.statements) {
-      if (!ts.isVariableStatement(st) || !(st.declarationList.flags & ts.NodeFlags.Const)) continue;
-      if (st.modifiers && st.modifiers.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
-      const decls = st.declarationList.declarations;
-      if (decls.length !== 1 || !ts.isIdentifier(decls[0].name) || !decls[0].initializer) continue;
-      const name = decls[0].name.text;
-      if ((before[name] || 0) < 2 || counts[name] !== 1 || calls(decls[0].initializer)) continue;
-      removals.push({ start: st.getFullStart(), end: st.getEnd(), text: "" });
+    // 消した定数だけが使っていた定数も参照が0になるので、消すものが無くなるまで繰り返す
+    const removedConsts = new Set();
+    for (let again = true; again; ) {
+      again = false;
+      for (const st of sf.statements) {
+        if (removedConsts.has(st) || !ts.isVariableStatement(st) || !(st.declarationList.flags & ts.NodeFlags.Const)) continue;
+        if (st.modifiers && st.modifiers.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+        const decls = st.declarationList.declarations;
+        if (decls.length !== 1 || !ts.isIdentifier(decls[0].name) || !decls[0].initializer) continue;
+        const name = decls[0].name.text;
+        if ((before[name] || 0) < 2 || counts[name] !== 1 || calls(decls[0].initializer)) continue;
+        removedConsts.add(st);
+        again = true;
+        const uncount = (n) => {
+          if (ts.isIdentifier(n)) counts[n.text]--;
+          ts.forEachChild(n, uncount);
+        };
+        uncount(decls[0].initializer);
+        removals.push(constRange(st, code));
+      }
     }
     // 先頭の import を丸ごと外すと改行だけが残るので、その改行も外す
     for (const e of removals) {
@@ -1602,6 +1638,27 @@
 
     const after = parse(code);
     return { code, changed: true, notice, skipped, syntaxErrors: after.parseDiagnostics ? after.parseDiagnostics.length : 0 };
+  }
+
+  // 定数を消す範囲。すぐ上に空行なしで続くコメントだけを一緒に消し、空行をはさんだ上のコメント（区切りやファイルの説明）は残す
+  function constRange(st, code) {
+    const sf = st.getSourceFile();
+    let start = st.getStart(sf);
+    const comments = ts.getLeadingCommentRanges(code, st.getFullStart()) || [];
+    for (let i = comments.length - 1; i >= 0; i--) {
+      const gap = code.slice(comments[i].end, start);
+      if (!/^[ \t]*\r?\n[ \t]*$/.test(gap)) break;
+      // 前の行の末尾に書いたコメントは、前の文のものなので残す
+      const lineStart = code.lastIndexOf("\n", comments[i].pos - 1) + 1;
+      if (code.slice(lineStart, comments[i].pos).trim()) break;
+      start = comments[i].pos;
+    }
+    while (start > 0 && code[start - 1] !== "\n") start--;
+    let end = st.getEnd();
+    end += /^[ \t]*\r?\n/.exec(code.slice(end))?.[0].length ?? 0;
+    // 上と下が両方空行なら、空行を1つにする
+    if (/\n\r?\n$/.test(code.slice(0, start)) && /^\r?\n/.test(code.slice(end))) end += /^\r?\n/.exec(code.slice(end))[0].length;
+    return { start, end, text: "" };
   }
 
   // ---- sx のまま値を直す ----------------------------------------------------

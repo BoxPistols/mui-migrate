@@ -19,6 +19,7 @@ const ENGINE_MESSAGES_EN = [
   [/^<(.+)> は HTML 要素なので sx が効いていません。削除するか MUI の要素に直してください$/, (m) => `<${m[1]}> is an HTML element, so sx has no effect. Remove it or use an MUI component`],
   [/^<(.+)>はMUI以外の部品です（(.+)で定義）。styledは指定をclassNameで渡すので、classNameを受け取らない部品では指定が届かなくなります。受け取る部品なら、設定のstyledTargetsに名前を書くと移します$/, (m) => `<${m[1]}> is not an MUI component (defined in ${m[2] === "このファイル" ? "this file" : m[2]}). styled passes styles through className, so they are lost on a component that does not accept className. If it does, list its name in the styledTargets setting to convert it`],
   [/^refを渡しています。styledにした要素はrefの型が元の部品と違い、型の検査が通らなくなることがあるので残しました（React 18の型ではRefObject<T \| null>を受け取らないなど）$/, () => "The element receives a ref. A styled element can have a different ref type from the original component, which can break type checking, so it was kept (for example, React 18 types do not accept RefObject<T | null>)"],
+  [/^(.+)が、展開できないスプレッドの前と後の両方に出ます。スプレッドの中身しだいで勝つ値が変わるので、残しました$/, (m) => `${m[1]} appears both before and after a spread that cannot be expanded. Which value wins depends on what the spread contains, so it was kept`],
   [/^sx の値を読み取れません$/, () => "Cannot read the sx value"],
   [/^引数を分割代入している関数（\(\{ palette \}\) => \.\.\.）は自動では変換しません$/, () => "Functions that destructure their argument (({ palette }) => ...) are not converted automatically"],
   [/^本体がブロックの関数は自動では変換しません$/, () => "Functions with a block body are not converted automatically"],
