@@ -69,7 +69,7 @@ npx github:BoxPistols/mui-migrate audit src
 続けて使うときは、リリースのファイルをプロジェクトに入れます。CLIとESLintのプラグインが一緒に入ります。
 
 ```bash
-npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.4.2/mui-migrate-0.4.2.tgz
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.4.3/mui-migrate-0.4.3.tgz
 ```
 
 CLIは、対象のプロジェクトに入っている`typescript`（5か6）でコードを読みます。入っていないときや対応していないときは、同梱の`typescript`を使います。
