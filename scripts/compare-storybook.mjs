@@ -25,8 +25,6 @@ for (const dir of [before, after]) {
   }
 }
 const root = projectDir();
-// 既定の出力はOSの一時フォルダ。対象のプロジェクトに追跡していないファイルを残さない
-const outDir = path.resolve(valueOf("--out") ?? fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-storybook-compare-")));
 const workers = Number(valueOf("--workers") ?? 4);
 if (!Number.isInteger(workers) || workers < 1) {
   console.error(t("--workersには1以上の整数を指定してください", "--workers needs an integer of 1 or more"));
@@ -40,6 +38,9 @@ try {
   console.error(e.message);
   process.exit(2);
 }
+// 既定の出力はOSの一時フォルダ。対象のプロジェクトに追跡していないファイルを残さない。
+// 引数とPlaywrightの確認が済んでから作る（途中で止まったときに空のフォルダを残さない）
+const outDir = path.resolve(valueOf("--out") ?? fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-storybook-compare-")));
 const result = await compareStorybooks({
   chromium, before, after, outDir, only: valueOf("--only"), workers,
   onProgress: (done, all) => { if (process.stderr.isTTY) process.stderr.write(t(`\r撮影${done}/${all}`, `\rShooting ${done}/${all}`)); },

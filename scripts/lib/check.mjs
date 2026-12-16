@@ -13,29 +13,54 @@ import { loadRules, ruleForViolation, ruleLine } from "../../rules/rules.mjs";
 
 const overlaps = (site, changed) =>
   changed.all || changed.ranges.some(([a, b]) => site.line <= b && site.endLine >= a);
-const touches = (site, [a, b]) => site.line <= b && site.endLine >= a;
 
 // 変更したループ内sxのうち、変更の前にもあったもの（中の値やまわりを変えただけ）を返す。
-// かたまりごとに、前と後で同じ要素のループ内sxを突き合わせ、前に無い数ぶんを新しく足したものとする。
-// 同じ要素が並ぶときは、sxの行の文字が前と同じものを先に既存とみなす
+// 1. 変わっていない行にあった前のsxは、後ろの同じ行（行のずれを足した位置）にある同じ要素のsxと対にする
+// 2. 残った後ろのsxは、同じかたまりの中で書き換えられた前の行にあった同じ要素のsxとだけ対にする。
+//    同じ要素が並ぶときは、sxの行の文字が前と同じものを先に選ぶ
+// 足しただけのかたまりには前の行が無いので、そこにある後ろのsxはどれも新しく足したものになる
 function existingLoopSites(file, changed, sites) {
   if (changed.all || !changed.hunks) return new Set();
   const prev = previousSource(changed);
   if (prev == null) return new Set();
-  let before;
+  let before, after;
   try {
     before = auditSource(file, prev).sites.filter((s) => s.loopDepth > 0);
+    after = auditSource(file).sites.filter((s) => s.loopDepth > 0);
   } catch {
     return new Set();
+  }
+  const inOld = (line) => changed.hunks.find((h) => h.oc > 0 && line >= h.os && line < h.os + h.oc);
+  const inNew = (line) => changed.hunks.find((h) => h.nc > 0 && line >= h.ns && line < h.ns + h.nc);
+  // 変わっていない前の行の、後ろでの行番号
+  const shift = (line) =>
+    line + changed.hunks.filter((h) => (h.oc > 0 ? h.os + h.oc - 1 : h.os) < line).reduce((n, h) => n + h.nc - h.oc, 0);
+
+  const used = new Set();
+  const paired = new Set();
+  for (const o of before) {
+    if (inOld(o.line)) continue;
+    const at = shift(o.line);
+    const match = after.find((s) => !paired.has(s) && s.line === at && s.element === o.element);
+    if (match) {
+      used.add(o);
+      paired.add(match);
+    }
   }
   const prevLines = prev.split("\n");
   const nowLines = fs.readFileSync(file, "utf8").split("\n");
   const text = (lines, s) => (lines[s.line - 1] ?? "").trim();
-  const used = new Set();
+  const key = (s) => `${s.line}:${s.element}:${s.endLine}`;
+  const pairedKeys = new Set([...paired].map(key));
   const existing = new Set();
   for (const s of sites) {
-    const hunks = changed.hunks.filter((h) => touches(s, h.new));
-    const candidates = before.filter((o) => !used.has(o) && o.element === s.element && hunks.some((h) => touches(o, h.old)));
+    if (pairedKeys.has(key(s))) {
+      existing.add(s);
+      continue;
+    }
+    const h = inNew(s.line);
+    if (!h || h.oc === 0) continue;
+    const candidates = before.filter((o) => !used.has(o) && o.element === s.element && o.line >= h.os && o.line < h.os + h.oc);
     const match = candidates.find((o) => text(prevLines, o) === text(nowLines, s)) ?? candidates[0];
     if (!match) continue;
     used.add(match);

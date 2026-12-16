@@ -24,7 +24,8 @@ function parseHunkPairs(diffText) {
     const span = (start, count) => (count > 0 ? [start, start + count - 1] : [start, start + 1]);
     const oc = m[2] === undefined ? 1 : Number(m[2]);
     const nc = m[4] === undefined ? 1 : Number(m[4]);
-    hunks.push({ old: span(Number(m[1]), oc), new: span(Number(m[3]), nc), added: nc > 0 });
+    // os・oc・ns・ncは、差分に書かれたままの始まりの行と行数（行数0のときの始まりは、その位置の1つ前の行）
+    hunks.push({ old: span(Number(m[1]), oc), new: span(Number(m[3]), nc), added: nc > 0, os: Number(m[1]), oc, ns: Number(m[3]), nc });
   }
   return hunks;
 }

@@ -156,6 +156,26 @@ test("既存のループ内sxと同じ行に新しく足したsxは、新しい�
   }
 });
 
+// 既存のループ内sxの隣の行に、同じ要素を新しく足す。変わっていない隣の要素を、足した要素の相手に選ばないこと
+const NEW_TYPO = "<Typography sx={{ p: 1 }}>x</Typography>";
+for (const [name, edit, line] of [
+  ["次の行に足す", (src) => src.replace(LINE21, `${LINE21}\n            ${NEW_TYPO}`), 22],
+  ["前の行に足す", (src) => src.replace(LINE21, `${NEW_TYPO}\n            ${LINE21}`), 21],
+  ["離れた2か所を同時に変える", (src) => src.replace(LINE21, LINE21.replace("'medium'", "'bold'")).replace("color: '#fff' }}\n            />", `color: '#fff' }}\n            />\n            ${NEW_TYPO}`), 26],
+]) {
+  test(`既存のループ内sxの隣に同じ要素を足したら、足したほうを差し戻す: ${name}（フック・--staged・--range）`, () => {
+    const dir = makeRepo();
+    const rel = "src/components/TaskList.tsx";
+    const f = path.join(dir, rel);
+    fs.writeFileSync(f, edit(fs.readFileSync(f, "utf8")));
+    for (const r of judgeAll(dir, rel)) {
+      assert.notEqual(r.status, 0);
+      const flagged = [...r.stderr.matchAll(/TaskList\.tsx:(\d+) \[loop-sx\]/g)].map((m) => Number(m[1]));
+      assert.deepEqual(flagged, [line], r.stderr);
+    }
+  });
+}
+
 test("集中移行の状態: sync → next → set。ループ内 sx が残るファイルは確認済みにできない", () => {
   const dir = makeRepo();
   assert.equal(migration(dir, "sync").status, 0);
