@@ -1103,6 +1103,7 @@
       .map(([k, v, c]) => {
         const lead = c && c.lead.length ? c.lead.map((l) => `${pad}${l}`).join("\n") + "\n" : "";
         const trail = c && c.trail ? ` ${c.trail}` : "";
+        if (k === "..." && typeof v === "object") return `${lead}${pad}...theme.applyStyles('${v.applyStyles}', {\n${render(v.nested, indent + 1)}\n${pad}}),${trail}`;
         if (k === "...") return `${lead}${pad}...${v},${trail}`;
         if (typeof v === "object") return `${lead}${pad}${keyOut(k)}: {\n${render(v.nested, indent + 1)}\n${pad}},${trail}`;
         return `${lead}${pad}${keyOut(k)}: ${v},${trail}`;
@@ -1156,7 +1157,7 @@
     }
     return false;
   }
-  // <テーマ>.applyStyles('<モード>', { ... })の形なら、中身を変換したtheme.applyStyles(...)の文字を返す。
+  // <テーマ>.applyStyles('<モード>', { ... })の形なら、中身を変換した{ applyStyles: モード, nested: 中身 }を返す。
   // 中身が入れ子・画面の幅ごとの値・スプレッドを含むときは移さない（null）
   function applyStylesSpread(expr, ctx) {
     if (!ts.isCallExpression(expr) || !ts.isPropertyAccessExpression(expr.expression) || expr.expression.name.text !== "applyStyles") return null;
@@ -1166,7 +1167,8 @@
     const inner = convObject(obj, ctx);
     if (Object.keys(inner.media).length || inner.base.some(([k, v]) => k === "..." || typeof v === "object")) return null;
     ctx.usesTheme = true;
-    return `theme.applyStyles('${mode.text}', { ${inner.base.map(([k, v]) => `${keyOut(k)}: ${v}`).join(", ")} })`;
+    // 中身は外側と同じrenderで書き出す（同じキーのまとめと、コメントを残すため）
+    return { applyStyles: mode.text, nested: inner.base };
   }
 
   // 評価すると状態を変える式（++、--、代入、delete、await、yield）を含むか

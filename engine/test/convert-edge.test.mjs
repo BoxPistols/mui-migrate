@@ -256,7 +256,7 @@ for (const [name, sx, decl] of [
 const darkSx = "(t) => ({ p: 1, bgcolor: 'grey.100', ...t.applyStyles('dark', { bgcolor: 'grey.900', mt: 2, color: '#fff' }) })";
 test("applyStylesのスプレッドは、中身をsxの書き方として変換して移す", () => {
   const out = convert(spreadSrc(darkSx)).code;
-  assert.match(out, /\.\.\.theme\.applyStyles\('dark', \{ backgroundColor: \(theme\.vars \|\| theme\)\.palette\.grey\[900\], marginTop: theme\.spacing\(2\), color: \(theme\.vars \|\| theme\)\.palette\.common\.white \}\)/);
+  assert.match(out, /\.\.\.theme\.applyStyles\('dark', \{\n    backgroundColor: \(theme\.vars \|\| theme\)\.palette\.grey\[900\],\n    marginTop: theme\.spacing\(2\),\n    color: \(theme\.vars \|\| theme\)\.palette\.common\.white,\n  \}\),/);
 });
 test("applyStylesのスプレッドを移しても、描いた結果が変わらない（ライトとダーク）", { skip: !installed && "visual-test/node_modulesがありません" }, () => {
   for (const mode of ["light", "dark"]) {
@@ -271,4 +271,18 @@ test("applyStylesのスプレッドを移しても、描いた結果が変わら
 test("applyStylesの中身が変換できない形なら、理由を出して残す", () => {
   const src = spreadSrc("(t: any) => ({ ...t.applyStyles('dark', t.custom.dark) })");
   assert.equal(engine.analyze(src, { typescript: true }).sites[0].status, "skip");
+});
+
+test("applyStylesの中でも、展開すると同じになるキーは1つにまとめる", () => {
+  const out = convert(spreadSrc("(t) => ({ p: 1, ...t.applyStyles('dark', { px: 1, pr: 2 }) })")).code;
+  const dark = out.slice(out.indexOf("applyStyles"));
+  assert.equal(dark.match(/paddingRight:/g).length, 1);
+  assert.match(dark, /paddingRight: theme\.spacing\(2\)/);
+});
+
+test("applyStylesの中のコメントも残す", () => {
+  const sx = "(t) => ({\n    p: 1,\n    ...t.applyStyles('dark', {\n      // 夜は影が見えないので線で区切る\n      border: 1,\n      mt: 2, // 余白\n    }),\n  })";
+  const out = convert(spreadSrc(sx)).code;
+  assert.match(out, /\/\/ 夜は影が見えないので線で区切る\n\s+border: '1px solid',/);
+  assert.match(out, /marginTop: theme\.spacing\(2\), \/\/ 余白/);
 });
