@@ -285,9 +285,10 @@ export function TaskList() {
   // オブジェクトのスプレッドと同じく、同じ名前は最初の位置に、最後の値で残る
   assert.match(r.code, /paddingLeft: theme\.spacing\(1\),\n  paddingRight: theme\.spacing\(4\),\n\}\)\)/);
   assert.doesNotMatch(r.code, /\.\.\.panel|\.\.\.styles/);
-  // 中身の分からないスプレッド（import したもの）は、これまでどおりそのまま移して知らせる
+  // 中身の分からないスプレッド（importしたもの）は、sxとstyledで読み方が違うので、理由を出して残す
   const imported = engine.analyze(`${HEAD}import { panel } from './styles';\nexport function TaskList() {\n  return <Box sx={{ ...panel, width: 200 }} />;\n}\n`, { useVars: "fallback" });
-  assert.match(imported.sites[0].warnings.join(" / "), /スプレッド（\.\.\.panel）の中身は変換していません/);
+  assert.equal(imported.sites[0].status, "skip");
+  assert.match(imported.sites[0].reasons.join(" / "), /スプレッド（\.\.\.panel）の中身が分かりません/);
 });
 
 test("xs〜xl 以外をキーにした値は変換せず、要素名のキーは入れ子のセレクタとして移す", () => {
