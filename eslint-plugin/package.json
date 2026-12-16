@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-mui-migrate",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "MUI の sx の検知と自動修正のルール（繰り返し描画の sx、直書きの色と長さ）。配布は GitHub Release の tarball",
   "license": "MIT",
   "type": "module",
