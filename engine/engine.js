@@ -819,21 +819,31 @@
           ctx.warnings.push(`スプレッド（...${prop.expression.getText(ctx.sf)}）の中身を、styled の定義に書き写しました。元の定数を使わなくなったら消してください`);
           continue;
         }
-        base.push(["...", exprText(prop.expression, ctx)]);
-        ctx.warnings.push(`スプレッド（...${prop.expression.getText(ctx.sf)}）の中身は変換していません`);
+        // sxはスプレッドした値もsxの書き方として読む（余白の段の数、bgcolorなど）が、styledはCSSとして読む。
+        // 中身が分からないスプレッドは移すと見た目が黙って変わりうるので残す。MUIの標準で余白の段の数を持たない
+        // theme.typographyの部品とtheme.mixins.toolbarだけは、そのまま移す（同じCSSになることをテストで確かめている）
+        // theme.applyStyles('dark', { ... })は、中身をsxの書き方として変換してから移す
+        const dark = applyStylesSpread(prop.expression, ctx);
+        if (dark) {
+          base.push(["...", dark]);
+          continue;
+        }
+        const spreadText = exprText(prop.expression, ctx);
+        if (/^theme\.typography\.\w+$/.test(spreadText) || spreadText === "theme.mixins.toolbar") {
+          base.push(["...", spreadText]);
+          continue;
+        }
+        ctx.errors.push(`スプレッド（...${prop.expression.getText(ctx.sf)}）の中身が分かりません。sxは中身をsxの書き方（余白の段の数など）として読み、styledはCSSとして読むので、移すと見た目が変わることがあります。残しました`);
         continue;
       }
-      if (ts.isShorthandPropertyAssignment(prop)) {
-        base.push([prop.name.text, exprText(prop.name, ctx)]);
-        ctx.warnings.push(`省略記法 ${prop.name.text} はそのまま移しました`);
-        continue;
-      }
-      if (!ts.isPropertyAssignment(prop)) {
+      // 省略記法の{ mb }は、mb: mbと同じにsxの書き方として読む
+      const shorthand = ts.isShorthandPropertyAssignment(prop);
+      if (!shorthand && !ts.isPropertyAssignment(prop)) {
         ctx.errors.push("メソッドなど、変換できない書き方が含まれています");
         continue;
       }
-      const key = propKey(prop, ctx.sf, ctx);
-      const init = prop.initializer;
+      const key = shorthand ? prop.name.text : propKey(prop, ctx.sf, ctx);
+      const init = shorthand ? prop.name : prop.initializer;
 
       // 入れ子のセレクタ（'&:hover' など。span のような要素名だけのキーも、sx は入れ子のセレクタとして読む）
       if ((isSelectorKey(key) || HTML_TAGS.has(key)) && ts.isObjectLiteralExpression(init)) {
@@ -1093,6 +1103,7 @@
       .map(([k, v, c]) => {
         const lead = c && c.lead.length ? c.lead.map((l) => `${pad}${l}`).join("\n") + "\n" : "";
         const trail = c && c.trail ? ` ${c.trail}` : "";
+        if (k === "..." && typeof v === "object") return `${lead}${pad}...theme.applyStyles('${v.applyStyles}', {\n${render(v.nested, indent + 1)}\n${pad}}),${trail}`;
         if (k === "...") return `${lead}${pad}...${v},${trail}`;
         if (typeof v === "object") return `${lead}${pad}${keyOut(k)}: {\n${render(v.nested, indent + 1)}\n${pad}},${trail}`;
         return `${lead}${pad}${keyOut(k)}: ${v},${trail}`;
@@ -1146,6 +1157,20 @@
     }
     return false;
   }
+  // <テーマ>.applyStyles('<モード>', { ... })の形なら、中身を変換した{ applyStyles: モード, nested: 中身 }を返す。
+  // 中身が入れ子・画面の幅ごとの値・スプレッドを含むときは移さない（null）
+  function applyStylesSpread(expr, ctx) {
+    if (!ts.isCallExpression(expr) || !ts.isPropertyAccessExpression(expr.expression) || expr.expression.name.text !== "applyStyles") return null;
+    if (exprText(expr.expression.expression, ctx) !== "theme") return null;
+    const [mode, obj] = expr.arguments;
+    if (expr.arguments.length !== 2 || !ts.isStringLiteralLike(mode) || !ts.isObjectLiteralExpression(obj)) return null;
+    const inner = convObject(obj, ctx);
+    if (Object.keys(inner.media).length || inner.base.some(([k, v]) => k === "..." || typeof v === "object")) return null;
+    ctx.usesTheme = true;
+    // 中身は外側と同じrenderで書き出す（同じキーのまとめと、コメントを残すため）
+    return { applyStyles: mode.text, nested: inner.base };
+  }
+
   // 評価すると状態を変える式（++、--、代入、delete、await、yield）を含むか
   function changesState(n) {
     if ((ts.isPostfixUnaryExpression(n) || ts.isPrefixUnaryExpression(n)) && (n.operator === ts.SyntaxKind.PlusPlusToken || n.operator === ts.SyntaxKind.MinusMinusToken)) return true;

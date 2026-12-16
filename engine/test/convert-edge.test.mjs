@@ -94,7 +94,8 @@ test("消した定数だけが使っていた定数も、続けて消す", () =>
 });
 
 test("展開できないスプレッドの前と後に同じキーがあるsxは、理由を出して残す", () => {
-  const src = "import Box from '@mui/material/Box';\nexport function TaskList() {\n  return <Box sx={(theme: any) => ({ px: 0.5, ...theme.mixins.gutters, pr: 6 })}>a</Box>;\n}\n";
+  // 移す側のスプレッド（theme.typographyの部品）をはさむ形
+  const src = "import Box from '@mui/material/Box';\nexport function TaskList() {\n  return <Box sx={(theme) => ({ px: 0.5, ...theme.typography.h6, pr: 6 })}>a</Box>;\n}\n";
   const site = engine.analyze(src, { typescript: true }).sites[0];
   assert.equal(site.status, "skip");
   assert.match(site.reasons.join(), /paddingRight/);
@@ -195,4 +196,93 @@ export function TaskList() {
 test("JavaScriptのファイルでは、refを渡す要素もこれまでどおり移す", () => {
   const src = "import Box from '@mui/material/Box';\nimport { useRef } from 'react';\nexport function TaskList() {\n  const listRef = useRef(null);\n  return <Box ref={listRef} sx={{ p: 1 }}>a</Box>;\n}\n";
   assert.notEqual(engine.analyze(src, { typescript: false }).sites[0].status, "skip");
+});
+
+// 展開できないスプレッド。sxはスプレッドした値もsxの書き方として読む（mixinsのpaddingLeft: 40は余白の段で320px）。
+// styledはCSSとして読む（40px）。中身が分からないものは残し、MUIの標準で余白の段の数を持たないものだけ移す
+const spreadSrc = (sx, decl = "") => `import Box from '@mui/material/Box';
+${decl}
+export function TaskList() {
+  return <Box sx={${sx}}>a</Box>;
+}
+`;
+for (const [name, sx, decl] of [
+  ["importした定数", "{ ...ROW_SX, mt: 1 }", "import { ROW_SX } from './styles';"],
+  ["テーマのmixinsの独自の値", "(theme: any) => ({ ...theme.mixins.gutters, mt: 1 })", ""],
+  ["テーマに足した値", "(theme: any) => ({ ...theme.custom.row })", ""],
+]) {
+  test(`展開できないスプレッドを含むsxは、理由を出して残す: ${name}`, () => {
+    const src = spreadSrc(sx, decl);
+    const site = engine.analyze(src, { typescript: true }).sites[0];
+    assert.equal(site.status, "skip");
+    assert.match(site.reasons.join(), /スプレッド/);
+    assert.equal(convert(src).code, src);
+  });
+}
+
+for (const sx of ["(theme) => ({ ...theme.typography.h6, mt: 1 })", "(t) => ({ ...t.mixins.toolbar, mt: 1 })"]) {
+  test(`theme.typographyの部品とtheme.mixins.toolbarのスプレッドは移す: ${sx}`, () => {
+    const out = convert(spreadSrc(sx));
+    assert.equal(out.changed, true);
+    assert.match(out.code, /\.\.\.theme\.(typography\.h6|mixins\.toolbar),/);
+  });
+  test(`theme.typographyの部品とtheme.mixins.toolbarを移しても、描いた結果が変わらない: ${sx}`, { skip: !installed && "visual-test/node_modulesがありません" }, () => {
+    const src = spreadSrc(sx);
+    const before = renderedCss(src);
+    assert.match(before, /(font-size|min-height)/);
+    assert.equal(renderedCss(convert(src).code), before);
+  });
+}
+
+// 省略記法の{ mb }は、mb: mbと同じにsxの書き方として読む
+for (const [name, sx, decl] of [
+  ["sxに直接書く", "{ mb, mt: 1 }", "const mb = 2;"],
+  ["定数の中に書く", "{ ...ROW_SX, mt: 1 }", "const mb = 2;\nconst ROW_SX = { mb } as const;"],
+]) {
+  test(`省略記法の値も、sxの書き方として読む: ${name}`, () => {
+    const out = convert(spreadSrc(sx, decl)).code;
+    assert.match(out, /marginBottom: theme\.spacing\(mb\)/);
+    assert.doesNotMatch(out, /\bmb: mb\b/);
+  });
+  test(`省略記法の値を移しても、描いた結果が変わらない: ${name}`, { skip: !installed && "visual-test/node_modulesがありません" }, () => {
+    const src = spreadSrc(sx, decl);
+    const before = renderedCss(src);
+    assert.match(before, /margin-bottom:16px/);
+    assert.equal(renderedCss(convert(src).code), before);
+  });
+}
+
+// theme.applyStyles('dark', { ... })のスプレッドは、中身をsxの書き方として変換してから移す
+const darkSx = "(t) => ({ p: 1, bgcolor: 'grey.100', ...t.applyStyles('dark', { bgcolor: 'grey.900', mt: 2, color: '#fff' }) })";
+test("applyStylesのスプレッドは、中身をsxの書き方として変換して移す", () => {
+  const out = convert(spreadSrc(darkSx)).code;
+  assert.match(out, /\.\.\.theme\.applyStyles\('dark', \{\n    backgroundColor: \(theme\.vars \|\| theme\)\.palette\.grey\[900\],\n    marginTop: theme\.spacing\(2\),\n    color: \(theme\.vars \|\| theme\)\.palette\.common\.white,\n  \}\),/);
+});
+test("applyStylesのスプレッドを移しても、描いた結果が変わらない（ライトとダーク）", { skip: !installed && "visual-test/node_modulesがありません" }, () => {
+  for (const mode of ["light", "dark"]) {
+    const src = spreadSrc(darkSx).replace("import Box from '@mui/material/Box';", `import Box from '@mui/material/Box';\nimport { ThemeProvider, createTheme } from '@mui/material/styles';\nconst modeTheme = createTheme({ palette: { mode: '${mode}' } });`).replace(/return <Box (.*)<\/Box>;/, "return <ThemeProvider theme={modeTheme}><Box $1</Box></ThemeProvider>;");
+    const before = renderedCss(src);
+    assert.match(before, /background-color/);
+    const out = convert(src);
+    assert.match(out.code, /theme\.applyStyles/);
+    assert.equal(renderedCss(out.code), before, mode);
+  }
+});
+test("applyStylesの中身が変換できない形なら、理由を出して残す", () => {
+  const src = spreadSrc("(t: any) => ({ ...t.applyStyles('dark', t.custom.dark) })");
+  assert.equal(engine.analyze(src, { typescript: true }).sites[0].status, "skip");
+});
+
+test("applyStylesの中でも、展開すると同じになるキーは1つにまとめる", () => {
+  const out = convert(spreadSrc("(t) => ({ p: 1, ...t.applyStyles('dark', { px: 1, pr: 2 }) })")).code;
+  const dark = out.slice(out.indexOf("applyStyles"));
+  assert.equal(dark.match(/paddingRight:/g).length, 1);
+  assert.match(dark, /paddingRight: theme\.spacing\(2\)/);
+});
+
+test("applyStylesの中のコメントも残す", () => {
+  const sx = "(t) => ({\n    p: 1,\n    ...t.applyStyles('dark', {\n      // 夜は影が見えないので線で区切る\n      border: 1,\n      mt: 2, // 余白\n    }),\n  })";
+  const out = convert(spreadSrc(sx)).code;
+  assert.match(out, /\/\/ 夜は影が見えないので線で区切る\n\s+border: '1px solid',/);
+  assert.match(out, /marginTop: theme\.spacing\(2\), \/\/ 余白/);
 });
