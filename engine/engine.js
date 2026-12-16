@@ -1035,9 +1035,31 @@
     return "  ";
   }
 
+  // pxとprのように、展開すると同じになるキーを1つにまとめる。sxはオブジェクトに順に代入するので、
+  // 位置は最初のまま値だけが後ろのものになる。同じ並びにすれば、描いたときのCSSも変わらない
+  function mergeDuplicates(entries) {
+    const at = new Map();
+    const out = [];
+    for (const e of entries) {
+      const [k, v, c] = e;
+      if (k === "..." || typeof v === "object" || !at.has(k)) {
+        if (k !== "..." && typeof v !== "object") at.set(k, out.length);
+        out.push(e);
+        continue;
+      }
+      const i = at.get(k);
+      const prev = out[i][2];
+      // 前の行末のコメントは、まとめた行の上に移す（1行に2つ並べない）
+      const lead = [...(prev?.lead ?? []), ...(prev?.trail ? [prev.trail] : []), ...(c?.lead ?? [])];
+      const trail = c?.trail ?? "";
+      out[i] = [k, v, lead.length || trail ? { lead, trail } : prev];
+    }
+    return out;
+  }
+
   function render(entries, indent) {
     const pad = INDENT.repeat(indent);
-    return entries
+    return mergeDuplicates(entries)
       .map(([k, v, c]) => {
         const lead = c && c.lead.length ? c.lead.map((l) => `${pad}${l}`).join("\n") + "\n" : "";
         const trail = c && c.trail ? ` ${c.trail}` : "";
@@ -1186,6 +1208,8 @@
     return null;
   }
 
+  const REF_REASON = "refを渡しています。styledにした要素はrefの型が元の部品と違い、型の検査が通らなくなることがあるので残しました（React 18の型ではRefObject<T | null>を受け取らないなど）";
+
   function analyzeSite(attr, sf, opts, allowed) {
     const opening = attr.parent.parent; // JsxOpeningElement | JsxSelfClosingElement
     if (!opening || !opening.tagName) return null;
@@ -1245,6 +1269,12 @@
       site.foreign = true;
       site.status = "skip";
       site.reasons.push(`<${tag}>はMUI以外の部品です（${origin}で定義）。styledは指定をclassNameで渡すので、classNameを受け取らない部品では指定が届かなくなります。受け取る部品なら、設定のstyledTargetsに名前を書くと移します`);
+      return site;
+    }
+    // styled()で作った要素のrefの型は元の部品と違い、React 18の型ではRefObject<T | null>を受け取らないことがある
+    if (opts.typescript !== false && opening.attributes.properties.some((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "ref")) {
+      site.status = "skip";
+      site.reasons.push(REF_REASON);
       return site;
     }
     const init = attr.initializer;
@@ -1544,6 +1574,24 @@
         const nb = st.importClause.namedBindings;
         removals.push({ start: nb.getStart(sf), end: nb.getEnd(), text: `{ ${keep.map((e) => e.getText(sf)).join(", ")} }` });
       }
+    }
+    // スプレッドの中身を書き写して参照が0になった、ファイル直下のconstを消す。変換の前から使っていないもの、
+    // exportしているもの、初期値に関数の呼び出しを含むもの（呼び出しに副作用があるかもしれない）は残す
+    const before = {};
+    const countBefore = (n) => {
+      if (ts.isIdentifier(n)) before[n.text] = (before[n.text] || 0) + 1;
+      ts.forEachChild(n, countBefore);
+    };
+    countBefore(parse(source));
+    const calls = (n) => ts.isCallExpression(n) || ts.isNewExpression(n) || ts.isTaggedTemplateExpression(n) || !!ts.forEachChild(n, calls);
+    for (const st of sf.statements) {
+      if (!ts.isVariableStatement(st) || !(st.declarationList.flags & ts.NodeFlags.Const)) continue;
+      if (st.modifiers && st.modifiers.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+      const decls = st.declarationList.declarations;
+      if (decls.length !== 1 || !ts.isIdentifier(decls[0].name) || !decls[0].initializer) continue;
+      const name = decls[0].name.text;
+      if ((before[name] || 0) < 2 || counts[name] !== 1 || calls(decls[0].initializer)) continue;
+      removals.push({ start: st.getFullStart(), end: st.getEnd(), text: "" });
     }
     // 先頭の import を丸ごと外すと改行だけが残るので、その改行も外す
     for (const e of removals) {
