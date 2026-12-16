@@ -336,7 +336,7 @@
       sf, opts, allowed, renameFrom, imports: importNames(sf), localRefs: new Set(),
       // "fallback" は CSS 変数のテーマでもそうでないテーマでも動き、型の追加の設定も要らない（MUI の部品自身が使う書き方）
       pal: opts.useVars === "fallback" ? "(theme.vars || theme).palette" : opts.useVars ? "theme.vars.palette" : "theme.palette",
-      errors: [], warnings: [], raw: [], replaced: [], usesTheme: false,
+      errors: [], warnings: [], raw: [], replaced: [], usesTheme: false, inlined: new Set(),
       // opts.dynamicProps: ループの変数などで変わる値を、props と variants、CSS 変数に移す（既定では移さず、変換しない理由として知らせる）
       dyn: opts.dynamicProps ? { props: [], vars: [], variants: [], moved: [], attrNames: new Set() } : null,
       selectorKeys: [],
@@ -801,7 +801,15 @@
         // styled はスプレッドの中身を CSS として読む。sx の書き方（bgcolor、pt、boxShadow: 24 など）のままでは効かないので、
         // 中身が分かる定数は、sx と同じ解釈で定義の中に書き写す
         const spread = (ctx.spreadDepth || 0) < 4 ? constObject(prop.expression, ctx.sf) : null;
+        // 書き写すと評価の回数が変わり、値がずれるもの（n++、代入など）は、書き写さずにsxごと残す。
+        // styledの中に...のまま出すと、sxの書き方の値（mbなど）が効かなくなるので、その形にもしない
+        if (spread && changesState(spread)) {
+          ctx.errors.push(`${prop.expression.getText(ctx.sf)}の初期値に、評価するたびに値が変わる式（++、--、代入など）があります。中身を書き写すと評価の回数が変わるので、残しました`);
+          continue;
+        }
         if (spread) {
+          // 書き写した定数は、使われなくなったら消す候補にする（消すかは、初期値がpureInitの形かで決める）
+          if (ts.isIdentifier(rootOf(prop.expression))) ctx.inlined.add(rootOf(prop.expression).text);
           ctx.spreadDepth = (ctx.spreadDepth || 0) + 1;
           const inner = convObject(spread, ctx);
           ctx.spreadDepth -= 1;
@@ -1035,9 +1043,53 @@
     return "  ";
   }
 
+  // pxとprのように、展開すると同じになるキーを1つにまとめる。sxはオブジェクトに順に代入するので、
+  // 位置は最初のまま値だけが後ろのものになる。同じ並びにすれば、描いたときのCSSも変わらない
+  function mergeDuplicates(entries) {
+    const at = new Map();
+    const out = [];
+    for (const e of entries) {
+      const [k, v, c] = e;
+      if (k === "..." || typeof v === "object" || !at.has(k)) {
+        if (k !== "..." && typeof v !== "object") at.set(k, out.length);
+        out.push(e);
+        continue;
+      }
+      const i = at.get(k);
+      const prev = out[i][2];
+      // 前の行末のコメントは、まとめた行の上に移す（1行に2つ並べない）
+      const lead = [...(prev?.lead ?? []), ...(prev?.trail ? [prev.trail] : []), ...(c?.lead ?? [])];
+      const trail = c?.trail ?? "";
+      out[i] = [k, v, lead.length || trail ? { lead, trail } : prev];
+    }
+    return out;
+  }
+
+  // 展開できないスプレッドをはさんで同じキーが2回出る組を探す。sxではスプレッドの中身しだいで勝つ値が変わり、
+  // 1つにまとめると結果が変わることがある。まとめずに2つ書くと型の検査が通らない（TS1117）ので、変換しない
+  function dupAcrossSpread(entries) {
+    const seen = new Map();
+    let spreads = 0;
+    for (const [k, v] of entries) {
+      if (k === "...") {
+        spreads++;
+        continue;
+      }
+      if (typeof v === "object") {
+        const inner = dupAcrossSpread(v.nested);
+        if (inner) return inner;
+        continue;
+      }
+      if (seen.has(k) && seen.get(k) < spreads) return k;
+      if (!seen.has(k)) seen.set(k, spreads);
+    }
+    return null;
+  }
+  const SPREAD_DUP_REASON = (k) => `${k}が、展開できないスプレッドの前と後の両方に出ます。スプレッドの中身しだいで勝つ値が変わるので、残しました`;
+
   function render(entries, indent) {
     const pad = INDENT.repeat(indent);
-    return entries
+    return mergeDuplicates(entries)
       .map(([k, v, c]) => {
         const lead = c && c.lead.length ? c.lead.map((l) => `${pad}${l}`).join("\n") + "\n" : "";
         const trail = c && c.trail ? ` ${c.trail}` : "";
@@ -1075,6 +1127,34 @@
   }
 
   // 式が、同じファイルの直下の const に入れたオブジェクトのリテラルを指していれば、それを返す（style、styles.card の形）
+  // 初期値が、評価しても何も起きない形か。文字・数・真偽値・null、それだけで出来たオブジェクトと配列、
+  // ほかの定数の参照とスプレッド、as const・satisfies・括弧。これ以外（呼び出し、n++、代入、getterのありうる.の参照など）は残す
+  function pureInit(n) {
+    while (ts.isParenthesizedExpression(n) || ts.isAsExpression(n) || (ts.isSatisfiesExpression && ts.isSatisfiesExpression(n))) n = n.expression;
+    if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isNumericLiteral(n) || ts.isIdentifier(n)) return true;
+    const k = n.kind;
+    if (k === ts.SyntaxKind.TrueKeyword || k === ts.SyntaxKind.FalseKeyword || k === ts.SyntaxKind.NullKeyword) return true;
+    if (ts.isPrefixUnaryExpression(n)) return (n.operator === ts.SyntaxKind.MinusToken || n.operator === ts.SyntaxKind.PlusToken) && ts.isNumericLiteral(n.operand);
+    if (ts.isArrayLiteralExpression(n)) return n.elements.every((e) => (ts.isSpreadElement(e) ? ts.isIdentifier(e.expression) : pureInit(e)));
+    if (ts.isObjectLiteralExpression(n)) {
+      return n.properties.every((p) => {
+        if (ts.isSpreadAssignment(p)) return ts.isIdentifier(p.expression);
+        if (ts.isShorthandPropertyAssignment(p)) return true;
+        if (!ts.isPropertyAssignment(p) || ts.isComputedPropertyName(p.name)) return false;
+        return pureInit(p.initializer);
+      });
+    }
+    return false;
+  }
+  // 評価すると状態を変える式（++、--、代入、delete、await、yield）を含むか
+  function changesState(n) {
+    if ((ts.isPostfixUnaryExpression(n) || ts.isPrefixUnaryExpression(n)) && (n.operator === ts.SyntaxKind.PlusPlusToken || n.operator === ts.SyntaxKind.MinusMinusToken)) return true;
+    if (ts.isBinaryExpression(n) && n.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && n.operatorToken.kind <= ts.SyntaxKind.LastAssignment) return true;
+    if (ts.isDeleteExpression(n) || ts.isAwaitExpression(n) || ts.isYieldExpression(n)) return true;
+    return !!ts.forEachChild(n, changesState);
+  }
+  const rootOf = (n) => (ts.isPropertyAccessExpression(n) ? rootOf(n.expression) : n);
+
   function constObject(expr, sf) {
     const unwrap = (n) => {
       while (n && (ts.isParenthesizedExpression(n) || ts.isAsExpression(n) || (ts.isSatisfiesExpression && ts.isSatisfiesExpression(n)))) n = n.expression;
@@ -1186,6 +1266,8 @@
     return null;
   }
 
+  const REF_REASON = "refを渡しています。styledにした要素はrefの型が元の部品と違い、型の検査が通らなくなることがあるので残しました（React 18の型ではRefObject<T | null>を受け取らないなど）";
+
   function analyzeSite(attr, sf, opts, allowed) {
     const opening = attr.parent.parent; // JsxOpeningElement | JsxSelfClosingElement
     if (!opening || !opening.tagName) return null;
@@ -1247,6 +1329,9 @@
       site.reasons.push(`<${tag}>はMUI以外の部品です（${origin}で定義）。styledは指定をclassNameで渡すので、classNameを受け取らない部品では指定が届かなくなります。受け取る部品なら、設定のstyledTargetsに名前を書くと移します`);
       return site;
     }
+    // styled()で作った要素のrefの型は元の部品と違い、React 18の型ではRefObject<T | null>を受け取らないことがある。
+    // raw[]などはほかの要素と同じに集めてから残す（直書きの検知が使う）
+    const hasRef = opts.typescript !== false && opening.attributes.properties.some((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "ref");
     const init = attr.initializer;
     if (!init || !ts.isJsxExpression(init) || !init.expression) {
       site.status = "skip";
@@ -1322,6 +1407,9 @@
     site.outerTheme = Boolean(ctx.outerTheme);
     site.raw = ctx.raw;
     site.localRefs = [...ctx.localRefs];
+    site.inlined = [...ctx.inlined];
+    const split = dupAcrossSpread(flatten(converted));
+    if (split) ctx.errors.push(SPREAD_DUP_REASON(split));
     site.body = render(flatten(converted), 1);
     if (ctx.dyn && (ctx.dyn.props.length || ctx.dyn.vars.length)) {
       const d = ctx.dyn;
@@ -1374,6 +1462,7 @@
     if (runsAtLoad(attr)) site.hostStart = hostStatementStart(attr, sf);
     site.nameHints = nameHints(attr, opening, element, sf);
 
+    if (hasRef) ctx.errors.push(REF_REASON);
     site.errors = ctx.errors;
     site.replaced = ctx.replaced;
     site.warnings.push(...ctx.warnings);
@@ -1545,6 +1634,52 @@
         removals.push({ start: nb.getStart(sf), end: nb.getEnd(), text: `{ ${keep.map((e) => e.getText(sf)).join(", ")} }` });
       }
     }
+    // スプレッドの中身を書き写した定数と、それを消したことで使われなくなった定数を消す。数えるのは本当の参照だけ
+    // （プロパティ名・JSXの属性名・.の右側・宣言の名前は数えない。省略記法の{ px }は数える）。
+    // exportしているもの、初期値が副作用の無い形でないもの（pureInit）は残す
+    const isRef = (n) => {
+      const p = n.parent;
+      if (!p) return true;
+      if ((ts.isPropertyAssignment(p) || ts.isPropertyAccessExpression(p) || ts.isJsxAttribute(p) || ts.isMethodDeclaration(p) || ts.isPropertySignature(p)) && p.name === n) return false;
+      if ((ts.isVariableDeclaration(p) || ts.isFunctionDeclaration(p) || ts.isParameter(p) || ts.isBindingElement(p) || ts.isImportSpecifier(p) || ts.isImportClause(p)) && p.name === n) return false;
+      if (ts.isQualifiedName(p) && p.right === n) return false;
+      return true;
+    };
+    const refs = {};
+    const countRefs = (n) => {
+      if (ts.isIdentifier(n) && isRef(n)) refs[n.text] = (refs[n.text] || 0) + 1;
+      ts.forEachChild(n, countRefs);
+    };
+    countRefs(sf);
+    const candidates = new Set(all.flatMap((s) => s.site.inlined || []));
+    const constDecl = new Map();
+    for (const st of sf.statements) {
+      if (!ts.isVariableStatement(st) || !(st.declarationList.flags & ts.NodeFlags.Const)) continue;
+      if (st.modifiers && st.modifiers.some((m) => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+      const decls = st.declarationList.declarations;
+      if (decls.length !== 1 || !ts.isIdentifier(decls[0].name) || !decls[0].initializer) continue;
+      constDecl.set(decls[0].name.text, st);
+    }
+    const removedConsts = new Set();
+    for (let again = true; again; ) {
+      again = false;
+      for (const name of [...candidates]) {
+        const st = constDecl.get(name);
+        if (!st || removedConsts.has(st) || refs[name] || !pureInit(st.declarationList.declarations[0].initializer)) continue;
+        removedConsts.add(st);
+        again = true;
+        // 消した定数の中で参照していた名前は、参照が1つ減り、消す候補になる
+        const uncount = (n) => {
+          if (ts.isIdentifier(n) && isRef(n)) {
+            refs[n.text]--;
+            candidates.add(n.text);
+          }
+          ts.forEachChild(n, uncount);
+        };
+        uncount(st.declarationList.declarations[0].initializer);
+        removals.push(constRange(st, code));
+      }
+    }
     // 先頭の import を丸ごと外すと改行だけが残るので、その改行も外す
     for (const e of removals) {
       if (e.start === 0 && e.text === "") e.end += /^\r?\n/.exec(code.slice(e.end))?.[0].length ?? 0;
@@ -1554,6 +1689,27 @@
 
     const after = parse(code);
     return { code, changed: true, notice, skipped, syntaxErrors: after.parseDiagnostics ? after.parseDiagnostics.length : 0 };
+  }
+
+  // 定数を消す範囲。すぐ上に空行なしで続くコメントだけを一緒に消し、空行をはさんだ上のコメント（区切りやファイルの説明）は残す
+  function constRange(st, code) {
+    const sf = st.getSourceFile();
+    let start = st.getStart(sf);
+    const comments = ts.getLeadingCommentRanges(code, st.getFullStart()) || [];
+    for (let i = comments.length - 1; i >= 0; i--) {
+      const gap = code.slice(comments[i].end, start);
+      if (!/^[ \t]*\r?\n[ \t]*$/.test(gap)) break;
+      // 前の行の末尾に書いたコメントは、前の文のものなので残す
+      const lineStart = code.lastIndexOf("\n", comments[i].pos - 1) + 1;
+      if (code.slice(lineStart, comments[i].pos).trim()) break;
+      start = comments[i].pos;
+    }
+    while (start > 0 && code[start - 1] !== "\n") start--;
+    let end = st.getEnd();
+    end += /^[ \t]*\r?\n/.exec(code.slice(end))?.[0].length ?? 0;
+    // 上と下が両方空行なら、空行を1つにする
+    if (/\n\r?\n$/.test(code.slice(0, start)) && /^\r?\n/.test(code.slice(end))) end += /^\r?\n/.exec(code.slice(end))[0].length;
+    return { start, end, text: "" };
   }
 
   // ---- sx のまま値を直す ----------------------------------------------------
