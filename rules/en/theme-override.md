@@ -76,11 +76,13 @@ export default function TaskFilter() {
       <StatusChip label="In progress" />
       {/* Rewrites the outline color from the outside for every input */}
       <TextField
-        label="Assignee"
+        placeholder="Assignee"
+        slotProps={{ htmlInput: { 'aria-label': 'Assignee' } }}
         sx={{ '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' } }}
       />
       <TextField
-        label="Due date"
+        placeholder="Due date"
+        slotProps={{ htmlInput: { 'aria-label': 'Due date' } }}
         sx={{ '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' } }}
       />
     </>
@@ -120,8 +122,8 @@ export default function TaskFilter() {
   return (
     <>
       <Chip size="small" label="In progress" />
-      <TextField label="Assignee" />
-      <TextField label="Due date" />
+      <TextField placeholder="Assignee" slotProps={{ htmlInput: { 'aria-label': 'Assignee' } }} />
+      <TextField placeholder="Due date" slotProps={{ htmlInput: { 'aria-label': 'Due date' } }} />
     </>
   );
 }

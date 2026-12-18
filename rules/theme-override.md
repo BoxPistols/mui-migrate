@@ -76,11 +76,13 @@ export default function TaskFilter() {
       <StatusChip label="進行中" />
       {/* 枠線の色を、入力欄のたびに外から書き換えている */}
       <TextField
-        label="担当者"
+        placeholder="担当者"
+        slotProps={{ htmlInput: { 'aria-label': '担当者' } }}
         sx={{ '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' } }}
       />
       <TextField
-        label="期限"
+        placeholder="期限"
+        slotProps={{ htmlInput: { 'aria-label': '期限' } }}
         sx={{ '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' } }}
       />
     </>
@@ -120,8 +122,8 @@ export default function TaskFilter() {
   return (
     <>
       <Chip size="small" label="進行中" />
-      <TextField label="担当者" />
-      <TextField label="期限" />
+      <TextField placeholder="担当者" slotProps={{ htmlInput: { 'aria-label': '担当者' } }} />
+      <TextField placeholder="期限" slotProps={{ htmlInput: { 'aria-label': '期限' } }} />
     </>
   );
 }
