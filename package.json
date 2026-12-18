@@ -1,0 +1,35 @@
+{
+  "name": "mui-migrate",
+  "version": "0.4.3",
+  "private": true,
+  "description": "MUI の sx を styled とテーマの値へ移すためのツール群。Claude Code プラグイン + ESLint プラグイン + CLI + Web。npm には公開しない",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mui-migrate": "cli/mui-migrate.mjs"
+  },
+  "exports": {
+    "./eslint-plugin": "./eslint-plugin/index.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "cli",
+    "engine/engine.js",
+    "engine/package.json",
+    "scripts/*.mjs",
+    "scripts/lib",
+    "rules",
+    "modern",
+    "web/src/engine-messages.mjs",
+    "eslint-plugin/index.js",
+    "eslint-plugin/rules",
+    "eslint-plugin/lib",
+    "eslint-plugin/package.json"
+  ],
+  "dependencies": {
+    "typescript": "^5.6.3"
+  }
+}

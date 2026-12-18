@@ -1,0 +1,6 @@
+{
+  "name": "mui-migrate-engine",
+  "private": true,
+  "description": "変換エンジン。CommonJS（ブラウザにもそのまま貼り込むため）",
+  "type": "commonjs"
+}
