@@ -864,6 +864,11 @@
       applyTheme(b.dataset.themeChoice);
       try { localStorage.setItem(THEME_KEY, b.dataset.themeChoice); } catch (e) {}
     }));
+    // 狭い画面で畳んだ設定を開く・閉じる。広い画面ではボタンが出ないので、この状態は効かない
+    $("#toggle-settings").addEventListener("click", (e) => {
+      const open = document.body.classList.toggle("settings-open");
+      e.currentTarget.setAttribute("aria-expanded", String(open));
+    });
     $("#use-vars").checked = state.useVars;
     $("#use-vars").addEventListener("change", (e) => { state.useVars = e.target.checked; analyze(); });
     $("#dynamic-props").checked = state.dynamicProps;

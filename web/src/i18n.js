@@ -26,6 +26,7 @@
     "変換ツール": "Converter",
     "使い方と、各設定・色付けの意味": "How to use it, and what each setting and highlight means",
     "ヘルプ": "Help",
+    "設定": "Settings",
     "配色": "Color scheme",
     "ライト": "Light",
     "ダーク": "Dark",
