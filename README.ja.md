@@ -187,6 +187,7 @@ npx mui-migrate --help        # コマンドの一覧
 | `similar [dir] [--json]` | 同じ要素への同じ指定（`sx`のオブジェクトと`styled(...)({...})`）が2つ以上のファイルにあるものを、共通の部品にまとめる候補として出す。書き換えない |
 | `similar [dir] --propose [--out <file>]` | `sx`の組を、名前の付いた`styled`の部品にしたコードの案を出す。`--out`でそのファイルに書く（既にあるファイルには書かない）。元のファイルは書き換えない |
 | `upgrade-check [dir] [--files] [--json]` | MUIをv9へ上げるときに書き換えが要る箇所（消えたSystem props・props・アイコン、Gridの書き方、テーマのキー）を種類ごとに数える。出力は件数とファイル数だけで、`--files`のときだけ場所も出す |
+| `icons [dir] [--out <file>] [--json] [--group-depth <n>]` | 使っているMUIのアイコン（`@mui/icons-material`のimport、`<Icon>`のフォント、`createSvgIcon`と`SvgIcon`の独自のアイコン）を集め、名前で探せる1枚のHTML（既定は`mui-icons.html`）に書き出す。名前を式で組み立てた箇所は別に一覧にする。書き換えない |
 | `compare-storybook <前> <後> [--out <dir>] [--only <文字>] [--workers <数>] [--playwright <dir>]` | 変換や更新の前と後に`build-storybook`で組み立てたフォルダを、全ストーリーで撮って比べる（画像と計算後のスタイル）。前は2回撮り、描くたびに変わるストーリーは比べない。値を1px変えた後でも差が出ることを毎回確かめる。Playwrightは、対象のプロジェクト・実行した場所・buildのある場所から探す（`--playwright`で場所を渡せる）。結果は既定でOSの一時フォルダに書き、場所を出力の最後に出す |
 | `convert <file\|dir...>` | 変換を差分で表示する。書き込まない。フォルダを渡すと、`audit`と同じ決まりで`sx`のあるファイルを集め、件数を先に出す |
 | `convert <file\|dir...> --write` | ファイルを書き換え、プロジェクトにPrettierがあれば整形する（変換の前からPrettierの設定どおりでないファイルは、差分を小さく保つために整形しない）。フォルダを渡したときは、どのファイルもgitに追跡されていてコミットしていない変更が無いときだけ書き込み、1つでも当たれば1つも書かずにファイルの名前を出す（書き換えを`git checkout`で戻せるように）。読めないファイルがあっても、ほかのファイルは変換し、終了コードを1にする |
@@ -196,7 +197,7 @@ npx mui-migrate --help        # コマンドの一覧
 | `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |
 | `modernize [--out <file>] [--list]` | MUIの既定の見た目（影、リップル、大きさ、角、文字、ラベル、動き）を直すテーマのファイルを作る。[最初にやること](#最初にやること既定の見た目を直す)を参照 |
 
-`audit`・`similar`・`upgrade-check`は、次のフォルダを調べません: `node_modules`、`dist`、`build`、`out`、`coverage`、`.next`、`.git`、`.claude`、`storybook-static`、`.turbo`、`.cache`、`__testfixtures__`、`__fixtures__`、`__mocks__`（入れた依存、組み立てた結果、道具の作業用のフォルダ、テストの入力と出力の見本）。
+`audit`・`similar`・`upgrade-check`・`icons`は、次のフォルダを調べません: `node_modules`、`dist`、`build`、`out`、`coverage`、`.next`、`.git`、`.claude`、`storybook-static`、`.turbo`、`.cache`、`__testfixtures__`、`__fixtures__`、`__mocks__`（入れた依存、組み立てた結果、道具の作業用のフォルダ、テストの入力と出力の見本）。
 
 `convert`は、既定ではループ内の`sx`だけを`styled`にし、ほかの`sx`は`sx`のまま値を直します（`typography`の上書きを`variant`に、`palette.mode`の分岐を`theme.applyStyles`に、設定の`tokens`に書いた色と余白をテーマの値に）。中身が同じ`styled`の定義は1つにまとめます。`convert`のオプション: `--all`（ループの外の`sx`も`styled`にする）、`--props`（ループの変数などで変わる値も`styled`に移す。条件で切り替わる値は真偽値のpropsと`variants`に、文字列の値はCSS変数にする。設定の`dynamicProps: true`でも同じ）、`--vars`（色を`theme.vars.palette`で書く）、`--no-vars`（`theme.palette`で書く）、`--after-imports`（定義をファイル末尾ではなくimportの直後に置く）、`--no-format`（Prettierを使わない）。`--vars`も`--no-vars`も付けなければ設定の`useVars`に従い、既定では`(theme.vars || theme).palette`と書きます。
 

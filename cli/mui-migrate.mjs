@@ -6,6 +6,7 @@
 //   mui-migrate init                              対象のプロジェクトに設定を作り、残りの手順を表示する
 //   mui-migrate upgrade-check [dir]               MUIをv9へ上げるときに書き換えが要る箇所を種類ごとに数える（scripts/upgrade-check.mjs）
 //   mui-migrate compare-storybook <前> <後>       変換の前と後に組み立てたStorybookを全ストーリーで撮って比べる（scripts/compare-storybook.mjs）
+//   mui-migrate icons [dir] [--out <file>]       使っているアイコンを集め、1枚のHTMLで探せるようにする（skills/mui-icons/scripts/icons.mjs）
 //   mui-migrate modernize [--out <file>]          影・リップル・大きさなどを今の画面向けに寄せるテーマの設定を作る（scripts/modernize.mjs）
 //   オプション: --vars（theme.vars.palette を使う） --no-vars（theme.palette を使う）
 //               どちらも付けなければ設定の useVars（既定は (theme.vars || theme).palette。どのテーマでも動く）
@@ -341,11 +342,13 @@ Remaining steps (only the ones you need)
    CSS 変数のテーマで themeCssVarsAugmentation の型を入れているなら、useVars を true にすると theme.vars.palette になる。`);
 }
 
+// scriptはscripts/からの名前。スキルと同じスクリプトを使うものは、リポジトリの直下からのパスで渡す
 const delegate = (script) => {
   // 言語の指定は環境変数で渡す（渡した先が --lang en の en を対象のフォルダとして読まないように、引数からは外す）
   const rest = withoutLang(args.slice(1));
   const env = { ...process.env, MUI_MIGRATE_LANG: EN ? "en" : "ja" };
-  const r = spawnSync(process.execPath, [path.join(HERE, "..", "scripts", script), ...rest], { stdio: "inherit", env });
+  const file = script.includes("/") ? path.join(HERE, "..", script) : path.join(HERE, "..", "scripts", script);
+  const r = spawnSync(process.execPath, [file, ...rest], { stdio: "inherit", env });
   process.exit(r.status ?? 1);
 };
 
@@ -356,6 +359,7 @@ else if (cmd === "check") delegate("check-changes.mjs");
 else if (cmd === "init") init();
 else if (cmd === "modernize") delegate("modernize.mjs");
 else if (cmd === "upgrade-check") delegate("upgrade-check.mjs");
+else if (cmd === "icons") delegate("skills/mui-icons/scripts/icons.mjs");
 else if (cmd === "compare-storybook") delegate("compare-storybook.mjs");
 else if (cmd === "--version" || cmd === "-v") console.log(JSON.parse(fs.readFileSync(path.join(HERE, "..", "package.json"), "utf8")).version);
 else {
@@ -369,6 +373,7 @@ else {
     ["check [--staged | --range <ref>]", "変更した行だけを検査する", "Check only the changed lines"],
     ["similar [dir] [--propose [--out <file>]]", "2つ以上のファイルにある同じ指定を、共通の部品の候補に出す", "List styles repeated across files as shared component candidates"],
     ["upgrade-check [dir] [--files] [--json]", "MUIをv9へ上げるときに書き換えが要る箇所を数える", "Count what needs changing to upgrade MUI to v9"],
+    ["icons [dir] [--out <file>] [--json]", "使っているアイコンを集め、探せる1枚のHTMLを書き出す", "Collect the icons in use and write one searchable HTML page"],
     ["compare-storybook <before> <after>", "組み立てたStorybookを2つ撮って、見た目を比べる", "Shoot two Storybook builds and compare the look"],
   ];
   const width = Math.max(...rows.map((r) => r[0].length));
