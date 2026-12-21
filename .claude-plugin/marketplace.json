@@ -1,0 +1,17 @@
+{
+  "name": "mui-migrate",
+  "owner": {
+    "name": "BoxPistols"
+  },
+  "plugins": [
+    {
+      "name": "mui-migrate",
+      "source": "./",
+      "description": "Checks only changed lines and migrates existing code file by file / 変更した行だけを検査し、既存コードはファイル単位で移行する"
+    }
+  ],
+  "metadata": {
+    "description": "Migrate MUI sx to styled components and theme values / MUI の sx を styled とテーマの値へ移す",
+    "version": "0.5.0"
+  }
+}
