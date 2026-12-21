@@ -42,14 +42,15 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
       <button class="icon-btn" type="button" id="open-help" data-tip="使い方と、各設定・色付けの意味" aria-haspopup="dialog" aria-label="ヘルプ">
         <span aria-hidden="true">?</span><span class="label">ヘルプ</span>
       </button>
-      <div class="seg" role="group" aria-label="配色">
+      <button class="icon-btn settings-toggle" type="button" id="toggle-settings" aria-expanded="false" aria-controls="theme-choices lang-choices convert-opts">設定</button>
+      <div class="seg" id="theme-choices" role="group" aria-label="配色">
         <button type="button" data-theme-choice="light" aria-pressed="false">ライト</button>
         <button type="button" data-theme-choice="dark" aria-pressed="true">ダーク</button>
         <button type="button" data-theme-choice="dracula" aria-pressed="false">Dracula</button>
         <button type="button" data-theme-choice="monokai" aria-pressed="false">Monokai</button>
       </div>
       <!-- 言語名はその言語で書く。今の表示が読めない人でも自分の言語を見つけられるように -->
-      <div class="seg" role="group" aria-label="表示言語">
+      <div class="seg" id="lang-choices" role="group" aria-label="表示言語">
         <button type="button" data-lang-choice="ja" lang="ja" aria-pressed="true">日本語</button>
         <button type="button" data-lang-choice="en" lang="en" aria-pressed="false">English</button>
       </div>
@@ -57,7 +58,7 @@ try { var savedTheme = localStorage.getItem("sx2styled:theme"); if (savedTheme =
   </div>
   <div class="tool-row">
     <h1 class="tool-title">sx → styled</h1>
-    <div class="opts" role="group" aria-label="変換の設定">
+    <div class="opts" id="convert-opts" role="group" aria-label="変換の設定">
       <label class="chip" data-tip="paletteなどをtheme.vars経由で参照します。CSS変数のテーマ（cssVariables: true）を使っているときに選びます">
         <input type="checkbox" id="use-vars"> theme.vars
       </label>
