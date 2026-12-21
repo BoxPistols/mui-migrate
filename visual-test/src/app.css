@@ -219,6 +219,11 @@ body {
   outline-offset: 2px;
 }
 
+/* スクロールする枠は端が親で切れることがあるので、選んだときの線を内側に引く */
+.app [data-scroll-focus]:focus-visible {
+  outline-offset: -2px;
+}
+
 .segmented {
   display: inline-flex;
   /* 狭い画面で項目が幅に収まらないときは折り返す（横に送る形だと、隠れた項目に気づけない） */
@@ -1031,6 +1036,12 @@ body {
   border-radius: var(--radius);
   background: #ffffff;
   color: rgba(0, 0, 0, 0.87);
+}
+
+/* 上の「.rule code」の面は画面の配色で暗くなり、図の黒い文字が読めなくなるので、図の中ではライトの値（--surface-sunkenと--line）に固定する */
+.rule-demo-canvas code {
+  background: #f0f1f4;
+  box-shadow: inset 0 0 0 1px #e3e5e9;
 }
 
 .rule-demo figcaption {

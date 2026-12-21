@@ -1306,6 +1306,45 @@ function GithubLink() {
   );
 }
 
+const SCROLL_AREAS = '.app pre, .app .table-scroll, .app .rule-demo';
+
+// 中身がはみ出してスクロールする表・コード・図だけを、Tabキーで選んで矢印キーで動かせるようにする。
+// はみ出すかは幅と文字の大きさで変わるので、収まっているものはTabの順番に入れない
+function useKeyboardScroll(lang: Lang) {
+  useEffect(() => {
+    const update = (el: HTMLElement) => {
+      const style = getComputedStyle(el);
+      const scrolls = (overflow: string) => overflow === 'auto' || overflow === 'scroll';
+      const active = (scrolls(style.overflowX) && el.scrollWidth > el.clientWidth) || (scrolls(style.overflowY) && el.scrollHeight > el.clientHeight);
+      if (active) {
+        el.tabIndex = 0;
+        el.dataset.scrollFocus = '';
+        // figureはfigcaptionが名前になるので、役割と名前を足さない
+        if (el.tagName !== 'FIGURE') {
+          el.setAttribute('role', 'group');
+          el.setAttribute('aria-label', el.tagName === 'PRE' ? t('スクロールできるコード', 'Scrollable code') : t('スクロールできる表', 'Scrollable table'));
+        }
+      } else if (el.dataset.scrollFocus !== undefined) {
+        for (const name of ['tabindex', 'data-scroll-focus', 'role', 'aria-label']) el.removeAttribute(name);
+      }
+    };
+    const updateAll = () => document.querySelectorAll<HTMLElement>(SCROLL_AREAS).forEach(update);
+    const sizes = new ResizeObserver((entries) => entries.forEach((entry) => update(entry.target as HTMLElement)));
+    const scan = () => {
+      sizes.disconnect();
+      document.querySelectorAll<HTMLElement>(SCROLL_AREAS).forEach((el) => sizes.observe(el));
+    };
+    const nodes = new MutationObserver(scan);
+    nodes.observe(document.getElementById('root')!, { childList: true, subtree: true });
+    scan();
+    document.fonts.ready.then(updateAll);
+    return () => {
+      sizes.disconnect();
+      nodes.disconnect();
+    };
+  }, [lang]);
+}
+
 // 検査の画面は既定でダーク。上のバーの切り替えは4つの表示で共通にする
 function App() {
   const [view, selected] = useHashRoute();
@@ -1314,6 +1353,7 @@ function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   // 言語が変わったら全体を描き直す（文言はt()が描くたびに今の言語で返す）
   const lang = useLang();
+  useKeyboardScroll(lang);
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = schemeOf(palette);

@@ -125,8 +125,8 @@ const go = (index: number) => {
   location.hash = stepHref(index);
 };
 
-// 見本の中の入力欄・タブ・一覧は、左右の矢印のキーを自分の操作に使う。そこにフォーカスがあるときは段を切り替えない
-const ARROW_KEY_USERS = 'input, textarea, select, [contenteditable="true"], [role="tablist"], [role="combobox"], [role="listbox"], [role="menu"]';
+// 見本の中の入力欄・タブ・一覧と、スクロールするコードは、左右の矢印のキーを自分の操作に使う。そこにフォーカスがあるときは段を切り替えない
+const ARROW_KEY_USERS = 'input, textarea, select, [contenteditable="true"], [role="tablist"], [role="combobox"], [role="listbox"], [role="menu"], [data-scroll-focus]';
 
 // 上のバーは幅によって1行にも2行にもなる。段の一覧を留める位置を、実際の高さに合わせる
 function useToolbarHeight() {
