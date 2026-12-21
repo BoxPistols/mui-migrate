@@ -196,7 +196,7 @@ app.listen(port);
 
 レンダーするときは、ルートのコンポーネントである`App`を[`CacheProvider`](https://emotion.sh/docs/cache-provider)と[`ThemeProvider`](https://v6.mui.com/system/styles/api/#themeprovider)で包み、スタイルの設定と`theme`をコンポーネントのツリーのすべてのコンポーネントから使えるようにします。
 
-サーバーサイドレンダリングで鍵になる手順は、コンポーネントの最初のHTMLを、クライアントに送る「前に」レンダーすることです。そのために、[ReactDOMServer.renderToString()](https://react.dev/reference/react-dom/server/renderToString)を使います。
+サーバーサイドレンダリングで要になる手順は、コンポーネントの最初のHTMLを、クライアントに送る「前に」レンダーすることです。そのために、[ReactDOMServer.renderToString()](https://react.dev/reference/react-dom/server/renderToString)を使います。
 
 Material UIは、既定のスタイルエンジンとしてEmotionを使います。Emotionのインスタンスからスタイルを取り出す必要があります。そのために、クライアントとサーバーの両方で同じキャッシュの設定を共有する必要があります。
 
