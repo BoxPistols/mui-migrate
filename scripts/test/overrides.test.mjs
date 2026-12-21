@@ -247,10 +247,12 @@ test("テストの入力と出力の見本のフォルダ（__testfixtures__な�
   assert.deepEqual([...new Set(json.sites.map((s) => s.file))], ["src/A.tsx"]);
 });
 
-test("mui-resetの調べるスクリプトは、同じフォルダを外す", async () => {
-  const { IGNORE_DIRS } = await import("../lib/ignore.mjs");
-  const text = fs.readFileSync(path.join(ROOT, "skills/mui-reset/scripts/survey.mjs"), "utf8");
-  const m = text.match(/const SKIP_DIRS = new Set\((\[[^\]]*\])\)/);
-  assert.ok(m, "survey.mjsのSKIP_DIRSの書き方が変わりました。このテストの読み方も合わせてください");
-  assert.deepEqual(JSON.parse(m[1]), [...IGNORE_DIRS]);
-});
+for (const script of ["skills/mui-reset/scripts/survey.mjs", "skills/mui-icons/scripts/icons.mjs"]) {
+  test(`${script}は、同じフォルダを外す`, async () => {
+    const { IGNORE_DIRS } = await import("../lib/ignore.mjs");
+    const text = fs.readFileSync(path.join(ROOT, script), "utf8");
+    const m = text.match(/const SKIP_DIRS = new Set\((\[[^\]]*\])\)/);
+    assert.ok(m, `${script}のSKIP_DIRSの書き方が変わりました。このテストの読み方も合わせてください`);
+    assert.deepEqual(JSON.parse(m[1]), [...IGNORE_DIRS]);
+  });
+}
