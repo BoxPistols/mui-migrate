@@ -42,6 +42,11 @@ test("フォントの名前と部品名を行き来できる（数字で始ま�
   assert.equal(fontToComponent("4g_plus_mobiledata"), "FourGPlusMobiledata");
   assert.equal(componentToFont("AddCircleOutline"), "add_circle_outline");
   assert.equal(componentToFont("ThreeDRotation"), null);
+  // 語に直すのは先頭の数字だけ
+  for (const [font, component] of [["filter_1", "Filter1"], ["signal_wifi_4_bar", "SignalWifi4Bar"], ["crop_16_9", "Crop169"], ["grid_3x3", "Grid3x3"], ["star_purple500", "StarPurple500"], ["add_a_photo", "AddAPhoto"], ["two_wheeler", "TwoWheeler"]]) {
+    assert.equal(fontToComponent(font), component);
+    assert.equal(componentToFont(component), font);
+  }
   assert.deepEqual(splitVariant("DeleteOutlined"), { base: "Delete", variant: "Outlined" });
   assert.deepEqual(splitVariant("SettingsTwoTone"), { base: "Settings", variant: "TwoTone" });
   assert.deepEqual(splitVariant("Add"), { base: "Add", variant: "Filled" });
@@ -141,4 +146,88 @@ test("コマンドとして動き、HTMLを書き出す", () => {
   assert.ok(!fs.existsSync(path.join(root, "mui-icons.html")), "--jsonだけならHTMLを書かない");
   const bad = spawnSync(process.execPath, [SCRIPT, path.join(root, "nothing")], { encoding: "utf8" });
   assert.equal(bad.status, 2);
+});
+
+// 1つのファイルを足したプロジェクトを読む
+function scanWith(files) {
+  const root = project();
+  for (const [rel, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), text);
+  }
+  return scanIcons(root);
+}
+const customOf = (r, name) => r.custom.find((c) => c.name === name);
+
+test("同じ名前の引数や変数は、importしたアイコンの使用に数えない", () => {
+  const r = scanWith({
+    "src/Shadow.tsx": `import SaveIcon from '@mui/icons-material/Save';
+import * as Icons from '@mui/icons-material';
+import { Icon } from '@mui/material';
+function label(SaveIcon: string) { return SaveIcon; }
+function pick({ Icons }: any) { return Icons.Close; }
+function own() { const Icon = 'i'; return <Icon>close</Icon>; }
+function late() { if (true) { var SaveIcon = 1; } return SaveIcon; }
+export const App = () => { const x = 1; return <SaveIcon />; };
+`,
+  });
+  assert.deepEqual(byName(r, "Save").locations.map((l) => l.line), [8]);
+  assert.equal(byName(r, "Close"), undefined);
+});
+
+test("名前空間の開始タグと終了タグは1回に数える", () => {
+  const r = scanWith({ "src/Pair.tsx": `import * as Icons from '@mui/icons-material';\nexport const A = () => <Icons.Save></Icons.Save>;\n` });
+  assert.equal(byName(r, "Save").count, 1);
+});
+
+test("独自のアイコンは、別の名前のdefault importと、複数の別名でも数える", () => {
+  const r = scanWith({
+    "src/Alias.tsx": `import Badge, { SyncDotIcon as A, SyncDotIcon as B } from './icons/TaskBadgeIcon';\nexport const X = () => <><Badge /><A /><B /></>;\n`,
+    "src/icons/Inline.tsx": `import { createSvgIcon } from '@mui/material';\nexport default createSvgIcon(<path d="M1 1h1" />, 'InlineIcon');\n`,
+    "src/UseInline.tsx": `import Other from './icons/Inline';\nexport const Y = () => <Other />;\n`,
+  });
+  assert.equal(customOf(r, "TaskBadgeIcon").count, 3);
+  assert.equal(customOf(r, "SyncDotIcon").count, 3);
+  assert.equal(customOf(r, "InlineIcon").count, 1);
+});
+
+test("外のパッケージの同じ名前の部品は、独自のアイコンに数えない", () => {
+  const use = (src) => `import { TaskBadgeIcon } from '${src}';\nexport const X = () => <TaskBadgeIcon />;\n`;
+  const r = scanWith({
+    "package.json": JSON.stringify({ name: "example-app", dependencies: { "example-declared": "^1.0.0", "@example/icons": "workspace:*" } }),
+    "node_modules/example-installed/package.json": "{}",
+    "src/Declared.tsx": use("example-declared"),
+    "src/Installed.tsx": use("example-installed/icons"),
+    "src/Workspace.tsx": use("@example/icons"),
+  });
+  const files = customOf(r, "TaskBadgeIcon").locations.map((l) => l.file);
+  assert.deepEqual(files.filter((f) => /^src\/[^/]+$/.test(f)), ["src/Workspace.tsx"]);
+});
+
+test("塗らない形と線だけの形を、塗った形にしない", () => {
+  const r = scanWith({
+    "src/icons/Line.tsx": `import { createSvgIcon } from '@mui/material';\nexport const LineIcon = createSvgIcon(<><path fill="none" d="M0 0h24v24H0z" /><path fill="none" stroke="#123456" strokeWidth="2" d="M4 4h9" /></>, 'Line');\n`,
+  });
+  assert.equal(
+    shapesToSvg(customOf(r, "LineIcon").shapes),
+    '<path fill="none" d="M0 0h24v24H0z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h9"/>',
+  );
+});
+
+test("--outは、ソースやほかのファイルを上書きしない", () => {
+  const root = project();
+  const run = (out) => spawnSync(process.execPath, [SCRIPT, root, "--out", out], { encoding: "utf8" });
+  const source = path.join(root, "src/shell/AppHeader.tsx");
+  const link = path.join(root, "link.html");
+  const page = path.join(root, "index.html");
+  fs.symlinkSync(source, link);
+  fs.writeFileSync(page, "<!doctype html><title>app</title>");
+  for (const file of [source, link, page]) {
+    const before = fs.readFileSync(file, "utf8");
+    assert.equal(run(file).status, 2);
+    assert.equal(fs.readFileSync(file, "utf8"), before);
+  }
+  const out = path.join(root, "icons.html");
+  assert.equal(run(out).status, 0);
+  assert.equal(run(out).status, 0, "前に書き出した一覧は書き直せる");
 });

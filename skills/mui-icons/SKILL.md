@@ -29,6 +29,7 @@ npx github:BoxPistols/mui-migrate icons <プロジェクトのフォルダ> --ou
 |---|---|
 | `--src <dir>` | 読むフォルダ。既定は`src`があれば`src`、無ければプロジェクトの全体 |
 | `--group-depth <n>` | 「まとまり別」の束ね方。既定の0はファイルのあるフォルダごと、1以上は上からn段のフォルダ |
+| `--out <file>` | 書き出すHTML。既定は`mui-icons.html`。この道具が前に書き出したファイルだけを上書きし、ソースやほかのHTMLを指定すると書かずに止まる |
 | `--json` | 集めた結果をJSONで出す（`--out`を付けなければHTMLは書かない） |
 | `--lang en` | 画面と出力を英語にする（環境変数`MUI_MIGRATE_LANG=en`でも同じ） |
 
@@ -43,7 +44,7 @@ npx github:BoxPistols/mui-migrate icons <プロジェクトのフォルダ> --ou
 | 独自のSVG | `createSvgIcon(<path d="…" />, 'Name')`、`<SvgIcon>…</SvgIcon>`を返す部品 | 定義した名前を参照した箇所ごとに1回 |
 
 - `add`（フォント）と`Add`（import）は同じアイコンとして1件にまとめ、書き方と変種（Filled・Outlined・Rounded・Sharp・TwoTone）の内訳を持つ。
-- 数字で始まる名前は、`@mui/icons-material`の付け方で語に直す（`3d_rotation`→`ThreeDRotation`、`20mp`→`TwentyZeroMp`）。
+- 数字で始まる名前は、`@mui/icons-material`の付け方で語に直す（`3d_rotation`→`ThreeDRotation`、`20mp`→`TwentyZeroMp`）。途中の数字は数字のまま（`filter_1`→`Filter1`）。
 - `<Icon>{name}</Icon>`や`Icons[name]`のように名前を式で組み立てた箇所は数えられないので、「数えられなかった箇所」としてファイルと行を出す。
 - 形と実在の確認は、プロジェクトに入っている`@mui/icons-material`の定義から取る（外のCDNを読まない）。入っていなければ、形は描かず実在は「未確認」にする。
 

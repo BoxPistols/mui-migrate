@@ -26,7 +26,13 @@ const FONT_CLASS_VARIANT = {
 };
 // 形として埋め込む要素と属性。これ以外は描かない（ソースから取った値をそのままHTMLに入れないため）
 const SHAPE_TAGS = new Set(["path", "circle", "ellipse", "rect", "polygon", "polyline", "line"]);
-const SHAPE_ATTRS = new Set(["d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "width", "height", "points", "opacity", "fillOpacity", "fill-opacity", "transform", "fillRule", "fill-rule", "clipRule", "clip-rule"]);
+const SHAPE_ATTRS = new Set(["d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "width", "height", "points", "opacity", "fillOpacity", "fill-opacity", "transform", "fillRule", "fill-rule", "clipRule", "clip-rule", "fill", "stroke", "strokeWidth", "stroke-width", "strokeLinecap", "stroke-linecap", "strokeLinejoin", "stroke-linejoin"]);
+// 塗りと線の色は、見えない補助の形（fill="none"）と線だけの形を区別できる値に絞る。決まった色は、ページの文字色で描く
+function shapeAttr(key, value) {
+  if (!SHAPE_ATTRS.has(key) || value == null) return null;
+  if (key === "fill" || key === "stroke") return value === "none" ? "none" : "currentColor";
+  return value;
+}
 
 // ---- 名前 ----
 
@@ -53,18 +59,34 @@ export function fontToComponent(name) {
     .trim()
     .split(/[_\s-]+/)
     .filter(Boolean)
-    .map((token) => {
-      const m = token.match(/^(\d+)(.*)$/);
+    .map((token, i) => {
+      // 語に直すのは名前の先頭の数字だけ（filter_1はFilter1のまま）
+      const m = i === 0 && token.match(/^(\d+)(.*)$/);
       const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
       return m ? numberWord(m[1]) + cap(m[2]) : cap(token);
     })
     .join("");
 }
 
+// 数字の区切りが規則どおりでない名前と、数の語で始まるが数字から作られていない名前
+const FONT_NAME_EXCEPTIONS = {
+  Co2: "co2",
+  Crop169: "crop_16_9",
+  Crop32: "crop_3_2",
+  Crop54: "crop_5_4",
+  Crop75: "crop_7_5",
+  Grid3x3: "grid_3x3",
+  Grid4x4: "grid_4x4",
+  StarBorderPurple500: "star_border_purple500",
+  StarPurple500: "star_purple500",
+  TwoWheeler: "two_wheeler",
+};
+
 /** 部品名からフォントの名前を作る。数字で始まる名前は語から数字へ戻せないので null */
 export function componentToFont(name) {
+  if (Object.hasOwn(FONT_NAME_EXCEPTIONS, name)) return FONT_NAME_EXCEPTIONS[name];
   if (/^(Zero|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Eleven|Twelve|Thirteen|Fourteen|Fifteen|Sixteen|Seventeen|Eighteen|Nineteen|Twenty|Thirty|Forty|Fifty|Sixty|Seventy|Eighty|Ninety)[A-Z]/.test(name)) return null;
-  return name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase();
+  return name.replace(/(?<=[A-Za-z0-9])(?=[A-Z])|(?<=[A-Za-z])(?=\d)/g, "_").toLowerCase();
 }
 
 /** AddOutlinedを、元の名前Addと変種Outlinedに分ける */
@@ -153,8 +175,8 @@ function jsxShapes(ts, node) {
       for (const a of attributesOf(ts, n)) {
         if (!ts.isJsxAttribute(a)) continue;
         const key = a.name.getText();
-        const value = attrValue(ts, a);
-        if (SHAPE_ATTRS.has(key) && value != null) attrs[key] = value;
+        const value = shapeAttr(key, attrValue(ts, a));
+        if (value != null) attrs[key] = value;
       }
       if (Object.keys(attrs).length) shapes.push({ tag: tagName(ts, n), attrs });
     }
@@ -178,8 +200,8 @@ function packageShapes(ts, file) {
         for (const p of props.properties) {
           if (!ts.isPropertyAssignment(p)) continue;
           const key = p.name.getText(sf).replace(/^["']|["']$/g, "");
-          const value = literalText(ts, p.initializer);
-          if (SHAPE_ATTRS.has(key) && value != null) attrs[key] = value;
+          const value = shapeAttr(key, literalText(ts, p.initializer));
+          if (value != null) attrs[key] = value;
         }
         if (Object.keys(attrs).length) shapes.push({ tag, attrs });
       }
@@ -191,6 +213,49 @@ function packageShapes(ts, file) {
 }
 
 // ---- 1つのファイルを読む ----
+
+/** 名前がどこで宣言されたものかを返す関数を作る。ファイルの直下（importを含む）なら0、内側の宣言ならその範囲の番号 */
+function scopeResolver(ts) {
+  const declared = new Map(); // 範囲のノード → { id, names }
+  const bind = (name, names) => {
+    if (ts.isIdentifier(name)) names.add(name.text);
+    else for (const el of name.elements) if (ts.isBindingElement(el)) bind(el.name, names);
+  };
+  const bindList = (list, names) => list.declarations.forEach((d) => bind(d.name, names));
+  const bindStatements = (statements, names) => {
+    for (const st of statements) {
+      if (ts.isVariableStatement(st)) bindList(st.declarationList, names);
+      else if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st) || ts.isEnumDeclaration(st)) && st.name) names.add(st.name.text);
+    }
+  };
+  // varは、どのブロックに書いても関数の全体で見える
+  const bindVars = (node, names) => {
+    if (ts.isFunctionLike(node)) return;
+    if (ts.isVariableDeclarationList(node) && !(node.flags & ts.NodeFlags.BlockScoped)) bindList(node, names);
+    ts.forEachChild(node, (c) => bindVars(c, names));
+  };
+  const namesOf = (node) => {
+    const names = new Set();
+    if (ts.isFunctionLike(node)) {
+      for (const p of node.parameters) bind(p.name, names);
+      if (ts.isFunctionExpression(node) && node.name) names.add(node.name.text);
+      if (node.body) bindVars(node.body, names);
+    } else if (ts.isBlock(node) || ts.isModuleBlock(node)) bindStatements(node.statements, names);
+    else if (ts.isCaseBlock(node)) node.clauses.forEach((c) => bindStatements(c.statements, names));
+    else if (ts.isForStatement(node) || ts.isForInStatement(node) || ts.isForOfStatement(node)) {
+      if (node.initializer && ts.isVariableDeclarationList(node.initializer)) bindList(node.initializer, names);
+    } else if (ts.isCatchClause(node) && node.variableDeclaration) bind(node.variableDeclaration.name, names);
+    return names;
+  };
+  return (id) => {
+    for (let n = id.parent; n && !ts.isSourceFile(n); n = n.parent) {
+      if (!declared.has(n)) declared.set(n, { id: declared.size + 1, names: namesOf(n) });
+      const scope = declared.get(n);
+      if (scope.names.has(id.text)) return scope.id;
+    }
+    return 0;
+  };
+}
 
 function isIconsPackage(src) {
   return src === "@mui/icons-material" || src === "@mui/icons-material/esm";
@@ -205,7 +270,11 @@ function scanFile(ts, file, rel) {
   const svgIconLocals = new Set();
   const createLocals = new Set();
   const imports = new Map(); // ローカルの名前 → importした場所（独自のSVGアイコンの使用箇所を結ぶため）
-  const out = { uses: [], uncounted: [], defs: [], refs: [], imports };
+  const scopeOf = scopeResolver(ts);
+  /** importした名前への参照か（同じ名前の引数や変数で隠れていないか） */
+  const refersTo = (locals, node) => ts.isIdentifier(node) && locals.has(node.text) && scopeOf(node) === 0;
+  const tagNode = (el) => (ts.isJsxElement(el) ? el.openingElement.tagName : el.tagName);
+  const out = { defaultName: null, uses: [], uncounted: [], defs: [], refs: [], imports };
 
   for (const st of sf.statements) {
     if (!ts.isImportDeclaration(st) || !ts.isStringLiteral(st.moduleSpecifier) || !st.importClause) continue;
@@ -239,13 +308,21 @@ function scanFile(ts, file, rel) {
     for (const el of named) imports.set(el.name.text, { src, imported: (el.propertyName ?? el.name).text });
   }
 
-  const declaredName = (node) => {
+  const declaration = (node) => {
     // const Name = createSvgIcon(...) / const Name = (props) => <SvgIcon>… / function Name() { return <SvgIcon>… }
     let n = node.parent;
     while (n && !ts.isVariableDeclaration(n) && !ts.isFunctionDeclaration(n) && !ts.isSourceFile(n)) n = n.parent;
-    if (n && (ts.isVariableDeclaration(n) || ts.isFunctionDeclaration(n)) && n.name && ts.isIdentifier(n.name)) return n.name.text;
+    if (n && (ts.isVariableDeclaration(n) || ts.isFunctionDeclaration(n)) && n.name && ts.isIdentifier(n.name)) return n.name;
     return null;
   };
+  for (const st of sf.statements) {
+    // export default Name; / export default function Name() {} / export { Name as default };
+    if (ts.isExportAssignment(st) && ts.isIdentifier(st.expression)) out.defaultName = st.expression.text;
+    if (ts.isFunctionDeclaration(st) && st.name && st.modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword)) out.defaultName = st.name.text;
+    if (ts.isExportDeclaration(st) && !st.moduleSpecifier && st.exportClause && ts.isNamedExports(st.exportClause)) {
+      for (const el of st.exportClause.elements) if (el.name.text === "default" && el.propertyName) out.defaultName = el.propertyName.text;
+    }
+  }
   const isReference = (id) => {
     const p = id.parent;
     // export default Name; は定義を外へ出すだけで、使っている箇所ではない
@@ -253,6 +330,7 @@ function scanFile(ts, file, rel) {
     if (ts.isPropertyAccessExpression(p) && p.name === id) return false;
     if ((ts.isPropertyAssignment(p) || ts.isJsxAttribute(p) || ts.isPropertySignature(p) || ts.isMethodDeclaration(p)) && p.name === id) return false;
     if ((ts.isVariableDeclaration(p) || ts.isFunctionDeclaration(p) || ts.isParameter(p)) && p.name === id) return false;
+    if (ts.isBindingElement(p) && (p.name === id || p.propertyName === id)) return false;
     if (ts.isJsxClosingElement(p)) return false;
     return true;
   };
@@ -260,20 +338,21 @@ function scanFile(ts, file, rel) {
 
   const visit = (node) => {
     if (ts.isIdentifier(node) && isReference(node)) {
-      const icon = iconLocals.get(node.text);
+      const scope = scopeOf(node);
+      const icon = scope === 0 && iconLocals.get(node.text);
       if (icon) out.uses.push({ ...icon, style: "import", line: lineOf(sf, node) });
-      else out.refs.push({ name: node.text, line: lineOf(sf, node) });
+      else out.refs.push({ name: node.text, scope, line: lineOf(sf, node) });
     }
     // Icons.Add は数え、Icons[name] は数えられない箇所にする
-    if (ts.isPropertyAccessExpression(node) && ts.isIdentifier(node.expression) && namespaces.has(node.expression.text)) {
+    if (ts.isPropertyAccessExpression(node) && !ts.isJsxClosingElement(node.parent) && refersTo(namespaces, node.expression)) {
       out.uses.push({ ...splitVariant(node.name.text), style: "import", line: lineOf(sf, node) });
     }
-    if (ts.isElementAccessExpression(node) && ts.isIdentifier(node.expression) && namespaces.has(node.expression.text)) {
+    if (ts.isElementAccessExpression(node) && refersTo(namespaces, node.expression)) {
       const name = literalText(ts, node.argumentExpression);
       if (name) out.uses.push({ ...splitVariant(name), style: "import", line: lineOf(sf, node) });
       else out.uncounted.push({ line: lineOf(sf, node), text: lineText(sf, node), reason: "namespace" });
     }
-    if ((ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) && fontLocals.has(tagName(ts, node))) {
+    if ((ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) && refersTo(fontLocals, tagNode(node))) {
       let variant = "Filled";
       for (const a of attributesOf(ts, node)) {
         if (!ts.isJsxAttribute(a) || !["baseClassName", "className"].includes(a.name.getText())) continue;
@@ -292,15 +371,19 @@ function scanFile(ts, file, rel) {
         out.uncounted.push({ line: lineOf(sf, node), text: lineText(sf, node), reason: children.length ? "font" : "fontEmpty" });
       }
     }
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && createLocals.has(node.expression.text)) {
-      const name = declaredName(node) ?? literalText(ts, node.arguments[1]);
-      if (name) out.defs.push({ name, kind: "createSvgIcon", line: lineOf(sf, node), shapes: node.arguments[0] ? jsxShapes(ts, node.arguments[0]) : [] });
+    if (ts.isCallExpression(node) && refersTo(createLocals, node.expression)) {
+      const id = declaration(node);
+      const name = id?.text ?? literalText(ts, node.arguments[1]);
+      // export default createSvgIcon(…, 'Name') は、2つめの引数の名前で扱う
+      if (name && !id && ts.isExportAssignment(node.parent)) out.defaultName = name;
+      if (name) out.defs.push({ name, scope: id ? scopeOf(id) : 0, kind: "createSvgIcon", line: lineOf(sf, node), shapes: node.arguments[0] ? jsxShapes(ts, node.arguments[0]) : [] });
     }
-    if ((ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) && svgIconLocals.has(tagName(ts, node))) {
-      const name = declaredName(node);
+    if ((ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) && refersTo(svgIconLocals, tagNode(node))) {
+      const id = declaration(node);
+      const name = id?.text;
       if (name && /^[A-Z]/.test(name) && !seenSvgIconDefs.has(name)) {
         seenSvgIconDefs.add(name);
-        out.defs.push({ name, kind: "SvgIcon", line: lineOf(sf, node), shapes: jsxShapes(ts, node) });
+        out.defs.push({ name, scope: scopeOf(id), kind: "SvgIcon", line: lineOf(sf, node), shapes: jsxShapes(ts, node) });
       }
     }
     ts.forEachChild(node, visit);
@@ -322,6 +405,30 @@ function resolveImport(fromRel, src, known) {
   const base = path.posix.normalize(path.posix.join(path.posix.dirname(fromRel), src));
   const candidates = [base, ...[".tsx", ".ts", ".jsx", ".js", ".mjs"].flatMap((e) => [base + e, `${base}/index${e}`])];
   return candidates.find((c) => known.has(c)) ?? null;
+}
+
+/** 外のパッケージからのimportか。@/のような別名のパスと、リポジトリの中のパッケージは外に数えない */
+function externalChecker(root) {
+  let declared = {};
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+    declared = { ...pkg.peerDependencies, ...pkg.devDependencies, ...pkg.dependencies };
+  } catch {}
+  const cache = new Map();
+  const check = (name) => {
+    for (let dir = root; ; dir = path.dirname(dir)) {
+      const installed = path.join(dir, "node_modules", name);
+      if (fs.existsSync(installed)) return fs.realpathSync(installed).split(path.sep).includes("node_modules");
+      if (path.dirname(dir) === dir) break;
+    }
+    return Object.hasOwn(declared, name) && !/^(workspace|file|link|portal):/.test(declared[name]);
+  };
+  return (src) => {
+    const name = src.match(/^(@[^/]+\/[^/]+|[^@./~#][^/]*)/)?.[0];
+    if (!name) return false;
+    if (!cache.has(name)) cache.set(name, check(name));
+    return cache.get(name);
+  };
 }
 
 /**
@@ -362,19 +469,28 @@ export function scanIcons(root, { src, groupDepth = 0 } = {}) {
   // 独自のSVGアイコン: 定義した名前を、同じファイルの参照と、その定義をimportしたファイルの参照で数える
   const defs = [];
   for (const [rel, r] of scanned) for (const d of r.defs) defs.push({ ...d, file: rel });
+  const isExternal = externalChecker(base);
   const custom = defs.map((d) => {
     const locations = [];
     for (const [rel, r] of scanned) {
-      let local = null;
-      if (rel === d.file) local = d.name;
+      const locals = new Set();
       for (const [name, imp] of r.imports) {
         const target = resolveImport(rel, imp.src, rels);
-        const sameName = imp.imported === d.name || (imp.imported === "default" && name === d.name);
+        if (target) {
+          if (target !== d.file) continue;
+          // default importは好きな名前を付けられるので、定義のファイルが何をdefaultで出しているかで結ぶ
+          const { defaultName } = scanned.get(target);
+          if (imp.imported === "default" ? (defaultName ?? name) === d.name : imp.imported === d.name) locals.add(name);
+          continue;
+        }
         // 別名のimport（@/components/iconsなど）は場所を解けないので、同じ名前の定義が1つだけなら結ぶ
-        if (sameName && (target === d.file || (!target && defs.filter((x) => x.name === d.name).length === 1))) local = name;
+        const sameName = imp.imported === d.name || (imp.imported === "default" && name === d.name);
+        if (sameName && !isExternal(imp.src) && defs.filter((x) => x.name === d.name).length === 1) locals.add(name);
       }
-      if (!local) continue;
-      for (const ref of r.refs) if (ref.name === local && !(rel === d.file && ref.line === d.line)) locations.push({ file: rel, line: ref.line, group: groupOf(rel, groupDepth) });
+      for (const ref of r.refs) {
+        const own = rel === d.file && ref.name === d.name && ref.scope === d.scope && ref.line !== d.line;
+        if (own || (locals.has(ref.name) && ref.scope === 0)) locations.push({ file: rel, line: ref.line, group: groupOf(rel, groupDepth) });
+      }
     }
     for (const l of locations) filesWithIcons.add(l.file);
     return { name: d.name, kind: d.kind, file: d.file, line: d.line, shapes: d.shapes.length ? d.shapes : null, count: locations.length, locations };
@@ -456,6 +572,9 @@ export function shapesToSvg(shapes) {
     .map((s) => `<${s.tag} ${Object.entries(s.attrs).filter(([k]) => SHAPE_ATTRS.has(k)).map(([k, v]) => `${kebab(k)}="${esc(v)}"`).join(" ")}/>`)
     .join("");
 }
+
+// 書き出したHTMLに入れる印。上書きしてよいファイルかをこれで見分ける
+const GENERATOR = '<meta name="generator" content="mui-migrate icons">';
 
 const TEXT = {
   ja: {
@@ -542,6 +661,7 @@ export function renderPage(result, { lang = "ja" } = {}) {
 <html lang="${lang === "en" ? "en" : "ja"}">
 <head>
 <meta charset="utf-8">
+${GENERATOR}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(L.title)} — ${esc(result.project)}</title>
 <style>
@@ -686,6 +806,8 @@ let tab = 0;
 const glyph = (svg) => svg ? '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + svg + '</svg>' : '<span class="glyph-none" aria-hidden="true">?</span>';
 const matches = (names, q) => !q || names.some((n) => key(n).includes(q));
 const importName = (icon) => icon.importName;
+// 使っている変種の名前（AddOutlinedなど）でも探せるようにする
+const namesOf = (icon) => [icon.name, ...icon.font, ...Object.keys(icon.variants).map((v) => v === "Filled" ? icon.name : icon.name + v)];
 const badges = (icon) => {
   const b = [];
   if (icon.mixed && icon.mixed.styles) b.push(T.mixedStyles);
@@ -706,12 +828,12 @@ function render() {
   const panel = $("#panel");
   panel.setAttribute("aria-labelledby", "tab-" + tab);
   if (tab === 0) {
-    const hits = DATA.icons.filter((i) => matches([i.name, ...i.font, importName(i)], q));
+    const hits = DATA.icons.filter((i) => matches(namesOf(i), q));
     panel.innerHTML = '<p class="count">' + esc(fmt.shown(hits.length, DATA.icons.length)) + '</p>' +
       (hits.length ? '<ul class="grid">' + hits.map((i) => card(i, i.count, "icon")).join("") + '</ul>' : '<p>' + esc(T.empty) + '</p>');
   } else if (tab === 1) {
     const parts = DATA.groups.map((g) => {
-      const items = g.icons.filter((x) => { const i = byName.get(x.name); return matches([i.name, ...i.font, importName(i)], q); });
+      const items = g.icons.filter((x) => { const i = byName.get(x.name); return matches(namesOf(i), q); });
       return items.length ? '<section class="group"><h2>' + esc(g.name) + '</h2><ul class="grid">' + items.map((x) => card(byName.get(x.name), x.count, "icon")).join("") + '</ul></section>' : "";
     }).join("");
     panel.innerHTML = '<p class="count">' + esc(fmt.groupNote(DATA.groupDepth)) + '</p>' + (parts || '<p>' + esc(T.empty) + '</p>');
@@ -841,6 +963,15 @@ function printSummary(result, t) {
   if (s.missing) console.log(t(`@mui/icons-materialに見つからない名前: ${s.missing}種類`, `Names not found in @mui/icons-material: ${s.missing}`));
 }
 
+/** 書き出してよい場所か。前に書き出した一覧と空のファイルだけを上書きし、ソースやほかのHTMLは消さない */
+function outputProblem(file, t) {
+  if (!fs.existsSync(file)) return null;
+  const stat = fs.statSync(file);
+  if (stat.isDirectory()) return t(`${file} はフォルダです。--outには書き出すファイルを指定してください`, `${file} is a folder. Give a file to --out`);
+  if (!stat.isFile() || stat.size === 0 || fs.readFileSync(file, "utf8").includes(GENERATOR)) return null;
+  return t(`${file} は、この道具が書き出したファイルではないので上書きしません。--outに別の名前を指定してください`, `${file} was not written by this tool, so it is not overwritten. Give another name to --out`);
+}
+
 // シンボリックリンク越しに呼ばれても動くように、実体のパスで比べる
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
   const args = process.argv.slice(2);
@@ -856,6 +987,13 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(file
     console.error(t(`${root} はフォルダではありません。プロジェクトのフォルダを指定してください`, `${root} is not a folder. Give the project folder`));
     process.exit(2);
   }
+  const json = args.includes("--json");
+  const out = valueOf("--out") ?? (json ? null : "mui-icons.html");
+  const problem = out && outputProblem(path.resolve(out), t);
+  if (problem) {
+    console.error(problem);
+    process.exit(2);
+  }
   const depth = Number(valueOf("--group-depth") ?? 0);
   let result;
   try {
@@ -864,8 +1002,6 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(file
     console.error(e.message);
     process.exit(2);
   }
-  const json = args.includes("--json");
-  const out = valueOf("--out") ?? (json ? null : "mui-icons.html");
   if (json) console.log(JSON.stringify(result, null, 2));
   if (out) {
     const file = path.resolve(out);
