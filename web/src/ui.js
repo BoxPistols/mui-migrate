@@ -701,6 +701,22 @@
     $("#work").style.setProperty("--cols", vis.map((p) => `minmax(${PANE_MIN[p]}px, ${layout.w[p]}fr)`).join(" 1px "));
     $("#work").classList.toggle("solo", layout.show.in !== layout.show.out);
     document.querySelectorAll("[data-panel]").forEach((b) => b.setAttribute("aria-pressed", String(layout.show[b.dataset.panel])));
+    updateSplitterValues();
+  }
+
+  // 線の位置を、左右のパネルの幅の合計に対する左の割合（%）で読み上げソフトに伝える
+  function updateSplitterValues() {
+    document.querySelectorAll(".splitter").forEach((sp) => {
+      if (sp.hidden) return;
+      const [a, b] = neighbors(sp);
+      const wa = paneEl(a).getBoundingClientRect().width;
+      const total = wa + paneEl(b).getBoundingClientRect().width;
+      if (!total) return;
+      const percent = (px) => Math.round((px / total) * 100);
+      sp.setAttribute("aria-valuemin", percent(PANE_MIN[a]));
+      sp.setAttribute("aria-valuemax", percent(total - PANE_MIN[b]));
+      sp.setAttribute("aria-valuenow", percent(wa));
+    });
   }
 
   function saveLayout() {
@@ -732,6 +748,8 @@
       if (v && v.show && v.w) layout = { show: { ...layout.show, ...v.show }, w: { ...layout.w, ...v.w } };
     } catch (e) {}
     applyLayout();
+    // 画面の幅が変わると、割合の下限と上限も変わる
+    new ResizeObserver(updateSplitterValues).observe($("#work"));
     document.querySelectorAll("[data-panel]").forEach((b) => b.addEventListener("click", () => {
       const p = b.dataset.panel;
       // すべて隠すと何も見えなくなるので、最後の1つは隠さない
