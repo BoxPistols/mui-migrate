@@ -18,6 +18,7 @@ argument-hint: "[--staged]"
    node "${CLAUDE_PLUGIN_ROOT}/scripts/check-changes.mjs" --json --staged # コミット予定の変更だけ
    ```
 
+   終了コードが0でなく`error`があるときは、Gitの比較に失敗していて何も調べていない。`error`の理由を伝えて止まる。
    `results` が空なら「直す箇所はありません」と伝えて終える。
 
 2. 指摘の種類ごとに直す。

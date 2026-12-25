@@ -184,13 +184,13 @@ npx mui-migrate --help        # the list of commands; add --lang en for English
 | `similar [dir] --propose [--out <file>]` | Turn the `sx` groups into named `styled` components and print the code. `--out` writes it to a new file (an existing file is never overwritten). Your files are not changed |
 | `upgrade-check [dir] [--files] [--json]` | Count what needs changing to upgrade MUI to v9 (removed system props, props and icons, Grid usage, theme keys), by kind. It prints only counts and file counts; `--files` also prints the places |
 | `icons [dir] [--out <file>] [--json] [--group-depth <n>]` | Collect the MUI icons in use (`@mui/icons-material` imports, `<Icon>` font icons, custom `createSvgIcon` and `SvgIcon` icons) and write one HTML page to search them by name (`mui-icons.html` by default). Places that build the name with an expression are listed separately. Nothing is written to your source |
-| `compare-storybook <before> <after> [--out <dir>] [--only <text>] [--workers <n>] [--playwright <dir>]` | Shoot every story of two `build-storybook` outputs (before and after a conversion or upgrade) and compare images and computed styles. The before side is shot twice, and stories that change on every render are skipped. Each run also checks that a 1px change is detected. Playwright is looked up in your project, the current folder, and the folders that hold the builds (`--playwright` passes a location). Results go to a temporary folder by default, and the last line prints its path |
+| `compare-storybook <before> <after> [--out <dir>] [--only <text>] [--workers <n>] [--playwright <dir>]` | Shoot every story of two `build-storybook` outputs (before and after a conversion or upgrade) and compare images and computed styles. The before side is shot twice, and stories that change on every render are skipped. Each run also checks that a 1px change is detected. If nothing could be compared, the command reports that and exits with a non-zero code (`verdict` in `--json` and `result.json` is `same`, `different` or `unknown`). Playwright is looked up in your project, the current folder, and the folders that hold the builds (`--playwright` passes a location). Results go to a temporary folder by default, and the last line prints its path |
 | `convert <file\|dir...>` | Show the conversion as a diff. Nothing is written. A folder is expanded to the files that have `sx`, by the same rules as `audit`, and the count is printed first |
 | `convert <file\|dir...> --write` | Rewrite the files, then run your project's Prettier if it exists (a file that did not match the Prettier config before the conversion is left unformatted, to keep the diff small). With a folder, it writes only when every file is tracked by git and has no uncommitted changes; otherwise it writes nothing and lists the files, so the rewrite can always be reverted with `git checkout`. If a file cannot be read, the other files are still converted and the exit code is 1 |
 | `<command> --lang en` | Print the output in English. To make English the default for the whole team, including ESLint messages, set `"lang": "en"` in the settings file (`init --lang en` writes it when it creates the file; for an existing file, add it yourself). `MUI_MIGRATE_LANG=en` or `ja` overrides the setting. The per-element style differences in `compare-storybook` stay in Japanese |
-| `check` | Check only uncommitted changed lines |
-| `check --staged` | Check only staged lines (for pre-commit) |
-| `check --range origin/main` | Check lines changed since a base commit (for CI) |
+| `check` | Check only uncommitted changed lines. Exits with 1 when there are problems, and with 2 and a reason when git could not compare (the base was not found, not a git repository, and so on) |
+| `check --staged` | Check only staged lines, using the staged content (for pre-commit). When a file differs from the working tree, its content is passed to `lintCommand` with `--stdin` |
+| `check --range origin/main` | Check lines changed since a base commit, using the content at HEAD (for CI) |
 | `modernize [--out <file>] [--list]` | Create a theme file that resets MUI's default look (shadows, ripple, size, corners, text, labels, motion). See [Start here](#start-here-reset-the-default-look) |
 
 `audit`, `similar`, `upgrade-check` and `icons` never scan these folders: `node_modules`, `dist`, `build`, `out`, `coverage`, `.next`, `.git`, `.claude`, `storybook-static`, `.turbo`, `.cache`, `__testfixtures__`, `__fixtures__`, `__mocks__` (installed dependencies, build output, tool working folders, and test input/output samples).
@@ -290,7 +290,7 @@ Settings are read from, in order of priority:
 {
   "mode": "new",
   "srcDir": "src",
-  "lintCommand": "npx --no eslint --no-warn-ignored --format json",
+  "lintCommand": "npx --no -- eslint --no-warn-ignored --format json",
   "lintRules": ["mui-migrate/", "no-raw-values", "no-restyle"],
   "vrtCommand": "",
   "useVars": "fallback",
@@ -302,7 +302,7 @@ Settings are read from, in order of priority:
 |---|---|
 | `mode` | `off` / `warn` / `new` / `touched` |
 | `srcDir` | Directory scanned by `audit` and `/mui-migrate:sx-migrate` |
-| `lintCommand` | A command that prints ESLint JSON output. The file path is appended. `npx --no` prevents automatic downloads |
+| `lintCommand` | A command that prints ESLint JSON output. The file path is appended. `npx --no --` prevents automatic downloads (without the trailing `--`, npm reads the ESLint options as its own and no JSON comes back) |
 | `lintRules` | Rule IDs (substring match) treated as violations. An empty array means every rule |
 | `vrtCommand` | Visual regression test command (for example `npx test-storybook`). If empty, migration stops at `converted` |
 | `useVars` | How colours are written in `styled`. `"fallback"` writes `(theme.vars || theme).palette` (works with and without a CSS variables theme), `true` writes `theme.vars.palette` (assumes a CSS variables theme and the `themeCssVarsAugmentation` types), `false` writes `theme.palette` |

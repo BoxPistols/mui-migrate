@@ -46,7 +46,8 @@
   const lineDiff = (a, b) => state.E.lineDiff(a, b);
 
   // ---- 解析と変換 -------------------------------------------------------
-  const keyOf = (site) => `${site.tag}@${site.line}`;
+  // 解析した箇所ごとの識別子。sxの位置はファイルの中で重ならない。入力を変えると選択は消えるので、古い位置は残らない
+  const keyOf = (site) => String(site.id);
 
   function defaultChecked(site) {
     if (site.status === "skip") return false;
@@ -304,6 +305,7 @@
     btn.disabled = true;
     btn.textContent = tr("名前を考えています…", "Suggesting names…");
     $("#ai-status").textContent = "";
+    const source = state.source;
     const reserved = new Set(state.analysis.usedNames);
     const items = targets.map((s) => ({
       id: keyOf(s),
@@ -319,6 +321,8 @@
       // 窓口が1回に受け取る数に合わせて分けて送る。先に決めた名前は、後の組で使わないよう渡す
       for (let at = 0; at < items.length; at += AI_LIMITS.items) {
         const out = await state.sample.json("names", { reserved: [...used], items: items.slice(at, at + AI_LIMITS.items) });
+        // 待っている間に入力が変わったら、位置が別の箇所を指すので使わない
+        if (state.source !== source || $("#input").value !== source) throw { code: "stale" };
         for (const { id, name } of out.names || []) {
           const site = targets.find((s) => keyOf(s) === id);
           if (!site) continue;
@@ -335,6 +339,7 @@
     } catch (e) {
       $("#ai-status").textContent = e && e.code === "not_granted" ? tr("AI の利用が許可されませんでした", "AI use was not allowed")
         : e && e.code === "daily_limit" ? DAILY_LIMIT_TEXT()
+        : e && e.code === "stale" ? tr("入力が変わったため、名前の提案を使いませんでした", "The input changed, so the suggested names were not used")
         : tr("名前を提案できませんでした", "Could not suggest names");
       if (e && (e.code === "not_granted" || e.code === "daily_limit")) { state.sample = null; updateAiVisibility(); }
     }
@@ -907,10 +912,6 @@
     bind();
     // 言語を変えたら、組み立てた文言を作り直す
     I18N.onChange(() => {
-      // 見本のままなら、見本の画面の文字も切り替える。手で書き換えたコードには触らない
-      const ta = $("#input");
-      const other = Object.entries(SAMPLE_TEXT_EN).reduce((code, [ja, en]) => code.split(ja).join(en), window.__SAMPLE__);
-      if (ta.value === window.__SAMPLE__ || ta.value === other) { ta.value = sampleCode(); onInput(); }
       if (!state.E) return;
       renderSummary();
       renderList();

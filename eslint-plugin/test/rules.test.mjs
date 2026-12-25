@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ESLint, RuleTester } from "eslint";
+import { ESLint, Linter, RuleTester } from "eslint";
 import tsParser from "@typescript-eslint/parser";
 import plugin from "../index.js";
 
@@ -34,13 +34,13 @@ test("no-loop-sx", () => {
     invalid: [
       { code: LOOP_BEFORE, output: LOOP_AFTER, errors: [{ messageId: "loopSx" }] },
       {
-        code: "const A = () => items.flatMap(function (i) { return <Box key={i} sx={{ p: 1 }} />; });",
+        code: "import { Box } from '@mui/material';\nconst A = () => items.flatMap(function (i) { return <Box key={i} sx={{ p: 1 }} />; });",
         output: "import { styled } from '@mui/material/styles';\nconst A = () => items.flatMap(function (i) { return <AItemContainer key={i} />; });\n\nconst AItemContainer = styled('div')(({ theme }) => ({\n  padding: theme.spacing(1),\n}));\n",
         errors: [{ messageId: "loopSx" }],
       },
       // 1つのファイルに複数あっても、1回の修正でまとめて直す
       {
-        code: "const A = () => items.map((i) => <Box key={i} sx={{ p: 1 }}><Typography sx={{ mt: 2 }}>{i}</Typography></Box>);",
+        code: "import { Box } from '@mui/material';\nconst A = () => items.map((i) => <Box key={i} sx={{ p: 1 }}><Typography sx={{ mt: 2 }}>{i}</Typography></Box>);",
         output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemContainer key={i}><AItemText>{i}</AItemText></AItemContainer>);\n\nconst AItemContainer = styled('div')(({ theme }) => ({\n  padding: theme.spacing(1),\n}));\n\nconst AItemText = styled(Typography)(({ theme }) => ({\n  marginTop: theme.spacing(2),\n}));\n",
         errors: [{ messageId: "loopSx" }, { messageId: "loopSx" }],
       },
@@ -51,7 +51,7 @@ test("no-loop-sx", () => {
         errors: [{ messageId: "loopSx" }, { messageId: "loopSx" }, { messageId: "loopSx" }],
       },
       // 繰り返しの変数を参照する sx は機械的には直せないので、検知だけ
-      { code: "const A = () => items.map((i) => <Box key={i} sx={{ width: i.width }} />);", output: null, errors: [{ messageId: "loopSx" }] },
+      { code: "import { Box } from '@mui/material';\nconst A = () => items.map((i) => <Box key={i} sx={{ width: i.width }} />);", output: null, errors: [{ messageId: "loopSx" }] },
       // dynamicProps: true は、条件で切り替わる値を props と variants に、文字列の値を CSS 変数に移す
       {
         code: "const A = () => items.map((i) => <Chip key={i.id} sx={{ opacity: i.done ? 0.5 : 1 }} />);",
@@ -60,14 +60,14 @@ test("no-loop-sx", () => {
         errors: [{ messageId: "loopSx" }],
       },
       {
-        code: "const A = () => items.map((i) => <Box key={i.id} sx={{ width: `${i.progress}%` }} />);",
+        code: "import { Box } from '@mui/material';\nconst A = () => items.map((i) => <Box key={i.id} sx={{ width: `${i.progress}%` }} />);",
         output: "import { styled } from '@mui/material/styles';\nconst A = () => items.map((i) => <AItemContainer key={i.id} style={{ '--AItemContainer-width': `${i.progress}%` } as React.CSSProperties} />);\n\nconst AItemContainer = styled('div')({\n  width: 'var(--AItemContainer-width)',\n});\n",
         options: [{ dynamicProps: true }],
         filename: "A.tsx",
         errors: [{ messageId: "loopSx" }],
       },
       // dynamicProps: true でも、数値かもしれない値は直さない
-      { code: "const A = () => items.map((i) => <Box key={i} sx={{ width: i.width }} />);", output: null, options: [{ dynamicProps: true }], errors: [{ messageId: "loopSx" }] },
+      { code: "import { Box } from '@mui/material';\nconst A = () => items.map((i) => <Box key={i} sx={{ width: i.width }} />);", output: null, options: [{ dynamicProps: true }], errors: [{ messageId: "loopSx" }] },
       // 指定が無ければ、条件で切り替わる値も検知だけ
       { code: "const A = () => items.map((i) => <Chip key={i.id} sx={{ opacity: i.done ? 0.5 : 1 }} />);", output: null, errors: [{ messageId: "loopSx" }] },
       // fix: "off" は検知だけ
@@ -277,4 +277,23 @@ test("eslint --fix で、設定の dynamicProps が true なら、変数で変�
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("no-loop-sxの自動修正は、同じ名前の別の部品と関数を取り違えない", () => {
+  const list = (tag) => `export const TaskList = ({ items }) => items.map((i) => <${tag} key={i} sx={{ p: 1 }} />);\n`;
+  const fix = (code) => {
+    const linter = new Linter();
+    return linter.verifyAndFix(code, [{ files: ["**/*.tsx"], plugins: { m: plugin }, languageOptions: { parser: tsParser, parserOptions: { ecmaFeatures: { jsx: true } } }, rules: { "m/no-loop-sx": "error" } }], "a.tsx");
+  };
+  const alias = fix(`import { Paper as Box } from "@mui/material";\n${list("Box")}`);
+  assert.match(alias.output, /styled\(Box\)/);
+  assert.doesNotMatch(alias.output, /styled\('div'\)/);
+
+  const shadowed = `import { Box } from "@mui/material";\nexport const TaskList = ({ items, Box }) => items.map((i) => <Box key={i} sx={{ p: 1 }} />);\n`;
+  const kept = fix(shadowed);
+  assert.equal(kept.output, shadowed);
+  assert.equal(kept.messages.length, 1, "直せない箇所の指摘は残る");
+
+  const named = fix(`import { Paper } from "@mui/material";\nconst styled = 1;\n${list("Paper")}`);
+  assert.match(named.output, /= muiStyled\(Paper\)/);
 });

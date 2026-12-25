@@ -3,11 +3,12 @@
 //   node .claude/mui-migrate/bin/check-changes.mjs            作業中の変更（未コミットすべて）
 //   node .claude/mui-migrate/bin/check-changes.mjs --staged   コミット予定の変更（pre-commit 用）
 //   node scripts/check-changes.mjs --range origin/main   基準ブランチからの変更（CI 用）
-//   --json を付けると結果を JSON で出す（/mui-migrate:sx-fix が使う。終了コードは常に 0）
-// 終了コード: モードが new / touched で違反があれば 1。off / warn では常に 0
+//   --json を付けると結果を JSON で出す（/mui-migrate:sx-fix が使う。違反があっても終了コードは 0）
+// 調べる本文は、変更した行と同じ時点のもの（作業中のファイル、--staged はインデックス、--range は HEAD）
+// 終了コード: モードが new / touched で違反があれば 1。off / warn では 0。Gitの比較に失敗して調べられなかったときは、モードと --json によらず 2
 import { loadConfig, projectDir, MODE_LABELS, MODE_LABELS_EN } from "./lib/config.mjs";
 import { t } from "./lib/lang.mjs";
-import { changedFiles } from "./lib/diff.mjs";
+import { changedFiles, GitError } from "./lib/diff.mjs";
 import { checkFile, formatViolations } from "./lib/check.mjs";
 import { finish } from "./lib/output.mjs";
 
@@ -20,7 +21,19 @@ process.chdir(projectDir());
 
 if (cfg.mode === "off" && !asJson) process.exit(0);
 
-const results = changedFiles({ staged, range }).map((f) => checkFile(f, cfg, { staged, range })).filter(Boolean);
+let results;
+try {
+  if (rangeIdx >= 0 && (!range || range.startsWith("--"))) throw new GitError(t("--range には、比べる基準のブランチかコミットを指定してください（例: --range origin/main）", "--range needs a branch or commit to compare with (for example: --range origin/main)"));
+  results = changedFiles({ staged, range }).map((f) => checkFile(f, cfg, { staged, range })).filter(Boolean);
+} catch (e) {
+  if (!(e instanceof GitError)) throw e;
+  console.error(`[sx] ${e.message}`);
+  if (asJson) await finish(2, JSON.stringify({ mode: cfg.mode, staged, results: [], error: e.message }, null, 2));
+  process.exit(2);
+}
+if (results.some((r) => r.lintSkipped)) {
+  console.error(t("[sx] lintCommandがESLintを直接呼ぶ形でないため、作業中と内容の違うファイルは、組み込みの検査だけで調べました", "[sx] lintCommand does not call ESLint directly, so files that differ from the working tree were checked with the built-in checks only"));
+}
 const withViolations = results.filter((r) => r.violations.length > 0);
 
 if (asJson) await finish(0, JSON.stringify({ mode: cfg.mode, staged, results: withViolations }, null, 2));

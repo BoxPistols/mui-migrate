@@ -138,6 +138,13 @@ async function shoot(browser, dir, id, { mutate = false, wait = 700 } = {}) {
   }
 }
 
+// 結果のまとめ。same: 1つ以上を比べて差が無く、1pxの変更も見つけられた / different: 差があった、撮れなかった /
+// unknown: 1つも比べられなかったか、比べ方が差を見つけられなかった（見た目が同じだとは言えない）
+export function verdictOf(r) {
+  if (r.imageDiff.length || r.styleDiff.length || r.failed.length || r.added.length || r.removed.length) return "different";
+  return r.compared > 0 && r.mutationDetected === true ? "same" : "unknown";
+}
+
 // beforeとafterはbuild-storybookの出力のフォルダ。結果と、違ったストーリーの画像をoutDirに書く
 export async function compareStorybooks({ chromium, before, after, outDir, only, workers = 4, onProgress = () => {} }) {
   const pick = (dir) => storyIds(dir).filter((id) => !only || id.includes(only));
@@ -190,6 +197,7 @@ export async function compareStorybooks({ chromium, before, after, outDir, only,
   } finally {
     await browser.close();
   }
+  result.verdict = verdictOf(result);
   fs.writeFileSync(path.join(outDir, "result.json"), JSON.stringify(result, null, 2));
   return result;
 }

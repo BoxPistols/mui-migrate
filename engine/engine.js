@@ -112,6 +112,67 @@
     return names;
   }
 
+  // ファイルの直下で、nameという名前が指しているもの。importなら読み込み元と元の名前、ほかの宣言ならdeclared、宣言が無ければnull
+  function topLevelBinding(sf, name) {
+    const binds = (n) => (ts.isIdentifier(n) ? n.text === name : (n.elements || []).some((e) => ts.isBindingElement(e) && binds(e.name)));
+    for (const st of sf.statements) {
+      if (ts.isImportDeclaration(st) && st.importClause) {
+        const c = st.importClause;
+        const from = ts.isStringLiteral(st.moduleSpecifier) ? st.moduleSpecifier.text : "";
+        if (c.name && c.name.text === name) return { from, imported: "default", typeOnly: c.isTypeOnly };
+        if (!c.namedBindings) continue;
+        if (ts.isNamespaceImport(c.namedBindings)) {
+          if (c.namedBindings.name.text === name) return { from, imported: "*", typeOnly: c.isTypeOnly };
+          continue;
+        }
+        const e = c.namedBindings.elements.find((x) => x.name.text === name);
+        if (e) return { from, imported: (e.propertyName || e.name).text, typeOnly: c.isTypeOnly || e.isTypeOnly };
+      } else if (ts.isVariableStatement(st)) {
+        if (st.declarationList.declarations.some((d) => binds(d.name))) return { declared: true };
+      } else if (st.name && ts.isIdentifier(st.name) && st.name.text === name) {
+        return { declared: true };
+      }
+    }
+    return null;
+  }
+
+  // nodeの位置で、nameが指しているのがMUIの部品componentそのものか。別名（Paper as Boxなど）と、引数などが隠している場合は含めない
+  function isMuiComponent(node, sf, name, component, packages) {
+    if (declaredLocally(node, name)) return false;
+    const b = topLevelBinding(sf, name);
+    if (!b || !b.from) return false;
+    return packages.some((pkg) => (b.imported === component && b.from === pkg) || (b.imported === "default" && (b.from === `${pkg}/${component}` || b.from === `${pkg}/${component}/${component}`)));
+  }
+
+  // MUIのstyledを指している、値として使えるimportの名前。無ければnull
+  const STYLED_SOURCES = new Set(["@mui/material", "@mui/material/styles", "@mui/system", "@mui/joy", "@mui/joy/styles"]);
+  function muiStyledName(sf) {
+    const found = [];
+    for (const st of sf.statements) {
+      if (!ts.isImportDeclaration(st) || !st.importClause || st.importClause.isTypeOnly || !STYLED_SOURCES.has(st.moduleSpecifier.text)) continue;
+      const nb = st.importClause.namedBindings;
+      if (!nb || !ts.isNamedImports(nb)) continue;
+      for (const e of nb.elements) if (!e.isTypeOnly && (e.propertyName || e.name).text === "styled") found.push(e.name.text);
+    }
+    return found.includes("styled") ? "styled" : (found[0] ?? null);
+  }
+
+  // 定義で使うstyledの名前。MUIのstyledが既に読み込まれていればその名前、styledがほかの値なら、使われていない別名にする
+  function styledBinding(sf) {
+    const existing = muiStyledName(sf);
+    if (existing) return { name: existing, imported: true };
+    if (!topLevelBinding(sf, "styled")) return { name: "styled", imported: false };
+    const used = new Set();
+    const visit = (n) => {
+      if (ts.isIdentifier(n)) used.add(n.text);
+      ts.forEachChild(n, visit);
+    };
+    visit(sf);
+    let name = "muiStyled";
+    for (let i = 2; used.has(name); i++) name = `muiStyled${i}`;
+    return { name, imported: false };
+  }
+
   // 式の中で参照している識別子（プロパティ名やキーは除く）
   function referencedIdents(node) {
     const out = [];
@@ -626,7 +687,8 @@
         continue;
       }
       if (GLOBALS.has(name)) continue;
-      if (ctx.allowed.has(name)) { if (!ctx.imports.has(name)) ctx.localRefs.add(name); continue; }
+      // 引数などが同じ名前の直下の定数を隠しているときは、移すと別の値を指すので移さない
+      if (ctx.allowed.has(name) && !declaredLocally(id, name)) { if (!ctx.imports.has(name)) ctx.localRefs.add(name); continue; }
       ctx.errors.push(`変数 ${name} を参照しています（props で受け取る形に直す必要があります）`);
     }
     const base = node.getStart(ctx.sf);
@@ -1238,18 +1300,51 @@
       return false;
     };
     const declares = (list) => ts.isVariableDeclarationList(list) && list.declarations.some((d) => binds(d.name));
+    // varは、ブロックの中に書いても関数の全体で有効になる（中の関数は別の範囲なので見ない）
+    const hoisted = (n) => {
+      if (ts.isFunctionLike(n) || ts.isClassLike(n)) return false;
+      if (ts.isVariableDeclarationList(n) && !(n.flags & ts.NodeFlags.BlockScoped) && declares(n)) return true;
+      return !!ts.forEachChild(n, hoisted);
+    };
     for (let scope = node.parent; scope && !ts.isSourceFile(scope); scope = scope.parent) {
       if (ts.isFunctionLike(scope) && scope.parameters.some((p) => binds(p.name))) return true;
+      if (ts.isFunctionLike(scope) && scope.body && hoisted(scope.body)) return true;
+      if ((ts.isFunctionExpression(scope) || ts.isClassExpression(scope)) && scope.name && scope.name.text === name) return true;
       if (ts.isBlock(scope) || ts.isCaseClause(scope) || ts.isDefaultClause(scope)) {
         for (const st of scope.statements) {
           if (ts.isVariableStatement(st) && declares(st.declarationList)) return true;
-          if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name && st.name.text === name) return true;
+          if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st) || ts.isEnumDeclaration(st)) && st.name && st.name.text === name) return true;
         }
       }
       if ((ts.isForStatement(scope) || ts.isForOfStatement(scope) || ts.isForInStatement(scope)) && scope.initializer && declares(scope.initializer)) return true;
       if (ts.isCatchClause(scope) && scope.variableDeclaration && binds(scope.variableDeclaration.name)) return true;
     }
     return false;
+  }
+
+  // themeという名前が、sxの関数の引数か、useTheme()の戻り値を指すか。宣言が見つからないときは、これまでどおりテーマとして扱う
+  function isMuiTheme(id, sx) {
+    const isHook = (d) => {
+      const init = d && d.initializer;
+      return Boolean(init && ts.isIdentifier(d.name) && ts.isCallExpression(init) && ts.isIdentifier(init.expression) && init.expression.text === "useTheme");
+    };
+    const inScope = (scope) => {
+      const list = (scope.statements || []).filter(ts.isVariableStatement).flatMap((st) => [...st.declarationList.declarations]);
+      return list.find((d) => ts.isIdentifier(d.name) && d.name.text === "theme");
+    };
+    for (let scope = id.parent; scope; scope = scope.parent) {
+      if (ts.isSourceFile(scope)) return !topLevelBinding(scope, "theme") && !importNames(scope).has("theme");
+      // sxの中の関数の引数は、MUIがテーマを渡すもの
+      if (scope.pos >= sx.pos && scope.end <= sx.end) {
+        if (ts.isFunctionLike(scope) && scope.parameters[0] && ts.isIdentifier(scope.parameters[0].name) && scope.parameters[0].name.text === "theme") return true;
+        continue;
+      }
+      const d = inScope(scope);
+      if (d) return isHook(d);
+      // 引数やforの変数など、この範囲で宣言しているもの（外側の範囲だけの宣言なら、次の周で見る）
+      if (declaredLocally({ parent: scope }, "theme") && !declaredLocally(scope, "theme")) return false;
+    }
+    return true;
   }
 
   // ファイルの先頭の指示（'use client' など）の並びに 'use client' があるか
@@ -1265,11 +1360,12 @@
   // 返す値: null（@muiの部品、同じファイルのstyled、どこから来たか分からない名前）か、MUI以外の部品の出どころを表す文字
   const SAME_FILE = "このファイル";
   function foreignOrigin(sf, name) {
+    const muiStyled = muiStyledName(sf);
     const isStyledCall = (e) => {
       while (e && (ts.isAsExpression(e) || ts.isParenthesizedExpression(e) || ts.isSatisfiesExpression?.(e) || ts.isNonNullExpression(e))) e = e.expression;
       while (e && (ts.isCallExpression(e) || ts.isTaggedTemplateExpression(e))) e = ts.isCallExpression(e) ? e.expression : e.tag;
       if (e && ts.isPropertyAccessExpression(e)) e = e.expression;
-      return !!e && ts.isIdentifier(e) && e.text === "styled";
+      return !!e && ts.isIdentifier(e) && (e.text === "styled" || e.text === muiStyled);
     };
     for (const st of sf.statements) {
       if (ts.isImportDeclaration(st) && st.importClause) {
@@ -1284,6 +1380,8 @@
       } else if (ts.isVariableStatement(st)) {
         const d = st.declarationList.declarations.find((x) => ts.isIdentifier(x.name) && x.name.text === name);
         if (d) return d.initializer && isStyledCall(d.initializer) ? null : SAME_FILE;
+        // 分割代入（const { Box } = ui）は、何を指すか分からない
+        if (st.declarationList.declarations.some((x) => !ts.isIdentifier(x.name)) && topLevelBinding(sf, name)?.declared) return SAME_FILE;
       } else if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name && st.name.text === name) {
         return SAME_FILE;
       }
@@ -1401,6 +1499,8 @@
     const attrs = opening.attributes.properties;
     const ctx = makeCtx(sf, opts, allowed, renameFrom);
     if (ctx.dyn) for (const a of attrs) if (ts.isJsxAttribute(a)) ctx.dyn.attrNames.add(a.name.getText(sf));
+    // 名前がthemeでも、ループの変数や自作の値ならMUIのテーマではない。styledに移すと別の値を指すので、移さない
+    if (referencedIdents(expr).some((i) => i.text === "theme" && !isMuiTheme(i, expr))) ctx.errors.push("変数 theme を参照しています（props で受け取る形に直す必要があります）");
     const bases = parts ? parts.bases : [obj];
     site.keyCount = bases.reduce((n, o) => n + o.properties.length, 0);
     const converted = { base: [], media: {} };
@@ -1448,7 +1548,8 @@
     }
 
     // 対象の決定（Box は component の指定で素の要素にする）
-    if (tag === "Box") {
+    // Boxという名前でも、ほかの部品の別名や、どこから来たか分からないものは、元の部品のまま包む
+    if (tag === "Box" && isMuiComponent(opening, sf, tag, "Box", ["@mui/material", "@mui/system", "@mui/joy"])) {
       const comp = attrs.find((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "component");
       const sysProps = attrs.filter((a) => ts.isJsxAttribute(a) && BOX_SYSTEM_PROPS.has(a.name.getText(sf)));
       if (sysProps.length) {
@@ -1501,13 +1602,13 @@
     return site;
   }
 
-  function definitionText(site, name) {
+  function definitionText(site, name, styledName = "styled") {
     // 足した props は、元の部品や HTML に渡さない。shouldForwardProp を自分で書くと既定の判定が使われなくなるので、
     // 既定で渡さない sx と as も一緒に外す
     const props = site.dynamic ? site.dynamic.props.map((p) => p.name) : [];
     const options = props.length ? `, { shouldForwardProp: (prop) => ${[...props, "sx", "as"].map((p) => `prop !== '${p}'`).join(" && ")} }` : "";
     const generic = props.length && site.typed ? `<{ ${props.map((p) => `${p}: boolean`).join("; ")} }>` : "";
-    const head = `const ${name} = styled(${site.target}${options})${generic}`;
+    const head = `const ${name} = ${styledName}(${site.target}${options})${generic}`;
     const tail = site.castTo ? ` as typeof ${site.castTo};` : ";";
     const body = site.body.split(NAME_MARK).join(name);
     if (!body.trim()) return `${head}({})${tail}`;
@@ -1525,6 +1626,8 @@
     const sameDefs = new Map();
     const overlapsAi = (s) => aiEdits.some((e) => e.site !== s && s.id > e.site.openingRange.start && s.id < e.site.openingRange.end);
     const skipped = selections.filter((s) => overlapsAi(s.site)).map((s) => s.site);
+    const styled = styledBinding(parse(source));
+    const defText = (site, name) => definitionText(site, name, styled.name);
     const all = [
       ...selections.filter((s) => !overlapsAi(s.site)).map((s) => ({ ...s, ai: false })),
       ...aiEdits.map((s) => ({ ...s, ai: true })),
@@ -1535,10 +1638,10 @@
       if (sel.ai) {
         edits.push({ start: site.openingRange.start, end: site.openingRange.end, text: sel.opening });
         if (site.tagRanges[1]) edits.push({ ...site.tagRanges[1], text: name });
-        defs.push({ name, text: sel.definition.trim(), at: null });
+        defs.push({ name, text: sel.definition.trim().replace(/^((?:export\s+)?const\s+[\w$]+\s*=\s*)styled\b/, (_, head) => head + styled.name), at: null });
       } else {
         // opts.dedupe: 中身がまったく同じ定義は1つにまとめ、最初の名前を使い回す
-        const body = definitionText(site, "");
+        const body = defText(site, "");
         const use = opts.dedupe && sameDefs.has(body) ? sameDefs.get(body) : name;
         for (const r of site.tagRanges) edits.push({ ...r, text: use });
         edits.push({ ...site.attrRange, text: site.dynamic ? dynamicAttrs(site, use).map((a) => site.attrLead + a).join("") : "" });
@@ -1547,10 +1650,10 @@
         const removed = 1 + (site.dropComponentAttr ? 1 : 0);
         if (site.closeGap && !site.dynamic && removed === site.closeGap.count && site.closeGap.end > site.closeGap.start) edits.push({ start: site.closeGap.start, end: site.closeGap.end, text: site.closeGap.text });
         // 中身が同じ定義は、解析の時点で同じ名前になっている。定義は1つだけ書く（名前だけ同じで中身が違うなら、両方書いて重なりを型の検査で見せる）
-        if (use === name && !defs.some((d) => d.name === name && d.text === definitionText(site, name))) defs.push({ name, text: definitionText(site, name), at: null });
+        if (use === name && !defs.some((d) => d.name === name && d.text === defText(site, name))) defs.push({ name, text: defText(site, name), at: null });
         if (!sameDefs.has(body)) sameDefs.set(body, name);
         if (site.hostStart != null) {
-          const def = defs.find((d) => d.name === use && d.text === definitionText(site, use));
+          const def = defs.find((d) => d.name === use && d.text === defText(site, use));
           def.at = def.at == null ? site.hostStart : Math.min(def.at, site.hostStart);
         }
       }
@@ -1580,18 +1683,19 @@
     // import の調整
     let sf = parse(code);
     const block = defs.filter((d) => !early.includes(d)).map((d) => d.text).join("\n\n");
-    const hasStyled = topLevelNames(sf).has("styled");
+    const hasStyled = styled.imported;
+    const styledSpec = styled.name === "styled" ? "styled" : `styled as ${styled.name}`;
     // 同じ場所からのimportが既にあれば、行を足さずにその波かっこへ足す（2行になるとimport/no-duplicatesに当たる）
     const stylesImport = hasStyled ? null : sf.statements.find((s) =>
       ts.isImportDeclaration(s) && s.moduleSpecifier.text === "@mui/material/styles" && s.importClause && !s.importClause.isTypeOnly &&
       s.importClause.namedBindings && ts.isNamedImports(s.importClause.namedBindings) && s.importClause.namedBindings.elements.length > 0);
     if (stylesImport) {
       const end = stylesImport.importClause.namedBindings.elements.at(-1).getEnd();
-      code = code.slice(0, end) + ", styled" + code.slice(end);
+      code = `${code.slice(0, end)}, ${styledSpec}${code.slice(end)}`;
       sf = parse(code);
     }
     const lastImport = [...sf.statements].filter(ts.isImportDeclaration).pop();
-    const importLine = hasStyled || stylesImport ? "" : "import { styled } from '@mui/material/styles';\n";
+    const importLine = hasStyled || stylesImport ? "" : `import { ${styledSpec} } from '@mui/material/styles';\n`;
     if (placement === "afterImports" && lastImport) {
       const pos = lastImport.getEnd();
       code = code.slice(0, pos) + "\n" + importLine + "\n" + block + "\n" + code.slice(pos);
@@ -1789,6 +1893,49 @@
     return { ops };
   }
 
+  // オブジェクトからi番めの指定を外す書き換え。まわりのコメントは残し、区切りのカンマは残る指定の間に1つだけになるようにする
+  function removeProp(props, i, sf) {
+    const text = sf.text;
+    const prop = props[i];
+    const start = prop.getStart(sf);
+    const end = prop.getEnd();
+    const last = i === props.length - 1;
+    // 指定の後ろのカンマ。前後のコメントは飛ばす
+    let comma = -1;
+    if (!last || props.hasTrailingComma) {
+      comma = end;
+      for (;;) {
+        comma += /^\s*/.exec(text.slice(comma))[0].length;
+        const c = /^(?:\/\/[^\n]*|\/\*[\s\S]*?\*\/)/.exec(text.slice(comma));
+        if (!c) break;
+        comma += c[0].length;
+      }
+    }
+    const hasComment = (from, to) => /\S/.test(text.slice(from, to).replace(",", ""));
+    if (!last && !hasComment(end, props[i + 1].getStart(sf))) return [{ start, end: props[i + 1].getStart(sf), text: "" }];
+    if (last && i > 0 && !hasComment(props[i - 1].getEnd(), start)) return [{ start: props[i - 1].getEnd(), end, text: "" }];
+    // コメントがあるときは、指定とカンマだけを外す。行に何も残らなければ、その行も詰める
+    const edits = [];
+    if (comma >= 0 && !hasComment(end, comma)) edits.push({ start, end: comma + 1, text: "" });
+    else {
+      edits.push({ start, end, text: "" });
+      if (comma >= 0) edits.push({ start: comma, end: comma + 1, text: "" });
+    }
+    const lead = /\r?\n[ \t]*$/.exec(text.slice(0, start));
+    if (lead && /^[ \t]*\r?\n/.test(text.slice(edits[0].end))) edits[0].start -= lead[0].length;
+    return edits;
+  }
+
+  // 指定が無くなったsxを外すとき、中に残ったコメントを属性の位置へ出す文字列。コメントが無ければ空。
+  // 指定が残っているときは null
+  function leftoverComments(objText) {
+    const inner = objText.slice(1, -1);
+    const comments = [];
+    const rest = inner.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (c) => { comments.push(c.trimEnd()); return ""; });
+    if (rest.trim()) return null;
+    return comments.map((c) => (c.startsWith("//") ? ` ${c}\n` : ` ${c}`)).join("");
+  }
+
   function refineSite(attr, sf, tokens) {
     const opening = attr.parent.parent;
     if (!opening || !opening.tagName) return null;
@@ -1811,17 +1958,13 @@
 
     props.forEach((prop, i) => {
       if (!ts.isPropertyAssignment(prop)) return;
-      const key = propKey(prop, sf, { errors: [] });
+      const key = propKey(prop, sf);
       const value = prop.initializer;
       const lit = literal(value);
 
       // typography の上書きは Typography の variant に移す。元の要素（body1 の <p>）は component で保つ
-      if (key === "typography" && lit && lit.kind === "str" && tag === "Typography" && !hasAttr("variant")) {
-        let start, end;
-        if (i < props.length - 1) { start = prop.getStart(sf); end = props[i + 1].getStart(sf); }
-        else if (i > 0) { start = props[i - 1].getEnd(); end = prop.getEnd(); }
-        else { start = prop.getStart(sf); end = prop.getEnd(); }
-        local.push({ start, end, text: "" });
+      if (key === "typography" && lit && lit.kind === "str" && tag === "Typography" && !hasAttr("variant") && isMuiComponent(opening, sf, tag, "Typography", ["@mui/material"])) {
+        local.push(...removeProp(props, i, sf));
         insertAttrs += ` variant=${JSON.stringify(lit.value)}` + (hasAttr("component") ? "" : ' component="p"');
         changes.push(`typography: '${lit.value}' → variant="${lit.value}"`);
         return;
@@ -1861,13 +2004,17 @@
     for (const e of local.sort((a, b) => b.start - a.start)) {
       objText = objText.slice(0, e.start - objStart) + e.text + objText.slice(e.end - objStart);
     }
-    const empty = /^\{\s*\}$/.test(objText);
+    // 元から空のsxは、ここでは触らない（changesが無い）。外して空になったときだけ取り除く
+    const comments = leftoverComments(objText);
+    const empty = comments === "";
     const edits = [];
     if (darkEntries.length) {
       const dark = `(theme) => theme.applyStyles('dark', { ${darkEntries.join(", ")} })`;
       edits.push({ start: obj.getStart(sf), end: obj.getEnd(), text: empty ? `[${dark}]` : `[${objText}, ${dark}]` });
-    } else if (empty) {
-      edits.push({ start: attr.getFullStart(), end: attr.getEnd(), text: "" });
+    } else if (comments !== null) {
+      // 属性の前に書いたコメントは残す
+      const bare = /^\s*$/.test(sf.text.slice(attr.getFullStart(), attr.getStart(sf)));
+      edits.push({ start: bare ? attr.getFullStart() : attr.getStart(sf), end: attr.getEnd(), text: comments });
     } else {
       edits.push({ start: obj.getStart(sf), end: obj.getEnd(), text: objText });
     }
@@ -1914,7 +2061,8 @@
       skipped,
       notes,
       notice: result.notice,
-      syntaxErrors: result.syntaxErrors || 0,
+      // styledを作らずにsxの値だけを直したときも、最後の出力を読み直して数える
+      syntaxErrors: checkSyntax(result.code).length,
     };
   }
 
