@@ -65,5 +65,4 @@ npx zenn preview
 
 ## 公開の前に決めること
 
-- 「mui-migrateで直す」の章には、リポジトリの場所が`<owner>/mui-migrate`と書かれている。リポジトリを公開し、READMEの`<owner>`を置き換えてから作り直す
 - 取り込みの結果（https://zenn.dev/dashboard/deploys ）と、見本が本の画面でどう出るかは、Zennの画面で確かめる。手元の検査では、Zennの上限の数え方と同じかどうかまでは確かめられない

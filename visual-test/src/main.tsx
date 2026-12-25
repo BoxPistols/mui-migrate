@@ -390,6 +390,15 @@ function Brand() {
   );
 }
 
+// 画面の題。タブの題と、読み上げに伝える見出し（h1）に使う
+const viewTitle = (view: View) =>
+  ({
+    reset: t('MUIリセット：既定の見た目を、テーマだけで直す', 'MUI reset: fix the default look with the theme alone'),
+    process: t('変換の過程：sxをstyledとテーマの値に移す', 'Conversion steps: moving sx to styled and theme values'),
+    guide: t('解説とQ&A', 'Guide & Q&A'),
+    bench: t('速さの測定：変換前と変換後', 'Benchmarks: before and after conversion'),
+  })[view];
+
 function TopNav({ view }: { view: View }) {
   const items: { view: View; href: string; label: string }[] = [
     { view: 'reset', href: '#reset', label: t('MUIリセット', 'MUI reset') },
@@ -794,6 +803,7 @@ function GuideView({ selected }: { selected?: string }) {
         )}
       </nav>
       <div className="guide-body" ref={bodyRef}>
+        <h1 className="visually-hidden">{viewTitle('guide')}</h1>
         {!searching && (
           <p className="guide-lead">
             {t(
@@ -903,6 +913,7 @@ function BenchView() {
   };
   return (
     <div className="bench">
+      <h1 className="visually-hidden">{viewTitle('bench')}</h1>
       <p className="guide-lead">
         {t(
           `sx（変換前）と置き換えた書き方（変換後）の、初回の描画と再描画にかかった時間の中央値です。本番ビルドをChromiumで開き、${bench.environment.iterations}回ずつ測りました。値の下の数字は、中央の半分の回が入った範囲です。比べる前に、両方の見た目が画素単位で同じであることを確かめています。結果の読み方は、解説とQ&Aの「`,
@@ -1142,6 +1153,7 @@ function ProcessView({
           )}
         </div>
       </header>
+      <h1 className="visually-hidden">{viewTitle('process')}</h1>
 
       <Spotlight entry={entry} step={step} results={results} scheme={scheme} setScheme={setScheme} width={width} src={src} />
 
@@ -1374,10 +1386,12 @@ function App() {
     observer.observe(toolbar);
     return () => observer.disconnect();
   }, [view, lang]);
+  // タブや履歴で画面を見分けられるように、題に画面の名前（解説を開いているときは解説の題）を入れる
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = t('mui-migrate 変換前と変換後の比較', 'mui-migrate: before and after conversion');
-  }, [lang]);
+    const rule = view === 'guide' && selected ? ruleById(selected) : undefined;
+    document.title = `${rule?.title ?? viewTitle(view)} | mui-migrate`;
+  }, [lang, view, selected]);
   if (view === 'process') return <ProcessView palette={palette} setPalette={setPalette} textSize={textSize} setTextSize={setTextSize} />;
   return (
     <div className="app">

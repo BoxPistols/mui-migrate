@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { build, BOOKS, keepPublished, publishTargets, REFERENCE, SUMMARIZED } from "../build-zenn.mjs";
+import { build, BOOKS, keepPublished, publishTargets, REFERENCE, relocateLinks, SUMMARIZED } from "../build-zenn.mjs";
 import { auditDir } from "../lib/audit.mjs";
 import { checkPage, loadPages } from "../mui-reference.mjs";
 import { IMAGES, IMAGE_MAX_BYTES, imagesIn } from "../zenn-images.mjs";
@@ -133,6 +133,19 @@ test("ユーザー名を渡すと、章どうしのリンクが Zenn の URL に
   assert.match(books["mui-complete-manual-4"]["choosing.md"], /\]\(https:\/\/zenn\.dev\/example-user\/books\/mui-complete-manual-4\/viewer\/one-off-sx\)/);
   // 訳の中のリンクは、ほかの本の章にも向く
   assert.match(Object.values(books["mui-complete-manual-2"]).join("\n"), /\]\(https:\/\/zenn\.dev\/example-user\/books\/mui-complete-manual\/viewer\/ref-/);
+});
+
+test("章どうしのリンクは、分けた後の章のうち、見出しのある章を指す", () => {
+  const url = (slug, heading) => `https://zenn.dev/example/books/b/viewer/${slug}#${encodeURIComponent(heading)}`;
+  const part = (slug, body) => ({ book: "b", of: "tour", slug, body });
+  const parts = [part("tour", "# 前半\n\n```md\n# 囲みの中\n```\n"), part("tour-2", "# 後半\n")];
+  const from = (body) => ({ book: "b", of: "start", slug: "start", body });
+  const [moved] = relocateLinks([from(`[a](${url("tour", "後半")}) [b](${url("tour", "前半")})`), ...parts], "example");
+  assert.equal(moved.body, `[a](${url("tour-2", "後半")}) [b](${url("tour", "前半")})`);
+  // どの章にも無い見出しと、コードの囲みの中の見出しは、リンク先にならない
+  assert.throws(() => relocateLinks([from(`[a](${url("tour", "囲みの中")})`), ...parts], "example"), /リンク先の見出しがありません/);
+  // 本の全体を書き出しても止まらない（すべてのリンクの先に見出しがある）
+  buildOnce("example-user");
 });
 
 test("公開の指定は冊ごとにでき、書き出し先で公開済みの冊は公開のまま残る", () => {

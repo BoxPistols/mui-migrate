@@ -7,8 +7,8 @@ import { DEFAULTS, RECIPES, RECIPE_IDS, buildOptions, merge, resolve, themeArgs,
 
 const ts = createRequire(import.meta.url)("typescript");
 
-test("レシピは8つで、どれも題と不満と設定を持つ", () => {
-  assert.deepEqual(RECIPE_IDS, ["flat", "ripple", "compact", "corners", "text", "spacing", "label", "motion"]);
+test("レシピは9つで、どれも題と不満と設定を持つ", () => {
+  assert.deepEqual(RECIPE_IDS, ["flat", "ripple", "compact", "corners", "text", "spacing", "label", "motion", "color"]);
   for (const recipe of RECIPES) {
     assert.ok(recipe.title && recipe.complaint, recipe.id);
     const options = recipe.build(resolve());
@@ -41,6 +41,23 @@ test("レシピを重ねても、先に入れたレシピの設定が残る", ()
     for (const name of Object.keys(own.components ?? {})) assert.ok(all.components[name], `${recipe.id}: ${name}`);
   }
   assert.deepEqual(merge({ a: { b: 1, c: 2 } }, { a: { c: 3 } }), { a: { b: 1, c: 3 } });
+});
+
+test("colorのレシピは、色の付いたChipだけを淡くし、flatとcornersの指定を消さない", () => {
+  const { components } = buildOptions();
+  assert.deepEqual(components.MuiAppBar.defaultProps, { elevation: 0, color: "default" });
+  assert.deepEqual(Object.keys(components.MuiAppBar.styleOverrides), ["root", "colorDefault"]);
+  assert.deepEqual(Object.keys(components.MuiChip.styleOverrides), ["root", "filled"]);
+  const theme = { palette: { primary: { main: "#123456" }, background: { paper: "#fff" }, text: { primary: "#000" } } };
+  const chip = (color) => components.MuiChip.styleOverrides.filled({ theme, ownerState: { color } });
+  assert.equal(chip("primary").backgroundColor, "color-mix(in srgb, #123456 12%, #fff)");
+  assert.equal(chip("primary").color, "color-mix(in srgb, #123456 40%, #000)");
+  // 既定の色と、パレットに無い色には何も書かない
+  assert.deepEqual(chip("default"), {});
+  assert.deepEqual(chip("unknown"), {});
+  // CSSテーマ変数があるときは、変数を読む
+  const vars = { palette: { primary: { main: "var(--p)" }, background: { paper: "var(--b)" }, text: { primary: "var(--t)" } } };
+  assert.equal(components.MuiChip.styleOverrides.filled({ theme: { ...theme, vars }, ownerState: { color: "primary" } }).color, "color-mix(in srgb, var(--p) 40%, var(--t))");
 });
 
 test("motionのレシピは、reducedMotionを書かない指定のときにmotionのキーを出さない", () => {

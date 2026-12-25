@@ -48,9 +48,9 @@ Before moving `sx` around, decide what the components should look like. MUI's de
 `modernize` writes one theme file that changes the defaults for the whole app, so the per-component overrides are no longer needed. It does not touch your JSX.
 
 ```bash
-npx mui-migrate modernize --list                      # show the recipes
-npx mui-migrate modernize                             # print the theme file (nothing is written)
-npx mui-migrate modernize --out src/theme/modern.ts   # write it
+npx github:BoxPistols/mui-migrate modernize --list                      # show the recipes
+npx github:BoxPistols/mui-migrate modernize                             # print the theme file (nothing is written)
+npx github:BoxPistols/mui-migrate modernize --out src/theme/modern.ts   # write it
 ```
 
 ```ts
@@ -70,6 +70,7 @@ const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
 | `spacing` | Uneven default padding is evened out |
 | `label` | Field labels sit above the field and do not move |
 | `motion` | Transitions are shorter and follow the OS reduced-motion setting |
+| `color` | The app bar loses its fill; coloured chips get a pale background and dark text |
 
 Add recipes one at a time with `--recipes flat,compact` and check the screens after each. `--density enhance` uses `unstable_enhanceDensity` (MUI 9.6 or later), `--radius 6` sets the corner radius, and the focus outline and reduced-motion settings are written in the form your installed MUI version supports.
 

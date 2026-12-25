@@ -29,7 +29,7 @@ function softShadows(): Shadows {
 
 const SMALL = { defaultProps: { size: 'small' } } as const;
 
-// mui-migrate modernize の全レシピ（flat、ripple、compact、corners、text、spacing、label、motion）と同じ設定
+// mui-migrate modernize の全レシピ（flat、ripple、compact、corners、text、spacing、label、motion、color）と同じ設定
 const reset = createTheme({
   shadows: softShadows(),
   focusVisible: true,
@@ -44,8 +44,11 @@ const reset = createTheme({
     MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiButtonGroup: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiAppBar: {
-      defaultProps: { elevation: 0 },
-      styleOverrides: { root: ({ theme }) => ({ borderBottom: `1px solid ${(theme.vars || theme).palette.divider}` }) },
+      defaultProps: { elevation: 0, color: 'default' },
+      styleOverrides: {
+        root: ({ theme }) => ({ borderBottom: `1px solid ${(theme.vars || theme).palette.divider}` }),
+        colorDefault: ({ theme }) => ({ backgroundColor: (theme.vars || theme).palette.background.paper, color: (theme.vars || theme).palette.text.primary }),
+      },
     },
     MuiButtonBase: { defaultProps: { disableRipple: true } },
     MuiIconButton: SMALL,
@@ -55,7 +58,23 @@ const reset = createTheme({
     MuiAutocomplete: SMALL,
     MuiChip: {
       defaultProps: { size: 'small' },
-      styleOverrides: { root: ({ theme }) => ({ borderRadius: (theme.vars || theme).shape.borderRadius }) },
+      styleOverrides: {
+        root: ({ theme }) => ({ borderRadius: (theme.vars || theme).shape.borderRadius }),
+        filled: ({ theme, ownerState: { color } }) => {
+          const { palette } = theme.vars || theme;
+          const main = color && color !== 'default' ? palette[color]?.main : undefined;
+          if (!main) return {};
+          const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+          const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
+          return {
+            backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,
+            color: text,
+            '&.MuiChip-clickable:hover': active,
+            '&.Mui-focusVisible': active,
+            '& .MuiChip-deleteIcon, & .MuiChip-deleteIcon:hover': { color: text },
+          };
+        },
+      },
     },
     MuiCheckbox: SMALL,
     MuiRadio: SMALL,

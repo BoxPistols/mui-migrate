@@ -17,8 +17,8 @@ function project(files) {
 
 const byId = (result, id) => result.recipes.find((r) => r.id === id);
 
-test("レシピは8つで、寸法の変わらないものから並ぶ", () => {
-  assert.deepEqual(RECIPES.map((r) => r.id), ["ripple", "motion", "corners", "flat", "text", "spacing", "compact", "label"]);
+test("レシピは9つで、寸法の変わらないものから並ぶ", () => {
+  assert.deepEqual(RECIPES.map((r) => r.id), ["ripple", "motion", "corners", "color", "flat", "text", "spacing", "compact", "label"]);
   const order = { none: 0, small: 1, large: 2 };
   const ranks = RECIPES.map((r) => order[r.layout]);
   assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b));
@@ -81,6 +81,18 @@ test("画面のコードに書いた値と、崩れやすい書き方を挙げ�
   assert.deepEqual(byId(result, "label").inCode.map((m) => m.line), [4]);
   assert.deepEqual(byId(result, "label").fragile.map((m) => m.line), [3]);
   assert.deepEqual(byId(result, "compact").inCode.map((m) => m.line), [5]);
+});
+
+test("塗りのあるバーを前提にした白い文字は、バーを描いているファイルだけで探す", () => {
+  const root = project({
+    "src/theme.ts": "import { createTheme } from '@mui/material/styles';\nexport const theme = createTheme({});\n",
+    "src/Header.tsx": "import { AppBar, Typography } from '@mui/material';\nexport const Header = () => (\n  <AppBar color=\"primary\">\n    <Typography sx={{ color: 'common.white' }}>Tasks</Typography>\n  </AppBar>\n);\n",
+    "src/Badge.tsx": "import { Box, Chip } from '@mui/material';\nexport const Badge = () => <Box sx={{ color: 'white' }}><Chip label=\"Open\" /></Box>;\n",
+  });
+  const color = byId(survey(root), "color");
+  assert.equal(color.state, "default");
+  assert.deepEqual(color.inCode.map((m) => `${m.file}:${m.line}`), ["src/Header.tsx:3"]);
+  assert.deepEqual(color.fragile.map((m) => `${m.file}:${m.line}`), ["src/Header.tsx:4"]);
 });
 
 test("確かめる手段を、package.jsonとフォルダから読む", () => {

@@ -49,9 +49,9 @@ npm レジストリには公開しません。配布はすべてこの GitHub �
 `modernize`は、アプリ全体の既定の見た目を変えるテーマのファイルを1つ作ります。部品ごとの上書きが要らなくなります。画面のコード（JSX）は書き換えません。
 
 ```bash
-npx mui-migrate modernize --list                      # レシピの一覧
-npx mui-migrate modernize                             # テーマのファイルの中身を表示する（書き込まない）
-npx mui-migrate modernize --out src/theme/modern.ts   # ファイルに書く
+npx github:BoxPistols/mui-migrate modernize --list                      # レシピの一覧
+npx github:BoxPistols/mui-migrate modernize                             # テーマのファイルの中身を表示する（書き込まない）
+npx github:BoxPistols/mui-migrate modernize --out src/theme/modern.ts   # ファイルに書く
 ```
 
 ```ts
@@ -71,6 +71,7 @@ const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
 | `spacing` | 既定の余白の偏りを直す |
 | `label` | 入力欄のラベルを枠の外の上に置き、動かさない |
 | `motion` | 動きを短くし、OSの「動きを減らす」設定に従う |
+| `color` | 上のバーの塗りをやめ、色の付いたChipを淡い地と濃い文字にする |
 
 `--recipes flat,compact`のように1つずつ足し、そのたびに画面を確かめます。`--density enhance`は`unstable_enhanceDensity`（MUI 9.6以降）を使い、`--radius 6`は角の丸みを決めます。フォーカスの輪郭と動きを減らす設定は、入っているMUIのバージョンで使える書き方で出力します。
 
