@@ -115,6 +115,7 @@ const GUIDES = [
   "reset-compact",
   "reset-inputs",
   "reset-motion-text",
+  "reset-color",
   "reset-apply",
   "reset-tutorial",
   "practice-tailwind-mapping",
@@ -224,8 +225,6 @@ export const BOOKS = [
         rule: "start",
         title: "mui-migrateで直す",
         sections: ["道具を入れる", "実行する", "出力の読み方", "見た目が変わっていないか確かめる", "AIへの頼み方"],
-        // リポジトリを公開したら、この注意を外し、解説の <owner> を置き換える
-        note: "道具mui-migrateのリポジトリは、この章を書いた時点（2026年12月）ではまだ公開していません。この章のコマンドの`<owner>`は、公開したときに実際の場所に書き換えます。それまでは、道具が何を検査してどう直すかを知るための資料として読んでください。",
       },
       { slug: "qa", from: "rule" },
       { slug: "glossary", from: "sections", rule: "start", title: "言葉の意味", sections: ["言葉の意味"], bare: true },
@@ -254,6 +253,44 @@ function linker(user, titles, partTitles, current) {
       const where = home === current ? "" : `「${BOOKS.find((b) => b.slug === home).title}」の`;
       return part ? `${where}「${titles[slug]}」の章の「${part}」` : `${where}「${titles[slug]}」の章`;
     });
+}
+
+// 章の中の見出しに、Zennが付けるid（h1〜h4）
+function headingIds(body) {
+  const used = new Set();
+  let fence = "";
+  for (const line of body.split("\n")) {
+    const mark = line.match(/^\s*(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      if (mark && mark[1][0] === fence[0] && mark[1].length >= fence.length && !mark[2].trim()) fence = "";
+    } else if (mark) fence = mark[1];
+    else {
+      const heading = line.match(/^#{1,4} (.*)$/);
+      if (heading) zennId(heading[1], used);
+    }
+  }
+  return used;
+}
+
+// linker は章を分ける前の slug でURLを作る。見出しが2つめからの章（-2、-3）に入ったときは、その章のURLに直す。
+// どの章にも無い見出しを指しているときは、書き出しを止める（Zennでは、章の先頭が開くだけで誤りに気づけない）
+export function relocateLinks(chapters, user) {
+  if (!user) return chapters;
+  const ids = new Map(chapters.map((c) => [`${c.book}/${c.slug}`, headingIds(c.body)]));
+  const family = (book, slug) => {
+    const of = chapters.find((c) => c.book === book && c.slug === slug)?.of;
+    return chapters.filter((c) => c.book === book && c.of === of);
+  };
+  const link = new RegExp(`(https://zenn\\.dev/${user}/books/([a-z0-9-]+)/viewer/)([a-z0-9-]+)#((?:[^\\s()"]|\\([^\\s()"]*\\))+)`, "g");
+  return chapters.map((chapter) => ({
+    ...chapter,
+    body: chapter.body.replace(link, (all, base, book, slug, id) => {
+      if (ids.get(`${book}/${slug}`)?.has(id)) return all;
+      const home = family(book, slug).find((c) => ids.get(`${c.book}/${c.slug}`).has(id));
+      if (!home) throw new Error(`リンク先の見出しがありません: ${chapter.book}/${chapter.slug} → ${book}/${slug}#${decodeURIComponent(id)}`);
+      return `${base}${home.slug}#${id}`;
+    }),
+  }));
 }
 
 const frontMatter = (title) => `---\ntitle: ${JSON.stringify(title)}\n---\n`;
@@ -358,7 +395,7 @@ export function build({ user = "", publish = false } = {}) {
     });
     // 見出しが1つだけの章は、章の題と重なるので見出しを出さない
     const body = picked.map((s) => (c.bare ? `${s.markdown}\n` : `## ${s.heading}\n\n${s.markdown}\n`) + ruleDemos(rule.id, s.heading)).join("\n");
-    const lead = c.from === "rule" ? `${rule.summary}\n\n` : c.note ? `:::message\n${c.note}\n:::\n\n` : "";
+    const lead = c.from === "rule" ? `${rule.summary}\n\n` : "";
     const refs = c.from === "rule" || c.refs ? refsBlock(rule.refs) : "";
     return { ...c, title: c.title ?? rule.title, body: lead + body + refs };
   };
@@ -371,7 +408,7 @@ export function build({ user = "", publish = false } = {}) {
   let chapters;
   for (let round = 0; ; round++) {
     const divided = drafts.flatMap((d) => divide(d, limits[`${d.book}/${d.slug}`] ?? SOFT_LIMIT));
-    chapters = resolveKeyLinks(resolveLinks(divided, { user }).chapters, { user, idOf: zennId }).map((c) => ({ ...c, text: `${frontMatter(c.title)}\n${c.body.replace(/\n{3,}/g, "\n\n").trimEnd()}\n` }));
+    chapters = relocateLinks(resolveKeyLinks(resolveLinks(divided, { user }).chapters, { user, idOf: zennId }), user).map((c) => ({ ...c, text: `${frontMatter(c.title)}\n${c.body.replace(/\n{3,}/g, "\n\n").trimEnd()}\n` }));
     const over = chapters.filter((c) => c.text.length > HARD_LIMIT);
     if (!over.length) break;
     if (round >= 8) throw new Error(`章が上限に収まりません: ${over.map((c) => `${c.book}/${c.slug}（${c.text.length}字）`).join("、")}`);

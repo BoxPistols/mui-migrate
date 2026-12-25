@@ -6,12 +6,12 @@
 //   summary            状態ごとの件数
 import { projectDir, loadConfig } from "./lib/config.mjs";
 import fs from "node:fs";
-import { auditDir, auditSource } from "./lib/audit.mjs";
+import { auditDir, auditSource, walk } from "./lib/audit.mjs";
 import { loadState, saveState, syncState, nextFiles, setStatus, STATUS_LABELS } from "./lib/state.mjs";
 
 process.chdir(projectDir());
 const [cmd, ...rest] = process.argv.slice(2);
-const state = loadState();
+let state;
 
 function summary() {
   const counts = Object.fromEntries(Object.keys(STATUS_LABELS).map((k) => [k, 0]));
@@ -22,9 +22,12 @@ function summary() {
 }
 
 try {
+state = loadState();
 switch (cmd) {
   case "sync": {
-    const changes = syncState(state, auditDir(loadConfig().srcDir));
+    const { srcDir } = loadConfig();
+    if (!fs.existsSync(srcDir) || !fs.statSync(srcDir).isDirectory()) throw new Error(`調べるフォルダがありません: ${srcDir}（設定のsrcDirを確かめてください）。記録は変えていません`);
+    const changes = syncState(state, auditDir(srcDir), new Set(walk(srcDir)));
     saveState(state);
     changes.slice(0, 50).forEach((c) => console.log(c));
     if (changes.length > 50) console.log(`ほか ${changes.length - 50} 件`);
@@ -42,6 +45,9 @@ switch (cmd) {
     if (!file || !status) throw new Error("使い方: set <file> <状態> [メモ]");
     if (status === "excluded" && note.length === 0) throw new Error("除外にするときは理由をメモに書いてください");
     if (!state.files[file]) throw new Error(`${file} は状態ファイルにありません`);
+    if (!fs.existsSync(file) && (status === "verified" || status === "converted")) {
+      throw new Error(`${file} が見つからないため、${STATUS_LABELS[status]}にできません（移動したときは、syncで新しい場所を記録してください）`);
+    }
     if (fs.existsSync(file)) {
       // 状態を変える前に、そのファイルだけ調べ直して件数を最新にする
       const r = auditSource(file);

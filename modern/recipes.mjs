@@ -172,6 +172,42 @@ export const RECIPES = [
       },
     }),
   },
+  {
+    id: "color",
+    title: "上のバーとChipの色を落ち着かせる",
+    complaint: "上のバーの塗りと濃い色のChipが、画面の中身より先に目に入る",
+    titleEn: "The app bar and chips use quieter colours",
+    complaintEn: "The filled app bar and saturated chips draw the eye before the content does",
+    // flatとcornersが同じ部品のrootを関数で書いていて、同じスロットに書くと丸ごと置き換わる。ここではcolorDefaultとfilledに書く。
+    // 割合（文字40%、地12%）は、文字と地のコントラスト比が、MUIの既定の6色と明るい黄色で4.5:1以上になる値。
+    // color-mixの無いブラウザでは宣言ごと無視され、MUIの既定の色のまま読める
+    build: () => ({
+      components: {
+        MuiAppBar: {
+          defaultProps: { color: "default" },
+          styleOverrides: { colorDefault: ({ theme }) => ({ backgroundColor: (theme.vars || theme).palette.background.paper, color: (theme.vars || theme).palette.text.primary }) },
+        },
+        MuiChip: {
+          styleOverrides: {
+            filled: ({ theme, ownerState: { color } }) => {
+              const { palette } = theme.vars || theme;
+              const main = color && color !== "default" ? palette[color]?.main : undefined;
+              if (!main) return {};
+              const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+              const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
+              return {
+                backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,
+                color: text,
+                "&.MuiChip-clickable:hover": active,
+                "&.Mui-focusVisible": active,
+                "& .MuiChip-deleteIcon, & .MuiChip-deleteIcon:hover": { color: text },
+              };
+            },
+          },
+        },
+      },
+    }),
+  },
 ];
 
 export const RECIPE_IDS = RECIPES.map((r) => r.id);

@@ -4,7 +4,8 @@
 //   node .claude/mui-migrate/bin/set-mode.mjs <off|warn|new|touched> --shared   リポジトリ共通（config.json）
 //   node .claude/mui-migrate/bin/set-mode.mjs                                    今のモードを表示
 import fs from "node:fs";
-import { loadConfig, configPaths, MODES, MODE_LABELS } from "./lib/config.mjs";
+import path from "node:path";
+import { loadConfig, configPaths, readJsonToUpdate, MODES, MODE_LABELS } from "./lib/config.mjs";
 
 const mode = process.argv[2];
 const shared = process.argv.includes("--shared");
@@ -20,11 +21,14 @@ if (!MODES.includes(mode)) {
   process.exit(1);
 }
 const target = shared ? configPaths().shared : configPaths().local;
-let current = {};
 try {
-  current = JSON.parse(fs.readFileSync(target, "utf8"));
-} catch {}
-fs.writeFileSync(target, JSON.stringify({ ...current, mode }, null, 2) + "\n");
+  const current = readJsonToUpdate(target) ?? {};
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, JSON.stringify({ ...current, mode }, null, 2) + "\n");
+} catch (e) {
+  console.error(e.message);
+  process.exit(1);
+}
 console.log(`${shared ? "リポジトリ共通" : "自分"}のモードを ${mode}（${MODE_LABELS[mode]}）にしました`);
 if (!shared && fs.existsSync(configPaths().local) && process.env.SX_MIGRATION_MODE) {
   console.log("ただし環境変数 SX_MIGRATION_MODE が優先されます");

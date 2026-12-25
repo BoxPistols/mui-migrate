@@ -1671,6 +1671,13 @@ body {
   font-size: var(--font-s);
 }
 
+/* 指で操作する画面には、キーボードの案内を出さない */
+@media (hover: none) and (pointer: coarse) {
+  .reset-keys {
+    display: none;
+  }
+}
+
 .reset-steps {
   display: grid;
   gap: 2px;
@@ -1751,7 +1758,8 @@ body {
   min-width: 0;
 }
 
-/* 読み上げにだけ伝える文。画面には出さない */
+/* 読み上げにだけ伝える文と見出し。画面には出さない */
+.visually-hidden,
 .reset-live {
   position: absolute;
   width: 1px;

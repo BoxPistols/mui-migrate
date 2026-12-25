@@ -2,7 +2,7 @@
 title: "MUIリセット：1つのテーマにまとめて、段階的に入れる"
 ---
 
-この章では、「MUIリセット」の5つの章の設定を1つのテーマにまとめ、既存のプロジェクトに少しずつ入れる手順を説明します。読み終えると、そのまま使えるテーマのファイルを置き、すでにあるテーマの上に重ね、入れるたびに何を確かめればよいかが分かります。道具`mui-migrate modernize`で、同じ設定のファイルを作る方法も説明します。値はMaterial UI v9.6.0のものです。
+この章では、「MUIリセット」のここまでの章の設定を1つのテーマにまとめ、既存のプロジェクトに少しずつ入れる手順を説明します。読み終えると、そのまま使えるテーマのファイルを置き、すでにあるテーマの上に重ね、入れるたびに何を確かめればよいかが分かります。道具`mui-migrate modernize`で、同じ設定のファイルを作る方法も説明します。値はMaterial UI v9.6.0のものです。
 
 ## 得るものと失うもの
 
@@ -22,7 +22,7 @@ title: "MUIリセット：1つのテーマにまとめて、段階的に入れ�
 
 ## テーマの全体
 
-次のファイルは、5つの章の設定をすべて入れたものです。`mui-migrate modernize`の8つのレシピ（flat、ripple、compact、corners、text、spacing、label、motion）を、v9.4以降向け（フォーカスの輪郭はテーマの`focusVisible`）で出したものと同じ値です。v9.6.0の型で確かめてあります。
+次のファイルは、ここまでの章の設定をすべて入れたものです。`mui-migrate modernize`の9つのレシピ（flat、ripple、compact、corners、text、spacing、label、motion、color）を、v9.4以降向け（フォーカスの輪郭はテーマの`focusVisible`）で出したものと同じ値です。v9.6.0の型で確かめてあります。
 
 ```ts
 // src/theme/reset.ts
@@ -65,16 +65,20 @@ export const resetOptions: ThemeOptions = {
     },
   },
   components: {
-    // flat
+    // flat（MuiAppBarの色はcolor）
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
     MuiCard: { defaultProps: { variant: 'outlined' } },
     MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiButtonGroup: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiAppBar: {
-      defaultProps: { elevation: 0 },
+      defaultProps: { elevation: 0, color: 'default' },
       styleOverrides: {
         root: ({ theme }) => ({
           borderBottom: `1px solid ${(theme.vars || theme).palette.divider}`,
+        }),
+        colorDefault: ({ theme }) => ({
+          backgroundColor: (theme.vars || theme).palette.background.paper,
+          color: (theme.vars || theme).palette.text.primary,
         }),
       },
     },
@@ -97,11 +101,25 @@ export const resetOptions: ThemeOptions = {
     MuiListItemButton: { defaultProps: { dense: true } },
     MuiMenuItem: { defaultProps: { dense: true } },
     MuiToolbar: { defaultProps: { variant: 'dense' } },
-    // compact と corners
+    // compact と corners と color
     MuiChip: {
       defaultProps: { size: 'small' },
       styleOverrides: {
         root: ({ theme }) => ({ borderRadius: (theme.vars || theme).shape.borderRadius }),
+        filled: ({ theme, ownerState: { color } }) => {
+          const { palette } = theme.vars || theme;
+          const main = color && color !== 'default' ? palette[color]?.main : undefined;
+          if (!main) return {};
+          const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+          const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
+          return {
+            backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,
+            color: text,
+            '&.MuiChip-clickable:hover': active,
+            '&.Mui-focusVisible': active,
+            '& .MuiChip-deleteIcon, & .MuiChip-deleteIcon:hover': { color: text },
+          };
+        },
       },
     },
     // text
@@ -258,6 +276,7 @@ export const theme = enhanceDensity(createTheme(resetWithoutSize), { touchTarget
 | 4 | label（InputLabel、OutlinedInput、FormHelperText） | 空の欄と値の入った欄でラベルの場所が同じか。Select、Autocomplete、ほかのライブラリーの入力欄。ラベルの無い欄と並べたところの揃い |
 | 5 | ripple、motion（`focusVisible`、ButtonBase、`transitions`、Menu、Popover） | キーボードだけで操作して、フォーカスの場所が見えるか。MenuとDialogの開閉 |
 | 6 | text（`typography.button`、Tooltip）、spacing（CardContent） | ボタンとタブの幅、Cardの下の余白 |
+| 7 | color（AppBar、Chip） | 上のバーの中の白いロゴと文字。バーの色がブランドの決まりなら、`base`を優先する書き方でAppBarの`color`を`'primary'`に戻す |
 
 見た目の検査（ビジュアルリグレッションテスト）があるプロジェクトでは、1つ入れるごとに撮り直して、変わった画面が上の表の範囲に収まっているかを見ます。`motion: { reducedMotion: 'always' }`を検査のときだけ足すと、開閉の動きの途中を撮らずに済みます。
 
@@ -280,21 +299,17 @@ grep -rnE "boxShadow: '|textTransform: 'uppercase'" src
 
 ### 使い方
 
-:::message
-道具mui-migrateのリポジトリは、この章を書いた時点（2026年12月）ではまだ公開していません。公開するまでは、この章の「テーマの全体」のファイルを写して使ってください。道具が作るファイルと同じ値です。
-:::
-
 道具`mui-migrate modernize`は、この章の`resetOptions`と同じ形のファイルを作ります。テーマを使うプロジェクトのルート（`@mui/material`が入っている場所）で実行します。
 
 ```bash
 # レシピの一覧を表示する
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --list
+npx github:BoxPistols/mui-migrate modernize --list
 
 # ファイルの中身を表示する（書き込まない）
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize
+npx github:BoxPistols/mui-migrate modernize
 
 # ファイルに書く。あるときは --force を付けると上書きする
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --out src/theme/modern.ts
+npx github:BoxPistols/mui-migrate modernize --out src/theme/modern.ts
 ```
 
 書いたファイルは、`modernThemeOptions`（`ThemeOptions`）と、`createModernTheme(base)`の関数をexportします。`createModernTheme`は、上の`createResetTheme`と同じ形で、`base`の上に`modernThemeOptions`を重ねたテーマを返します。
@@ -319,6 +334,7 @@ const theme = createModernTheme({ palette: { primary: { main: '#00695c' } } });
 | `spacing` | Cardの最後の要素の下の余白を直す | この章 |
 | `label` | 入力欄のラベルを枠の外の上に置く | 「MUIリセット：入力欄のラベルを枠の外に置く」 |
 | `motion` | 動きを短くする | 「MUIリセット：リップル・動き・文字」 |
+| `color` | 上のバーとChipの色を落ち着かせる | 「MUIリセット：上のバーとChipの色を落ち着かせる」 |
 
 ### オプション
 
@@ -335,9 +351,9 @@ const theme = createModernTheme({ palette: { primary: { main: '#00695c' } } });
 1つずつ入れるときは、たとえば次のように、`--recipes`に足しながら実行し直して、`--force`で上書きします。
 
 ```bash
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --recipes flat --out src/theme/modern.ts
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --recipes flat,corners --out src/theme/modern.ts --force
-node <mui-migrateの場所>/cli/mui-migrate.mjs modernize --recipes flat,corners,compact --out src/theme/modern.ts --force
+npx github:BoxPistols/mui-migrate modernize --recipes flat --out src/theme/modern.ts
+npx github:BoxPistols/mui-migrate modernize --recipes flat,corners --out src/theme/modern.ts --force
+npx github:BoxPistols/mui-migrate modernize --recipes flat,corners,compact --out src/theme/modern.ts --force
 ```
 
 ## 直せないものが残ったとき

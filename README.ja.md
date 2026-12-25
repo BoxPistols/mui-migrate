@@ -49,9 +49,9 @@ npm レジストリには公開しません。配布はすべてこの GitHub �
 `modernize`は、アプリ全体の既定の見た目を変えるテーマのファイルを1つ作ります。部品ごとの上書きが要らなくなります。画面のコード（JSX）は書き換えません。
 
 ```bash
-npx mui-migrate modernize --list                      # レシピの一覧
-npx mui-migrate modernize                             # テーマのファイルの中身を表示する（書き込まない）
-npx mui-migrate modernize --out src/theme/modern.ts   # ファイルに書く
+npx github:BoxPistols/mui-migrate modernize --list                      # レシピの一覧
+npx github:BoxPistols/mui-migrate modernize                             # テーマのファイルの中身を表示する（書き込まない）
+npx github:BoxPistols/mui-migrate modernize --out src/theme/modern.ts   # ファイルに書く
 ```
 
 ```ts
@@ -71,6 +71,7 @@ const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
 | `spacing` | 既定の余白の偏りを直す |
 | `label` | 入力欄のラベルを枠の外の上に置き、動かさない |
 | `motion` | 動きを短くし、OSの「動きを減らす」設定に従う |
+| `color` | 上のバーの塗りをやめ、色の付いたChipを淡い地と濃い文字にする |
 
 `--recipes flat,compact`のように1つずつ足し、そのたびに画面を確かめます。`--density enhance`は`unstable_enhanceDensity`（MUI 9.6以降）を使い、`--radius 6`は角の丸みを決めます。フォーカスの輪郭と動きを減らす設定は、入っているMUIのバージョンで使える書き方で出力します。
 
@@ -188,13 +189,13 @@ npx mui-migrate --help        # コマンドの一覧
 | `similar [dir] --propose [--out <file>]` | `sx`の組を、名前の付いた`styled`の部品にしたコードの案を出す。`--out`でそのファイルに書く（既にあるファイルには書かない）。元のファイルは書き換えない |
 | `upgrade-check [dir] [--files] [--json]` | MUIをv9へ上げるときに書き換えが要る箇所（消えたSystem props・props・アイコン、Gridの書き方、テーマのキー）を種類ごとに数える。出力は件数とファイル数だけで、`--files`のときだけ場所も出す |
 | `icons [dir] [--out <file>] [--json] [--group-depth <n>]` | 使っているMUIのアイコン（`@mui/icons-material`のimport、`<Icon>`のフォント、`createSvgIcon`と`SvgIcon`の独自のアイコン）を集め、名前で探せる1枚のHTML（既定は`mui-icons.html`）に書き出す。名前を式で組み立てた箇所は別に一覧にする。書き換えない |
-| `compare-storybook <前> <後> [--out <dir>] [--only <文字>] [--workers <数>] [--playwright <dir>]` | 変換や更新の前と後に`build-storybook`で組み立てたフォルダを、全ストーリーで撮って比べる（画像と計算後のスタイル）。前は2回撮り、描くたびに変わるストーリーは比べない。値を1px変えた後でも差が出ることを毎回確かめる。Playwrightは、対象のプロジェクト・実行した場所・buildのある場所から探す（`--playwright`で場所を渡せる）。結果は既定でOSの一時フォルダに書き、場所を出力の最後に出す |
+| `compare-storybook <前> <後> [--out <dir>] [--only <文字>] [--workers <数>] [--playwright <dir>]` | 変換や更新の前と後に`build-storybook`で組み立てたフォルダを、全ストーリーで撮って比べる（画像と計算後のスタイル）。前は2回撮り、描くたびに変わるストーリーは比べない。値を1px変えた後でも差が出ることを毎回確かめる。1つも比べられなかったときは、確かめられなかったとして0以外で終わる（`--json`と`result.json`の`verdict`は`same`・`different`・`unknown`）。Playwrightは、対象のプロジェクト・実行した場所・buildのある場所から探す（`--playwright`で場所を渡せる）。結果は既定でOSの一時フォルダに書き、場所を出力の最後に出す |
 | `convert <file\|dir...>` | 変換を差分で表示する。書き込まない。フォルダを渡すと、`audit`と同じ決まりで`sx`のあるファイルを集め、件数を先に出す |
 | `convert <file\|dir...> --write` | ファイルを書き換え、プロジェクトにPrettierがあれば整形する（変換の前からPrettierの設定どおりでないファイルは、差分を小さく保つために整形しない）。フォルダを渡したときは、どのファイルもgitに追跡されていてコミットしていない変更が無いときだけ書き込み、1つでも当たれば1つも書かずにファイルの名前を出す（書き換えを`git checkout`で戻せるように）。読めないファイルがあっても、ほかのファイルは変換し、終了コードを1にする |
 | `<コマンド> --lang en` | 出力を英語にする。チーム全体とESLintの指摘も英語にするときは、設定のファイルに`"lang": "en"`を書く（設定のファイルを新しく作るときは`init --lang en`が書く。既にあるファイルには自分で足す）。環境変数`MUI_MIGRATE_LANG=en`か`ja`は設定より優先する。`compare-storybook`の要素ごとのスタイルの差だけは日本語のまま |
-| `check` | コミットしていない変更行だけを検査する |
-| `check --staged` | ステージした行だけを検査する（pre-commit 用） |
-| `check --range origin/main` | 基準のコミットからの変更行を検査する（CI 用） |
+| `check` | コミットしていない変更行だけを検査する。違反があれば1、Gitで比べられず調べられなかったとき（基準が見つからない、Gitの管理下でないなど）は、理由を出して2で終わる |
+| `check --staged` | ステージした行だけを、ステージした内容で検査する（pre-commit 用）。作業中の内容と違うファイルには、`lintCommand`に`--stdin`で本文を渡す |
+| `check --range origin/main` | 基準のコミットからの変更行を、HEADの内容で検査する（CI 用） |
 | `modernize [--out <file>] [--list]` | MUIの既定の見た目（影、リップル、大きさ、角、文字、ラベル、動き）を直すテーマのファイルを作る。[最初にやること](#最初にやること既定の見た目を直す)を参照 |
 
 `audit`・`similar`・`upgrade-check`・`icons`は、次のフォルダを調べません: `node_modules`、`dist`、`build`、`out`、`coverage`、`.next`、`.git`、`.claude`、`storybook-static`、`.turbo`、`.cache`、`__testfixtures__`、`__fixtures__`、`__mocks__`（入れた依存、組み立てた結果、道具の作業用のフォルダ、テストの入力と出力の見本）。
@@ -305,7 +306,7 @@ Action は tag か commit SHA で固定してください。
 {
   "mode": "new",
   "srcDir": "src",
-  "lintCommand": "npx --no eslint --no-warn-ignored --format json",
+  "lintCommand": "npx --no -- eslint --no-warn-ignored --format json",
   "lintRules": ["mui-migrate/", "no-raw-values", "no-restyle"],
   "vrtCommand": "",
   "useVars": "fallback",
@@ -317,7 +318,7 @@ Action は tag か commit SHA で固定してください。
 |---|---|
 | `mode` | `off` / `warn` / `new` / `touched` |
 | `srcDir` | `audit` と `/mui-migrate:sx-migrate` が調べるディレクトリ |
-| `lintCommand` | ESLint の JSON 出力を返すコマンド。末尾にファイルのパスが付く。`npx --no` は自動ダウンロードを止める指定 |
+| `lintCommand` | ESLint の JSON 出力を返すコマンド。末尾にファイルのパスが付く。`npx --no --` は自動ダウンロードを止める指定（後ろの`--`が無いと、npmがESLintのオプションを自分のものとして読み、JSONが返らない） |
 | `lintRules` | 違反として扱うルール ID（部分一致）。空配列ならすべてのルール |
 | `vrtCommand` | 見た目の差分テストのコマンド（例: `npx test-storybook`）。空なら移行は「変換済み・未確認」で止まる |
 | `useVars` | `styled`に移した色の書き方。`"fallback"`は`(theme.vars || theme).palette`（CSS変数のテーマでもそうでないテーマでも動く）、`true`は`theme.vars.palette`（CSS変数のテーマで、`themeCssVarsAugmentation`の型を入れている前提）、`false`は`theme.palette` |

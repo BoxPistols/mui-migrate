@@ -11,6 +11,7 @@ chapters:
   - reset-compact
   - reset-inputs
   - reset-motion-text
+  - reset-color
   - reset-apply
   - reset-tutorial
   - practice-tailwind-mapping
