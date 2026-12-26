@@ -161,7 +161,9 @@
   // AIの定義の中のstyledを、このファイルで使う名前に替える（styled(styled(Paper)(…))のような内側も）
   function renameStyled(text, name) {
     if (name === "styled") return text;
-    const at = referencedIdents(parse(text)).filter((i) => i.text === "styled" && !declaredLocally(i, "styled")).map((i) => i.end).sort((a, b) => b - a);
+    // 呼び出しの位置（styled(…)、styled.div`…`）だけを替える。propsの名前や分割代入のキーのstyledは、別のもの
+    const called = (i) => i.parent.expression === i && (ts.isCallExpression(i.parent) || ts.isPropertyAccessExpression(i.parent));
+    const at = referencedIdents(parse(text)).filter((i) => i.text === "styled" && called(i) && !declaredLocally(i, "styled")).map((i) => i.end).sort((a, b) => b - a);
     return at.reduce((t, end) => t.slice(0, end - "styled".length) + name + t.slice(end), text);
   }
 

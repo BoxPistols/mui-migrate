@@ -208,5 +208,8 @@ test("AIの定義の内側のstyledも、ファイルで使う名前に替える
   const src = "import { styled as s } from '@mui/material/styles';\nimport Paper from '@mui/material/Paper';\nexport const X = s('p')({});\nexport const A = ({ style }) => <Paper sx={style} />;\n";
   const site = engine.analyze(src, OPTS).sites[0];
   const r = engine.apply(src, [], { ...OPTS }, [{ site, name: "TaskRow", definition: "const TaskRow = styled(styled(Paper)({ margin: 0 }))({ padding: 8 });", opening: "<TaskRow />" }]);
-  assert.match(typeof r === "string" ? r : r.code, /const TaskRow = s\(s\(Paper\)\(\{ margin: 0 \}\)\)/);
+  assert.match(r.code, /const TaskRow = s\(s\(Paper\)\(\{ margin: 0 \}\)\)/);
+  const definition = "const TaskRow = styled(Paper)<{ styled: boolean }>(({ styled: active }) => ({ opacity: active ? 1 : 0.5 }));";
+  const props = engine.apply(src, [], { ...OPTS }, [{ site, name: "TaskRow", definition, opening: "<TaskRow styled />" }]);
+  assert.ok(props.code.includes(definition.replace("styled(Paper)", "s(Paper)")), props.code);
 });

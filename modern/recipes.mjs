@@ -180,7 +180,7 @@ export const RECIPES = [
     complaintEn: "The filled app bar and saturated chips draw the eye before the content does",
     // flatとcornersが同じ部品のrootを関数で書いていて、同じスロットに書くと丸ごと置き換わる。ここではcolorDefaultとfilledに書く。
     // 割合（文字35%、地12%）は、文字と地のコントラスト比が、MUIの既定の6色と明るい黄色で4.5:1以上になる値。
-    // color-mixの無いブラウザでは宣言ごと無視され、MUIの既定の色のまま読める
+    // color-mixの無いブラウザでは、MUIの既定の色のまま読める。CSSテーマ変数のときは、地が透明で文字がまわりと同じ色になる
     build: () => ({
       components: {
         MuiAppBar: {
