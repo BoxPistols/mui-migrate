@@ -6,6 +6,7 @@
 //   summary            状態ごとの件数
 import { projectDir, loadConfig } from "./lib/config.mjs";
 import fs from "node:fs";
+import path from "node:path";
 import { auditDir, auditSource, walk } from "./lib/audit.mjs";
 import { loadState, saveState, syncState, nextFiles, setStatus, STATUS_LABELS } from "./lib/state.mjs";
 
@@ -25,7 +26,8 @@ try {
 state = loadState();
 switch (cmd) {
   case "sync": {
-    const { srcDir } = loadConfig();
+    // 記録のキーはプロジェクトからの相対パス。srcDirを絶対パスで書いても、同じファイルとして扱う
+    const srcDir = path.relative(process.cwd(), path.resolve(loadConfig().srcDir)) || ".";
     if (!fs.existsSync(srcDir) || !fs.statSync(srcDir).isDirectory()) throw new Error(`調べるフォルダがありません: ${srcDir}（設定のsrcDirを確かめてください）。記録は変えていません`);
     const changes = syncState(state, auditDir(srcDir), new Set(walk(srcDir)));
     saveState(state);
@@ -35,7 +37,7 @@ switch (cmd) {
     break;
   }
   case "next": {
-    const list = nextFiles(state, Number(rest[0] ?? 3));
+    const list = nextFiles(state, Number(rest[0] ?? 3), fs.existsSync);
     if (list.length === 0) console.log("着手できるファイルはありません（sync を先に実行してください）");
     for (const f of list) console.log(`${f.file}  ループ内 ${f.high} / 直書き ${f.raw} / その他 ${f.medium}`);
     break;

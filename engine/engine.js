@@ -144,23 +144,33 @@
     return packages.some((pkg) => (b.imported === component && b.from === pkg) || (b.imported === "default" && (b.from === `${pkg}/${component}` || b.from === `${pkg}/${component}/${component}`)));
   }
 
-  // MUIのstyledを指している、値として使えるimportの名前。無ければnull
-  const STYLED_SOURCES = new Set(["@mui/material", "@mui/material/styles", "@mui/system", "@mui/joy", "@mui/joy/styles"]);
-  function muiStyledName(sf) {
+  // MUIのstyledを指している、値として使えるimportの名前
+  const MATERIAL_STYLED = ["@mui/material", "@mui/material/styles"];
+  const OTHER_STYLED = ["@mui/system", "@mui/joy", "@mui/joy/styles"];
+  function muiStyledNames(sf, sources) {
     const found = [];
     for (const st of sf.statements) {
-      if (!ts.isImportDeclaration(st) || !st.importClause || st.importClause.isTypeOnly || !STYLED_SOURCES.has(st.moduleSpecifier.text)) continue;
+      if (!ts.isImportDeclaration(st) || !st.importClause || st.importClause.isTypeOnly || !sources.includes(st.moduleSpecifier.text)) continue;
       const nb = st.importClause.namedBindings;
       if (!nb || !ts.isNamedImports(nb)) continue;
       for (const e of nb.elements) if (!e.isTypeOnly && (e.propertyName || e.name).text === "styled") found.push(e.name.text);
     }
-    return found.includes("styled") ? "styled" : (found[0] ?? null);
+    return found;
+  }
+
+  // AIの定義の中のstyledを、このファイルで使う名前に替える（styled(styled(Paper)(…))のような内側も）
+  function renameStyled(text, name) {
+    if (name === "styled") return text;
+    const at = referencedIdents(parse(text)).filter((i) => i.text === "styled" && !declaredLocally(i, "styled")).map((i) => i.end).sort((a, b) => b - a);
+    return at.reduce((t, end) => t.slice(0, end - "styled".length) + name + t.slice(end), text);
   }
 
   // 定義で使うstyledの名前。MUIのstyledが既に読み込まれていればその名前、styledがほかの値なら、使われていない別名にする
   function styledBinding(sf) {
-    const existing = muiStyledName(sf);
-    if (existing) return { name: existing, imported: true };
+    // @mui/systemのstyledは既定のテーマが違う（typographyなどが無い）ので、@mui/materialを使うファイルでは使い回さない
+    const usesMaterial = sf.statements.some((st) => ts.isImportDeclaration(st) && /^@mui\/material(\/|$)/.test(st.moduleSpecifier.text));
+    const found = muiStyledNames(sf, usesMaterial ? MATERIAL_STYLED : [...MATERIAL_STYLED, ...OTHER_STYLED]);
+    if (found.length) return { name: found.includes("styled") ? "styled" : found[0], imported: true };
     if (!topLevelBinding(sf, "styled")) return { name: "styled", imported: false };
     const used = new Set();
     const visit = (n) => {
@@ -1359,13 +1369,17 @@
   // 要素の名前がどこから来たか。styled(部品)は指定をclassNameで渡すので、classNameを受け取ると言える部品だけを移す。
   // 返す値: null（@muiの部品、同じファイルのstyled、どこから来たか分からない名前）か、MUI以外の部品の出どころを表す文字
   const SAME_FILE = "このファイル";
+  const bindsPattern = (st, name) => {
+    const binds = (n) => (ts.isIdentifier(n) ? n.text === name : n.elements.some((e) => ts.isBindingElement(e) && binds(e.name)));
+    return st.declarationList.declarations.some((d) => !ts.isIdentifier(d.name) && binds(d.name));
+  };
   function foreignOrigin(sf, name) {
-    const muiStyled = muiStyledName(sf);
+    const muiStyled = muiStyledNames(sf, [...MATERIAL_STYLED, ...OTHER_STYLED]);
     const isStyledCall = (e) => {
       while (e && (ts.isAsExpression(e) || ts.isParenthesizedExpression(e) || ts.isSatisfiesExpression?.(e) || ts.isNonNullExpression(e))) e = e.expression;
       while (e && (ts.isCallExpression(e) || ts.isTaggedTemplateExpression(e))) e = ts.isCallExpression(e) ? e.expression : e.tag;
       if (e && ts.isPropertyAccessExpression(e)) e = e.expression;
-      return !!e && ts.isIdentifier(e) && (e.text === "styled" || e.text === muiStyled);
+      return !!e && ts.isIdentifier(e) && (e.text === "styled" || muiStyled.includes(e.text));
     };
     for (const st of sf.statements) {
       if (ts.isImportDeclaration(st) && st.importClause) {
@@ -1381,7 +1395,7 @@
         const d = st.declarationList.declarations.find((x) => ts.isIdentifier(x.name) && x.name.text === name);
         if (d) return d.initializer && isStyledCall(d.initializer) ? null : SAME_FILE;
         // 分割代入（const { Box } = ui）は、何を指すか分からない
-        if (st.declarationList.declarations.some((x) => !ts.isIdentifier(x.name)) && topLevelBinding(sf, name)?.declared) return SAME_FILE;
+        if (bindsPattern(st, name)) return SAME_FILE;
       } else if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name && st.name.text === name) {
         return SAME_FILE;
       }
@@ -1638,7 +1652,7 @@
       if (sel.ai) {
         edits.push({ start: site.openingRange.start, end: site.openingRange.end, text: sel.opening });
         if (site.tagRanges[1]) edits.push({ ...site.tagRanges[1], text: name });
-        defs.push({ name, text: sel.definition.trim().replace(/^((?:export\s+)?const\s+[\w$]+\s*=\s*)styled\b/, (_, head) => head + styled.name), at: null });
+        defs.push({ name, text: renameStyled(sel.definition.trim(), styled.name), at: null });
       } else {
         // opts.dedupe: 中身がまったく同じ定義は1つにまとめ、最初の名前を使い回す
         const body = defText(site, "");

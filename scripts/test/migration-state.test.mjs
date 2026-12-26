@@ -125,3 +125,27 @@ test("存在しないファイルは、変換済みや確認済みにできな�
   }
   assert.equal(migration(dir, "set", "src/TaskList.tsx", "excluded", "削除した").status, 0, "除外にはできる");
 });
+
+test("srcDirを絶対パスに変えても、同じファイルとして記録を進める", () => {
+  const dir = project();
+  assert.equal(migration(dir, "sync").status, 0);
+  write(dir, ".claude/mui-migrate/config.json", JSON.stringify({ srcDir: path.join(fs.realpathSync(dir), "src") }));
+  write(dir, "src/TaskList.tsx", CLEAN);
+  const r = migration(dir, "sync");
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(Object.keys(JSON.parse(read(dir, STATE)).files), ["src/TaskList.tsx"]);
+  assert.equal(statusOf(dir), "converted");
+});
+
+test("無くなったファイルは次の候補に出さず、知らない状態の名前は記録しない", () => {
+  const dir = project();
+  migration(dir, "sync");
+  const before = read(dir, STATE);
+  assert.equal(migration(dir, "set", "src/TaskList.tsx", "toString").status, 1);
+  assert.equal(read(dir, STATE), before);
+  fs.renameSync(path.join(dir, "src/TaskList.tsx"), path.join(dir, "src/Moved.tsx"));
+  migration(dir, "sync");
+  const out = migration(dir, "next").stdout;
+  assert.match(out, /Moved\.tsx/);
+  assert.doesNotMatch(out, /TaskList\.tsx/);
+});

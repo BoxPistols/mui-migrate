@@ -17,8 +17,10 @@ export function lintFile(file, cfg, src) {
   if (!onDisk && !/eslint/i.test(cfg.lintCommand)) {
     return { available: false, skipped: true, messages: [], error: t("lintCommandに、ステージやHEADの本文を渡せません", "lintCommand cannot take the staged or HEAD content") };
   }
+  // npm runは、--より後ろだけをスクリプトに渡す。無いと、--stdinをnpmのオプションとして読む
+  const separator = !onDisk && /\bnpm\s+(run|run-script)\s/.test(cfg.lintCommand) && !/\s--(\s|$)/.test(cfg.lintCommand) ? "-- " : "";
   // 設定のコマンドはシェル経由で実行し、ファイル名は引用符で囲む
-  const r = spawnSync(`${cfg.lintCommand} ${onDisk ? "" : "--stdin --stdin-filename "}${quoteArg(file)}`, { cwd: projectDir(), encoding: "utf8", timeout: 60_000, shell: true, ...(onDisk ? {} : { input: src }) });
+  const r = spawnSync(`${cfg.lintCommand} ${separator}${onDisk ? "" : "--stdin --stdin-filename "}${quoteArg(file)}`, { cwd: projectDir(), encoding: "utf8", timeout: 60_000, shell: true, ...(onDisk ? {} : { input: src }) });
   if (r.error || r.status === 127) return { available: false, messages: [], error: r.error ? r.error.message : t("コマンドが見つかりません", "command not found") };
   let parsed;
   try {

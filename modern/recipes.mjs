@@ -179,7 +179,7 @@ export const RECIPES = [
     titleEn: "The app bar and chips use quieter colours",
     complaintEn: "The filled app bar and saturated chips draw the eye before the content does",
     // flatとcornersが同じ部品のrootを関数で書いていて、同じスロットに書くと丸ごと置き換わる。ここではcolorDefaultとfilledに書く。
-    // 割合（文字40%、地12%）は、文字と地のコントラスト比が、MUIの既定の6色と明るい黄色で4.5:1以上になる値。
+    // 割合（文字35%、地12%）は、文字と地のコントラスト比が、MUIの既定の6色と明るい黄色で4.5:1以上になる値。
     // color-mixの無いブラウザでは宣言ごと無視され、MUIの既定の色のまま読める
     build: () => ({
       components: {
@@ -193,7 +193,7 @@ export const RECIPES = [
               const { palette } = theme.vars || theme;
               const main = color && color !== "default" ? palette[color]?.main : undefined;
               if (!main) return {};
-              const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+              const text = `color-mix(in srgb, ${main} 35%, ${palette.text.primary})`;
               const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
               return {
                 backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,

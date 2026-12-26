@@ -612,6 +612,8 @@ function useSearchHighlight(rootRef: React.RefObject<HTMLElement | null>, terms:
     // コードの例は色分けで文字が細かい要素に分かれるので、1つの囲みの文字をつないでから探す
     const groups: { nodes: Node[]; pre: Element | null }[] = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      // 読み上げ用の見出しは画面に出ないので、当たった箇所に数えない
+      if (node.parentElement?.closest('.visually-hidden')) continue;
       const pre = node.parentElement?.closest('pre') ?? null;
       const last = groups[groups.length - 1];
       if (pre && last && last.pre === pre) last.nodes.push(node);
@@ -889,7 +891,14 @@ function BenchView() {
       .then(setBench)
       .catch(() => setBench(null));
   }, []);
-  if (!bench) return <p className="bench-empty">{t('測定の結果がありません。visual-testフォルダでnr benchを実行してください。', 'No benchmark results. Run nr bench in the visual-test folder.')}</p>;
+  if (!bench) {
+    return (
+      <>
+        <h1 className="visually-hidden">{viewTitle('bench')}</h1>
+        <p className="bench-empty">{t('測定の結果がありません。visual-testフォルダでnr benchを実行してください。', 'No benchmark results. Run nr bench in the visual-test folder.')}</p>
+      </>
+    );
+  }
   const sizes = [...new Set(bench.render.map((r) => r.n))];
   const find = (c: string, n: number) => bench.render.find((r) => r.case === c && r.n === n);
   // 値と、同じ行の2つの値のうち長いほうを物差しにした横棒と、中央の半分の範囲

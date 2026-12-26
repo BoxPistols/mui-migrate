@@ -210,7 +210,7 @@ ButtonBaseを使う部品（Button、IconButton、Checkbox、Tab、MenuItemな�
 
 | 部品 | 既定値 |
 | --- | --- |
-| AppBar | ライトで地が`palette.primary.main`、文字が`primary.contrastText`。ダークでは地が`grey[900]` |
+| AppBar | ライトで地が`palette.primary.main`、文字が`primary.contrastText`。ダークでは地が`background.paper`（影の段に応じた薄い白が重なる） |
 | Chip（`color`を指定したとき） | 地が`palette[color].main`、文字が`palette[color].contrastText` |
 
 ## 直す順
@@ -233,7 +233,7 @@ ButtonBaseを使う部品（Button、IconButton、Checkbox、Tab、MenuItemな�
 - 文字の大文字をやめると、ボタンとタブの幅が少し変わります。ほかの設定と関係しないので、最後に入れても後戻りがありません
 - 色は、寸法を変えず、ほかの設定とも関係しません。上のバーの色はブランドの決まりに関わることがあるので、決めてから入れられるように最後に置いています
 
-次の見本は、同じ画面に6までを1段ずつ足したものです。入力欄のラベルは、3段めまでは既定のまま枠の中にあり、4段めで枠の外の上に出ます。最後の段では、Saveのボタンにキーボードでフォーカスした状態を描いています。
+次の見本は、同じ画面に、1から6までを順に足したものです。5と6（リップルと文字）は、最後の段でまとめて足しています。入力欄のラベルは、3段めまでは既定のまま枠の中にあり、4段めで枠の外の上に出ます。最後の段では、Saveのボタンにキーボードでフォーカスした状態を描いています。
 
 ![見本「Steps」の画面](/images/mui-complete-manual/book/reset-overview/Steps.png =700x)
 
@@ -449,7 +449,7 @@ const reset = createTheme({
           const { palette } = theme.vars || theme;
           const main = color && color !== 'default' ? palette[color]?.main : undefined;
           if (!main) return {};
-          const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+          const text = `color-mix(in srgb, ${main} 35%, ${palette.text.primary})`;
           const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
           return {
             backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,

@@ -64,17 +64,17 @@ export function syncState(state, auditResult, inspected) {
   return changes;
 }
 
-/** 次に着手するファイル。検知済みのうち、ループ内 sx が多い順、次に直書きが多い順 */
-export function nextFiles(state, n = 3) {
+/** 次に着手するファイル。検知済みのうち、ループ内 sx が多い順、次に直書きが多い順。existsで、移動や削除で無くなったファイルを外す */
+export function nextFiles(state, n = 3, exists = () => true) {
   return Object.entries(state.files)
-    .filter(([, e]) => e.status === "detected" && (e.high > 0 || e.raw > 0 || e.medium > 0))
+    .filter(([file, e]) => exists(file) && e.status === "detected" && (e.high > 0 || e.raw > 0 || e.medium > 0))
     .sort(([, a], [, b]) => b.high - a.high || b.raw - a.raw || b.medium - a.medium)
     .slice(0, n)
     .map(([file, e]) => ({ file, ...e }));
 }
 
 export function setStatus(state, file, status, note) {
-  if (!STATUS_LABELS[status]) throw new Error(`状態は ${Object.keys(STATUS_LABELS).join(" / ")} のどれかです`);
+  if (!Object.hasOwn(STATUS_LABELS, status)) throw new Error(`状態は ${Object.keys(STATUS_LABELS).join(" / ")} のどれかです`);
   const prev = state.files[file] ?? {};
   state.files[file] = { ...prev, status, updatedAt: today(), ...(note ? { note } : {}) };
   if (!note) delete state.files[file].note;

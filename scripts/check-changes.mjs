@@ -36,7 +36,9 @@ if (results.some((r) => r.lintSkipped)) {
 }
 const withViolations = results.filter((r) => r.violations.length > 0);
 
-if (asJson) await finish(0, JSON.stringify({ mode: cfg.mode, staged, results: withViolations }, null, 2));
+// lintSkippedは、リンターに本文を渡せず、組み込みの検査だけで調べたファイル
+const lintSkipped = results.filter((r) => r.lintSkipped).map((r) => r.file);
+if (asJson) await finish(0, JSON.stringify({ mode: cfg.mode, staged, results: withViolations, ...(lintSkipped.length ? { lintSkipped } : {}) }, null, 2));
 
 if (withViolations.length === 0) process.exit(0);
 

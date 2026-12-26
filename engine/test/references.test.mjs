@@ -191,3 +191,22 @@ test("useTheme()の値と、sxの関数の引数は、これまでどおりテ�
     `${box}export const A = ({ items }) => items.map((i) => <Box key={i} sx={{ color: (theme) => theme.palette.primary.main }} />);\n`,
   ]) assert.match(converted(src), /styled\('div'\)\(\(\{ theme \}\) => \(\{\n  color: theme\.palette\.primary\.main/);
 });
+
+test("@mui/materialを使うファイルでは、既定のテーマの違う@mui/systemのstyledを使い回さない", () => {
+  const loop = "export const A = ({ items }) => items.map((i) => <Paper key={i} sx={{ fontWeight: 'fontWeightBold' }} />);\n";
+  const paper = "import Paper from '@mui/material/Paper';\n";
+  assert.match(converted(`${paper}import { styled as s } from '@mui/system';\nexport const X = s('p')({});\n${loop}`), /import \{ styled \} from '@mui\/material\/styles';[^]*= styled\(Paper\)/);
+  assert.match(converted(`${paper}import { styled } from '@mui/system';\nexport const X = styled('p')({});\n${loop}`), /styled as muiStyled \} from '@mui\/material\/styles';[^]*= muiStyled\(Paper\)/);
+});
+
+test("関係の無い分割代入があっても、後ろで宣言したstyledの部品を変換する", () => {
+  const out = converted("import { styled } from '@mui/material/styles';\nconst { x } = settings;\nconst Row = styled('div')({});\nexport const A = ({ items }) => items.map((i) => <Row key={i} sx={{ mt: 1 }} />);\n");
+  assert.match(out, /styled\(Row\)/);
+});
+
+test("AIの定義の内側のstyledも、ファイルで使う名前に替える", () => {
+  const src = "import { styled as s } from '@mui/material/styles';\nimport Paper from '@mui/material/Paper';\nexport const X = s('p')({});\nexport const A = ({ style }) => <Paper sx={style} />;\n";
+  const site = engine.analyze(src, OPTS).sites[0];
+  const r = engine.apply(src, [], { ...OPTS }, [{ site, name: "TaskRow", definition: "const TaskRow = styled(styled(Paper)({ margin: 0 }))({ padding: 8 });", opening: "<TaskRow />" }]);
+  assert.match(typeof r === "string" ? r : r.code, /const TaskRow = s\(s\(Paper\)\(\{ margin: 0 \}\)\)/);
+});

@@ -26,7 +26,7 @@ const color: ThemeOptions = {
           const { palette } = theme.vars || theme;
           const main = color && color !== 'default' ? palette[color]?.main : undefined;
           if (!main) return {};
-          const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+          const text = `color-mix(in srgb, ${main} 35%, ${palette.text.primary})`;
           const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
           return {
             backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,

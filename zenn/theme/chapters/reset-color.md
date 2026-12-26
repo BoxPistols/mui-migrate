@@ -26,7 +26,7 @@ title: "MUIリセット：上のバーとChipの色を落ち着かせる"
 
 | 部品 | ライト | ダーク |
 | --- | --- | --- |
-| AppBar（`color="primary"`、既定） | 地は`palette.primary.main`、文字は`palette.primary.contrastText` | 地は`grey[900]`、文字は白。`enableColorOnDark`を付けると`primary.main` |
+| AppBar（`color="primary"`、既定） | 地は`palette.primary.main`、文字は`palette.primary.contrastText` | 地は`background.paper`（影の段に応じた薄い白が重なる）、文字は白。`enableColorOnDark`を付けると`primary.main` |
 | Chip（`variant="filled"`、`color="primary"`など） | 地は`palette[color].main`、文字は`palette[color].contrastText` | 同じ |
 | Chip（`color="default"`、既定） | 地は`palette.action.selected`、文字は`palette.text.primary` | 同じ |
 
@@ -54,7 +54,7 @@ const theme = createTheme({
           const { palette } = theme.vars || theme;
           const main = color && color !== 'default' ? palette[color]?.main : undefined;
           if (!main) return {};
-          const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+          const text = `color-mix(in srgb, ${main} 35%, ${palette.text.primary})`;
           const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
           return {
             backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,
@@ -76,16 +76,16 @@ const theme = createTheme({
 
 ### 上のバー
 
-`color`の既定値を`'default'`に変え、その色のスタイルだけを上書きします。地は`background.paper`なので、バーとCardが同じ色になります。境目は、`flat`のレシピが引く下の線で示します。`flat`を入れないときは、既定の影が残って境目になります。
+`color`の既定値を`'default'`に変え、その色のスタイルだけを上書きします。地は`background.paper`なので、バーとCardが同じ色になります。境目は、`flat`のレシピが引く下の線で示します。`flat`を入れないときは、既定の影が残って境目になります。このときダークでは、影の段に応じた薄い白がバーに重なるので、Cardより少し明るい色になります。
 
-`defaultProps`で決めているので、画面のコードに`color="primary"`と書いたAppBarは塗りのまま残ります。1つの画面だけブランドの色にしたいときは、この書き方を使えます。
+`defaultProps`で決めているので、画面のコードに`color="primary"`と書いたAppBarは塗りのまま残ります。1つの画面だけブランドの色にしたいときは、この書き方を使えます。ダークでも塗るなら、`enableColorOnDark`も付けます。
 
 ### Chip
 
 色を別に決め直さず、パレットの`main`を地と文字の色に混ぜて作ります。`palette`を変えれば、Chipの色も一緒に変わります。
 
 - 地は、`background.paper`に`main`を12%混ぜる。ポインターを乗せたときとフォーカスしたときは20%
-- 文字は、`text.primary`に`main`を40%混ぜる。`main`の割合を増やすと色は鮮やかになり、コントラスト比は下がる
+- 文字は、`text.primary`に`main`を35%混ぜる。`main`の割合を増やすと色は鮮やかになり、コントラスト比は下がる
 
 `color-mix()`は、CSSで2つの色を混ぜる関数です。CSSテーマ変数（`var(--mui-palette-…)`）もそのまま渡せるので、`cssVariables`の有無にかかわらず同じ書き方で動きます。`color-mix()`に対応していないブラウザーは、この宣言を読み飛ばすので、MUIの既定の濃い地と文字のまま表示されます。
 
@@ -97,12 +97,12 @@ MUIの既定の6色で、Chipの文字と地のコントラスト比を、Chromi
 
 | `color` | ライト：既定 | ライト：この設定 | ダーク：既定 | ダーク：この設定 |
 | --- | --- | --- | --- | --- |
-| `primary` | 4.6 | 8.9 | 10.0 | 12.0 |
-| `secondary` | 6.3 | 10.1 | 7.6 | 11.3 |
-| `error` | 5.0 | 9.4 | 3.7 | 9.7 |
-| `info` | 3.9 | 8.3 | 7.9 | 11.1 |
-| `success` | 5.1 | 9.2 | 7.7 | 11.3 |
-| `warning` | 3.1 | 7.6 | 9.2 | 11.6 |
+| `primary` | 4.6 | 9.5 | 10.0 | 12.3 |
+| `secondary` | 6.3 | 10.6 | 7.6 | 11.8 |
+| `error` | 5.0 | 9.9 | 3.7 | 10.4 |
+| `info` | 3.9 | 9.0 | 7.9 | 11.6 |
+| `success` | 5.1 | 9.8 | 7.7 | 11.7 |
+| `warning` | 3.1 | 8.4 | 9.2 | 12.0 |
 
 文字の割合を50%にすると、明るい黄色のような`main`では、ライトのコントラスト比が4.5:1を下回ります。自分のパレットに明るい色があるときは、割合を変える前に測ってください。
 

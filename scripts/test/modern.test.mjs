@@ -51,13 +51,13 @@ test("colorのレシピは、色の付いたChipだけを淡くし、flatとcorn
   const theme = { palette: { primary: { main: "#123456" }, background: { paper: "#fff" }, text: { primary: "#000" } } };
   const chip = (color) => components.MuiChip.styleOverrides.filled({ theme, ownerState: { color } });
   assert.equal(chip("primary").backgroundColor, "color-mix(in srgb, #123456 12%, #fff)");
-  assert.equal(chip("primary").color, "color-mix(in srgb, #123456 40%, #000)");
+  assert.equal(chip("primary").color, "color-mix(in srgb, #123456 35%, #000)");
   // 既定の色と、パレットに無い色には何も書かない
   assert.deepEqual(chip("default"), {});
   assert.deepEqual(chip("unknown"), {});
   // CSSテーマ変数があるときは、変数を読む
   const vars = { palette: { primary: { main: "var(--p)" }, background: { paper: "var(--b)" }, text: { primary: "var(--t)" } } };
-  assert.equal(components.MuiChip.styleOverrides.filled({ theme: { ...theme, vars }, ownerState: { color: "primary" } }).color, "color-mix(in srgb, var(--p) 40%, var(--t))");
+  assert.equal(components.MuiChip.styleOverrides.filled({ theme: { ...theme, vars }, ownerState: { color: "primary" } }).color, "color-mix(in srgb, var(--p) 35%, var(--t))");
 });
 
 test("motionのレシピは、reducedMotionを書かない指定のときにmotionのキーを出さない", () => {

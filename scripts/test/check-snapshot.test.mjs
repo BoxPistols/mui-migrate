@@ -241,3 +241,21 @@ test("シェルで特別な意味を持つ文字のあるファイル名も、�
     assert.equal(r.messages.length, 1, `${name}: ${r.error}`);
   }
 });
+
+test("npm runで動かすリンターにも、ステージした本文を渡す", () => {
+  const files = { "package.json": JSON.stringify({ scripts: { eslint: `node "${path.join(ROOT, "scripts/test/fake-eslint.mjs")}"` } }), [F]: GOOD };
+  const dir = repo(files, { lintCommand: "npm run eslint --silent", config: { lintRules: [] } });
+  write(dir, F, `${GOOD}export const a = "#123456";\n`);
+  git(dir, "add", "-A");
+  write(dir, F, `${GOOD}export const a = "#123456";\n// 作業中\n`);
+  const r = check(dir, "--staged", "--json");
+  assert.match(r.stdout, /no-raw-sx-values/, r.stderr);
+});
+
+test("リンターに本文を渡せなかったファイルを、JSONにも出す", () => {
+  const dir = repo({ [F]: GOOD }, { lintCommand: "node -e 0" });
+  write(dir, F, `${GOOD}export const a = 1;\n`);
+  git(dir, "add", "-A");
+  write(dir, F, GOOD);
+  assert.deepEqual(JSON.parse(check(dir, "--staged", "--json").stdout).lintSkipped, [F]);
+});

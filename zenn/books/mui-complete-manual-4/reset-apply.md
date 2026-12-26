@@ -110,7 +110,7 @@ export const resetOptions: ThemeOptions = {
           const { palette } = theme.vars || theme;
           const main = color && color !== 'default' ? palette[color]?.main : undefined;
           if (!main) return {};
-          const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+          const text = `color-mix(in srgb, ${main} 35%, ${palette.text.primary})`;
           const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
           return {
             backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,
@@ -257,7 +257,7 @@ const resetOptions: ThemeOptions = {
           const { palette } = theme.vars || theme;
           const main = color && color !== 'default' ? palette[color]?.main : undefined;
           if (!main) return {};
-          const text = `color-mix(in srgb, ${main} 40%, ${palette.text.primary})`;
+          const text = `color-mix(in srgb, ${main} 35%, ${palette.text.primary})`;
           const active = { backgroundColor: `color-mix(in srgb, ${main} 20%, ${palette.background.paper})` };
           return {
             backgroundColor: `color-mix(in srgb, ${main} 12%, ${palette.background.paper})`,
@@ -581,7 +581,7 @@ export const theme = enhanceDensity(createTheme(resetWithoutSize), { touchTarget
 | 4 | label（InputLabel、OutlinedInput、FormHelperText） | 空の欄と値の入った欄でラベルの場所が同じか。Select、Autocomplete、ほかのライブラリーの入力欄。ラベルの無い欄と並べたところの揃い |
 | 5 | ripple、motion（`focusVisible`、ButtonBase、`transitions`、Menu、Popover） | キーボードだけで操作して、フォーカスの場所が見えるか。MenuとDialogの開閉 |
 | 6 | text（`typography.button`、Tooltip）、spacing（CardContent） | ボタンとタブの幅、Cardの下の余白 |
-| 7 | color（AppBar、Chip） | 上のバーの中の白いロゴと文字。バーの色がブランドの決まりなら、`base`を優先する書き方でAppBarの`color`を`'primary'`に戻す |
+| 7 | color（AppBar、Chip） | 上のバーの中の白いロゴと文字。バーの色がブランドの決まりなら、`base`を優先する書き方でAppBarの`color`を`'primary'`に戻す（ダークでも塗るなら`enableColorOnDark: true`も） |
 
 見た目の検査（ビジュアルリグレッションテスト）があるプロジェクトでは、1つ入れるごとに撮り直して、変わった画面が上の表の範囲に収まっているかを見ます。`motion: { reducedMotion: 'always' }`を検査のときだけ足すと、開閉の動きの途中を撮らずに済みます。
 

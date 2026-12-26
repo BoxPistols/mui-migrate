@@ -10,22 +10,24 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const VT = path.join(ROOT, "visual-test", "package.json");
-let chromium;
+let browser;
+let missing = "visual-testにPlaywrightがありません";
 try {
-  ({ chromium } = createRequire(VT)("playwright"));
-} catch {
-  // 入っていない環境では飛ばす
+  const { chromium } = createRequire(VT)("playwright");
+  missing = "PlaywrightのChromiumがありません";
+  browser = await chromium.launch();
+} catch (e) {
+  // 入っていない環境では飛ばす。ほかの理由で起動できないときは失敗にする
+  if (e.code !== "MODULE_NOT_FOUND" && !/Executable doesn't exist/.test(e.message)) throw e;
 }
-const opts = { skip: !chromium && "visual-testにPlaywrightがありません" };
+const opts = { skip: !browser && missing };
 const TS = path.join(ROOT, "node_modules/typescript/lib/typescript.js");
 const HTML = path.join(ROOT, "web/sx-to-styled-converter.html");
 
-let browser;
 before(async () => {
-  if (!chromium) return;
+  if (!browser) return;
   // 組み立てた画面はgitの外なので、いまのコードから作り直す
   assert.equal(spawnSync(process.execPath, [path.join(ROOT, "web/build.mjs")]).status, 0);
-  browser = await chromium.launch();
 });
 after(async () => browser?.close());
 
