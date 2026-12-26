@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 既存のプロジェクトで、MUIの既定の見た目がどこに残っているかを調べる。読むだけで、何も書き換えない。
 //   node survey.mjs [プロジェクトのフォルダ] [--src <dir>] [--json]
-// レシピ（mui-migrate modernize の8つ）ごとに、次を出す。
+// レシピ（mui-migrate modernize の9つ）ごとに、次を出す。
 //   - プロジェクトのテーマがすでに決めていること（提案から外す、または重ね方を確かめる）
 //   - 影響を受ける部品が画面のコードに何か所あるか（入れたときに変わる範囲）
 //   - 画面のコードに直接書いてあって、テーマでは変わらない箇所
@@ -44,6 +44,17 @@ export const RECIPES = [
     components: ["Chip"],
     inCode: [/<Chip[^>]*borderRadius/],
     fragile: [/\.MuiChip-/],
+  },
+  {
+    id: "color",
+    title: "上のバーとChipの色を落ち着かせる",
+    layout: "none",
+    decided: [/MuiAppBar/, /MuiChip/],
+    components: ["AppBar", "Chip"],
+    inCode: [/<AppBar[^>]*\s(color=|enableColorOnDark)/, /<(AppBar|Chip)[^>]*\bbgcolor\b/],
+    // 塗りのあるバーを前提にした白い文字。バーを描いているファイルだけで探す（白い文字はボタンの上などでも使うため）
+    fragile: [/\bcolor(=|:\s*)["'](white|common\.white|#fff(fff)?)["']/i],
+    fragileIn: /<AppBar[\s>]/,
   },
   {
     id: "flat",
@@ -200,7 +211,7 @@ export function survey(root, srcDir) {
         .filter(([, n]) => n > 0),
     );
     const inCode = hits(screens, r.inCode);
-    const fragile = hits(screens, r.fragile);
+    const fragile = hits(r.fragileIn ? screens.filter((f) => r.fragileIn.test(f.text)) : screens, r.fragile);
     const used = Object.values(usage).reduce((a, b) => a + b, 0);
     // 既定のまま残っているか: テーマが何も決めておらず、影響する部品を使っている
     const state = used === 0 ? "unused" : decided.length ? "partly" : "default";

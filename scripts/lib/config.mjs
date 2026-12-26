@@ -21,8 +21,9 @@ export const MODE_LABELS_EN = {
 const DEFAULTS = {
   mode: "new",
   srcDir: "src",
-  // ESLint の JSON 出力を返すコマンド。対象ファイルは末尾に付けて渡す
-  lintCommand: "npx eslint --no-warn-ignored --format json",
+  // ESLint の JSON 出力を返すコマンド。対象ファイルは末尾に付けて渡す。--no は、ESLintが無いときの自動ダウンロードを止める
+  // （後ろの -- が無いと、npmがESLintのオプションを自分のものとして読む）
+  lintCommand: "npx --no -- eslint --no-warn-ignored --format json",
   // 違反として扱うルール ID（部分一致）。空配列ならすべてのルールを対象にする
   lintRules: ["mui-migrate/", "no-raw-values", "no-restyle"],
   // 見た目の差分テストのコマンド。未設定なら「変換済み・未確認」で止まる
@@ -91,6 +92,29 @@ function readJson(p) {
     return {};
   }
 }
+
+/**
+ * 書き直す前に読むJSON。無ければnull、読めない・オブジェクトでないときは、上書きして消さないように理由をつけて止める
+ */
+export function readJsonToUpdate(p) {
+  let text;
+  try {
+    text = fs.readFileSync(p, "utf8");
+  } catch (e) {
+    if (e.code === "ENOENT") return null;
+    throw new Error(`${p} を読めません（${e.code ?? e.message}）。書き換えずに終わります`);
+  }
+  let value;
+  try {
+    value = JSON.parse(text);
+  } catch (e) {
+    throw new Error(`${p} をJSONとして読めません（${e.message}）。書き換えずに終わります。内容を直してから、もう一度実行してください`);
+  }
+  if (!isRecord(value)) throw new Error(`${p} の内容がオブジェクト（{ ... }）ではありません。書き換えずに終わります。内容を直してから、もう一度実行してください`);
+  return value;
+}
+
+export const isRecord = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 
 export function configPaths(root = projectDir()) {
   const dir = path.join(root, ".claude", "mui-migrate");

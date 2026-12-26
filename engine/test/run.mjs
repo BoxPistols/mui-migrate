@@ -24,7 +24,8 @@ for (const f of fs.readdirSync(dir).filter((n) => n.endsWith(".input.tsx"))) {
   for (const [suffix, out] of Object.entries(outputs)) {
     const expPath = path.join(dir, f.replace(".input.tsx", suffix));
     const label = f.replace(".input.tsx", suffix);
-    if (update || !fs.existsSync(expPath)) { fs.writeFileSync(expPath, out); console.log(`書き出し: ${label}`); continue; }
+    if (!update && !fs.existsSync(expPath)) { failed++; console.error(`期待するファイルがありません: ${label}（作るときは --update）`); continue; }
+    if (update) { fs.writeFileSync(expPath, out); console.log(`書き出し: ${label}`); continue; }
     if (fs.readFileSync(expPath, "utf8") !== out) { failed++; console.error(`不一致: ${label}`); } else console.log(`一致: ${label}`);
   }
 }

@@ -1,5 +1,4 @@
 // 1ファイルについて「変更した行の違反」と「変更していない既存のループ内 sx」を分けて返す。
-import fs from "node:fs";
 import { auditSource, isTarget, overridesSource } from "./audit.mjs";
 import { isOverrideTarget } from "./overrides.mjs";
 import { projectDir, serverComponentsFor, hasUseClient } from "./config.mjs";
@@ -7,7 +6,7 @@ import { EN, t } from "./lang.mjs";
 import { fileURLToPath } from "node:url";
 
 const RULES_EN_DIR = fileURLToPath(new URL("../../rules/en/", import.meta.url));
-import { changedLines, inChanged, previousSource } from "./diff.mjs";
+import { changedLines, currentSource, inChanged, previousSource } from "./diff.mjs";
 import { lintFile } from "./lint.mjs";
 import { loadRules, ruleForViolation, ruleLine } from "../../rules/rules.mjs";
 
@@ -19,14 +18,14 @@ const overlaps = (site, changed) =>
 // 2. 残った後ろのsxは、同じかたまりの中で書き換えられた前の行にあった同じ要素のsxとだけ対にする。
 //    同じ要素が並ぶときは、sxの行の文字が前と同じものを先に選ぶ
 // 足しただけのかたまりには前の行が無いので、そこにある後ろのsxはどれも新しく足したものになる
-function existingLoopSites(file, changed, sites) {
+function existingLoopSites(file, src, changed, sites) {
   if (changed.all || !changed.hunks) return new Set();
   const prev = previousSource(changed);
   if (prev == null) return new Set();
   let before, after;
   try {
     before = auditSource(file, prev).sites.filter((s) => s.loopDepth > 0);
-    after = auditSource(file).sites.filter((s) => s.loopDepth > 0);
+    after = auditSource(file, src).sites.filter((s) => s.loopDepth > 0);
   } catch {
     return new Set();
   }
@@ -48,7 +47,7 @@ function existingLoopSites(file, changed, sites) {
     }
   }
   const prevLines = prev.split("\n");
-  const nowLines = fs.readFileSync(file, "utf8").split("\n");
+  const nowLines = src.split("\n");
   const text = (lines, s) => (lines[s.line - 1] ?? "").trim();
   const key = (s) => `${s.line}:${s.element}:${s.endLine}`;
   const pairedKeys = new Set([...paired].map(key));
@@ -69,20 +68,23 @@ function existingLoopSites(file, changed, sites) {
   return existing;
 }
 
+/** 1ファイルを調べる。変更した行も、調べる本文も、同じ時点（作業ツリー、staged はインデックス、range は HEAD）から取る */
 export function checkFile(file, cfg, { staged = false, range = null } = {}) {
   // sxの検査は.tsxと.jsxだけ（設定のstoriesがtrueなら見本も）。テーマを打ち消す書き方は.tsと見本でも見る
   const sx = isTarget(file, { stories: cfg.stories === true });
-  if ((!sx && !isOverrideTarget(file)) || !fs.existsSync(file)) return null;
+  if (!sx && !isOverrideTarget(file)) return null;
+  const src = currentSource(file, { staged, range });
+  if (src === null) return null;
   const changed = changedLines(file, { staged, range });
   if (!changed.all && changed.ranges.length === 0) return null;
 
-  const audit = sx ? auditSource(file) : { sites: [], rawColors: [], rawLengths: [] };
-  const lint = sx ? lintFile(file, cfg) : { available: true, messages: [] };
+  const audit = sx ? auditSource(file, src) : { sites: [], rawColors: [], rawLengths: [] };
+  const lint = sx ? lintFile(file, cfg, src) : { available: true, messages: [] };
   const violations = [];
 
   // ほかの部品のクラスへの指定（reach）は公式も案内している書き方なので、ここでは止めない（auditの一覧に出す）
   const allow = t("理由があって残すときは、同じ行か前の行のコメントに`mui-migrate-allow: 理由`と書きます", "To keep it for a reason, write mui-migrate-allow: <reason> in a comment on the same or the previous line");
-  for (const o of overridesSource(file)) {
+  for (const o of overridesSource(file, src)) {
     if (o.allowed || o.kind === "reach" || !inChanged(o.line, changed)) continue;
     const detail =
       o.kind === "important"
@@ -92,11 +94,11 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
   }
 
   // サーバーコンポーネントでは styled() を呼べない。そのまま styled にすると組み立てが止まるので、先に分ける形を案内する
-  const server = serverComponentsFor(projectDir(), cfg, file) && !hasUseClient(fs.readFileSync(file, "utf8"));
+  const server = serverComponentsFor(projectDir(), cfg, file) && !hasUseClient(src);
   // 変更の前からあったループ内sxは、中の値やまわりを変えただけなので止めない。
   // 止めると、頼まれた変更のついでに要素ごとstyledへ書き換えることになり、依頼の範囲を超える
   const touched = audit.sites.filter((s) => s.loopDepth > 0 && overlaps(s, changed));
-  const existing = existingLoopSites(file, changed, touched);
+  const existing = existingLoopSites(file, src, changed, touched);
   const editedExisting = touched.filter((s) => existing.has(s));
   for (const s of touched) {
     if (!existing.has(s)) {
@@ -123,7 +125,7 @@ export function checkFile(file, cfg, { staged = false, range = null } = {}) {
 
   const legacyHigh = audit.sites.filter((s) => s.loopDepth > 0 && !overlaps(s, changed));
   violations.sort((a, b) => a.line - b.line);
-  return { file, changedAll: changed.all, violations, legacyHigh, editedExisting, lintAvailable: lint.available, lintError: lint.error };
+  return { file, changedAll: changed.all, violations, legacyHigh, editedExisting, lintAvailable: lint.available, lintError: lint.error, lintSkipped: lint.skipped === true };
 }
 
 // 違反ごとに、当たる解説とMUI公式のページを1行添える（直す側が理由を知らずに直さないように）

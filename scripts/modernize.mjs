@@ -3,7 +3,7 @@
 //   mui-migrate modernize                       設定のファイルの中身を表示する（書き込まない）
 //   mui-migrate modernize --out src/theme/modern.ts   ファイルに書く（あるときは --force で上書き）
 //   mui-migrate modernize --list                レシピの一覧を表示する
-//   オプション: --recipes flat,ripple,compact,corners,text,spacing,label,motion（入れるレシピ。既定は全部）
+//   オプション: --recipes flat,ripple,compact,corners,text,spacing,label,motion,color（入れるレシピ。既定は全部）
 //               --density props|enhance（enhance は v9.6 以降の unstable_enhanceDensity を使う）
 //               --touch-target 32（enhance のときの、標準の大きさの操作部品の高さ）
 //               --radius 4（角の丸み。付けなければテーマの値のまま）

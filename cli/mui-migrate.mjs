@@ -94,13 +94,22 @@ function prettierBin() {
   return fs.existsSync(p) ? p : null;
 }
 
-// gitで戻せないファイル（追跡されていない、変更やステージがコミットされていない）を返す。gitの管理下でなければnull
+const isLink = (f) => fs.lstatSync(f).isSymbolicLink();
+
+// gitで戻せないファイル（追跡されていない、変更やステージがコミットされていない、リンクなので書き込み先が別のファイル）を返す。
+// gitの管理下でなければnull。gitの状態を取得できないときは、戻せるとは言えないので止める
 function unrevertable(files) {
   const top = spawnSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" });
   if (top.status !== 0) return null;
-  const tracked = new Set(spawnSync("git", ["ls-files", "-z", "--", ...files], { encoding: "utf8" }).stdout.split("\0").filter(Boolean).map((f) => path.resolve(f)));
-  const changed = new Set(spawnSync("git", ["status", "--porcelain=v1", "-z", "--untracked-files=all", "--", ...files], { encoding: "utf8" }).stdout.split("\0").filter(Boolean).map((e) => path.resolve(top.stdout.trim(), e.slice(3))));
-  return files.filter((f) => !tracked.has(path.resolve(f)) || changed.has(path.resolve(f)));
+  const git = (args) => {
+    const r = spawnSync("git", ["--literal-pathspecs", ...args, "--", ...files], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+    if (r.status === 0 && !r.error) return r.stdout;
+    console.error(t(`gitの状態を取得できないので、1つも書き込んでいません: ${(r.stderr || r.error?.message || "").trim()}`, `Nothing was written because the git status could not be read: ${(r.stderr || r.error?.message || "").trim()}`));
+    return process.exit(1);
+  };
+  const tracked = new Set(git(["ls-files", "-z"]).split("\0").filter(Boolean).map((f) => path.resolve(f)));
+  const changed = new Set(git(["status", "--porcelain=v1", "-z", "--untracked-files=all"]).split("\0").filter(Boolean).map((e) => path.resolve(top.stdout.trim(), e.slice(3))));
+  return files.filter((f) => isLink(f) || !tracked.has(path.resolve(f)) || changed.has(path.resolve(f)));
 }
 
 // 渡された場所をファイルの一覧にする。フォルダは、auditと同じ決まり（scripts/lib/ignore.mjsのフォルダを外す。見本は設定のstoriesのときだけ）で
@@ -118,7 +127,10 @@ async function convertTargets(paths) {
   const files = [];
   for (const p of paths) {
     if (!dirs.includes(p)) { files.push(p); continue; }
-    const found = walk(p, [], (f) => isTarget(f, { stories })).filter((f) => /\bsx\s*=/.test(fs.readFileSync(f, "utf8"))).sort();
+    const all = walk(p, [], (f) => isTarget(f, { stories }));
+    const links = all.filter(isLink);
+    if (links.length) console.log(t(`シンボリックリンクは、書き込み先が別のファイルになるので外しました: ${links.join("、")}`, `Skipped symbolic links, because writing to them changes another file: ${links.join(", ")}`));
+    const found = all.filter((f) => !links.includes(f)).filter((f) => /\bsx\s*=/.test(fs.readFileSync(f, "utf8"))).sort();
     if (!found.length) console.log(t(`sxのあるファイルは見つかりませんでした: ${p}`, `No files with sx were found in ${p}`));
     files.push(...found);
   }
@@ -146,7 +158,7 @@ async function convert(paths) {
     }
     if (blocked.length) {
       console.error([
-        t("次のファイルは、gitに追跡されていないか、コミットしていない変更があるので、書き換えると元に戻せません。1つも書き込んでいません。コミットしてから実行してください:", "These files are untracked or have uncommitted changes, so a rewrite could not be reverted. Nothing was written. Commit them first:"),
+        t("次のファイルは、gitに追跡されていないか、コミットしていない変更があるか、シンボリックリンクなので、書き換えると元に戻せません。1つも書き込んでいません。コミットしてから実行してください:", "These files are untracked, have uncommitted changes, or are symbolic links, so a rewrite could not be reverted. Nothing was written. Commit them first:"),
         ...blocked.map((f) => `  ${f}`),
       ].join("\n"));
       process.exit(1);
@@ -174,6 +186,14 @@ async function convert(paths) {
       else for (const s of r.skipped) console.log(`  ${t(`残した${s.line}行目`, `Left as is, line ${s.line}`)} <${s.tag}>: ${s.reasons.map(msg).join(" / ") || t("対象外", "out of scope")}`);
       continue;
     }
+    // 構文の誤りのある結果は、書き込まず、差分も出さない
+    if (r.syntaxErrors) {
+      const [inSource] = engineOf().checkSyntax(src);
+      failed.push([file, inSource
+        ? t(`元のファイルに構文の誤りがあります: ${inSource}`, `the file has a syntax error: ${inSource}`)
+        : t(`変換した結果に構文の誤りが${r.syntaxErrors}件あります: ${engineOf().checkSyntax(r.code)[0]}`, `the converted code has ${r.syntaxErrors} syntax error(s): ${engineOf().checkSyntax(r.code)[0]}`)]);
+      continue;
+    }
     changed++;
     const styledCount = r.steps.filter((s) => s.kind === "styled").length;
     const refineCount = r.steps.filter((s) => s.kind === "refine").length;
@@ -191,8 +211,7 @@ async function convert(paths) {
         const p = spawnSync(prettier, ["--write", file], { encoding: "utf8" });
         formatted = p.status === 0 ? t("、prettier で整形しました", ", formatted with prettier") : t("（prettier の整形に失敗）", " (prettier failed to format)");
       }
-      const syntax = r.syntaxErrors ? t(`（構文エラー${r.syntaxErrors}件。確認してください）`, ` (${r.syntaxErrors} syntax errors; check the file)`) : "";
-      console.log(EN ? `${file}: wrote ${summary}${formatted}${syntax}` : `${file}: ${summary}を書き換えました${formatted}${syntax}`);
+      console.log(EN ? `${file}: wrote ${summary}${formatted}` : `${file}: ${summary}を書き換えました${formatted}`);
     } else {
       printDiff(file, src, r.code);
       console.log(`${file}: ${summary}${t("（ドライラン。書き込むには --write）", " (dry run; add --write to write)")}`);

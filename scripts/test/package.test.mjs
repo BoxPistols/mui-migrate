@@ -54,8 +54,10 @@ test("配布する中身に、実行の入口と、そこから読むファイ�
 });
 
 test("配布する中身だけで、audit・convert・modernize・upgrade-check・similarが動く", () => {
-  const { run } = install();
-  for (const args of [["audit", "src"], ["convert", "src/List.tsx"], ["modernize", "--list"], ["upgrade-check", "src"], ["similar", "src"], ["check"]]) {
+  const { dir, run } = install();
+  // checkは、Gitで比べられないと0で終わらない
+  spawnSync("git", ["init", "-q"], { cwd: dir });
+  for (const args of [["audit", "src"], ["convert", "src/List.tsx"], ["modernize", "--list"], ["upgrade-check", "src"], ["similar", "src"], ["check", "--staged"]]) {
     const r = run(...args);
     assert.equal(r.status, 0, `${args.join(" ")}: ${r.stderr}`);
   }

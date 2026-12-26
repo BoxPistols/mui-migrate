@@ -17,8 +17,8 @@ const optionsFor = buildOptions as (params: { recipes: RecipeId[] }) => ThemeOpt
 const layered = themeArgs as (base: ThemeOptions, options: ThemeOptions) => [ThemeOptions, ThemeOptions];
 
 // 段ごとに足すレシピ。影と角は部品の大きさをほとんど変えないので先に、配置が変わる大きさとラベルはその後に、
-// 寸法に関わらない文字・余白・動きは最後に置く（本の「MUIリセット」の章の、直す順と同じ考え）
-const STEP_RECIPES: RecipeId[][] = [[], ['flat'], ['corners'], ['compact'], ['label'], ['text'], ['spacing'], ['ripple', 'motion']];
+// 寸法にほとんど関わらない文字・余白・動き・色は最後に置く（本の「MUIリセット」の章の、直す順と同じ考え）
+const STEP_RECIPES: RecipeId[][] = [[], ['flat'], ['corners'], ['compact'], ['label'], ['text'], ['spacing'], ['ripple', 'motion'], ['color']];
 const LAST = STEP_RECIPES.length - 1;
 const recipesUpTo = (index: number) => STEP_RECIPES.slice(0, index + 1).flat();
 
@@ -111,6 +111,17 @@ const STEPS = (): ResetStep[] => [
       'Press a button in the sample, move through it with the Tab key, and open the Status list.',
     ),
   },
+  {
+    title: t('上のバーとChipの色を落ち着かせる', 'Quieten the app bar and chips'),
+    concern: t(
+      '上のバーの塗りと濃い色のChipが、画面の中身より先に目に入ります。',
+      'The filled top bar and saturated chips draw the eye before the content does.',
+    ),
+    change: t(
+      '上のバーは、面と同じ地の色にして下の線だけで区切ります。色の付いたChipは、淡い地と濃い文字にします。塗りのある部品は、押してほしいAdd taskのボタンだけになります。',
+      'The top bar takes the surface color and is set off by its bottom line alone. Colored chips get a pale background and dark text. The only filled control left is the Add task button, the one you want people to press.',
+    ),
+  },
 ];
 
 // hashの「reset/3」の3を段の番号にする。範囲の外や数でないものは最初の段にする
@@ -159,12 +170,12 @@ function Code({ code }: { code: string }) {
   );
 }
 
-// 7の段のあとに出す、次の行き先。コマンドの書き方はREADMEの「最初にやること」と同じ
+// 最後の段のあとに出す、次の行き先。コマンドの書き方はREADMEの「最初にやること」と同じ
 function NextSteps() {
   const commands = [
-    `npx mui-migrate modernize --list                      # ${t('レシピの一覧', 'show the recipes')}`,
-    `npx mui-migrate modernize                             # ${t('テーマのファイルの中身を表示する（書き込まない）', 'print the theme file (nothing is written)')}`,
-    `npx mui-migrate modernize --out src/theme/modern.ts   # ${t('ファイルに書く', 'write it')}`,
+    `npx github:BoxPistols/mui-migrate modernize --list                      # ${t('レシピの一覧', 'show the recipes')}`,
+    `npx github:BoxPistols/mui-migrate modernize                             # ${t('テーマのファイルの中身を表示する（書き込まない）', 'print the theme file (nothing is written)')}`,
+    `npx github:BoxPistols/mui-migrate modernize --out src/theme/modern.ts   # ${t('ファイルに書く', 'write it')}`,
   ].join('\n');
   const usage = [
     "import { createModernTheme } from './theme/modern';",
@@ -194,7 +205,7 @@ function NextSteps() {
             {t('のように1つずつ足し、そのたびに画面を確かめます。', ' adds recipes one at a time; check the screens after each.')}
           </p>
           <details className="reset-code">
-            <summary>{t('書き出されるファイルの中身を見る（8つのレシピすべて）', 'Show the file it writes (all eight recipes)')}</summary>
+            <summary>{t('書き出されるファイルの中身を見る（9つのレシピすべて）', 'Show the file it writes (all nine recipes)')}</summary>
             <p className="reset-code-note">
               {t(
                 'MUI v9.6.0のプロジェクトでの出力です。フォーカスの輪郭と動きを減らす設定は、入っているMUIのバージョンで使える書き方で出力します。',

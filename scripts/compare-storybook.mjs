@@ -50,6 +50,14 @@ if (process.stderr.isTTY) process.stderr.write("\n");
 if (args.includes("--json")) {
   console.log(JSON.stringify(result, null, 2));
 } else {
+  if (result.verdict === "unknown") {
+    const why = result.compared
+      ? t("値を1つ変えても差を見つけられませんでした", "a 1px change was not detected")
+      : result.stories
+        ? t(`${result.stories}個のストーリーがどれも描くたびに変わります`, `all ${result.stories} stories change on every render`)
+        : valueOf("--only") ? t(`--only ${valueOf("--only")}に合うストーリーがありません`, `no story matches --only ${valueOf("--only")}`) : t("比べるストーリーがありません", "there are no stories to compare");
+    console.log(t(`見た目が同じかを確かめられませんでした: ${why}`, `Could not confirm that the look is the same: ${why}`));
+  }
   const list = (items, n = 10) => `${items.slice(0, n).join(", ")}${items.length > n ? ", …" : ""}`;
   if (EN) {
     console.log(`Compared ${result.compared} of the ${result.stories} stories present before and after (${result.elements} elements)`);
@@ -77,6 +85,5 @@ if (args.includes("--json")) {
     if (result.unstable.length > result.compared / 10) console.log("描くたびに変わるものが多いときは、--workers 1で撮り直すと減ることがあります");
   }
 }
-const differs = result.imageDiff.length || result.styleDiff.length || result.failed.length || result.added.length || result.removed.length || result.mutationDetected === false;
 // process.exitは標準出力を書き終える前に止めることがあるので、終了コードだけを決める
-process.exitCode = differs ? 1 : 0;
+process.exitCode = result.verdict === "same" ? 0 : 1;
