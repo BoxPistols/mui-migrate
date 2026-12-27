@@ -12,7 +12,7 @@ import { styled } from '@mui/material/styles';
 export type User = { id: string; name: string | null; email: string; department: string | null; roles: string[]; lastLogin: string | null };
 export type UserListProps = {
   status: 'loading' | 'error' | 'success'; users: User[]; total: number; query: string; from?: number;
-  onQueryChange?: (q: string) => void; onRetry?: () => void; onAdd?: () => void; onPage?: (d: 1 | -1) => void;
+  onQueryChange?: (q: string) => void; onRetry?: () => void; onAdd?: () => void; onPage?: (d: 1 | -1) => void; getUserHref?: (id: string) => string;
 };
 
 const n = (v: number) => v.toLocaleString('ja-JP');
@@ -30,7 +30,7 @@ function Roles({ roles }: { roles: string[] }) {
 const ellipsis = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const;
 const COLUMNS = [['名前', '22%'], ['メール', '27%'], ['部署', '16%'], ['役割', '21%'], ['最終ログイン', '14%']] as const;
 
-export function UserList({ status, users, total, query, from = 1, onQueryChange, onRetry, onAdd, onPage }: UserListProps) {
+export function UserList({ status, users, total, query, from = 1, onQueryChange, onRetry, onAdd, onPage, getUserHref = () => '#' }: UserListProps) {
   const neverUsed = status === 'success' && total === 0 && query === '';
   const noResults = status === 'success' && users.length === 0 && query !== '';
   const rows = status === 'success' && users.length > 0;
@@ -63,7 +63,7 @@ export function UserList({ status, users, total, query, from = 1, onQueryChange,
                   {status === 'loading' ? Array.from({ length: 5 }, (_, i) => <TableRow key={i}>{[70, 85, 60, 50, 60].map((w, j) => <TableCell key={j}><Skeleton animation={false} width={`${w}%`} height={24} /></TableCell>)}</TableRow>)
                     : users.map((u) => (
                       <TableRow key={u.id} hover>
-                        <EllipsisCell title={u.name ?? undefined}><UserListItemLink href="#" underline="hover">{u.name ?? '名前は未設定'}</UserListItemLink></EllipsisCell>
+                        <EllipsisCell title={u.name ?? undefined}><UserListItemLink href={getUserHref(u.id)} underline="hover">{u.name ?? '名前は未設定'}</UserListItemLink></EllipsisCell>
                         <EllipsisCell title={u.email}>{u.email}</EllipsisCell>
                         <EllipsisCell title={u.department ?? undefined}>{u.department ?? <Unset />}</EllipsisCell>
                         <UserListItemTableCell><Roles roles={u.roles} /></UserListItemTableCell>
@@ -75,8 +75,8 @@ export function UserList({ status, users, total, query, from = 1, onQueryChange,
             <Stack spacing={1} sx={{ display: { '@': 'flex', '@900': 'none' } }}>
               {status === 'loading' ? Array.from({ length: 4 }, (_, i) => <UserListCard key={i}><Skeleton animation={false} width="50%" height={24} /><Skeleton animation={false} width="80%" /><Skeleton animation={false} width="40%" /></UserListCard>)
                 : users.map((u) => (
-                  <Card key={u.id}><UserListItemCardActionArea>
-                    <Typography variant="subtitle1" noWrap>{u.name ?? '名前は未設定'}</Typography>
+                  <Card key={u.id}><UserListItemCardActionArea component="a" href={getUserHref(u.id)}>
+                    <Typography variant="subtitle1" component="p" noWrap>{u.name ?? '名前は未設定'}</Typography>
                     <Typography variant="body2" color="textSecondary" noWrap>{u.email}</Typography>
                     <UserListItemRow>
                       <UserListItemText variant="body2" component="div">{u.department ?? '部署は未設定'}</UserListItemText><Roles roles={u.roles} />
@@ -89,7 +89,7 @@ export function UserList({ status, users, total, query, from = 1, onQueryChange,
           <UserListNav aria-label="ページ送り">
             <Typography variant="body2" color="textSecondary">{n(from)}–{n(from + users.length - 1)} / {n(total)}人</Typography>
             <IconButton aria-label="前のページ" disabled={from === 1} onClick={() => onPage?.(-1)}><ChevronLeftIcon /></IconButton>
-            <IconButton aria-label="次のページ" onClick={() => onPage?.(1)}><ChevronRightIcon /></IconButton>
+            <IconButton aria-label="次のページ" disabled={from + users.length > total} onClick={() => onPage?.(1)}><ChevronRightIcon /></IconButton>
           </UserListNav>
         )}
       </Box>
@@ -147,7 +147,7 @@ const UserListItemCardActionArea = styled(CardActionArea)(({ theme }) => ({
   flexDirection: 'column',
   alignItems: 'stretch',
   gap: theme.spacing(0.5),
-}));
+})) as typeof CardActionArea;
 
 const UserListItemRow = styled('div')(({ theme }) => ({
   display: 'flex',

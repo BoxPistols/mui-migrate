@@ -2,6 +2,8 @@
 
 業務画面の「型 × 状態 × 画面幅」をまとめたStorybookです。色や文字の一覧ではなく、崩れやすい状態の決め方を扱います。見本データはすべて架空です。
 
+![ダッシュボードに多すぎるデータを入れたとき。左から取り決め、PC、スマホ](docs/dashboard-overflow.png)
+
 ## 使い方
 ```bash
 cd patterns
@@ -20,13 +22,16 @@ npm run storybook      # http://localhost:6007
 
 ## 検査
 ```bash
-npm run build && npm run check   # 全状態を320・375・768・1280px × ライト/ダークで開き、はみ出し・切れ・12px未満の文字・エラーを探す
+npm run build && npm run check   # 全状態を320・375・768・1280px × ライト/ダークで開き、はみ出し・切れ・12px未満の文字・エラー・アクセシビリティの違反を探す
+npm test                         # 数の丸めと、Figmaプラグインの模型での動作
 npm run typecheck
 node ../cli/mui-migrate.mjs audit src   # ループの中のsxが0件であること
 ```
 Chromiumが無いときは `npx playwright install chromium` を先に実行します。
 
 部品1つずつの見本は [../storybook](../storybook) にあります。ここで扱うのは、部品を組み合わせた画面です。
+
+`docs/`の画像は`npm run capture`で撮り直します。
 
 ## Figmaへの反映
 1. `npm run build:plugin` で `figma-plugin/` を作る（同梱済み）

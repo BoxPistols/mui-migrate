@@ -31,7 +31,8 @@ export function EditForm({ status, values, errors, departments, onChange, onSubm
   });
   // Enterは日本語の変換確定に使うので送信しない。送信は Cmd/Ctrl + Enter
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+    // Safariは変換を確定したEnterでisComposingがfalseになるので、keyCodeも見る
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing || e.keyCode === 229) return;
     if (e.metaKey || e.ctrlKey) { e.preventDefault(); if (!busy && over <= 0) onSubmit?.(); }
     else if ((e.target as HTMLElement).tagName === 'INPUT') e.preventDefault();
   };
@@ -48,13 +49,13 @@ export function EditForm({ status, values, errors, departments, onChange, onSubm
         <Section title="基本情報"><TextField required {...field('name')} /><TextField required type="email" {...field('email')} /></Section>
         <Section title="所属">
           <Box>
-            <TextField select {...field('department', noDept ? '部署がまだ登録されていないため、選べません。' : ' ')} disabled={busy || noDept}>
+            <TextField select {...field('department')} {...(noDept && { helperText: undefined, 'aria-describedby': `${id}-no-dept` })} disabled={busy || noDept}>
               {departments.map((d) => <MenuItem key={d} value={d}>{d}</MenuItem>)}
             </TextField>
-            {noDept && <EditFormLink href="#" variant="body2">部署を登録する</EditFormLink>}
+            {noDept && <NoDeptText id={`${id}-no-dept`} variant="body2">部署がまだ登録されていないため、選べません。<Link href="#" style={{ display: 'inline-block' }}>部署を登録する</Link></NoDeptText>}
           </Box>
           <TextField select {...field('role')}>{['閲覧者', '編集者', '管理者'].map((r) => <MenuItem key={r} value={r}>{r}</MenuItem>)}</TextField>
-          <EditFormTextField multiline minRows={3} {...field('memo', `${values.memo.length} / ${MEMO_MAX}文字`)} error={over > 0} helperText={over > 0 ? `${over}文字多いです（${values.memo.length} / ${MEMO_MAX}文字）` : `${values.memo.length} / ${MEMO_MAX}文字`} />
+          <EditFormTextField multiline minRows={3} {...field('memo', `${values.memo.length} / ${MEMO_MAX}文字`)} error={over > 0 || !!errors.memo} helperText={[errors.memo, over > 0 && `${over}文字多いです`, `${values.memo.length} / ${MEMO_MAX}文字`].filter(Boolean).join('　')} />
         </Section>
         <Box sx={{ display: 'flex', flexDirection: { '@': 'column-reverse', '@720': 'row' }, justifyContent: 'flex-end', alignItems: { '@': 'stretch', '@720': 'center' }, gap: 1.5 }}>
           <Typography variant="caption" color="textSecondary" sx={{ mr: { '@720': 'auto' }, textAlign: { '@': 'center', '@720': 'left' } }}>⌘ / Ctrl + Enter でも保存できます。Enterだけでは送信されません。</Typography>
@@ -80,8 +81,9 @@ const EditFormList = styled('ul')(({ theme }) => ({
   paddingLeft: theme.spacing(2.5),
 }));
 
-const EditFormLink = styled(Link)(({ theme }) => ({
-  marginLeft: theme.spacing(1.75),
+// 無効な欄の補足は薄い色になって読めないので、欄の外に普通の文字で書く
+const NoDeptText = styled(Typography)(({ theme }) => ({
+  margin: theme.spacing(0.5, 1.75, 0),
 }));
 
 const EditFormTextField = styled(TextField)({

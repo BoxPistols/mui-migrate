@@ -11,7 +11,8 @@
     "check": "node scripts/check.mjs",
     "export:figma": "node scripts/export-html.mjs",
     "build:plugin": "node scripts/build-plugin.mjs",
-    "test:plugin": "node scripts/test-plugin.mjs"
+    "test": "node --test scripts/format.test.mjs && node scripts/test-plugin.mjs",
+    "capture": "node scripts/capture.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -28,6 +29,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
     "playwright": "^1.66.1",
     "storybook": "^11.0.3",
     "typescript": "^5.9.3",

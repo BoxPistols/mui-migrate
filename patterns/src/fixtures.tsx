@@ -41,8 +41,8 @@ export const deleteDialogStates: Record<string, DeleteDialogProps> = {
 };
 
 const metrics: Metric[] = [
-  { label: '利用者', unit: '人', status: 'success', value: 1284, diff: 96 }, { label: '新しい登録', unit: '人', status: 'success', value: 42, diff: -8 },
-  { label: '処理件数', unit: '件', status: 'success', value: 8630, diff: 410 }, { label: '未対応', unit: '件', status: 'success', value: 0, diff: 0 },
+  { label: '利用者', unit: '人', status: 'success', value: 1284, diff: 96, href: '#' }, { label: '新しい登録', unit: '人', status: 'success', value: 42, diff: -8, href: '#' },
+  { label: '処理件数', unit: '件', status: 'success', value: 8630, diff: 410, href: '#' }, { label: '未対応', unit: '件', status: 'success', value: 0, diff: 0, href: '#' },
 ];
 const items = [{ label: '営業部', value: 3120 }, { label: '開発部', value: 2480 }, { label: '総務部', value: 1310 }, { label: '経理部', value: 640 }];
 const db = (p: Partial<DashboardProps>): DashboardProps => ({ period: '2026年12月1日〜26日', metrics, series: { status: 'success', items }, ...p });
@@ -51,7 +51,7 @@ export const dashboardStates: Record<string, DashboardProps> = {
   empty: db({ metrics: metrics.map((m) => ({ ...m, value: null, diff: undefined })), series: { status: 'success', items: [] } }),
   error: db({ metrics: metrics.map((m, i) => (i === 2 ? { ...m, status: 'error' } : m)), series: { status: 'error', items: [] } }),
   overflow: db({
-    metrics: [{ label: '利用者', unit: '人', status: 'success', value: 128400000, diff: 9600000 }, { label: '契約金額の合計（税抜・海外子会社を含む）', unit: '円', status: 'success', value: 1234567890123, diff: 45600000000 }, metrics[2], { label: '未対応', unit: '件', status: 'success', value: 99999, diff: 12000 }],
+    metrics: [{ label: '利用者', unit: '人', status: 'success', value: 128400000, diff: 9600000, href: '#' }, { label: '契約金額の合計（税抜・海外子会社を含む）', unit: '円', status: 'success', value: 1234567890123, diff: 45600000000, href: '#' }, metrics[2], { label: '未対応', unit: '件', status: 'success', value: 99999, diff: 12000, href: '#' }],
     series: { status: 'success', items: [{ label: '東日本統括営業本部 第二営業部 法人ソリューション推進課', value: 98230000 }, ...items, ...Array.from({ length: 27 }, (_, i) => ({ label: `拠点${i + 1}`, value: 300 - i * 7 }))] },
   }),
 };

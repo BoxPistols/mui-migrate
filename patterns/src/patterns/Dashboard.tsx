@@ -3,38 +3,23 @@ import { Box, Button, Link, Paper, Skeleton, Typography } from '@mui/material';
 import CloudOffIcon from '@mui/icons-material/CloudOffOutlined';
 import BarChartIcon from '@mui/icons-material/BarChart';
 import { StateView } from './StateView';
+import { compact, topItems, type Item } from './format';
 import { styled } from '@mui/material/styles';
 
-export type Metric = { label: string; unit: string; status: 'loading' | 'error' | 'success'; value: number | null; diff?: number; note?: string };
-export type Series = { status: 'loading' | 'error' | 'success'; items: { label: string; value: number }[] };
+export type Metric = { label: string; unit: string; status: 'loading' | 'error' | 'success'; value: number | null; diff?: number; note?: string; href?: string };
+export type Series = { status: 'loading' | 'error' | 'success'; items: Item[] };
 export type DashboardProps = { period: string; metrics: Metric[]; series: Series; onRetry?: (what: string) => void };
-
-const MAX_SERIES = 5;
-/** 100万以上は万・億・兆に丸める。正確な値はtitleと補足に残す */
-export function compact(v: number): string {
-  const a = Math.abs(v);
-  if (a >= 1e12) return `${(v / 1e12).toFixed(1)}兆`;
-  if (a >= 1e8) return `${(v / 1e8).toFixed(1)}億`;
-  if (a >= 1e6) return `${Math.round(v / 1e4).toLocaleString('ja-JP')}万`;
-  return v.toLocaleString('ja-JP');
-}
-export function topItems(items: Series['items']) {
-  const s = [...items].sort((a, b) => b.value - a.value);
-  if (s.length <= MAX_SERIES) return s;
-  const rest = s.slice(MAX_SERIES);
-  return [...s.slice(0, MAX_SERIES), { label: `その他 ${rest.length}件`, value: rest.reduce((t, x) => t + x.value, 0) }];
-}
 
 function MetricCard({ m, onRetry }: { m: Metric; onRetry?: () => void }) {
   let body: ReactNode;
   if (m.status === 'loading') body = <><Skeleton animation={false} width="70%" height={40} /><Skeleton animation={false} width="50%" /></>;
   else if (m.status === 'error') body = <Box role="alert"><MetricCardText variant="body2" color="error">読み込めませんでした</MetricCardText><MetricCardButton size="small" onClick={onRetry}>再読み込み</MetricCardButton></Box>;
-  else if (m.value === null) body = <><Typography variant="h5" component="p" aria-label="データなし">—</Typography><Typography variant="body2" color="textSecondary">{m.note ?? 'まだ集計がありません'}</Typography></>;
+  else if (m.value === null) body = <><Typography variant="h5" component="p">—</Typography><Typography variant="body2" color="textSecondary">{m.note ?? 'まだ集計がありません'}</Typography></>;
   else body = <>
     <Typography variant="h5" component="p" title={`${m.value.toLocaleString('ja-JP')}${m.unit}`} noWrap>{compact(m.value)}<MetricCardUnit component="span" variant="body2">{m.unit}</MetricCardUnit></Typography>
     <Typography variant="body2" color="textSecondary" noWrap title={m.note}>{m.diff === undefined ? m.note : `前月より ${m.diff > 0 ? '+' : m.diff < 0 ? '−' : '±'}${compact(Math.abs(m.diff))}${m.unit}`}</Typography>
   </>;
-  return <MetricCardPaper><MetricCardLabel variant="body2" noWrap title={m.label}>{m.label}</MetricCardLabel>{body}</MetricCardPaper>;
+  return <MetricCardPaper aria-busy={m.status === 'loading'}><MetricCardLabel variant="body2" noWrap title={m.label}>{m.href ? <Link href={m.href} color="inherit">{m.label}</Link> : m.label}</MetricCardLabel>{body}</MetricCardPaper>;
 }
 
 export function Dashboard({ period, metrics, series, onRetry }: DashboardProps) {
@@ -54,7 +39,7 @@ export function Dashboard({ period, metrics, series, onRetry }: DashboardProps) 
               {items.map((i) => (
                 <SeriesRow key={i.label}>
                   <Typography variant="body2" noWrap title={i.label}>{i.label}</Typography>
-                  <SeriesTrack><SeriesBar rest={i.label.startsWith('その他')} style={{ width: `${Math.max(1, (i.value / max) * 100)}%` }} /></SeriesTrack>
+                  <SeriesTrack><SeriesBar rest={i.rest} style={{ width: `${Math.max(1, (i.value / max) * 100)}%` }} /></SeriesTrack>
                   <DashboardItemText variant="body2" title={`${i.value.toLocaleString('ja-JP')}回`}>{compact(i.value)}回</DashboardItemText>
                 </SeriesRow>))}
             </DashboardList>

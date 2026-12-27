@@ -5,4 +5,9 @@ export async function serve(dir = 'storybook-static') {
   await new Promise((ok) => s.listen(0, '127.0.0.1', ok)); return { url: `http://127.0.0.1:${s.address().port}`, close: () => s.close() };
 }
 export const launch = async () => { const { chromium } = await import('playwright'); return chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}); };
-export const open = async (page, url, id, scheme = 'light') => { await page.goto(`${url}/iframe.html?id=${id}&viewMode=story&globals=scheme:${scheme}`); await page.waitForSelector('#storybook-root > *, .MuiDialog-container'); await page.evaluate(() => document.fonts.ready); };
+export const open = async (page, url, id, scheme = 'light') => { await page.goto(`${url}/iframe.html?id=${id}&viewMode=story&globals=scheme:${scheme}`); await page.waitForSelector('#storybook-root > *, .MuiDialog-container'); await page.evaluate(() => document.fonts.ready);
+  // 色が変わる途中を測らないよう、動きが終わるのを待つ
+  await page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished.catch(() => {}))));
+  // 配色が切り替わらないまま検査や撮影をしないよう、背景の明るさで確かめる
+  const lum = await page.evaluate(() => { const c = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return (c[0] + c[1] + c[2]) / 3; });
+  if ((lum < 128) !== (scheme === 'dark')) throw new Error(`${id}: ${scheme}に切り替わっていません`); };

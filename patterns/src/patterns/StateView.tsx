@@ -9,7 +9,7 @@ export function StateView({ icon, title, body, action, tone = 'neutral', compact
   return (
     <Box role={tone === 'error' ? 'alert' : 'status'} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 1, px: 3, py: compact ? 2 : 7 }}>
       <Box sx={{ display: 'flex', color: tone === 'error' ? 'error.main' : 'text.secondary', '& svg': { fontSize: compact ? 24 : 36 } }}>{icon}</Box>
-      <StateText variant={compact ? 'body2' : 'subtitle1'}>{title}</StateText>
+      <StateText variant={compact ? 'body2' : 'subtitle1'} component={compact ? 'h3' : 'h2'}>{title}</StateText>
       <StateNarrowText variant="body2" color="textSecondary">{body}</StateNarrowText>
       {action && <StateContainer>{action}</StateContainer>}
     </Box>
@@ -18,7 +18,7 @@ export function StateView({ icon, title, body, action, tone = 'neutral', compact
 
 const StateText = styled(Typography)({
   fontWeight: 600,
-});
+}) as typeof Typography;
 
 const StateNarrowText = styled(Typography)({
   maxWidth: 420,

@@ -39,11 +39,11 @@ export const specs = {
   dashboard: {
     id: 'dashboard', title: 'ダッシュボード', use: '今の状況を短時間でつかみ、気になる所から詳細へ進む',
     states: [
-      { key: 'default', label: '通常', when: '全カードがsuccess', show: '指標は4つまで。前の期間との差を必ず添える', next: 'カードから一覧へ' },
+      { key: 'default', label: '通常', when: '全カードがsuccess', show: '指標は4つまで。前の期間との差を必ず添える', next: 'カードの見出しから一覧へ' },
       { key: 'loading', label: '読み込み中', when: "card.status === 'loading'", show: 'カードごとに仮の表示。届いた物から出す', next: '待つ' },
       { key: 'empty', label: 'データなし（null）', when: 'value === null', show: '0と区別して「—」と書き、出ない理由を添える', next: '集計の対象を設定する' },
       { key: 'error', label: '一部エラー', when: "一部のcard.status === 'error'", show: '失敗したカードだけを差し替え、ほかは見せ続ける', next: 'そのカードだけ再読み込み' },
-      { key: 'overflow', label: '過剰', when: '値が100万以上、または系列が5を超える', show: '「1.2兆円」のように丸め、正確な値は補足に。6件目以降は「その他」', next: '一覧で全件を見る' },
+      { key: 'overflow', label: '過剰', when: '値が100万以上、または系列が5を超える', show: '「1.2兆円」のように丸め、正確な値は一覧で見せる。6件目以降は「その他」', next: '一覧で全件を見る' },
     ],
   },
 } satisfies Record<string, PatternSpec>;

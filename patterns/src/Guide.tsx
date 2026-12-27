@@ -15,7 +15,7 @@ export function Guide() {
       <Typography variant="h5" component="h1">どの面で見せるか</Typography>
       <GuideText variant="body1" color="textSecondary">ダイアログを最初の候補にしない。上から順に確かめ、最初に当てはまったものを使う。項目数の境目は初期案なので、チームで決め直す。</GuideText>
       <GuidePaper><GuideHeading variant="h6" component="h2">確かめる順番</GuideHeading><GuideList>{ask.map((a) => <Typography component="li" variant="body1" key={a}>{a}</Typography>)}</GuideList></GuidePaper>
-      <GuideScrollablePaper>
+      <GuideScrollablePaper tabIndex={0} role="region" aria-label="面の比較">
         <GuideTable>
           <TableHead><TableRow>{['面', '向く場面', '入力の数', 'URL', 'スマホ', '弱いところ'].map((h) => <GuideHTableCell key={h}>{h}</GuideHTableCell>)}</TableRow></TableHead>
           <TableBody>{rows.map((r) => <TableRow key={r[0]}>{r.map((c, i) => <GuideCell key={i}>{c}</GuideCell>)}</TableRow>)}</TableBody>
