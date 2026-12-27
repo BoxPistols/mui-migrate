@@ -1,0 +1,8 @@
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { join, extname, normalize } from 'node:path';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff' };
+export async function serve(dir = 'storybook-static') {
+  const s = createServer(async (q, r) => { try { if (q.url === '/favicon.ico') { r.writeHead(204); return r.end(); } const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)); const f = join(dir, p === '/' ? 'index.html' : p); const b = await readFile(f); r.writeHead(200, { 'content-type': T[extname(f)] ?? 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end(); } });
+  await new Promise((ok) => s.listen(0, '127.0.0.1', ok)); return { url: `http://127.0.0.1:${s.address().port}`, close: () => s.close() };
+}
+export const launch = async () => { const { chromium } = await import('playwright'); return chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}); };
+export const open = async (page, url, id, scheme = 'light') => { await page.goto(`${url}/iframe.html?id=${id}&viewMode=story&globals=scheme:${scheme}`); await page.waitForSelector('#storybook-root > *, .MuiDialog-container'); await page.evaluate(() => document.fonts.ready); };

@@ -386,6 +386,7 @@ eslint-plugin/    ESLint rules and their tests
 actions/check/    Composite action for pull requests
 web/              Web converter (the engine is inlined at build time)
 sandbox/          Sample code for trying everything safely
+patterns/         Storybook of business screens by state (loading, empty, error, overflow) and width
 docs/             Status, action catalogue, CLAUDE.md snippet
 ```
 

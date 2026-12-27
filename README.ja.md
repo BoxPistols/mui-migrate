@@ -413,6 +413,7 @@ eslint-plugin/    ESLint ルールとテスト
 actions/check/    プルリクエスト用の composite action
 web/              Web の変換ツール（build 時にエンジンを組み込む）
 sandbox/          安全に試すための見本コード
+patterns/         業務画面の状態別（読み込み中・0件・エラー・過剰）と画面幅別のStorybook
 docs/             状態、対応の一覧、CLAUDE.md に足す数行
 ```
 
