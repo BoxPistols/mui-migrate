@@ -9,8 +9,8 @@ export const specs = {
     states: [
       { key: 'default', label: '通常', when: "status === 'success' && users.length > 0", show: '幅900px以上は表、未満はカード。値がnullの欄は「未設定」と書く', next: '行を選んで詳細ページへ' },
       { key: 'loading', label: '読み込み中', when: "status === 'loading'", show: '表と同じ高さの仮の行。見出しと検索欄は先に出す', next: '待つ。検索は入力できる' },
-      { key: 'empty', label: '0件（まだ無い）', when: "total === 0 && query === ''", show: '何が並ぶ場所かと、最初の1件の作り方', next: 'ユーザーを追加' },
-      { key: 'noResults', label: '0件（検索結果なし）', when: "users.length === 0 && query !== ''", show: '検索した言葉をそのまま出す。追加ボタンは勧めない', next: '検索条件を消す' },
+      { key: 'empty', label: '0件（まだ無い）', when: "status === 'success' && total === 0 && query === ''", show: '何が並ぶ場所かと、最初の1件の作り方', next: 'ユーザーを追加' },
+      { key: 'noResults', label: '0件（検索結果なし）', when: "status === 'success' && users.length === 0 && query !== ''", show: '検索した言葉をそのまま出す。追加ボタンは勧めない', next: '検索条件を消す' },
       { key: 'error', label: 'エラー', when: "status === 'error'", show: '何が起きたかと、入力が消えていないこと', next: '再読み込み' },
       { key: 'overflow', label: '過剰', when: 'total > 1000 または1項目が長い', show: '長い文字は1行で省略し、全文は詳細で見せる。役割は2つまで出し、残りは「+3」のように数で出す', next: '絞り込み、ページ送り' },
     ],
@@ -23,7 +23,7 @@ export const specs = {
       { key: 'empty', label: '選択肢が0件', when: 'departments.length === 0', show: '選べない理由と、選択肢を作る場所', next: '部署を登録する' },
       { key: 'error', label: '入力エラー', when: 'Object.keys(errors).length > 0', show: '上部に件数と一覧、各項目の下に直し方', next: '一覧から該当の項目へ移動' },
       { key: 'failed', label: '保存失敗', when: "status === 'failed'", show: '保存できなかったことと、入力が残っていること', next: 'もう一度保存する' },
-      { key: 'overflow', label: '過剰', when: 'memo.length > 200 または氏名が長い', show: '上限と超えた文字数。入力は途中で切らない', next: '減らすまで保存できない' },
+      { key: 'overflow', label: '過剰', when: 'memo.length > 200', show: '上限と超えた文字数。入力は途中で切らない。長い氏名は欄の中で横に送って読む（保存はできる）', next: 'メモを200文字まで減らす。それまで保存できない' },
     ],
   },
   deleteDialog: {

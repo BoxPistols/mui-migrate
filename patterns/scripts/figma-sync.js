@@ -28,7 +28,7 @@ async function sync(figma, T) {
     const font = fonts.find((f) => f.family === T.font && (names[weight] || []).includes(f.style));
     if (!font) { r.skipped.push(`typography/${k}（${T.font} ${weight} が無い）`); continue; }
     let s = texts.find((x) => x.name === 'typography/' + k);
-    const ok = s && near(s.fontSize, size) && s.fontName.family === font.family && s.fontName.style === font.style && Math.abs(s.lineHeight.value - lh) < 0.05 && Math.abs(s.letterSpacing.value - ls) < 0.01 && (s.textCase === 'UPPER') === !!up;
+    const ok = s && near(s.fontSize, size) && s.fontName.family === font.family && s.fontName.style === font.style && s.lineHeight.unit === 'PERCENT' && Math.abs(s.lineHeight.value - lh) < 0.05 && s.letterSpacing.unit === 'PERCENT' && Math.abs(s.letterSpacing.value - ls) < 0.01 && s.textCase === (up ? 'UPPER' : 'ORIGINAL');
     if (ok) { r.unchanged++; continue; }
     if (s) { r.updated.push(s.name); await figma.loadFontAsync(s.fontName); } else { s = figma.createTextStyle(); s.name = 'typography/' + k; r.created.push(s.name); }
     await figma.loadFontAsync(font);
@@ -37,7 +37,7 @@ async function sync(figma, T) {
   const effects = await figma.getLocalEffectStylesAsync();
   for (const [n, list] of T.shadow) {
     let s = effects.find((x) => x.name === 'shadows/' + n);
-    const ok = s && s.effects.length === list.length && list.every(([x, y, b, sp, c], i) => { const e = s.effects[i]; return near(e.offset.x, x) && near(e.offset.y, y) && near(e.radius, b) && near(e.spread || 0, sp) && same(e.color, rgba(c)); });
+    const ok = s && s.effects.length === list.length && list.every(([x, y, b, sp, c], i) => { const e = s.effects[i]; return e.type === 'DROP_SHADOW' && e.visible && e.blendMode === 'NORMAL' && near(e.offset.x, x) && near(e.offset.y, y) && near(e.radius, b) && near(e.spread || 0, sp) && same(e.color, rgba(c)); });
     if (ok) { r.unchanged++; continue; }
     if (s) r.updated.push(s.name); else { s = figma.createEffectStyle(); s.name = 'shadows/' + n; r.created.push(s.name); }
     s.effects = list.map(([x, y, b, sp, c]) => ({ type: 'DROP_SHADOW', color: rgba(c), offset: { x, y }, radius: b, spread: sp, visible: true, blendMode: 'NORMAL' }));

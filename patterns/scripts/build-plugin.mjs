@@ -27,7 +27,7 @@ async function main() {
   if (figma.currentPage.id !== start.id) await figma.setCurrentPageAsync(start);
   const a = await arrange(figma, SPECS, TOKENS.font);
   console.log(s, a);
-  return 'テーマ: 作成 ' + s.created.length + ' / 更新 ' + s.updated.length + ' / 変更なし ' + s.unchanged + '。画面: ' + (a.note || a.placed + '枚を並べ、色 ' + a.bound + 'か所を変数につなぎました');
+  return 'テーマ: 作成 ' + s.created.length + ' / 更新 ' + s.updated.length + ' / 変更なし ' + s.unchanged + (s.skipped.length ? ' / 飛ばした ' + s.skipped.length + '：' + s.skipped.join('、') : '') + '。画面: ' + (a.note || a.placed + '枚を並べ、色 ' + a.bound + 'か所を変数につなぎました' + (a.left ? '。同じ名前の古い画面 ' + a.left + '枚は元の場所に残しました' : ''));
 }
 main().then((m) => figma.closePlugin(m), (e) => figma.closePlugin('失敗: ' + e.message));
 `);

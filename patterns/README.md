@@ -31,7 +31,7 @@ Chromiumが無いときは `npx playwright install chromium` を先に実行し�
 
 部品1つずつの見本は [../storybook](../storybook) にあります。ここで扱うのは、部品を組み合わせた画面です。
 
-`docs/`の画像は`npm run capture`で撮り直します。
+`docs/`の画像は`npm run capture`で撮り直します。撮影とFigma用の書き出しは、先に自動で組み立て直します。
 
 ## Figmaへの反映
 1. `npm run build:plugin` で `figma-plugin/` を作る（同梱済み）

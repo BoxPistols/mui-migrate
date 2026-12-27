@@ -27,7 +27,7 @@ export function DeleteDialog({ open, targets, status, onConfirm, onClose, dialog
         )}
       </DialogContent>
       <DeleteDialogActions>
-        {gone ? <Button variant="contained" onClick={onClose}>一覧に戻る</Button> : <>
+        {gone ? <Button variant="contained" onClick={onClose} disabled={busy}>一覧に戻る</Button> : <>
           <Button onClick={onClose} disabled={busy}>キャンセル</Button>
           <Button variant="contained" color="error" onClick={onConfirm} disabled={busy}>{busy ? '削除しています' : status === 'failed' ? 'もう一度削除する' : many ? `${targets.length.toLocaleString('ja-JP')}人を削除する` : '削除する'}</Button>
         </>}

@@ -14,7 +14,7 @@ const users = [
   u('5', '高橋 湊', 'minato.takahashi@example.com', '営業部', ['閲覧者'], '11/30'),
 ];
 const longUsers = [
-  u('1', 'アレクサンドラ・ヴィクトリア・フォン・ホーエンベルク＝山本', 'alexandra.victoria.von.hohenberg-yamamoto@subsidiary.example.co.jp', '東日本統括営業本部 第二営業部 法人ソリューション推進課', ['管理者', '編集者', '請求担当', '監査担当', '閲覧者'], '12/26'),
+  u('9', 'アレクサンドラ・ヴィクトリア・フォン・ホーエンベルク＝山本', 'alexandra.victoria.von.hohenberg-yamamoto@subsidiary.example.co.jp', '東日本統括営業本部 第二営業部 法人ソリューション推進課', ['管理者', '編集者', '請求担当', '監査担当', '閲覧者'], '12/26'),
   ...users.slice(0, 2),
   u('4', '田中 結衣', 'yui.tanaka@example.com', '開発部', ['グループ横断プロジェクト管理者', '編集者', '閲覧者'], '12/20'),
 ];
@@ -45,7 +45,7 @@ const metrics: Metric[] = [
   { label: '処理件数', unit: '件', status: 'success', value: 8630, diff: 410, href: '#' }, { label: '未対応', unit: '件', status: 'success', value: 0, diff: 0, href: '#' },
 ];
 const items = [{ label: '営業部', value: 3120 }, { label: '開発部', value: 2480 }, { label: '総務部', value: 1310 }, { label: '経理部', value: 640 }];
-const db = (p: Partial<DashboardProps>): DashboardProps => ({ period: '2026年12月1日〜26日', metrics, series: { status: 'success', items }, ...p });
+const db = (p: Partial<DashboardProps>): DashboardProps => ({ period: '2026年12月1日〜26日', metrics, series: { status: 'success', items }, listHref: '#', ...p });
 export const dashboardStates: Record<string, DashboardProps> = {
   default: db({}), loading: db({ metrics: metrics.map((m, i) => (i === 0 ? m : { ...m, status: 'loading' })), series: { status: 'loading', items: [] } }),
   empty: db({ metrics: metrics.map((m) => ({ ...m, value: null, diff: undefined })), series: { status: 'success', items: [] } }),

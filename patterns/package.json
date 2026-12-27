@@ -9,10 +9,10 @@
     "build": "storybook build -o storybook-static --quiet",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check.mjs",
-    "export:figma": "node scripts/export-html.mjs",
+    "export:figma": "npm run build && node scripts/export-html.mjs",
     "build:plugin": "node scripts/build-plugin.mjs",
-    "test": "node --test scripts/format.test.mjs && node scripts/test-plugin.mjs",
-    "capture": "node scripts/capture.mjs"
+    "test": "node --test scripts/format.test.mjs scripts/serve.test.mjs && node scripts/test-plugin.mjs",
+    "capture": "npm run build && node scripts/capture.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

@@ -10,7 +10,7 @@ const story = (key: string): Story => { const s = spec.states.find((x) => x.key 
 type Story = StoryObj<typeof UserList>;
 export default {
   title: '画面の型/ユーザー一覧', id: 'pattern-user-list', component: UserList, tags: ['autodocs'],
-  render: (args) => { const [query, setQuery] = useState(args.query); const users = args.status === 'success' ? args.users.filter((x) => (x.name ?? '').includes(query) || x.email.includes(query)) : args.users; return <UserList {...args} query={query} users={users} onQueryChange={setQuery} />; },
+  render: (args) => { const [query, setQuery] = useState(args.query); const users = args.status === 'success' ? args.users.filter((x) => (x.name ?? '').includes(query) || x.email.includes(query)) : args.users; return <UserList {...args} query={query} users={users} total={query && args.status === 'success' ? users.length : args.total} onQueryChange={setQuery} />; },
   parameters: { docs: { description: { component: spec.use } } },
 } satisfies Meta<typeof UserList>;
 

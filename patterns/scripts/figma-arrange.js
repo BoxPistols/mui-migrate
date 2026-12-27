@@ -1,12 +1,26 @@
 // 取り込んだ画面（名前が「型/状態/pc か sp」の枠）を「画面の型 × 状態」ページへ移し、取り決めの注記を添えて並べる
 async function arrange(figma, SPECS, FONT) {
-  const PAGE = '画面の型 × 状態', LIGHT = 'palette / light';
-  const src = figma.currentPage, r = { placed: 0, bound: 0, note: '' };
+  // 並べ終わるまでは名前に「（作成中）」を付ける。途中で止まったときは、次の実行で残りも集めて並べ直す
+  const PAGE = '画面の型 × 状態', WIP = PAGE + '（作成中）', LIGHT = 'palette / light';
+  let src = figma.currentPage; const r = { placed: 0, bound: 0, left: 0, note: '' };
   const re = new RegExp('^(' + SPECS.map((s) => s.id).join('|') + '|guide)/[^/]+/(pc|sp)$');
-  const found = src.children.filter((n) => n.type === 'FRAME' && re.test(n.name));
+  const isScreen = (n) => n.type === 'FRAME' && re.test(n.name);
+  const wip = figma.root.children.find((p) => p.name === WIP);
+  let moved = [];
+  if (wip) {
+    // どのページを開いて再実行しても、前回と同じ取り込み元から続ける
+    const from = figma.root.children.find((p) => p.id === wip.getPluginData('src'));
+    if (!from) { r.note = '「' + WIP + '」の取り込み元のページが見つからないので並べませんでした'; return r; }
+    await figma.setCurrentPageAsync(wip); moved = wip.findAll(isScreen);
+    src = from; await figma.setCurrentPageAsync(src);
+  }
+  // 移し終えた画面を後ろに置き、同じ名前があれば移した方を使う
+  const found = [...src.children.filter(isScreen), ...moved];
   if (!found.length) { r.note = '並べる画面はありません'; return r; }
   if (figma.root.children.some((p) => p.name === PAGE)) { r.note = '「' + PAGE + '」ページがすでにあるので並べませんでした'; return r; }
+  // 同じ名前の画面が複数あれば、後から取り込んだものだけを使い、残りには触らない
   const frames = {}; for (const f of found) frames[f.name] = f;
+  const used = Object.values(frames); r.left = found.length - used.length;
   await figma.loadFontAsync({ family: FONT, style: 'Regular' }); await figma.loadFontAsync({ family: FONT, style: 'SemiBold' });
   const coll = (await figma.variables.getLocalVariableCollectionsAsync()).find((c) => c.name === LIGHT);
   const vars = (await figma.variables.getLocalVariablesAsync()).filter((v) => coll && v.variableCollectionId === coll.id);
@@ -28,9 +42,10 @@ async function arrange(figma, SPECS, FONT) {
     });
     if (hit) node[key] = next;
   };
-  for (const f of found) for (const n of [f, ...f.findAll(() => true)]) { if ('fills' in n) link(n, 'fills'); if ('strokes' in n) link(n, 'strokes'); }
+  for (const f of used) for (const n of [f, ...f.findAll(() => true)]) { if ('fills' in n) link(n, 'fills'); if ('strokes' in n) link(n, 'strokes'); }
 
-  const page = figma.createPage(); page.name = PAGE;
+  const page = wip || figma.createPage(); page.name = WIP; page.setPluginData('src', src.id);
+  const old = [...page.children].filter((n) => !isScreen(n));
   const box = (dir, name, gap) => { const f = figma.createFrame(); f.name = name; f.layoutMode = dir; f.primaryAxisSizingMode = 'AUTO'; f.counterAxisSizingMode = 'AUTO'; f.itemSpacing = gap; f.fills = []; f.clipsContent = false; return f; };
   const text = (p, s, size, color, bold, width) => { const t = figma.createText(); t.fontName = { family: FONT, style: bold ? 'SemiBold' : 'Regular' }; t.fontSize = size; t.lineHeight = { unit: 'PERCENT', value: 155 }; t.characters = s; t.fills = P(color); p.appendChild(t); if (width) { t.textAutoResize = 'HEIGHT'; t.resize(width, t.height); } return t; };
   const root = box('VERTICAL', PAGE, 80); page.appendChild(root); root.fills = P('background/paper');
@@ -52,6 +67,9 @@ async function arrange(figma, SPECS, FONT) {
       for (const w of ['pc', 'sp']) { const f = frames[s.id + '/' + st.key + '/' + w]; if (f) { row.appendChild(f); r.placed++; } }
     }
   }
+  // 前回の途中で作った入れ物だけを消す。画面が残っている物は消さない
+  for (const n of old) if (n.name === PAGE && !n.findAll(isScreen).length) n.remove();
+  page.name = PAGE;
   await figma.setCurrentPageAsync(page); figma.viewport.scrollAndZoomIntoView([root]);
   return r;
 }

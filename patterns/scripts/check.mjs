@@ -2,6 +2,7 @@
 import { serve, launch, open } from './serve.mjs'; import { readFile } from 'node:fs/promises'; import { createRequire } from 'node:module';
 const { entries } = JSON.parse(await readFile('storybook-static/index.json', 'utf8'));
 const ids = Object.values(entries).filter((e) => e.type === 'story' && !e.id.endsWith('matrix')).map((e) => e.id);
+if (!ids.length) { console.error('検査するストーリーがありません。先に npm run build を実行してください'); process.exit(1); }
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const srv = await serve(), b = await launch(); const bad = []; let n = 0;
 for (const w of [320, 375, 768, 1280]) for (const scheme of ['light', 'dark']) {
@@ -17,4 +18,7 @@ for (const w of [320, 375, 768, 1280]) for (const scheme of ['light', 'dark']) {
     for (const x of await page.evaluate(async () => (await axe.run({ include: [document.querySelector('.MuiDialog-root') ? '.MuiDialog-root' : '#storybook-root'], exclude: ['.Mui-disabled'] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'], rules: { region: { enabled: false } } })).violations.map((v) => [v.id, v.nodes[0].html.slice(0, 80)]))) bad.push([id, w, scheme, ...x]); }
   await page.close();
 }
+// 状態の一覧で、開いたダイアログがほかの状態を読み上げから隠していないか
+const page = await b.newPage();
+for (const { id } of Object.values(entries).filter((e) => e.id.endsWith('matrix'))) { await open(page, srv.url, id); const hidden = await page.evaluate(() => [...document.querySelectorAll('h1, h2')].filter((h) => h.closest('[aria-hidden=true]')).length); if (hidden) bad.push([id, '読み上げから隠れた見出し', hidden]); }
 await b.close(); srv.close(); const u = [...new Set(bad.map((x) => JSON.stringify(x)))]; console.log(`${n}通りを確認、問題 ${u.length}件`); u.slice(0, 40).forEach((x) => console.log(x)); process.exitCode = u.length ? 1 : 0;
