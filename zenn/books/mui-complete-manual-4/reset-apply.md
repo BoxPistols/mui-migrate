@@ -22,7 +22,7 @@ title: "MUIリセット：1つのテーマにまとめて、段階的に入れ�
 
 ## テーマの全体
 
-次のファイルは、ここまでの章の設定をすべて入れたものです。`mui-migrate modernize`の9つのレシピ（flat、ripple、compact、corners、text、spacing、label、motion、color）を、v9.4以降向け（フォーカスの輪郭はテーマの`focusVisible`）で出したものと同じ値です。v9.6.0の型で確かめてあります。
+次のファイルは、ここまでの章の設定をすべて入れたものです。`mui-migrate modernize`の9つのレシピ（flat、ripple、compact、corners、text、spacing、label、motion、color）を、v9.4以降向け（フォーカスの輪郭はテーマの`focusVisible`）で出したものと同じ値です。角の丸みだけは書いていません。道具の出力には`shape: { borderRadius: 4 }`も入ります。v9.6.0の型で確かめてあります。
 
 ```ts
 // src/theme/reset.ts
@@ -68,7 +68,7 @@ export const resetOptions: ThemeOptions = {
     // flat（MuiAppBarの色はcolor）
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
     MuiCard: { defaultProps: { variant: 'outlined' } },
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiButtonGroup: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiAppBar: {
       defaultProps: { elevation: 0, color: 'default' },
@@ -85,15 +85,18 @@ export const resetOptions: ThemeOptions = {
     // ripple
     MuiButtonBase: { defaultProps: { disableRipple: true } },
     // compact
-    MuiIconButton: SMALL,
+    MuiIconButton: { ...SMALL, styleOverrides: { sizeSmall: { padding: 4 } } },
     MuiFab: SMALL,
     MuiTextField: SMALL,
     MuiFormControl: SMALL,
-    MuiAutocomplete: SMALL,
+    MuiAutocomplete: {
+      ...SMALL,
+      styleOverrides: { root: { '& .MuiOutlinedInput-root.MuiInputBase-sizeSmall': { paddingTop: 2, paddingBottom: 2 } } },
+    },
     MuiCheckbox: SMALL,
     MuiRadio: SMALL,
     MuiSwitch: SMALL,
-    MuiToggleButton: SMALL,
+    MuiToggleButton: { ...SMALL, styleOverrides: { sizeSmall: { minHeight: 32, paddingTop: 3, paddingBottom: 3 } } },
     MuiToggleButtonGroup: SMALL,
     MuiPagination: SMALL,
     MuiTable: SMALL,
@@ -145,7 +148,20 @@ export const resetOptions: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    // label と compact
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
+    MuiFilledInput: {
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
     MuiFormHelperText: {
       styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } },
     },
@@ -191,7 +207,7 @@ export default function App() {
 
 ![見本「LightDark」の画面](/images/mui-complete-manual/book/reset-apply/LightDark.png =700x)
 
-:::details LightDark.tsx（コード、193行）
+:::details LightDark.tsx（コード、208行）
 ```tsx:LightDark.tsx
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
@@ -234,7 +250,7 @@ const resetOptions: ThemeOptions = {
   components: {
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
     MuiCard: { defaultProps: { variant: 'outlined' } },
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiButtonGroup: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiAppBar: {
       defaultProps: { elevation: 0, color: 'default' },
@@ -244,11 +260,14 @@ const resetOptions: ThemeOptions = {
       },
     },
     MuiButtonBase: { defaultProps: { disableRipple: true } },
-    MuiIconButton: SMALL,
+    MuiIconButton: { ...SMALL, styleOverrides: { sizeSmall: { padding: 4 } } },
     MuiFab: SMALL,
     MuiTextField: SMALL,
     MuiFormControl: SMALL,
-    MuiAutocomplete: SMALL,
+    MuiAutocomplete: {
+      ...SMALL,
+      styleOverrides: { root: { '& .MuiOutlinedInput-root.MuiInputBase-sizeSmall': { paddingTop: 2, paddingBottom: 2 } } },
+    },
     MuiChip: {
       defaultProps: { size: 'small' },
       styleOverrides: {
@@ -272,7 +291,7 @@ const resetOptions: ThemeOptions = {
     MuiCheckbox: SMALL,
     MuiRadio: SMALL,
     MuiSwitch: SMALL,
-    MuiToggleButton: SMALL,
+    MuiToggleButton: { ...SMALL, styleOverrides: { sizeSmall: { minHeight: 32, paddingTop: 3, paddingBottom: 3 } } },
     MuiToggleButtonGroup: SMALL,
     MuiPagination: SMALL,
     MuiTable: SMALL,
@@ -296,7 +315,19 @@ const resetOptions: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
+    MuiFilledInput: {
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
     MuiPopover: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },
     MuiMenu: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },
@@ -435,7 +466,7 @@ export const theme = createTheme(
 
 ![見本「Layering」の画面](/images/mui-complete-manual/book/reset-apply/Layering.png =700x)
 
-:::details Layering.tsx（コード、102行）
+:::details Layering.tsx（コード、105行）
 ```tsx:Layering.tsx
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
@@ -458,7 +489,7 @@ const reset: ThemeOptions = {
   typography: { button: { textTransform: 'none', letterSpacing: 0 } },
   components: {
     MuiCard: { defaultProps: { variant: 'outlined' } },
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiChip: {
       defaultProps: { size: 'small' },
@@ -478,7 +509,10 @@ const reset: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) },
+    },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 };
@@ -548,7 +582,7 @@ export default function Layering() {
 
 ### unstable_enhanceDensityを使うとき
 
-`compact`のレシピの代わりに`unstable_enhanceDensity`を使うときは、リセットを重ねたテーマを包みます。`resetOptions`から`size`と`dense`の`defaultProps`を外し、重ねたあとに包みます。包んだあとに`createTheme(enhancedTheme, …)`で`styleOverrides`を足すと、そのスロットの密度のスタイルが失われる、と公式のドキュメントは注意しています。
+`compact`のレシピの代わりに`unstable_enhanceDensity`を使うときは、リセットを重ねたテーマを包みます。`resetOptions`から`size`と`dense`の`defaultProps`と、compactの`styleOverrides`を外し、重ねたあとに包みます。包んだあとに`createTheme(enhancedTheme, …)`で`styleOverrides`を足すと、そのスロットの密度のスタイルが失われる、と公式のドキュメントは注意しています。
 
 ```ts
 import { createTheme, unstable_enhanceDensity as enhanceDensity } from '@mui/material/styles';
@@ -577,8 +611,8 @@ export const theme = enhanceDensity(createTheme(resetWithoutSize), { touchTarget
 | --- | --- | --- |
 | 1 | flat（`shadows`、Paper、Card、Button、AppBar） | ライトとダークで、Card、Menu、Dialogの面と地の境目が見えるか。`background.paper`を指定していれば、ダークでその色になるか |
 | 2 | corners（Chip） | Chipと、同じ行のButtonやTextFieldの角がそろっているか |
-| 3 | compact（`size`、`dense`、Toolbar） | 表と一覧のはみ出し、FormControlで組んだ入力欄の高さ、AppBarの下の余白、指で操作する端末での押しやすさ |
-| 4 | label（InputLabel、OutlinedInput、FormHelperText） | 空の欄と値の入った欄でラベルの場所が同じか。Select、Autocomplete、ほかのライブラリーの入力欄。ラベルの無い欄と並べたところの揃い |
+| 3 | compact（`size`、`dense`、Toolbar。入力欄を32pxにする`styleOverrides`は4で入れる） | 表と一覧のはみ出し、FormControlで組んだ入力欄の高さ、AppBarの下の余白、指で操作する端末での押しやすさ |
+| 4 | label（InputLabel、OutlinedInput、FormHelperText）と、compactの入力欄の`styleOverrides` | 空の欄と値の入った欄でラベルの場所が同じか。Select、Autocomplete、ほかのライブラリーの入力欄。ラベルの無い欄と並べたところの揃い |
 | 5 | ripple、motion（`focusVisible`、ButtonBase、`transitions`、Menu、Popover） | キーボードだけで操作して、フォーカスの場所が見えるか。MenuとDialogの開閉 |
 | 6 | text（`typography.button`、Tooltip）、spacing（CardContent） | ボタンとタブの幅、Cardの下の余白 |
 | 7 | color（AppBar、Chip） | 上のバーの中の白いロゴと文字。バーの色がブランドの決まりなら、`base`を優先する書き方でAppBarの`color`を`'primary'`に戻す（ダークでも塗るなら`enableColorOnDark: true`も） |
@@ -646,9 +680,9 @@ const theme = createModernTheme({ palette: { primary: { main: '#00695c' } } });
 | オプション | 中身 |
 | --- | --- |
 | `--recipes flat,compact` | 入れるレシピをコンマで区切って選ぶ。付けなければ全部。`label`は、書かなくても必ず入る。1つずつ入れるときは、ここで足していく |
-| `--density props` または `enhance` | `compact`のやり方。`props`（既定）は`defaultProps`で`small`にする。`enhance`は`unstable_enhanceDensity`で包む（v9.6以降。それより前のバージョンが入っていると止まる） |
+| `--density props` または `enhance` | `compact`のやり方。`props`（既定）は`defaultProps`で`small`にし、ボタンと入力欄を32pxにそろえる。`enhance`は`unstable_enhanceDensity`で包む（v9.6以降。それより前のバージョンが入っていると止まる） |
 | `--touch-target 32` | `enhance`のときの`touchTarget` |
-| `--radius 6` | `shape.borderRadius`。付けなければテーマの値のまま |
+| `--radius 6` | `shape.borderRadius`。付けなければ`4`。`theme`にすると、もとのテーマの値のまま |
 | `--focus-ring theme` または `css` | フォーカスの輪郭の書き方。`theme`はテーマの`focusVisible`、`css`は`.Mui-focusVisible`に`outline`を書く。付けなければ、入っている`@mui/material`がv9.4以降なら`theme`、それより前か、見つからなければ`css` |
 
 `motion`のレシピの`motion.reducedMotion`はv9.1からのキーです。道具は、入っている`@mui/material`がv9.1以降のときだけこのキーを書きます。それより前か、見つからないときは、動きの長さだけを書きます。
@@ -671,7 +705,7 @@ npx github:BoxPistols/mui-migrate modernize --recipes flat,corners,compact --out
 
 ![見本「PropsWin」の画面](/images/mui-complete-manual/book/reset-apply/PropsWin.png =700x)
 
-:::details PropsWin.tsx（コード、138行）
+:::details PropsWin.tsx（コード、141行）
 ```tsx:PropsWin.tsx
 import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
@@ -698,7 +732,7 @@ const theme = createTheme({
   shadows: softShadows(),
   typography: { button: { textTransform: 'none', letterSpacing: 0 } },
   components: {
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiInputLabel: {
       defaultProps: { shrink: true, disableAnimation: true },
@@ -716,7 +750,10 @@ const theme = createTheme({
     },
     MuiOutlinedInput: {
       defaultProps: { notched: false },
-      styleOverrides: { notchedOutline: { top: 0, '& legend': { display: 'none' } } },
+      styleOverrides: {
+        notchedOutline: { top: 0, '& legend': { display: 'none' } },
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
     },
     MuiFilledInput: { defaultProps: { hiddenLabel: true } },
     MuiInput: { styleOverrides: { root: { 'label + &, .MuiInputLabel-root + &': { marginTop: 0 } } } },

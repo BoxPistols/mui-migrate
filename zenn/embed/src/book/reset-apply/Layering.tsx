@@ -19,7 +19,7 @@ const reset: ThemeOptions = {
   typography: { button: { textTransform: 'none', letterSpacing: 0 } },
   components: {
     MuiCard: { defaultProps: { variant: 'outlined' } },
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiChip: {
       defaultProps: { size: 'small' },
@@ -39,7 +39,10 @@ const reset: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) },
+    },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 };

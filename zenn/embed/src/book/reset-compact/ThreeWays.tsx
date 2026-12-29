@@ -18,9 +18,15 @@ const THEMES: { id: string; label: string; theme: Theme }[] = [
   {
     // compact レシピ（--density props）の一部
     id: 'small',
-    label: 'size="small" by defaultProps',
+    label: 'compact recipe',
     theme: createTheme({
-      components: { MuiButton: SMALL, MuiTextField: SMALL, MuiFormControl: SMALL, MuiCheckbox: SMALL, MuiChip: SMALL },
+      components: {
+        MuiButton: { ...SMALL, styleOverrides: { sizeSmall: { minHeight: 32 } } },
+        MuiOutlinedInput: { styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) } },
+        MuiFormControl: SMALL,
+        MuiCheckbox: SMALL,
+        MuiChip: SMALL,
+      },
     }),
   },
   {

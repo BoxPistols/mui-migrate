@@ -75,8 +75,8 @@ const STEPS = (): ResetStep[] => [
       'Buttons, fields and tables are all large, so less information fits on one screen.',
     ),
     change: t(
-      '部品の大きさの既定値を、1段階小さいもの（small、dense）にします。入力欄は56pxから40px、Chipは32pxから24pxになり、ボタン、チェックボックス、スイッチ、表の行、上のバーも小さくなります。',
-      'The default size of each component becomes one step smaller (small, dense). Fields go from 56px to 40px and Chip from 32px to 24px, and buttons, checkboxes, the switch, table rows and the top bar shrink as well.',
+      '部品の大きさの既定値を、1段階小さいもの（small、dense）にします。ボタンと入力欄はどちらも32px、Chipは24pxになり、チェックボックス、スイッチ、表の行、上のバーも小さくなります。',
+      'The default size of each component becomes one step smaller (small, dense). Buttons and fields are both 32px tall and Chip is 24px, and checkboxes, the switch, table rows and the top bar shrink as well.',
     ),
   },
   {

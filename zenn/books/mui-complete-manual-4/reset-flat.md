@@ -603,7 +603,7 @@ const theme = createTheme({
 });
 ```
 
-`sx`の`borderRadius`に数を書いたところ（`sx={{ borderRadius: 2 }}`）は、`shape.borderRadius`を掛けた値になるので、同じ割合で大きくなります。道具の`mui-migrate modernize`では`--radius 6`のように指定すると、この値が設定に入ります。指定しなければ、テーマの値のままにします。
+`sx`の`borderRadius`に数を書いたところ（`sx={{ borderRadius: 2 }}`）は、`shape.borderRadius`を掛けた値になるので、同じ割合で大きくなります。道具の`mui-migrate modernize`では`--radius 6`のように指定すると、この値が設定に入ります。指定しなければ`4`（4px）が入ります。すでにあるテーマの値を保つときは、`--radius theme`と指定します。
 
 ## 確かめること
 

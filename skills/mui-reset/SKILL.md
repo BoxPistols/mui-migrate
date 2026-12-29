@@ -140,7 +140,7 @@ const projectWins: Options = {
 | 6 | flat | 数px | 面の境目が1pxの輪郭で見える。ダークでPaperの地が`background.paper`のままになる | 影の濃さで高さを見分けること。Cardの`raised` | プロジェクトが`shadows`を持っているか。Cardが輪郭つきになると中身の幅が2px減る |
 | 7 | text | 数px | ボタンの文字が書いたとおりに出る。Tooltipが12pxになる | 大文字のボタンの見た目 | ボタンとタブの幅が変わる。幅を固定した並び |
 | 8 | spacing | 数px | CardContentの下の余白がほかの辺と同じ16pxになる | Cardの高さが8px減る | 高さをそろえたCardの並び |
-| 9 | compact | 大きい | 行と欄が小さくなる（Tableの行は53pxから33px、TextFieldは56pxから40px） | 指で押しやすい大きさ。文字が1〜2px小さくなる部品がある | 指で操作する画面。高さを数値で書いた配置。表のはみ出し |
+| 9 | compact | 大きい | 行と欄が小さくなる（Tableの行は53pxから33px、TextFieldは56pxから32px。ボタンも32pxにそろう） | 指で押しやすい大きさ。文字が1〜2px小さくなる部品がある | 指で操作する画面。高さを数値で書いた配置。表のはみ出し |
 
 提案の1回ぶんに書くこと。
 
@@ -164,7 +164,7 @@ const projectWins: Options = {
 
 - 推奨は、調べた結果で決める。寸法が変わらず、崩れやすい書き方が0件なら「入れる」。compactは、見た目を比べる手段があり、指で操作する画面が無いときだけ「入れる」を1番に置く。labelは提案ではなく最初の1つとして入れ、欄の高さで崩れた配置をどう直すかだけを聞く。それ以外は「見送る」を1番にして、理由を書く。
 - colorは、プロジェクトのテーマが`palette.primary`を決めているとき、上のバーの色がブランドの決まりかを先に聞く。決まりなら、`projectWins`に`MuiAppBar: { defaultProps: { color: 'primary' } }`を書いて、Chipだけに入れる案を1番に置く。
-- 値を選べるレシピは、選択肢に足す。cornersは`--radius <px>`、compactは`--density enhance`（v9.6以降。公式が不安定としている）と`--touch-target`。
+- 値を選べるレシピは、選択肢に足す。cornersは`--radius <px>`（既定は4。`theme`なら元のテーマの値のまま）、compactは`--density enhance`（v9.6以降。公式が不安定としている）と`--touch-target`。
 - 利用者が「全部おまかせ」と言っても、compactは個別に確かめる。
 
 ### 5. 入れて、確かめて、見せる

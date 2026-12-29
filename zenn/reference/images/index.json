@@ -397,11 +397,11 @@
  },
  "book/reset-apply/Layering": {
   "width": 700,
-  "height": 262
+  "height": 256
  },
  "book/reset-apply/LightDark": {
   "width": 700,
-  "height": 436
+  "height": 429
  },
  "book/reset-apply/PropsWin": {
   "width": 700,
@@ -449,7 +449,7 @@
  },
  "book/reset-inputs/LabelAboveForm": {
   "width": 700,
-  "height": 363
+  "height": 339
  },
  "book/reset-inputs/ShrinkOptions": {
   "width": 700,
@@ -477,7 +477,7 @@
  },
  "book/reset-overview/Steps": {
   "width": 700,
-  "height": 420
+  "height": 413
  },
  "book/reset-overview/Traits": {
   "width": 700,
@@ -485,7 +485,7 @@
  },
  "book/reset-tutorial/Finish": {
   "width": 700,
-  "height": 405
+  "height": 397
  },
  "book/reset-tutorial/Start": {
   "width": 700,

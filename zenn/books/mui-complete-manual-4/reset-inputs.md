@@ -126,7 +126,7 @@ export default function FloatingLabel() {
 
 ### 失うもの
 
-- 1欄あたりの高さが25px増える（ラベルのぶんの余白が入力欄の側から無くなるので、`filled`の`small`は17px、`standard`は9px）。14pxの文字の1行（21px）と、ラベルの下の余白（4px）のぶんです。既定の56pxの欄は81pxに、`size="small"`の40pxの欄は65pxになります。「MUIリセット：大きさを詰める」の設定で`small`にしても、既定の56pxより9px高くなります
+- 1欄あたりの高さが25px増える（ラベルのぶんの余白が入力欄の側から無くなるので、`filled`の`small`は17px、`standard`は9px）。14pxの文字の1行（21px）と、ラベルの下の余白（4px）のぶんです。既定の56pxの欄は81pxに、`size="small"`の40pxの欄は65pxになります。「MUIリセット：大きさを詰める」の設定では欄が32pxになるので、ラベルを含めて57pxで、既定の56pxとほぼ同じです
 - ラベルが枠の中にあって場所を取らない、という既定の形の利点が無くなる。縦に欄を並べたフォームは、欄の数に、この高さを掛けたぶんだけ長くなります
 - Material Designの見た目から外れる。公式の「Text Field」のページは、もとの仕様としてMaterial Design 2のテキストフィールド（https://m2.material.io/components/text-fields ）を挙げています。その仕様に沿うことが求められる画面には向きません
 - ラベルのある欄と、ラベルの無い欄やボタンを横に並べたとき、枠の上がそろわなくなる。既定の形では枠の上がそろうので、横に並べている画面は配置の直しが要ります
@@ -174,7 +174,7 @@ const theme = createTheme({
 
 ![見本「LabelAboveForm」の画面](/images/mui-complete-manual/book/reset-inputs/LabelAboveForm.png =700x)
 
-:::details LabelAboveForm.tsx（コード、97行）
+:::details LabelAboveForm.tsx（コード、103行）
 ```tsx:LabelAboveForm.tsx
 import Autocomplete from '@mui/material/Autocomplete';
 import MenuItem from '@mui/material/MenuItem';
@@ -190,7 +190,10 @@ const reset = createTheme({
   components: {
     MuiTextField: SMALL,
     MuiFormControl: SMALL,
-    MuiAutocomplete: SMALL,
+    MuiAutocomplete: {
+      ...SMALL,
+      styleOverrides: { root: { '& .MuiOutlinedInput-root.MuiInputBase-sizeSmall': { paddingTop: 2, paddingBottom: 2 } } },
+    },
     MuiInputLabel: {
       defaultProps: { shrink: true },
       styleOverrides: {
@@ -205,7 +208,10 @@ const reset = createTheme({
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) },
+    },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 });

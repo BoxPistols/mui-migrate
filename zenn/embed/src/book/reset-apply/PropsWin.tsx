@@ -23,7 +23,7 @@ const theme = createTheme({
   shadows: softShadows(),
   typography: { button: { textTransform: 'none', letterSpacing: 0 } },
   components: {
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiInputLabel: {
       defaultProps: { shrink: true, disableAnimation: true },
@@ -41,7 +41,10 @@ const theme = createTheme({
     },
     MuiOutlinedInput: {
       defaultProps: { notched: false },
-      styleOverrides: { notchedOutline: { top: 0, '& legend': { display: 'none' } } },
+      styleOverrides: {
+        notchedOutline: { top: 0, '& legend': { display: 'none' } },
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
     },
     MuiFilledInput: { defaultProps: { hiddenLabel: true } },
     MuiInput: { styleOverrides: { root: { 'label + &, .MuiInputLabel-root + &': { marginTop: 0 } } } },

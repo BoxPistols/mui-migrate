@@ -39,7 +39,7 @@ const resetOptions: ThemeOptions = {
   components: {
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
     MuiCard: { defaultProps: { variant: 'outlined' } },
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiButtonGroup: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiAppBar: {
       defaultProps: { elevation: 0, color: 'default' },
@@ -49,11 +49,14 @@ const resetOptions: ThemeOptions = {
       },
     },
     MuiButtonBase: { defaultProps: { disableRipple: true } },
-    MuiIconButton: SMALL,
+    MuiIconButton: { ...SMALL, styleOverrides: { sizeSmall: { padding: 4 } } },
     MuiFab: SMALL,
     MuiTextField: SMALL,
     MuiFormControl: SMALL,
-    MuiAutocomplete: SMALL,
+    MuiAutocomplete: {
+      ...SMALL,
+      styleOverrides: { root: { '& .MuiOutlinedInput-root.MuiInputBase-sizeSmall': { paddingTop: 2, paddingBottom: 2 } } },
+    },
     MuiChip: {
       defaultProps: { size: 'small' },
       styleOverrides: {
@@ -77,7 +80,7 @@ const resetOptions: ThemeOptions = {
     MuiCheckbox: SMALL,
     MuiRadio: SMALL,
     MuiSwitch: SMALL,
-    MuiToggleButton: SMALL,
+    MuiToggleButton: { ...SMALL, styleOverrides: { sizeSmall: { minHeight: 32, paddingTop: 3, paddingBottom: 3 } } },
     MuiToggleButtonGroup: SMALL,
     MuiPagination: SMALL,
     MuiTable: SMALL,
@@ -101,7 +104,19 @@ const resetOptions: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
+    MuiFilledInput: {
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
     MuiPopover: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },
     MuiMenu: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },

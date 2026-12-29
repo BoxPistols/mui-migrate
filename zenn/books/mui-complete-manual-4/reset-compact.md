@@ -2,7 +2,7 @@
 title: "MUIリセット：大きさを詰める"
 ---
 
-この章では、ボタン、入力欄、表、一覧などの部品を、テーマだけで1段階小さくする方法を説明します。読み終えると、`size="small"`や`dense`を`defaultProps`で既定にする書き方、部品ごとに何pxから何pxになるか、v9.6.0で足された`unstable_enhanceDensity`との使い分け、指で操作する画面での注意が分かります。値はMaterial UI v9.6.0のものです。
+この章では、ボタン、入力欄、表、一覧などの部品を、テーマだけで1段階小さくする方法を説明します。読み終えると、`size="small"`や`dense`を`defaultProps`で既定にする書き方、ボタンと入力欄の高さを32pxにそろえる書き方、部品ごとに何pxから何pxになるか、v9.6.0で足された`unstable_enhanceDensity`との使い分け、指で操作する画面での注意が分かります。値はMaterial UI v9.6.0のものです。
 
 この章の設定は、道具`mui-migrate modernize`の`compact`のレシピと同じ値です。
 
@@ -10,22 +10,23 @@ title: "MUIリセット：大きさを詰める"
 
 得るものは次のとおりです。
 
-- 1画面に入る行と入力欄が増える（Tableの本文の行は53pxから33px、TextFieldは56pxから40px）
+- 1画面に入る行と入力欄が増える（Tableの本文の行は53pxから33px、TextFieldは56pxから32px）
+- 横に並べたボタンと入力欄の高さがそろう（どちらも32px）
 - 画面のコードに`size="small"`や`dense`を書かなくて済む
 
 失うものは次のとおりです。
 
-- 指で押しやすい大きさ。Buttonは30.75px、IconButtonは34px、Checkboxは38pxになる
+- 指で押しやすい大きさ。ButtonとIconButtonは32px、Checkboxは38pxになる
 - 文字の大きさの一部。Buttonの文字は14pxから13px、ListとMenuItemの文字は16pxから14pxになる
 - CheckboxとRadioのアイコンの大きさ。24pxから20pxになる
 
-入力欄のラベルを枠の外の上に置く設定（「MUIリセット：入力欄のラベルを枠の外に置く」の章）と合わせると、ラベルのぶんの25pxが入力欄の上に加わります。40pxの入力欄は、ラベルを含めて65pxです。
+入力欄のラベルを枠の外の上に置く設定（「MUIリセット：入力欄のラベルを枠の外に置く」の章）と合わせると、ラベルのぶんの25pxが入力欄の上に加わります。32pxの入力欄は、ラベルを含めて57pxです。
 
 ## 2つのやり方
 
 部品を小さくするやり方は2つあります。
 
-1. 部品の`size`、`dense`、`variant`のpropsの既定値を、`defaultProps`で小さいほうに変える。どのバージョンでも使える。部品ごとに用意された`small`などの寸法になる
+1. 部品の`size`、`dense`、`variant`のpropsの既定値を、`defaultProps`で小さいほうに変える。どのバージョンでも使える。部品ごとに用意された`small`などの寸法になる。`small`どうしでも高さは30.75〜40pxとばらつくので、ボタンと入力欄は`styleOverrides`で32pxにそろえる
 2. v9.6.0で足された`unstable_enhanceDensity`でテーマを包む。部品の高さと余白が、共通の尺度（`touchTarget`と7段の余白）で決まるようになる。公式のドキュメントは、このAPIを「不安定な段階にあり、今後変わる可能性がある」としている
 
 `compact`のレシピは、既定では1を使います。道具に`--density enhance`を付けると2を使います。
@@ -66,23 +67,66 @@ const theme = createTheme({
 
 `MuiTextField`と`MuiFormControl`の両方に書くのは、TextFieldを使わずに`FormControl`と`Select`で組んだ入力欄も小さくするためです。TextFieldは自分の`size`をFormControlに渡すので、TextFieldだけなら`MuiTextField`で足ります。`MuiList`の`dense`は、中のListItemとListItemTextにも伝わります。
 
+### ボタンと入力欄を32pxにそろえる
+
+`small`にしただけでは、Buttonは30.75px、IconButtonは34px、ToggleButtonは38.75px、TextFieldは40pxです。検索欄とボタンを横に並べると、上下の端がそろいません。`styleOverrides`で、`small`のときの高さをどれも32pxにします。上の設定の同じ部品に、次のように足します。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+
+const theme = createTheme({
+  components: {
+    MuiButton: { defaultProps: { size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
+    MuiIconButton: { defaultProps: { size: 'small' }, styleOverrides: { sizeSmall: { padding: 4 } } },
+    MuiToggleButton: {
+      defaultProps: { size: 'small' },
+      styleOverrides: { sizeSmall: { minHeight: 32, paddingTop: 3, paddingBottom: 3 } },
+    },
+    MuiAutocomplete: {
+      defaultProps: { size: 'small' },
+      styleOverrides: { root: { '& .MuiOutlinedInput-root.MuiInputBase-sizeSmall': { paddingTop: 2, paddingBottom: 2 } } },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
+    MuiFilledInput: {
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
+  },
+});
+```
+
+入力欄の32pxは、文字の1行（23px）と、上下の余白4.5pxずつです。1行の欄は余白が`input`に、複数行の欄は`root`に付いているので、両方に書きます。`filled`は、ラベルを枠の外に置いて`hiddenLabel`にした欄だけを詰めます。ラベルが枠の中にある`filled`で余白を減らすと、ラベルと値が重なるためです。
+
+入力欄の設定は、ラベルを枠の外の上に置く設定（「MUIリセット：入力欄のラベルを枠の外に置く」の章）と一緒に入れます。MUIの枠の中のラベルは40pxの欄に合わせた位置にあるので、欄だけを32pxにすると、ラベルが枠に重なります。道具では`label`のレシピが必ず入るので、重なりません。
+
+画面のコードで`size="medium"`と書いた部品には、この設定は効きません。大きくしたい所だけ`medium`を書けます。
+
 ### 部品ごとの大きさ
 
 幅600px以上の画面で、Chromiumで測った高さです。高さは文字の行の高さで決まるので、フォントが変わっても変わりません（幅は変わります）。
 
+ボタンと入力欄は、32pxにそろえる設定を足した後の値です。
+
 | 部品 | 既定 | 小さくした後 | 変わるところ |
 | --- | --- | --- | --- |
-| Button（contained、text） | 36.5px | 30.75px | padding `6px 16px` → `4px 10px`（textは`6px 8px` → `4px 5px`）、文字14px → 13px |
-| Button（outlined） | 36.5px | 30.75px | padding `5px 15px` → `3px 9px`、文字14px → 13px |
-| IconButton | 40px | 34px | padding 8px → 5px。中のアイコンは24pxのまま |
+| Button（contained、text） | 36.5px | 32px | padding `6px 16px` → `4px 10px`（textは`6px 8px` → `4px 5px`）、文字14px → 13px |
+| Button（outlined） | 36.5px | 32px | padding `5px 15px` → `3px 9px`、文字14px → 13px |
+| IconButton | 40px | 32px | padding 8px → 4px。中のアイコンは24pxのまま |
 | Fab | 56px | 40px | `size`の既定は`large`。`medium`は48px |
-| TextField（outlined）、Select、Autocomplete | 56px | 40px | 入力欄のpadding `16.5px 14px` → `8.5px 14px` |
-| TextField（filled） | 56px | 48px | |
+| TextField（outlined）、Select、Autocomplete | 56px | 32px | 入力欄のpadding `16.5px 14px` → `4.5px 14px` |
+| TextField（filled） | 56px | 48px | ラベルが枠の中にあるとき。枠の外に置くと32px |
 | TextField（standard） | 48px | 45px | ラベルのぶんの16pxを含む |
 | Chip | 32px | 24px | 角は16pxのまま |
 | Checkbox、Radio | 42px | 38px | アイコン24px → 20px |
 | Switch | 58×38px | 40×24px | |
-| ToggleButton | 48.5px | 38.75px | padding 11px → 7px |
+| ToggleButton | 48.5px | 32px | padding 11px → `3px 7px` |
 | PaginationItem | 32px | 26px | |
 | Table（見出しの行） | 56.5px | 36.5px | セルのpadding 16px → `6px 16px` |
 | Table（本文の行） | 53px | 33px | 同上 |
@@ -96,7 +140,7 @@ const theme = createTheme({
 
 ![見本「Sizes」の画面](/images/mui-complete-manual/book/reset-compact/Sizes.png =700x)
 
-:::details Sizes.tsx（コード、110行）
+:::details Sizes.tsx（コード、112行）
 ```tsx:Sizes.tsx
 import DeleteIcon from '@mui/icons-material/Delete';
 import Button from '@mui/material/Button';
@@ -117,12 +161,14 @@ const SMALL = { defaultProps: { size: 'small' } } as const;
 // compact レシピのうち、ここに並べた部品のぶん。画面のコードには size を書いていない
 const compact = createTheme({
   components: {
-    MuiButton: SMALL,
-    MuiIconButton: SMALL,
+    MuiButton: { ...SMALL, styleOverrides: { sizeSmall: { minHeight: 32 } } },
+    MuiIconButton: { ...SMALL, styleOverrides: { sizeSmall: { padding: 4 } } },
     MuiTextField: SMALL,
+    MuiOutlinedInput: { styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) } },
     MuiChip: SMALL,
     MuiCheckbox: SMALL,
     MuiSwitch: SMALL,
+    MuiToggleButton: { styleOverrides: { sizeSmall: { minHeight: 32, paddingTop: 3, paddingBottom: 3 } } },
     MuiToggleButtonGroup: SMALL,
     MuiPagination: SMALL,
   },
@@ -130,7 +176,7 @@ const compact = createTheme({
 
 const COLUMNS: { label: string; theme: Theme; heights: string[] }[] = [
   { label: 'Default (medium)', theme: createTheme(), heights: ['36.5', '40', '56', '32', '42', '38', '48.5', '32'] },
-  { label: 'compact recipe (small)', theme: compact, heights: ['30.75', '34', '40', '24', '38', '24', '38.75', '26'] },
+  { label: 'compact recipe', theme: compact, heights: ['32', '32', '32', '24', '38', '24', '32', '26'] },
 ];
 
 // 入力欄の幅（px）。高さだけを比べるので、幅は左右で同じにする
@@ -352,11 +398,11 @@ export default function TableList() {
 | Toolbar | 64px | 48px |
 | Tabs | 48px | 32px |
 
-次の見本は、既定、`defaultProps`で`small`にしたもの、`enhanceDensity`で包んだものです。入力欄は3つとも、`FormControl`の中で`FormLabel`を入力欄の上に置く形で組んでいます。まん中のテーマで入力欄が小さくなるのは、`MuiFormControl`の`size`を`small`にしているためです。
+次の見本は、既定、`compact`のレシピ（`small`にして32pxにそろえたもの）、`enhanceDensity`で包んだものです。入力欄は3つとも、`FormControl`の中で`FormLabel`を入力欄の上に置く形で組んでいます。まん中のテーマで入力欄が小さくなるのは、`MuiFormControl`の`size`を`small`にしているためです。ボタンと入力欄は、まん中と右のどちらも32pxです。
 
 ![見本「ThreeWays」の画面](/images/mui-complete-manual/book/reset-compact/ThreeWays.png =700x)
 
-:::details ThreeWays.tsx（コード、87行）
+:::details ThreeWays.tsx（コード、93行）
 ```tsx:ThreeWays.tsx
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
@@ -378,9 +424,15 @@ const THEMES: { id: string; label: string; theme: Theme }[] = [
   {
     // compact レシピ（--density props）の一部
     id: 'small',
-    label: 'size="small" by defaultProps',
+    label: 'compact recipe',
     theme: createTheme({
-      components: { MuiButton: SMALL, MuiTextField: SMALL, MuiFormControl: SMALL, MuiCheckbox: SMALL, MuiChip: SMALL },
+      components: {
+        MuiButton: { ...SMALL, styleOverrides: { sizeSmall: { minHeight: 32 } } },
+        MuiOutlinedInput: { styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) } },
+        MuiFormControl: SMALL,
+        MuiCheckbox: SMALL,
+        MuiChip: SMALL,
+      },
     }),
   },
   {
@@ -473,15 +525,15 @@ import type {} from '@mui/material/themeDensityAugmentation';
 
 ### どちらを使うか
 
-| | `defaultProps`で`small` | `enhanceDensity` |
+| | `compact`の既定（`small`と32px） | `enhanceDensity` |
 | --- | --- | --- |
 | 使えるバージョン | どのバージョンでも | v9.6以降。APIが変わる可能性がある |
-| 高さのそろい方 | 部品ごとの`small`の寸法。Buttonは30.75px、TextFieldは40px、Chipは24px | 同じ大きさの部品は同じ高さ（既定は32px） |
+| 高さのそろい方 | ボタンと入力欄は32px。ほかは部品ごとの`small`の寸法（Chipは24px、Checkboxは38px） | 同じ大きさの部品は同じ高さ（既定は32px） |
 | 変える範囲 | 書いた部品だけ | ほとんどの部品 |
-| 高さの調整 | 段（small、medium、large）を選ぶだけ | `touchTarget`の数で決める。CSS変数でページの一部だけ変えられる |
+| 高さの調整 | 段（small、medium、large）を選ぶ。`small`の高さは`styleOverrides`の数で決める | `touchTarget`の数で決める。CSS変数でページの一部だけ変えられる |
 | 既存の画面への影響 | 画面のコードに`size`を書いたところは変わらない | 画面のコードの`size`も、新しい尺度の寸法になる |
 
-既存のプロジェクトに入れるときは、`defaultProps`のやり方を先に勧めます。`size="small"`は以前からある公開のpropで、画面のコードに書いた`size`もそのまま効くので、何が変わるかを部品ごとに追えます。ボタンと入力欄の高さをそろえたいときや、新しく作る画面では、`enhanceDensity`が向いています。
+既存のプロジェクトに入れるときは、`defaultProps`のやり方を先に勧めます。`size="small"`は以前からある公開のpropで、画面のコードに書いた`size`もそのまま効くので、何が変わるかを部品ごとに追えます。チェックボックスやタブまで同じ高さにそろえたいときや、新しく作る画面では、`enhanceDensity`が向いています。
 
 ## 指で操作する画面への配慮
 
