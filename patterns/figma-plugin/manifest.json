@@ -1,15 +1,12 @@
 {
-  "name": "UI Patterns Sync",
+  "name": "UI Patterns Mirror",
   "id": "ui-patterns-sync-local",
   "api": "1.0.0",
   "main": "code.js",
-  "editorType": [
-    "figma"
-  ],
+  "editorType": ["figma"],
   "documentAccess": "dynamic-page",
   "networkAccess": {
-    "allowedDomains": [
-      "none"
-    ]
+    "allowedDomains": ["https://raw.githubusercontent.com"],
+    "reasoning": "公開リポジトリ BoxPistols/mui-migrate の mirror.json を読むため。送信はしない"
   }
 }

@@ -3,7 +3,7 @@ import { themeOptions } from '../../sandbox/src/theme';
 // @ts-expect-error 型の宣言の無い.mjs（道具`mui-migrate modernize`のレシピ）
 import { buildOptions, themeArgs } from '../../modern/recipes.mjs';
 
-// 見本のテーマの色と文字の上に、MUIリセットの9つのレシピを全部重ねる。Figmaへ渡すHTMLもこのテーマで描く。
+// 見本のテーマの色と文字の上に、MUIリセットの9つのレシピを全部重ねる。Figmaの写しもこのテーマの画面から取る。
 // 業務画面は1画面に入る情報の量が大事なので、部品の高さは32px、角丸は4pxにそろえる
 const base = { ...themeOptions, cssVariables: { colorSchemeSelector: 'data' } };
 const args = themeArgs(base, buildOptions({ density: 'enhance', radius: 4 })) as [ThemeOptions, ThemeOptions];
