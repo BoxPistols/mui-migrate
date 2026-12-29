@@ -6,7 +6,7 @@
 //   オプション: --recipes flat,ripple,compact,corners,text,spacing,motion,color（入れるレシピ。既定は全部。labelは書かなくても必ず入る）
 //               --density props|enhance（enhance は v9.6 以降の unstable_enhanceDensity を使う）
 //               --touch-target 32（enhance のときの、標準の大きさの操作部品の高さ）
-//               --radius 4（角の丸み。付けなければテーマの値のまま）
+//               --radius 4（角の丸み。既定は4。theme にすると、元のテーマの値のまま）
 //               --focus-ring theme|css（付けなければ、入っているMUIのバージョンから決める）
 import fs from "node:fs";
 import path from "node:path";
@@ -60,7 +60,7 @@ function main() {
       focusRing,
       reducedMotion,
       touchTarget: value("--touch-target") === undefined ? undefined : Number(value("--touch-target")),
-      radius: value("--radius") === undefined ? undefined : Number(value("--radius")),
+      radius: value("--radius") === undefined || value("--radius") === "theme" ? value("--radius") : Number(value("--radius")),
     });
   } catch (e) {
     console.error(e.message);

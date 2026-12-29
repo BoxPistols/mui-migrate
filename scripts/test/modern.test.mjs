@@ -81,6 +81,22 @@ test("無いレシピと、決まっていない指定は断る", () => {
   assert.throws(() => resolve({ density: "tight" }), /density/);
   assert.throws(() => resolve({ focusRing: "outline" }), /focusRing/);
   assert.deepEqual(resolve({ radius: undefined }).recipes, DEFAULTS.recipes);
+  for (const radius of [NaN, -1, "round"]) assert.throws(() => resolve({ radius }), /radius/);
+});
+
+test("既定では、ボタンと入力欄を32px、角の丸みを4pxにそろえる", () => {
+  const { shape, components: c } = buildOptions();
+  assert.equal(shape.borderRadius, 4);
+  assert.deepEqual([c.MuiButton, c.MuiToggleButton].map((x) => x.styleOverrides.sizeSmall.minHeight), [32, 32]);
+  // 余白は、1行の欄では文字の側、複数行の欄では枠の側だけに付ける。大きさを指定した欄は変えない
+  const pad = (component, slot, ownerState) => c[component].styleOverrides[slot]({ ownerState }).paddingTop;
+  const small = { size: "small" };
+  assert.deepEqual([pad("MuiOutlinedInput", "input", small), pad("MuiOutlinedInput", "root", small)], [4.5, undefined]);
+  assert.deepEqual([pad("MuiOutlinedInput", "input", { ...small, multiline: true }), pad("MuiOutlinedInput", "root", { ...small, multiline: true })], [undefined, 4.5]);
+  assert.equal(pad("MuiOutlinedInput", "input", { size: "medium" }), undefined);
+  // 枠の中にラベルがあるfilledを詰めると、ラベルと値が重なる
+  assert.deepEqual([pad("MuiFilledInput", "input", small), pad("MuiFilledInput", "input", { ...small, hiddenLabel: true })], [undefined, 4.5]);
+  assert.equal(buildOptions({ radius: "theme" }).shape, undefined);
 });
 
 test("書き出すファイルは、TypeScriptとして構文の誤りが無い", () => {

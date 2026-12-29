@@ -687,30 +687,30 @@
  },
  "book/reset-apply/Layering": {
   "status": "ok",
-  "height": 262,
+  "height": 257,
   "shrunk": true,
-  "bytes": 8392,
+  "bytes": 8467,
   "diff": 0
  },
  "book/reset-apply/LightDark": {
   "status": "ok",
-  "height": 436,
+  "height": 429,
   "shrunk": true,
-  "bytes": 15215,
+  "bytes": 15523,
   "diff": 0
  },
  "book/reset-apply/PropsWin": {
   "status": "ok",
   "height": 396,
   "shrunk": true,
-  "bytes": 7584,
+  "bytes": 7706,
   "diff": 0
  },
  "book/reset-compact/Sizes": {
   "status": "ok",
   "height": 489,
   "shrunk": true,
-  "bytes": 15583,
+  "bytes": 15805,
   "diff": 0
  },
  "book/reset-compact/TableList": {
@@ -724,7 +724,7 @@
   "status": "ok",
   "height": 347,
   "shrunk": true,
-  "bytes": 13281,
+  "bytes": 13331,
   "diff": 0
  },
  "book/reset-flat/Corners": {
@@ -771,9 +771,9 @@
  },
  "book/reset-inputs/LabelAboveForm": {
   "status": "ok",
-  "height": 363,
+  "height": 339,
   "shrunk": true,
-  "bytes": 18991,
+  "bytes": 19700,
   "diff": 0
  },
  "book/reset-inputs/ShrinkOptions": {
@@ -815,14 +815,14 @@
   "status": "ok",
   "height": 500,
   "shrunk": true,
-  "bytes": 15643,
+  "bytes": 15853,
   "diff": 0
  },
  "book/reset-overview/Steps": {
   "status": "ok",
-  "height": 421,
+  "height": 414,
   "shrunk": true,
-  "bytes": 11355,
+  "bytes": 11808,
   "diff": 0
  },
  "book/reset-overview/Traits": {
@@ -834,9 +834,9 @@
  },
  "book/reset-tutorial/Finish": {
   "status": "ok",
-  "height": 405,
+  "height": 397,
   "shrunk": true,
-  "bytes": 13211,
+  "bytes": 13321,
   "diff": 0
  },
  "book/reset-tutorial/Start": {

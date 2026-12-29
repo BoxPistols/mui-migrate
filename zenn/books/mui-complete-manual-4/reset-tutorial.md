@@ -360,8 +360,8 @@ export const theme = createTheme(reset);
 `MuiButton`と`MuiChip`に`size`を足し、ほかの部品の設定を足します。
 
 ```ts
-    // MuiButtonのdefaultPropsに、sizeを足す
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    // MuiButtonに、sizeと、smallのときの高さを足す
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     // MuiChipに、defaultPropsを足す
     MuiChip: {
       defaultProps: { size: 'small' },
@@ -377,13 +377,15 @@ export const theme = createTheme(reset);
     MuiToolbar: { defaultProps: { variant: 'dense' } },
 ```
 
+`size: 'small'`だけだと、ボタンは30.75pxです。`MuiButton`の`minHeight`は、これを32pxにする設定です。入力欄はこの時点では40pxです。ラベルが枠の中にあるまま欄を32pxにすると、ラベルが枠に重なるので、次の手順でラベルを外に出してから32pxにそろえます。
+
 この手順は、画面の配置がいちばん大きく変わります。
 
 | 部品 | 手順2まで | 手順3のあと |
 | --- | --- | --- |
 | 上のバー（下の線を含む） | 65px | 49px |
 | 入力欄 | 56px | 40px |
-| ボタン | 36.5px | 30.75px |
+| ボタン | 36.5px | 32px |
 | Chip | 32px | 24px |
 | 表の見出しの行 | 56.5px | 36.5px |
 | 表の中身の行 | 65px | 37px |
@@ -412,16 +414,22 @@ export const theme = createTheme(reset);
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: {
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
 ```
 
-変わるのは次の3つです。
+変わるのは次の4つです。
 
 - TitleとStatusのラベルが、枠の外の上に14pxで出る。空の欄でも値の入った欄でも、同じ場所にある
 - 空のTitleの欄に、`placeholder`に書いた「What needs to be done?」が見える。手順3までは、同じ場所にラベルがあるので、フォーカスするまで見えなかった
 - Statusの枠の上の辺にあった、ラベルのぶんの切れ目が無くなる
+- 入力欄の枠の高さが40pxから32pxになり、Add taskのボタンと高さがそろう
 
-入力欄の枠の高さは40pxのままで、ラベルのぶん、1つの欄の高さは65pxになります。画面のコードは`<TextField label="Title" />`のままです。ラベルと入力欄の結び付き（Titleは`for`と`id`、Statusは`aria-labelledby`）は、TextFieldが付けたものがそのまま残ります。この設定の理由と、`filled`や`standard`の入力欄で合わない点は、「MUIリセット：入力欄のラベルを枠の外に置く」の章にあります。
+ラベルのぶんを足した、1つの欄の高さは57pxになります。画面のコードは`<TextField label="Title" />`のままです。ラベルと入力欄の結び付き（Titleは`for`と`id`、Statusは`aria-labelledby`）は、TextFieldが付けたものがそのまま残ります。この設定の理由と、`filled`や`standard`の入力欄で合わない点は、「MUIリセット：入力欄のラベルを枠の外に置く」の章にあります。
 
 ## 手順5：リップルを止め、動きを短くする
 
@@ -520,7 +528,7 @@ const reset: ThemeOptions = {
       },
     },
     // 手順1（影）と手順3（大きさ）
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     // 手順2（角）と手順3（大きさ）
     MuiChip: {
       defaultProps: { size: 'small' },
@@ -549,7 +557,11 @@ const reset: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    // 手順4：ラベルが枠の外に出たので、欄を32pxにする
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) },
+    },
     // 手順5：リップルと動き
     MuiButtonBase: { defaultProps: { disableRipple: true } },
     MuiPopover: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },

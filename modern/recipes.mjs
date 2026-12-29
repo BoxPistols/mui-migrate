@@ -18,6 +18,8 @@ export function softShadows() {
 
 const SMALL = { defaultProps: { size: "small" } };
 const DENSE = { defaultProps: { dense: true } };
+// smallの入力欄とボタンは、部品ごとに高さが違う（40px、30.75px、38.75px、34px）。横に並べたときにそろうよう、どれも32pxにする
+const small = (styleOverrides) => ({ ...SMALL, styleOverrides });
 
 export const RECIPES = [
   {
@@ -101,18 +103,31 @@ export const RECIPES = [
         ? {}
         : {
             components: {
-              MuiButton: SMALL,
+              MuiButton: small({ sizeSmall: { minHeight: 32 } }),
               MuiButtonGroup: SMALL,
-              MuiIconButton: SMALL,
+              MuiIconButton: small({ sizeSmall: { padding: 4 } }),
               MuiFab: SMALL,
               MuiTextField: SMALL,
               MuiFormControl: SMALL,
-              MuiAutocomplete: SMALL,
+              MuiAutocomplete: small({ root: { "& .MuiOutlinedInput-root.MuiInputBase-sizeSmall": { paddingTop: 2, paddingBottom: 2 } } }),
+              // 1行の欄は文字の側、複数行の欄は枠の側に余白がある。filledは、ラベルのぶんの余白が無いときだけ詰める
+              MuiOutlinedInput: {
+                styleOverrides: {
+                  root: ({ ownerState }) => (ownerState.multiline && ownerState.size === "small" ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+                  input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === "small" ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+                },
+              },
+              MuiFilledInput: {
+                styleOverrides: {
+                  root: ({ ownerState }) => (ownerState.multiline && ownerState.hiddenLabel && ownerState.size === "small" ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+                  input: ({ ownerState }) => (!ownerState.multiline && ownerState.hiddenLabel && ownerState.size === "small" ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+                },
+              },
               MuiChip: SMALL,
               MuiCheckbox: SMALL,
               MuiRadio: SMALL,
               MuiSwitch: SMALL,
-              MuiToggleButton: SMALL,
+              MuiToggleButton: small({ sizeSmall: { minHeight: 32, paddingTop: 3, paddingBottom: 3 } }),
               MuiToggleButtonGroup: SMALL,
               MuiPagination: SMALL,
               MuiTable: SMALL,
@@ -130,7 +145,7 @@ export const RECIPES = [
     titleEn: "Corner radius is the same across components",
     complaintEn: "Corners differ by component; Chip alone is much rounder",
     build: ({ radius }) => ({
-      ...(radius === undefined ? {} : { shape: { borderRadius: radius } }),
+      ...(radius === "theme" ? {} : { shape: { borderRadius: radius } }),
       components: {
         MuiChip: { styleOverrides: { root: ({ theme }) => ({ borderRadius: (theme.vars || theme).shape.borderRadius }) } },
       },
@@ -228,7 +243,8 @@ export const DEFAULTS = {
   touchTarget: 32,
   // "theme": テーマの focusVisible（v9.4以降）。"css": .Mui-focusVisible に輪郭を書く（それより前のバージョン）
   focusRing: "theme",
-  radius: undefined,
+  // 角の丸み（px）。"theme": 書かずに、元のテーマの値のままにする
+  radius: 4,
   // テーマの motion.reducedMotion（v9.1以降）を書くか。それより前のバージョンでは false にする
   reducedMotion: true,
 };
@@ -248,6 +264,7 @@ export function resolve(params = {}) {
   if (unknown.length) throw new Error(`レシピがありません: ${unknown.join(", ")}（使えるもの: ${RECIPE_IDS.join(", ")}）`);
   if (!["props", "enhance"].includes(p.density)) throw new Error(`densityは props か enhance です: ${p.density}`);
   if (!["theme", "css"].includes(p.focusRing)) throw new Error(`focusRingは theme か css です: ${p.focusRing}`);
+  if (p.radius !== "theme" && !(Number.isFinite(p.radius) && p.radius >= 0)) throw new Error(`radiusは0以上の数か theme です: ${p.radius}`);
   return p;
 }
 

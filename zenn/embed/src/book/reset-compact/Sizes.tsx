@@ -17,12 +17,14 @@ const SMALL = { defaultProps: { size: 'small' } } as const;
 // compact レシピのうち、ここに並べた部品のぶん。画面のコードには size を書いていない
 const compact = createTheme({
   components: {
-    MuiButton: SMALL,
-    MuiIconButton: SMALL,
+    MuiButton: { ...SMALL, styleOverrides: { sizeSmall: { minHeight: 32 } } },
+    MuiIconButton: { ...SMALL, styleOverrides: { sizeSmall: { padding: 4 } } },
     MuiTextField: SMALL,
+    MuiOutlinedInput: { styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) } },
     MuiChip: SMALL,
     MuiCheckbox: SMALL,
     MuiSwitch: SMALL,
+    MuiToggleButton: { styleOverrides: { sizeSmall: { minHeight: 32, paddingTop: 3, paddingBottom: 3 } } },
     MuiToggleButtonGroup: SMALL,
     MuiPagination: SMALL,
   },
@@ -30,7 +32,7 @@ const compact = createTheme({
 
 const COLUMNS: { label: string; theme: Theme; heights: string[] }[] = [
   { label: 'Default (medium)', theme: createTheme(), heights: ['36.5', '40', '56', '32', '42', '38', '48.5', '32'] },
-  { label: 'compact recipe (small)', theme: compact, heights: ['30.75', '34', '40', '24', '38', '24', '38.75', '26'] },
+  { label: 'compact recipe', theme: compact, heights: ['32', '32', '32', '24', '38', '24', '32', '26'] },
 ];
 
 // 入力欄の幅（px）。高さだけを比べるので、幅は左右で同じにする

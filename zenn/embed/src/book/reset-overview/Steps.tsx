@@ -33,7 +33,7 @@ const corners: ThemeOptions = {
 };
 const compact: ThemeOptions = {
   components: {
-    MuiButton: { defaultProps: { size: 'small' } },
+    MuiButton: { defaultProps: { size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiChip: { defaultProps: { size: 'small' } },
   },
@@ -54,7 +54,11 @@ const label: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    // ラベルが枠の中にあるまま欄を32pxにすると、ラベルが枠に重なる。外に出すこの段で詰める
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) },
+    },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 };

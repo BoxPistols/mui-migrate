@@ -38,7 +38,7 @@ const reset: ThemeOptions = {
       },
     },
     // 手順1（影）と手順3（大きさ）
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     // 手順2（角）と手順3（大きさ）
     MuiChip: {
       defaultProps: { size: 'small' },
@@ -67,7 +67,11 @@ const reset: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    // 手順4：ラベルが枠の外に出たので、欄を32pxにする
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) },
+    },
     // 手順5：リップルと動き
     MuiButtonBase: { defaultProps: { disableRipple: true } },
     MuiPopover: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },

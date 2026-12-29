@@ -16,7 +16,7 @@ MUIリセットでは、画面のコード（各部品のJSX）を書き換え�
 
 行と入力欄の多い画面では、既定の値のうち次の3つが合わないことがあります。
 
-- 1画面に入る数。既定のTableの行は53px、TextFieldは56pxです。行を33px、入力欄を40pxにすると、同じ高さに入る行は約1.6倍になります
+- 1画面に入る数。既定のTableの行は53px、TextFieldは56pxです。行を33px、入力欄を32pxにすると、同じ高さに入る行は約1.6倍になります
 - 入力欄のラベルの位置。既定では、空の欄のラベルは枠の中に16pxで、値の入った欄のラベルは枠の線の上に12pxで出ます。入力の途中の画面では、欄ごとにラベルの位置と大きさが違います
 - 影と動き。操作のたびに、リップル（550ms）と開閉の動き（225〜300ms）が入ります
 
@@ -44,8 +44,8 @@ MUIリセットは、既定の見た目が持っている性質の一部を手�
 | --- | --- | --- |
 | `label`：ラベルを枠の外の上に置く | ラベルが動かず、いつも14pxで読める。placeholderがいつも見える | 入力欄1つにつき高さ25px（`filled`の`small`は17px、`standard`は9px）。Material Designの入力欄の見た目 |
 | `flat`：影を輪郭に替える | 面の境目が1pxの輪郭で見える。ダークでPaperの地が`background.paper`の色のままになる | 影の濃さで面の高さを見分けること。ダークで段ごとに地が明るくなること。Buttonの影の変化。Cardの`raised`は効かなくなる |
-| `corners`：角をそろえる | Chipの角が`shape.borderRadius`に従い、Buttonや入力欄とそろう | Chipの丸い形。形でButtonと見分けていた画面では、色や枠で見分ける |
-| `compact`：大きさを詰める | 行と欄が小さくなる（Tableの行は53pxから33px、TextFieldは56pxから40px） | 指で押しやすい大きさ。Button、MenuItem、Listの文字が1〜2px小さくなる |
+| `corners`：角をそろえる | Chipの角が`shape.borderRadius`（道具の既定は4px）に従い、Buttonや入力欄とそろう | Chipの丸い形。形でButtonと見分けていた画面では、色や枠で見分ける |
+| `compact`：大きさを詰める | 行と欄が小さくなる（Tableの行は53pxから33px、TextFieldは56pxから32px） | 指で押しやすい大きさ。Button、MenuItem、Listの文字が1〜2px小さくなる |
 | `ripple`：リップルを止める | 押すたびの波紋が無くなる。キーボードのフォーカスが輪郭で見える | 押した場所と、押せたことを示す動き |
 | `motion`：動きを短くする | 開閉の待ち時間が短くなる（Dialogが開く動きは225msから150ms）。OSで動きを減らす設定にしている人には、動きを止める | 動きが見える時間。SnackbarとDrawerの出入りも短くなる |
 | `text`：文字を読みやすくする | ボタンの文字が、書いたとおりの大文字と小文字で出る。Tooltipの文字が12pxになる | 大文字のボタンの見た目。ボタンとタブの幅が変わる |
@@ -173,15 +173,15 @@ export default function Traits() {
 
 ### 大きさ
 
-| 部品 | 既定（medium） | `size="small"`など |
+| 部品 | 既定（medium） | `compact`を入れた後 |
 | --- | --- | --- |
-| Button（contained） | 高さ36.5px、padding `6px 16px`、文字14px | 30.75px、`4px 10px`、文字13px |
-| IconButton | 40px | 34px |
-| TextField（outlined）、Select、Autocomplete | 56px | 40px |
+| Button（contained） | 高さ36.5px、padding `6px 16px`、文字14px | 32px、`4px 10px`、文字13px |
+| IconButton | 40px | 32px |
+| TextField（outlined）、Select、Autocomplete | 56px | 32px |
 | Chip | 32px | 24px |
 | Checkbox、Radio | 42px（アイコン24px） | 38px（アイコン20px） |
 | Switch | 58×38px | 40×24px |
-| ToggleButton | 48.5px | 38.75px |
+| ToggleButton | 48.5px | 32px |
 | Table（本文の行） | 53px（paddingは16px） | 33px（`6px 16px`） |
 | ListItemButton（1行） | 48px | `dense`で36px |
 | Toolbar | 64px（幅600px未満は56px） | `variant="dense"`で48px |
@@ -228,16 +228,16 @@ ButtonBaseを使う部品（Button、IconButton、Checkbox、Tab、MenuItemな�
 この順にする理由は次のとおりです。
 
 - 影と角は、部品の大きさをほとんど変えません（Cardの高さが枠線のぶん2px、AppBarの高さが下の線のぶん1px増えます）。画面の配置が崩れにくいので、最初に入れても確かめることが少なく済みます
-- 大きさとラベルは、部品の高さと配置を変えます。画面ごとに、はみ出しや揃いを確かめる必要があります。ラベルの直し方はTextFieldの高さに関わるので、大きさを決めた後に入れます
+- 大きさとラベルは、部品の高さと配置を変えます。画面ごとに、はみ出しや揃いを確かめる必要があります。ラベルの直し方はTextFieldの高さに関わるので、大きさを決めた後に入れます。入力欄を32pxまで詰めるのも、このときに一緒に行います（枠の中のラベルは40pxの欄に合わせた位置にあり、先に詰めると枠に重なるため）
 - リップルを止めると、キーボードのフォーカスの表示が無くなる部品があります。代わりの表示を入れて、キーボードで画面を確かめます。寸法は変わりません
 - 文字の大文字をやめると、ボタンとタブの幅が少し変わります。ほかの設定と関係しないので、最後に入れても後戻りがありません
 - 色は、寸法を変えず、ほかの設定とも関係しません。上のバーの色はブランドの決まりに関わることがあるので、決めてから入れられるように最後に置いています
 
-次の見本は、同じ画面に、1から6までを順に足したものです。5と6（リップルと文字）は、最後の段でまとめて足しています。入力欄のラベルは、3段めまでは既定のまま枠の中にあり、4段めで枠の外の上に出ます。最後の段では、Saveのボタンにキーボードでフォーカスした状態を描いています。
+次の見本は、同じ画面に、1から6までを順に足したものです。5と6（リップルと文字）は、最後の段でまとめて足しています。入力欄のラベルは、3段めまでは既定のまま枠の中にあり、4段めで枠の外の上に出て、欄が32pxになります。最後の段では、Saveのボタンにキーボードでフォーカスした状態を描いています。
 
 ![見本「Steps」の画面](/images/mui-complete-manual/book/reset-overview/Steps.png =700x)
 
-:::details Steps.tsx（コード、133行）
+:::details Steps.tsx（コード、137行）
 ```tsx:Steps.tsx
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
@@ -274,7 +274,7 @@ const corners: ThemeOptions = {
 };
 const compact: ThemeOptions = {
   components: {
-    MuiButton: { defaultProps: { size: 'small' } },
+    MuiButton: { defaultProps: { size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiChip: { defaultProps: { size: 'small' } },
   },
@@ -295,7 +295,11 @@ const label: ThemeOptions = {
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    // ラベルが枠の中にあるまま欄を32pxにすると、ラベルが枠に重なる。外に出すこの段で詰める
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}) },
+    },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 };
@@ -381,7 +385,7 @@ export default function Steps() {
 
 ![見本「BeforeAfter」の画面](/images/mui-complete-manual/book/reset-overview/BeforeAfter.png =700x)
 
-:::details BeforeAfter.tsx（コード、214行）
+:::details BeforeAfter.tsx（コード、229行）
 ```tsx:BeforeAfter.tsx
 import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
@@ -426,7 +430,7 @@ const reset = createTheme({
   components: {
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
     MuiCard: { defaultProps: { variant: 'outlined' } },
-    MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
+    MuiButton: { defaultProps: { disableElevation: true, size: 'small' }, styleOverrides: { sizeSmall: { minHeight: 32 } } },
     MuiButtonGroup: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiAppBar: {
       defaultProps: { elevation: 0, color: 'default' },
@@ -436,11 +440,14 @@ const reset = createTheme({
       },
     },
     MuiButtonBase: { defaultProps: { disableRipple: true } },
-    MuiIconButton: SMALL,
+    MuiIconButton: { ...SMALL, styleOverrides: { sizeSmall: { padding: 4 } } },
     MuiFab: SMALL,
     MuiTextField: SMALL,
     MuiFormControl: SMALL,
-    MuiAutocomplete: SMALL,
+    MuiAutocomplete: {
+      ...SMALL,
+      styleOverrides: { root: { '& .MuiOutlinedInput-root.MuiInputBase-sizeSmall': { paddingTop: 2, paddingBottom: 2 } } },
+    },
     MuiChip: {
       defaultProps: { size: 'small' },
       styleOverrides: {
@@ -464,7 +471,7 @@ const reset = createTheme({
     MuiCheckbox: SMALL,
     MuiRadio: SMALL,
     MuiSwitch: SMALL,
-    MuiToggleButton: SMALL,
+    MuiToggleButton: { ...SMALL, styleOverrides: { sizeSmall: { minHeight: 32, paddingTop: 3, paddingBottom: 3 } } },
     MuiToggleButtonGroup: SMALL,
     MuiPagination: SMALL,
     MuiTable: SMALL,
@@ -488,7 +495,19 @@ const reset = createTheme({
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
+    MuiFilledInput: {
+      styleOverrides: {
+        root: ({ ownerState }) => (ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+        input: ({ ownerState }) => (!ownerState.multiline && ownerState.hiddenLabel && ownerState.size === 'small' ? { paddingTop: 4.5, paddingBottom: 4.5 } : {}),
+      },
+    },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
     MuiPopover: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },
     MuiMenu: { defaultProps: { transitionDuration: { enter: 150, exit: 120 } } },
