@@ -12,9 +12,9 @@ const MEMO_MAX = 200;
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Paper component="section" sx={{ p: { '@': 2, '@720': 3 } }}>
+    <Paper component="section" sx={{ p: 2 }}>
       <SectionHeading variant="h6" component="h2">{title}</SectionHeading>
-      <Box sx={{ display: 'grid', gap: 2.5, gridTemplateColumns: { '@': 'minmax(0,1fr)', '@720': 'repeat(2, minmax(0,1fr))' }, alignItems: 'start' }}>{children}</Box>
+      <Box sx={{ display: 'grid', columnGap: 2, rowGap: 1.5, gridTemplateColumns: { '@': 'minmax(0,1fr)', '@720': 'repeat(2, minmax(0,1fr))' }, alignItems: 'start' }}>{children}</Box>
     </Paper>
   );
 }
@@ -25,7 +25,7 @@ export function EditForm({ status, values, errors, departments, onChange, onSubm
   const over = values.memo.length - MEMO_MAX;
   const list = Object.entries(errors) as [keyof FormValues, string][];
   const noDept = departments.length === 0;
-  const field = (k: keyof FormValues, helper = ' ') => ({
+  const field = (k: keyof FormValues, helper?: string) => ({
     id: `${id}-${k}`, label: LABEL[k], value: values[k], disabled: busy, fullWidth: true, error: !!errors[k], helperText: errors[k] ?? helper,
     onChange: (e: { target: { value: string } }) => onChange?.(k, e.target.value),
   });
@@ -38,7 +38,7 @@ export function EditForm({ status, values, errors, departments, onChange, onSubm
   };
   return (
     <EditFormContainer>
-      <Box component="form" noValidate onKeyDown={onKeyDown} onSubmit={(e) => { e.preventDefault(); onSubmit?.(); }} sx={{ p: { '@': 2, '@720': 3 }, display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <Box component="form" noValidate onKeyDown={onKeyDown} onSubmit={(e) => { e.preventDefault(); onSubmit?.(); }} sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
         <Typography variant="h5" component="h1">ユーザーを編集</Typography>
         {status === 'failed' && <Alert severity="error"><AlertTitle>保存できませんでした</AlertTitle>通信が途切れた可能性があります。入力した内容は残っています。もう一度保存してください。</Alert>}
         {list.length > 0 && (
@@ -68,7 +68,7 @@ export function EditForm({ status, values, errors, departments, onChange, onSubm
 }
 
 const SectionHeading = styled(Typography)(({ theme }) => ({
-  marginBottom: theme.spacing(2),
+  marginBottom: theme.spacing(1),
 })) as typeof Typography;
 
 const EditFormContainer = styled('div')(({ theme }) => ({

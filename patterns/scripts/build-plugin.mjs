@@ -1,4 +1,4 @@
-// src/theme.ts → figma-plugin/code.js（変数・文字・影をFigmaへ反映するローカルプラグイン）
+// src/theme.ts と screens.json → figma-plugin/code.js（変数・文字・影と、45枚の画面をFigmaに作るローカルプラグイン）
 import { build } from 'vite'; import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'; import { pathToFileURL } from 'node:url'; import { resolve } from 'node:path';
 const load = async (n) => { await build({ logLevel: 'error', configFile: false, ssr: { noExternal: true }, resolve: { dedupe: ['@mui/material'] }, build: { ssr: `src/${n}.ts`, outDir: `.tmp/${n}`, rollupOptions: { output: { entryFileNames: `${n}.mjs` } } } }); return import(pathToFileURL(resolve(`.tmp/${n}/${n}.mjs`)).href); };
 const { theme } = await load('theme'); const { specs } = await load('spec'); await rm('.tmp', { recursive: true });
@@ -16,18 +16,21 @@ await mkdir('figma-plugin', { recursive: true });
 await writeFile('figma-plugin/tokens.json', JSON.stringify(T));
 await writeFile('figma-plugin/manifest.json', JSON.stringify({ name: 'UI Patterns Sync', id: 'ui-patterns-sync-local', api: '1.0.0', main: 'code.js', editorType: ['figma'], documentAccess: 'dynamic-page', networkAccess: { allowedDomains: ['none'] } }, null, 2));
 await writeFile('figma-plugin/code.js', `${await readFile('scripts/figma-sync.js', 'utf8')}
+${await readFile('scripts/figma-draw.js', 'utf8')}
 ${await readFile('scripts/figma-arrange.js', 'utf8')}
 const TOKENS = ${JSON.stringify(T)};
 const SPECS = ${JSON.stringify(Object.values(specs))};
+const SCREENS = ${JSON.stringify(JSON.parse(await readFile('figma-plugin/screens.json', 'utf8')))};
 async function main() {
   // 別のファイルを誤って変えないための確認
   if (!figma.root.name.startsWith('MUI Theme Catalog')) return '中止しました。名前が「MUI Theme Catalog」で始まるファイルでだけ動きます';
   const start = figma.currentPage;
   const s = await sync(figma, TOKENS);
   if (figma.currentPage.id !== start.id) await figma.setCurrentPageAsync(start);
-  const a = await arrange(figma, SPECS, TOKENS.font);
-  console.log(s, a);
-  return 'テーマ: 作成 ' + s.created.length + ' / 更新 ' + s.updated.length + ' / 変更なし ' + s.unchanged + (s.skipped.length ? ' / 飛ばした ' + s.skipped.length + '：' + s.skipped.join('、') : '') + '。画面: ' + (a.note || a.placed + '枚を並べ、色 ' + a.bound + 'か所を変数につなぎました' + (a.left ? '。同じ名前の古い画面 ' + a.left + '枚は元の場所に残しました' : '') + (a.kept ? '。前回の途中の入れ物に手で足した物があるので、消さずに左に残しました' : ''));
+  const d = await draw(figma, SCREENS, TOKENS.font);
+  const a = d.note ? d : await arrange(figma, SPECS, TOKENS.font);
+  console.log(s, d, a);
+  return 'テーマ: 作成 ' + s.created.length + ' / 更新 ' + s.updated.length + ' / 変更なし ' + s.unchanged + (s.skipped.length ? ' / 飛ばした ' + s.skipped.length + '：' + s.skipped.join('、') : '') + '。画面: ' + (a.note || a.placed + '枚を並べ、色 ' + a.bound + 'か所を変数につなぎました' + (a.left ? '。同じ名前の古い画面 ' + a.left + '枚は元の場所に残しました' : '') + (d.moved ? '。前の画面 ' + d.moved + '枚は「旧い画面（消してよい）」ページへ移しました' : '') + (a.kept ? '。前回の途中の入れ物に手で足した物があるので、消さずに左に残しました' : ''));
 }
 main().then((m) => figma.closePlugin(m), (e) => figma.closePlugin('失敗: ' + e.message));
 `);
