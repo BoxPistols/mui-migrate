@@ -12,9 +12,9 @@ export const open = async (page, url, id, scheme = 'light') => { await page.goto
   const lum = await page.evaluate(() => { const c = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return (c[0] + c[1] + c[2]) / 3; });
   if ((lum < 128) !== (scheme === 'dark')) throw new Error(`${id}: ${scheme}に切り替わっていません`); };
 // ページの中で動かす。業務画面には大きすぎる部品（高さ36px超のボタンや1行の欄、丸み6px超の角）を返す
-export const tooLarge = () => [...document.querySelectorAll('.MuiInputBase-root:not(.MuiInputBase-multiline), .MuiButton-root, .MuiIconButton-root, .MuiChip-root, .MuiPaper-root')].flatMap((e) => {
+export const tooLarge = () => [...document.querySelectorAll('.MuiInputBase-root, .MuiButton-root, .MuiIconButton-root, .MuiChip-root, .MuiPaper-root')].flatMap((e) => {
   const h = e.getBoundingClientRect().height, r = parseFloat(getComputedStyle(e).borderTopLeftRadius), out = [], name = e.className.toString().replace('MuiButtonBase-root', '').match(/Mui(\w+)-root/)[1];
-  if (name !== 'Paper' && h > 36) out.push(`${name} 高さ${Math.round(h)}px`);
+  if (name !== 'Paper' && !e.matches('.MuiInputBase-multiline') && h > 36) out.push(`${name} 高さ${Math.round(h)}px`);
   if (name !== 'IconButton' && r > 6) out.push(`${name} 角丸${r}px`);
   return out;
 });
