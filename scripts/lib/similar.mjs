@@ -114,7 +114,8 @@ export function findSimilar(ts, root) {
 // MUIの部品のうち、共通の部品の名前にそのまま使うとimportとぶつかるもの
 const TAKEN = new Set(["Box", "Container", "Grid", "Stack", "Paper", "Card", "List", "ListItem", "Divider", "Link", "Typography", "Button", "Chip", "Avatar", "Badge", "Toolbar"]);
 
-// テーマのcomponentsに自分の部品のキーを書けるようにする型の宣言
+// テーマのcomponentsに自分の部品のキーを書けるようにする型の宣言。
+// 型はimport()で読む（importの行に足すと、同じ名前の部品とぶつかる）
 function themeTypes(names) {
   return [
     "declare module '@mui/material/styles' {",
@@ -122,7 +123,7 @@ function themeTypes(names) {
     ...names.map((n) => `    ${n}: 'root';`),
     "  }",
     "  interface Components<Theme = unknown> {",
-    ...names.map((n) => `    ${n}?: { styleOverrides?: ComponentsOverrides<Theme>['${n}'] };`),
+    ...names.map((n) => `    ${n}?: { styleOverrides?: import('@mui/material/styles').ComponentsOverrides<Theme>['${n}'] };`),
     "  }",
     "}",
     "",
@@ -190,15 +191,15 @@ export function proposeShared(engine, groups, { styledTargets = [], themePrefix 
     for (const it of items) {
       const themeName = `${themePrefix}${it.name}`;
       const next = defs.replace(new RegExp(`^(const ${it.name.replace(/[$]/g, "\\$")} = styled\\('[a-z][a-z0-9]*')\\)`, "m"), (_, head) => `${head}, { name: '${themeName}', slot: 'Root' })`);
-      if (next === defs) continue;
+      // 同じ定義にまとまった組（divとBoxなど）では、2つめからは定義が付け替え済み
+      if (next === defs && !themed.includes(themeName)) continue;
+      if (next !== defs) themed.push(themeName);
       defs = next;
       it.themeName = themeName;
-      themed.push(themeName);
     }
   }
   const escape = (n) => n.replace(/[$]/g, "\\$");
   const usedImports = [...imports].filter(([local]) => new RegExp(`(?<![\\w$])${escape(local)}(?![\\w$])`).test(defs)).map(([, i]) => i.line);
-  const stylesImport = `import { styled${themed.length ? ", type ComponentsOverrides" : ""} } from '@mui/material/styles';`;
-  const code = [...usedImports, stylesImport, "", ...(themed.length ? [themeTypes(themed)] : []), ...defs.split(/\n(?=const )/).map((d) => `export ${d.trim()}\n`)].join("\n");
+  const code = [...usedImports, "import { styled } from '@mui/material/styles';", "", ...(themed.length ? [themeTypes(themed)] : []), ...defs.split(/\n(?=const )/).map((d) => `export ${d.trim()}\n`)].join("\n");
   return { code, items, skipped };
 }
