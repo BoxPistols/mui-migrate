@@ -16,9 +16,9 @@ const optionsFor = buildOptions as (params: { recipes: RecipeId[] }) => ThemeOpt
 // 動きの長さ（transitions）は1つめの引数に入れないとtransitions.create()の既定の長さに効かないので、道具と同じ並びで渡す
 const layered = themeArgs as (base: ThemeOptions, options: ThemeOptions) => [ThemeOptions, ThemeOptions];
 
-// 段ごとに足すレシピ。影と角は部品の大きさをほとんど変えないので先に、配置が変わる大きさとラベルはその後に、
-// 寸法にほとんど関わらない文字・余白・動き・色は最後に置く（本の「MUIリセット」の章の、直す順と同じ考え）
-const STEP_RECIPES: RecipeId[][] = [[], ['flat'], ['corners'], ['compact'], ['label'], ['text'], ['spacing'], ['ripple', 'motion'], ['color']];
+// 段ごとに足すレシピ。動くラベルを止めることがリセットの前提なので最初に置く。影と角は部品の大きさをほとんど変えないので次に、
+// 配置が変わる大きさはその後に、寸法にほとんど関わらない文字・余白・動き・色は最後に置く
+const STEP_RECIPES: RecipeId[][] = [[], ['label'], ['flat'], ['corners'], ['compact'], ['text'], ['spacing'], ['ripple', 'motion'], ['color']];
 const LAST = STEP_RECIPES.length - 1;
 const recipesUpTo = (index: number) => STEP_RECIPES.slice(0, index + 1).flat();
 
@@ -33,6 +33,17 @@ const STEPS = (): ResetStep[] => [
     change: t(
       'まだ何も足していません。ここから、画面のコード（JSX）は変えずに、テーマの設定を1つずつ足していきます。',
       'Nothing has been added yet. From here on the screen code (JSX) stays the same, and theme settings are added one at a time.',
+    ),
+  },
+  {
+    title: t('入力欄のラベルを枠の外の上に置き、動かさない', 'Put field labels above the field and keep them still'),
+    concern: t(
+      '入力欄のラベルが枠の中から浮き上がり、空の欄と値の入った欄で見た目が変わります。見本では、空のAssigneeとDue dateだけ、ラベルが枠の中にあります。',
+      'Field labels float out of the field, so an empty field and a filled field look different. In the sample, only the empty Assignee and Due date fields have the label inside the field.',
+    ),
+    change: t(
+      'ラベルを枠の外の上に置き、どの欄でも同じ位置に14pxで出します。空の欄でもplaceholderが見えるようになり、そのぶん1欄あたりの高さは25px増えます。',
+      'Labels sit above the field, in the same place for every field, at 14px. The placeholder shows even when the field is empty; in exchange, each field becomes 25px taller.',
     ),
   },
   {
@@ -66,17 +77,6 @@ const STEPS = (): ResetStep[] => [
     change: t(
       '部品の大きさの既定値を、1段階小さいもの（small、dense）にします。入力欄は56pxから40px、Chipは32pxから24pxになり、ボタン、チェックボックス、スイッチ、表の行、上のバーも小さくなります。',
       'The default size of each component becomes one step smaller (small, dense). Fields go from 56px to 40px and Chip from 32px to 24px, and buttons, checkboxes, the switch, table rows and the top bar shrink as well.',
-    ),
-  },
-  {
-    title: t('入力欄のラベルを枠の外の上に置く', 'Put field labels above the field'),
-    concern: t(
-      '入力欄のラベルが枠の中から浮き上がり、空の欄と値の入った欄で見た目が変わります。見本では、空のAssigneeとDue dateだけ、ラベルが枠の中にあります。',
-      'Field labels float out of the field, so an empty field and a filled field look different. In the sample, only the empty Assignee and Due date fields have the label inside the field.',
-    ),
-    change: t(
-      'ラベルを枠の外の上に置き、どの欄でも同じ位置に14pxで出します。空の欄でもplaceholderが見えるようになり、そのぶん1欄あたりの高さは25px増えます。',
-      'Labels sit above the field, in the same place for every field, at 14px. The placeholder shows even when the field is empty; in exchange, each field becomes 25px taller.',
     ),
   },
   {

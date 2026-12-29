@@ -21,6 +21,35 @@ const DENSE = { defaultProps: { dense: true } };
 
 export const RECIPES = [
   {
+    // このリセットで最初に入れるもの。CLIは、--recipesに書かれていなくても必ず入れる
+    id: "label",
+    title: "入力欄のラベルを枠の外の上に置き、動かさない",
+    complaint: "入力欄のラベルがプレースホルダーを兼ねて枠の中から浮き上がり、空の欄と値の入った欄で見た目が変わる",
+    titleEn: "Field labels sit above the field and never move",
+    complaintEn: "The label doubles as a placeholder and floats out of the field, so empty and filled fields look different",
+    // ラベルの位置はshrinkに関係なく同じにする。画面のコードにshrink={false}やnotchedが書いてあっても、動かず、枠に切れ目もできない。
+    // TextFieldのslotPropsでshrinkを渡すと、TextFieldが枠に切れ目を作り直すので、ここではInputLabelの既定値として渡す
+    build: () => ({
+      components: {
+        MuiInputLabel: {
+          defaultProps: { shrink: true, disableAnimation: true },
+          styleOverrides: {
+            root: ({ theme }) => ({ position: "relative", transform: "none", maxWidth: "100%", marginBottom: 4, pointerEvents: "auto", fontSize: theme.typography.pxToRem(14), lineHeight: 1.5 }),
+          },
+        },
+        MuiOutlinedInput: {
+          defaultProps: { notched: false },
+          // 切れ目を作るlegendを消し、legendの高さの半分だけ上にずらしてある枠を元の位置に戻す
+          styleOverrides: { notchedOutline: { top: 0, "& legend": { display: "none" } } },
+        },
+        // filledとstandardは、枠の中や上にラベルのぶんの余白を取っているので、それを無くす
+        MuiFilledInput: { defaultProps: { hiddenLabel: true } },
+        MuiInput: { styleOverrides: { root: { "label + &, .MuiInputLabel-root + &": { marginTop: 0 } } } },
+        MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
+      },
+    }),
+  },
+  {
     id: "flat",
     title: "影を輪郭に替える",
     complaint: "PaperやCardの影が重く、画面が古く見える",
@@ -129,27 +158,6 @@ export const RECIPES = [
     build: () => ({
       components: {
         MuiCardContent: { styleOverrides: { root: ({ theme }) => ({ "&:last-child": { paddingBottom: theme.spacing(2) } }) } },
-      },
-    }),
-  },
-  {
-    id: "label",
-    title: "入力欄のラベルを枠の外の上に置く",
-    complaint: "入力欄のラベルが枠の中から浮き上がり、空の欄と値の入った欄で見た目が変わる",
-    titleEn: "Field labels sit above the field",
-    complaintEn: "The label floats out of the field, so empty and filled fields look different",
-    // outlined（TextFieldの既定のvariant）が前提。filledとstandardは、ラベルのぶんの余白を入力欄の側でも取るので合わない。
-    // TextFieldのslotPropsでshrinkを渡すと、TextFieldが枠に切れ目を作り直すので、ここではInputLabelの既定値として渡す
-    build: () => ({
-      components: {
-        MuiInputLabel: {
-          defaultProps: { shrink: true },
-          styleOverrides: {
-            root: ({ theme }) => ({ position: "relative", transform: "none", maxWidth: "100%", marginBottom: 4, pointerEvents: "auto", fontSize: theme.typography.pxToRem(14), lineHeight: 1.5 }),
-          },
-        },
-        MuiOutlinedInput: { defaultProps: { notched: false } },
-        MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
       },
     }),
   },

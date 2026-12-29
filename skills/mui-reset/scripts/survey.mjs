@@ -15,9 +15,18 @@ import { fileURLToPath } from "node:url";
 const SKIP_DIRS = new Set(["node_modules", "dist", "build", "out", "coverage", ".next", ".git", ".claude", "storybook-static", ".turbo", ".cache", "__testfixtures__", "__fixtures__", "__mocks__"]);
 const SOURCE = /\.(tsx?|jsx?|mjs|cjs)$/;
 
-// 寸法: 入れたときに、部品の大きさや位置がどれだけ変わるか。提案はこの小さい順に出す
+// 寸法: 入れたときに、部品の大きさや位置がどれだけ変わるか。labelを必ず最初に、残りはこの小さい順に出す
 //   none: 大きさは変わらない / small: 数pxの変化 / large: 行や欄の高さが変わり、配置に響く
 export const RECIPES = [
+  {
+    id: "label",
+    title: "入力欄のラベルを枠の外の上に置き、動かさない",
+    layout: "large",
+    decided: [/MuiInputLabel/, /\bnotched\b/, /MuiOutlinedInput/, /MuiFormHelperText/],
+    components: ["TextField", "Select", "Autocomplete", "InputLabel", "FormControl", "DatePicker", "TimePicker"],
+    inCode: [/\bshrink\b/, /\bnotched\b/],
+    fragile: [/\.MuiInputLabel-/, /\.MuiOutlinedInput-notchedOutline/, /& legend|fieldset/],
+  },
   {
     id: "ripple",
     title: "リップルを止め、フォーカスの輪郭を出す",
@@ -91,15 +100,6 @@ export const RECIPES = [
     components: ["Button", "IconButton", "TextField", "Select", "Autocomplete", "Chip", "Checkbox", "Radio", "Switch", "Table", "List", "MenuItem", "Toolbar", "Pagination", "ToggleButton", "Fab"],
     inCode: [/size=["'](medium|large)["']/, /dense=\{false\}/, /variant=["']regular["']/],
     fragile: [/\.Mui(Button|IconButton|TableCell|TableRow|ListItem|MenuItem|Toolbar|InputBase|OutlinedInput)-/, /(min)?[hH]eight:\s*(36|40|48|52|53|56|64)\b/],
-  },
-  {
-    id: "label",
-    title: "入力欄のラベルを枠の外の上に置く",
-    layout: "large",
-    decided: [/MuiInputLabel/, /\bnotched\b/, /MuiOutlinedInput/, /MuiFormHelperText/],
-    components: ["TextField", "Select", "Autocomplete", "InputLabel", "FormControl", "DatePicker", "TimePicker"],
-    inCode: [/variant=["'](filled|standard)["']/, /\bshrink\b/, /\bnotched\b/],
-    fragile: [/\.MuiInputLabel-/, /\.MuiOutlinedInput-notchedOutline/, /& legend|fieldset/],
   },
 ];
 

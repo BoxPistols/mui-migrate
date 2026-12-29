@@ -2,12 +2,11 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
-// label レシピを、3つの variant に当てる。filled と standard は入力欄の側にもラベルのぶんの余白があるので、
-// ラベルを枠の外に出すと余白が残る
+// labelのレシピを、3つのvariantに当てる。どのvariantでも、ラベルは入力欄の4px上に出て動かない
 const theme = createTheme({
   components: {
     MuiInputLabel: {
-      defaultProps: { shrink: true },
+      defaultProps: { shrink: true, disableAnimation: true },
       styleOverrides: {
         root: ({ theme }) => ({
           position: 'relative',
@@ -20,7 +19,12 @@ const theme = createTheme({
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { notchedOutline: { top: 0, '& legend': { display: 'none' } } },
+    },
+    MuiFilledInput: { defaultProps: { hiddenLabel: true } },
+    MuiInput: { styleOverrides: { root: { 'label + &, .MuiInputLabel-root + &': { marginTop: 0 } } } },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 });

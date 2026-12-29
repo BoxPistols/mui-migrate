@@ -26,7 +26,7 @@ const theme = createTheme({
     MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiInputLabel: {
-      defaultProps: { shrink: true },
+      defaultProps: { shrink: true, disableAnimation: true },
       styleOverrides: {
         root: ({ theme }) => ({
           position: 'relative',
@@ -39,7 +39,12 @@ const theme = createTheme({
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { notchedOutline: { top: 0, '& legend': { display: 'none' } } },
+    },
+    MuiFilledInput: { defaultProps: { hiddenLabel: true } },
+    MuiInput: { styleOverrides: { root: { 'label + &, .MuiInputLabel-root + &': { marginTop: 0 } } } },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 });

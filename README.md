@@ -62,17 +62,17 @@ const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
 
 | Recipe | What it changes |
 |---|---|
+| `label` | Field labels sit above the field and never move. Always included |
 | `flat` | Shadows become outlines |
 | `ripple` | Ripples are turned off and a focus outline is shown instead |
 | `compact` | Controls, tables and lists are one size smaller |
 | `corners` | Corner radius is the same across components |
 | `text` | Button text is not uppercased; tooltip text is 12px |
 | `spacing` | Uneven default padding is evened out |
-| `label` | Field labels sit above the field and do not move |
 | `motion` | Transitions are shorter and follow the OS reduced-motion setting |
 | `color` | The app bar loses its fill; coloured chips get a pale background and dark text |
 
-Add recipes one at a time with `--recipes flat,compact` and check the screens after each. `--density enhance` uses `unstable_enhanceDensity` (MUI 9.6 or later), `--radius 6` sets the corner radius, and the focus outline and reduced-motion settings are written in the form your installed MUI version supports.
+Add recipes one at a time with `--recipes flat,compact` and check the screens after each. `label` is the point of the reset, so it is included even when you leave it out of `--recipes`. `--density enhance` uses `unstable_enhanceDensity` (MUI 9.6 or later), `--radius 6` sets the corner radius, and the focus outline and reduced-motion settings are written in the form your installed MUI version supports.
 
 Once the theme carries the look, use the rest of this toolset to remove the `sx` that only existed to fight the defaults.
 

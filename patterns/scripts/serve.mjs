@@ -11,3 +11,8 @@ export const open = async (page, url, id, scheme = 'light') => { await page.goto
   // 配色が切り替わらないまま検査や撮影をしないよう、背景の明るさで確かめる
   const lum = await page.evaluate(() => { const c = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return (c[0] + c[1] + c[2]) / 3; });
   if ((lum < 128) !== (scheme === 'dark')) throw new Error(`${id}: ${scheme}に切り替わっていません`); };
+// ページの中で動かす。枠の外の上に固定されていないラベル（枠に重なる、縮む、動く、枠に切れ目がある）の文字を返す
+export const floatingLabels = () => [...document.querySelectorAll('.MuiInputLabel-root')].filter((l) => {
+  const s = getComputedStyle(l), box = l.parentElement.querySelector('.MuiInputBase-root'), legend = box?.querySelector('legend');
+  return s.transform !== 'none' || s.position === 'absolute' || parseFloat(s.transitionDuration) > 0 || (box && l.getBoundingClientRect().bottom > box.getBoundingClientRect().top + 0.5) || (legend && getComputedStyle(legend).display !== 'none');
+}).map((l) => l.textContent);

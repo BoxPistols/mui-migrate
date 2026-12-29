@@ -83,7 +83,7 @@ const EditFormList = styled('ul')(({ theme }) => ({
 
 // 無効な欄の補足は薄い色になって読めないので、欄の外に普通の文字で書く
 const NoDeptText = styled(Typography)(({ theme }) => ({
-  margin: theme.spacing(0.5, 1.75, 0),
+  margin: theme.spacing(0.5, 0, 0),
 }));
 
 const EditFormTextField = styled(TextField)({
