@@ -187,6 +187,7 @@ npx mui-migrate --help        # コマンドの一覧
 | `audit [dir] [--json] [--stories]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える。テーマを打ち消す書き方（`!important`、`&&`などのクラスの重ね書き、ほかの部品のクラスへの指定）も数える。`--stories`でStorybookの見本の`sx`も対象にする |
 | `similar [dir] [--json]` | 同じ要素への同じ指定（`sx`のオブジェクトと`styled(...)({...})`）が2つ以上のファイルにあるものを、共通の部品にまとめる候補として出す。書き換えない |
 | `similar [dir] --propose [--out <file>]` | `sx`の組を、名前の付いた`styled`の部品にしたコードの案を出す。`--out`でそのファイルに書く（既にあるファイルには書かない）。元のファイルは書き換えない |
+| `similar [dir] --propose --theme-prefix <名前>` | HTMLの要素から作る部品に`name`と`slot`を付け、テーマの`components.<名前><部品の名前>.styleOverrides`から見た目を変えられる形にする（例: `App`なら`AppItem`）。テーマに書くための型の宣言も出す。部品を包むもの（`styled(Chip)`など）には付けない。テーマの`defaultProps`には対応しない |
 | `upgrade-check [dir] [--files] [--json]` | MUIをv9へ上げるときに書き換えが要る箇所（消えたSystem props・props・アイコン、Gridの書き方、テーマのキー）を種類ごとに数える。出力は件数とファイル数だけで、`--files`のときだけ場所も出す |
 | `icons [dir] [--out <file>] [--json] [--group-depth <n>]` | 使っているMUIのアイコン（`@mui/icons-material`のimport、`<Icon>`のフォント、`createSvgIcon`と`SvgIcon`の独自のアイコン）を集め、名前で探せる1枚のHTML（既定は`mui-icons.html`）に書き出す。名前を式で組み立てた箇所は別に一覧にする。書き換えない |
 | `compare-storybook <前> <後> [--out <dir>] [--only <文字>] [--workers <数>] [--playwright <dir>]` | 変換や更新の前と後に`build-storybook`で組み立てたフォルダを、全ストーリーで撮って比べる（画像と計算後のスタイル）。前は2回撮り、描くたびに変わるストーリーは比べない。値を1px変えた後でも差が出ることを毎回確かめる。1つも比べられなかったときは、確かめられなかったとして0以外で終わる（`--json`と`result.json`の`verdict`は`same`・`different`・`unknown`）。Playwrightは、対象のプロジェクト・実行した場所・buildのある場所から探す（`--playwright`で場所を渡せる）。結果は既定でOSの一時フォルダに書き、場所を出力の最後に出す |

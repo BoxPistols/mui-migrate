@@ -42,3 +42,21 @@ test("変換できる組が無ければ、コードを出さない", () => {
   const r = proposeShared(engine, [group("Box", "{ m: 1, p: { mobile: 2 } }", { from: "@mui/material", imported: "Box" })]);
   assert.deepEqual([r.code, r.items], ["", []]);
 });
+
+test("themePrefixを付けると、HTMLの要素の部品だけがテーマのキーと型の宣言を持つ", () => {
+  const groups = [
+    group("li", '{ display: "flex", gap: 1 }', null),
+    group("Chip", "{ borderRadius: 1, fontWeight: 600 }", { from: "@mui/material", imported: "Chip" }),
+  ];
+  const r = proposeShared(engine, groups, { themePrefix: "App" });
+  assert.deepEqual(r.items.map((i) => [i.name, i.themeName]), [["Item", "AppItem"], ["SharedChip", undefined]]);
+  assert.match(r.code, /export const Item = styled\('li', \{ name: 'AppItem', slot: 'Root' \}\)\(/);
+  assert.match(r.code, /export const SharedChip = styled\(Chip\)\(/);
+  assert.match(r.code, /AppItem: 'root';/);
+  assert.match(r.code, /AppItem\?: \{ styleOverrides\?: ComponentsOverrides<Theme>\['AppItem'\] \};/);
+  // 付けないときは、今までと同じ形で出す
+  const plain = proposeShared(engine, groups);
+  assert.doesNotMatch(plain.code, /slot:|declare module|ComponentsOverrides/);
+  // 付けられる部品が無ければ、型の宣言も出さない
+  assert.doesNotMatch(proposeShared(engine, [groups[1]], { themePrefix: "App" }).code, /declare module|ComponentsOverrides/);
+});

@@ -132,13 +132,20 @@ test("ESLintの指摘は、設定のlangで英語になり、無ければ日本�
 test("similar・upgrade-checkが英語になる（--lang enの位置を問わない）", () => {
   const dir = project();
   fs.writeFileSync(path.join(dir, "src", "Other.tsx"), SOURCE.replace("List", "Other"));
-  for (const args of [["similar", "src", "--lang", "en"], ["upgrade-check", "--lang", "en", "src"], ["similar", "src", "--propose", "--lang", "en"]]) {
+  for (const args of [["similar", "src", "--lang", "en"], ["upgrade-check", "--lang", "en", "src"], ["similar", "src", "--propose", "--lang", "en"], ["similar", "--propose", "--theme-prefix", "App", "src", "--lang", "en"]]) {
     const r = cli(dir, args);
     assert.equal(r.status, 0, `${args.join(" ")}: ${r.stderr}`);
     assert.doesNotMatch(r.stdout, JA, args.join(" "));
   }
   assert.match(cli(dir, ["upgrade-check", "src", "--lang", "en"]).stdout, /Elements \(Box\): 4 \(2 files\)/);
   assert.match(cli(dir, ["similar", "src", "--lang", "en"]).stdout, /2 places/);
+  // --theme-prefixの値の誤りと、--proposeの付け忘れ
+  for (const args of [["--propose", "--theme-prefix"], ["--propose", "--theme-prefix", "app"], ["--propose", "--theme-prefix", "MuiApp"], ["--theme-prefix", "App"]]) {
+    const r = cli(dir, ["similar", "src", ...args, "--lang", "en"]);
+    assert.equal(r.status, 2, args.join(" "));
+    assert.match(r.stderr, /--theme-prefix/);
+    assert.doesNotMatch(r.stderr, JA);
+  }
 });
 
 test("compare-storybookの使い方の誤りが英語になる", () => {

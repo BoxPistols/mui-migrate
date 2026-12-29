@@ -114,12 +114,29 @@ export function findSimilar(ts, root) {
 // MUIの部品のうち、共通の部品の名前にそのまま使うとimportとぶつかるもの
 const TAKEN = new Set(["Box", "Container", "Grid", "Stack", "Paper", "Card", "List", "ListItem", "Divider", "Link", "Typography", "Button", "Chip", "Avatar", "Badge", "Toolbar"]);
 
+// テーマのcomponentsに自分の部品のキーを書けるようにする型の宣言
+function themeTypes(names) {
+  return [
+    "declare module '@mui/material/styles' {",
+    "  interface ComponentNameToClassKey {",
+    ...names.map((n) => `    ${n}: 'root';`),
+    "  }",
+    "  interface Components<Theme = unknown> {",
+    ...names.map((n) => `    ${n}?: { styleOverrides?: ComponentsOverrides<Theme>['${n}'] };`),
+    "  }",
+    "}",
+    "",
+  ].join("\n");
+}
+
 /**
  * 候補の組から、共通の部品の案を作る。変換はengineに任せ（sxの変換と同じ書き方と名前になる）、
  * ファイルは書き換えない。返すのは、共通の場所に置くコードと、どの組がどの名前になったか
  */
+// themePrefix: 付けると、HTMLの要素から作る部品にnameとslotを付け、テーマのcomponents.<themePrefix><部品の名前>から変えられるようにする。
+// MUIの部品を包むものには付けない（テーマのstyleOverridesかvariantsへ移す候補。rules/theme-variants.md）
 // styledTargets: MUI以外の部品のうち、classNameを受け取ると確かめたものの名前。ここに無いMUI以外の部品の組は案にしない
-export function proposeShared(engine, groups, { styledTargets = [] } = {}) {
+export function proposeShared(engine, groups, { styledTargets = [], themePrefix = null } = {}) {
   const usable = groups.filter((g) => g.how === "sx" && (/^[a-z][a-z0-9]*$/.test(g.element) || g.source));
   // 名前 → importの行。HTMLの要素はMUIのBoxのcomponentで変換する
   const imports = new Map([["Box", { ref: "@mui/material#Box", line: 'import Box from "@mui/material/Box";' }]]);
@@ -168,8 +185,20 @@ export function proposeShared(engine, groups, { styledTargets = [] } = {}) {
   // 名前を変えるのは定義の行だけ（CSSの値の文字、たとえばfontFamilyの名前は変えない）
   for (const [from, to] of renames) defs = defs.replace(new RegExp(`^const ${from} = `, "m"), `const ${to} = `);
   if (!defs.trim()) return { code: "", items: [], skipped: groups };
+  const themed = [];
+  if (themePrefix) {
+    for (const it of items) {
+      const themeName = `${themePrefix}${it.name}`;
+      const next = defs.replace(new RegExp(`^(const ${it.name.replace(/[$]/g, "\\$")} = styled\\('[a-z][a-z0-9]*')\\)`, "m"), (_, head) => `${head}, { name: '${themeName}', slot: 'Root' })`);
+      if (next === defs) continue;
+      defs = next;
+      it.themeName = themeName;
+      themed.push(themeName);
+    }
+  }
   const escape = (n) => n.replace(/[$]/g, "\\$");
   const usedImports = [...imports].filter(([local]) => new RegExp(`(?<![\\w$])${escape(local)}(?![\\w$])`).test(defs)).map(([, i]) => i.line);
-  const code = [...usedImports, "import { styled } from '@mui/material/styles';", "", ...defs.split(/\n(?=const )/).map((d) => `export ${d.trim()}\n`)].join("\n");
+  const stylesImport = `import { styled${themed.length ? ", type ComponentsOverrides" : ""} } from '@mui/material/styles';`;
+  const code = [...usedImports, stylesImport, "", ...(themed.length ? [themeTypes(themed)] : []), ...defs.split(/\n(?=const )/).map((d) => `export ${d.trim()}\n`)].join("\n");
   return { code, items, skipped };
 }
