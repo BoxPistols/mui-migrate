@@ -89,7 +89,7 @@ npx github:BoxPistols/mui-migrate convert src/List.tsx   # 変換を差分で表
 ふだん使うときは、プロジェクトに入れます。CLIとESLintプラグインが1つのパッケージに入っています。
 
 ```bash
-npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.6.0/mui-migrate-0.6.0.tgz
+npm i -D https://github.com/BoxPistols/mui-migrate/releases/download/v0.7.0/mui-migrate-0.7.0.tgz
 npx mui-migrate init      # 設定のファイルを作り、ESLintとコミット前の検査に足す行を表示する
 npx mui-migrate --help
 ```
@@ -222,7 +222,7 @@ export default [
 ];
 ```
 
-ESLintのルールだけを使うときのために、プラグインだけのtarballもReleaseに付けています。`devDependencies`に`"eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.6.0/eslint-plugin-mui-migrate-0.6.0.tgz"`を足し、`eslint-plugin-mui-migrate`からimportします。
+ESLintのルールだけを使うときのために、プラグインだけのtarballもReleaseに付けています。`devDependencies`に`"eslint-plugin-mui-migrate": "https://github.com/BoxPistols/mui-migrate/releases/download/v0.7.0/eslint-plugin-mui-migrate-0.7.0.tgz"`を足し、`eslint-plugin-mui-migrate`からimportします。
 
 ```js
 // eslint.config.js
@@ -277,7 +277,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - uses: BoxPistols/mui-migrate/actions/check@v0.6.0
+      - uses: BoxPistols/mui-migrate/actions/check@v0.7.0
         with: { base: ${{ github.base_ref }} }
 ```
 
@@ -422,8 +422,8 @@ docs/             状態、対応の一覧、CLAUDE.md に足す数行
 1. `package.json`・`eslint-plugin/package.json`・`.claude-plugin/*.json`のバージョンをそろえ（そろっているかは`npm test`が検査します）、tagをpushしてリリースする。`mui-migrate`とESLintプラグインのtarballがReleaseに付きます
 
    ```bash
-   git tag v0.6.0
-   git push origin v0.6.0
+   git tag v0.7.0
+   git push origin v0.7.0
    ```
 
 2. 比較の画面とWebの変換ツールはNetlifyに手元から配置します。検査と測定の結果が手元にしか無いため、Netlify側ではビルドしません。`visual-test`で`npm run compare`と`npm run bench`を実行してから、次を実行します
