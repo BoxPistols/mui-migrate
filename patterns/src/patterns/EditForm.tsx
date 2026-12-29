@@ -58,7 +58,7 @@ export function EditForm({ status, values, errors, departments, onChange, onSubm
           <EditFormTextField multiline minRows={3} {...field('memo', `${values.memo.length} / ${MEMO_MAX}文字`)} error={over > 0 || !!errors.memo} helperText={[errors.memo, over > 0 && `${over}文字多いです`, `${values.memo.length} / ${MEMO_MAX}文字`].filter(Boolean).join('　')} />
         </Section>
         <Box sx={{ display: 'flex', flexDirection: { '@': 'column-reverse', '@720': 'row' }, justifyContent: 'flex-end', alignItems: { '@': 'stretch', '@720': 'center' }, gap: 1.5 }}>
-          <Typography variant="caption" color="textSecondary" sx={{ mr: { '@720': 'auto' }, textAlign: { '@': 'center', '@720': 'left' } }}>⌘ / Ctrl + Enter でも保存できます。Enterだけでは送信されません。</Typography>
+          <Typography variant="caption" color="textSecondary" sx={{ mr: { '@720': 'auto' }, textAlign: { '@': 'center', '@720': 'left' } }}>Cmd / Ctrl + Enter でも保存できます。Enterだけでは送信されません。</Typography>
           <Button onClick={onCancel} disabled={busy}>キャンセル</Button>
           <Button type="submit" variant="contained" disabled={busy || over > 0}>{busy ? '保存しています' : status === 'failed' ? 'もう一度保存する' : '保存する'}</Button>
         </Box>

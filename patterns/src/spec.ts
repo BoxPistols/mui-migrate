@@ -1,5 +1,5 @@
 // デザイナーとエンジニアの取り決め。画面の型ごとに「いつ出るか・何を見せるか・次に何ができるか」を1か所に書く。
-// Storybookの説明とFigmaの注記は、どちらもここから作る
+// Storybookの説明はここから作る。Figmaにはその画面がそのまま写る
 export type StateSpec = { key: string; label: string; when: string; show: string; next: string };
 export type PatternSpec = { id: string; title: string; use: string; states: StateSpec[] };
 

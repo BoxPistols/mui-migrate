@@ -3,19 +3,20 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "業務画面の型 × 状態 × 画面幅のStorybook。Figmaへも同じものを書き出す",
+  "description": "業務画面の型 × 状態 × 画面幅のStorybook。Figmaには同じものを写して表示する",
   "scripts": {
     "storybook": "storybook dev -p 6007",
     "build": "storybook build -o storybook-static --quiet",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check.mjs",
-    "build:plugin": "npm run build && node scripts/screens.mjs && node scripts/build-plugin.mjs",
-    "test": "node --test scripts/format.test.mjs scripts/serve.test.mjs && node scripts/test-plugin.mjs",
-    "capture": "npm run build && node scripts/capture.mjs"
+    "test": "node --test scripts/format.test.mjs scripts/serve.test.mjs scripts/test-plugin.mjs",
+    "capture": "npm run build && node scripts/capture.mjs",
+    "mirror": "npm run build && node scripts/mirror.mjs && node scripts/mirror-check.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
     "@fontsource/ibm-plex-sans-jp": "^6.0.0",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",

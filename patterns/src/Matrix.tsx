@@ -5,7 +5,7 @@ import { styled } from '@mui/material/styles';
 
 export const WIDTHS = [{ key: 'pc', label: 'PC 960', w: 960 }, { key: 'sp', label: 'スマホ 375', w: 375 }] as const;
 
-/** 1つの型について「状態 × 画面幅」を並べる。Figmaへの書き出しもこの画面から取る */
+/** 1つの型について「状態 × 画面幅」を並べる。Figmaの写しもこの画面から取る */
 export function Matrix({ spec, render, frameHeight }: { spec: PatternSpec; render: (key: string) => ReactNode; frameHeight?: number }) {
   return (
     <MatrixContainer>
@@ -55,7 +55,7 @@ const MatrixItemContainer = styled('div')(({ theme }) => ({
 
 const MatrixValue = styled(Typography, { shouldForwardProp: (p) => p !== 'code' })<{ code?: boolean }>({
   overflowWrap: 'anywhere',
-  variants: [{ props: { code: true }, style: { fontFamily: 'ui-monospace, monospace' } }],
+  variants: [{ props: { code: true }, style: { fontFamily: '"IBM Plex Mono", "IBM Plex Sans JP", monospace' } }],
 });
 
 // transform を付けて、position: fixed のダイアログを枠の中に収める
