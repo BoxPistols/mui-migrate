@@ -8,7 +8,7 @@ import { styled } from '@mui/material/styles';
 
 export type Metric = { label: string; unit: string; status: 'loading' | 'error' | 'success'; value: number | null; diff?: number; note?: string; href?: string };
 export type Series = { status: 'loading' | 'error' | 'success'; items: Item[] };
-export type DashboardProps = { period: string; metrics: Metric[]; series: Series; listHref?: string; onRetry?: (what: string) => void };
+export type DashboardProps = { period: string; metrics: Metric[]; series: Series; listHref?: string; onRetry?: (what: string) => void; onConfigure?: () => void };
 
 function MetricCard({ m, onRetry }: { m: Metric; onRetry?: () => void }) {
   let body: ReactNode;
@@ -22,7 +22,7 @@ function MetricCard({ m, onRetry }: { m: Metric; onRetry?: () => void }) {
   return <MetricCardPaper aria-busy={m.status === 'loading'}><MetricCardLabel variant="body2" noWrap title={m.label}>{m.href ? <Link href={m.href} color="inherit">{m.label}</Link> : m.label}</MetricCardLabel>{body}</MetricCardPaper>;
 }
 
-export function Dashboard({ period, metrics, series, listHref, onRetry }: DashboardProps) {
+export function Dashboard({ period, metrics, series, listHref, onRetry, onConfigure }: DashboardProps) {
   const items = topItems(series.items), max = Math.max(1, ...items.map((i) => i.value));
   return (
     <DashboardContainer>
@@ -33,7 +33,7 @@ export function Dashboard({ period, metrics, series, listHref, onRetry }: Dashbo
           <DashboardRow><Typography variant="h6" component="h2">部署別の利用回数</Typography>{series.status === 'success' && items.length > 0 && listHref && <DashboardLink href={listHref} variant="body2">一覧で見る</DashboardLink>}</DashboardRow>
           {series.status === 'loading' && Array.from({ length: 5 }, (_, i) => <Skeleton key={i} animation={false} height={28} width={`${90 - i * 14}%`} />)}
           {series.status === 'error' && <StateView compact tone="error" icon={<CloudOffIcon />} title="グラフを読み込めませんでした" body="上の指標は最新です。" action={<Button variant="outlined" size="small" onClick={() => onRetry?.('series')}>再読み込み</Button>} />}
-          {series.status === 'success' && items.length === 0 && <StateView compact icon={<BarChartIcon />} title="この期間の利用はありません" body="部署を設定したユーザーが利用すると、ここに回数が出ます。" action={<Button variant="outlined" size="small">集計の対象を設定する</Button>} />}
+          {series.status === 'success' && items.length === 0 && <StateView compact icon={<BarChartIcon />} title="この期間の利用はありません" body="部署を設定したユーザーが利用すると、ここに回数が出ます。" action={onConfigure && <Button variant="outlined" size="small" onClick={onConfigure}>集計の対象を設定する</Button>} />}
           {series.status === 'success' && items.length > 0 && (
             <DashboardList>
               {items.map((i) => (

@@ -6,7 +6,7 @@ import type { DeleteDialogProps } from './patterns/DeleteDialog';
 import type { DashboardProps, Metric } from './patterns/Dashboard';
 
 const u = (id: string, name: string | null, email: string, department: string | null, roles: string[], lastLogin: string | null): User => ({ id, name, email, department, roles, lastLogin });
-const users = [
+export const users = [
   u('1', '佐藤 花', 'hana.sato@example.com', '営業部', ['編集者'], '12/26'),
   u('2', '鈴木 蓮', 'ren.suzuki@example.com', '総務部', ['管理者', '編集者'], '12/25'),
   u('3', null, 'new.member@example.com', null, [], null),
@@ -45,7 +45,7 @@ const metrics: Metric[] = [
   { label: '処理件数', unit: '件', status: 'success', value: 8630, diff: 410, href: '#' }, { label: '未対応', unit: '件', status: 'success', value: 0, diff: 0, href: '#' },
 ];
 const items = [{ label: '営業部', value: 3120 }, { label: '開発部', value: 2480 }, { label: '総務部', value: 1310 }, { label: '経理部', value: 640 }];
-const db = (p: Partial<DashboardProps>): DashboardProps => ({ period: '2026年12月1日〜26日', metrics, series: { status: 'success', items }, listHref: '#', ...p });
+const db = (p: Partial<DashboardProps>): DashboardProps => ({ period: '2026年12月1日〜26日', metrics, series: { status: 'success', items }, listHref: '#', onConfigure: () => {}, ...p });
 export const dashboardStates: Record<string, DashboardProps> = {
   default: db({}), loading: db({ metrics: metrics.map((m, i) => (i === 0 ? m : { ...m, status: 'loading' })), series: { status: 'loading', items: [] } }),
   empty: db({ metrics: metrics.map((m) => ({ ...m, value: null, diff: undefined })), series: { status: 'success', items: [] } }),

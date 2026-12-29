@@ -63,7 +63,7 @@ async function sync(figma, T) {
 async function arrange(figma, SPECS, FONT) {
   // 並べ終わるまでは名前に「（作成中）」を付ける。途中で止まったときは、次の実行で残りも集めて並べ直す
   const PAGE = '画面の型 × 状態', WIP = PAGE + '（作成中）', LIGHT = 'palette / light';
-  let src = figma.currentPage; const r = { placed: 0, bound: 0, left: 0, note: '' };
+  let src = figma.currentPage; const r = { placed: 0, bound: 0, left: 0, kept: 0, note: '' };
   const re = new RegExp('^(' + SPECS.map((s) => s.id).join('|') + '|guide)/[^/]+/(pc|sp)$');
   const isScreen = (n) => n.type === 'FRAME' && re.test(n.name);
   const wip = figma.root.children.find((p) => p.name === WIP);
@@ -107,8 +107,8 @@ async function arrange(figma, SPECS, FONT) {
 
   const page = wip || figma.createPage(); page.name = WIP; page.setPluginData('src', src.id);
   const old = [...page.children].filter((n) => !isScreen(n));
-  const box = (dir, name, gap) => { const f = figma.createFrame(); f.name = name; f.layoutMode = dir; f.primaryAxisSizingMode = 'AUTO'; f.counterAxisSizingMode = 'AUTO'; f.itemSpacing = gap; f.fills = []; f.clipsContent = false; return f; };
-  const text = (p, s, size, color, bold, width) => { const t = figma.createText(); t.fontName = { family: FONT, style: bold ? 'SemiBold' : 'Regular' }; t.fontSize = size; t.lineHeight = { unit: 'PERCENT', value: 155 }; t.characters = s; t.fills = P(color); p.appendChild(t); if (width) { t.textAutoResize = 'HEIGHT'; t.resize(width, t.height); } return t; };
+  const box = (dir, name, gap) => { const f = figma.createFrame(); f.name = name; f.setPluginData('made', '1'); f.layoutMode = dir; f.primaryAxisSizingMode = 'AUTO'; f.counterAxisSizingMode = 'AUTO'; f.itemSpacing = gap; f.fills = []; f.clipsContent = false; return f; };
+  const text = (p, s, size, color, bold, width) => { const t = figma.createText(); t.setPluginData('made', '1'); t.fontName = { family: FONT, style: bold ? 'SemiBold' : 'Regular' }; t.fontSize = size; t.lineHeight = { unit: 'PERCENT', value: 155 }; t.characters = s; t.fills = P(color); p.appendChild(t); if (width) { t.textAutoResize = 'HEIGHT'; t.resize(width, t.height); } return t; };
   const root = box('VERTICAL', PAGE, 80); page.appendChild(root); root.fills = P('background/paper');
   root.paddingLeft = root.paddingRight = root.paddingTop = root.paddingBottom = 64;
   const head = box('VERTICAL', 'はじめに', 8); root.appendChild(head);
@@ -128,8 +128,12 @@ async function arrange(figma, SPECS, FONT) {
       for (const w of ['pc', 'sp']) { const f = frames[s.id + '/' + st.key + '/' + w]; if (f) { row.appendChild(f); r.placed++; } }
     }
   }
-  // 前回の途中で作った入れ物だけを消す。画面が残っている物は消さない
-  for (const n of old) if (n.name === PAGE && !n.findAll(isScreen).length) n.remove();
+  // 前回の途中で作った入れ物だけを消す。人が足した物が中にあれば消さず、新しい一覧をその右に置く
+  const made = (n) => n.getPluginData('made') === '1';
+  for (const n of old) {
+    if (made(n) && n.findAll((c) => !made(c)).length === 0) n.remove();
+    else { if (made(n)) r.kept++; root.x = Math.max(root.x, n.x + n.width + 80); }
+  }
   page.name = PAGE;
   await figma.setCurrentPageAsync(page); figma.viewport.scrollAndZoomIntoView([root]);
   return r;
@@ -145,6 +149,6 @@ async function main() {
   if (figma.currentPage.id !== start.id) await figma.setCurrentPageAsync(start);
   const a = await arrange(figma, SPECS, TOKENS.font);
   console.log(s, a);
-  return 'テーマ: 作成 ' + s.created.length + ' / 更新 ' + s.updated.length + ' / 変更なし ' + s.unchanged + (s.skipped.length ? ' / 飛ばした ' + s.skipped.length + '：' + s.skipped.join('、') : '') + '。画面: ' + (a.note || a.placed + '枚を並べ、色 ' + a.bound + 'か所を変数につなぎました' + (a.left ? '。同じ名前の古い画面 ' + a.left + '枚は元の場所に残しました' : ''));
+  return 'テーマ: 作成 ' + s.created.length + ' / 更新 ' + s.updated.length + ' / 変更なし ' + s.unchanged + (s.skipped.length ? ' / 飛ばした ' + s.skipped.length + '：' + s.skipped.join('、') : '') + '。画面: ' + (a.note || a.placed + '枚を並べ、色 ' + a.bound + 'か所を変数につなぎました' + (a.left ? '。同じ名前の古い画面 ' + a.left + '枚は元の場所に残しました' : '') + (a.kept ? '。前回の途中の入れ物に手で足した物があるので、消さずに左に残しました' : ''));
 }
 main().then((m) => figma.closePlugin(m), (e) => figma.closePlugin('失敗: ' + e.message));
