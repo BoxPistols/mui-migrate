@@ -1,6 +1,6 @@
 // 状態の一覧を開き、枠ごとに「四角・文字・アイコン」の位置と見た目を読み取って figma-plugin/screens.json に書く。
 // プラグインはこれをもとに画面を描くので、外部の変換サービスも呼び出し回数の枠もいらない
-import { serve, launch, open, floatingLabels, tooLarge } from './serve.mjs'; import { writeFile } from 'node:fs/promises';
+import { serve, launch, open, floatingLabels, tooLarge } from './serve.mjs'; import { writeFile } from 'node:fs/promises'; import { pathToFileURL } from 'node:url';
 
 // ページの中で動かす。1つの枠を { n:名前, x,y,w,h, f:面の色, s:線, r:角丸, e:影, c:子 } / { t:文字 … } / { g:svg … } の入れ子にする
 export const readFrame = (root) => {
@@ -69,7 +69,7 @@ export async function readScreens(page, url) {
   return all;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const srv = await serve(), b = await launch(), page = await b.newPage({ viewport: { width: 1760, height: 1000 } });
   const all = await readScreens(page, srv.url); await b.close(); srv.close();
   await writeFile('figma-plugin/screens.json', `[\n${all.map((s) => JSON.stringify(s)).join(',\n')}\n]\n`); console.log(`${all.length}枚の画面を読み取りました`);
