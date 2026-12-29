@@ -1,5 +1,5 @@
-// 全ストーリーを4つの幅 × ライト/ダークで開き、はみ出し・枠の外の上に固定されていないラベル・12px未満の文字・コンソールのエラー・アクセシビリティの違反（axe）を探す
-import { serve, launch, open, floatingLabels } from './serve.mjs'; import { readFile } from 'node:fs/promises'; import { createRequire } from 'node:module';
+// 全ストーリーを4つの幅 × ライト/ダークで開き、はみ出し・枠の外の上に固定されていないラベル・大きすぎる部品・12px未満の文字・コンソールのエラー・アクセシビリティの違反（axe）を探す
+import { serve, launch, open, floatingLabels, tooLarge } from './serve.mjs'; import { readFile } from 'node:fs/promises'; import { createRequire } from 'node:module';
 const { entries } = JSON.parse(await readFile('storybook-static/index.json', 'utf8'));
 const ids = Object.values(entries).filter((e) => e.type === 'story' && !e.id.endsWith('matrix')).map((e) => e.id);
 if (!ids.length) { console.error('検査するストーリーがありません。先に npm run build を実行してください'); process.exit(1); }
@@ -14,6 +14,7 @@ const checkAll = async (w, scheme) => {
       for (const e of document.querySelectorAll('.MuiChip-root,button,a,input')) { const p = e.closest('td,.MuiPaper-root'); if (!p || (e.tagName === 'A' && getComputedStyle(e.parentElement).textOverflow === 'ellipsis')) continue; const r = e.getBoundingClientRect(), q = p.getBoundingClientRect(); if (r.width && r.right > q.right + 1) o.push(['枠で切れている', e.textContent.slice(0, 20)]); }
       return o; })) bad.push([id, w, scheme, ...x]);
     for (const x of await page.evaluate(floatingLabels)) bad.push([id, w, scheme, '動くラベル', x]);
+    for (const x of new Set(await page.evaluate(tooLarge))) bad.push([id, w, scheme, '大きすぎる部品', x]);
     // 操作できない欄の薄い文字は、WCAGの対象外なので除く
     await page.addScriptTag({ path: axePath });
     for (const x of await page.evaluate(async () => (await axe.run({ include: [document.querySelector('.MuiDialog-root') ? '.MuiDialog-root' : '#storybook-root'], exclude: ['.Mui-disabled'] }, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'], rules: { region: { enabled: false } } })).violations.map((v) => [v.id, v.nodes[0].html.slice(0, 80)]))) bad.push([id, w, scheme, ...x]); }

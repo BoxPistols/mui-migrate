@@ -22,7 +22,7 @@ function Roles({ roles }: { roles: string[] }) {
   if (roles.length === 0) return <Unset />;
   return (
     <RolesStack direction="row" spacing={0.5} useFlexGap>
-      {roles.slice(0, 2).map((r) => <Chip key={r} label={r} size="small" title={r} style={{ minWidth: 0, flexShrink: r.length > 4 ? 1 : 0 }} />)}
+      {roles.slice(0, 2).map((r) => <RoleChip key={r} label={r} size="small" title={r} style={{ minWidth: 0, flexShrink: r.length > 4 ? 1 : 0 }} />)}
       {roles.length > 2 && <RolesChip label={`+${roles.length - 2}`} size="small" variant="outlined" title={roles.slice(2).join('、')} />}
     </RolesStack>
   );
@@ -36,7 +36,7 @@ export function UserList({ status, users, total, query, from = 1, onQueryChange,
   const rows = status === 'success' && users.length > 0;
   return (
     <UserListContainer>
-      <Box sx={{ p: { '@': 2, '@900': 3 }, display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
         <UserListRow>
           <UserListTypographyContainer>
             <Typography variant="h5" component="h1">ユーザー</Typography>
@@ -45,7 +45,7 @@ export function UserList({ status, users, total, query, from = 1, onQueryChange,
           {!neverUsed && <UserListButton variant="contained" startIcon={<AddIcon />} onClick={onAdd}>追加</UserListButton>}
         </UserListRow>
         {!neverUsed && (
-          <TextField size="small" label="名前またはメールで検索" value={query} onChange={(e) => onQueryChange?.(e.target.value)} sx={{ width: { '@': '100%', '@900': 360 } }}
+          <TextField label="名前またはメールで検索" value={query} onChange={(e) => onQueryChange?.(e.target.value)} sx={{ width: { '@': '100%', '@900': 360 } }}
             slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon fontSize="small" /></InputAdornment> } }} />
         )}
         {rows && total > 1000 && <Typography variant="body2" color="textSecondary">{n(total)}人います。検索で絞り込むと探しやすくなります。</Typography>}
@@ -101,7 +101,13 @@ const RolesStack = styled(Stack)({
   minWidth: 0,
 });
 
-const RolesChip = styled(Chip)({
+// 表の行を高くしないよう、役割の札は22pxにする
+const RoleChip = styled(Chip)({
+  '&&': { height: 22, fontSize: '0.75rem' },
+  '&& .MuiChip-label': { paddingLeft: 6, paddingRight: 6 },
+});
+
+const RolesChip = styled(RoleChip)({
   flexShrink: 0,
 });
 

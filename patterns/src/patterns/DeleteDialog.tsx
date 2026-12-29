@@ -54,7 +54,11 @@ const DeleteDialogListItem = styled(ListItem)(({ theme }) => ({
 }));
 
 const DeleteDialogActions = styled(DialogActions)(({ theme }) => ({
-  paddingLeft: theme.spacing(3),
-  paddingRight: theme.spacing(3),
-  paddingBottom: theme.spacing(2.5),
+  paddingLeft: theme.spacing(2),
+  paddingRight: theme.spacing(2),
+  paddingBottom: theme.spacing(2),
+  // 狭い画面で入りきらないときは、文字ではなくボタンごと折り返す
+  flexWrap: 'wrap',
+  gap: theme.spacing(1),
+  '& > .MuiButton-root': { whiteSpace: 'nowrap', marginLeft: 0 },
 }));

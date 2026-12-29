@@ -26,10 +26,10 @@ export function Dashboard({ period, metrics, series, listHref, onRetry, onConfig
   const items = topItems(series.items), max = Math.max(1, ...items.map((i) => i.value));
   return (
     <DashboardContainer>
-      <Box sx={{ p: { '@': 2, '@720': 3 }, display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
         <Box><Typography variant="h5" component="h1">利用状況</Typography><Typography variant="body2" color="textSecondary">{period}</Typography></Box>
         <Box sx={{ display: 'grid', gap: 1.5, gridTemplateColumns: { '@': 'repeat(2, minmax(0,1fr))', '@720': 'repeat(4, minmax(0,1fr))' } }}>{metrics.map((m) => <MetricCard key={m.label} m={m} onRetry={() => onRetry?.(m.label)} />)}</Box>
-        <Paper sx={{ p: { '@': 2, '@720': 3 } }}>
+        <Paper sx={{ p: 2 }}>
           <DashboardRow><Typography variant="h6" component="h2">部署別の利用回数</Typography>{series.status === 'success' && items.length > 0 && listHref && <DashboardLink href={listHref} variant="body2">一覧で見る</DashboardLink>}</DashboardRow>
           {series.status === 'loading' && Array.from({ length: 5 }, (_, i) => <Skeleton key={i} animation={false} height={28} width={`${90 - i * 14}%`} />)}
           {series.status === 'error' && <StateView compact tone="error" icon={<CloudOffIcon />} title="グラフを読み込めませんでした" body="上の指標は最新です。" action={<Button variant="outlined" size="small" onClick={() => onRetry?.('series')}>再読み込み</Button>} />}
@@ -55,7 +55,7 @@ const MetricCardText = styled(Typography)({
 });
 
 const MetricCardButton = styled(Button)(({ theme }) => ({
-  marginLeft: theme.spacing(-0.75),
+  marginLeft: theme.spacing(-1.5),
   marginTop: theme.spacing(0.5),
 }));
 
@@ -65,7 +65,7 @@ const MetricCardUnit = styled(Typography)(({ theme }) => ({
 
 const MetricCardPaper = styled(Paper)(({ theme }) => ({
   padding: theme.spacing(2),
-  minHeight: 116,
+  minHeight: 76,
   minWidth: 0,
 }));
 
@@ -84,7 +84,7 @@ const DashboardRow = styled('div')(({ theme }) => ({
   justifyContent: 'space-between',
   alignItems: 'baseline',
   gap: theme.spacing(2),
-  marginBottom: theme.spacing(2),
+  marginBottom: theme.spacing(1),
 }));
 
 const DashboardLink = styled(Link)({
