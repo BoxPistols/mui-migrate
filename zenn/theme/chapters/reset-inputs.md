@@ -54,8 +54,8 @@ InputLabelは`position: absolute`で枠に重ねて置かれるので、ラベ�
 
 ### 失うもの
 
-- 1欄あたりの高さが25px増える（`standard`は、枠の上に取っていた16pxが無くなるので9px）。14pxの文字の1行（21px）と、ラベルの下の余白（4px）のぶんです。既定の56pxの欄は81pxに、`size="small"`の40pxの欄は65pxになります。「MUIリセット：大きさを詰める」の設定で`small`にしても、既定の56pxより9px高くなります
-- ラベルが枠の中にあって場所を取らない、という既定の形の利点が無くなる。縦に欄を並べたフォームは、欄の数に25pxを掛けたぶんだけ長くなります
+- 1欄あたりの高さが25px増える（ラベルのぶんの余白が入力欄の側から無くなるので、`filled`の`small`は17px、`standard`は9px）。14pxの文字の1行（21px）と、ラベルの下の余白（4px）のぶんです。既定の56pxの欄は81pxに、`size="small"`の40pxの欄は65pxになります。「MUIリセット：大きさを詰める」の設定で`small`にしても、既定の56pxより9px高くなります
+- ラベルが枠の中にあって場所を取らない、という既定の形の利点が無くなる。縦に欄を並べたフォームは、欄の数に、この高さを掛けたぶんだけ長くなります
 - Material Designの見た目から外れる。公式の「Text Field」のページは、もとの仕様としてMaterial Design 2のテキストフィールド（https://m2.material.io/components/text-fields ）を挙げています。その仕様に沿うことが求められる画面には向きません
 - ラベルのある欄と、ラベルの無い欄やボタンを横に並べたとき、枠の上がそろわなくなる。既定の形では枠の上がそろうので、横に並べている画面は配置の直しが要ります
 - テーマの設定が、InputLabelが自分のスタイルに書いている`position`、`transform`、`maxWidth`、`pointerEvents`を打ち消している。部品の中のスタイルに合わせた上書きなので、MUIのバージョンを上げてInputLabelのスタイルが変わったときは、見直しが要ることがあります
@@ -123,7 +123,7 @@ InputLabelのスタイルの上書き（`styleOverrides`）は、InputLabelが`v
 
 ### 画面のコードからshrinkを消す
 
-`MuiTextField`の`slotProps`ではなく`MuiInputLabel`の`defaultProps`に`shrink`を書くのは、TextFieldが`slotProps.inputLabel.shrink`の値をOutlinedInputの`notched`に渡すためです。TextFieldに`shrink: true`を渡すと、`notched`も`true`になり、枠に切れ目が開きます。
+`MuiTextField`の`slotProps`ではなく`MuiInputLabel`の`defaultProps`に`shrink`を書くのは、TextFieldが`slotProps.inputLabel.shrink`の値をOutlinedInputの`notched`に渡すためです。TextFieldに`shrink: true`を渡すと、`notched`も`true`になります。このテーマの設定では`legend`を消しているので切れ目は見えませんが、`InputLabel`を自分で組んだ欄には`TextField`の設定が届きません。
 
 画面のコードで1つのTextFieldに`slotProps={{ inputLabel: { shrink: true } }}`や`shrink: false`を書いたところも、テーマの設定のとおり、ラベルは枠の外の上に出て、枠に切れ目はできません。重なりを避けるために書いた`shrink`は要らなくなるので、画面のコードから消してください。`shrink: false`が残っていると、空の欄の`placeholder`が見えません。
 
@@ -250,7 +250,7 @@ const theme = createTheme({
 - 空の欄、値の入った欄、フォーカスした欄で、ラベルの場所が同じか
 - FormControlとSelectで組んだ欄、Autocomplete、日付などのほかのライブラリーの入力欄で、ラベルが同じ場所に来るか
 - ラベルのある欄と、ラベルの無い欄やボタンを横に並べたところで、枠の上がずれていないか
-- 欄が25pxずつ高くなったぶん、ダイアログやパネルの中のフォームがはみ出していないか
+- 欄が高くなったぶん、ダイアログやパネルの中のフォームがはみ出していないか
 - 欄の幅より長いラベルが、途中で切れていないか。InputLabelは文字を折り返さず、入りきらないぶんを「…」で省く。これは既定のままの動き
 - 画面のコードに`shrink: false`が残っていないか。残っている欄は、空のとき`placeholder`が見えない
 - 1つの画面に、`variant`の違う入力欄が混ざっていないか

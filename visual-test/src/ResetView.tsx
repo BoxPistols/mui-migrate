@@ -345,7 +345,9 @@ export function ResetView({ step, mode }: { step?: string; mode: Mode }) {
                 <div key={id} className="reset-code-part">
                   <p className="reset-code-note">
                     <code>mui-migrate modernize --recipes {id}</code>
-                    {t('が出すファイルです（MUI v9.6.0のプロジェクトでの出力）。', ' prints this file (output for a project on MUI v9.6.0).')}
+                    {id === 'label'
+                      ? t('が出すファイルです（MUI v9.6.0のプロジェクトでの出力）。', ' prints this file (output for a project on MUI v9.6.0).')
+                      : t('が足す設定です（MUI v9.6.0のプロジェクトでの出力）。実際のファイルには、labelの設定も必ず入ります。', ' adds these settings (output for a project on MUI v9.6.0). The actual file always includes the label settings too.')}
                   </p>
                   <Code code={resetSources.recipes[id]} />
                 </div>

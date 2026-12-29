@@ -42,7 +42,7 @@ MUIリセットは、既定の見た目が持っている性質の一部を手�
 
 | 直すこと | 得るもの | 失うもの |
 | --- | --- | --- |
-| `label`：ラベルを枠の外の上に置く | ラベルが動かず、いつも14pxで読める。placeholderがいつも見える | 入力欄1つにつき高さ25px（`standard`は9px）。Material Designの入力欄の見た目 |
+| `label`：ラベルを枠の外の上に置く | ラベルが動かず、いつも14pxで読める。placeholderがいつも見える | 入力欄1つにつき高さ25px（`filled`の`small`は17px、`standard`は9px）。Material Designの入力欄の見た目 |
 | `flat`：影を輪郭に替える | 面の境目が1pxの輪郭で見える。ダークでPaperの地が`background.paper`の色のままになる | 影の濃さで面の高さを見分けること。ダークで段ごとに地が明るくなること。Buttonの影の変化。Cardの`raised`は効かなくなる |
 | `corners`：角をそろえる | Chipの角が`shape.borderRadius`に従い、Buttonや入力欄とそろう | Chipの丸い形。形でButtonと見分けていた画面では、色や枠で見分ける |
 | `compact`：大きさを詰める | 行と欄が小さくなる（Tableの行は53pxから33px、TextFieldは56pxから40px） | 指で押しやすい大きさ。Button、MenuItem、Listの文字が1〜2px小さくなる |

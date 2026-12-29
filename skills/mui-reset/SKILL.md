@@ -60,9 +60,9 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/mui-reset/scripts/survey.mjs" <プロジェ�
 レシピの設定は、道具が1つのファイルに書き出す。選ばれたレシピが増えるたびに、同じファイルを作り直す。
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/cli/mui-migrate.mjs" modernize --recipes ripple --out src/theme/mui-reset.ts
-# 2つめ以降は、選ばれたものを全部並べて作り直す
-node "${CLAUDE_PLUGIN_ROOT}/cli/mui-migrate.mjs" modernize --recipes ripple,motion --out src/theme/mui-reset.ts --force
+node "${CLAUDE_PLUGIN_ROOT}/cli/mui-migrate.mjs" modernize --recipes label --out src/theme/mui-reset.ts
+# 2つめ以降は、選ばれたものを全部並べて作り直す（labelは書かなくても入る）
+node "${CLAUDE_PLUGIN_ROOT}/cli/mui-migrate.mjs" modernize --recipes label,ripple --out src/theme/mui-reset.ts --force
 ```
 
 置く場所は、プロジェクトのテーマのファイルの隣。道具は、入っている`@mui/material`のバージョンを読んで、使える書き方を選ぶ（フォーカスの輪郭はv9.4以降ならテーマの`focusVisible`、それより前はCSS。動きを減らす設定はv9.1以降だけ）。
@@ -132,7 +132,7 @@ const projectWins: Options = {
 
 | 順 | レシピ | 寸法 | 得るもの | 失うもの | 入れる前に見ること |
 |---|---|---|---|---|---|
-| 1 | label（必ず入れる） | 大きい | ラベルが動かず、いつも14pxで読める。placeholderがいつも見える。`filled`と`standard`の欄でも同じ | 入力欄1つにつき高さ25px（`standard`は9px） | 日付の入力などほかのライブラリーの欄、ラベルの無い欄との並び、高さを固定したダイアログ |
+| 1 | label（必ず入れる） | 大きい | ラベルが動かず、いつも14pxで読める。placeholderがいつも見える。`filled`と`standard`の欄でも同じ | 入力欄1つにつき高さ25px（`filled`の`small`は17px、`standard`は9px） | 日付の入力などほかのライブラリーの欄、ラベルの無い欄との並び、高さを固定したダイアログ |
 | 2 | ripple | 変わらない | 押すたびの波紋が無くなる。キーボードのフォーカスが輪郭で見える | 押した場所と、押せたことを示す動き | 独自のフォーカスの表示がすでにあるか（二重になる） |
 | 3 | motion | 変わらない | 開閉の待ち時間が短くなる（Dialogが開く動きは225msから150ms） | 動きが見える時間。SnackbarとDrawerの出入りも短くなる | 動きの長さに合わせた`setTimeout`やテストの待ち時間 |
 | 4 | corners | 変わらない | Chipの角がButtonや入力欄とそろう | Chipの丸い形 | Chipを形でButtonと見分けている画面 |
