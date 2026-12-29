@@ -3,12 +3,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { withLabel } from "../modernize.mjs";
 import { DEFAULTS, RECIPES, RECIPE_IDS, buildOptions, merge, resolve, themeArgs, toSource } from "../../modern/recipes.mjs";
 
 const ts = createRequire(import.meta.url)("typescript");
 
 test("レシピは9つで、どれも題と不満と設定を持つ", () => {
-  assert.deepEqual(RECIPE_IDS, ["flat", "ripple", "compact", "corners", "text", "spacing", "label", "motion", "color"]);
+  assert.deepEqual(RECIPE_IDS, ["label", "flat", "ripple", "compact", "corners", "text", "spacing", "motion", "color"]);
   for (const recipe of RECIPES) {
     assert.ok(recipe.title && recipe.complaint, recipe.id);
     const options = recipe.build(resolve());
@@ -18,8 +19,12 @@ test("レシピは9つで、どれも題と不満と設定を持つ", () => {
 
 test("labelのレシピは、ラベルを枠の外の上に置き、枠の切れ目を作らない", () => {
   const { components } = buildOptions({ recipes: ["label"] });
-  assert.deepEqual(components.MuiInputLabel.defaultProps, { shrink: true });
+  assert.deepEqual(components.MuiInputLabel.defaultProps, { shrink: true, disableAnimation: true });
   assert.deepEqual(components.MuiOutlinedInput.defaultProps, { notched: false });
+  // 画面のコードがnotchedを渡しても切れ目ができず、filledとstandardにもラベルのぶんの余白が残らない
+  assert.deepEqual(components.MuiOutlinedInput.styleOverrides.notchedOutline, { top: 0, "& legend": { display: "none" } });
+  assert.deepEqual(components.MuiFilledInput.defaultProps, { hiddenLabel: true });
+  assert.deepEqual(components.MuiInput.styleOverrides.root, { "label + &, .MuiInputLabel-root + &": { marginTop: 0 } });
   // スタイルはテーマを受け取る関数。本の章に書いた値と同じであること
   const theme = { typography: { pxToRem: (px) => `${px / 16}rem` } };
   assert.deepEqual(components.MuiInputLabel.styleOverrides.root({ theme }), {
@@ -32,6 +37,12 @@ test("labelのレシピは、ラベルを枠の外の上に置き、枠の切れ
     lineHeight: 1.5,
   });
   assert.deepEqual(components.MuiFormHelperText.styleOverrides.contained, { marginLeft: 0, marginRight: 0 });
+});
+
+test("CLIは、--recipesに書かれていなくてもlabelを必ず入れる", () => {
+  assert.equal(withLabel(undefined), undefined);
+  assert.deepEqual(withLabel("flat, compact"), ["label", "flat", "compact"]);
+  assert.deepEqual(withLabel("flat,label"), ["label", "flat"]);
 });
 
 test("レシピを重ねても、先に入れたレシピの設定が残る", () => {

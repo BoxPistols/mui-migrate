@@ -17,10 +17,10 @@ function project(files) {
 
 const byId = (result, id) => result.recipes.find((r) => r.id === id);
 
-test("レシピは9つで、寸法の変わらないものから並ぶ", () => {
-  assert.deepEqual(RECIPES.map((r) => r.id), ["ripple", "motion", "corners", "color", "flat", "text", "spacing", "compact", "label"]);
+test("レシピは9つで、labelを最初に、残りは寸法の変わらないものから並ぶ", () => {
+  assert.deepEqual(RECIPES.map((r) => r.id), ["label", "ripple", "motion", "corners", "color", "flat", "text", "spacing", "compact"]);
   const order = { none: 0, small: 1, large: 2 };
-  const ranks = RECIPES.map((r) => order[r.layout]);
+  const ranks = RECIPES.slice(1).map((r) => order[r.layout]);
   assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b));
   assert.equal(RECIPES.at(-1).layout, "large");
 });
@@ -70,7 +70,7 @@ test("画面のコードに書いた値と、崩れやすい書き方を挙げ�
       "import { Paper, TextField, Button } from '@mui/material';",
       "export const Form = () => (",
       "  <Paper elevation={3} sx={{ '& .MuiInputLabel-root': { color: 'red' } }}>",
-      "    <TextField variant=\"filled\" label=\"Name\" />",
+      "    <TextField slotProps={{ inputLabel: { shrink: false } }} label=\"Name\" />",
       "    <Button size=\"large\">Save</Button>",
       "  </Paper>",
       ");",

@@ -26,7 +26,7 @@ const theme = createTheme({
     MuiButton: { defaultProps: { disableElevation: true, size: 'small' } },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiInputLabel: {
-      defaultProps: { shrink: true },
+      defaultProps: { shrink: true, disableAnimation: true },
       styleOverrides: {
         root: ({ theme }) => ({
           position: 'relative',
@@ -39,7 +39,12 @@ const theme = createTheme({
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { notchedOutline: { top: 0, '& legend': { display: 'none' } } },
+    },
+    MuiFilledInput: { defaultProps: { hiddenLabel: true } },
+    MuiInput: { styleOverrides: { root: { 'label + &, .MuiInputLabel-root + &': { marginTop: 0 } } } },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 });
@@ -92,7 +97,7 @@ const ROWS = [
   {
     code: '<TextField>',
     left: <TextField label="Title" defaultValue="Write report" />,
-    // 画面のコードに書いたvariantとsizeは残る。labelのレシピはoutlinedが前提なので、filledの入力欄の中にラベルのぶんの余白も残る
+    // 画面のコードに書いたvariantとsizeは残る。labelのレシピはfilledにも効くので、ラベルは枠の外の上に出て、入力欄の中のラベルのぶんの余白は無くなる
     right: <TextField label="Title" defaultValue="Write report" variant="filled" size="medium" />,
     rightCode: 'variant="filled" size="medium"',
   },

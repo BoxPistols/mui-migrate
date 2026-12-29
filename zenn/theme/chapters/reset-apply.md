@@ -340,7 +340,7 @@ const theme = createModernTheme({ palette: { primary: { main: '#00695c' } } });
 
 | オプション | 中身 |
 | --- | --- |
-| `--recipes flat,compact` | 入れるレシピをコンマで区切って選ぶ。付けなければ全部。1つずつ入れるときは、ここで足していく |
+| `--recipes flat,compact` | 入れるレシピをコンマで区切って選ぶ。付けなければ全部。`label`は、書かなくても必ず入る。1つずつ入れるときは、ここで足していく |
 | `--density props` または `enhance` | `compact`のやり方。`props`（既定）は`defaultProps`で`small`にする。`enhance`は`unstable_enhanceDensity`で包む（v9.6以降。それより前のバージョンが入っていると止まる） |
 | `--touch-target 32` | `enhance`のときの`touchTarget` |
 | `--radius 6` | `shape.borderRadius`。付けなければテーマの値のまま |
@@ -361,7 +361,7 @@ npx github:BoxPistols/mui-migrate modernize --recipes flat,corners,compact --out
 テーマで直せないもの（画面のコードに書いた値、MUIの部品でない要素、固定の寸法）は、次の見本のように残ります。左はテーマだけに任せたもの、右は画面のコードに値を書いたものです。
 
 - Buttonは、書いた`size="medium"`と`disableElevation={false}`のとおり、高さが36.5pxになり、`shadows`の2段の影が付く
-- TextFieldは、書いた`variant="filled"`と`size="medium"`のまま残る。ラベルは枠の外の上に出るが、`filled`の入力欄の中にラベルのぶんの余白が残る
+- TextFieldは、書いた`variant="filled"`と`size="medium"`のまま残る。ラベルは、`filled`のままでも枠の外の上に出る
 - Paperの`elevation={3}`は新しい`shadows`の3段を読むので、輪郭の影になる。右下は直す前の書き方の例で、`sx`に文字で書いた影は、テーマの`shadows`を変えても変わらない
 
 {{demo reset-apply/PropsWin}}

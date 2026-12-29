@@ -1,0 +1,38 @@
+{
+  "name": "ui-patterns",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "業務画面の型 × 状態 × 画面幅のStorybook。Figmaへも同じものを書き出す",
+  "scripts": {
+    "storybook": "storybook dev -p 6007",
+    "build": "storybook build -o storybook-static --quiet",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check.mjs",
+    "export:figma": "npm run build && node scripts/export-html.mjs",
+    "build:plugin": "node scripts/build-plugin.mjs",
+    "test": "node --test scripts/format.test.mjs scripts/serve.test.mjs && node scripts/test-plugin.mjs",
+    "capture": "npm run build && node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource/ibm-plex-sans-jp": "^6.0.0",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "storybook": "^11.0.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

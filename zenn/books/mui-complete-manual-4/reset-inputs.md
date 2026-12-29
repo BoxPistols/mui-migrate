@@ -126,13 +126,11 @@ export default function FloatingLabel() {
 
 ### 失うもの
 
-- 1欄あたりの高さが25px増える。14pxの文字の1行（21px）と、ラベルの下の余白（4px）のぶんです。既定の56pxの欄は81pxに、`size="small"`の40pxの欄は65pxになります。「MUIリセット：大きさを詰める」の設定で`small`にしても、既定の56pxより9px高くなります
-- ラベルが枠の中にあって場所を取らない、という既定の形の利点が無くなる。縦に欄を並べたフォームは、欄の数に25pxを掛けたぶんだけ長くなります
+- 1欄あたりの高さが25px増える（ラベルのぶんの余白が入力欄の側から無くなるので、`filled`の`small`は17px、`standard`は9px）。14pxの文字の1行（21px）と、ラベルの下の余白（4px）のぶんです。既定の56pxの欄は81pxに、`size="small"`の40pxの欄は65pxになります。「MUIリセット：大きさを詰める」の設定で`small`にしても、既定の56pxより9px高くなります
+- ラベルが枠の中にあって場所を取らない、という既定の形の利点が無くなる。縦に欄を並べたフォームは、欄の数に、この高さを掛けたぶんだけ長くなります
 - Material Designの見た目から外れる。公式の「Text Field」のページは、もとの仕様としてMaterial Design 2のテキストフィールド（https://m2.material.io/components/text-fields ）を挙げています。その仕様に沿うことが求められる画面には向きません
-- `variant="filled"`と`variant="standard"`が使えなくなる。この2つは、ラベルのぶんの余白を入力欄の側にも持っているためです（下の「variantをそろえる」）
 - ラベルのある欄と、ラベルの無い欄やボタンを横に並べたとき、枠の上がそろわなくなる。既定の形では枠の上がそろうので、横に並べている画面は配置の直しが要ります
 - テーマの設定が、InputLabelが自分のスタイルに書いている`position`、`transform`、`maxWidth`、`pointerEvents`を打ち消している。部品の中のスタイルに合わせた上書きなので、MUIのバージョンを上げてInputLabelのスタイルが変わったときは、見直しが要ることがあります
-- 画面のコードに`shrink`を書いた欄と、`displayEmpty`を付けたSelectは、そのままでは枠に切れ目が開く。画面のコードの直しが要ります（下の「テーマで直す」と「SelectとAutocomplete」）
 
 ## テーマで直す（labelのレシピ）
 
@@ -146,7 +144,7 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   components: {
     MuiInputLabel: {
-      defaultProps: { shrink: true },
+      defaultProps: { shrink: true, disableAnimation: true },
       styleOverrides: {
         root: ({ theme }) => ({
           position: 'relative',
@@ -159,7 +157,12 @@ const theme = createTheme({
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { notchedOutline: { top: 0, '& legend': { display: 'none' } } },
+    },
+    MuiFilledInput: { defaultProps: { hiddenLabel: true } },
+    MuiInput: { styleOverrides: { root: { 'label + &, .MuiInputLabel-root + &': { marginTop: 0 } } } },
     MuiFormHelperText: {
       styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } },
     },
@@ -283,16 +286,20 @@ export default function LabelAboveForm() {
 | `marginBottom: 4` | ラベルと枠の間を4px空ける |
 | `pointerEvents: 'auto'` | `outlined`のラベルは、`shrink`でないとき`pointerEvents: none`。画面のコードで`shrink={false}`を渡した欄でも、ラベルを押して入力欄にフォーカスできるようにする |
 | `fontSize`、`lineHeight` | 縮小を消すと16pxになるので、14pxにする |
+| `disableAnimation: true` | ラベルの位置と大きさの動きを止める |
 | `notched: false` | 枠に切れ目を作らない |
+| `notchedOutline`の`top: 0`と`legend`の`display: 'none'` | 画面のコードやSelectが`notched`を渡しても、切れ目を作らない。枠は`legend`の高さの半分ほど上にずらして置かれているので、元の位置に戻す |
+| `hiddenLabel: true` | `filled`の入力欄の中にある、ラベルのぶんの余白を無くす |
+| `MuiInput`の`marginTop: 0` | `standard`の入力欄の上にある、ラベルのぶんの余白を無くす |
 | `contained`の余白 | helperTextの左右の余白（14px）を消して、ラベルと左をそろえる |
 
 InputLabelのスタイルの上書き（`styleOverrides`）は、InputLabelが`variant`や`size`ごとに持つスタイルより後に入るので、`size="small"`のときの`transform`より優先されます。「MUIリセット：大きさを詰める」の`unstable_enhanceDensity`で包んだテーマでも、ラベルにはこの設定の値が当たります。
 
 ### 画面のコードからshrinkを消す
 
-`MuiTextField`の`slotProps`ではなく`MuiInputLabel`の`defaultProps`に`shrink`を書くのは、TextFieldが`slotProps.inputLabel.shrink`の値をOutlinedInputの`notched`に渡すためです。TextFieldに`shrink: true`を渡すと、`notched`も`true`になり、枠に切れ目が開きます。
+`MuiTextField`の`slotProps`ではなく`MuiInputLabel`の`defaultProps`に`shrink`を書くのは、TextFieldが`slotProps.inputLabel.shrink`の値をOutlinedInputの`notched`に渡すためです。TextFieldに`shrink: true`を渡すと、`notched`も`true`になります。このテーマの設定では`legend`を消しているので切れ目は見えませんが、`InputLabel`を自分で組んだ欄には`TextField`の設定が届きません。
 
-画面のコードで1つのTextFieldに`slotProps={{ inputLabel: { shrink: true } }}`を書いたところも、同じ理由で枠に切れ目が開きます。重なりを避けるために書いた`shrink`は、テーマを入れたら要らなくなるので、画面のコードから消してください。
+画面のコードで1つのTextFieldに`slotProps={{ inputLabel: { shrink: true } }}`や`shrink: false`を書いたところも、テーマの設定のとおり、ラベルは枠の外の上に出て、枠に切れ目はできません。重なりを避けるために書いた`shrink`は要らなくなるので、画面のコードから消してください。`shrink: false`が残っていると、空の欄の`placeholder`が見えません。
 
 ## 画面のコードで組む形（テーマを入れられないとき）
 
@@ -458,46 +465,25 @@ export default function ComposedLabel() {
 - `<TextField select>`は、TextFieldと同じに見える
 - `FormControl`と`InputLabel`と`Select`で組んだ欄も、InputLabelとOutlinedInputの既定値が効くので、同じに見える。`Select`に`label`を渡していても、`notched: false`で切れ目は開かない
 - Autocompleteは、`renderInput`でTextFieldを描くので、同じに見える
-- `Select`に`displayEmpty`を付けた欄と、`native`で`multiple`の欄は、Selectが`notched: true`を渡すので、枠に切れ目が開く。その欄には`notched={false}`を書く
+- `Select`に`displayEmpty`を付けた欄と、`native`で`multiple`の欄は、Selectが`notched: true`を渡す。切れ目を作る`legend`を消してあるので、この欄でも枠に切れ目は開かない
 
-```tsx
-import FormControl from '@mui/material/FormControl';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import Select from '@mui/material/Select';
+### filledとstandard
 
-export function AssigneeFilter() {
-  return (
-    <FormControl size="small">
-      <InputLabel id="assignee-filter-label">Assignee</InputLabel>
-      {/* displayEmptyを付けたSelectは切れ目を開くので、この欄だけnotchedを渡す */}
-      <Select labelId="assignee-filter-label" label="Assignee" displayEmpty notched={false} defaultValue="">
-        <MenuItem value="">Anyone</MenuItem>
-        <MenuItem value="alex">Alex</MenuItem>
-      </Select>
-    </FormControl>
-  );
-}
-```
-
-### variantをそろえる
-
-`label`のレシピは、`variant="outlined"`を前提にしています。`filled`のFilledInputは、ラベルのぶんの余白（上のpadding 25px）を入力欄の中に持ち、`standard`のInputはラベルの後ろで上に16pxの余白を取ります。ラベルを外に出すと、この余白が残ります。
+`filled`のFilledInputは、ラベルのぶんの余白（上のpadding 25px）を入力欄の中に持ち、`standard`のInputはラベルの後ろで上に16pxの余白を取ります。`label`のレシピは、`hiddenLabel`と`marginTop: 0`でこの2つを無くすので、どの`variant`でもラベルは入力欄の4px上に出ます。次の見本は、同じ欄を3つの`variant`で描いたものです。
 
 ![見本「Variants」の画面](/images/mui-complete-manual/book/reset-inputs/Variants.png =700x)
 
-:::details Variants.tsx（コード、72行）
+:::details Variants.tsx（コード、76行）
 ```tsx:Variants.tsx
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { ThemeProvider, createTheme, styled } from '@mui/material/styles';
 
-// label レシピを、3つの variant に当てる。filled と standard は入力欄の側にもラベルのぶんの余白があるので、
-// ラベルを枠の外に出すと余白が残る
+// labelのレシピを、3つのvariantに当てる。どのvariantでも、ラベルは入力欄の4px上に出て動かない
 const theme = createTheme({
   components: {
     MuiInputLabel: {
-      defaultProps: { shrink: true },
+      defaultProps: { shrink: true, disableAnimation: true },
       styleOverrides: {
         root: ({ theme }) => ({
           position: 'relative',
@@ -510,7 +496,12 @@ const theme = createTheme({
         }),
       },
     },
-    MuiOutlinedInput: { defaultProps: { notched: false } },
+    MuiOutlinedInput: {
+      defaultProps: { notched: false },
+      styleOverrides: { notchedOutline: { top: 0, '& legend': { display: 'none' } } },
+    },
+    MuiFilledInput: { defaultProps: { hiddenLabel: true } },
+    MuiInput: { styleOverrides: { root: { 'label + &, .MuiInputLabel-root + &': { marginTop: 0 } } } },
     MuiFormHelperText: { styleOverrides: { contained: { marginLeft: 0, marginRight: 0 } } },
   },
 });
@@ -563,7 +554,7 @@ export default function Variants() {
 ```
 :::
 
-画面のコードで`variant="filled"`や`variant="standard"`を書いているところは、`outlined`に直します。`outlined`はTextFieldとSelectの`variant`の既定値なので、`variant`を書かないのがいちばん簡単です。テーマで`MuiTextField`の`defaultProps`に`variant: 'outlined'`を書いても、画面のコードに書いた`variant`は変わりません。
+`variant`が混ざっていてもラベルの形はそろいますが、枠の形は変わりません。1つの画面では`variant`を1つにそろえてください。`outlined`はTextFieldとSelectの既定値なので、`variant`を書かないのがいちばん簡単です。
 
 ## 採らなかった形：ラベルを枠の線の上に固定する
 
@@ -695,7 +686,7 @@ export default function ShrinkOptions() {
 - 空の欄、値の入った欄、フォーカスした欄で、ラベルの場所が同じか
 - FormControlとSelectで組んだ欄、Autocomplete、日付などのほかのライブラリーの入力欄で、ラベルが同じ場所に来るか
 - ラベルのある欄と、ラベルの無い欄やボタンを横に並べたところで、枠の上がずれていないか
-- 欄が25pxずつ高くなったぶん、ダイアログやパネルの中のフォームがはみ出していないか
+- 欄が高くなったぶん、ダイアログやパネルの中のフォームがはみ出していないか
 - 欄の幅より長いラベルが、途中で切れていないか。InputLabelは文字を折り返さず、入りきらないぶんを「…」で省く。これは既定のままの動き
-- 枠に切れ目が開いている欄が無いか。画面のコードの`shrink`と、`displayEmpty`を付けたSelectを探す
-- 画面のコードに`variant="filled"`、`variant="standard"`が残っていないか
+- 画面のコードに`shrink: false`が残っていないか。残っている欄は、空のとき`placeholder`が見えない
+- 1つの画面に、`variant`の違う入力欄が混ざっていないか

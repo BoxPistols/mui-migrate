@@ -3,7 +3,7 @@
 //   mui-migrate modernize                       設定のファイルの中身を表示する（書き込まない）
 //   mui-migrate modernize --out src/theme/modern.ts   ファイルに書く（あるときは --force で上書き）
 //   mui-migrate modernize --list                レシピの一覧を表示する
-//   オプション: --recipes flat,ripple,compact,corners,text,spacing,label,motion,color（入れるレシピ。既定は全部）
+//   オプション: --recipes flat,ripple,compact,corners,text,spacing,motion,color（入れるレシピ。既定は全部。labelは書かなくても必ず入る）
 //               --density props|enhance（enhance は v9.6 以降の unstable_enhanceDensity を使う）
 //               --touch-target 32（enhance のときの、標準の大きさの操作部品の高さ）
 //               --radius 4（角の丸み。付けなければテーマの値のまま）
@@ -29,6 +29,12 @@ export function muiVersion(root = process.cwd()) {
   }
 }
 
+// 動くラベルを止めることがこのリセットの前提なので、選んだレシピにlabelを必ず足す
+export function withLabel(list) {
+  const picked = list?.split(",").map((s) => s.trim()).filter(Boolean);
+  return picked && ["label", ...picked.filter((id) => id !== "label")];
+}
+
 const atLeast = (v, major, minor) => v && (v.major > major || (v.major === major && v.minor >= minor));
 
 function main() {
@@ -49,7 +55,7 @@ function main() {
   let source;
   try {
     source = toSource({
-      recipes: value("--recipes")?.split(",").map((s) => s.trim()).filter(Boolean),
+      recipes: withLabel(value("--recipes")),
       density,
       focusRing,
       reducedMotion,
@@ -77,7 +83,7 @@ ${t("使い方: 自分のテーマの設定を渡して、テーマを作る", "
 
 ${t("画面のコードに elevation や size を直接書いている箇所は、テーマより優先されます。次のように探せます", "Places that set elevation or size directly in the JSX take priority over the theme. Find them with")}
 
-  grep -rnE 'elevation=\\{|size="(medium|large)"|variant="(filled|standard)"|disableElevation=\\{false\\}|disableRipple=\\{false\\}|shrink' src`);
+  grep -rnE 'elevation=\\{|size="(medium|large)"|disableElevation=\\{false\\}|disableRipple=\\{false\\}|shrink' src`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();
