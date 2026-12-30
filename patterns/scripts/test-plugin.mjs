@@ -48,6 +48,10 @@ test('Figmaで変えた物は、次の実行で原本どおりに戻る。枠は
   const m = await h.run(); assert.ok(shown(h) === before, '表示が原本と違う'); assert.ok(m.includes('追加 0・更新 3・削除 0'), m); assert.equal(h.page(PAGE).children.filter((n) => ids.includes(n.id)).length, MIRROR.pages.length - 1);
   assert.ok((await h.run()).includes('追加 0・更新 0・削除 0')); assert.ok(shown(h) === before, '表示が原本と違う');
 });
+test('印の無い同じ名前のページは、消さずに名前を変えて残す', async () => {
+  const h = make('MUI Theme Catalog'), old = h.node('PAGE', PAGE); old.appendChild(h.node('FRAME', '前の写し')); h.g.root.appendChild(old); await h.run();
+  assert.equal(old.name, `旧）${PAGE}`); assert.equal(old.children.length, 1); assert.equal(h.page(PAGE).children.length, MIRROR.pages.length);
+});
 test('原本から消えたページと値は消える。人が足した物は消さない', async () => {
   const less = json(MIRROR); less.pages.pop(); less.tokens.color.pop(); const h = make('MUI Theme Catalog'); await h.run();
   const note = h.node('FRAME', '人のメモ'), beside = h.node('FRAME', '横のメモ'), [f] = h.page(PAGE).children; f.children[0].appendChild(note); h.page(PAGE).appendChild(beside); const own = h.g.variables.createVariable('my/color', { id: h.g.vars[0].variableCollectionId });

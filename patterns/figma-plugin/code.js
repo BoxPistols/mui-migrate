@@ -113,8 +113,9 @@ async function main() {
 
   const T = await syncTokens(M.tokens, fontOf);
   await figma.loadAllPagesAsync();
-  // 以前のプラグインが作ったページは、原本のない古い写し。消さずに名前だけ変える
-  for (const p of figma.root.children) if (['MUI Theme Catalog', '画面の型 × 状態'].includes(p.name)) p.name = `旧）${p.name}`;
+  // 以前のプラグインが作ったページは、原本のない古い写し。消さずに名前だけ変える。
+  // 印の無い PAGE も同じ。前は印をプラグイン専用のデータに書いていて、ここからは読めない
+  for (const p of figma.root.children) if (['MUI Theme Catalog', '画面の型 × 状態'].includes(p.name) || (p.name === PAGE && !mine(p))) p.name = `旧）${p.name}`;
   let home = figma.root.children.find(mine); if (!home) { home = mark(figma.createPage()); figma.root.insertChild(0, home); } home.name = PAGE;
   await figma.setCurrentPageAsync(home);
   for (const n of [...home.children]) if (mine(n) && !n.getSharedPluginData(NS, 'page')) n.remove(); // 前回の途中で止まった残り
