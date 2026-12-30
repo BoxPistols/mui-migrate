@@ -1,0 +1,51 @@
+name: figma-mirror
+# Figmaに写すデータ（mirror.json）を作り、ブランチfigma-mirrorに置き直す。人が作り直してコミットする必要を無くすため。
+# PRでは作れることの確認だけを行い、置き直すのはmainだけにする。見た目に関わるファイルが変わったときだけ動く
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "patterns/**"
+      - "!patterns/**/*.md"
+      - "!patterns/docs/**"
+      - "modern/recipes.mjs"
+      - "sandbox/src/theme.ts"
+      - ".github/workflows/figma-mirror.yml"
+  pull_request:
+    paths: *paths
+concurrency:
+  group: figma-mirror-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            patterns/package-lock.json
+      - run: npm ci
+      - run: cd patterns && npm ci && npx playwright install --with-deps --only-shell chromium
+      # 組み立て、写し、Storybookとの画素の比較、Figmaの模型での動作までを通す
+      - run: cd patterns && npm run mirror
+      - if: github.event_name == 'push'
+        run: |
+          mkdir "$RUNNER_TEMP/mirror" && cp patterns/figma-plugin/mirror.json patterns/figma-plugin/code.js "$RUNNER_TEMP/mirror/"
+          cd "$RUNNER_TEMP/mirror"
+          git init -q -b figma-mirror
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Figmaに写すデータ ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" figma-mirror
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

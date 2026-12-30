@@ -5,7 +5,7 @@ const PAGE = 'Storybook（自動生成・編集しない）', ASIDE = '手で足
 const inks = {}; { const go = (o) => { if (o.t !== undefined) inks[[o.t, o.z, o.k].join('|')] = o; (o.c || []).forEach(go); }; MIRROR.pages.forEach((p) => go(p.root)); }
 
 const make = (fileName, { mirror = MIRROR, status = 200, fonts = FONTS } = {}) => {
-  let uid = 0; const data = () => { const d = {}; return { setPluginData: (k, v) => { d[k] = v; }, getPluginData: (k) => d[k] ?? '', copyData: () => ({ ...d }) }; };
+  let uid = 0; const data = () => { const d = {}; return { setSharedPluginData: (ns, k, v) => { d[k] = v; }, getSharedPluginData: (ns, k) => d[k] ?? '', copyData: () => ({ ...d }) }; };
   class Node {
     constructor(type, name = '') { Object.assign(this, { id: `n${uid++}`, type, name, children: [], parent: null, fills: [], strokes: [], effects: [], x: 0, y: 0, width: 10, height: 10, visible: true, opacity: 1, characters: '' }, data()); }
     detach() { if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this); this.parent = null; }
@@ -32,7 +32,7 @@ const shown = (h) => JSON.stringify(h.page(PAGE).children.map((n) => look(h, n))
 const count = (o) => 1 + (o.g ? 1 : 0) + (o.c || []).reduce((t, c) => t + count(c), 0);
 
 test('mirror.json のページだけを、同じ名前・大きさ・部品数で表示する', async () => {
-  const h = make('MUI Theme Catalog（試作）'), m = await h.run(); assert.ok(m.startsWith(`Storybookの${MIRROR.pages.length}ページを表示しました（版 ${MIRROR.source}）`), m); assert.match(h.g.asked[0], /^https:\/\/raw\.githubusercontent\.com\/BoxPistols\/mui-migrate\/main\//);
+  const h = make('MUI Theme Catalog（試作）'), m = await h.run(); assert.ok(m.startsWith(`Storybookの${MIRROR.pages.length}ページを表示しました（原本 ${MIRROR.source}）`), m); assert.match(h.g.asked[0], /^https:\/\/raw\.githubusercontent\.com\/BoxPistols\/mui-migrate\/figma-mirror\//);
   const frames = h.page(PAGE).children; assert.equal(frames.length, MIRROR.pages.length); assert.ok(!m.includes('合わせられなかった'), m);
   frames.forEach((f, i) => { const p = MIRROR.pages[i]; assert.ok(f.name.startsWith(p.name)); assert.deepEqual([f.width, f.height, f.locked], [p.root.w, p.root.h, true]); assert.equal(1 + f.findAll(() => true).length, count(p.root)); });
   assert.equal(h.first.name, '旧）MUI Theme Catalog');

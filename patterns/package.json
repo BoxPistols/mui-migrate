@@ -9,9 +9,9 @@
     "build": "storybook build -o storybook-static --quiet",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check.mjs",
-    "test": "node --test scripts/format.test.mjs scripts/serve.test.mjs scripts/test-plugin.mjs",
+    "test": "node --test scripts/format.test.mjs scripts/serve.test.mjs",
     "capture": "npm run build && node scripts/capture.mjs",
-    "mirror": "npm run build && node scripts/mirror.mjs && node scripts/mirror-check.mjs"
+    "mirror": "npm run build && node scripts/mirror.mjs && node scripts/mirror-check.mjs && node --test scripts/test-plugin.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
