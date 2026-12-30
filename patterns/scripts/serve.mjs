@@ -5,7 +5,7 @@ export async function serve(dir = 'storybook-static') {
   await new Promise((ok) => s.listen(0, '127.0.0.1', ok)); return { url: `http://127.0.0.1:${s.address().port}`, close: () => s.close() };
 }
 // Linuxは字形を画素の格子に寄せるので、MacやFigmaと字の形と幅が変わる。寄せないように指定する
-export const launch = async () => { const { chromium } = await import('playwright'); return chromium.launch({ args: ['--font-render-hinting=none'], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) }); };
+export const launch = async () => { const { chromium } = await import('playwright'); return chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text'], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) }); };
 export const open = async (page, url, id, scheme = 'light') => { await page.goto(`${url}/iframe.html?id=${id}&viewMode=story&globals=scheme:${scheme}`); await page.waitForSelector('#storybook-root > *, .MuiDialog-container'); await page.evaluate(() => document.fonts.ready);
   // 色が変わる途中を測らないよう、動きが終わるのを待つ
   await page.evaluate(() => Promise.all(document.getAnimations().map((x) => x.finished.catch(() => {}))));

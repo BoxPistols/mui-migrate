@@ -38,7 +38,16 @@ jobs:
       - run: npm ci
       - run: cd patterns && npm ci && npx playwright install --with-deps --only-shell chromium
       # 組み立て、写し、Storybookとの画素の比較、Figmaの模型での動作までを通す
-      - run: cd patterns && npm run mirror
+      - run: mkdir -p "$OUT" && cd patterns && npm run mirror
+        env:
+          OUT: ${{ runner.temp }}/diff
+      # 失敗したとき、どこが違うかを画像で見られるようにする（.aがStorybook、.bが写しから描いた絵）
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: diff
+          path: ${{ runner.temp }}/diff
+          retention-days: 3
       - if: github.event_name == 'push'
         run: |
           mkdir "$RUNNER_TEMP/mirror" && cp patterns/figma-plugin/mirror.json patterns/figma-plugin/code.js "$RUNNER_TEMP/mirror/"
