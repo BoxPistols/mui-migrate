@@ -184,7 +184,7 @@ npx mui-migrate --help        # コマンドの一覧
 | コマンド | 内容 |
 |---|---|
 | `init` | 設定（`.claude/mui-migrate/config.json`）を作り、ESLintとコミット前チェックに足す行を、そのまま貼れる形で表示する。すでにある設定は書き換えない |
-| `audit [dir] [--json] [--stories]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える。テーマを打ち消す書き方（`!important`、`&&`などのクラスの重ね書き、ほかの部品のクラスへの指定）も数える。`--stories`でStorybookの見本の`sx`も対象にする |
+| `audit [dir] [--json] [--stories]` | すべての `sx` を優先度付き（HIGH = ループ内）で一覧にし、直書きの数を数える。テーマを打ち消す書き方（`!important`、`&&`などのクラスの重ね書き、ほかの部品のクラスへの指定）も数える。MUIの`styled`で作った部品が、テーマの`components`から変えられるか（`name`と、`slot`か`overridesResolver`があるか）も数え、名前が無く`export`しているものは場所も出す。`--stories`でStorybookの見本の`sx`も対象にする |
 | `similar [dir] [--json]` | 同じ要素への同じ指定（`sx`のオブジェクトと`styled(...)({...})`）が2つ以上のファイルにあるものを、共通の部品にまとめる候補として出す。書き換えない |
 | `similar [dir] --propose [--out <file>]` | `sx`の組を、名前の付いた`styled`の部品にしたコードの案を出す。`--out`でそのファイルに書く（既にあるファイルには書かない）。元のファイルは書き換えない |
 | `similar [dir] --propose --theme-prefix <名前>` | HTMLの要素から作る部品に`name`と`slot`を付け、テーマの`components.<名前><部品の名前>.styleOverrides`から見た目を変えられる形にする（例: `App`なら`AppItem`）。テーマに書くための型の宣言も出す。部品を包むもの（`styled(Chip)`など）には付けない。テーマの`defaultProps`には対応しない |

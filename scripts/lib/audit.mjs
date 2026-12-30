@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { projectDir } from "./config.mjs";
 import { loadTypescript } from "./typescript.mjs";
 import { findOverrides, isOverrideTarget } from "./overrides.mjs";
+import { findStyled } from "./theme-reach.mjs";
 
 // typescript は対象プロジェクトのもの（対応していなければこのプラグインのもの）、engine はこのプラグインのものを使う
 // 使えるtypescriptが無いときは、スタックではなく何を入れればよいかの文言を出して止める
@@ -67,8 +68,12 @@ export function auditSource(file, src = fs.readFileSync(file, "utf8")) {
 
 /** ディレクトリ全体を調べる */
 export function auditDir(root, { stories = false } = {}) {
-  const result = { root, generatedAt: new Date().toISOString(), sites: [], rawColors: [], rawLengths: [], overrides: [] };
+  const result = { root, generatedAt: new Date().toISOString(), sites: [], rawColors: [], rawLengths: [], overrides: [], styled: [] };
   for (const file of walk(root, [], isOverrideTarget)) result.overrides.push(...overridesSource(file));
+  // styledは.tsにも書けるので、sxと違って.tsも見る。見本はsxと同じ扱いにする
+  for (const file of walk(root, [], (f) => isOverrideTarget(f) && (stories || !/\.stories\./.test(f)))) {
+    result.styled.push(...findStyled(ts, fs.readFileSync(file, "utf8"), file).map((s) => ({ file, ...s })));
+  }
   for (const file of walk(root, [], (f) => isTarget(f, { stories }))) {
     const r = auditSource(file);
     result.sites.push(...r.sites);
