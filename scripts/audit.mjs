@@ -60,12 +60,12 @@ if (result.styled.length) {
   const unknown = of("unknown").length;
   console.log(
     t(
-      `\nstyledの部品: ${result.styled.length}（テーマから変えられる ${of("named").length} / 名前が無くexportしている ${shared.length} / 名前が無くファイルの中だけ ${local} / 部品を包んだもの ${of("component").length}${unknown ? ` / 判定できない ${unknown}` : ""}）`,
-      `\nstyled components: ${result.styled.length} (the theme can restyle ${of("named").length} / unnamed and exported ${shared.length} / unnamed, used in one file ${local} / wrapping a component ${of("component").length}${unknown ? ` / unclear ${unknown}` : ""})`,
+      `\nstyledの部品: ${result.styled.length}（テーマから変えられる ${of("named").length} / 変えられずexportしている ${shared.length} / 変えられないがファイルの中だけで使う ${local} / 部品を包んだもの ${of("component").length}${unknown ? ` / 判定できない ${unknown}` : ""}）`,
+      `\nstyled components: ${result.styled.length} (the theme can restyle ${of("named").length} / not restylable and exported ${shared.length} / not restylable but used in one file ${local} / wrapping a component ${of("component").length}${unknown ? ` / unclear ${unknown}` : ""})`,
     ),
   );
   if (shared.length) {
-    console.log(t("名前が無くexportしているものは、テーマのcomponentsから変えられません。複数の画面で使う部品なら、styledの2つめの引数にnameとslotを付けます。", "The theme cannot restyle unnamed components that are exported. If several screens use one, add name and slot as the second argument of styled."));
+    console.log(t("変えられずexportしているものは、nameとslotの組がそろっていません。複数の画面で使う部品なら、styledの2つめの引数に両方を付けます。", "Exported components below lack the name and slot pair, so the theme cannot restyle them. If several screens use one, pass both in the second argument of styled."));
     console.log(t("\n| 部品 | 場所 | 要素 |", "\n| Component | Place | Element |") + "\n|---|---|---|");
     for (const s of shared.slice(0, 30)) console.log(`| ${s.component ?? "default"} | ${s.file}:${s.line} | ${s.target} |`);
     if (shared.length > 30) console.log(t(`ほか${shared.length - 30}件は${outPath}にあります`, `${shared.length - 30} more in ${outPath}`));

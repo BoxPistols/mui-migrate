@@ -47,14 +47,33 @@ test("別名で読んだMUIのstyledは数え、Emotionのstyledと、MUI以外�
   assert.equal(kinds("import { styled } from './own';\nexport const A = styled('div')({});").length, 0);
 });
 
-test("auditは内訳を出し、名前が無くexportしているものだけ場所も出す", () => {
+test("スプレッドが後ろにあれば決めつけず、前にあれば後ろに書いたnameとslotで決める", () => {
+  const of = (o) => kinds(`${HEAD}const A = styled('div', ${o})({});`)[0][2];
+  assert.equal(of("{ name: 'A', slot: 'Root', ...options }"), "unknown");
+  assert.equal(of("{ ...options, name: 'A', slot: 'Root' }"), "named");
+});
+
+test("括弧と型の書き足しがあっても、同じ結果になる", () => {
+  assert.deepEqual(kinds(`${HEAD}const A = styled(('div'))({});\nexport default (A);\nconst B = styled('div', ({ name: 'B', slot: 'Root' } as const))({});`), [["A", "div", "element", true], ["B", "div", "named", false]]);
+  assert.equal(kinds(`${HEAD}const A = styled('div')({});\nexport default A as typeof A;`)[0][3], true);
+});
+
+test("import * as で読んだstyledも数え、内側の宣言が隠した名前は数えない", () => {
+  assert.deepEqual(kinds("import * as styles from '@mui/material/styles';\nexport const A = styles.styled('div')({});"), [["A", "div", "element", true]]);
+  assert.deepEqual(kinds(`${HEAD}const A = styled('div')({});
+function f() { const styled = emotionStyled; return styled('span')({}); }
+const g = ({ styled }) => styled('b')({});
+`).map((k) => k[1]), ["div"]);
+});
+
+test("auditは内訳を出し、変えられずexportしているものだけ場所も出す", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mui-migrate-reach-"));
   fs.mkdirSync(path.join(dir, "src"));
   // styledは.tsにも書ける
   fs.writeFileSync(path.join(dir, "src/ui.ts"), `${HEAD}export const Row = styled('div')({ gap: 8 });\nexport const Named = styled('div', { name: 'AppNamed', slot: 'Root' })({ gap: 8 });\nconst Local = styled('p')({ gap: 8 });\n`);
   const audit = (...args) => spawnSync(process.execPath, [path.join(ROOT, "scripts/audit.mjs"), "src", ...args], { cwd: dir, encoding: "utf8", env: { ...process.env, CLAUDE_PROJECT_DIR: dir } }).stdout;
   const out = audit();
-  assert.match(out, /styledの部品: 3（テーマから変えられる 1 \/ 名前が無くexportしている 1 \/ 名前が無くファイルの中だけ 1 \/ 部品を包んだもの 0）/);
+  assert.match(out, /styledの部品: 3（テーマから変えられる 1 \/ 変えられずexportしている 1 \/ 変えられないがファイルの中だけで使う 1 \/ 部品を包んだもの 0）/);
   assert.match(out, /\| Row \| src\/ui\.ts:2 \| div \|/);
   assert.doesNotMatch(out, /\| Local \|/);
   assert.equal(JSON.parse(audit("--json")).styled.length, 3);
