@@ -1,6 +1,6 @@
 // リポジトリのStorybookを、そのままFigmaに表示する。原本はリポジトリだけ。
-// このプラグインは色・大きさ・文言・並びを決めない。mainの mirror.json を取ってきて、毎回まるごと描き直す
-const SOURCE = 'https://raw.githubusercontent.com/BoxPistols/mui-migrate/main/patterns/figma-plugin/mirror.json';
+// 色・大きさ・文言・並びはここで決めない。ブランチ figma-mirror の mirror.json（mainが変わるたびにCIが作る）を取ってきて、毎回まるごと描き直す
+const SOURCE = 'https://raw.githubusercontent.com/BoxPistols/mui-migrate/figma-mirror/mirror.json';
 const PAGE = 'Storybook（自動生成・編集しない）', ASIDE = '手で足した物（退避）', GAP = 160;
 const STYLES = { 100: ['Thin'], 200: ['ExtraLight', 'Extra Light'], 300: ['Light'], 400: ['Regular'], 500: ['Medium'], 600: ['SemiBold', 'Semi Bold'], 700: ['Bold'], 800: ['ExtraBold', 'Extra Bold'], 900: ['Black'] };
 
@@ -8,9 +8,11 @@ const near = (a, b) => Math.abs(a - b) < 0.002;
 const rgba = (s) => { const [h, a] = s.split('/'), c = (i) => parseInt(h.slice(i, i + 2), 16) / 255; return { r: c(0), g: c(2), b: c(4), a: a ? Number(a) : 1 }; };
 const sameColor = (a, b) => !!a && typeof a === 'object' && 'r' in a && ['r', 'g', 'b', 'a'].every((k) => near(a[k] === undefined ? 1 : a[k], b[k]));
 
-// このプラグインが作った物の印。自分のidを書いておくと、人が複製した物（印ごと写るがidは違う）と見分けられる
-const mark = (n) => { n.setPluginData('mirror', n.id); return n; };
-const mine = (n) => n.getPluginData('mirror') === n.id;
+// このプラグインが作った物の印。自分のidを書いておくと、人が複製した物（印ごと写るがidは違う）と見分けられる。
+// 共有側に書くのは、プラグインの外（scripts/figma-run.js）から動かすと、プラグイン専用のデータに書けないため
+const NS = 'uipatterns';
+const mark = (n) => { n.setSharedPluginData(NS, 'mirror', n.id); return n; };
+const mine = (n) => n.getSharedPluginData(NS, 'mirror') === n.id;
 
 // テーマの値を変数とスタイルに写す。返り値の bind は「light の primary/main」などから変数を引く
 async function syncTokens(T, fontOf) {
@@ -82,7 +84,7 @@ function painter(scheme, bind, fontOf, home, cache, stats) {
     if (o.g) {
       const n = mark(figma.createNodeFromSvg(o.g)); n.name = o.n; const p = paint(o.f, o.v);
       for (const v of n.findAll((x) => 'fills' in x)) if (Array.isArray(v.fills) && v.fills.length) v.fills = [p]; // 絵の色はCSSの currentColor
-      parent.appendChild(n); n.x = o.x; n.y = o.y; n.setPluginData('icon', '1'); return n;
+      parent.appendChild(n); n.x = o.x; n.y = o.y; n.setSharedPluginData(NS, 'icon', '1'); return n;
     }
     const n = mark(figma.createFrame()); // 途中で止まっても次の実行で片付けられるよう、先に印を付ける
     n.name = o.n; n.resize(Math.max(o.w, 0.01), Math.max(o.h, 0.01)); n.clipsContent = !!o.o; n.fills = o.f ? [paint(o.f, o.v)] : [];
@@ -111,28 +113,29 @@ async function main() {
 
   const T = await syncTokens(M.tokens, fontOf);
   await figma.loadAllPagesAsync();
-  // 以前の版が作ったページは、原本のない古い写し。消さずに名前だけ変える
-  for (const p of figma.root.children) if (['MUI Theme Catalog', '画面の型 × 状態'].includes(p.name)) p.name = `旧）${p.name}`;
+  // 以前のプラグインが作ったページは、原本のない古い写し。消さずに名前だけ変える。
+  // 印の無い PAGE も同じ。前は印をプラグイン専用のデータに書いていて、ここからは読めない
+  for (const p of figma.root.children) if (['MUI Theme Catalog', '画面の型 × 状態'].includes(p.name) || (p.name === PAGE && !mine(p))) p.name = `旧）${p.name}`;
   let home = figma.root.children.find(mine); if (!home) { home = mark(figma.createPage()); figma.root.insertChild(0, home); } home.name = PAGE;
   await figma.setCurrentPageAsync(home);
-  for (const n of [...home.children]) if (mine(n) && !n.getPluginData('page')) n.remove(); // 前回の途中で止まった残り
+  for (const n of [...home.children]) if (mine(n) && !n.getSharedPluginData(NS, 'page')) n.remove(); // 前回の途中で止まった残り
 
   const stats = { off: 0, unmeasured: [] }, cache = {}, done = new Set(); let x = 0, kept = 0;
   // 写しの中に人が置いた物は、消さずに別のページへ移す
-  const rescue = (n) => { for (const c of [...(n.children || [])]) { if (mine(c)) { if (!c.getPluginData('icon')) rescue(c); continue; } let page = figma.root.children.find((p) => p.name === ASIDE); if (!page) { page = figma.createPage(); page.name = ASIDE; } const t = c.absoluteTransform; page.appendChild(c); c.x = t[0][2]; c.y = t[1][2]; kept++; } };
+  const rescue = (n) => { for (const c of [...(n.children || [])]) { if (mine(c)) { if (!c.getSharedPluginData(NS, 'icon')) rescue(c); continue; } let page = figma.root.children.find((p) => p.name === ASIDE); if (!page) { page = figma.createPage(); page.name = ASIDE; } const t = c.absoluteTransform; page.appendChild(c); c.x = t[0][2]; c.y = t[1][2]; kept++; } };
   for (const p of M.pages) {
     const id = `${p.id}:${p.scheme}`, fresh = painter(p.scheme, T.bind, fontOf, home, cache, stats)(p.root, home);
     // 枠そのものは使い回す。Figmaの共有リンクやコメントが切れないようにするため
-    const had = home.children.find((n) => mine(n) && n.getPluginData('page') === id); let frame = fresh;
+    const had = home.children.find((n) => mine(n) && n.getSharedPluginData(NS, 'page') === id); let frame = fresh;
     if (had) { had.locked = false; rescue(had); for (const c of [...had.children]) c.remove(); had.layoutMode = 'NONE'; had.rotation = 0; had.resize(fresh.width, fresh.height); had.fills = fresh.fills; for (const c of [...fresh.children]) { const cx = c.x, cy = c.y; had.appendChild(c); c.x = cx; c.y = cy; } fresh.remove(); frame = had; }
     Object.assign(frame, { name: `${p.name}（${p.scheme === 'dark' ? 'ダーク' : 'ライト'}）`, x, y: 0, clipsContent: true, visible: true, opacity: 1, effects: [], strokes: [], cornerRadius: 0 });
-    home.appendChild(frame); frame.setPluginData('page', id); frame.locked = true; x += p.root.w + GAP; done.add(id);
+    home.appendChild(frame); frame.setSharedPluginData(NS, 'page', id); frame.locked = true; x += p.root.w + GAP; done.add(id);
     figma.notify(`${done.size} / ${M.pages.length} ページ`, { timeout: 800 }); await new Promise((ok) => setTimeout(ok, 0));
   }
-  for (const n of [...home.children]) if (mine(n) && !done.has(n.getPluginData('page'))) { rescue(n); n.remove(); } // Storybookから消えたページ
+  for (const n of [...home.children]) if (mine(n) && !done.has(n.getSharedPluginData(NS, 'page'))) { rescue(n); n.remove(); } // Storybookから消えたページ
   figma.viewport.scrollAndZoomIntoView(home.children.filter((n) => mine(n)).slice(0, 2));
   console.log('字の形の大きさの最大のずれ(px)', stats.off, '測れなかった文字', stats.unmeasured);
-  return [`Storybookの${M.pages.length}ページを表示しました（版 ${M.source}）`, `テーマの値: 追加 ${T.created}・更新 ${T.updated}・削除 ${T.removed}`, `文字の大きさのずれは最大 ${stats.off.toFixed(2)}px`,
+  return [`Storybookの${M.pages.length}ページを表示しました（原本 ${M.source}）`, `テーマの値: 追加 ${T.created}・更新 ${T.updated}・削除 ${T.removed}`, `文字の大きさのずれは最大 ${stats.off.toFixed(2)}px`,
     stats.unmeasured.length && `位置を実測で合わせられなかった文字 ${stats.unmeasured.length}種類`, kept && `写しの中に手で置かれていた物 ${kept}件は「${ASIDE}」へ移しました`, T.foreign && `リポジトリに無い変数・スタイルが ${T.foreign}件あります（消していません）`].filter(Boolean).join('。');
 }
 main().then((m) => figma.closePlugin(m), (e) => figma.closePlugin('失敗: ' + e.message));

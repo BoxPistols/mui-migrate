@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Paper, Typography } from '@mui/material';
 import { styled, useColorScheme, useTheme, type Theme } from '@mui/material/styles';
-import { colorNames, SHADOWS, SPACING, TYPES } from './tokens';
+import { colorNames, SHADOWS, SPACING, TYPES } from './token-list';
 
 const px = (v: unknown, base = 16) => (typeof v === 'number' ? v : /rem$/.test(String(v)) ? parseFloat(String(v)) * base : parseFloat(String(v)));
 

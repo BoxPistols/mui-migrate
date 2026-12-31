@@ -5,7 +5,7 @@ const PAGE = 'Storybook（自動生成・編集しない）', ASIDE = '手で足
 const inks = {}; { const go = (o) => { if (o.t !== undefined) inks[[o.t, o.z, o.k].join('|')] = o; (o.c || []).forEach(go); }; MIRROR.pages.forEach((p) => go(p.root)); }
 
 const make = (fileName, { mirror = MIRROR, status = 200, fonts = FONTS } = {}) => {
-  let uid = 0; const data = () => { const d = {}; return { setPluginData: (k, v) => { d[k] = v; }, getPluginData: (k) => d[k] ?? '', copyData: () => ({ ...d }) }; };
+  let uid = 0; const data = () => { const d = {}; return { setSharedPluginData: (ns, k, v) => { d[k] = v; }, getSharedPluginData: (ns, k) => d[k] ?? '', copyData: () => ({ ...d }) }; };
   class Node {
     constructor(type, name = '') { Object.assign(this, { id: `n${uid++}`, type, name, children: [], parent: null, fills: [], strokes: [], effects: [], x: 0, y: 0, width: 10, height: 10, visible: true, opacity: 1, characters: '' }, data()); }
     detach() { if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this); this.parent = null; }
@@ -32,7 +32,7 @@ const shown = (h) => JSON.stringify(h.page(PAGE).children.map((n) => look(h, n))
 const count = (o) => 1 + (o.g ? 1 : 0) + (o.c || []).reduce((t, c) => t + count(c), 0);
 
 test('mirror.json のページだけを、同じ名前・大きさ・部品数で表示する', async () => {
-  const h = make('MUI Theme Catalog（試作）'), m = await h.run(); assert.ok(m.startsWith(`Storybookの${MIRROR.pages.length}ページを表示しました（版 ${MIRROR.source}）`), m); assert.match(h.g.asked[0], /^https:\/\/raw\.githubusercontent\.com\/BoxPistols\/mui-migrate\/main\//);
+  const h = make('MUI Theme Catalog（試作）'), m = await h.run(); assert.ok(m.startsWith(`Storybookの${MIRROR.pages.length}ページを表示しました（原本 ${MIRROR.source}）`), m); assert.match(h.g.asked[0], /^https:\/\/raw\.githubusercontent\.com\/BoxPistols\/mui-migrate\/figma-mirror\//);
   const frames = h.page(PAGE).children; assert.equal(frames.length, MIRROR.pages.length); assert.ok(!m.includes('合わせられなかった'), m);
   frames.forEach((f, i) => { const p = MIRROR.pages[i]; assert.ok(f.name.startsWith(p.name)); assert.deepEqual([f.width, f.height, f.locked], [p.root.w, p.root.h, true]); assert.equal(1 + f.findAll(() => true).length, count(p.root)); });
   assert.equal(h.first.name, '旧）MUI Theme Catalog');
@@ -47,6 +47,10 @@ test('Figmaで変えた物は、次の実行で原本どおりに戻る。枠は
   f.x = 999; f.fills = []; f.cornerRadius = 40; f.name = '変えた名前'; f.children[0].remove(); deep.characters = '書き換えた'; deep.x += 30; h.page(PAGE).children[2].remove(); h.g.vars[0].valuesByMode.m = { r: 1, g: 0, b: 0, a: 1 }; h.g.ts[0].fontSize = 99; h.g.es[0].effects = [];
   const m = await h.run(); assert.ok(shown(h) === before, '表示が原本と違う'); assert.ok(m.includes('追加 0・更新 3・削除 0'), m); assert.equal(h.page(PAGE).children.filter((n) => ids.includes(n.id)).length, MIRROR.pages.length - 1);
   assert.ok((await h.run()).includes('追加 0・更新 0・削除 0')); assert.ok(shown(h) === before, '表示が原本と違う');
+});
+test('印の無い同じ名前のページは、消さずに名前を変えて残す', async () => {
+  const h = make('MUI Theme Catalog'), old = h.node('PAGE', PAGE); old.appendChild(h.node('FRAME', '前の写し')); h.g.root.appendChild(old); await h.run();
+  assert.equal(old.name, `旧）${PAGE}`); assert.equal(old.children.length, 1); assert.equal(h.page(PAGE).children.length, MIRROR.pages.length);
 });
 test('原本から消えたページと値は消える。人が足した物は消さない', async () => {
   const less = json(MIRROR); less.pages.pop(); less.tokens.color.pop(); const h = make('MUI Theme Catalog'); await h.run();
