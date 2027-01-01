@@ -3,7 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { withLabel } from "../modernize.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { datePickers, withLabel } from "../modernize.mjs";
 import { DEFAULTS, RECIPES, RECIPE_IDS, buildOptions, merge, resolve, themeArgs, toSource } from "../../modern/recipes.mjs";
 
 const ts = createRequire(import.meta.url)("typescript");
@@ -124,4 +127,51 @@ test("動きの長さは、createTheme()の1つめの引数に入る", () => {
   assert.match(toSource(), /const \{ transitions, \.\.\.rest \} = modernThemeOptions;\n {2}return createTheme\(\{ \.\.\.base, transitions: \{ \.\.\.base\.transitions, \.\.\.transitions \} \}, rest\);/);
   assert.match(toSource({ density: "enhance" }), /return enhanceDensity\(createTheme\(\{ \.\.\.base, transitions: /);
   assert.match(toSource({ recipes: ["flat"] }), /return createTheme\(base, modernThemeOptions\);/);
+});
+
+test("MUI Xの日付の欄は、使うプロジェクトにだけ、ほかの欄と同じ32pxとラベルの設定を足す", () => {
+  const names = (o) => Object.keys(o.components).filter((k) => k.startsWith("MuiPickers"));
+  assert.deepEqual(names(buildOptions()), []);
+  assert.doesNotMatch(toSource(), /Pickers|x-date-pickers/);
+
+  const name = "@mui/x-date-pickers";
+  const { components: c } = buildOptions({ datePickers: name });
+  assert.deepEqual(c.MuiPickersTextField.defaultProps, { hiddenLabel: true, size: "small" });
+  assert.deepEqual(c.MuiPickersOutlinedInput.styleOverrides.notchedOutline, { top: 0, "& legend": { display: "none" } });
+  assert.deepEqual(c.MuiPickersOutlinedInput.styleOverrides.sectionsContainer.variants, [{ props: { inputSize: "small" }, style: { paddingTop: 4.5, paddingBottom: 4.5 } }]);
+  // ラベルが枠の中に残るfilledは詰めない
+  assert.deepEqual(c.MuiPickersFilledInput.styleOverrides.sectionsContainer.variants[0].props, { inputSize: "small", hiddenLabel: true });
+  // enhanceDensityは日付の欄には効かないので、enhanceのときも足す
+  assert.equal(buildOptions({ datePickers: name, density: "enhance", touchTarget: 36 }).components.MuiPickersOutlinedInput.styleOverrides.sectionsContainer.variants[0].style.paddingTop, 6.5);
+  // 部品の名前が型に無いとエラーになるので、型の読み込みも書く
+  assert.match(toSource({ datePickers: name }), /import type \{\} from '@mui\/x-date-pickers\/themeAugmentation';/);
+  assert.doesNotMatch(toSource({ datePickers: name, recipes: ["text"] }), /themeAugmentation/);
+  assert.throws(() => resolve({ datePickers: "dayjs" }), /datePickers/);
+});
+
+test("日付の欄のパッケージは、v8以降が入っているときだけ見つける", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pickers-"));
+  const install = (name, version) => {
+    const dir = path.join(root, "node_modules", name);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name, version }));
+  };
+  try {
+    fs.writeFileSync(path.join(root, "package.json"), "{}");
+    assert.equal(datePickers(root), false);
+    install("@mui/x-date-pickers-pro", "9.20.0");
+    assert.equal(datePickers(root), "@mui/x-date-pickers-pro");
+    install("@mui/x-date-pickers", "8.29.7");
+    assert.equal(datePickers(root), "@mui/x-date-pickers");
+  } finally {
+    fs.rmSync(root, { recursive: true });
+  }
+  const old = fs.mkdtempSync(path.join(os.tmpdir(), "pickers-"));
+  try {
+    fs.mkdirSync(path.join(old, "node_modules/@mui/x-date-pickers"), { recursive: true });
+    fs.writeFileSync(path.join(old, "node_modules/@mui/x-date-pickers/package.json"), '{"name":"@mui/x-date-pickers","version":"7.29.4"}');
+    assert.equal(datePickers(old), false);
+  } finally {
+    fs.rmSync(old, { recursive: true });
+  }
 });
