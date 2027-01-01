@@ -562,6 +562,35 @@ export default function Variants() {
 
 `variant`が混ざっていてもラベルの形はそろいますが、枠の形は変わりません。1つの画面では`variant`を1つにそろえてください。`outlined`はTextFieldとSelectの既定値なので、`variant`を書かないのがいちばん簡単です。
 
+### MUI XのDatePicker
+
+`@mui/x-date-pickers`のv8以降のDatePicker、DateTimePicker、TimeFieldなどの欄は、TextFieldではなく`MuiPickersTextField`という別の部品で描かれます。`MuiOutlinedInput`や`MuiTextField`に書いた設定は届きません。ラベルは`MuiInputLabel`なので枠の外に出ますが、値があるときとフォーカスしたときに枠の上の線が切れ、高さも56pxのまま残ります。
+
+outlinedの欄は、次の設定でほかの欄とそろいます。v8.29とv9.20で、高さが32pxになり、線が切れないことを確かめました。
+
+```ts
+import { createTheme } from '@mui/material/styles';
+// MuiPickers… の名前を、テーマの型に足す
+import type {} from '@mui/x-date-pickers/themeAugmentation';
+
+const theme = createTheme({
+  components: {
+    MuiPickersTextField: { defaultProps: { size: 'small' } },
+    MuiPickersOutlinedInput: {
+      styleOverrides: {
+        // 切れ目を作るlegendを消し、枠を元の位置に戻す
+        notchedOutline: { top: 0, '& legend': { display: 'none' } },
+        sectionsContainer: {
+          variants: [{ props: { inputSize: 'small' }, style: { paddingTop: 4.5, paddingBottom: 4.5 } }],
+        },
+      },
+    },
+  },
+});
+```
+
+`mui-migrate modernize`は、プロジェクトにこのパッケージのv8以降が入っていれば、filledとstandardの分も含めて自動で足します。v7の欄は、既定ではTextFieldで描かれるので、この設定は要りません。
+
 ## 採らなかった形：ラベルを枠の線の上に固定する
 
 浮き上がる動きだけを止める方法として、ラベルをいつも枠の線の上に固定する形があります。公式のページの「Limitations」の節が、重なりの回避として挙げている`shrink`の固定を、テーマですべての欄に当てるものです。

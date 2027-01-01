@@ -8,26 +8,30 @@
 //               --touch-target 32（enhance のときの、標準の大きさの操作部品の高さ）
 //               --radius 4（角の丸み。既定は4。theme にすると、元のテーマの値のまま）
 //               --focus-ring theme|css（付けなければ、入っているMUIのバージョンから決める）
+//   MUI X の日付の欄（@mui/x-date-pickers v8以降）が入っていれば、その設定も自動で足す
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { RECIPES, DEFAULTS, toSource } from "../modern/recipes.mjs";
+import { RECIPES, DEFAULTS, DATE_PICKERS, toSource } from "../modern/recipes.mjs";
 import { t } from "./lib/lang.mjs";
 
 const args = process.argv.slice(2);
 const has = (flag) => args.includes(flag);
 const value = (flag) => (has(flag) ? args[args.indexOf(flag) + 1] : undefined);
 
-// 対象のプロジェクトに入っている @mui/material のバージョン。見つからなければ null
-export function muiVersion(root = process.cwd()) {
+// 対象のプロジェクトに入っているパッケージ（既定は @mui/material）のバージョン。見つからなければ null
+export function muiVersion(root = process.cwd(), name = "@mui/material") {
   try {
-    const pkg = createRequire(path.join(root, "package.json")).resolve("@mui/material/package.json");
+    const pkg = createRequire(path.join(root, "package.json")).resolve(`${name}/package.json`);
     const [major, minor] = JSON.parse(fs.readFileSync(pkg, "utf8")).version.split(".").map(Number);
     return { major, minor };
   } catch {
     return null;
   }
 }
+
+// 日付の欄の設定を足すパッケージ。v7までの欄はTextFieldで描かれ、ほかの欄の設定がそのまま効くので、足さない
+export const datePickers = (root) => DATE_PICKERS.find((name) => muiVersion(root, name)?.major >= 8) ?? false;
 
 // 動くラベルを止めることがこのリセットの前提なので、選んだレシピにlabelを必ず足す
 export function withLabel(list) {
@@ -59,6 +63,7 @@ function main() {
       density,
       focusRing,
       reducedMotion,
+      datePickers: datePickers(),
       touchTarget: value("--touch-target") === undefined ? undefined : Number(value("--touch-target")),
       radius: value("--radius") === undefined || value("--radius") === "theme" ? value("--radius") : Number(value("--radius")),
     });

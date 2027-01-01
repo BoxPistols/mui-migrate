@@ -73,7 +73,7 @@ const theme = createModernTheme({ palette: { primary: { main: '#3346D3' } } });
 | `motion` | 動きを短くし、OSの「動きを減らす」設定に従う |
 | `color` | 上のバーの塗りをやめ、色の付いたChipを淡い地と濃い文字にする |
 
-`--recipes flat,compact`のように1つずつ足し、そのたびに画面を確かめます。動くラベルを止めることがこのリセットの前提なので、`label`は`--recipes`に書かなくても入ります。`--density enhance`は`unstable_enhanceDensity`（MUI 9.6以降）を使い、`--radius 6`は角の丸みを変えます（`--radius theme`なら元のテーマの値のまま）。フォーカスの輪郭と動きを減らす設定は、入っているMUIのバージョンで使える書き方で出力します。
+`--recipes flat,compact`のように1つずつ足し、そのたびに画面を確かめます。動くラベルを止めることがこのリセットの前提なので、`label`は`--recipes`に書かなくても入ります。`--density enhance`は`unstable_enhanceDensity`（MUI 9.6以降）を使い、`--radius 6`は角の丸みを変えます（`--radius theme`なら元のテーマの値のまま）。フォーカスの輪郭と動きを減らす設定は、入っているMUIのバージョンで使える書き方で出力します。`@mui/x-date-pickers`（`-pro`も可）のv8以降が入っていれば、日付の欄にも同じラベルの位置と32pxの高さの設定を足します。
 
 テーマで見た目が決まったら、既定の見た目を打ち消すためだけに書かれていた`sx`を、このあとの道具で減らしていきます。手順のくわしい説明は、Zennの本「MUI完全日本語マニュアル（4）」の「MUIリセット」の章にあります。
 

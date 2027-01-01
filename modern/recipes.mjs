@@ -21,6 +21,26 @@ const DENSE = { defaultProps: { dense: true } };
 // smallの入力欄とボタンは、部品ごとに高さが違う（40px、30.75px、38.75px、34px）。横に並べたときにそろうよう、どれも32pxにする
 const small = (styleOverrides) => ({ ...SMALL, styleOverrides });
 
+// MUI XのDatePickerなどの欄は、TextFieldとは別の部品（MuiPickers…）で描かれるので、上の設定が届かない。
+// @mui/x-date-pickers（v8以降の欄）を使うプロジェクトにだけ、同じ見た目にする設定を足す
+const pickersLabel = {
+  MuiPickersTextField: { defaultProps: { hiddenLabel: true } },
+  MuiPickersOutlinedInput: { styleOverrides: { notchedOutline: { top: 0, "& legend": { display: "none" } } } },
+  MuiPickersInput: { styleOverrides: { root: { "label + &, .MuiInputLabel-root + &": { marginTop: 0 } } } },
+  // 空の欄に出る書式（YYYY/MM/DDなど）は、ラベルと重ならないよう隠されている。ラベルは枠の外にあるので出す
+  MuiPickersInputBase: { styleOverrides: { sectionsContainer: { variants: [{ props: { isFieldFocused: false, isFieldValueEmpty: true }, style: { opacity: 0.5 } }] } } },
+};
+// 文字の1行は23px。上下の余白を足して、ほかの欄と同じ高さにする
+const pickersCompact = (height) => {
+  const padding = (height - 23) / 2;
+  const sectionsContainer = (when) => ({ variants: [{ props: { inputSize: "small", ...when }, style: { paddingTop: padding, paddingBottom: padding } }] });
+  return {
+    MuiPickersTextField: SMALL,
+    MuiPickersOutlinedInput: { styleOverrides: { sectionsContainer: sectionsContainer() } },
+    MuiPickersFilledInput: { styleOverrides: { sectionsContainer: sectionsContainer({ hiddenLabel: true }) } },
+  };
+};
+
 export const RECIPES = [
   {
     // このリセットで最初に入れるもの。CLIは、--recipesに書かれていなくても必ず入れる
@@ -31,8 +51,10 @@ export const RECIPES = [
     complaintEn: "The label doubles as a placeholder and floats out of the field, so empty and filled fields look different",
     // ラベルの位置はshrinkに関係なく同じにする。画面のコードにshrink={false}やnotchedが書いてあっても、動かず、枠に切れ目もできない。
     // TextFieldのslotPropsでshrinkを渡すと、TextFieldが枠に切れ目を作り直すので、ここではInputLabelの既定値として渡す
-    build: () => ({
+    // 検査の画面と本の見本は、引数を渡さずに呼ぶ
+    build: ({ datePickers } = {}) => ({
       components: {
+        ...(datePickers ? pickersLabel : {}),
         MuiInputLabel: {
           defaultProps: { shrink: true, disableAnimation: true },
           styleOverrides: {
@@ -98,11 +120,14 @@ export const RECIPES = [
     titleEn: "Controls are one size smaller",
     complaintEn: "Buttons, fields and tables are large, so less fits on one screen",
     // density が "enhance" のときは、ここではなくテーマ全体を unstable_enhanceDensity で包む（toSource が書く）
-    build: ({ density }) =>
+    build: ({ density, touchTarget, datePickers }) =>
       density !== "props"
-        ? {}
+        ? datePickers
+          ? { components: pickersCompact(touchTarget) }
+          : {}
         : {
             components: {
+              ...(datePickers ? pickersCompact(32) : {}),
               MuiButton: small({ sizeSmall: { minHeight: 32 } }),
               MuiButtonGroup: SMALL,
               MuiIconButton: small({ sizeSmall: { padding: 4 } }),
@@ -247,7 +272,11 @@ export const DEFAULTS = {
   radius: 4,
   // テーマの motion.reducedMotion（v9.1以降）を書くか。それより前のバージョンでは false にする
   reducedMotion: true,
+  // MUI Xの日付の欄もそろえるか。使っているパッケージの名前（DATE_PICKERSのどれか）を渡す
+  datePickers: false,
 };
+
+export const DATE_PICKERS = ["@mui/x-date-pickers", "@mui/x-date-pickers-pro"];
 
 const isPlain = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
@@ -265,6 +294,7 @@ export function resolve(params = {}) {
   if (!["props", "enhance"].includes(p.density)) throw new Error(`densityは props か enhance です: ${p.density}`);
   if (!["theme", "css"].includes(p.focusRing)) throw new Error(`focusRingは theme か css です: ${p.focusRing}`);
   if (p.radius !== "theme" && !(Number.isFinite(p.radius) && p.radius >= 0)) throw new Error(`radiusは0以上の数か theme です: ${p.radius}`);
+  if (p.datePickers && !DATE_PICKERS.includes(p.datePickers)) throw new Error(`datePickersは ${DATE_PICKERS.join(" か ")} です: ${p.datePickers}`);
   return p;
 }
 
@@ -315,6 +345,8 @@ export function toSource(params = {}) {
     ...used.map((r) => `//   ${r.id}: ${r.title}（${r.complaint}）`),
     "// 値を変えたいときは、このファイルを直すか、mui-migrate modernize を別の指定で実行し直す",
     `import { ${imports.join(", ")} } from '@mui/material/styles';`,
+    // 日付の欄の部品（MuiPickers…）の名前を、ThemeOptionsの型に足す
+    ...(Object.keys(options.components ?? {}).some((name) => name.startsWith("MuiPickers")) ? [`import type {} from '${p.datePickers}/themeAugmentation';`] : []),
     "",
     `export const modernThemeOptions: ThemeOptions = ${print(options, 0)};`,
     "",
