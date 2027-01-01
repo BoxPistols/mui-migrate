@@ -51,7 +51,8 @@ export const RECIPES = [
     complaintEn: "The label doubles as a placeholder and floats out of the field, so empty and filled fields look different",
     // ラベルの位置はshrinkに関係なく同じにする。画面のコードにshrink={false}やnotchedが書いてあっても、動かず、枠に切れ目もできない。
     // TextFieldのslotPropsでshrinkを渡すと、TextFieldが枠に切れ目を作り直すので、ここではInputLabelの既定値として渡す
-    build: ({ datePickers }) => ({
+    // 検査の画面と本の見本は、引数を渡さずに呼ぶ
+    build: ({ datePickers } = {}) => ({
       components: {
         ...(datePickers ? pickersLabel : {}),
         MuiInputLabel: {

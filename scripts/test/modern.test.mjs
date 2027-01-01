@@ -22,6 +22,8 @@ test("レシピは9つで、どれも題と不満と設定を持つ", () => {
 
 test("labelのレシピは、ラベルを枠の外の上に置き、枠の切れ目を作らない", () => {
   const { components } = buildOptions({ recipes: ["label"] });
+  // 検査の画面と本の見本は、このレシピだけを引数なしで作る
+  assert.deepEqual(Object.keys(RECIPES[0].build().components), Object.keys(components));
   assert.deepEqual(components.MuiInputLabel.defaultProps, { shrink: true, disableAnimation: true });
   assert.deepEqual(components.MuiOutlinedInput.defaultProps, { notched: false });
   // 画面のコードがnotchedを渡しても切れ目ができず、filledとstandardにもラベルのぶんの余白が残らない
